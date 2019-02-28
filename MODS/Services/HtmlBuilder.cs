@@ -31,10 +31,10 @@ namespace MODS.Services
         #endregion
 
         #region table body strings
-        //private static readonly string bodyOpen = "<div class=\"viewmenu_tablecontainer\"style=\"overflow-x:auto;\"><table id=\"fueldata\"style=\"width:100%\"><tbody>";
-        private static readonly string bodyOpen = "<tbody>";
-        //private static readonly string bodyClose = "</tbody></table>";
-        private static readonly string bodyClose = "</tbody>";
+        private static readonly string bodyOpen = "<table id=\"fueldata\" style=\"width:90%\"><tbody>";
+        //private static readonly string bodyOpen = "<tbody>";
+        private static readonly string bodyClose = "</tbody></table>";
+        //private static readonly string bodyClose = "</tbody>";
         // hmmm
         #endregion
 
