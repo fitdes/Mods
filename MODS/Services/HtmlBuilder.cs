@@ -9,7 +9,8 @@ namespace MODS.Services
     public class HtmlBuilder
     {
         #region table ID
-        private static readonly string tableOpen = "<table id=\"fueldata\" style=\"width:90%\">";
+        private static readonly int tableWidthPercent = 90;
+        private static readonly string tableOpen = "<table id=\"fueldata\" style=\"width:" + tableWidthPercent + "%\">";
         private static readonly string tableClose = "</table>";
         #endregion
 
@@ -28,7 +29,7 @@ namespace MODS.Services
         #endregion
 
         #region table cell input html
-        private static readonly string input1Open = "<input type=\"text\" id=\"";
+        private static readonly string input1Open = "<input type=\"text\" size=\"15\" id=\"";
         private static readonly string input2IdName = "\" name=\"";
         private static readonly string input3NameValue = "\" value=\"";
         private static readonly string input4Close = "\">";
