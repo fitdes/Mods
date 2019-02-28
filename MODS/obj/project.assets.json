@@ -12986,11 +12986,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\m0064900\\Documents\\Test Engineering\\Web Front End\\MODS\\MODS.csproj",
+      "projectUniqueName": "C:\\Users\\m0064900\\Documents\\Test Engineering\\MODS\\MODS\\MODS.csproj",
       "projectName": "MODS",
-      "projectPath": "C:\\Users\\m0064900\\Documents\\Test Engineering\\Web Front End\\MODS\\MODS.csproj",
+      "projectPath": "C:\\Users\\m0064900\\Documents\\Test Engineering\\MODS\\MODS\\MODS.csproj",
       "packagesPath": "C:\\Users\\m0064900\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\m0064900\\Documents\\Test Engineering\\Web Front End\\MODS\\obj\\",
+      "outputPath": "C:\\Users\\m0064900\\Documents\\Test Engineering\\MODS\\MODS\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
