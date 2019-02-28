@@ -49,12 +49,7 @@ namespace MODS.Services
 
         private string TableColumns(string html, List<string> columns)
         {
-            //comment
-            //comment 2
-            //comment 3
-            //toms comment
             //starting string
-
             html += headerOpen;
             //generate columns
             foreach (string colName in columns)

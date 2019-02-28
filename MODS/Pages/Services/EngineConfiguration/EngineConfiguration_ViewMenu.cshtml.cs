@@ -19,43 +19,43 @@ namespace MODS.Pages.Services.EngineConfiguration
         //generate table displaying all available submitted forms
         public string ViewmenuGenerateTable(List<Filter> filters, Sort sort)
         {
-			//list columns
-			List<SelectColumn> columns = new List<SelectColumn>
-			{
-				new SelectColumn { Name = "engNumb", Alias = "Engine Number" },
-				new SelectColumn { Name = "engDesc", Alias = "Description" },
-				new SelectColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
-				new SelectColumn { Name = "locationType", Alias = "Location" },
-				new SelectColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
-				new SelectColumn { Name = "userName", Alias = "Username" },
-				new SelectColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
-				new SelectColumn { Name = "cylNo", Alias = "Cylinders" },
-				new SelectColumn { Name = "capacity", Alias = "Capacity (cm\xB3)" },
-				new SelectColumn { Name = "bore", Alias = "Bore (mm)" },
-				new SelectColumn { Name = "stroke", Alias = "Stroke (mm)" },
-				new SelectColumn { Name = "crankOffset", Alias = "Crank Offset (\xB0)" },
-				new SelectColumn { Name = "rodLength", Alias = "Rod Len. (mm)" },
-				new SelectColumn { Name = "cr", Alias = "Comp. Ratio" }
-			};
+            //list columns
+            List<Column> columns = new List<Column>
+            {
+                new Column { Name = "engNumb", Alias = "Engine Number" },
+                new Column { Name = "engDesc", Alias = "Description" },
+                new Column { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
+                new Column { Name = "locationType", Alias = "Location" },
+                new Column { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
+                new Column { Name = "userName", Alias = "Username" },
+                new Column { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
+                new Column { Name = "cylNo", Alias = "Cylinders" },
+                new Column { Name = "capacity", Alias = "Capacity (cm\xB3)" },
+                new Column { Name = "bore", Alias = "Bore (mm)" },
+                new Column { Name = "stroke", Alias = "Stroke (mm)" },
+                new Column { Name = "crankOffset", Alias = "Crank Offset (\xB0)" },
+                new Column { Name = "rodLength", Alias = "Rod Len. (mm)" },
+                new Column { Name = "cr", Alias = "Comp. Ratio" }
+            };
 
-			//list table and inner joins to that table
-			List<Table> tables = new List<Table>
-			{
-				new Table { Name = "eng", Alias = "a", InnerJoins = new List<InnerJoin>
-				{
-					new InnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
-					new InnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
-					new InnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" },
-					new InnerJoin { Table = "employees", AliasA = "a", AliasB = "e", ColumnA = "employeeId" }
-				}}
-			};
+            //list table and inner joins to that table
+            List<Table> tables = new List<Table>
+            {
+                new Table { Name = "eng", Alias = "a", InnerJoins = new List<InnerJoin>
+                {
+                    new InnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
+                    new InnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
+                    new InnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" },
+                    new InnerJoin { Table = "employees", AliasA = "a", AliasB = "e", ColumnA = "employeeId" }
+                }}
+            };
 
-			//get strings from sql query builder
-			SqlQueries sql = new SqlQueries();
-			string select = sql.Select(columns);
-			string from = sql.From(tables);
-			string where = sql.Where(filters, "engineconfig_viewfilter");
-			string order = sql.Order(sort, "engineconfig_viewsort");
+            //get strings from sql query builder
+            SqlQueries sql = new SqlQueries();
+            string query = sql.Select(columns) +
+                sql.From(tables) +
+                sql.Where(filters, "engineconfig_viewfilter") +
+                sql.Order(sort, "engineconfig_viewsort");
 
             using (SqlConnection engineconfig_view_con = new SqlConnection())
             {
@@ -65,7 +65,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     "database=" + SqlInfo.DataBase + ";" +
                     "Connect Timeout=10;");
 
-                SqlCommand engineconfig_view_cmd = new SqlCommand(select + from + where + order, engineconfig_view_con);
+                SqlCommand engineconfig_view_cmd = new SqlCommand(query, engineconfig_view_con);
 
                 //add parameters to query
                 if (filters != null)
@@ -123,22 +123,22 @@ namespace MODS.Pages.Services.EngineConfiguration
         public List<Filter> ViewmenuFilter()
         {
             string filter_display = HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay");
-			List<Filter> filters = new List<Filter>();
+            List<Filter> filters = new List<Filter>();
             if (HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters") != null)
             {
                 filters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters");
             }
             string new_filter_type = Filter_Inputs.Type;
-			string new_filter_value = null;
-			if (Filter_Inputs.DropDownValue != null)
-			{
-				new_filter_value = Filter_Inputs.DropDownValue.ToString().Replace(",", "");
-			}
+            string new_filter_value = null;
+            if (Filter_Inputs.DropDownValue != null)
+            {
+                new_filter_value = Filter_Inputs.DropDownValue.ToString().Replace(",", "");
+            }
 
             switch (new_filter_type)
             {
                 case "default": //"no filtering" option
-					filters.Add(new Filter { Type = "default", Value = "" });
+                    filters.Add(new Filter { Type = "default", Value = "" });
                     filter_display = "";
                     break;
                 case "lastName":
@@ -146,12 +146,12 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string[] name = new_filter_value.Split(" ");
                     string firstname = name[1].Trim();
                     string lastname = name[0];
-					//assign firstname to array
-					filters.AddRange(new List<Filter>
-					{
-						new Filter { Type = "lastName", Value = lastname },
-						new Filter { Type = "firstName", Value = firstname }
-					});
+                    //assign firstname to array
+                    filters.AddRange(new List<Filter>
+                    {
+                        new Filter { Type = "lastName", Value = lastname },
+                        new Filter { Type = "firstName", Value = firstname }
+                    });
                     if (string.IsNullOrEmpty(filter_display))
                     {
                         filter_display = ConvertString(new_filter_type) + "/" + lastname + ", " + firstname;
@@ -165,12 +165,12 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string[] project = new_filter_value.Split(" ");
                     string engType = project[1].Trim();
                     string code = project[0];
-					filters.AddRange(new List<Filter>
-					{
-						new Filter { Type = "engineType", Value = engType },
-						new Filter { Type = "projectCode", Value = code }
-					});
-					if (string.IsNullOrEmpty(filter_display))
+                    filters.AddRange(new List<Filter>
+                    {
+                        new Filter { Type = "engineType", Value = engType },
+                        new Filter { Type = "projectCode", Value = code }
+                    });
+                    if (string.IsNullOrEmpty(filter_display))
                     {
                         filter_display = ConvertString(new_filter_type) + "/" + code + " " + engType;
                     }
@@ -180,8 +180,8 @@ namespace MODS.Pages.Services.EngineConfiguration
                     }
                     break;
                 default:
-					filters.Add(new Filter { Type = new_filter_type, Value = new_filter_value });
-					if (string.IsNullOrEmpty(filter_display))
+                    filters.Add(new Filter { Type = new_filter_type, Value = new_filter_value });
+                    if (string.IsNullOrEmpty(filter_display))
                     {
                         filter_display = ConvertString(new_filter_type) + "/" + new_filter_value;
                     }
@@ -200,15 +200,15 @@ namespace MODS.Pages.Services.EngineConfiguration
         public Sort ViewmenuSort()
         {
             string sort_display = HttpContext.Session.GetString("engineconfig_viewmenu_sortdisplay");
-			Sort sort = new Sort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order };
+            Sort sort = new Sort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order };
 
-			if (Sort_Inputs.Type == "default")
+            if (Sort_Inputs.Type == "default")
             {
-				sort_display = "";
+                sort_display = "";
             }
             else
             {
-				sort_display = ConvertString(Sort_Inputs.Type) + "/" + Sort_Inputs.Order;
+                sort_display = ConvertString(Sort_Inputs.Type) + "/" + Sort_Inputs.Order;
             }
 
             HttpContext.Session.SetObject("engineconfig_viewmenu_sorts", sort);
@@ -276,8 +276,8 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostFilterReset()
         {
-			Session ss = new Session();
-			ss.ClearTable("engineconfig_viewfilter");
+            Session ss = new Session();
+            ss.ClearTable("engineconfig_viewfilter");
             return Page();
         }
         public IActionResult OnPostSort()
@@ -287,9 +287,9 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostSortReset()
         {
-			Session ss = new Session();
-			ss.ClearTable("engineconfig_viewsort");
-			return Page();
+            Session ss = new Session();
+            ss.ClearTable("engineconfig_viewsort");
+            return Page();
         }
     }
     public class ViewmenuSortInputs
