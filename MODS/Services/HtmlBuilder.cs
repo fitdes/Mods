@@ -51,7 +51,10 @@ namespace MODS.Services
         {
             //comment
             //comment 2
+            // Another comment
+            
             //starting string
+
             html += headerOpen;
             //generate columns
             foreach (string colName in columns)
