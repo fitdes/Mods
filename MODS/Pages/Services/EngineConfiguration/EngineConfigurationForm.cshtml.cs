@@ -449,7 +449,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 sql.Insert(eng_columns, "eng") +                //insert into listed columns in eng table
                 SqlQueries.Output_engId +                       //output new engId into variable
                 sql.Select(eng_columns) +                       //select columns
-                sql.From(eng_tables) +                          //from tables
+                sql.From(eng_tables);// +                          //from tables
 
 
             string eng_new2 =
@@ -550,7 +550,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             //choose element in that row using if tokens
 
             //now build the query
-            switch (form_type)
+            /*switch (form_type)
             {
                 case "new":
                     //new engine --> new engId
@@ -621,7 +621,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     break;
                 default:
                     return;
-            }
+            }*/
 
             //query sql db
             using (SqlConnection engineconfig_save_con = new SqlConnection())
