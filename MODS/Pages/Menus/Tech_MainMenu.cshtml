@@ -1,0 +1,20 @@
+﻿@page
+@model MODS.Pages.Menus.Tech_MainMenuModel
+@{
+	ViewData["Title"] = "Main Menu (Technician)";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Menus/Tech_MainMenu");
+
+	int[] accesslevels = { 1 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+}
+
+<head>
+
+</head>
+
+<body>
+
+</body>

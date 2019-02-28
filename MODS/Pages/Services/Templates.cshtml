@@ -1,0 +1,62 @@
+﻿@page
+@model MODS.Pages.Services.TemplatesModel
+@{
+	ViewData["Title"] = "Template"; //title displayed in bottom menu bar (layout)
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";   //link for main menu button (layout)
+
+	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");   //page to redirect back to if logged out
+
+	//access levels for redirect view component --> included as part of layout
+	int[] accesslevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+}
+
+<head>
+	<!--accordion menu js-->
+	<script src="~/js/accordionmenu.js"></script>
+
+	<!--accordion menu css-->
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionbuttons.css" />
+
+	<!-- three-tile menu css - second file must be number of rows menu has -->
+	<link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/threetilemenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/threetilemenu_1row.css" />
+	<!-- three-tile menu images - new file for each page/menu -->
+	<link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/images/admin_images.css" />
+</head>
+
+<body>
+
+	<!--accordion menu-->
+	<!-- wrap in container and form tags if using as part of a form, buttons go after last accordion block -->
+	<div class="accordion_single">
+		<button class="accordion_button" type="button" onclick="accordionmenu(0)">Text</button>
+		<div class="accordion_panel">
+			<div class="accordion_datacontainer">
+				<!--inputs go here-->
+				inputs<br />
+				<!--form buttons go here-->
+				buttons
+			</div>
+		</div>
+	</div>
+
+	<!--three-tile menu (functionally same as two-tile menu) - to add more rows, just copy and paste below (class 01-02 row number)-->
+	<div class="threetilemenu_container">
+		<div class="threetilemenu_links">
+			<!-- if link text is > 1 line, add style="padding-top: 75px" (2 lines) or style="padding-top: 50px" (3 lines) etc. to inline css -->
+			<!-- maximum 5 lines of text on link -->
+			<a class="threetilemenu_link_left01" style="padding-top: 75px" href="/Services/Placeholder">Place<br />Holder</a>
+			<a class="threetilemenu_link_centre01" href="/Services/Placeholder">Placeholder</a>
+			<a class="threetilemenu_link_right01" href="/Services/Placeholder">Placeholder</a>
+		</div>
+		<div class="threetilemenu_images">
+			<div class="threetilemenu_image_left01"></div>
+			<div class="threetilemenu_image_centre01"></div>
+			<div class="threetilemenu_image_right01"></div>
+		</div>
+	</div>
+
+</body>

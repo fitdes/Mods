@@ -1,0 +1,152 @@
+﻿@page
+@model MODS.Pages.Services.EngineConfiguration.EngineConfiguration_ViewMenuModel
+@{
+	//menu for viewing previously submitted (read only) forms
+
+	ViewData["Title"] = "Engine Configuration (Data Viewer)";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_ViewMenu");
+
+	int[] accesslevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+
+	//for table sorting/filtering
+	List<Filter> filters = new List<Filter>();
+	Sort sorts = new Sort();	//ignore the plural name --> can't have two variables just called "sort" --> only one sort
+	bool filter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_viewmenu_filter"));
+	bool sort = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_viewmenu_sort"));
+	if (filter == true)
+	{
+		(filters) = Model.ViewmenuFilter();
+	}
+	else
+	{
+		filters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters");
+	}
+	if (sort == true)
+	{
+		(sorts) = Model.ViewmenuSort();
+	}
+	else
+	{
+		sorts = HttpContext.Session.GetObject<Sort>("engineconfig_viewmenu_sorts");
+	}
+	HttpContext.Session.Remove("engineconfig_viewmenu_filter");
+	HttpContext.Session.Remove("engineconfig_viewmenu_sort");
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/forms/viewmenu.css" />
+
+	<script src="~/js/forms/enter_viewmenu/tables.js" type="text/javascript"></script>
+
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/filtersort.css" />
+	<script src="~/js/accordionmenu.js" type="text/javascript"></script>
+</head>
+
+<body>
+	<form method="post">
+		<div class="accordion_single">
+			<button class="accordion_button" type="button" onclick="accordionmenu(0)">Filter Data</button>
+			<div class="accordion_panel">
+				<div class="accordion_datacontainer">
+					<div class="filter_variable_container">
+						<div class="filter_titles">Filter By:</div>
+						<!-- add labels around button and caption to make caption clickable -->
+						<label><input class="filter_radio" onclick="filterInput_hideall('viewmenu_filter_value_container')" asp-for="Filter_Inputs.Type" type="radio" value="default" checked="checked"/>No Filtering</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(0, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="engNumb" />Engine Number</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="engDesc" />Description</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="projectCode" />Project</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="locationType" />Location</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="lastName" />Author</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="engUpdated" />Date/Time Updated</label><br />
+						<label><input class="filter_radio" onclick="filterInput_dropdown(7, 'Viewmenu')" asp-for="Filter_Inputs.Type" type="radio" value="engType" />Engine Type</label><br />
+						<span asp-validation-for="Filter_Inputs.Type"></span>
+					</div>
+					<div id="viewmenu_filter_value_container" style="display: none">
+						<div class="filter_titles">Value:</div>
+						<!-- dropdown box (add options via js script) -->
+						<select id="viewmenu_filter_value_select" hidden="hidden" asp-for="Filter_Inputs.DropDownValue"></select>
+						<span asp-validation-for="Filter_Inputs.DropDownValue"></span>
+					</div>
+					<div class="filter_current_container">
+						<div class="filter_titles">Current Filters:</div>
+						@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay")))
+						{
+							<span>None</span>
+						}
+						else
+						{
+							<span>@Html.Raw(HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay"))</span>
+						}
+					</div>
+					<div class="filter_button_container">
+						<button class="filter_enterbutton" type="submit" asp-page-handler="Filter">Filter</button>
+						<button class="filter_resetbutton" type="submit" asp-page-handler="FilterReset">Reset</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+	<form method="post">
+		<div class="accordion_single">
+			<button class="accordion_button" type="button" onclick="accordionmenu(1)">Sort Data</button>
+			<div class="accordion_panel">
+				<div class="accordion_datacontainer">
+					<div class="sort_variable_container">
+						<div class="sort_titles">Sort By:</div>
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="default" checked="checked" />No Sorting</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="engNumb" />Engine Number</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="engDesc" />Description</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="projectCode" />Project</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="locationType" />Location</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="lastName" />Author (by surname)</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="engUpdated" />Date/Time Updated</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="engType" />Engine Type</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="cylNo" />Cylinders</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="capacity" />Capacity (cm&#xB3)</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="bore" />Bore (mm)</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="stroke" />Stroke (mm)</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="crankOffset" />Crank Offset (deg&deg;)</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="rodLength" />Rod Length (mm)</label><br />
+						<label><input class="sort_radio" asp-for="Sort_Inputs.Type" type="radio" value="cr" />Compression Ratio</label><br />
+						<span asp-validation-for="Sort_Inputs.Type"></span>
+					</div>
+					<div class="sort_order_container">
+						<div class="sort_titles">Order:</div>
+						<input class="sort_radio" asp-for="Sort_Inputs.Order" type="radio" value="ASC" checked="checked" />Ascending<br />
+						<input class="sort_radio" asp-for="Sort_Inputs.Order" type="radio" value="DESC" />Descending<br />
+						<span asp-validation-for="Sort_Inputs.Order"></span>
+					</div>
+					<div class="sort_current_container">
+						<div class="sort_titles">Current Sort:</div>
+						@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineconfig_viewmenu_sortdisplay")))
+						{
+							<span>None</span>
+						}
+						else
+						{
+							<span>@HttpContext.Session.GetString("engineconfig_viewmenu_sortdisplay")</span>
+						}
+					</div>
+					<div class="sort_button_container">
+						<button class="sort_enterbutton" type="submit" asp-page-handler="Sort">Sort</button>
+						<button class="sort_resetbutton" type="submit" asp-page-handler="SortReset">Reset</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+	<div class="viewmenu_container">
+		<div class="viewmenu_tablecontainer">
+			<table id="viewmenu_table">@Html.Raw(Model.ViewmenuGenerateTable(filters, sorts))</table>
+		</div>
+		<div class="viewmenu_text">Use Arrow Keys to Scroll Left/Right:</div>
+	</div>
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>

@@ -1,0 +1,50 @@
+﻿@page
+@model MODS.Pages.Services.FuelData.FuelData_EnterMenuModel
+@{
+
+    //// "\\ukmptnhc0101\Non Project Data\Fuel Sample Data"
+
+    //menu for entering and viewing fuel data
+    ViewData["Title"] = "Fuel Sample Data Entry Menu";
+
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+    HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_EnterMenu");
+
+    int[] accesslevels = { 1, 2, 3, 4, 5 };
+    HttpContext.Session.SetObject("accesslevels", accesslevels);
+
+
+
+
+    Layout = null;
+
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="stylesheet" href="~/css/forms/entermenu.css" />
+
+    <!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
+    <script src="~/js/forms/enter_viewmenu/entermenu.js" type="text/javascript"></script>
+    <script src="~/js/forms/enter_viewmenu/tables.js" type="text/javascript"></script>
+
+    <!-- stylesheets for accordion menus -->
+    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
+    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/filtersort.css" />
+    <script src="~/js/accordionmenu.js" type="text/javascript"></script>
+</head>
+
+<body>
+    <div class="entermenu_container">
+        <div class="entermenu_create">
+            <div class="entermenu_text">Create New Fuel Sample:</div>
+            <form method="post">
+                <button class="entermenu_createbutton" type="submit" asp-page-handler="Scan">Create</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

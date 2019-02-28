@@ -1,0 +1,67 @@
+﻿:root {
+    --mpt-logo-width: 100px;
+    --clock-width: 200px;
+}
+/* index_login - css file to format login (index) pages */
+
+/* header and footer */
+.loginlogout_header, .loginlogout_footer {
+    position: relative;
+    width: 30%;
+    height: 50px;
+    margin: auto;
+    margin-bottom: 10px;
+    background-color: rgb(30, 42, 99);
+    border-radius: 4px;
+    text-align: center;
+    font-size: 20px;
+    line-height: 50px;
+    color: white;
+    box-shadow: 0px 0px 25px 1px dimgrey;
+}
+
+.loginlogout_footer {
+    color: lightgrey;
+}
+
+/* title */
+#page_id {
+    padding-right: 2.8%;
+    text-align: right;
+}
+
+/* body content */
+.loginlogout_body_content {
+    position: relative;
+    width: 30%;
+    margin: auto;
+    margin-bottom: 10px;
+    background-color: white;
+    box-sizing: border-box;
+    border-radius: 4px;
+    padding: 10px;
+    box-shadow: 0px 0px 25px 1px dimgrey;
+}
+
+/* image */
+.mpt_logo {
+    position: relative;
+    width: var(--mpt-logo-width);
+    height: 50px;
+    float: left;
+    background-color: white;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+    .mpt_logo img#mpt_logo_image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+    }
+
+button {
+    cursor: pointer; /* hand */
+    outline: none;
+}

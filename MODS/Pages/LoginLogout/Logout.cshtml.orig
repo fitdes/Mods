@@ -1,0 +1,52 @@
+﻿@page
+@model MODS.Pages.LoginLogout.LogoutModel
+@{
+    Layout = "_LayoutLoginLogout";
+    ViewData["Title"] = "Logout";
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/pages/logout_page.css" />
+</head>
+
+<body>
+<<<<<<< working copy
+	<div id="logoutmenu_container">
+		<div class="logoutmenu_text">
+			<div>Are you sure you want to log out?</div>
+			<div>You will need to log back in to continue using the MODS system.</div>
+		</div>
+		<div class="logoutmenu_buttons">
+			<form method="post">
+				<button id="logoutmenu_submit" type="submit">Confirm Logout</button>
+			</form>
+			<form asp-page-handler="CancelLogout" method="post">
+				<button id="logoutmenu_cancel" type="submit">Go Back</button>
+			</form>
+		</div>
+	</div>
+	<div id="logoutmenu_feedback">
+		<div>Feedback: <a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a> (Opens Lotus Notes Mail Message)</div>
+		
+	</div>
+=======
+    <div id="logoutmenu_container">
+        <div class="logoutmenu_text">
+            <div>Are you sure you want to log out?</div>
+            <div>You will need to log back in to continue using the MODS system.</div>
+        </div>
+        <div class="logoutmenu_buttons">
+            <form method="post">
+                <button id="logoutmenu_submit" type="submit">Confirm Logout</button>
+            </form>
+            <form asp-page-handler="CancelLogout" method="post">
+                <button id="logoutmenu_cancel" type="submit">Go Back</button>
+            </form>
+        </div>
+    </div>
+    <div id="logoutmenu_feedback">
+        <div>Feedback: <a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a></div>
+
+    </div>
+>>>>>>> merge rev
+</body>

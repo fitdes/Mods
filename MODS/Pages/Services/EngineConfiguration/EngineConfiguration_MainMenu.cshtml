@@ -1,0 +1,39 @@
+﻿@page
+@model MODS.Pages.Services.EngineConfiguration.EngineConfiguration_MainMenuModel
+@{
+	//service main menu/landing page
+
+	ViewData["Title"] = "Engine Configuration (Main Menu)";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
+
+	int[] accesslevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+
+	//reset form session storage variables
+	Model.ClearFormSession();
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
+	<!-- css sheet defines images specific to this page/menu -->
+	<link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/images/engineconfigmain_images.css" />
+</head>
+
+<body>
+	<div class="twotilemenu_container">
+		<div class="twotilemenu_buttons">
+			<div class="twotilemenu_links">
+				<!-- form main menu just has links to sub-menus -->
+				<a class="twotilemenu_link_left" style="padding-top: 50px" href="/Services/EngineConfiguration/EngineConfiguration_EnterMenu">Enter New/<br />Update Existing<br />Configuration</a>
+				<a class="twotilemenu_link_right" style="padding-top: 75px" href="/Services/EngineConfiguration/EngineConfiguration_ViewMenu">View Existing<br />Configurations</a>
+			</div>
+		</div>
+		<div class="twotilemenu_images">
+			<div class="twotilemenu_image_left"></div>
+			<div class="twotilemenu_image_right"></div>
+		</div>
+	</div>
+</body>

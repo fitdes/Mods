@@ -1,0 +1,51 @@
+﻿@page
+@model IndexModel
+@{
+	//index is root of site --> used here as login page for all users
+
+	//set which layout to use for this page (layouts found in "Pages/Shared" folder)
+	Layout = "_LayoutLoginLogout";
+
+	//set page title (to be displayed in header --> see layout)
+	ViewData["Title"] = "Login";
+
+	//call login function in pagemodel file associated with this page (press F7) to display user info on page
+	(string username, string name, string email, int accesslevel, string accesslevel_string) = Model.Login();
+	accesslevel_string = Model.AccessLevelLong(accesslevel_string);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/pages/login_page.css" />
+</head>
+
+<body>
+	<div id="loginmenu_container">
+		<div class="loginmenu_datacontainer">
+			<div class="loginmenu_text">Username:</div>
+			<!-- use ampersand (@@) to indicate you want to use a C# variable value -->
+			<div class="loginmenu_data">@username</div>
+		</div>
+		<div class="loginmenu_datacontainer">
+			<div class="loginmenu_text">Name:</div>
+			<div class="loginmenu_data">@name</div>
+		</div>
+		<div class="loginmenu_datacontainer">
+			<div class="loginmenu_text">Email:</div>
+			<div class="loginmenu_data">@email</div>
+		</div>
+		<div class="loginmenu_datacontainer">
+			<div class="loginmenu_text">Account Type:</div>
+			<div class="loginmenu_data">@accesslevel_string (Clearance @accesslevel)</div>
+		</div>
+		<div class="loginmenu_buttons">
+			<!-- associate buttons with specific handler methods in the associated pagemodel (ie. call a specific C# function when you 
+				press a button) using "form" and "asp-page-handler" elements -->
+			<form asp-page-handler="Submit" method="post"> <!-- call OnPostSubmit function -->
+				<button id="loginmenu_submit" type="submit">Login</button>
+			</form>
+			<form asp-page-handler="DifferentUser" method="post"> <!-- call OnPostDifferentUser function -->
+				<button id="loginmenu_differentuser" type="submit">Login (Different User)</button>
+			</form>
+		</div>
+	</div>
+</body>

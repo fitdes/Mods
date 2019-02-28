@@ -1,0 +1,45 @@
+﻿.logoutmenu_text {
+	margin-bottom: 10px;
+}
+
+/* buttons */
+.logoutmenu_buttons {
+	position: relative;
+	width: 100%;
+	height: 50px;
+	margin-bottom: 10px;
+}
+#logoutmenu_submit, #logoutmenu_cancel {
+	position: absolute;
+	width: 49%;
+	height: 50px;
+	font-size: 20px;
+	text-align: center;
+	color: white;
+	background-color: rgb(30, 42, 99);
+	transition: background-color 0.1s ease-in;
+	border: none;
+	border-radius: 4px;
+}
+#logoutmenu_submit:hover, #logoutmenu_cancel:hover {
+	background-color: grey;
+	transition: background-color 0.1s ease-in;
+}
+#logoutmenu_submit {
+	top: 0;
+	left: 0;
+}
+#logoutmenu_cancel {
+	top: 0;
+	left: 51%;
+}
+
+/* feedback */
+#logoutmenu_feedback a {
+	color: blue;
+	transition: color 0.1s ease-out;
+}
+#logoutmenu_feedback a:hover {
+	color: red;
+	transition: color 0.1s ease-out;
+}

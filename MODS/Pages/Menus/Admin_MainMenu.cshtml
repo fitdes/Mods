@@ -1,0 +1,47 @@
+﻿@page
+@model MODS.Pages.Menus.Admin_MainMenuModel
+@{
+	//main landing page for admin users (each access level has own page --> functionally identical but access level required is different)
+
+	//add page metadata --> used for session storage and redirects
+	//page title
+	ViewData["Title"] = "Main Menu (Administrator)";
+	//user homepage to redirect to (main menu button) --> based on access level
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+	//page address (for redirects)
+	HttpContext.Session.SetString("page", "/Menus/Admin_MainMenu");
+	//access levels --> redirect view component included as part of layout
+	int[] accesslevels = { 5 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+}
+
+<head>
+	<!-- three-tile menu formatting in css file (shared by multiple pages) -->
+	<link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/threetilemenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/threetilemenu_2rows.css" />
+	<!-- menu images set in separate css file, specific to this page -->
+	<link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/images/admin_images.css" />
+</head>
+
+<body>
+	<div class="threetilemenu_container">
+		<div class="threetilemenu_links">
+			<!-- if link text is > 1 line, add style="padding-top: 75px" (2 lines) or style="padding-top: 50px" (3 lines) etc. to inline css for link -->
+			<!-- maximum 5 lines of text on link -->
+			<a class="threetilemenu_link_left01" style="padding-top: 75px" href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine<br>Configuration</a>
+			<a class="threetilemenu_link_centre01" href="/Services/FuelData/FuelData_EnterMenu">Fuel Data</a>
+			<a class="threetilemenu_link_right01" href="/Services/Placeholder">Placeholder</a>
+			<a class="threetilemenu_link_left02" href="/Services/Placeholder">Placeholder</a>
+			<a class="threetilemenu_link_centre02" href="/Services/Placeholder">Placeholder</a>
+			<a class="threetilemenu_link_right02" href="/Services/Placeholder">Placeholder</a>
+		</div>
+		<div class="threetilemenu_images">
+			<div class="threetilemenu_image_left01" id="admin"></div>
+			<div class="threetilemenu_image_centre01" id="admin"></div>
+			<div class="threetilemenu_image_right01" id="admin"></div>
+			<div class="threetilemenu_image_left02" id="admin"></div>
+			<div class="threetilemenu_image_centre02" id="admin"></div>
+			<div class="threetilemenu_image_right02" id="admin"></div>
+		</div>
+	</div>
+</body>

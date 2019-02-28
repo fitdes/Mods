@@ -1,0 +1,27 @@
+﻿@page
+@model MODS.Pages.InformationModel
+@{
+	//page containing site info
+
+	ViewData["Title"] = "Site Information";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Information");
+	ViewData["Page"] = "/Information";
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/pages/info_page.css" />
+</head>
+
+<body>
+	<div class="info_header">Site Information:</div>
+	<div class="info_text">
+		<br />MAHLE Online Database System (MODS)<br />
+		Version 0.1 (Pre-Release/Late 2018)<br /><br />
+		Web Designer: Ben Brook (don't @@ me)<br /><br />
+		<a href="/Sitemap">Sitemap</a><br />
+		<a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a>
+	</div>
+</body>

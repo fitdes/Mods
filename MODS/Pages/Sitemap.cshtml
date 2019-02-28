@@ -1,0 +1,42 @@
+﻿@page
+@model MODS.Pages.SitemapModel
+@{
+	ViewData["Title"] = "Sitemap";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Sitemap");
+	ViewData["Page"] = "/Sitemap";
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/pages/sitemap_page.css" />
+</head>
+
+<body>
+	<div class="sitemap_header">Sitemap:</div>
+	<div class="sitemap_container">
+		<ul class="sitemap_list1">
+			<li>
+				<a href="/Index">Login</a><br />
+				<ul class="sitemap_list2">
+					<li>
+						<a href="@ViewData["HomePage"]">Home Page</a><br />
+						<ul class="sitemap_list3">
+							<li>
+								Services<br />
+										<ul class="sitemap_list4">
+											<li><a href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine Configuration</a></li>
+											<!-- add other services as they come online, make sure to list access -->
+										</ul>
+							</li>
+						</ul>
+					</li>
+					<li><a href="/Information">Information</a></li>
+					<li><a href="/Sitemap">Sitemap</a></li>
+				</ul>
+			</li>
+			<li><a href="/LoginLogout/CustomLogin">Login as Different User</a></li>
+		</ul>
+	</div>
+</body>

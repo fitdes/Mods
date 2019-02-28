@@ -1,0 +1,46 @@
+﻿<!-- layout partial page for login/logout/access denied/password reset pages, and notifications/messages -->
+<!-- pages using this layout do not feature redirect system - can be accessed by any user even if not logged in -->
+
+<!DOCTYPE html>
+
+<html lang="en-gb">
+
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>MODS: @ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/layouts/loginlogout_layout.css" />
+    @*<link rel="stylesheet" href="~/css/layouts/general_layout.css" />*@
+    <link rel="stylesheet" href="~/css/validationmessages.css" type="text/css" />
+
+    <script src="~/lib/jquery/dist/jquery.min.js" type="text/javascript"></script>
+
+</head>
+
+<body>
+
+    <div class="loginlogout_header">
+        <div class="mpt_logo">
+            <img id="mpt_logo_image" src="~/images/mpt_logo.png" alt="mpt_logo" />
+        </div>
+        MODS: MAHLE Online Database System v0.1
+    </div>
+
+    <div class="loginlogout_body_content">
+        @RenderBody()
+    </div>
+
+    <div class="loginlogout_footer">
+        <span id="systemdate"></span>
+        <span id="page_id">@ViewData["Title"]</span>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+
+</html>

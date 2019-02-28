@@ -1,0 +1,48 @@
+﻿@page
+@model MODS.Pages.Services.EngineComponents.NewBoostModel
+@{
+	//form allowing users to enter new boost unit data
+
+	ViewData["Title"] = "New Boost Unit Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	//redirect to previous menu on login
+	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
+
+	int[] accesslevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/forms/newboost/newboost.css" />
+</head>
+
+<body>
+	<div class="newturbo_heading">Create New Boost Unit</div><br />
+	<div class="newturbo_container">
+		<form method="post" autocomplete="off">
+			<div class="newturbo_text">Boost Unit Type <span style="color: red">*</span>:</div>
+			<select class="input" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("boosttype"))</select>
+			<span asp-validation-for="Turbo_Data.BoostingType"></span>
+			<div class="newturbo_text">Manufacturer<span style="color: red">*</span>:</div>
+			<select class="input" asp-for="Turbo_Data.Manufacturer">@Html.Raw(Model.TurboDropDown("manufacturer"))</select>
+			<span asp-validation-for="Turbo_Data.Manufacturer"></span>
+			<div class="newturbo_text">Manufacturer Part Number:</div>
+			<input class="input" asp-for="Turbo_Data.ManufacturerPn" value="" type="text" />
+			<span asp-validation-for="Turbo_Data.ManufacturerPn"></span>
+			<div class="newturbo_text">Customer Part Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Turbo_Data.CustomerPn" value="" type="text" /><br />
+			<span asp-validation-for="Turbo_Data.CustomerPn"></span>
+			<div class="newturbo_text">Serial Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Turbo_Data.SerialNo" value="" type="text" /><br />
+			<span asp-validation-for="Turbo_Data.SerialNo"></span>
+			<div class="newturbo_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+			<button type="submit" asp-page-handler="Submit">Submit</button>
+		</form>
+	</div>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>

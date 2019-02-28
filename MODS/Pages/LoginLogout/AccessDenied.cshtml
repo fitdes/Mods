@@ -1,0 +1,43 @@
+﻿@page
+@model MODS.Pages.LoginLogout.AccessDeniedModel
+@{
+	//user gets redirected here if redirect system determines they can't access a page --> wrong access level or not logged in
+	//redirects are handled by separate js function and c# class (see "Tools" folder)
+
+    Layout = "_LayoutLoginLogout";
+	ViewData["Title"] = "Access Denied";
+
+	(string reason, int reasoncode) = Model.GetReason();
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/pages/accessdenied_page.css" />
+</head>
+
+<body>
+	<div class="accessdenied_text">
+		You don't have access to this page for the following reason:
+	</div>
+	<div class="accessdenied_data" style="color: red; text-align: center">
+		@Html.Raw(reason)
+	</div>
+	@{
+		if (reasoncode == 1) //if user isn't logged in, show link to login page
+		{
+			<form method="post">
+				<button id="accessdenied_button" type="submit">Login</button>
+			</form>
+		}
+		else if (reasoncode == 2) //if user has insufficient access, link them back to where they came from
+		{
+			<form method="post">
+				<button id="accessdenied_button" type="submit">Login Page</button>
+			</form>
+			<form asp-page-handler="Return" method="post">
+				<button id="accessdenied_button" type="submit">Main Menu</button>
+			</form>
+		}
+	}
+	<!-- ah ah ah, you didn't say the magic word -->
+	<img id="dennis" src="~/images/dennis.gif" />
+</body>

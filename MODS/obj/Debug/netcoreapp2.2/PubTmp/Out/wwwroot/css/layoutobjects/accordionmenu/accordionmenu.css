@@ -1,0 +1,86 @@
+﻿.accordion_button {
+	position: relative;
+	width: 100%;
+	height: 50px;
+	background-color: rgb(30, 42, 99);
+	transition: background-color 0.1s ease-in;
+	border-radius: 4px;
+	padding-left: 10px;
+	padding-right: 10px;
+	color: white;
+	text-align: left;
+	font-size: 20px;
+	line-height: 50px;
+	cursor: pointer;
+	border: none;
+	outline: none;
+}
+.accordion_button:hover, .accordion_button_active {
+	background-color: grey;
+	transition: background-color 0.1s ease-in;
+}
+.accordion_button_active {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.accordion_button:after {
+	content: "\002B";
+	font-size: 20px;
+	color: white;
+	outline: none;
+	border: 0;
+	float: right;
+}
+.accordion_button_active:after {
+	content: "\2212";
+}
+
+.accordion_panel {
+	width: 100%;
+	max-height: 0;
+	transition: max-height 0.4s ease-out, padding 0.4s ease-out, border 0.4s ease-out;
+	box-sizing: border-box;
+	margin: auto;
+	padding-left: 10px;
+	padding-right: 10px;
+	border: 2px solid transparent;
+	border-top: 0;
+	overflow: hidden;
+	content: none;
+}
+.accordion_panel_active {
+	width: 100%;
+	padding: 10px;
+	border: 2px solid grey;
+	border-top: 0;
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+}
+
+/* can change positions of form elements (set as absolute, then do individual positions) */
+.accordion_dc_left {
+	width: 50%;
+	float: left;
+}
+.accordion_dc_right {
+	width: 50%;
+	margin-left: 50%;
+}
+.accordion_dc_fullwidth {
+	width: 100%;
+}
+.accordion_dc_left, .accordion_dc_right, .accordion_dc_fullwidth {
+	overflow: hidden;
+}
+
+.accordion_single {
+	margin-bottom: 10px;
+}
+.accordion_text {
+	color: grey;
+}
+.accordion_heading {
+	color: red;
+	font-size: 20px;
+}

@@ -1,0 +1,20 @@
+﻿@page
+@model MODS.Pages.Menus.Calib_MainMenuModel
+@{
+	ViewData["Title"] = "Main Menu (Calibration)";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Menus/Calib_MainMenu");
+
+	int[] accesslevels = { 4 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+}
+
+<head>
+
+</head>
+
+<body>
+
+</body>

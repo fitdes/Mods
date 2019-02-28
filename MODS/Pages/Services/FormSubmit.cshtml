@@ -1,0 +1,54 @@
+﻿@page
+@model MODS.Pages.FormSubmitModel
+@{
+	Layout = "_LayoutLoginlogout";
+	ViewData["Title"] = "Submission Successful";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/zzz_TEST/zzz_TEST_EnterMenu");
+	ViewData["Page"] = "/Services/zzz_TEST/zzz_TEST_EnterMenu";
+
+	(string service, string name, string heading, string title, string menu) = Model.SubmitData();
+
+	//no redirect on this page --> to avoid having someone start a form, leave to go and get some info to fill it in...
+	//...come back to submit and get redirected and lose all their data
+
+	//new component forms --> no redirect buttons, instructions to close + return to form instead
+	bool newcomponent = Convert.ToBoolean(HttpContext.Session.GetBoolean("submit_newcomponent"));
+	HttpContext.Session.Remove("submit_newcomponent");
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/pages/formsubmit.css" />
+</head>
+
+<body>
+	<div class="formsubmit_container">
+		<div class="formsubmit_datacontainer">
+			<div class="formsubmit_headertext">Form Submitted Successfully!</div>
+		</div>
+		<div class="formsubmit_datacontainer">
+			<div class="formsubmit_text">Form Type:</div><div class="formsubmit_data">@name</div>
+		</div>
+		<div class="formsubmit_datacontainer">
+			<div class="formsubmit_text">@heading</div>
+			<div class="formsubmit_data">@title</div>
+		</div>
+		<div class="formsubmit_buttons">
+			@{
+				if (newcomponent)
+				{
+					<div class="formsubmit_text"><span style="color: red">New Component Data Submitted!</span><br />
+						Close this tab/window and return to parent form.<br />
+						New component will be selectable using dropdown boxes.</div>
+				}
+				else
+				{
+					<a class="formsubmit_servicemenu" href="@menu">@service Main Menu</a>
+					<a class="formsubmit_mainmenu" href="@ViewData["HomePage"]">MODS Main Menu</a>
+				}
+			}
+		</div>
+		</div>
+</body>

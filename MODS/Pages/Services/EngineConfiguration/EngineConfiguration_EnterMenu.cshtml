@@ -1,0 +1,180 @@
+﻿@page
+@model MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel
+@{
+	//menu for creating new forms and updating previously created (but not submitted) forms
+
+	ViewData["Title"] = "Engine Configuration (Data Entry Menu)";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
+
+	int[] accesslevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("accesslevels", accesslevels);
+
+	//for table filtering --> filter is applied, filter form submitted, page reloads, run this code on reload
+	//instantiate lists of filters filters
+	List<Filter> updatefilters = new List<Filter>();
+	List<Filter> editfilters = new List<Filter>();
+	//get boolean values from session storage --> determine whether a filter (or filter reset) has been applied by user
+	bool updatefilter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_updatefilter"));
+	bool editfilter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_editfilter"));
+	bool updatereset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_updatefilter_reset"));
+	bool editreset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_editfilter_reset"));
+	//if a filter has been applied
+	if (updatefilter == true)
+	{
+		//fill string arrays with applied filters using pagemodel function --> function uses model binding to determine what filter to apply
+		//string arrays passed to table building function further down the page
+		(updatefilters) = Model.EntermenuFilter("Update");
+	}
+	else
+	{
+		//otherwise filter string is just the same as last time, as stored in session at end of filter function (can be empty)
+		updatefilters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_entermenu_updatefilters");
+	}
+	if (editfilter == true)
+	{
+		(editfilters) = Model.EntermenuFilter("Edit");
+	}
+	else
+	{
+		editfilters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_entermenu_editfilters");
+	}
+	//remove booleans to make sure they don't interfere next time
+	HttpContext.Session.Remove("engineconfig_entermenu_updatefilter");
+	HttpContext.Session.Remove("engineconfig_entermenu_editfilter");
+	HttpContext.Session.Remove("engineconfig_entermenu_updatefilter_reset");
+	HttpContext.Session.Remove("engineconfig_entermenu_editfilter_reset");
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/forms/entermenu.css" />
+
+	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
+	<script src="~/js/forms/enter_viewmenu/entermenu.js" type="text/javascript"></script>
+	<script src="~/js/forms/enter_viewmenu/tables.js" type="text/javascript"></script>
+
+	<!-- stylesheets for accordion menus -->
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/filtersort.css" />
+	<script src="~/js/accordionmenu.js" type="text/javascript"></script>
+</head>
+
+<body>
+	<div class="entermenu_container">
+		<div class="entermenu_create">
+			<div class="entermenu_text">Create New Configuration:</div>
+			<form method="post">
+				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create</button>
+			</form>
+		</div>
+	</div>
+	<hr />
+	<div class="entermenu_container" id="update">
+		<div class="entermenu_text">Update Existing Configuration:<br />(e.g. If engine components have changed)</div>
+		<button class="entermenu_updatebutton" onclick="showUpdate()">Update</button>
+		<!-- hide div by default, show from page load if user has applied a filter/just reset filters -->
+		<div id="entermenu_update" style="@(updatefilter||updatereset ? "display:block" : "display:none")">
+			<div class="entermenu_text">Choose Engine to Update:</div>
+			<!-- table filtering (accordion menu) -->
+			<form method="post">
+				<div class="accordion_single">
+					<button class="accordion_button" type="button" onclick="accordionmenu(0)">Filter Data</button>
+					<div class="accordion_panel">
+						<div class="accordion_datacontainer">
+							<div class="filter_variable_container">
+								<div class="filter_titles">Filter By:</div>
+								<label><input class="filter_radio" onclick="filterInput_hideall('entermenu_updatefilter_value_container')" asp-for="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engDesc" />Description</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="projectCode" />Project</label><br />
+								<span asp-validation-for="Update_Filter.Type"></span>
+							</div>
+							<div id="entermenu_updatefilter_value_container" style="display: none">
+								<div class="filter_titles">Value:</div>
+								<select id="entermenu_updatefilter_value_select" style="display: none" asp-for="Update_Filter.DropDownValue"></select>
+								<span asp-validation-for="Update_Filter.DropDownValue"></span>
+							</div>
+							<div class="filter_current_container">
+								<div class="filter_titles">Current Filters:</div>
+								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineconfig_entermenu_updatefilterdisplay")))
+								{
+									<span>None</span>
+								}
+								else
+								{
+									<span>@Html.Raw(HttpContext.Session.GetString("engineconfig_entermenu_updatefilterdisplay"))</span>
+								}
+							</div>
+							<div class="filter_button_container">
+								<button class="filter_enterbutton" type="submit" asp-page-handler="UpdateFilter">Filter</button>
+								<button class="filter_resetbutton" type="submit" asp-page-handler="UpdateFilterReset">Reset</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</form>
+			<div class="entermenu_tablecontainer">
+				<!-- display table string generated by server-side function as interpreted html -->
+				<!-- buttons/links to redirect to form contained within table -->
+				<table id="entermenu_updatetable">@Html.Raw(Model.EntermenuGenerateTable("Update", updatefilters))</table>
+			</div>
+		</div>
+	</div>
+	<hr />
+	<div class="entermenu_container">
+		<div class="entermenu_text" id="edit">Correct Errors in Existing Configuration:</div>
+		<button class="entermenu_editbutton" onclick="showEdit()">Correct Errors</button>
+		<div id="entermenu_edit" style="@(editfilter||editreset ? "display:block" : "display:none")">
+			<div class="entermenu_text">Choose Configuration to Edit:</div>
+			<form method="post">
+				<div class="accordion_single">
+					<button class="accordion_button" type="button" onclick="accordionmenu(1)">Filter Data</button>
+					<div class="accordion_panel">
+						<div class="accordion_datacontainer">
+							<div class="filter_variable_container">
+								<div class="filter_titles">Filter By:</div>
+								<label><input class="filter_radio" onclick="filterInput_hideall('entermenu_editfilter_value_container')" asp-for="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engDesc" />Description</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="projectCode" />Project</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="locationType" />Location</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="lastName" />Author</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(7, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
+								<span asp-validation-for="Edit_Filter.Type"></span>
+							</div>
+							<div id="entermenu_editfilter_value_container" style="display: none">
+								<div class="filter_titles">Value:</div>
+								<select id="entermenu_editfilter_value_select" style="display: none" asp-for="Edit_Filter.DropDownValue"></select>
+								<span asp-validation-for="Edit_Filter.DropDownValue"></span>
+							</div>
+							<div class="filter_current_container">
+								<div class="filter_titles">Current Filters:</div>
+								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineconfig_entermenu_editfilterdisplay")))
+								{
+									<span>None</span>
+								}
+								else
+								{
+									<span>@Html.Raw(HttpContext.Session.GetString("engineconfig_entermenu_editfilterdisplay"))</span>
+								}
+							</div>
+							<div class="filter_button_container">
+								<button class="filter_enterbutton" type="submit" asp-page-handler="EditFilter">Filter</button>
+								<button class="filter_resetbutton" type="submit" asp-page-handler="EditFilterReset">Reset</button>
+							</div>
+						</div>
+					</div>
+				</div>
+			</form>
+			<div class="entermenu_tablecontainer">
+				<table id="entermenu_edittable">@Html.Raw(Model.EntermenuGenerateTable("Edit", editfilters))</table>
+			</div>
+			<div class="entermenu_text">Use Arrow Keys to Scroll Left/Right:</div>
+		</div>
+	</div>
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>

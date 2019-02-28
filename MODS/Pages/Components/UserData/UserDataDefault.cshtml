@@ -1,0 +1,44 @@
+﻿@model (string username, string name, string accesslevel_string, bool loggedin)
+@{ 
+	//view component used to display user data on every page
+	//included in _Layout
+
+	//view component is a small piece of html with a single associated server-side function used to display data etc.
+	//server-side function runs when view component loads, data passed from server to client in @@model directive (first line)
+
+	//why isn't it just part of the layout itself? --> layout (partial) pages can't have server-side functions (so can't access session storage to get
+	//user data), but view components can, so use a vc instead
+
+	string level = null;
+	switch (Model.accesslevel_string)
+	{
+		case "Tech":
+			level = "Technician";
+			break;
+		case "Eng":
+			level = "Engineer";
+			break;
+		case "Cell":
+			level = "TestCell";
+			break;
+		case "Calib":
+			level = "Calibration";
+			break;
+		case "Admin":
+			level = "Administrator";
+			break;
+	}
+}
+
+@{ 
+	if (!Model.loggedin == true)
+	{
+		<div id="userdatapanel_notloggedin">Not Logged In!</div>
+		<a id="userdatapanel_login" href="/Index">Login</a>
+		}
+	else
+	{
+		<div id="userdatapanel_name">@Model.username/@Model.name</div>
+		<div id="userdatapanel_access">@level</div>
+	}
+}

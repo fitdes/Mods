@@ -1,0 +1,27 @@
+﻿@page
+@model MODS.Pages.Services.FuelData.FuelData_ViewMenuModel
+@using MODS.Services;
+@{
+    //page for viewing imported fuel data 
+    ViewData["Title"] = "Fuel Data Viewer";
+
+    string Supplier = "Concawe";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="stylesheet" href="~/css/forms/viewmenu.css" />
+    <meta name="viewport" content="width=device-width" />
+    <title>FuelData_ViewMenu</title>
+</head>
+<body>
+    <div class="viewmenu_tablecontainer" style="overflow-x:auto;">
+        <table id="fueldata" style="width:90%">
+            @Html.Raw(Model.ScanPdf(Supplier))
+        </table>
+        <form method="post"></form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿@page
+@model MODS.Pages.LoginLogout.Password.ResetModel
+@{
+	//user enters email address, password reset email containing unique reset link is sent to them
+
+	Layout = "_LayoutLoginLogout";
+	ViewData["Title"] = "Reset Password";
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/pages/resetpw_page.css" />
+</head>
+
+<body>
+	<div class="reset_container">
+		<form class="reset_form" method="post" autocomplete="off">
+			<div class="reset_datacontainer">
+				<div class="reset_text">Enter Email Address Associated with MODS Account:</div>
+				<input class="reset_email" asp-for="Email" />
+				<span asp-validation-for="Email"></span>
+			</div>
+			<div class="reset_error">@ViewData["Error"]</div>
+			@{
+				if (!Convert.ToBoolean(ViewData["ButtonHide"]) == true)	//if button has not been pressed yet
+				{
+					<button class="reset_button" type="submit">Submit</button>
+				}
+				else //if button has been pressed, replace with message to avoid user pressing it more than once
+				{
+					<div class="reset_emailsent">@Html.Raw(ViewData["EmailSent"])</div>
+				}
+			}
+		</form>
+	</div>
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>
+

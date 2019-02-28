@@ -1,0 +1,11 @@
+﻿@model int[]
+@{ 
+	//view component --> redirect user if they don't have access to the page or if they aren't logged in
+
+	Redirect rdr = new Redirect();
+	int redirecttoken = rdr.LoginAccessRedirect(Model);
+	if (redirecttoken != 0) //use javascript redirect because c# redirect object doesn't seem to work
+	{
+		<script type="text/javascript">window.location.replace("/LoginLogout/AccessDenied");</script>
+	}
+}
