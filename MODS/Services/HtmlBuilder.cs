@@ -52,6 +52,7 @@ namespace MODS.Services
             //comment
             //comment 2
             //comment 3
+            //toms comment
             //starting string
 
             html += headerOpen;
