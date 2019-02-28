@@ -8,6 +8,11 @@ namespace MODS.Services
 {
     public class HtmlBuilder
     {
+        #region table ID
+        private static readonly string tableOpen = "<table id=\"fueldata\" style=\"width:90%\">";
+        private static readonly string tableClose = "</table>";
+        #endregion
+
         #region table header html
         private static readonly string headerOpen = "<thead><tr>";
         private static readonly string colOpen = "<th>";
@@ -27,23 +32,23 @@ namespace MODS.Services
         private static readonly string input2IdName = "\" name=\"";
         private static readonly string input3NameValue = "\" value=\"";
         private static readonly string input4Close = "\">";
-
         #endregion
 
         #region table body strings
-        private static readonly string bodyOpen = "<table id=\"fueldata\" style=\"width:90%\"><tbody>";
-        //private static readonly string bodyOpen = "<tbody>";
-        private static readonly string bodyClose = "</tbody></table>";
-        //private static readonly string bodyClose = "</tbody>";
-        // hmmm
+        //private static readonly string bodyOpen = "<table id=\"fueldata\" style=\"width:90%\"><tbody>";
+        private static readonly string bodyOpen = "<tbody>";
+        //private static readonly string bodyClose = "</tbody></table>";
+        private static readonly string bodyClose = "</tbody>";
         #endregion
 
         public string Table(List<string> columns, List<PdfDataTags.FuelData> fuel_certificate)
         {
             string html = string.Empty;
+            //build html string
+            html += tableOpen;
             html = TableColumns(html, columns);
             html = TableContent(html, fuel_certificate);
-
+            html += tableClose;
             return html;
         }
 
