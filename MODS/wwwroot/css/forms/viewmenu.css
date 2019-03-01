@@ -116,3 +116,8 @@ tr:hover {
         color: red;
         transition: color ease-out 0.1s;
     }
+
+    /* pdf container */
+.pdf_container{
+    padding: 30px;
+}
