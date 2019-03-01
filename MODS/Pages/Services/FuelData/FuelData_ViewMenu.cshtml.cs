@@ -28,14 +28,9 @@ namespace MODS.Pages.Services.FuelData
             {
                 fuel_certificate = HttpContext.Session.GetObject<List<PdfDataTags.FuelData>>(httpObjects.fuelCert);
 
-                List<string> columns = new List<string> { "Field", "Value", "Comments" };
+                List<string> columns = new List<string> { "Field", "Value", "Comments", "Source file" };
 
                 html = htmlBuilder.Table(columns, fuel_certificate);
-
-                //html = htmlBuilder.TableColumns(html, columns);
-
-                //html = htmlBuilder.TableContent(html, fuel_certificate);
-
             }
             return html;
         }
