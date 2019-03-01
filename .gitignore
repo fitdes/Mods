@@ -6,6 +6,8 @@
 *.user
 *.userosscache
 *.sln.docstates
+*.pdb
+*.dll
 .vs/
 
 # User-specific files (MonoDevelop/Xamarin Studio)
