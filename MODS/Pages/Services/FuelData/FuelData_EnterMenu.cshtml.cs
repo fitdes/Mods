@@ -26,5 +26,11 @@ namespace MODS.Pages.Services.FuelData
 
             return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
         }
+        public IActionResult OnPostTest()
+        {
+            return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
+        }
+
+
     }
 }
