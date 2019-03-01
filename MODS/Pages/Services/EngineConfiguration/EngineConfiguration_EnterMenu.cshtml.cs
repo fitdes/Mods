@@ -326,8 +326,8 @@ namespace MODS.Pages.Services.EngineConfiguration
         public IActionResult OnPostUpdateFilterReset()
         {
             HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter_reset", true);
-            Session ss = new Session();
-            ss.ClearTable("engineconfig_updatefilter");
+            ClearSession ss = new ClearSession();
+            ss.Table("engineconfig_updatefilter");
             return Page();
         }
         public IActionResult OnPostEditFilter()
@@ -338,8 +338,8 @@ namespace MODS.Pages.Services.EngineConfiguration
         public IActionResult OnPostEditFilterReset()
         {
             HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter_reset", true);
-            Session ss = new Session();
-            ss.ClearTable("engineconfig_editfilter");
+            ClearSession ss = new ClearSession();
+            ss.Table("engineconfig_editfilter");
             return Page();
         }
     }
