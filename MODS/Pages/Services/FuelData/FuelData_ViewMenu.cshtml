@@ -22,20 +22,39 @@
 <body>
     @*<div class="viewmenu_tablecontainer" style="overflow-x:auto;">*@
     <div class="viewmenu_tablecontainer">
-        @Html.Raw(Model.ScanPdf(Supplier))
         <form method="post"></form>
+        @Html.Raw(Model.ScanPdf(Supplier))
     </div>
     <div class="pdf_container">
         @*<embed src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" type="application/pdf" width="100%" height="600px" />*@
         @*<object width="400" height="500" type="application/pdf" data="~/Services/FuelData/testpdf.pdf">
             <p>Can't load PDF.</p>
         </object>*@
-        <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
-            <iframe src="<%=Url.Content("../testpdf.pdf")%>" width="100%" height="500" frameborder="0">
+
+
+        @*<iframe src=@File(Model.GetPdf(),"application/pdf") width="100%" height="700px">*@
+        @*<iframe src="@Url.Action(Model.GetPdf())" alt="Person Image" >*@
+
+        @* https://stackoverflow.com/questions/19654577/html-embedded-pdf-iframe*@
+        <object title="Pdf Preview" data="data:pdf;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf" width="100%" height="700px">
+            @*<embed src="data:pdf;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf" />*@
             
-            @*<iframe src="file.html"></iframe>*@
-            
-        </asp:Content>
+        </object>
+
+
+        @*<iframe src=" data:jpg;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf"/>*@
+
+
+
+        @*<iframe src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" width="100%" height="700px"></iframe>*@
+        @*<iframe src="~/images/testpdf.pdf" width="100%" height="700px"></iframe>*@
+        @*<iframe src=pdfLocation width="100%" height="700px"></iframe>*@
+        @*<iframe src=@TempData["SourcePdf"] width="100%" height="700px"></iframe>*@
+        @*    <h1>@TempData["SourcePdf"]</h1>*@
+
+        @*<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+            <iframe src="<%=Url.Content(" ../testpdf.pdf")%>" width="100%" height="500" frameborder="0">
+        </asp:Content>*@
     </div>
 
 </body>

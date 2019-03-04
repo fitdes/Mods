@@ -42,7 +42,7 @@ namespace MODS.Services
         private static readonly string _bodyClose = "</tbody>";
         #endregion
 
-        public string Table(List<string> columns, List<PdfDataTags.FuelData> fuel_certificate)
+        public string Table(List<string> columns, PdfDataTags.FuelandSource fuel_certificate)
         {
             string html = string.Empty;
             //build html string
@@ -65,11 +65,12 @@ namespace MODS.Services
             return html += _headerClose;
         }
 
-        private string TableContent(string html, List<PdfDataTags.FuelData> fuel_certificate)
+        //private string TableContent(string html, List<PdfDataTags.FuelData> fuel_certificate)
+        private string TableContent(string html, PdfDataTags.FuelandSource fuel_certificate)
         {
             html += _bodyOpen;
 
-            foreach (PdfDataTags.FuelData field in fuel_certificate)
+            foreach (PdfDataTags.FuelData field in fuel_certificate.FuelData)
             {
                 html += _rowOpen;
                 

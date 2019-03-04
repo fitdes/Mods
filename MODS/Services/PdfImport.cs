@@ -65,7 +65,6 @@ namespace MODS.Services
             }
 
             //NEW structure to hold fuel and source file
-            
             byte[] pdfBytes = System.IO.File.ReadAllBytes(fileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
             PdfDataTags.FuelandSource fuelandSource = new PdfDataTags.FuelandSource(fuelData, pdfBytes);
 
