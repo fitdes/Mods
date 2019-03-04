@@ -152,3 +152,4 @@ C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\M
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.dll
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.pdb
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.csproj.CopyComplete
+C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\Testing.g.cshtml.cs

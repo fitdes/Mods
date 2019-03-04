@@ -37,7 +37,8 @@ namespace MODS.Services
 
     public static class FuelCertificateImport
     {
-        public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
+        //public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
+        public static PdfDataTags.FuelandSource ImportPdf(string fileName)
         {
             //example filename - should be driven by form
             fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
@@ -63,9 +64,15 @@ namespace MODS.Services
 
             }
 
+            //NEW structure to hold fuel and source file
+            
+            byte[] pdfBytes = System.IO.File.ReadAllBytes(fileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
+            PdfDataTags.FuelandSource fuelandSource = new PdfDataTags.FuelandSource(fuelData, pdfBytes);
+
             int isfdf = 314;
 
-            return fuelData;
+            //return fuelData;
+            return fuelandSource;
         }
 
         public static IEnumerable<string> ExtractAllText(this CObject cObject)
@@ -107,51 +114,51 @@ namespace MODS.Services
             */
         }
 
-        public static PdfDataTags.FuelData ExtractString(string s, PdfDataTags.BookEnd bookEnd)
-        {
-            //consant for N/A limit
-            double nullDub = -999.999;
-            string comment = string.Empty;
-            string line = string.Empty;
-            //find and extract line
-            int startIndex = s.IndexOf(bookEnd.StrStart);
-            int endIndex = s.IndexOf(bookEnd.StrEnd);
-            if (startIndex > 0 && endIndex > 0)
-            {
-                line = s.Substring(startIndex, endIndex - startIndex);
-                //check existence of method, min and max
-                if (line.Contains(bookEnd.StrMiddle))
-                {
+        //public static PdfDataTags.FuelData ExtractString(string s, PdfDataTags.BookEnd bookEnd)
+        //{
+        //    //consant for N/A limit
+        //    double nullDub = -999.999;
+        //    string comment = string.Empty;
+        //    string line = string.Empty;
+        //    //find and extract line
+        //    int startIndex = s.IndexOf(bookEnd.StrStart);
+        //    int endIndex = s.IndexOf(bookEnd.StrEnd);
+        //    if (startIndex > 0 && endIndex > 0)
+        //    {
+        //        line = s.Substring(startIndex, endIndex - startIndex);
+        //        //check existence of method, min and max
+        //        if (line.Contains(bookEnd.StrMiddle))
+        //        {
 
-                }
-                else
-                {
-                    comment += "-Analysis method mismatch between fuel data and record";
-                }
-                if (bookEnd.LimMin > nullDub && line.Contains(Convert.ToString(bookEnd.LimMin)))
-                {
+        //        }
+        //        else
+        //        {
+        //            comment += "-Analysis method mismatch between fuel data and record";
+        //        }
+        //        if (bookEnd.LimMin > nullDub && line.Contains(Convert.ToString(bookEnd.LimMin)))
+        //        {
 
-                }
-                else
-                {
-                    comment += "-Lower limit mismatch between fuel data and record";
-                }
-                if (bookEnd.LimMax > nullDub && line.Contains(Convert.ToString(bookEnd.LimMax)))
-                {
-                    //no comment
-                }
-                else
-                {
-                    comment += "-Upper limit mismatch between fuel data and record";
-                }
+        //        }
+        //        else
+        //        {
+        //            comment += "-Lower limit mismatch between fuel data and record";
+        //        }
+        //        if (bookEnd.LimMax > nullDub && line.Contains(Convert.ToString(bookEnd.LimMax)))
+        //        {
+        //            //no comment
+        //        }
+        //        else
+        //        {
+        //            comment += "-Upper limit mismatch between fuel data and record";
+        //        }
 
-                line = dataCharacters(line, bookEnd);
-            }
+        //        line = dataCharacters(line, bookEnd);
+        //    }
 
-            PdfDataTags.FuelData fuelData = new PdfDataTags.FuelData(bookEnd.Field, line, comment);
+        //    PdfDataTags.FuelData fuelData = new PdfDataTags.FuelData(bookEnd.Field, line, comment);
 
-            return fuelData;
-        }
+        //    return fuelData;
+        //}
 
         public static string dataCharacters(string s, PdfDataTags.BookEnd bookEnd)
         {

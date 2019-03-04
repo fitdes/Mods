@@ -47,6 +47,18 @@ namespace MODS.Services
             }
         }
 
+        public class FuelandSource
+        {
+            //holds fuel datas and source pdf as byte array
+            public List<FuelData> FuelData { get; set; }
+            public byte[] SourceFile { get; set; }
+            public FuelandSource(List<FuelData> fuelData, byte[] sourceFile)
+            {
+                FuelData = fuelData;
+                SourceFile = sourceFile;
+            }
+        }
+
         public class FuelData
         {
             public string Field { get; set; }
