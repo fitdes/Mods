@@ -276,8 +276,8 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostFilterReset()
         {
-            Session ss = new Session();
-            ss.ClearTable("engineconfig_viewfilter");
+            ClearSession ss = new ClearSession();
+            ss.Table("engineconfig_viewfilter");
             return Page();
         }
         public IActionResult OnPostSort()
@@ -287,8 +287,8 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostSortReset()
         {
-            Session ss = new Session();
-            ss.ClearTable("engineconfig_viewsort");
+            ClearSession ss = new ClearSession();
+            ss.Table("engineconfig_viewsort");
             return Page();
         }
     }
