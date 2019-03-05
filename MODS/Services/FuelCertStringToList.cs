@@ -14,7 +14,7 @@ namespace MODS.Services
         private static readonly string noWarning = "Success";
         #endregion
 
-        public static PdfDataTags.FuelData ExtractString(string s, PdfDataTags.BookEnd bookEnd)
+        public static PdfDataTags.TableRow ExtractString(string s, PdfDataTags.BookEnd bookEnd)
         {
             //consant for N/A limit
             double nullEntry = -999.999;
@@ -49,9 +49,9 @@ namespace MODS.Services
                 comment += noWarning;
             }
 
-            PdfDataTags.FuelData fuelData = new PdfDataTags.FuelData(bookEnd.Field, line, comment);
+            return new PdfDataTags.TableRow(bookEnd.Column, line, comment);
 
-            return fuelData;
+            //return row;
         }
 
         private static string DataCharacters(string s, PdfDataTags.BookEnd bookEnd)

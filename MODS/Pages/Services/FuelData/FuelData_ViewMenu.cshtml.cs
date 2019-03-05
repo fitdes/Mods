@@ -38,19 +38,11 @@ namespace MODS.Pages.Services.FuelData
 
             if (Supplier == "Concawe")
             {
-                PdfDataTags.FuelandSource fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.FuelandSource>(httpObjects.fuelCert);
+                PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc>(httpObjects.fuelCert);
 
                 this._cache.Set(_pdfKey, fuel_certificate.SourceFile, new MemoryCacheEntryOptions());
 
                 List<string> columns = new List<string> { "Field", "Value", "Comments" }; //, "Source file" };
-
-                //using (ICacheEntry cacheEntry = _cache.CreateEntry(_pdfKey))
-                //{
-                //    cacheEntry.Value = fuel_certificate.SourceFile;
-                //    //fuel_certificate.SourceFile
-                //}
-
-                //SourcePdf = fuel_certificate.SourceFile;
 
                 html = htmlBuilder.Table(columns, fuel_certificate);
             }

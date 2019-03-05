@@ -42,44 +42,79 @@ namespace MODS.Services
         private static readonly string _bodyClose = "</tbody>";
         #endregion
 
-        public string Table(List<string> columns, PdfDataTags.FuelandSource fuel_certificate)
+        public string Table(List<string> columns, PdfDataTags.DataandSourceDoc fuel_certificate = null,
+            PdfDataTags.TableData tableData = null)
         {
             string html = string.Empty;
+            int cols;
             //build html string
             html += _tableOpen;
-            html = TableColumns(html, columns);
-            html = TableContent(html, fuel_certificate);
+            (html, cols) = TableColumns(html, columns);
+            if (tableData == null && fuel_certificate != null)
+            {
+                //html = TableContent(html, fuel_certificate.TableData[0], cols, true);
+                html = TableContent(html, fuel_certificate.TableRow, cols, true);
+            }
+            else if (tableData != null && fuel_certificate == null)
+            {
+                html = TableContent(html, tableData, cols, false);
+            }
+
             html += _tableClose;
             return html;
         }
 
-        private string TableColumns(string html, List<string> columns)
+        private Tuple<string, int> TableColumns(string html, List<string> columns)
         {
+            //column counter
+            int cols = 0;
             //starting string
             html += _headerOpen;
             //generate columns
             foreach (string colName in columns)
             {
                 html += _colOpen + colName + _colClose;
+                cols++;
             }
-            return html += _headerClose;
+            //return (html += _headerClose, cols);
+            return Tuple.Create(html += _headerClose, cols);
         }
 
-        //private string TableContent(string html, List<PdfDataTags.FuelData> fuel_certificate)
-        private string TableContent(string html, PdfDataTags.FuelandSource fuel_certificate)
+        private string TableContent(string html, PdfDataTags.TableData tableData, int cols, bool isFuelCheck)
         {
             html += _bodyOpen;
 
-            foreach (PdfDataTags.FuelData field in fuel_certificate.FuelData)
+            //for (int i = 0; i < tableData.TableRows.Count; i++)
+            //{
+            //    PdfDataTags.TableRow row = tableData.TableRows[i];
+            //    foreach (List<string> table in row)
+            //    {
+
+            //    }
+            //}
+
+            //foreach (PdfDataTags.TableData field in tableData)
+            for (int i = 0; i < tableData.TableRows.Count; i++)
             {
+                PdfDataTags.TableRow row = tableData.TableRows[i];
+            //}
+            //foreach (PdfDataTags.TableRow row in tableData)
+            //{
                 html += _rowOpen;
-                
+
                 //col 1
-                html += _cellOpen + field.Field + _cellClose;
+                html += _cellOpen + row.Column + _cellClose;
                 //col 2
-                html += _cellOpen + _input1Open + field.Field + _input2IdName + field.Field + _input3NameValue + field.Data + _input4Close + _cellClose;
+                if (isFuelCheck)
+                {
+                    html += _cellOpen + _input1Open + row.Column + _input2IdName + row.Column + _input3NameValue + row.Data + _input4Close + _cellClose;
+                }
+                else
+                {
+                    html += _cellOpen + row.Data + _cellClose;
+                }
                 //col 3
-                html += _cellOpen + field.Comment + _cellClose;
+                html += _cellOpen + row.Comment + _cellClose;
                 //col 4
 
 
