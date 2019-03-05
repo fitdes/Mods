@@ -50,13 +50,13 @@
 							<select class="input" asp-for="Engine_Data.Project">@Html.Raw(Model.DropDownHTML("Project"))</select>
 							<span asp-validation-for="Engine_Data.Project"></span>
 							<div class="accordion_text">Engine Number<span style="color: red">*</span>:</div>
-							<input class="input" asp-for="Engine_Data.EngineNo" value="@ViewData["enginenumber"]" />
+							<input class="input" asp-for="Engine_Data.EngineNo" value="@HttpContext.Session.GetString("engineConfig_engineNumber")" />
 							<span asp-validation-for="Engine_Data.EngineNo"></span>
 							<div class="accordion_text">Description<span style="color: red">*</span>:</div>
-							<input class="input" asp-for="Engine_Data.Description" value="@ViewData["description"]" />
+							<input class="input" asp-for="Engine_Data.Description" value="@HttpContext.Session.GetString("engineConfig_description")" />
 							<span asp-validation-for="Engine_Data.Description"></span>
 							<div class="accordion_text">Number of Cylinders<span style="color: red">*</span>:</div>
-							<input class="input" id="cylinders" asp-for="Engine_Data.CylinderNo" value="@ViewData["cylinders"]" type="number" onchange="capacityCalculated()" />
+							<input class="input" id="cylinders" asp-for="Engine_Data.CylinderNo" value="@HttpContext.Session.GetString("engineConfig_cylinders")" type="number" onchange="capacityCalculated()" />
 							<span asp-validation-for="Engine_Data.CylinderNo"></span>
 							<div class="accordion_text">Engine Type<span style="color: red">*</span>:</div>
 							<select class="input" asp-for="Engine_Data.Type">@Html.Raw(Model.DropDownHTML("EngineType"))</select>
@@ -99,31 +99,31 @@
 					<div class="accordion_datacontainer">
 						<div class="accordion_dc_left">
 							<div class="accordion_text">Bore (mm)<span style="color: red">*</span>:</div>
-							<input class="input" id="bore" asp-for="Block_Geometry.Bore" value="@ViewData["bore"]" onchange="capacityCalculated()" />
+							<input class="input" id="bore" asp-for="Block_Geometry.Bore" value="@HttpContext.Session.GetString("engineConfig_bore")" onchange="capacityCalculated()" />
 							<span asp-validation-for="Block_Geometry.Bore"></span>
 							<div class="accordion_text">Stroke (mm)<span style="color: red">*</span>:</div>
-							<input class="input" id="stroke" asp-for="Block_Geometry.Stroke" value="@ViewData["stroke"]" onchange="capacityCalculated()" />
+							<input class="input" id="stroke" asp-for="Block_Geometry.Stroke" value="@HttpContext.Session.GetString("engineConfig_stroke")" onchange="capacityCalculated()" />
 							<span asp-validation-for="Block_Geometry.Stroke"></span>
 							<div class="accordion_text">Rod Length (mm)<span style="color: red">*</span>:</div>
-							<input class="input" asp-for="Block_Geometry.RodLength" value="@ViewData["rodlength"]" />
+							<input class="input" asp-for="Block_Geometry.RodLength" value="@HttpContext.Session.GetString("engineConfig_rodLength")" />
 							<span asp-validation-for="Block_Geometry.RodLength"></span>
 							<div class="accordion_text">Crank Throw (mm):</div>
-							<input class="input" asp-for="Block_Geometry.CrankThrow" value="@ViewData["crankthrow"]" />
+							<input class="input" asp-for="Block_Geometry.CrankThrow" value="@HttpContext.Session.GetString("engineConfig_crankThrow")" />
 							<span asp-validation-for="Block_Geometry.CrankThrow"></span>
 							<div class="accordion_text">Compression Ratio (Nominal):</div>
-							<input class="input" asp-for="Block_Geometry.CRNominal" value="@ViewData["compressionratio"]" />
+							<input class="input" asp-for="Block_Geometry.CRNominal" value="@HttpContext.Session.GetString("engineConfig_compressionRatio")" />
 							<span asp-validation-for="Block_Geometry.CRNominal"></span>
 						</div>
 						<div class="accordion_dc_right">
 							<div class="accordion_text">Crank Offset (&#xB0)<span style="color: red">*</span>:</div>
-							<input class="input" asp-for="Block_Geometry.CrankOffset" value="@ViewData["crankoffset"]" />
+							<input class="input" asp-for="Block_Geometry.CrankOffset" value="@HttpContext.Session.GetString("engineConfig_crankOffset")" />
 							<span asp-validation-for="Block_Geometry.CrankOffset"></span>
 							<div class="accordion_dc_right"></div>
 							<div class="accordion_text">Pin Offset (&#xB0):</div>
-							<input class="input" asp-for="Block_Geometry.PinOffset" value="@ViewData["pinoffset"]" />
+							<input class="input" asp-for="Block_Geometry.PinOffset" value="@HttpContext.Session.GetString("engineConfig_pinOffset")" />
 							<span asp-validation-for="Block_Geometry.PinOffset"></span>
 							<div class="accordion_text">Capacity (cm&#xB3)<span style="color: red">*</span>:<br /></div>
-							<input class="input" id="capacitycalculated" asp-for="Block_Geometry.Capacity" value="@ViewData["capacitynominal"]" />
+							<input class="input" id="capacitycalculated" asp-for="Block_Geometry.Capacity" value="@HttpContext.Session.GetString("engineConfig_capacity")" />
 							<span asp-validation-for="Block_Geometry.Capacity"></span>
 							<div class="accordion_text">
 								Calculated Automatically - Enter Nominal Value if Applicable<br />
@@ -174,95 +174,43 @@
 
 			<!-- boosting system -->
 			<div class="accordion_single" id="boost_selection_container" hidden="hidden">
-				<button class="accordion_button" type="button" onclick="accordionmenu(6)">Boosting System</button>
+				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Boosting System</button>
 				<div class="accordion_panel">
 					<div class="accordion_datacontainer">
 						<div class="accordion_dc_fullwidth">
 							<div class="accordion_text">Number of Boost Units:</div>
-							<label><input class="boost_radio" onclick="boostNo(1)" asp-for="Boost_No.Number" type="radio" value=1 checked="checked" disabled="disabled" />1</label>
-							<label><input class="boost_radio" onclick="boostNo(2)" asp-for="Boost_No.Number" type="radio" value=2 disabled="disabled" />2</label>
-							<label><input class="boost_radio" onclick="boostNo(3)" asp-for="Boost_No.Number" type="radio" value=3 disabled="disabled" />3</label>
-							<label><input class="boost_radio" onclick="boostNo(4)" asp-for="Boost_No.Number" type="radio" value=4 disabled="disabled" />4</label>
-							<span asp-validation-for="Boost_No.Number"></span>
+							@for (int i = 1; i <= 4; i++)
+							{
+								<label><input class="boost_radio" onclick="boostNo(@i)" asp-for="BoostUnit_Count.Count" type="radio" value=@(i) disabled="disabled" />@i</label>
+							}
+							<span asp-validation-for="BoostUnit_Count.Count"></span>
 						</div>
 						<hr />
-						<div class="accordion_dc_left" id="boost1">
-							<div class="accordion_heading" id="boost1heading">BOOST UNIT 1</div>
-							<hr class="hr_half" />
-							<div class="accordion_text">Boost Unit Type<span style="color: red" class="boost1asterisk">*</span>:</div>
-							<select class="input" id="boost1type" asp-for="Boost1.Type" onclick="conditionalDropDown('boostcust', 'boosttype', null, 1)" disabled="disabled">@Html.Raw(Model.DropDownHTML("BoostType", boostno: 1))</select>
-							<span asp-validation-for="Boost1.Type"></span>
-							<div class="accordion_text">Customer Part Number<span style="color: red" class="boost1asterisk">*</span>: <span style="color: red" id="boost1cust_red">(Select Boost Unit Type First)</span></div>
-							<label><input class="boost1_pnchoice_radio" onclick="boostNew('existing', 1)" type="radio" name="boost1_pnchoice" value="existing" checked="checked" disabled="disabled" /><span id="boost1existing_pn_label" style="color: grey">Existing</span></label>
-							<label><input class="boost1_pnchoice_radio" onclick="boostNew('new', 1)" type="radio" name="boost1_pnchoice" value="new" disabled="disabled" /><span id="boost1new_pn_label" style="color: grey">New</span></label><br />
-							<select class="input" id="boost1cust" asp-for="Boost1.CustomerPartNo" onclick="conditionalDropDown('boostsn', 'boosttype', 'boostcust', 1)" disabled="disabled"></select>
-							<span asp-validation-for="Boost1.CustomerPartNo"></span>
-							<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="boost1cust_text" href="/Services/EngineComponents/NewBoost" target="_blank" hidden="hidden">Create New Boost Unit</a></div>
-							<div class="accordion_text" id="boost1sn_label">Serial Number<span style="color: red" class="boost1asterisk">*</span>: <span style="color: red" id="boost1sn_red">(Select Customer Part Number First)</span></div>
-							<select class="input" id="boost1sn" asp-for="Boost1.Serial" disabled="disabled"></select>
-							<span asp-validation-for="Boost1.Serial"></span>
-							<div class="accordion_text" id="boost1loc_label">Location (e.g. xxx)<span style="color: red" class="boost1asterisk">*</span>:</div>
-							<input class="input" id="boost1loc" asp-for="Boost1.Location" value="@ViewData["boost1location"]" />
-							<span asp-validation-for="Boost1.Location"></span>
-						</div>
-						<div class="accordion_dc_right" id="boost2">
-							<div class="accordion_heading" id="boost2heading">BOOST UNIT 2</div>
-							<hr class="hr_half" />
-							<div class="accordion_text">Boost Unit Type<span style="color: red" class="boost2asterisk">*</span>:</div>
-							<select class="input" id="boost2type" asp-for="Boost2.Type" onclick="conditionalDropDown('boostcust', 'boosttype', null, 2)" disabled="disabled">@Html.Raw(Model.DropDownHTML("BoostType", boostno: 2))</select>
-							<span asp-validation-for="Boost2.Type"></span>
-							<div class="accordion_text">Customer Part Number<span style="color: red" class="boost2asterisk">*</span>: <span style="color: red" id="boost2cust_red">(Select Boost Unit Type First)</span></div>
-							<label><input class="boost2_pnchoice_radio" onclick="boostNew('existing', 2)" type="radio" name="boost2_pnchoice" value="existing" checked="checked" disabled="disabled" /><span id="boost2existing_pn_label" style="color: grey">Existing</span></label>
-							<label><input class="boost2_pnchoice_radio" onclick="boostNew('new', 2)" type="radio" name="boost2_pnchoice" value="new" disabled="disabled" /><span id="boost2new_pn_label" style="color: grey">New</span></label><br />
-							<select class="input" id="boost2cust" asp-for="Boost2.CustomerPartNo" onclick="conditionalDropDown('boostsn', 'boosttype', 'boostcust', 2)" disabled="disabled"></select>
-							<span asp-validation-for="Boost2.CustomerPartNo"></span>
-							<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="boost1cust_text" href="/Services/EngineComponents/NewBoost" target="_blank" hidden="hidden">Create New Boost Unit</a></div>
-							<div class="accordion_text" id="boost2sn_label">Serial Number<span style="color: red" class="boost2asterisk">*</span>: <span style="color: red" id="boost2sn_red">(Select Customer Part Number First)</span></div>
-							<select class="input" id="boost2sn" asp-for="Boost2.Serial" disabled="disabled"></select>
-							<span asp-validation-for="Boost2.Serial"></span>
-							<div class="accordion_text" id="boost2loc_label">Location (e.g. xxx)<span style="color: red" class="boost2asterisk">*</span>:</div>
-							<input class="input" id="boost2loc" asp-for="Boost2.Location" value="@ViewData["boost2location"]" />
-							<span asp-validation-for="Boost2.Location"></span>
-						</div>
-						<hr />
-						<div class="accordion_dc_left" id="boost3">
-							<div class="accordion_heading" id="boost3heading">BOOST UNIT 3</div>
-							<hr class="hr_half" />
-							<div class="accordion_text">Boost Unit Type<span style="color: red" class="boost3asterisk">*</span>:</div>
-							<select class="input" id="boost3type" asp-for="Boost3.Type" onclick="conditionalDropDown('boostcust', 'boosttype', null, 3)" disabled="disabled">@Html.Raw(Model.DropDownHTML("BoostType", boostno: 3))</select>
-							<span asp-validation-for="Boost3.Type"></span>
-							<div class="accordion_text">Customer Part Number<span style="color: red" class="boost3asterisk">*</span>: <span style="color: red" id="boost3cust_red">(Select Boost Unit Type First)</span></div>
-							<label><input class="boost3_pnchoice_radio" onclick="boostNew('existing', 3)" type="radio" name="boost3_pnchoice" value="existing" checked="checked" disabled="disabled" /><span id="boost3existing_pn_label" style="color: grey">Existing</span></label>
-							<label><input class="boost3_pnchoice_radio" onclick="boostNew('new', 3)" type="radio" name="boost3_pnchoice" value="new" disabled="disabled" /><span id="boost3new_pn_label" style="color: grey">New</span></label><br />
-							<select class="input" id="boost3cust" asp-for="Boost3.CustomerPartNo" onclick="conditionalDropDown('boostsn', 'boosttype', 'boostcust', 3)" disabled="disabled"></select>
-							<span asp-validation-for="Boost3.CustomerPartNo"></span>
-							<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="boost1cust_text" href="/Services/EngineComponents/NewBoost" target="_blank" hidden="hidden">Create New Boost Unit</a></div>
-							<div class="accordion_text" id="boost3sn_label">Serial Number<span style="color: red" class="boost3asterisk">*</span>: <span style="color: red" id="boost3sn_red">(Select Customer Part Number First)</span></div>
-							<select class="input" id="boost3sn" asp-for="Boost3.Serial" disabled="disabled"></select>
-							<span asp-validation-for="Boost3.Serial"></span>
-							<div class="accordion_text" id="boost3loc_label">Location (e.g. xxx)<span style="color: red" class="boost3asterisk">*</span>:</div>
-							<input class="input" id="boost3loc" asp-for="Boost3.Location" value="@ViewData["boost3location"]" />
-							<span asp-validation-for="Boost3.Location"></span>
-						</div>
-						<div class="accordion_dc_right" id="boost4">
-							<div class="accordion_heading" id="boost4heading">BOOST UNIT 4</div>
-							<hr class="hr_half" />
-							<div class="accordion_text">Boost Unit Type<span style="color: red" class="boost4asterisk">*</span>:</div>
-							<select class="input" id="boost4type" asp-for="Boost4.Type" onclick="conditionalDropDown('boostcust', 'boosttype', null, 4)" disabled="disabled">@Html.Raw(Model.DropDownHTML("BoostType", boostno: 4))</select>
-							<span asp-validation-for="Boost4.Type"></span>
-							<div class="accordion_text">Customer Part Number<span style="color: red" class="boost4asterisk">*</span>: <span style="color: red" id="boost4cust_red">(Select Boost Unit Type First)</span></div>
-							<label><input class="boost4_pnchoice_radio" onclick="boostNew('existing', 4)" type="radio" name="boost4_pnchoice" value="existing" checked="checked" disabled="disabled" /><span id="boost4existing_pn_label" style="color: grey">Existing</span></label>
-							<label><input class="boost4_pnchoice_radio" onclick="boostNew('new', 4)" type="radio" name="boost4_pnchoice" value="new" disabled="disabled" /><span id="boost4new_pn_label" style="color: grey">New</span></label><br />
-							<select class="input" id="boost4cust" asp-for="Boost4.CustomerPartNo" onclick="conditionalDropDown('boostsn', 'boosttype', 'boostcust', 4)" disabled="disabled"></select>
-							<span asp-validation-for="Boost4.CustomerPartNo"></span>
-							<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="boost1cust_text" href="/Services/EngineComponents/NewBoost" target="_blank" hidden="hidden">Create New Boost Unit</a></div>
-							<div class="accordion_text" id="boost4sn_label">Serial Number<span style="color: red" class="boost4asterisk">*</span>: <span style="color: red" id="boost4sn_red">(Select Customer Part Number First)</span></div>
-							<select class="input" id="boost4sn" asp-for="Boost4.Serial" disabled="disabled"></select>
-							<span asp-validation-for="Boost4.Serial"></span>
-							<div class="accordion_text" id="boost4loc_label">Location (e.g. xxx)<span style="color: red" class="boost4asterisk">*</span>:</div>
-							<input class="input" id="boost4loc" asp-for="Boost4.Location" value="@ViewData["boost4location"]" />
-							<span asp-validation-for="Boost4.Location"></span>
-						</div>
+						@for (int i = 1; i <= 4; i++)
+						{
+							Model.BoostUnit_Data.Add(new BoostUnitData());
+							string side = (i == 1 || i == 3) ? "left" : "right";
+							<div class="accordion_dc_@side">
+								<div class="accordion_heading" id="boost@(i)heading">BOOST UNIT @i</div>
+								<hr class="hr_half" />
+								<div class="accordion_text">Boost Unit Type<span style="color: red" class="boost@(i)asterisk">*</span>:</div>
+								<select class="input" id="boost@(i)type" asp-for="@Model.BoostUnit_Data[i - 1].Type" onclick="conditionalDropDown('boostcust', 'boosttype', null, @i)" disabled="disabled">@Html.Raw(Model.DropDownHTML("BoostType", boostno: i))></select>
+								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].Type"></span>
+
+								<div class="accordion_text">Customer Part Number<span style="color: red" class="boost@(i)asterisk">*</span>: <span style="color: red" id="boost@(i)cust_red">(Select Boost Unit Type First)</span></div>
+								<label><input class="boost@(i)_pnchoice_radio" onclick="boostNew('existing', @i)" type="radio" name="boost@(i)_pnchoice" value="existing" checked="checked" disabled="disabled" /><span id="boost@(i)existing_pn_label" style="color: grey">Existing</span></label>
+								<label><input class="boost@(i)_pnchoice_radio" onclick="boostNew('new', @i)" type="radio" name="boost@(i)_pnchoice" value="new" disabled="disabled" /><span id="boost@(i)new_pn_label" style="color: grey">New</span></label><br />
+								<select class="input" id="boost@(i)cust" asp-for="@Model.BoostUnit_Data[i - 1].CustomerPartNo" onclick="conditionalDropDown('boostsn', 'boosttype', 'boostcust', @i)" disabled="disabled"></select>
+								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].CustomerPartNo"></span>
+								<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="boost@(i)cust_text" href="/Services/EngineComponents/NewBoost" target="_blank" hidden="hidden">Create New Boost Unit</a></div>
+								<div class="accordion_text" id="boost@(i)sn_label">Serial Number<span style="color: red" class="boost@(i)asterisk">*</span>: <span style="color: red" id="boost@(i)sn_red">(Select Customer Part Number First)</span></div>
+								<select class="input" id="boost@(i)sn" asp-for="@Model.BoostUnit_Data[i - 1].Serial" disabled="disabled"></select>
+								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].Serial"></span>
+								<div class="accordion_text" id="boost@(i)loc_label">Location<span style="color: red" class="boost@(i)asterisk">*</span>:</div>
+								<input class="input" id="boost@(i)loc" asp-for="@Model.BoostUnit_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_boostLoc" + i)" />
+								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].Location"></span>
+							</div>
+						}
 					</div>
 				</div>
 			</div>

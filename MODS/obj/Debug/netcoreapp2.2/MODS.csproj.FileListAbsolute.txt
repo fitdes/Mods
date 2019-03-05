@@ -152,3 +152,5 @@ C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\M
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.dll
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.pdb
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.csproj.CopyComplete
+H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\FuelData_EnterMenu.g.cshtml.cs
+H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\FuelData_ViewMenu.g.cshtml.cs

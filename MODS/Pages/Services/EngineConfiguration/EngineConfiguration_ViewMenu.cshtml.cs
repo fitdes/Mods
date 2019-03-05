@@ -17,36 +17,36 @@ namespace MODS.Pages.Services.EngineConfiguration
         public ViewmenuFilterInputs Filter_Inputs { get; set; }
 
         //generate table displaying all available submitted forms
-        public string ViewmenuGenerateTable(List<Filter> filters, Sort sort)
+        public string ViewmenuGenerateTable(List<SqlFilter> filters, SqlSort sort)
         {
             //list columns
-            List<Column> columns = new List<Column>
+            List<SqlColumn> columns = new List<SqlColumn>
             {
-                new Column { Name = "engNumb", Alias = "Engine Number" },
-                new Column { Name = "engDesc", Alias = "Description" },
-                new Column { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
-                new Column { Name = "locationType", Alias = "Location" },
-                new Column { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
-                new Column { Name = "userName", Alias = "Username" },
-                new Column { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
-                new Column { Name = "cylNo", Alias = "Cylinders" },
-                new Column { Name = "capacity", Alias = "Capacity (cm\xB3)" },
-                new Column { Name = "bore", Alias = "Bore (mm)" },
-                new Column { Name = "stroke", Alias = "Stroke (mm)" },
-                new Column { Name = "crankOffset", Alias = "Crank Offset (\xB0)" },
-                new Column { Name = "rodLength", Alias = "Rod Len. (mm)" },
-                new Column { Name = "cr", Alias = "Comp. Ratio" }
+                new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
+                new SqlColumn { Name = "engDesc", Alias = "Description" },
+                new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
+                new SqlColumn { Name = "locationType", Alias = "Location" },
+                new SqlColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
+                new SqlColumn { Name = "userName", Alias = "Username" },
+                new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
+                new SqlColumn { Name = "cylNo", Alias = "Cylinders" },
+                new SqlColumn { Name = "capacity", Alias = "Capacity (cm\xB3)" },
+                new SqlColumn { Name = "bore", Alias = "Bore (mm)" },
+                new SqlColumn { Name = "stroke", Alias = "Stroke (mm)" },
+                new SqlColumn { Name = "crankOffset", Alias = "Crank Offset (\xB0)" },
+                new SqlColumn { Name = "rodLength", Alias = "Rod Len. (mm)" },
+                new SqlColumn { Name = "cr", Alias = "Comp. Ratio" }
             };
 
             //list table and inner joins to that table
-            List<Table> tables = new List<Table>
+            List<SqlTable> tables = new List<SqlTable>
             {
-                new Table { Name = "eng", Alias = "a", InnerJoins = new List<InnerJoin>
+                new SqlTable { Name = "eng", Alias = "a", InnerJoins = new List<SqlInnerJoin>
                 {
-                    new InnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
-                    new InnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
-                    new InnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" },
-                    new InnerJoin { Table = "employees", AliasA = "a", AliasB = "e", ColumnA = "employeeId" }
+                    new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
+                    new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
+                    new SqlInnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" },
+                    new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "e", ColumnA = "employeeId" }
                 }}
             };
 
@@ -120,13 +120,13 @@ namespace MODS.Pages.Services.EngineConfiguration
             }
         }
         //create query string and string to display current filters to user --> add extra cases for concatenated values
-        public List<Filter> ViewmenuFilter()
+        public List<SqlFilter> ViewmenuFilter()
         {
             string filter_display = HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay");
-            List<Filter> filters = new List<Filter>();
-            if (HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters") != null)
+            List<SqlFilter> filters = new List<SqlFilter>();
+            if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters") != null)
             {
-                filters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters");
+                filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters");
             }
             string new_filter_type = Filter_Inputs.Type;
             string new_filter_value = null;
@@ -138,7 +138,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             switch (new_filter_type)
             {
                 case "default": //"no filtering" option
-                    filters.Add(new Filter { Type = "default", Value = "" });
+                    filters.Add(new SqlFilter { Type = "default", Value = "" });
                     filter_display = "";
                     break;
                 case "lastName":
@@ -147,10 +147,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string firstname = name[1].Trim();
                     string lastname = name[0];
                     //assign firstname to array
-                    filters.AddRange(new List<Filter>
+                    filters.AddRange(new List<SqlFilter>
                     {
-                        new Filter { Type = "lastName", Value = lastname },
-                        new Filter { Type = "firstName", Value = firstname }
+                        new SqlFilter { Type = "lastName", Value = lastname },
+                        new SqlFilter { Type = "firstName", Value = firstname }
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
@@ -165,10 +165,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string[] project = new_filter_value.Split(" ");
                     string engType = project[1].Trim();
                     string code = project[0];
-                    filters.AddRange(new List<Filter>
+                    filters.AddRange(new List<SqlFilter>
                     {
-                        new Filter { Type = "engineType", Value = engType },
-                        new Filter { Type = "projectCode", Value = code }
+                        new SqlFilter { Type = "engineType", Value = engType },
+                        new SqlFilter { Type = "projectCode", Value = code }
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
@@ -180,7 +180,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     }
                     break;
                 default:
-                    filters.Add(new Filter { Type = new_filter_type, Value = new_filter_value });
+                    filters.Add(new SqlFilter { Type = new_filter_type, Value = new_filter_value });
                     if (string.IsNullOrEmpty(filter_display))
                     {
                         filter_display = ConvertString(new_filter_type) + "/" + new_filter_value;
@@ -197,10 +197,10 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             return (filters);
         }
-        public Sort ViewmenuSort()
+        public SqlSort ViewmenuSort()
         {
             string sort_display = HttpContext.Session.GetString("engineconfig_viewmenu_sortdisplay");
-            Sort sort = new Sort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order };
+            SqlSort sort = new SqlSort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order };
 
             if (Sort_Inputs.Type == "default")
             {

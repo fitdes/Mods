@@ -27,43 +27,23 @@ namespace MODS.Pages.Services.EngineConfiguration
         [BindProperty]
         public BlockGeometry Block_Geometry { get; set; }
         [BindProperty]
-        public BoostNo Boost_No { get; set; }
-        [BindProperty]
-        public BoostUnitData Boost1 { get; set; }
-        [BindProperty]
-        public BoostUnitData Boost2 { get; set; }
-        [BindProperty]
-        public BoostUnitData Boost3 { get; set; }
-        [BindProperty]
-        public BoostUnitData Boost4 { get; set; }
+        public BoostUnitCount BoostUnit_Count { get; set; }
+		//for multiple instances of the same model binding object
+		[BindProperty]
+		public List<BoostUnitData> BoostUnit_Data { get; set; } = new List<BoostUnitData>();
 
-        //load saved data if previously saved form is being updated/edited
+        //load data from sql db
         public int LoadData()
         {
-            //replace with session.clearform
             //clear session variables first to avoid previous values being loaded into form
-            HttpContext.Session.Remove("engineconfig_project");
-            HttpContext.Session.Remove("engineconfig_location");
-            HttpContext.Session.Remove("engineconfig_enginetype");
-            HttpContext.Session.Remove("engineconfig_oilmanufacturer");
-            HttpContext.Session.Remove("engineconfig_oiltype");
-            HttpContext.Session.Remove("engineconfig_oilgrade");
-            HttpContext.Session.Remove("engineconfig_clttype");
-            HttpContext.Session.Remove("engineconfig_cltratio");
-            for (int i = 1; i <= 4; i++)
-            {
-                HttpContext.Session.Remove("engineconfig_boost" + i + "type");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "cust");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "sn");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "loc");
-            }
-            HttpContext.Session.Remove("engineconfig_boostno");
+            ClearSession cs = new ClearSession();
+            cs.Form("engineConfig");
 
             //use page url to determine form type and unique engine id
-            string form_type = RouteData.Values["text"].ToString();
-            int engine_id = Convert.ToInt32(RouteData.Values["id"]);
+            string formType = RouteData.Values["text"].ToString();
+            int engineId = Convert.ToInt32(RouteData.Values["id"]);
 
-            if (form_type == "new")	//exit if form is new --> no data to load
+            if (formType == "new")	//exit if form is new --> no data to load
             {
                 return 0;
             }
@@ -71,646 +51,572 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             SqlQueries sql = new SqlQueries();  //instantiate sql queries class
 
-            //set filter (engId), same for all queries --> do first
-            List<Filter> filters = new List<Filter>
-            {
-                new Filter { Type = "engId", Value = engine_id.ToString() }
-            };
-
             //##### engine query #####
-            List<Column> eng_columns = new List<Column>
+            //columns
+            List<SqlColumn> engColumns = new List<SqlColumn>
             {
-                new Column { Name = "engNumb" },
-                new Column { Name = "engDesc" },
-                new Column { Name = "(projectCode + ' ' + engineType)" },
-                new Column { Name = "locationType" },
-                new Column { Name = "engType" },
-                new Column { Name = "cylNo" },
-                new Column { Name = "capacity" },
-                new Column { Name = "bore" },
-                new Column { Name = "stroke" },
-                new Column { Name = "crankOffset" },
-                new Column { Name = "rodLength" },
-                new Column { Name = "cr" },
-                new Column { Name = "crankThrow" },
-                new Column { Name = "pinOffset" }
+                new SqlColumn { Name = "engNumb" },
+                new SqlColumn { Name = "engDesc" },
+                new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
+                new SqlColumn { Name = "locationType" },
+                new SqlColumn { Name = "engType" },
+                new SqlColumn { Name = "cylNo" },
+                new SqlColumn { Name = "capacity" },
+                new SqlColumn { Name = "bore" },
+                new SqlColumn { Name = "stroke" },
+                new SqlColumn { Name = "crankOffset" },
+                new SqlColumn { Name = "rodLength" },
+                new SqlColumn { Name = "cr" },
+                new SqlColumn { Name = "crankThrow" },
+                new SqlColumn { Name = "pinOffset" }
             };
-            List<Table> eng_tables = new List<Table>
+            //table and joins
+            List<SqlTable> engTables = new List<SqlTable>
             {
-                new Table { Name = "eng", Alias = "a", InnerJoins = new List<InnerJoin>
+                new SqlTable { Name = "eng", Alias = "a", InnerJoins = new List<SqlInnerJoin>
                 {
-                    new InnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
-                    new InnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
-                    new InnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" }
+                    new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
+                    new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
+                    new SqlInnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" }
                 }}
             };
-            string eng_query = sql.Select(eng_columns) +
-                sql.From(eng_tables) +
-                sql.Where(filters, null);
+			//filters --> common to multiple queries hence name
+			List<SqlFilter> commonFilters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "engId", Value = engineId.ToString() }
+			};
+			//list of session variables to store values into (sessionArea_sessionVariable) --> only required if storing to session
+			string commonSessionArea = "engineConfig";    //common to all commands
+			List<string> engSessionVariables = new List<string>	//can be different to column names (e.g. project), hence new list
+			{
+				"engineNumber", "description", "project", "location", "engineType", "cylinders", "capacity", "bore", "stroke", "crankOffset",
+				"rodLength", "compressionRatio", "crankThrow", "pinOffset"
+			};
+			//building query
+			string engQuery = sql.Select(engColumns) +    //SELECT these columns
+                sql.From(engTables) +                      //FROM this table (joined to other tables as required)
+                sql.Where(commonFilters, null);             //WHERE these filters
 
             //##### oil query #####
-            List<Column> oil_columns = new List<Column>
+            List<SqlColumn> oilColumns = new List<SqlColumn>
             {
-                new Column { Name = "oilManufacturer" },
-                new Column { Name = "oilRange" },
-                new Column { Name = "oilGrade" }
+                new SqlColumn { Name = "oilManufacturer" },
+                new SqlColumn { Name = "oilRange" },
+                new SqlColumn { Name = "oilGrade" }
             };
-            List<Table> oil_tables = new List<Table>
+            List<SqlTable> oilTables = new List<SqlTable>
             {
-                new Table { Name = "oil", Alias = "a", InnerJoins = new List<InnerJoin>
+                new SqlTable { Name = "oil", Alias = "a", InnerJoins = new List<SqlInnerJoin>
                 {
-                    new InnerJoin { Table = "oilType", AliasA = "a", AliasB = "b", ColumnA = "oilTypeId" }
+                    new SqlInnerJoin { Table = "oilType", AliasA = "a", AliasB = "b", ColumnA = "oilTypeId" }
                 }}
             };
-            string oil_query = sql.Select(oil_columns) +
-                sql.From(oil_tables) +
-                sql.Where(filters, null);
+			List<string> oilSessionVariables = new List<string>
+			{
+				"oilManufacturer", "oilType", "oilGrade"
+			};
+            string oilQuery = sql.Select(oilColumns) +
+                sql.From(oilTables) +
+                sql.Where(commonFilters, null);
 
             //##### coolant query #####
-            List<Column> clt_columns = new List<Column>
+            List<SqlColumn> cltColumns = new List<SqlColumn>
             {
-                new Column { Name = "coolantType" },
-                new Column { Name = "coolantRatio" }
+                new SqlColumn { Name = "coolantType" },
+                new SqlColumn { Name = "coolantRatio" }
             };
-            List<Table> clt_tables = new List<Table>
+            List<SqlTable> cltTables = new List<SqlTable>
             {
-                new Table { Name = "coolant", Alias = "a", InnerJoins = new List<InnerJoin>
+                new SqlTable { Name = "coolant", Alias = "a", InnerJoins = new List<SqlInnerJoin>
                 {
-                    new InnerJoin { Table = "coolantType", AliasA = "a", AliasB = "b", ColumnA = "coolantTypeId" }
+                    new SqlInnerJoin { Table = "coolantType", AliasA = "a", AliasB = "b", ColumnA = "coolantTypeId" }
                 }}
             };
-            string clt_query = sql.Select(clt_columns) +
-                sql.From(clt_tables) +
-                sql.Where(filters, null);
+			List<string> cltSessionVariables = new List<string>
+			{
+				"coolantType", "coolantRatio"
+			};
+            string cltQuery = sql.Select(cltColumns) +
+                sql.From(cltTables) +
+                sql.Where(commonFilters, null);
 
-            //##### turbo queries #####
-
-            //##### location #####
-            List<Column> turbloc_columns = new List<Column>();
+            //##### turbo queries - location #####
+            List<SqlColumn> turbLocColumns = new List<SqlColumn>();
             for (int i = 1; i <= 4; i++)
             {
-                turbloc_columns.Add(new Column { Name = "turbLoc" + i });
+                turbLocColumns.Add(new SqlColumn { Name = "turbLoc" + i });
             }
-            List<Table> turbloc_tables = new List<Table>
+            List<SqlTable> turbLocTables = new List<SqlTable>
             {
-                new Table { Name = "turbConfig" }
+                new SqlTable { Name = "turbConfig" }
             };
-            string turbloc_query = sql.Select(turbloc_columns) +
-                sql.From(turbloc_tables) +
-                sql.Where(filters, null);
+			List<string> turbLocSessionVariables = new List<string>
+			{
+				"boostLoc1", "boostLoc2", "boostLoc3", "boostLoc4"
+			};
+			string turbLocQuery = sql.Select(turbLocColumns, "TOP 1") +
+				sql.From(turbLocTables) +
+				sql.Where(commonFilters, null) +
+				sql.Order(new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }, null);
 
-            //##### data #####
-            List<Column> turbconfig_columns = new List<Column>();
+			//##### turbo queries - data #####
+			List<SqlColumn> turbConfigColumns = new List<SqlColumn>();
             for (int i = 1; i <= 4; i++)
             {
-                turbconfig_columns.Add(new Column { Name = "turbId" + i, ToVariable = "turbId" + i });    //@turbId_ = turbId_
+                turbConfigColumns.Add(new SqlColumn { Name = "turbId" + i, ToVariable = "turbId" + i });    //@turbId_ = turbId_
             }
-            List<Table> turbconfig_tables = new List<Table>
+            List<SqlTable> turbConfigTables = new List<SqlTable>
             {
-                new Table { Name = "turbConfig" }
+                new SqlTable { Name = "turbConfig" }
             };
-            List<Column> turbdata_columns = new List<Column>
+            List<SqlColumn> turbDataColumns = new List<SqlColumn>
             {
-                new Column { Name = "boostingType" },
-                new Column { Name = "customerPn" },
-                new Column { Name = "turbSn" }
+                new SqlColumn { Name = "boostingType" },
+                new SqlColumn { Name = "customerPn" },
+                new SqlColumn { Name = "turbSn" }
             };
-            List<Table> turbdata_tables = new List<Table>
+            List<SqlTable> turbDataTables = new List<SqlTable>
             {
-                new Table { Name = "turbo", Alias = "a", InnerJoins = new List<InnerJoin>
+                new SqlTable { Name = "turbo", Alias = "a", InnerJoins = new List<SqlInnerJoin>
                 {
-                    new InnerJoin { Table = "turbType", AliasA = "a", AliasB = "b", ColumnA = "turbTypeId" },
-                    new InnerJoin { Table = "boostingType", AliasA = "b", AliasB = "c", ColumnA = "boostingTypeId" }
+                    new SqlInnerJoin { Table = "turbType", AliasA = "a", AliasB = "b", ColumnA = "turbTypeId" },
+                    new SqlInnerJoin { Table = "boostingType", AliasA = "b", AliasB = "c", ColumnA = "boostingTypeId" }
                 }}
             };
-            List<Filter> turbdata_filters = new List<Filter>();
+            List<SqlFilter> turbDataFilters = new List<SqlFilter>();
             for (int i = 1; i <= 4; i++)
             {
-                turbdata_filters.Add(new Filter { Type = "turbId", Variable = "turbId" + i, Or = true }); //make equal to sql variable values
+                turbDataFilters.Add(new SqlFilter { Type = "turbId", Variable = "turbId" + i, Or = true }); //make equal to sql variable values
             }
-            string turb_query = SqlQueries.Declare_turbId +  //declare variables
-                sql.Select(turbconfig_columns, "TOP 1") +   //select turbid values into variables
-                sql.From(turbconfig_tables) +               //from turbconfig table
-                sql.Where(filters, null) +                  //where engid matches form
-                sql.Order(new Sort { Type = "turbConfigUpdated", Order = "DESC" }, null) +  //sort by most recent
-                sql.Select(turbdata_columns) +              //now get turbo data
-                sql.From(turbdata_tables) +                 //from turbo table joined to turbType and boostingType
-                sql.Where(turbdata_filters, null) +         //where turbId = variable values
-                sql.Order(new Sort { Type = "turbAdded", Order = "ASC" }, null);            //sort by most recent again
+			List<string> turbDataSessionVariables = new List<string>();
+			for (int i = 1; i <= 4; i++)
+			{
+				turbDataSessionVariables.Add("boostType" + i);
+				turbDataSessionVariables.Add("boostCust" + i);
+				turbDataSessionVariables.Add("boostSn" + i);
+			}
+            string turbDataQuery = SqlQueries.Declare_turbId + //declare variables
+                sql.Select(turbConfigColumns, "TOP 1") +   //select turbid values into variables
+                sql.From(turbConfigTables) +               //from turbconfig table
+                sql.Where(commonFilters, null) +                  //where engid matches form
+                sql.Order(new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }, null) +  //get most recent
+                sql.Select(turbDataColumns) +              //now get turbo data
+                sql.From(turbDataTables) +                 //from turbo table joined to turbType and boostingType
+                sql.Where(turbDataFilters, null) +         //where turbId = variable values
+                sql.Order(new SqlSort { Type = "turbAdded", Order = "ASC" }, null);            //sort by most recent again
 
-            using (SqlConnection engineconfig_load_con = new SqlConnection())
+			//now instantiate connection to sql db and execute the queries
+			using (SqlConnection engineConfigLoadDataCon = new SqlConnection())
             {
-                //sql command executor --> pass list of queries and return types to function which sets up connection and then 
-                //executes all queries in order
-                //also pass a list of columns (with parameterized field) to parameterize queries
-                engineconfig_load_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-                    "user id=" + SqlInfo.UserID + ";" +
-                    "password=" + SqlInfo.PassWord + ";" +
-                    "database=" + SqlInfo.DataBase + ";" +
-                    "Connect Timeout=10;");
+                //configure connection to db
+                sql.Connect(engineConfigLoadDataCon);
 
-                //query engine table
-                SqlCommand engineconfig_engload_cmd = new SqlCommand(eng_query, engineconfig_load_con);
+                //query engine table --> execute query and store data in session
+				List<SqlValue> engList = sql.ExecuteList(engineConfigLoadDataCon, engQuery, engColumns, commonFilters, commonSessionArea, 
+					engSessionVariables);	//make session area and session variables parameters null if not storing in session
 
-                //parameterise id --> comes from url which can be edited by user
-                engineconfig_engload_cmd.Parameters.AddWithValue("@engId", engine_id);
+				//oil
+				List<SqlValue> oilList = sql.ExecuteList(engineConfigLoadDataCon, oilQuery, oilColumns, commonFilters, commonSessionArea, 
+					oilSessionVariables);
 
-                engineconfig_load_con.Open();
+				//coolant
+				List<SqlValue> cltList = sql.ExecuteList(engineConfigLoadDataCon, cltQuery, cltColumns, commonFilters, commonSessionArea, 
+					cltSessionVariables);
 
-                //instantiate lists to hold data for comparison later
-                List<string> eng_list = new List<string>(); //for engine, oil and coolant data --> stores data on load
-                List<string> turbloc_list = new List<string>();
-                List<string> turb_list = new List<string>();    //for boost unit data
+				//add lists together to form single engine data list
+				engList.AddRange(oilList);
+				engList.AddRange(cltList);
 
-                SqlDataReader engineconfig_engload_rdr = engineconfig_engload_cmd.ExecuteReader();
-                while (engineconfig_engload_rdr.Read())
-                {
-                    //for values in textboxes --> viewdata containers
-                    //for dropdown boxes/radio buttons --> session variables
+				//turbo location
+				List<SqlValue> turbLocList = sql.ExecuteList(engineConfigLoadDataCon, turbLocQuery, turbLocColumns, commonFilters, 
+					commonSessionArea, turbLocSessionVariables);
 
-                    //##### CHANGE ALL VD to SESSION #####
-                    ViewData["enginenumber"] = engineconfig_engload_rdr.GetValue(0);
-                    ViewData["description"] = engineconfig_engload_rdr.GetValue(1);
-                    HttpContext.Session.SetString("engineconfig_project", engineconfig_engload_rdr.GetValue(2).ToString());	//session variables used to select correct dropdown option --> dropdown function runs on page load
-                    HttpContext.Session.SetString("engineconfig_location", engineconfig_engload_rdr.GetValue(3).ToString());
-                    HttpContext.Session.SetString("engineconfig_enginetype", engineconfig_engload_rdr.GetValue(4).ToString());
-                    ViewData["cylinders"] = engineconfig_engload_rdr.GetValue(5);
-                    ViewData["capacitynominal"] = engineconfig_engload_rdr.GetValue(6);
-                    ViewData["bore"] = engineconfig_engload_rdr.GetValue(7);
-                    ViewData["stroke"] = engineconfig_engload_rdr.GetValue(8);
-                    ViewData["crankoffset"] = engineconfig_engload_rdr.GetValue(9);
-                    ViewData["rodlength"] = engineconfig_engload_rdr.GetValue(10);
-                    ViewData["compressionratio"] = engineconfig_engload_rdr.GetValue(11);
-                    ViewData["crankthrow"] = engineconfig_engload_rdr.GetValue(12);
-                    ViewData["pinoffset"] = engineconfig_engload_rdr.GetValue(13);
+				//turbo data
+				List<SqlValue> turbList = sql.ExecuteList(engineConfigLoadDataCon, turbDataQuery, turbDataColumns, commonFilters, 
+					commonSessionArea, turbDataSessionVariables);
 
-                    for (int i = 0; i < engineconfig_engload_rdr.FieldCount; i++)
-                    {
-                        eng_list.Add(engineconfig_engload_rdr.GetValue(i).ToString());
-                    }
-                }
-                engineconfig_engload_rdr.Close();
-                engineconfig_load_con.Close();
+				//add lists together --> interleave turbo data and location
+				int locIndex = 0;
+				int boostNo = 0;
+				for (int i = 3; i <= turbList.Count; i += 4)
+				{
+					//increment boostNo if list elements are not null
+					if (turbList[i - 1].Value != null)
+					{
+						boostNo++;
+					}
+					turbList.Insert(i, turbLocList[locIndex]);	//add location at every 4th position
+					locIndex++;
+				}
 
-                //query oil table
-                SqlCommand engineconfig_oilload_cmd = new SqlCommand(oil_query, engineconfig_load_con);
+				//check turbLoc1 --> if value = "Null Placeholder" --> engine has no turbos
+				if (turbLocList[0].Value == "Null Placeholder")
+				{
+					cs.FormArea("engineConfig", "boost");
+					boostNo = 0;
+				}
 
-                engineconfig_oilload_cmd.Parameters.AddWithValue("@engId", engine_id);
+				//store lists in session (values only)
+				List<string> engListValues = new List<string>();
+				List<string> turbListValues = new List<string>();
+				foreach (SqlValue val in engList)
+				{
+					engListValues.Add(val.Value);
+				}
+				foreach (SqlValue val in turbList)
+				{
+					turbListValues.Add(val.Value);
+				}
+                HttpContext.Session.SetObject("engineConfig_engList", engListValues);
+                HttpContext.Session.SetObject("engineConfig_turbList", turbListValues);
 
-                engineconfig_load_con.Open();
-
-                SqlDataReader engineconfig_oilload_rdr = engineconfig_oilload_cmd.ExecuteReader();
-                while (engineconfig_oilload_rdr.Read())
-                {
-                    HttpContext.Session.SetString("engineconfig_oilmanufacturer", engineconfig_oilload_rdr.GetValue(0).ToString());
-                    HttpContext.Session.SetString("engineconfig_oiltype", engineconfig_oilload_rdr.GetValue(1).ToString());
-                    HttpContext.Session.SetString("engineconfig_oilgrade", engineconfig_oilload_rdr.GetValue(2).ToString());
-
-                    for (int i = 0; i < engineconfig_oilload_rdr.FieldCount; i++)
-                    {
-                        eng_list.Add(engineconfig_oilload_rdr.GetValue(i).ToString());
-                    }
-                }
-                engineconfig_oilload_rdr.Close();
-                engineconfig_load_con.Close();
-
-                //query coolant table
-                SqlCommand engineconfig_cltload_cmd = new SqlCommand(clt_query, engineconfig_load_con);
-
-                engineconfig_cltload_cmd.Parameters.AddWithValue("@engId", engine_id);
-
-                engineconfig_load_con.Open();
-
-                SqlDataReader engineconfig_cltload_rdr = engineconfig_cltload_cmd.ExecuteReader();
-                while (engineconfig_cltload_rdr.Read())
-                {
-                    HttpContext.Session.SetString("engineconfig_clttype", engineconfig_cltload_rdr.GetValue(0).ToString());
-                    HttpContext.Session.SetString("engineconfig_cltratio", engineconfig_cltload_rdr.GetValue(1).ToString());
-
-                    for (int i = 0; i < engineconfig_cltload_rdr.FieldCount; i++)
-                    {
-                        eng_list.Add(engineconfig_cltload_rdr.GetValue(i).ToString());
-                    }
-                }
-                engineconfig_cltload_rdr.Close();
-                engineconfig_load_con.Close();
-
-                //query turbConfig table to get turbo location strings
-                SqlCommand engineconfig_turblocload_cmd = new SqlCommand(turbloc_query, engineconfig_load_con);
-
-                engineconfig_turblocload_cmd.Parameters.AddWithValue("@engId", engine_id);
-
-                engineconfig_load_con.Open();
-
-                SqlDataReader engineconfig_turblocload_rdr = engineconfig_turblocload_cmd.ExecuteReader();
-                while (engineconfig_turblocload_rdr.Read())
-                {
-                    ViewData["boost1location"] = engineconfig_turblocload_rdr.GetValue(0).ToString();
-                    ViewData["boost2location"] = engineconfig_turblocload_rdr.GetValue(1).ToString();
-                    ViewData["boost3location"] = engineconfig_turblocload_rdr.GetValue(2).ToString();
-                    ViewData["boost4location"] = engineconfig_turblocload_rdr.GetValue(3).ToString();
-
-                    for (int i = 0; i < engineconfig_turblocload_rdr.FieldCount; i++)
-                    {
-                        turbloc_list.Add(engineconfig_turblocload_rdr.GetValue(i).ToString());
-                    }
-                }
-                engineconfig_turblocload_rdr.Close();
-                engineconfig_load_con.Close();
-
-                //query turbo table (get turbo id's from turbConfig table first)
-                SqlCommand engineconfig_turbload_cmd = new SqlCommand(turb_query, engineconfig_load_con);
-
-                engineconfig_turbload_cmd.Parameters.AddWithValue("@engId", engine_id);
-
-                engineconfig_load_con.Open();
-
-                SqlDataReader engineconfig_turbload_rdr = engineconfig_turbload_cmd.ExecuteReader();
-                int boostno = 0;
-                while (engineconfig_turbload_rdr.Read())
-                {
-                    boostno++;
-                    HttpContext.Session.SetString("engineconfig_boost" + boostno + "type", engineconfig_turbload_rdr.GetValue(0).ToString());
-                    HttpContext.Session.SetString("engineconfig_boost" + boostno + "cust", engineconfig_turbload_rdr.GetValue(1).ToString());
-                    HttpContext.Session.SetString("engineconfig_boost" + boostno + "sn", engineconfig_turbload_rdr.GetValue(2).ToString());
-
-                    for (int i = 0; i < engineconfig_turbload_rdr.FieldCount; i++)
-                    {
-                        turb_list.Add(engineconfig_turbload_rdr.GetValue(i).ToString());
-                    }
-                    turb_list.Add(turbloc_list[boostno - 1]);   //add location from previous query too
-                }
-                HttpContext.Session.SetInt32("engineconfig_boostno", boostno);
-                engineconfig_turbload_rdr.Close();
-                engineconfig_load_con.Close();
-
-                //store value lists in session for access when saving
-                HttpContext.Session.SetObject("engineconfig_englist", eng_list);
-                HttpContext.Session.SetObject("engineconfig_turblist", turb_list);
-                //add other lists as required
-
-                return boostno;
+                return boostNo;	//turbDataRowNo = number of boost units
             }
         }
         //save data to sql db
         public void SaveData()
         {
             //page data
-            string form_type = RouteData.Values["text"].ToString();
-            int engine_id = Convert.ToInt32(RouteData.Values["id"]);
+            string formType = RouteData.Values["text"].ToString();
+            int engineId = Convert.ToInt32(RouteData.Values["id"]);
 
             //get data from initial load from session --> for comparison
-            List<string> eng_list_load = new List<string>();
-            List<string> turb_list_load = new List<string>();
-            eng_list_load = HttpContext.Session.GetObject<List<string>>("engineconfig_englist");
-            turb_list_load = HttpContext.Session.GetObject<List<string>>("engineconfig_turblist");
+            List<string> engListLoad = new List<string>();
+            List<string> turbListLoad = new List<string>();
+			if (formType != "new")
+			{
+				engListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_engList");
+				turbListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_turbList");
+			}
 
             //get entered values --> engine data
-            List<string> eng_list_current = new List<string>();
-            List<object> eng_object = new List<object>
+            List<string> engListCurrent = new List<string>();
+            List<object> engObject = new List<object>
             {
                 Engine_Data, Block_Geometry, Oil_Data, Coolant_Data
             };
-            foreach (object obj in eng_object)
+            foreach (object obj in engObject)
             {
                 foreach (var prop in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
                 {
-                    eng_list_current.Add(Convert.ToString(prop.GetValue(obj)));
+                    engListCurrent.Add(Convert.ToString(prop.GetValue(obj)));
                 }
             }
             //turbo data
-            List<string> turb_list_current = new List<string>();
-            List<object> turb_object = new List<object>
-            {
-                Boost1, Boost2, Boost3, Boost4
-            };
-            foreach (object obj in turb_object)
+            List<string> turbListCurrent = new List<string>();
+			List<object> turbObject = new List<object>();
+			for (int i = 0; i < BoostUnit_Count.Count; i++)
+			{
+				turbObject.Add(BoostUnit_Data[i]);
+			}
+            foreach (object obj in turbObject)
             {
                 foreach (var prop in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
                 {
                     if (prop.GetValue(obj) != null) //inputs not nullable so if value is null it's because the turbo doesn't exist on the form
                     {
-                        turb_list_current.Add(Convert.ToString(prop.GetValue(obj)));
+                        turbListCurrent.Add(Convert.ToString(prop.GetValue(obj)));
                     }
                 }
             }
             //now pass lists to comparison function and get tokens as output --> use to build query
             ListComparison lc = new ListComparison();
-            bool eng_token = false;
-            bool turb_token = false;
-            if (form_type != "new") //no comparison if form is new --> no values on load so no list of values
-            {
-                eng_token = lc.Compare(eng_list_load, eng_list_current);
-                if (turb_list_load.Count != turb_list_current.Count)
-                {
-                    turb_token = true;  //if count has changed --> number of turbos must have changed (inputs not nullable)
-                }
-                else
-                {
-                    turb_token = lc.Compare(turb_list_load, turb_list_current);
-                }
-            }
+            bool engDataChanged = false;
+            bool turbDataChanged = false;
+			bool turbRemoved = false;	//for engine which previously had turbos and has now had them removed
+            engDataChanged = lc.Compare(engListLoad, engListCurrent);
+            turbDataChanged = lc.Compare(turbListLoad, turbListCurrent);
+			if (turbListCurrent.Count == 0 && turbListLoad.Count != 0)
+			{
+				turbRemoved = true;
+			}
 
             //create building blocks of sql queries
-            string query = null;
             SqlQueries sql = new SqlQueries();
 
             //##### eng insert and update queries #####
             //columns
-            List<Column> eng_columns = new List<Column>
+            List<SqlColumn> engColumns = new List<SqlColumn>
             {
-                new Column { Name = "locationTypeId", Join = "a" },
-                new Column { Name = "engNumb", Parameterized = true, Value = Engine_Data.EngineNo }, //add value if column has parameter
-                new Column { Name = "projectId", Join = "b" },
-                new Column { Name = "engTypeId", Join = "c" },
-                new Column { Name = "capacity", Parameterized = true, Value = Block_Geometry.Capacity.ToString() },
-                new Column { Name = "cylNo", Parameterized = true, Value = Engine_Data.CylinderNo.ToString() },
-                new Column { Name = "employeeId", Join = "d" },
-                new Column { Name = "bore", Parameterized = true, Value = Block_Geometry.Bore.ToString() },
-                new Column { Name = "stroke", Parameterized = true, Value = Block_Geometry.Stroke.ToString() },
-                new Column { Name = "crankOffset", Parameterized = true, Value = Block_Geometry.CrankOffset.ToString() },
-                new Column { Name = "rodLength", Parameterized = true, Value = Block_Geometry.RodLength.ToString() },
-                new Column { Name = "cr", Parameterized = true, Value = Block_Geometry.CRNominal.ToString() },
-                new Column { Name = "crankThrow", Parameterized = true, Value = Block_Geometry.CrankThrow.ToString() },
-                new Column { Name = "pinOffset", Parameterized = true, Value = Block_Geometry.PinOffset.ToString() },
-                new Column { Name = "engDesc", Parameterized = true, Value = Engine_Data.Description }
+                new SqlColumn { Name = "locationTypeId", Join = "a" },
+                new SqlColumn { Name = "engNumb", Parameterized = true, Value = Engine_Data.EngineNo }, //add value if column has parameter
+                new SqlColumn { Name = "projectId", Join = "b" },
+                new SqlColumn { Name = "engTypeId", Join = "c" },
+                new SqlColumn { Name = "capacity", Parameterized = true, Value = Block_Geometry.Capacity.ToString() },
+                new SqlColumn { Name = "cylNo", Parameterized = true, Value = Engine_Data.CylinderNo.ToString() },
+                new SqlColumn { Name = "employeeId", Join = "d" },
+                new SqlColumn { Name = "bore", Parameterized = true, Value = Block_Geometry.Bore.ToString() },
+                new SqlColumn { Name = "stroke", Parameterized = true, Value = Block_Geometry.Stroke.ToString() },
+                new SqlColumn { Name = "crankOffset", Parameterized = true, Value = Block_Geometry.CrankOffset.ToString() },
+                new SqlColumn { Name = "rodLength", Parameterized = true, Value = Block_Geometry.RodLength.ToString() },
+                new SqlColumn { Name = "cr", Parameterized = true, Value = Block_Geometry.CRNominal.ToString() },
+                new SqlColumn { Name = "crankThrow", Parameterized = true, Value = Block_Geometry.CrankThrow.ToString() },
+                new SqlColumn { Name = "pinOffset", Parameterized = true, Value = Block_Geometry.PinOffset.ToString() },
+                new SqlColumn { Name = "engDesc", Parameterized = true, Value = Engine_Data.Description }
             };
             //table
-            List<Table> eng_tables = new List<Table>
+            List<SqlTable> engTables = new List<SqlTable>
             {
-                new Table { Name = "locationType", Alias = "a" },
-                new Table { Name = "project", Alias = "b" },
-                new Table { Name = "engType", Alias = "c" },
-                new Table { Name = "employees", Alias = "d" }
+                new SqlTable { Name = "locationType", Alias = "a" },
+                new SqlTable { Name = "project", Alias = "b" },
+                new SqlTable { Name = "engType", Alias = "c" },
+                new SqlTable { Name = "employees", Alias = "d" }
             };
             //projectCode value --> special case in parameter fn. eventually
             string[] project = Engine_Data.Project.Split(new char[] { ' ' }, 2);
-            string code = project[0];
-            string eng = project[1].Trim();
+            string projectCode = project[0];
+            string engineType = project[1].Trim();
             //filters
-            List<Filter> eng_filters = new List<Filter>
+            List<SqlFilter> engFilters = new List<SqlFilter>
             {
-                new Filter { Type = "locationType", Join = "a", Value = Engine_Data.Location }, //add value to filters if used in UPDATE or INSERT statements
-                new Filter { Type = "projectCode", Join = "b", Value = code},
-                new Filter { Type = "engineType", Join = "b", Value = eng },
-                new Filter { Type = "engType", Join = "c", Value = Engine_Data.Type },
-                new Filter { Type = "userName", Join = "d", Value = HttpContext.Session.GetString("username") }
+                new SqlFilter { Type = "locationType", Join = "a", Value = Engine_Data.Location }, //add value to filters if used in UPDATE or INSERT statements
+                new SqlFilter { Type = "projectCode", Join = "b", Value = projectCode},
+                new SqlFilter { Type = "engineType", Join = "b", Value = engineType },
+                new SqlFilter { Type = "engType", Join = "c", Value = Engine_Data.Type },
+                new SqlFilter { Type = "userName", Join = "d", Value = HttpContext.Session.GetString("username") }
             };
             //INSERT query
-            string eng_insert = SqlQueries.Declare_engId +      //declare table + variable to store engId value
-                sql.Insert(eng_columns, "eng") +                //insert into listed columns in eng table
+            string engInsert = SqlQueries.Declare_engId +      //declare table + variable to store engId value
+                sql.Insert(engColumns, "eng") +                //insert into listed columns in eng table
                 SqlQueries.Output_engId +                       //output new engId into variable
-                sql.Select(eng_columns) +                       //select columns
-                sql.From(eng_tables) +                          //from tables
-                sql.Where(eng_filters) +                        //where columns = parameters
+                sql.Select(engColumns) +                       //select columns
+                sql.From(engTables) +                          //from tables
+                sql.Where(engFilters) +                        //where columns = parameters
                 SqlQueries.End +                                //semicolon
                 SqlQueries.Select_engId;                        //select new engId into variable
 
             //make any changes to lists as required by each query here
-            eng_columns.Add(new Column { Name = "engEdited", Parameterized = true, Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") });   //add extra columns for UPDATE query
-            eng_filters.Add(new Filter { Type = "engId", Value = engine_id.ToString() });   //add extra filters for UPDATE query
+            engColumns.Add(new SqlColumn { Name = "engEdited", Parameterized = true, Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") });   //add extra columns for UPDATE query
+            engFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });   //add extra filters for UPDATE query
 
             //UPDATE query
-            string eng_update = sql.Update(eng_columns, "eng") +
-                sql.From(eng_tables) +
-                sql.Where(eng_filters) +
+            string engUpdate = sql.Update(engColumns, "eng") +
+                sql.From(engTables) +
+                sql.Where(engFilters) +
                 SqlQueries.End;
 
             //##### oil queries #####
-            List<Column> oil_columns = new List<Column>
+            List<SqlColumn> oilColumns = new List<SqlColumn>
             {
-                new Column { Name = "engId", FromVariable = "engId_new" },  //select engId from variable
-                new Column { Name = "oilQuantity", Parameterized = true, Value = null },    //no field for oil/coolant quantity yet
-                new Column { Name = "oilTypeId", Join = "a" }
+                new SqlColumn { Name = "engId", FromVariable = "engId_new" },  //select engId from variable
+                new SqlColumn { Name = "oilQuantity", Parameterized = true, Value = null },    //no field for oil/coolant quantity yet
+                new SqlColumn { Name = "oilTypeId", Join = "a" }
             };
-            List<Table> oil_tables = new List<Table>
+            List<SqlTable> oilTables = new List<SqlTable>
             {
-                new Table { Name = "oilType", Alias = "a" }
+                new SqlTable { Name = "oilType", Alias = "a" }
             };
-            List<Filter> oil_filters = new List<Filter>
+            List<SqlFilter> oilFilters = new List<SqlFilter>
             {
-                new Filter { Type = "oilManufacturer", Join = "a", Value = Oil_Data.Manufacturer },
-                new Filter { Type = "oilRange", Join = "a", Value = Oil_Data.Range },
-                new Filter { Type = "oilGrade", Join = "a", Value = Oil_Data.Grade }
+                new SqlFilter { Type = "oilManufacturer", Join = "a", Value = Oil_Data.Manufacturer },
+                new SqlFilter { Type = "oilRange", Join = "a", Value = Oil_Data.Range },
+                new SqlFilter { Type = "oilGrade", Join = "a", Value = Oil_Data.Grade }
             };
-            string oil_insert = sql.Insert(oil_columns, "oil") +
-                sql.Select(oil_columns) +
-                sql.From(oil_tables) +
-                sql.Where(oil_filters) +
+            string oilInsert = sql.Insert(oilColumns, "oil") +
+                sql.Select(oilColumns) +
+                sql.From(oilTables) +
+                sql.Where(oilFilters) +
                 SqlQueries.End;
 
             //make changes to lists as required
-            oil_columns.RemoveAll(x => x.Name == "engId");  //remove engId from column list --> not inserting anymore
-            oil_filters.Add(new Filter { Type = "engId", Value = engine_id.ToString() });
+            oilColumns.RemoveAll(x => x.Name == "engId");  //remove engId from column list --> not inserting anymore
+            oilFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
 
-            string oil_update = sql.Update(oil_columns, "oil") +
-                sql.From(oil_tables) +
-                sql.Where(oil_filters) +
+            string oilUpdate = sql.Update(oilColumns, "oil") +
+                sql.From(oilTables) +
+                sql.Where(oilFilters) +
                 SqlQueries.End;
 
             //##### coolant queries #####
-            List<Column> clt_columns = new List<Column>
+            List<SqlColumn> cltColumns = new List<SqlColumn>
             {
-                new Column { Name = "engId", FromVariable = "engId_new" },
-                new Column { Name = "coolantQuantity", Parameterized = true, Value = null },
-                new Column { Name = "coolantTypeId", Join = "a" }
+                new SqlColumn { Name = "engId", FromVariable = "engId_new" },
+                new SqlColumn { Name = "coolantQuantity", Parameterized = true, Value = null },
+                new SqlColumn { Name = "coolantTypeId", Join = "a" }
             };
-            List<Table> clt_tables = new List<Table>
+            List<SqlTable> cltTables = new List<SqlTable>
             {
-                new Table { Name = "coolantType", Alias = "a" }
+                new SqlTable { Name = "coolantType", Alias = "a" }
             };
-            List<Filter> clt_filters = new List<Filter>
+            List<SqlFilter> cltFilters = new List<SqlFilter>
             {
-                new Filter { Type = "coolantType", Join = "a", Value = Coolant_Data.Type },
-                new Filter { Type = "coolantRatio", Join = "a", Value = Coolant_Data.Ratio }
+                new SqlFilter { Type = "coolantType", Join = "a", Value = Coolant_Data.Type },
+                new SqlFilter { Type = "coolantRatio", Join = "a", Value = Coolant_Data.Ratio }
             };
-            string clt_insert = sql.Insert(clt_columns, "coolant") +
-                sql.Select(clt_columns) +
-                sql.From(clt_tables) +
-                sql.Where(clt_filters) +
+            string cltInsert = sql.Insert(cltColumns, "coolant") +
+                sql.Select(cltColumns) +
+                sql.From(cltTables) +
+                sql.Where(cltFilters) +
                 SqlQueries.End;
 
-            clt_columns.RemoveAll(x => x.Name == "engId");
-            clt_filters.Add(new Filter { Type = "engId", Value = engine_id.ToString() });
+            cltColumns.RemoveAll(x => x.Name == "engId");
+            cltFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
 
-            string clt_update = sql.Update(clt_columns, "coolant") +
-                sql.From(clt_tables) +
-                sql.Where(clt_filters) +
+            string cltUpdate = sql.Update(cltColumns, "coolant") +
+                sql.From(cltTables) +
+                sql.Where(cltFilters) +
                 SqlQueries.End;
 
             //##### turbo queries #####
-            List<Column> turb_columns = new List<Column>();
-            if (form_type == "upd" && !eng_token && turb_token) //if updating turbo data only
-            {
-                turb_columns.Add(new Column { Name = "engId", Parameterized = true, Value = engine_id.ToString() });    //engId value from form (parameter)
+            List<SqlColumn> turbColumns = new List<SqlColumn>();
+            if ((formType == "upd" && !engDataChanged && turbDataChanged) ||    //"update" --> updating turbo data only --> new turbConfig for old engId
+				(formType == "edt"))											//"edit" --> editing engine to have turbos where it didn't previously
+			{
+                turbColumns.Add(new SqlColumn { Name = "engId", Parameterized = true, Value = engineId.ToString() });    //engId value from url
             }
             else
             {
-                turb_columns.Add(new Column { Name = "engId", FromVariable = "engId_new" });    //engId from sql variable
+                turbColumns.Add(new SqlColumn { Name = "engId", FromVariable = "engId_new" });    //engId from sql variable
             }
-            List<Column> turb_columns_update = new List<Column>();
-            List<Table> turb_tables = new List<Table>();
-            List<Filter> turb_filters = new List<Filter>();
-            List<Filter> turb_filters_update = new List<Filter>();
+            List<SqlTable> turbTables = new List<SqlTable>();
+            List<SqlFilter> turbFilters = new List<SqlFilter>();
             char z = 'a';  //use a character as alias --> can increment in loop
-            object boost_obj = null;    //for form data objects
+            object boostObj = null;    //for form data objects
 
-            for (int i = 1; i <= Boost_No.Number; i++)  //for as many boost units as specified by user
+            for (int i = 1; i <= BoostUnit_Count.Count; i++)  //for as many boost units as specified by user
             {
                 string zz = z.ToString() + z.ToString();
                 string zzz = z.ToString() + z.ToString() + z.ToString();
-                switch (i)
+				boostObj = BoostUnit_Data[i - 1];
+                turbColumns.AddRange(new List<SqlColumn>
                 {
-                    case 1:
-                        boost_obj = Boost1;
-                        break;
-                    case 2:
-                        boost_obj = Boost2;
-                        break;
-                    case 3:
-                        boost_obj = Boost3;
-                        break;
-                    case 4:
-                        boost_obj = Boost4;
-                        break;
-                }
-                turb_columns.AddRange(new List<Column>
-                {
-                    new Column { Name = "turbId" + i, JoinName = "turbId", Join = z.ToString() },  //different parameter name changes param name set in parameterization function
-                    new Column { Name = "turbLoc" + i, Parameterized = true, Value = boost_obj.GetType().GetProperty("Location").GetValue(boost_obj, null).ToString() }
+                    new SqlColumn { Name = "turbId" + i, JoinName = "turbId", Join = z.ToString() },  //different parameter name changes param name set in parameterization function
+                    new SqlColumn { Name = "turbLoc" + i, Parameterized = true, Value = boostObj.GetType().GetProperty("Location").GetValue(boostObj, null).ToString() }
                 });
-                turb_tables.AddRange(new List<Table>
+                turbTables.AddRange(new List<SqlTable>
                 {
-                    new Table { Name = "turbo", Alias = z.ToString(), InnerJoins = new List<InnerJoin>
+                    new SqlTable { Name = "turbo", Alias = z.ToString(), InnerJoins = new List<SqlInnerJoin>
                     {
-                        new InnerJoin { Table = "turbType", AliasA = z.ToString(), AliasB = zz, ColumnA = "turbTypeId" },    //join turbType to turbo
-                        new InnerJoin { Table = "boostingType", AliasA = zz, AliasB = zzz, ColumnA = "boostingTypeId" } //join boostingType to turbType
+                        new SqlInnerJoin { Table = "turbType", AliasA = z.ToString(), AliasB = zz, ColumnA = "turbTypeId" },    //join turbType to turbo
+                        new SqlInnerJoin { Table = "boostingType", AliasA = zz, AliasB = zzz, ColumnA = "boostingTypeId" } //join boostingType to turbType
                     }}
                 });
-                turb_filters.AddRange(new List<Filter>
+                turbFilters.AddRange(new List<SqlFilter>
                 {
-                    new Filter { Type = "turbSn", ParameterName = "turbSn" + i, Join = z.ToString(), Value = boost_obj.GetType().GetProperty("Serial").GetValue(boost_obj, null).ToString() },   //serial no from turbo table
-                    new Filter { Type = "customerPn", ParameterName = "customerPn" + i, Join = zz, Value = boost_obj.GetType().GetProperty("CustomerPartNo").GetValue(boost_obj, null).ToString() },    //part no from turbType
-                    new Filter { Type = "boostingType", ParameterName = "boostingType" + i, Join = zzz, Value = boost_obj.GetType().GetProperty("Type").GetValue(boost_obj, null).ToString() }    //boosting type from boostingType
+                    new SqlFilter { Type = "turbSn", ParameterName = "turbSn" + i, Join = z.ToString(), Value = boostObj.GetType().GetProperty("Serial").GetValue(boostObj, null).ToString() },   //serial no from turbo table
+                    new SqlFilter { Type = "customerPn", ParameterName = "customerPn" + i, Join = zz, Value = boostObj.GetType().GetProperty("CustomerPartNo").GetValue(boostObj, null).ToString() },    //part no from turbType
+                    new SqlFilter { Type = "boostingType", ParameterName = "boostingType" + i, Join = zzz, Value = boostObj.GetType().GetProperty("Type").GetValue(boostObj, null).ToString() }    //boosting type from boostingType
                 });
                 z++;    //increment character index a --> b --> c etc.
             }
             //build queries
             //INSERT
-            string turb_insert = sql.Insert(turb_columns, "turbConfig") +
-                sql.Select(turb_columns) +
-                sql.From(turb_tables) +
-                sql.Where(turb_filters) +
+            string turbInsert = sql.Insert(turbColumns, "turbConfig") +
+                sql.Select(turbColumns) +
+                sql.From(turbTables) +
+                sql.Where(turbFilters) +
                 SqlQueries.End;
 
             //change lists
-            turb_columns.RemoveAll(x => x.Name == "engId");
-            turb_filters.Add(new Filter { Type = "engId", Value = engine_id.ToString() });
+            turbColumns.RemoveAll(x => x.Name == "engId");
+            turbFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
 
             //UPDATE
-            string turb_update = sql.Update(turb_columns, "turbConfig") +
-                sql.From(turb_tables) +
-                sql.Where(turb_filters) +
+            string turbUpdate = sql.Update(turbColumns, "turbConfig") +
+                sql.From(turbTables) +
+                sql.Where(turbFilters) +
                 SqlQueries.End;
 
-            //DELETE --> if user makes a turbo config by accident and then removes it using "edit"
-            string turb_delete = SqlQueries.Delete_turbConfig;
+			//##### turbNull queries #####
+			//if engine previously had turbos --> user has now edited/updated to not have turbos
+			List<SqlColumn> turbNullColumns = new List<SqlColumn>
+			{
+				new SqlColumn { Name = "turbId1", Parameterized = true, Value = "31" },
+				new SqlColumn { Name = "turbLoc1", Parameterized = true, Value = "Null Placeholder" }
+			};
+			for (int i = 2; i <= 4; i++)
+			{
+				turbNullColumns.Add(new SqlColumn { Name = "turbId" + i, Parameterized = true, Value = null });
+				turbNullColumns.Add(new SqlColumn { Name = "turbLoc" + i, Parameterized = true, Value = null });
+			}
+			if (formType == "upd" && !engDataChanged && turbDataChanged)
+			{
+				turbNullColumns.Add(new SqlColumn { Name = "engId", Parameterized = true, Value = engineId.ToString() });
+			}
+			else
+			{
+				turbNullColumns.Add(new SqlColumn { Name = "engId", FromVariable = "engId_new" });
+			}
+			//no tables required --> specific values given, not taken from other tables
+			List<SqlFilter> turbNullFilters = new List<SqlFilter>();
 
-            //now build the query
-            switch (form_type)
-            {
-                case "new":
-                    //new engine --> new engId
-                    query += eng_insert + oil_insert + clt_insert;
-                    if (turb_list_current.Count != 0)
-                    {
-                        //new turbConfigId but only if required
-                        query += turb_insert;
-                    }
-                    break;
-                case "upd":
-                    if (eng_token && turb_token)
-                    {
-                        //update, engine and turbo data changed --> new engId and turbConfigId
-                        query += eng_insert + oil_insert + clt_insert + turb_insert;
-                    }
-                    else if (eng_token)
-                    {
-                        //update, only engine changed --> new engId and turbConfigId (to correspond to new engId)
-                        query += eng_insert + oil_insert + clt_insert;
-                        if (turb_list_current.Count != 0)   //add a new turbConfigId if turbo data exists
-                        {
-                            query += turb_insert;
-                        }
-                    }
-                    else if (turb_token)
-                    {
-                        //update, only turbo changed --> new turbConfigId relating to old engId
-                        query += turb_insert;
-                    }
-                    else
-                    {
-                        //no changes
-                        return;
-                    }
-                    break;
-                case "edt":
-                    if (eng_token && turb_token)
-                    {
-                        //edit --> update both engine and turbConfig entries
-                        query += eng_update + oil_update + clt_update + turb_update;
-                    }
-                    else if (eng_token)
-                    {
-                        //edit --> only engine
-                        query += eng_update + oil_update + clt_update;
-                        if (turb_list_current.Count != 0)
-                        {
-                            query += turb_insert;   //add a new turbConfig if there wasn't one already on edit
-                        }
-                    }
-                    else if (turb_token)
-                    {
-                        //edit --> only turbo
-                        if (turb_list_load.Count > 0 && turb_list_current.Count == 0)
-                        {
-                            query += turb_delete;   //if engine previously had turbos and doesn't anymore
-                        }
-                        else
-                        {
-                            query += turb_insert;
-                        }
-                    }
-                    else
-                    {
-                        return;
-                    }
-                    break;
-                default:
-                    return;
-            }
+			//INSERT
+			string turbInsertNull = sql.Insert(turbNullColumns, "turbConfig") +
+				sql.Select(turbNullColumns);
+
+			turbNullColumns.RemoveAll(x => x.Name == "engId");
+			turbNullFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
+
+			//UPDATE
+			string turbUpdateNull = sql.Update(turbNullColumns, "turbConfig") +
+				sql.Where(turbNullFilters);
+
+			//now build the query
+			string eng = null;
+			string oil = null;
+			string clt = null;
+			string turb = null;
+			string turbNull = null;	//for updating/editing turbConfig entries to have no turbo data in them
+			string query = null;
+
+			switch (formType)
+			{
+				case "edt":	//use update queries if correcting errors ("edit")
+					eng = engUpdate;
+					oil = oilUpdate;
+					clt = cltUpdate;
+					turb = turbUpdate;
+					turbNull = turbUpdateNull;
+					break;
+				default:	//else insert new entries ("new"/"update")
+					eng = engInsert;
+					oil = oilInsert;
+					clt = cltInsert;
+					turb = turbInsert;
+					turbNull = turbInsertNull;
+					break;
+			}
+			if (engDataChanged) //if engine data has changed
+			{
+				query += eng + oil + clt;	
+			}
+			if (turbDataChanged)	//if turbo data has changed
+			{
+				if (turbRemoved)	//if turbos have been removed
+				{
+					query += turbNull;
+				}
+				else
+				{
+					if (turbListLoad.Count != 0)	//if engine previously had turbos
+					{
+						query += turb;	//insert new or update existing turbConfig based on form type
+					}
+					else
+					{
+						query += turbInsert;	//if it didn't --> need to insert new turbConfig irrespective of form type
+					}
+				}
+			}
+			else
+			{
+				if (turbListCurrent.Count != 0 && formType == "upd")
+				{ 
+					query += turb;	//if turbos do exist but haven't changed from load (turbDataChanged = false)
+									//if "new" --> no turbConfig required
+									//if "update" --> create a new turbConfig to match new engId containing old data
+									//if "edit" --> engId has not changed so no new turbConfig requierd
+				}
+			}
 
             //query sql db
-            using (SqlConnection engineconfig_save_con = new SqlConnection())
+            using (SqlConnection engineConfigSaveDataCon = new SqlConnection())
             {
-                engineconfig_save_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-                    "user id=" + SqlInfo.UserID + ";" +
-                    "password=" + SqlInfo.PassWord + ";" +
-                    "database=" + SqlInfo.DataBase + ";" +
-                    "Connect Timeout=10;");
+				sql.Connect(engineConfigSaveDataCon);
 
-                //query --> all queries concatenated together because otherwise sql local variables don't work properly
-                SqlCommand engineconfig_save_cmd = new SqlCommand(query, engineconfig_save_con);
-
-                //parameterize query
-                List<Column> all_columns = eng_columns.Concat(oil_columns).Concat(clt_columns).Concat(turb_columns).ToList();
-                List<Filter> all_filters = eng_filters.Concat(oil_filters).Concat(clt_filters).Concat(turb_filters).ToList();
-                sql.Parameterize(engineconfig_save_cmd, all_columns, all_filters);
-
-                //execute query
-                engineconfig_save_con.Open();
-                engineconfig_save_cmd.ExecuteNonQuery();//go 1 by 1
-                engineconfig_save_con.Close();
+				List<SqlColumn> allColumns = engColumns.Concat(oilColumns).Concat(cltColumns).Concat(turbColumns).Concat(turbNullColumns).ToList();
+				List<SqlFilter> allFilters = engFilters.Concat(oilFilters).Concat(cltFilters).Concat(turbFilters).Concat(turbNullFilters).ToList();
+				sql.ExecuteVoid(engineConfigSaveDataCon, query, allColumns, allFilters);
             }
         }
         public string DropDownHTML(string type, int boostno = 0)	//boostno only used for boostingtype --> optional input (0 is default value)
@@ -723,69 +629,69 @@ namespace MODS.Pages.Services.EngineConfiguration
             {
                 case "Location":
                     //get current value of dropdown from session storage --> if form is new then empty
-                    selected_value = HttpContext.Session.GetString("engineconfig_location");
+                    selected_value = HttpContext.Session.GetString("engineConfig_location");
                     //read data from sql table
                     table = "locationType";
                     column_query = "locationType";
                     break;
                 case "Project":
-                    selected_value = HttpContext.Session.GetString("engineconfig_project");
+                    selected_value = HttpContext.Session.GetString("engineConfig_project");
                     table = "project";
                     column_query = "(projectCode + ' ' + engineType)";
                     break;
                 case "EngineType":
-                    selected_value = HttpContext.Session.GetString("engineconfig_enginetype");
+                    selected_value = HttpContext.Session.GetString("engineConfig_engineType");
                     table = "engType";
                     column_query = "engType";
                     break;
                 case "BoostType":
-                    selected_value = HttpContext.Session.GetString("engineconfig_boost" + boostno + "type");
+                    selected_value = HttpContext.Session.GetString("engineConfig_boostType" + boostno);
                     table = "boostingType ORDER BY boostingTypeId ASC";
                     column_query = "boostingType";
                     break;
                 case "OilManufacturer":
-                    selected_value = HttpContext.Session.GetString("engineconfig_oilmanufacturer");
+                    selected_value = HttpContext.Session.GetString("engineConfig_oilManufacturer");
                     table = "oilType";
                     column_query = "DISTINCT oilManufacturer";
                     break;
                 case "CoolantType":
-                    selected_value = HttpContext.Session.GetString("engineconfig_clttype");
+                    selected_value = HttpContext.Session.GetString("engineConfig_cltType");
                     table = "coolantType";
                     column_query = "DISTINCT coolantType";
                     break;
                 default:
                     return "";
             }
-            using (SqlConnection engineconfig_dropdown_con = new SqlConnection())
+            using (SqlConnection engineConfig_dropdown_con = new SqlConnection())
             {
-                engineconfig_dropdown_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
+                engineConfig_dropdown_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
                     "user id=" + SqlInfo.UserID + ";" +
                     "password=" + SqlInfo.PassWord + ";" +
                     "database=" + SqlInfo.DataBase + ";" +
                     "Connect Timeout=10;");
 
-                SqlCommand engineconfig_dropdown_cmd = new SqlCommand(
-                    "SELECT " + column_query + " FROM " + table, engineconfig_dropdown_con);
+                SqlCommand engineConfig_dropdown_cmd = new SqlCommand(
+                    "SELECT " + column_query + " FROM " + table, engineConfig_dropdown_con);
 
-                engineconfig_dropdown_con.Open();
-                SqlDataReader engineconfig_dropdown_rdr = engineconfig_dropdown_cmd.ExecuteReader();
+                engineConfig_dropdown_con.Open();
+                SqlDataReader engineConfig_dropdown_rdr = engineConfig_dropdown_cmd.ExecuteReader();
 
                 //create string of sql data and html elements to make table
                 string dropdown_html = null;
-                while (engineconfig_dropdown_rdr.Read())
+                while (engineConfig_dropdown_rdr.Read())
                 {
                     dropdown_html += "<option";
                     //if value matches current value then add selected attribute
-                    if (Convert.ToString(engineconfig_dropdown_rdr.GetValue(0)) == selected_value)
+                    if (Convert.ToString(engineConfig_dropdown_rdr.GetValue(0)) == selected_value)
                     {
                         dropdown_html += " selected='selected'";
                     }
-                    dropdown_html += " value='" + engineconfig_dropdown_rdr.GetValue(0) + "'>" +
-                        engineconfig_dropdown_rdr.GetValue(0) + "</option>";
+                    dropdown_html += " value='" + engineConfig_dropdown_rdr.GetValue(0) + "'>" +
+                        engineConfig_dropdown_rdr.GetValue(0) + "</option>";
                 }
                 //close sql connection
-                engineconfig_dropdown_rdr.Close();
-                engineconfig_dropdown_con.Close();
+                engineConfig_dropdown_rdr.Close();
+                engineConfig_dropdown_con.Close();
                 return dropdown_html;
             }
         }
@@ -813,7 +719,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     join_string = "";
                     filter_string = "oilManufacturer = @manufacturer";
                     sort_string = "oilRange ASC";
-                    selected_value = HttpContext.Session.GetString("engineconfig_oiltype");
+                    selected_value = HttpContext.Session.GetString("engineConfig_oilType");
                     break;
                 case "oilgrade":
                     column_string = "oilGrade";
@@ -821,7 +727,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     join_string = "";
                     filter_string = "oilManufacturer = @manufacturer AND oilRange = @range";
                     sort_string = "oilGrade ASC";
-                    selected_value = HttpContext.Session.GetString("engineconfig_oilgrade");
+                    selected_value = HttpContext.Session.GetString("engineConfig_oilGrade");
                     break;
                 case "cltratio":
                     column_string = "coolantRatio";
@@ -829,7 +735,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     join_string = "";
                     filter_string = "coolantType = @clttype";
                     sort_string = "coolantRatio ASC";
-                    selected_value = HttpContext.Session.GetString("engineconfig_cltratio");
+                    selected_value = HttpContext.Session.GetString("engineConfig_cltRatio");
                     break;
                 case "boostcust":
                     column_string = "customerPn";
@@ -837,7 +743,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     join_string = " INNER JOIN dbo.boostingType AS b ON a.boostingTypeId = b.boostingTypeId)";
                     filter_string = "boostingType = @boosttype";
                     sort_string = "customerPn ASC";
-                    selected_value = HttpContext.Session.GetString("engineconfig_boost" + boostno + "cust");
+                    selected_value = HttpContext.Session.GetString("engineConfig_boostCust" + boostno);
                     break;
                 case "boostsn":
                     //if turbo type is such that there are no matching serial numbers (remove as tables are populated further)
@@ -851,90 +757,77 @@ namespace MODS.Pages.Services.EngineConfiguration
                         "INNER JOIN dbo.boostingType AS c ON b.boostingTypeId = c.boostingTypeId)";
                     filter_string = "boostingType = @boosttype AND customerPn = @boostcust";
                     sort_string = "1";
-                    selected_value = HttpContext.Session.GetString("engineconfig_boost" + boostno + "sn");
+                    selected_value = HttpContext.Session.GetString("engineConfig_boostSn" + boostno);
                     break;
                 default:
                     return new JsonResult("");
             }
 
-            using (SqlConnection engineconfig_conditionaldropdown_con = new SqlConnection())
+            using (SqlConnection engineConfig_conditionaldropdown_con = new SqlConnection())
             {
-                engineconfig_conditionaldropdown_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
+                engineConfig_conditionaldropdown_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
                     "user id=" + SqlInfo.UserID + ";" +
                     "password=" + SqlInfo.PassWord + ";" +
                     "database=" + SqlInfo.DataBase + ";" +
                     "Connect Timeout=10;");
 
-                SqlCommand engineconfig_conditionaldropdown_cmd = new SqlCommand(
+                SqlCommand engineConfig_conditionaldropdown_cmd = new SqlCommand(
                     "SELECT " + column_string + " FROM " + table + join_string + " WHERE " + filter_string + " ORDER BY " + sort_string,
-                    engineconfig_conditionaldropdown_con);
+                    engineConfig_conditionaldropdown_con);
 
                 //add parameters
                 switch (type)
                 {
                     case "oiltype":
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@manufacturer", condition1);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@manufacturer", condition1);
                         break;
                     case "oilgrade":
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@manufacturer", condition1);
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@range", condition2);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@manufacturer", condition1);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@range", condition2);
                         break;
                     case "cltratio":
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@clttype", condition1);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@clttype", condition1);
                         break;
                     case "boostcust":
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@boosttype", condition1);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@boosttype", condition1);
                         break;
                     case "boostsn":
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@boosttype", condition1);
-                        engineconfig_conditionaldropdown_cmd.Parameters.AddWithValue("@boostcust", condition2);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@boosttype", condition1);
+                        engineConfig_conditionaldropdown_cmd.Parameters.AddWithValue("@boostcust", condition2);
                         break;
                 }
 
-                engineconfig_conditionaldropdown_con.Open();
-                SqlDataReader engineconfig_conditionaldropdown_rdr = engineconfig_conditionaldropdown_cmd.ExecuteReader();
+                engineConfig_conditionaldropdown_con.Open();
+                SqlDataReader engineConfig_conditionaldropdown_rdr = engineConfig_conditionaldropdown_cmd.ExecuteReader();
 
                 //create string of sql data and html elements to make table
                 string conditional_dropdown_html = null;
-                while (engineconfig_conditionaldropdown_rdr.Read())
+                while (engineConfig_conditionaldropdown_rdr.Read())
                 {
                     conditional_dropdown_html += "<option";
                     //if value matches current value then add selected attribute
-                    if (engineconfig_conditionaldropdown_rdr.GetValue(0).ToString() == selected_value)
+                    if (engineConfig_conditionaldropdown_rdr.GetValue(0).ToString() == selected_value)
                     {
                         conditional_dropdown_html += " selected='selected'";
                     }
-                    conditional_dropdown_html += " value='" + engineconfig_conditionaldropdown_rdr.GetValue(0).ToString() + "'>" +
-                        engineconfig_conditionaldropdown_rdr.GetValue(0).ToString() + "</option>";
+                    conditional_dropdown_html += " value='" + engineConfig_conditionaldropdown_rdr.GetValue(0).ToString() + "'>" +
+                        engineConfig_conditionaldropdown_rdr.GetValue(0).ToString() + "</option>";
                 }
                 //close sql connection
-                engineconfig_conditionaldropdown_rdr.Close();
-                engineconfig_conditionaldropdown_con.Close();
+                engineConfig_conditionaldropdown_rdr.Close();
+                engineConfig_conditionaldropdown_con.Close();
                 //return string to js function --> js sets as dropdown html
                 return new JsonResult(conditional_dropdown_html);
             }
         }
         public IActionResult OnPostSubmit()
         {
-            //save data to sql db
-            SaveData();
+			//save data to sql db
+			SaveData();
 
             //clear all session variables for this form
-            HttpContext.Session.Remove("engineconfig_project");
-            HttpContext.Session.Remove("engineconfig_location");
-            HttpContext.Session.Remove("engineconfig_enginetype");
-            HttpContext.Session.Remove("engineconfig_oilmanufacturer");
-            HttpContext.Session.Remove("engineconfig_oiltype");
-            HttpContext.Session.Remove("engineconfig_oilgrade");
-            HttpContext.Session.Remove("engineconfig_clttype");
-            HttpContext.Session.Remove("engineconfig_cltratio");
-            for (int i = 1; i <= 4; i++)
-            {
-                HttpContext.Session.Remove("engineconfig_boost" + i + "type");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "cust");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "sn");
-            }
-            HttpContext.Session.Remove("engineconfig_boostno");
+            ClearSession cs = new ClearSession();
+            cs.Form("engineConfig");
 
             //add values to session storage for "FormSubmit" success message then redirect
             HttpContext.Session.SetString("submit_service", "Eng. Config.");
@@ -945,26 +838,13 @@ namespace MODS.Pages.Services.EngineConfiguration
             return new RedirectResult("/Services/FormSubmit");
         }
         public IActionResult OnPostBack()
-        {
+		{ 
             //reset form type on going back to menu
-            HttpContext.Session.SetBoolean("engineconfig_formtype", false);
+            HttpContext.Session.SetBoolean("engineConfig_formtype", false);
 
             //clear session variables
-            HttpContext.Session.Remove("engineconfig_project");
-            HttpContext.Session.Remove("engineconfig_location");
-            HttpContext.Session.Remove("engineconfig_enginetype");
-            HttpContext.Session.Remove("engineconfig_oilmanufacturer");
-            HttpContext.Session.Remove("engineconfig_oiltype");
-            HttpContext.Session.Remove("engineconfig_oilgrade");
-            HttpContext.Session.Remove("engineconfig_clttype");
-            HttpContext.Session.Remove("engineconfig_cltratio");
-            for (int i = 1; i <= 4; i++)
-            {
-                HttpContext.Session.Remove("engineconfig_boost" + i + "type");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "cust");
-                HttpContext.Session.Remove("engineconfig_boost" + i + "sn");
-            }
-            HttpContext.Session.Remove("engineconfig_boostno");
+            ClearSession cs = new ClearSession();
+            cs.Form("engineConfig");
 
             //redirect back to menu
             return new RedirectToPageResult("/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
@@ -1013,10 +893,8 @@ namespace MODS.Pages.Services.EngineConfiguration
     }
     public class BlockGeometry
     {
-        [RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]     //1 d.p.
-        public decimal? Capacity { get; set; }           //entered by user from manufacturer data
-                                                         //use ? to indicate value is nullable (data type double is not nullable by default)
-                                                         //must be nullable data type otherwise will be regarded as required even if you don't want it to be
+        [RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]     //1 d.p. --> calculated automatically, can also be entered by user
+        public decimal Capacity { get; set; }
 
         [Required(ErrorMessage = "Bore Required!")]
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]    //values to 2 d.p.
@@ -1048,9 +926,9 @@ namespace MODS.Pages.Services.EngineConfiguration
         [Required(ErrorMessage = "Select Aspiration!")]
         public string Required { get; set; }
     }
-    public class BoostNo	//number of boost units --> used to determine number of entries to add/update in turbo data sql table
+    public class BoostUnitCount	//number of boost units --> used to determine number of entries to add/update in turbo data sql table
     {
-        public int Number { get; set; }
+        public int Count { get; set; }
     }
     public class BoostUnitData	//boost unit data --> one set per unit, need to bind 4 times
     {
@@ -1066,4 +944,12 @@ namespace MODS.Pages.Services.EngineConfiguration
         [Required(ErrorMessage = "Location Required!")]
         public string Location { get; set; }
     }
+	public class InjectorCount
+	{
+		public int Number { get; set; }
+	}
+	public class InjectorData
+	{
+
+	}
 }
