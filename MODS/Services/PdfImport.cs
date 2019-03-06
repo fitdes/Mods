@@ -37,8 +37,8 @@ namespace MODS.Services
 
     public static class FuelCertificateImport
     {
-        //public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
-        public static PdfDataTags.FuelandSource ImportPdf(string fileName)
+        public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
+        //public static PdfDataTags.FuelandSource ImportPdf(string fileName)
         {
             //example filename - should be driven by form
             fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
@@ -65,7 +65,6 @@ namespace MODS.Services
             }
 
             //NEW structure to hold fuel and source file
-            
             byte[] pdfBytes = System.IO.File.ReadAllBytes(fileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
             PdfDataTags.FuelandSource fuelandSource = new PdfDataTags.FuelandSource(fuelData, pdfBytes);
 
