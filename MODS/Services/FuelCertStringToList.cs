@@ -59,9 +59,15 @@ namespace MODS.Services
 				}
 			};
 
-            return row;
-
-            //return row;
+            return new TableRow
+            {
+                Columns = new List<TableColumn>
+                {
+                    new TableColumn{Value = bookEnd.Column},
+                    new TableColumn{Value = line, Input = true},
+                    new TableColumn{Value = comment}
+                }
+            };
         }
 
         private static string DataCharacters(string s, PdfDataTags.BookEnd bookEnd)
