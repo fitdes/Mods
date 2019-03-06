@@ -14,8 +14,8 @@
 
 	//for table filtering --> filter is applied, filter form submitted, page reloads, run this code on reload
 	//instantiate lists of filters filters
-	List<Filter> updatefilters = new List<Filter>();
-	List<Filter> editfilters = new List<Filter>();
+	List<SqlFilter> updatefilters = new List<SqlFilter>();
+	List<SqlFilter> editfilters = new List<SqlFilter>();
 	//get boolean values from session storage --> determine whether a filter (or filter reset) has been applied by user
 	bool updatefilter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_updatefilter"));
 	bool editfilter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_editfilter"));
@@ -31,7 +31,10 @@
 	else
 	{
 		//otherwise filter string is just the same as last time, as stored in session at end of filter function (can be empty)
-		updatefilters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_entermenu_updatefilters");
+		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_updatefilters") != null)
+		{
+			updatefilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_updatefilters");
+		}
 	}
 	if (editfilter == true)
 	{
@@ -39,7 +42,10 @@
 	}
 	else
 	{
-		editfilters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_entermenu_editfilters");
+		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_editfilters") != null)
+		{
+			editfilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_editfilters");
+		}
 	}
 	//remove booleans to make sure they don't interfere next time
 	HttpContext.Session.Remove("engineconfig_entermenu_updatefilter");
