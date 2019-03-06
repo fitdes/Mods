@@ -38,13 +38,11 @@ namespace MODS.Services
     public static class FuelCertificateImport
     {
         public static PdfDataTags.DataandSourceDoc ImportPdf(string fileName)
-        //public static PdfDataTags.FuelandSource ImportPdf(string fileName)
         {
             //example filename - should be driven by form
             fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
-            //List<TableRow> fuelData = new List<TableRow>();
             //find document
             PdfDocument inputDocument = PdfReader.Open(fileName, PdfDocumentOpenMode.ReadOnly);
             //count pages for loop
@@ -63,19 +61,6 @@ namespace MODS.Services
 
                 tableData.Add(newFuelData);
 
-                //    fuelData.Add(new PdfDataTags.TableData()
-                //    {
-                //        TableRows = new List<TableRow>()
-                //        {
-                //            newFuelData
-                //        };
-                //    });
-
-
-
-                //fuelData.AddRange(newFuelData);
-                //Imported = new List<FuelData>();
-
             }
 
             //NEW structure to hold fuel and source file
@@ -90,16 +75,7 @@ namespace MODS.Services
                 }
             }
 
-            //List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
-            //tableData.Add(new List<PdfDataTags.TableData>
-            //        {
-            //            new List<PdfDataTags.TableData>{tableRow}
-            //        });
-
-
             PdfDataTags.DataandSourceDoc fuelandSource = new PdfDataTags.DataandSourceDoc(tableRow, pdfBytes);
-
-            int isfdf = 314;
 
             //return fuelData;
             return fuelandSource;

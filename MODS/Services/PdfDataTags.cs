@@ -31,7 +31,7 @@ namespace MODS.Services
             {
                 TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
 
-                if (row.Columns[(row.Columns.Count-1)].Value != string.Empty)
+                if (row.Columns[1].Value != string.Empty)
                 {
                     tableData.TableRows.Add(row);
                 }
@@ -71,19 +71,6 @@ namespace MODS.Services
                 SourceFile = sourceFile;
             }
         }
-
-        //public class TableRow
-        //{
-        //    public string Column;
-        //    public string Data;
-        //    public string Comment = string.Empty;
-        //    public TableRow(string column, string data, string comment)
-        //    {
-        //        Column = column;
-        //        Data = data;
-        //        Comment = comment;
-        //    }
-        //}
 
         public class TableData
         {
