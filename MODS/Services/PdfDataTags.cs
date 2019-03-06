@@ -22,7 +22,7 @@ namespace MODS.Services
             {
                 TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
 
-                if (row.Data != string.Empty)
+                if (row.Columns[0].Value != string.Empty)
                 {                    
                     tableData.TableRows.Add(row);
                 }
@@ -63,7 +63,7 @@ namespace MODS.Services
             }
         }
 
-        public class TableRow
+        /*public class TableRow
         {
             public string Column;
             public string Data;
@@ -74,7 +74,7 @@ namespace MODS.Services
                 Data = data;
                 Comment = comment;
             }
-        }
+        }*/
 
         public class TableData
         {

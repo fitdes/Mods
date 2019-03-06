@@ -12,11 +12,11 @@ namespace MODS.Services
 		private static readonly string _class = "class=\"";
 		#endregion
 
-		#region table ID
+		/*#region table ID
 		private static readonly int _tableWidthPercent = 90;
         private static readonly string _tableOpen = "<table id=\"fueldata\" style=\"width:" + _tableWidthPercent + "%\">";
         private static readonly string _tableClose = "</table>";
-        #endregion
+        #endregion*/
 
         #region table header html
         private static readonly string _headerOpen = "<thead>";
@@ -33,10 +33,10 @@ namespace MODS.Services
         #endregion
 
         #region text input html
-        private static readonly string _input1Open = "<input type=\"text\" size=\"15\" id=\"";
-        private static readonly string _input2IdName = "\" name=\"";
-        private static readonly string _input3NameValue = "\" value=\"";
-        private static readonly string _input4Close = "\">";
+        private static readonly string _textInputOpen = "<input type=\"text\" id=\"";
+        private static readonly string _textInputName = "name=\"";
+        private static readonly string _textInputValue = "value=\"";
+        private static readonly string _textInputClose = " />";
 		#endregion
 
 		#region link html
@@ -52,7 +52,7 @@ namespace MODS.Services
         private static readonly string _bodyClose = "</tbody>";
 		#endregion
 
-
+		//build html table
 		public string BuildTable (List<TableRow> rows)	//call inside table tags --> id etc already applied
 		{
 			string tableHTML = null;
@@ -103,7 +103,7 @@ namespace MODS.Services
 				endTag = _bodyColClose;
 			}
 			columnHTML += startTag;
-			if (column.Link_Href != null)
+			if (column.Link_Href != null)	//link
 			{
 				columnHTML += _linkOpen;
 				if (column.Class != null)
@@ -113,19 +113,30 @@ namespace MODS.Services
 				columnHTML += _linkHref + column.Link_Href + _closeValue + _closeTag + column.Value + _linkClose;
 				//<a href="Link_Href">Value</a>
 			}
-			else
+			else if (column.Input)		//textbox
+			{
+				columnHTML += _bodyColOpen + _textInputOpen + row.Column + _textInputName + row.Column + _textInputValue + row.Data + _textInputClose + _bodyColClose;
+			}
+			else						//normal table value
 			{
 				columnHTML += column.Value; //value should be converted as required beforehand
 			}
 			columnHTML += endTag;
 			return columnHTML;
 		}
-		public string PdfToTable (PdfDataTags.DataandSourceDoc fuelCertificate, PdfDataTags.TableData tableData)
+		
+		//build html dropdown
+		public string BuildDropdown (List<Dropdown> dropdowns)
+		{
+			return "";
+		}
+
+		//convert data types
+		public string PdfToTable (PdfDataTags.DataandSourceDoc fuelCertificate)
 		{
 			//cert --> pdf byte array
 			//tabledata = part of cert
-
-			fuelCertificate.tabl
+			//pass fuelCertificate.TableRow to function (list of rows) to get a value back --> need to add input
 
 			//converts PdfDataTags.DataandSourceDoc and PdfDataTags.TableData to html table
 			string tableHtml = null;
@@ -135,6 +146,7 @@ namespace MODS.Services
 			return tableHtml;
 		}
 
+		//old
 		public string Table(List<string> columns, PdfDataTags.DataandSourceDoc fuel_certificate = null,
             PdfDataTags.TableData tableData = null)
         {
@@ -229,8 +241,12 @@ namespace MODS.Services
 	{
 		public string Value;
 		public string Class = null;
-		//public string Id = null;
+		public string Id = null;
 		public string Link_Href = null;	//if link to page --> <a href="Link_HRef">Value</a>
 		public bool Input = false;		//if text input --> <input value="Value" />
+	}
+	public class Dropdown
+	{
+		public string Value;
 	}
 }

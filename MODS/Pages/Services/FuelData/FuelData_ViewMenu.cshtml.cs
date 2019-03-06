@@ -14,9 +14,10 @@ using System.IO;
 
 namespace MODS.Pages.Services.FuelData
 {
+
     public class FuelData_ViewMenuModel : PageModel
     {
-        HttpSessionObjects httpObjects = new HttpSessionObjects();
+		HttpSessionObjects httpObjects = new HttpSessionObjects();
 
         private static readonly string _pdfKey = "sourceFile";
 

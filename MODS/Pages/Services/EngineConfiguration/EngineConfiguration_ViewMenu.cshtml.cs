@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +8,7 @@ using MODS.Services;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
-    public class EngineConfiguration_ViewMenuModel : PageModel
+	public class EngineConfiguration_ViewMenuModel : PageModel
     {
         [BindProperty]
         public ViewmenuSortInputs Sort_Inputs { get; set; }

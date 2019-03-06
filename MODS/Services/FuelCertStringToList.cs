@@ -14,7 +14,7 @@ namespace MODS.Services
         private static readonly string noWarning = "Success";
         #endregion
 
-        public static PdfDataTags.TableRow ExtractString(string s, PdfDataTags.BookEnd bookEnd)
+        public static TableRow ExtractString(string s, PdfDataTags.BookEnd bookEnd)
         {
             //consant for N/A limit
             double nullEntry = -999.999;
@@ -49,7 +49,17 @@ namespace MODS.Services
                 comment += noWarning;
             }
 
-            return new PdfDataTags.TableRow(bookEnd.Column, line, comment);
+			TableRow row = new TableRow
+			{
+				Columns = new List<TableColumn>
+				{
+					new TableColumn {Value = bookEnd.Column},
+					new TableColumn {Value = line},
+					new TableColumn {Value = comment}
+				}
+			};
+
+            return row;
 
             //return row;
         }
