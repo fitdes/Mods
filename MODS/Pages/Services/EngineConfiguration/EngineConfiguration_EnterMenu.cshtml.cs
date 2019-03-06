@@ -11,7 +11,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 {
     public class EngineConfiguration_EnterMenuModel : PageModel
     {
-        //bind client-side user inputs to server-side variables using model binding
+        //bind client-side user inputs to server-side variables using model binding aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
         [BindProperty]
         public EntermenuFilterInputs Update_Filter { get; set; }
         [BindProperty]
@@ -24,53 +24,53 @@ namespace MODS.Pages.Services.EngineConfiguration
             return new RedirectResult("/Services/EngineConfiguration/EngineConfigurationForm/new/0");
         }
         //create table displaying previously saved forms ready to be updated
-        public string EntermenuGenerateTable(string tabletype, List<SqlFilter> filters)
+        public string EntermenuGenerateTable(string tabletype, List<Filter> filters)
         {
-            List<SqlColumn> columns = new List<SqlColumn>();  //list of columns --> custom data type defined in SqlQueries.cs
-            List<SqlTable> tables = new List<SqlTable>();
+            List<Column> columns = new List<Column>();  //list of columns --> custom data type defined in SqlQueries.cs
+            List<Table> tables = new List<Table>();
 
             //create lists of columns, tables and joins for queries
             switch (tabletype)
             {
                 case "Update":
-                    columns.AddRange(new List<SqlColumn>
+                    columns.AddRange(new List<Column>
                     {
-                        new SqlColumn { Name = "engId"},
-                        new SqlColumn { Name = "engNumb", Alias = "Engine Number"},
-                        new SqlColumn { Name = "engDesc", Alias = "Description"},
-                        new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project"}
+                        new Column { Name = "engId"},
+                        new Column { Name = "engNumb", Alias = "Engine Number"},
+                        new Column { Name = "engDesc", Alias = "Description"},
+                        new Column { Name = "(projectCode + ' ' + engineType)", Alias = "Project"}
                     });
-                    tables.Add(new SqlTable
+                    tables.Add(new Table
                     {
                         Name = "eng",
                         Alias = "a",
-                        InnerJoins = new List<SqlInnerJoin>
+                        InnerJoins = new List<InnerJoin>
                     {
-                        new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" }
+                        new InnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" }
                     }
                     });
                     break;
                 case "Edit":
-                    columns.AddRange(new List<SqlColumn>
+                    columns.AddRange(new List<Column>
                     {
-                        new SqlColumn { Name = "engId" },
-                        new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
-                        new SqlColumn { Name = "engDesc", Alias = "Description" },
-                        new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
-                        new SqlColumn { Name = "locationType", Alias = "Location" },
-                        new SqlColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
-                        new SqlColumn { Name = "userName", Alias = "Username" },
-                        new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" }
+                        new Column { Name = "engId" },
+                        new Column { Name = "engNumb", Alias = "Engine Number" },
+                        new Column { Name = "engDesc", Alias = "Description" },
+                        new Column { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
+                        new Column { Name = "locationType", Alias = "Location" },
+                        new Column { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
+                        new Column { Name = "userName", Alias = "Username" },
+                        new Column { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" }
                     });
-                    tables.Add(new SqlTable
+                    tables.Add(new Table
                     {
                         Name = "eng",
                         Alias = "a",
-                        InnerJoins = new List<SqlInnerJoin>
+                        InnerJoins = new List<InnerJoin>
                     {
-                        new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" },
-                        new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "c", ColumnA = "locationTypeId" },
-                        new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "d", ColumnA = "employeeId" }
+                        new InnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" },
+                        new InnerJoin { Table = "locationType", AliasA = "a", AliasB = "c", ColumnA = "locationTypeId" },
+                        new InnerJoin { Table = "employees", AliasA = "a", AliasB = "d", ColumnA = "employeeId" }
                     }
                     });
                     break;
@@ -84,21 +84,18 @@ namespace MODS.Pages.Services.EngineConfiguration
             string query = sql.Select(columns) +
                 sql.From(tables) +
                 sql.Where(filters, "engineconfig_" + tabletype.ToLower() + "filter") +
-                sql.Order(new SqlSort { Type = "engNumb", Order = "ASC" }, "engineconfig_" + tabletype.ToLower() + "sort");
+                sql.Order(new Sort { Type = "engNumb", Order = "ASC" }, "engineconfig_" + tabletype.ToLower() + "sort");
 
-            using (SqlConnection engineConfigEnterMenuCon = new SqlConnection())
+            using (SqlConnection engineconfig_enter_con = new SqlConnection())
             {
-				//sql.Connect(engineConfigEnterMenuCon);
-				//List<SqlValue> data = sql.ExecuteList(engineConfigEnterMenuCon, query, columns, filters);
-
-                engineConfigEnterMenuCon.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
+                engineconfig_enter_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
                     "user id=" + SqlInfo.UserID + ";" +
                     "password=" + SqlInfo.PassWord + ";" +
                     "database=" + SqlInfo.DataBase + ";" +
                     "Connect Timeout=10;");
 
                 //sql query to find all forms which have been saved but not submitted yet and return form metadata
-                SqlCommand engineconfig_enter_cmd = new SqlCommand(query, engineConfigEnterMenuCon);
+                SqlCommand engineconfig_enter_cmd = new SqlCommand(query, engineconfig_enter_con);
 
                 //add query parameters
                 if (filters != null)
@@ -109,8 +106,11 @@ namespace MODS.Pages.Services.EngineConfiguration
                     }
                 }
 
-                engineConfigEnterMenuCon.Open();
+                engineconfig_enter_con.Open();
                 SqlDataReader engineconfig_enter_rdr = engineconfig_enter_cmd.ExecuteReader();
+
+				//##########
+				//make right link by appending link text to engId element of list --> list[0] = "link bla bla bla" + link[0] (engId)
 
                 //create string of sql data and html elements to form table
                 string engineconfig_tablehtml = null;
@@ -146,7 +146,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                         if (i == 0)
                         {
                             //add link with engine id in url to table --> id used to load relevant engine data
-                            engineconfig_tablehtml += "<td><a class=\"tablelink\"" +
+                            engineconfig_tablehtml += "<td><a class=\"entermenu_tablelink\"" +
                                 "href=\"/Services/EngineConfiguration/EngineConfigurationForm/";
                             switch (tabletype)
                             {
@@ -173,14 +173,14 @@ namespace MODS.Pages.Services.EngineConfiguration
                 }
                 engineconfig_tablehtml += "</tbody>";
                 engineconfig_enter_rdr.Close();
-                engineConfigEnterMenuCon.Close();
+                engineconfig_enter_con.Close();
 
                 return engineconfig_tablehtml;
             }
         }
-        public List<SqlFilter> EntermenuFilter(string tabletype)
+        public List<Filter> EntermenuFilter(string tabletype)
         {
-            List<SqlFilter> filters = new List<SqlFilter>();
+            List<Filter> filters = new List<Filter>();
             string new_filter_type = null;
             string new_filter_value = null;
             string filter_display = null;
@@ -202,26 +202,26 @@ namespace MODS.Pages.Services.EngineConfiguration
                 new_filter_value = obj.GetType().GetProperty("DropDownValue").GetValue(obj, null).ToString().Replace(",", "");
             }
             filter_display = HttpContext.Session.GetString("engineconfig_entermenu_" + type_lowercase + "filterdisplay");
-            if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_" + type_lowercase + "filters") != null)
+            if (HttpContext.Session.GetObject<List<Filter>>("engineconfig_entermenu_" + type_lowercase + "filters") != null)
             {
-                filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_" + type_lowercase + "filters");
+                filters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_entermenu_" + type_lowercase + "filters");
             }
 
             //create query string
             switch (new_filter_type)
             {
                 case "default":
-                    filters.Add(new SqlFilter { Type = "default", Value = "" });
+                    filters.Add(new Filter { Type = "default", Value = "" });
                     filter_display = "";
                     break;
                 case "lastName":
                     string[] name = new_filter_value.Split(" ");
                     string firstname = name[1].Trim();
                     string lastname = name[0];
-                    filters.AddRange(new List<SqlFilter>
+                    filters.AddRange(new List<Filter>
                     {
-                        new SqlFilter { Type = "lastName", Value = lastname },
-                        new SqlFilter { Type = "firstName", Value = firstname }
+                        new Filter { Type = "lastName", Value = lastname },
+                        new Filter { Type = "firstName", Value = firstname }
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
@@ -236,10 +236,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string[] project = new_filter_value.Split(" ");
                     string engType = project[1].Trim();
                     string code = project[0];
-                    filters.AddRange(new List<SqlFilter>
+                    filters.AddRange(new List<Filter>
                     {
-                        new SqlFilter { Type = "engineType", Value = engType },
-                        new SqlFilter { Type = "projectCode", Value = code }
+                        new Filter { Type = "engineType", Value = engType },
+                        new Filter { Type = "projectCode", Value = code }
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
@@ -251,7 +251,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     }
                     break;
                 default:
-                    filters.Add(new SqlFilter { Type = new_filter_type, Value = new_filter_value });
+                    filters.Add(new Filter { Type = new_filter_type, Value = new_filter_value });
                     if (string.IsNullOrEmpty(filter_display))
                     {
                         filter_display += ConvertString(new_filter_type) + "/" + new_filter_value;
