@@ -114,12 +114,12 @@ hr {
 }
 
 /* links */
-.entermenu_tablelink, .entermenu_tablelink:visited {
+.tablelink, .tablelink:visited {
 	text-decoration: none;
 	color: blue;
 	transition: color 0.1s ease-in;
 }
-.entermenu_tablelink:hover {
+.tablelink:hover {
 	color: red;
 	transition: color 0.1s ease-in;
 }

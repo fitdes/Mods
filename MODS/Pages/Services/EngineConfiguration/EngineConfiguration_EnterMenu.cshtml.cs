@@ -109,6 +109,9 @@ namespace MODS.Pages.Services.EngineConfiguration
                 engineconfig_enter_con.Open();
                 SqlDataReader engineconfig_enter_rdr = engineconfig_enter_cmd.ExecuteReader();
 
+				//##########
+				//make right link by appending link text to engId element of list --> list[0] = "link bla bla bla" + link[0] (engId)
+
                 //create string of sql data and html elements to form table
                 string engineconfig_tablehtml = null;
                 int row = 0;
