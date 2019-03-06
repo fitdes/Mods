@@ -33,7 +33,7 @@ using Microsoft.AspNetCore.Http;
 
 #line default
 #line hidden
-    [global::Microsoft.AspNetCore.Razor.Hosting.RazorSourceChecksumAttribute(@"SHA1", @"c40f77364ac0f4574cebd7c6777f967e22deefba", @"/Pages/Shared/_LayoutLoginLogout.cshtml")]
+    [global::Microsoft.AspNetCore.Razor.Hosting.RazorSourceChecksumAttribute(@"SHA1", @"76582a7cabcb3fae34062caef74bad1e7c9ab461", @"/Pages/Shared/_LayoutLoginLogout.cshtml")]
     [global::Microsoft.AspNetCore.Razor.Hosting.RazorSourceChecksumAttribute(@"SHA1", @"a71e8ad1d01200a6e7b68d4d29afcc41d784d5fd", @"/Pages/_ViewImports.cshtml")]
     public class Pages_Shared__LayoutLoginLogout : global::Microsoft.AspNetCore.Mvc.Razor.RazorPage<dynamic>
     {
@@ -82,7 +82,7 @@ using Microsoft.AspNetCore.Http;
 ");
             EndContext();
             BeginContext(271, 548, false);
-            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("head", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "c40f77364ac0f4574cebd7c6777f967e22deefba7567", async() => {
+            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("head", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "c40f77364ac0f4574cebd7c6777f967e22deefba7732", async() => {
                 BeginContext(277, 131, true);
                 WriteLiteral("\r\n\r\n    <meta charset=\"utf-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n\r\n    <title>MODS: ");
                 EndContext();
@@ -97,7 +97,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("</title>\r\n\r\n    ");
                 EndContext();
                 BeginContext(442, 47, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba8446", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba8644", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -116,7 +116,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("\r\n    ");
                 EndContext();
                 BeginContext(495, 69, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba9778", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba9976", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -138,7 +138,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("    ");
                 EndContext();
                 BeginContext(645, 77, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba11221", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba11419", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -158,7 +158,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("\r\n\r\n    ");
                 EndContext();
                 BeginContext(730, 78, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("script", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "c40f77364ac0f4574cebd7c6777f967e22deefba12645", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("script", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "c40f77364ac0f4574cebd7c6777f967e22deefba12843", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -192,12 +192,12 @@ using Microsoft.AspNetCore.Http;
             WriteLiteral("\r\n\r\n");
             EndContext();
             BeginContext(823, 526, false);
-            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("body", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "c40f77364ac0f4574cebd7c6777f967e22deefba14790", async() => {
+            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("body", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "c40f77364ac0f4574cebd7c6777f967e22deefba14988", async() => {
                 BeginContext(829, 86, true);
                 WriteLiteral("\r\n\r\n    <div class=\"loginlogout_header\">\r\n        <div class=\"mpt_logo\">\r\n            ");
                 EndContext();
                 BeginContext(915, 70, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("img", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba15267", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("img", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "c40f77364ac0f4574cebd7c6777f967e22deefba15465", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -213,37 +213,37 @@ using Microsoft.AspNetCore.Http;
                 Write(__tagHelperExecutionContext.Output);
                 __tagHelperExecutionContext = __tagHelperScopeManager.End();
                 EndContext();
-                BeginContext(985, 133, true);
-                WriteLiteral("\r\n        </div>\r\n        MODS: MAHLE Online Database System v0.1\r\n    </div>\r\n\r\n    <div class=\"loginlogout_body_content\">\r\n        ");
+                BeginContext(985, 165, true);
+                WriteLiteral("\r\n        </div>\r\n        <div class=\"system_name\">\r\n            <p>MODS v0.1</p>\r\n        </div>\r\n    </div>\r\n\r\n    <div class=\"loginlogout_body_content\">\r\n        ");
                 EndContext();
                 BeginContext(1119, 12, false);
-#line 34 "H:\Projects\MODS\MODS\Pages\Shared\_LayoutLoginLogout.cshtml"
+#line 34 "C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\Pages\Shared\_LayoutLoginLogout.cshtml"
    Write(RenderBody());
 
 #line default
 #line hidden
                 EndContext();
-                BeginContext(1131, 120, true);
+                BeginContext(1163, 120, true);
                 WriteLiteral("\r\n    </div>\r\n\r\n    <div class=\"loginlogout_footer\">\r\n        <span id=\"systemdate\"></span>\r\n        <span id=\"page_id\">");
                 EndContext();
                 BeginContext(1252, 17, false);
-#line 39 "H:\Projects\MODS\MODS\Pages\Shared\_LayoutLoginLogout.cshtml"
+#line 39 "C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\Pages\Shared\_LayoutLoginLogout.cshtml"
                       Write(ViewData["Title"]);
 
 #line default
 #line hidden
                 EndContext();
-                BeginContext(1269, 27, true);
+                BeginContext(1301, 27, true);
                 WriteLiteral("</span>\r\n    </div>\r\n\r\n    ");
                 EndContext();
                 BeginContext(1297, 41, false);
-#line 42 "H:\Projects\MODS\MODS\Pages\Shared\_LayoutLoginLogout.cshtml"
+#line 42 "C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\Pages\Shared\_LayoutLoginLogout.cshtml"
 Write(RenderSection("Scripts", required: false));
 
 #line default
 #line hidden
                 EndContext();
-                BeginContext(1338, 4, true);
+                BeginContext(1370, 4, true);
                 WriteLiteral("\r\n\r\n");
                 EndContext();
             }
@@ -258,7 +258,7 @@ Write(RenderSection("Scripts", required: false));
             Write(__tagHelperExecutionContext.Output);
             __tagHelperExecutionContext = __tagHelperScopeManager.End();
             EndContext();
-            BeginContext(1349, 11, true);
+            BeginContext(1381, 11, true);
             WriteLiteral("\r\n\r\n</html>");
             EndContext();
         }

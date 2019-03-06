@@ -13,18 +13,24 @@ namespace MODS.Pages.Services.FuelData
     public class FuelData_EnterMenuModel : PageModel
     {
         HttpSessionObjects httpObjects = new HttpSessionObjects();
-        
 
         //on pressing "New Fuel Record" button
         public IActionResult OnPostScan()
         {
-            //   PdfSharpImport pdfImport = new PdfSharpImport();
+            //PdfSharpImport pdfImport = new PdfSharpImport();
 
-            List<PdfDataTags.FuelData> fuelDatas = new List<PdfDataTags.FuelData>();
+            //List<PdfDataTags.FuelData> fuelDatas = new List<PdfDataTags.FuelData>();
 
             HttpContext.Session.SetObject(httpObjects.fuelCert, FuelCertificateImport.ImportPdf(""));
 
             return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
         }
+
+        public IActionResult OnPostShowPdf()
+        {
+            return new RedirectResult("/Services/FuelData/Testing");
+        }
+
+
     }
 }

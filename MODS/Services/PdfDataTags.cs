@@ -6,38 +6,42 @@ using System.Threading.Tasks;
 
 namespace MODS.Services
 {
-    public static class PdfDataTags
+    public class PdfDataTags
     {
-        public static List<FuelData> ExtractPdfData(string fullText)
+        public static TableData ExtractPdfData(string fullText)
         {
             //list for ConcaweGasoline pdf fields
             List<BookEnd> bookEnds = ConcaweGasoline();
 
-            List<FuelData> fuelData = new List<FuelData>();
+            TableData tableData = new TableData
+            {
+                TableRows = new List<TableRow>()
+            };
 
             foreach (BookEnd bookEnd in bookEnds)
             {
-                FuelData field = FuelCertStringToList.ExtractString(fullText, bookEnd);
-                if (field.Data != string.Empty)
-                {
-                    fuelData.Add(field);
+                TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
+
+                if (row.Data != string.Empty)
+                {                    
+                    tableData.TableRows.Add(row);
                 }
             }
-            return fuelData;
+            return tableData;
         }
 
         public class BookEnd
         {
-            public string Field { get; set; } = string.Empty;
+            public string Column { get; set; } = string.Empty;
             public string StrStart { get; set; } = string.Empty;
             public string StrEnd { get; set; } = string.Empty;
             public string StrMiddle { get; set; } = string.Empty;
             public int Chars { get; set; }
             public double LimMin { get; set; }
             public double LimMax { get; set; }
-            public BookEnd(string field, string strStart, string strMiddle, string strEnd, int chars, double limMin, double limMax)
+            public BookEnd(string column, string strStart, string strMiddle, string strEnd, int chars, double limMin, double limMax)
             {
-                Field = field;
+                Column = column;
                 StrStart = strStart;
                 StrMiddle = strMiddle;
                 StrEnd = strEnd;
@@ -47,17 +51,34 @@ namespace MODS.Services
             }
         }
 
-        public class FuelData
+        public class DataandSourceDoc
         {
-            public string Field { get; set; }
-            public string Data { get; set; }
-            public string Comment { get; set; }
-            public FuelData(string field, string data, string comment)
+            //holds fuel datas and source pdf as byte array
+            public List<TableRow> TableRow { get; set; }
+            public byte[] SourceFile { get; set; }
+            public DataandSourceDoc(List<TableRow> tableRow, byte[] sourceFile)
             {
-                Field = field;
+                TableRow = tableRow;
+                SourceFile = sourceFile;
+            }
+        }
+
+        public class TableRow
+        {
+            public string Column;
+            public string Data;
+            public string Comment = string.Empty;
+            public TableRow(string column, string data, string comment)
+            {
+                Column = column;
                 Data = data;
                 Comment = comment;
             }
+        }
+
+        public class TableData
+        {
+            public List<TableRow> TableRows;
         }
 
         private static List<BookEnd> ConcaweGasoline()
@@ -94,6 +115,14 @@ namespace MODS.Services
                 new BookEnd("Sulphur content", "Sulfur", "EN ISO 20846mg/kg", "Aromatics", 2, nullDub, 10.0)
             };
             return bookEnds;
-        }       
+        }
+    }
+
+    public static class ListExtenstions
+    {
+        public static void AddMany<T>(this List<T> list, params T[] elements)
+        {
+            list.AddRange(elements);
+        }
     }
 }

@@ -37,14 +37,15 @@ namespace MODS.Services
 
     public static class FuelCertificateImport
     {
-        public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
+        //public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
+        public static PdfDataTags.DataandSourceDoc ImportPdf(string fileName)
         {
             //example filename - should be driven by form
             fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //structure to hold fuel data
-            List<PdfDataTags.FuelData> fuelData = new List<PdfDataTags.FuelData>();
+            List<PdfDataTags.TableData> fuelData = new List<PdfDataTags.TableData>();
             //find document
-            PdfDocument inputDocument = PdfReader.Open(fileName,PdfDocumentOpenMode.ReadOnly);
+            PdfDocument inputDocument = PdfReader.Open(fileName, PdfDocumentOpenMode.ReadOnly);
             //count pages for loop
             int count = inputDocument.PageCount;
             //import pages
@@ -57,15 +58,50 @@ namespace MODS.Services
                 //convert to text
                 var text = content.ExtractAllText();
                 //break down text using definitions
-                List<PdfDataTags.FuelData> newFuelData = DecipherPdf(String.Join("", text));
-                fuelData.AddRange(newFuelData);
+                PdfDataTags.TableData newFuelData = DecipherPdf(String.Join("", text));
+
+                fuelData.Add(newFuelData);
+
+                //    fuelData.Add(new PdfDataTags.TableData()
+                //    {
+                //        TableRows = new List<TableRow>()
+                //        {
+                //            newFuelData
+                //        };
+                //    });
+
+
+
+                //fuelData.AddRange(newFuelData);
                 //Imported = new List<FuelData>();
 
             }
 
+            //NEW structure to hold fuel and source file
+            byte[] pdfBytes = System.IO.File.ReadAllBytes(fileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
+            //pulls paginated rows into single structure
+            List<PdfDataTags.TableRow> tableRow = new List<PdfDataTags.TableRow>();
+            for (int i = 0; i < fuelData.Count; i++)
+            {
+                for (int j = 0; j < fuelData[i].TableRows.Count; j++)
+                {
+                    tableRow.Add(fuelData[i].TableRows[j]);
+                }
+            }
+
+            //List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
+            //tableData.Add(new List<PdfDataTags.TableData>
+            //        {
+            //            new List<PdfDataTags.TableData>{tableRow}
+            //        });
+
+
+            PdfDataTags.DataandSourceDoc fuelandSource = new PdfDataTags.DataandSourceDoc(tableRow, pdfBytes);
+
             int isfdf = 314;
 
-            return fuelData;
+            //return fuelData;
+            return fuelandSource;
         }
 
         public static IEnumerable<string> ExtractAllText(this CObject cObject)
@@ -95,7 +131,7 @@ namespace MODS.Services
             }
         }
 
-        private static List<PdfDataTags.FuelData> DecipherPdf(string fullText)
+        private static PdfDataTags.TableData DecipherPdf(string fullText)
         {
 
             //breaks down long string into ordered List of Fuel Data
@@ -107,53 +143,7 @@ namespace MODS.Services
             */
         }
 
-        public static PdfDataTags.FuelData ExtractString(string s, PdfDataTags.BookEnd bookEnd)
-        {
-            //consant for N/A limit
-            double nullDub = -999.999;
-            string comment = string.Empty;
-            string line = string.Empty;
-            //find and extract line
-            int startIndex = s.IndexOf(bookEnd.StrStart);
-            int endIndex = s.IndexOf(bookEnd.StrEnd);
-            if (startIndex > 0 && endIndex > 0)
-            {
-                line = s.Substring(startIndex, endIndex - startIndex);
-                //check existence of method, min and max
-                if (line.Contains(bookEnd.StrMiddle))
-                {
-
-                }
-                else
-                {
-                    comment += "-Analysis method mismatch between fuel data and record";
-                }
-                if (bookEnd.LimMin > nullDub && line.Contains(Convert.ToString(bookEnd.LimMin)))
-                {
-
-                }
-                else
-                {
-                    comment += "-Lower limit mismatch between fuel data and record";
-                }
-                if (bookEnd.LimMax > nullDub && line.Contains(Convert.ToString(bookEnd.LimMax)))
-                {
-                    //no comment
-                }
-                else
-                {
-                    comment += "-Upper limit mismatch between fuel data and record";
-                }
-
-                line = dataCharacters(line, bookEnd);
-            }
-
-            PdfDataTags.FuelData fuelData = new PdfDataTags.FuelData(bookEnd.Field, line, comment);
-
-            return fuelData;
-        }
-
-        public static string dataCharacters(string s, PdfDataTags.BookEnd bookEnd)
+        public static string DataCharacters(string s, PdfDataTags.BookEnd bookEnd)
         {
             return s.Substring(s.Length - (bookEnd.Chars + 1));
         }
