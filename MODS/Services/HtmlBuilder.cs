@@ -1,14 +1,22 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace MODS.Services
 {
 	public class HtmlBuilder
     {
-        /*#region table ID
-        private static readonly int _tableWidthPercent = 90;
+		#region generic html strings
+		private static readonly string _closeTag = ">";
+		private static readonly string _closeValue = "\"";
+		private static readonly string _space = " ";
+		private static readonly string _class = "class=\"";
+		#endregion
+
+		#region table ID
+		private static readonly int _tableWidthPercent = 90;
         private static readonly string _tableOpen = "<table id=\"fueldata\" style=\"width:" + _tableWidthPercent + "%\">";
         private static readonly string _tableClose = "</table>";
-        #endregion*/
+        #endregion
 
         #region table header html
         private static readonly string _headerOpen = "<thead>";
@@ -24,40 +32,50 @@ namespace MODS.Services
         private static readonly string _rowClose = "</tr>";
         #endregion
 
-        #region table cell text input html
+        #region text input html
         private static readonly string _input1Open = "<input type=\"text\" size=\"15\" id=\"";
         private static readonly string _input2IdName = "\" name=\"";
         private static readonly string _input3NameValue = "\" value=\"";
         private static readonly string _input4Close = "\">";
-        #endregion
+		#endregion
 
-        #region table body strings
-        //private static readonly string bodyOpen = "<table id=\"fueldata\" style=\"width:90%\"><tbody>";
-        private static readonly string _bodyOpen = "<tbody>";
+		#region link html
+		private static readonly string _linkOpen = "<a ";
+		private static readonly string _linkHref = "href =\"";
+		private static readonly string _linkClose = "</a>";
+		#endregion
+
+		#region table body strings
+		//private static readonly string bodyOpen = "<table id=\"fueldata\" style=\"width:90%\"><tbody>";
+		private static readonly string _bodyOpen = "<tbody>";
         //private static readonly string bodyClose = "</tbody></table>";
         private static readonly string _bodyClose = "</tbody>";
 		#endregion
 
 
-		public string BuildTable (TableRow header, List<TableRow> rows)	//call inside table tags --> id etc already applied
+		public string BuildTable (List<TableRow> rows)	//call inside table tags --> id etc already applied
 		{
 			string tableHTML = null;
 
-			//build header row in thead
-			tableHTML += _headerOpen;					//<thead>
-			tableHTML += BuildRow(header, "header"); //<tr><th>...</th></tr>
-			tableHTML += _headerClose;                  //</thead>
-
-			//then build body rows (data) in tbody
-			tableHTML += _bodyOpen;
-			foreach (TableRow r in rows)
+			for (int i = 0; i < rows.Count; i++)
 			{
-				tableHTML += BuildRow(r, "body");
+				if (i == 0)
+				{
+					tableHTML += _headerOpen;					//<thead>
+					tableHTML += BuildRow(rows[0], "header");	//<tr><th>...</th></tr>
+					tableHTML += _headerClose;                  //</thead>
+					tableHTML += _bodyOpen;						//<tbody>
+				}
+				else
+				{
+					tableHTML += BuildRow(rows[i], "body");
+				}
 			}
 			tableHTML += _bodyClose;
+
 			return tableHTML;
 		}
-		public string BuildRow (TableRow row, string columnType)
+		private string BuildRow (TableRow row, string columnType)
 		{
 			//columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
 			string rowHTML = null;
@@ -69,7 +87,7 @@ namespace MODS.Services
 			rowHTML += _rowClose;
 			return rowHTML;
 		}
-		public string BuildColumn (TableColumn column, string columnType)
+		private string BuildColumn (TableColumn column, string columnType)
 		{
 			string columnHTML = null;
 			string startTag = null;
@@ -85,26 +103,43 @@ namespace MODS.Services
 				endTag = _bodyColClose;
 			}
 			columnHTML += startTag;
-			columnHTML += column.Value;	//value should be converted as required beforehand --> if it needs to be an input/link, do that beforehand
+			if (column.Link_Href != null)
+			{
+				columnHTML += _linkOpen;
+				if (column.Class != null)
+				{
+					columnHTML += _class + column.Class + _closeValue + _space;
+				}
+				columnHTML += _linkHref + column.Link_Href + _closeValue + _closeTag + column.Value + _linkClose;
+				//<a href="Link_Href">Value</a>
+			}
+			else
+			{
+				columnHTML += column.Value; //value should be converted as required beforehand
+			}
 			columnHTML += endTag;
 			return columnHTML;
 		}
 		public string PdfToTable (PdfDataTags.DataandSourceDoc fuelCertificate, PdfDataTags.TableData tableData)
 		{
+			//cert --> pdf byte array
+			//tabledata = part of cert
+
+			fuelCertificate.tabl
+
 			//converts PdfDataTags.DataandSourceDoc and PdfDataTags.TableData to html table
 			string tableHtml = null;
-			TableRow header = new TableRow();
 			List<TableRow> rows = new List<TableRow>();
 			//convert data types here
-			tableHtml = BuildTable(header, rows);
+			tableHtml = BuildTable(rows);
 			return tableHtml;
 		}
 
-		/*public string Table(List<string> columns, PdfDataTags.DataandSourceDoc fuel_certificate = null,
+		public string Table(List<string> columns, PdfDataTags.DataandSourceDoc fuel_certificate = null,
             PdfDataTags.TableData tableData = null)
         {
             string html = string.Empty;
-            int cols;
+            /*int cols;
             //build html string
             html += _tableOpen;
             (html, cols) = TableColumns(html, columns);
@@ -118,7 +153,7 @@ namespace MODS.Services
                 html = TableContent(html, tableData, cols, false);
             }
 
-            html += _tableClose;
+            html += _tableClose;*/
             return html;
         }
 
@@ -129,12 +164,12 @@ namespace MODS.Services
             //starting string
             html += _headerOpen;
             //generate columns
-            foreach (string colName in columns)
+            /*foreach (string colName in columns)
             {
                 html += _colOpen + colName + _colClose;
                 cols++;
             }
-            //return (html += _headerClose, cols);
+            //return (html += _headerClose, cols);*/
             return Tuple.Create(html += _headerClose, cols);
         }
 
@@ -142,7 +177,7 @@ namespace MODS.Services
         {
             html += _bodyOpen;
 
-            //for (int i = 0; i < tableData.TableRows.Count; i++)
+            /*//for (int i = 0; i < tableData.TableRows.Count; i++)
             //{
             //    PdfDataTags.TableRow row = tableData.TableRows[i];
             //    foreach (List<string> table in row)
@@ -182,9 +217,9 @@ namespace MODS.Services
                 //html += cellOpen + field.Data + cellClose;
                 //html += cellOpen + field.Comment + cellClose + rowClose;
 
-            }
+            }*/
             return html += _bodyClose;
-        }*/
+        }
     }
 	public class TableRow
 	{
@@ -193,5 +228,9 @@ namespace MODS.Services
 	public class TableColumn
 	{
 		public string Value;
+		public string Class = null;
+		//public string Id = null;
+		public string Link_Href = null;	//if link to page --> <a href="Link_HRef">Value</a>
+		public bool Input = false;		//if text input --> <input value="Value" />
 	}
 }
