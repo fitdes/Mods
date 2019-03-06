@@ -22,15 +22,15 @@ namespace MODS.Pages.Services.FuelData
             HtmlBuilder htmlBuilder = new HtmlBuilder();
 
             //instantiate structure to receive fuel data
-            List<PdfDataTags.FuelandSource> fuel_certificate = new List<PdfDataTags.FuelandSource>();
+            //PdfDataTags.DataandSourceDoc fuel_certificate = new PdfDataTags.DataandSourceDoc;
 
             if (Supplier == "Concawe")
             {
-                fuel_certificate = HttpContext.Session.GetObject<List<PdfDataTags.FuelandSource>>(httpObjects.fuelCert);
+                PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (httpObjects.fuelCert);
 
-                List<string> columns = new List<string> { "Field", "Value", "Comments"};
+                //List<string> columns = new List<string> { "Field", "Value", "Comments"};
 
-                html = htmlBuilder.Table(columns, fuel_certificate);
+                html = htmlBuilder.BuildTable(fuel_certificate.TableRow);
             }
             return html;
         }

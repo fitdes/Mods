@@ -37,13 +37,14 @@ namespace MODS.Services
 
     public static class FuelCertificateImport
     {
-        public static List<PdfDataTags.FuelData> ImportPdf(string fileName)
+        public static PdfDataTags.DataandSourceDoc ImportPdf(string fileName)
         //public static PdfDataTags.FuelandSource ImportPdf(string fileName)
         {
             //example filename - should be driven by form
             fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //structure to hold fuel data
-            List<PdfDataTags.TableData> fuelData = new List<PdfDataTags.TableData>();
+            List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
+            //List<TableRow> fuelData = new List<TableRow>();
             //find document
             PdfDocument inputDocument = PdfReader.Open(fileName, PdfDocumentOpenMode.ReadOnly);
             //count pages for loop
@@ -60,7 +61,7 @@ namespace MODS.Services
                 //break down text using definitions
                 PdfDataTags.TableData newFuelData = DecipherPdf(String.Join("", text));
 
-                fuelData.Add(newFuelData);
+                tableData.Add(newFuelData);
 
                 //    fuelData.Add(new PdfDataTags.TableData()
                 //    {
@@ -80,12 +81,12 @@ namespace MODS.Services
             //NEW structure to hold fuel and source file
             byte[] pdfBytes = System.IO.File.ReadAllBytes(fileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
             //pulls paginated rows into single structure
-            List<PdfDataTags.TableRow> tableRow = new List<PdfDataTags.TableRow>();
-            for (int i = 0; i < fuelData.Count; i++)
+            List<TableRow> tableRow = new List<TableRow>();
+            for (int i = 0; i < tableData.Count; i++)
             {
-                for (int j = 0; j < fuelData[i].TableRows.Count; j++)
+                for (int j = 0; j < tableData[i].TableRows.Count; j++)
                 {
-                    tableRow.Add(fuelData[i].TableRows[j]);
+                    tableRow.Add(tableData[i].TableRows[j]);
                 }
             }
 
