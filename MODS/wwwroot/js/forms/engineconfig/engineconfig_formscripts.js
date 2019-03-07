@@ -40,7 +40,7 @@ function conditionalDropDown(target, cond1, cond2, iboost, load = false) {
 	var maximum_boostno = $("input:radio[name='Boost_No.Number']:checked").val()
 	//ajax call vars
 	var pathname = window.location.pathname;
-	var handler = "?handler=ConditionalDD";
+	var handler = "?handler=ConditionalDropDown";
 	var actionpath = pathname + handler;
 	//jquery ajax call
 	$.ajax({
