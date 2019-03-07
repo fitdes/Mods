@@ -181,83 +181,91 @@ namespace MODS.Services
 
             ClearSession ss = new ClearSession(); //created class to clear variables for table sorting/filtering
             string where = null;
-            if (filters != null)    //otherwise just return no filter string
+            for (int i = 0; i < filters.Count; i++)	//if filter list is empty, count = 0 --> return null string
             {
-                for (int i = 0; i < filters.Count; i++)
+                if (i == 0)
                 {
-                    if (i == 0)
+                    if (filters[i].Type == "default")
                     {
-                        if (filters[i].Type == "default")
-                        {
-                            ss.Table(clear);
-                            return ""; //reset filters if no filtering selected
-                        }
-                        else
-                        {
-                            where += "WHERE ";
-                        }
+                        ss.Table(clear);
+                        return ""; //reset filters if no filtering selected
                     }
                     else
                     {
-                        if (filters[i].Type == "default")
-                        {
+                        where += "WHERE ";
+                    }
+                }
+                else
+                {
+                    if (filters[i].Type == "default")
+                    {
 
-                            ss.Table(clear);
-                            return "";  //reset filters
+                        ss.Table(clear);
+                        return "";  //reset filters
+                    }
+                    else
+                    {
+                        if (filters[i].Or)  //if filter is or
+                        {
+                            where += "OR ";
                         }
                         else
                         {
-                            if (filters[i].Or)  //if filter is or
-                            {
-                                where += "OR ";
-                            }
-                            else
-                            {
-                                where += "AND ";
-                            }
+                            where += "AND ";
                         }
                     }
-                    if (filters[i].Join != null)    //if filtered column is part of a joined table
-                    {
-                        where += filters[i].Join + ".";
-                    }
-                    if (filters[i].Variable != null)    //if getting value from sql variable
-                    {
-                        where += filters[i].Type + " = @" + filters[i].Variable + " ";
-                    }
-                    else if (filters[i].ParameterName != null)
-                    {
-                        where += filters[i].Type + " = @" + filters[i].ParameterName + " ";
-                    }
-                    else    //if getting value from parameter as normal
-                    {
-                        where += filters[i].Type + " = @" + filters[i].Type + " ";
-                    }
+                }
+                if (filters[i].Join != null)    //if filtered column is part of a joined table
+                {
+                    where += filters[i].Join + ".";
+                }
+                if (filters[i].Variable != null)    //if getting value from sql variable
+                {
+                    where += filters[i].Type + " = @" + filters[i].Variable + " ";
+                }
+                else if (filters[i].ParameterName != null)
+                {
+                    where += filters[i].Type + " = @" + filters[i].ParameterName + " ";
+                }
+                else    //if getting value from parameter as normal
+                {
+                    where += filters[i].Type + " = @" + filters[i].Type + " ";
                 }
             }
             return where;
         }
-        public string Order(SqlSort sort, string clear)
+		public string Order(List<SqlSort> sorts, string clear = null)
         {
             ClearSession ss = new ClearSession();
             string order = null;
-            if (sort != null)
-            {
-                if (sort.Type == "default") //no sort --> reset sort
-                {
-                    ss.Table(clear);
-                    return "";
-                }
-                else
-                {
-                    order = "ORDER BY ";
-                    if (sort.Join != null)
-                    {
-                        order += sort.Join + ".";
-                    }
-                    order += sort.Type + " " + sort.Order + ";";    //add semicolon as order by is always last line of command
-                }
-            }
+			for (int i = 0; i < sorts.Count; i++)
+			{
+				if (sorts[i].Type == "default") //if any sort is default, return no sort query
+				{
+					ss.Table(clear);
+					return "";
+				}
+				else
+				{
+					if (i == 0)
+					{
+						order += "ORDER BY ";
+					}
+					else
+					{
+						order += ", ";
+					}
+					if (sorts[i].Join != null)
+					{
+						order += sorts[i].Join + ".";
+					}
+					order += sorts[i].Type + " " + sorts[i].Order;
+					if (i == sorts.Count - 1)
+					{
+						order += ";";	//semicolon as order is last line of query
+					}
+				}
+			}
             return order;
         }
 

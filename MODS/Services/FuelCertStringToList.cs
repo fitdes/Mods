@@ -49,12 +49,22 @@ namespace MODS.Services
                 comment += noWarning;
             }
 
+			TableRow row = new TableRow
+			{
+				Columns = new List<TableColumn>
+				{
+					new TableColumn {Value = bookEnd.Column},
+					new TableColumn {Value = line},
+					new TableColumn {Value = comment}
+				}
+			};
+
             return new TableRow
             {
                 Columns = new List<TableColumn>
                 {
                     new TableColumn{Value = bookEnd.Column},
-                    new TableColumn{Value = line, Input = true},
+                    new TableColumn{Value = line },
                     new TableColumn{Value = comment}
                 }
             };
