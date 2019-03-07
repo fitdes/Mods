@@ -48,19 +48,18 @@ namespace MODS.Services
             //count pages for loop
             int count = inputDocument.PageCount;
             //import pages
-            for (int iPages = 0; iPages < count; iPages++)
+            for (int thisPage = 0; thisPage < count; thisPage++)
             {
                 //extract page
-                PdfPage page = inputDocument.Pages[iPages];
+                PdfPage page = inputDocument.Pages[thisPage];
                 //extract content
                 var content = ContentReader.ReadContent(page);
                 //convert to text
                 var text = content.ExtractAllText();
                 //break down text using definitions
-                PdfDataTags.TableData newFuelData = DecipherPdf(String.Join("", text));
+                PdfDataTags.TableData newFuelData = DecipherPdf(String.Join("", text), thisPage);
 
                 tableData.Add(newFuelData);
-
             }
 
             //NEW structure to hold fuel and source file
@@ -108,11 +107,11 @@ namespace MODS.Services
             }
         }
 
-        private static PdfDataTags.TableData DecipherPdf(string fullText)
+        private static PdfDataTags.TableData DecipherPdf(string fullText, int thisPage)
         {
 
             //breaks down long string into ordered List of Fuel Data
-            return PdfDataTags.ExtractPdfData(fullText);
+            return PdfDataTags.ExtractPdfData(fullText, thisPage);
 
             /*
                 calculate hc and oc ratios, AFR unox and AFR ox.
