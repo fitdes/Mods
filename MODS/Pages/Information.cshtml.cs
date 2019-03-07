@@ -11,7 +11,7 @@ namespace MODS.Pages
 			Redirect rdr = new Redirect();
 			int[] permittedlevels = { 1, 2, 3, 4, 5 };
 			int redirecttoken = rdr.LoginAccessRedirect(permittedlevels);
-			return new JsonResult(redirecttoken);
+			return new JsonResult(redirecttoken); //noooo
 		}
 	}
 }

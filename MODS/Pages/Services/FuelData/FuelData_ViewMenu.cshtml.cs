@@ -20,7 +20,7 @@ namespace MODS.Pages.Services.FuelData
             //instantiate class to build html queries
             HtmlBuilder htmlBuilder = new HtmlBuilder();
 
-			if (Supplier == "Concawe")
+            if (Supplier == "Concawe")
             {
 				PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (httpObjects.fuelCert);
 				for (int i = 1; i < fuel_certificate.TableRow.Count; i++)

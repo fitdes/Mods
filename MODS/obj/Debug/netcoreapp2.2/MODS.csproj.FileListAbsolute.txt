@@ -156,3 +156,11 @@ H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\Fuel
 H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\FuelData_ViewMenu.g.cshtml.cs
 H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\Testing.g.cshtml.cs
 C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\FuelData\Testing.g.cshtml.cs
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.csprojAssemblyReference.cache
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.csproj.CoreCompileInputs.cache
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.RazorAssemblyInfo.cache
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.RazorAssemblyInfo.cs
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.AssemblyInfoInputs.cache
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.AssemblyInfo.cs
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.dll
+C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.pdb
