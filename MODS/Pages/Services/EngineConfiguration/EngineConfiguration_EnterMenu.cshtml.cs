@@ -76,6 +76,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                 default:
                     return "";
             }
+			List<SqlSort> sorts = new List<SqlSort>
+			{
+				new SqlSort { Type = "engNumb", Order = "ASC" }
+			};
 
             //create sql string
             //instantiate sql queries class (from MODS.Services)
@@ -83,12 +87,12 @@ namespace MODS.Pages.Services.EngineConfiguration
             string query = sql.Select(columns) +
                 sql.From(tables) +
                 sql.Where(filters, "engineconfig_" + tableType.ToLower() + "filter") +
-                sql.Order(new SqlSort { Type = "engNumb", Order = "ASC" }, "engineconfig_" + tableType.ToLower() + "sort");
+                sql.Order(sorts, "engineconfig_" + tableType.ToLower() + "sort");
 
-            using (SqlConnection engineconfig_enter_con = new SqlConnection())
+            using (SqlConnection engineConfigEnterMenuCon = new SqlConnection())
             {
-				sql.Connect(engineconfig_enter_con);
-				List<TableRow> tableRows = sql.ExecuteTable(engineconfig_enter_con, query, columns, filters);
+				sql.Connect(engineConfigEnterMenuCon);
+				List<TableRow> tableRows = sql.ExecuteTable(engineConfigEnterMenuCon, query, columns, filters);
 				//now edit rows/columns as necessary before passing to function
 				string tableTypeShort = (tableType == "Update") ? "upd" : "edt";
 				for (int i = 1; i < tableRows.Count; i++)

@@ -7,6 +7,8 @@
 
     string Supplier = "Concawe";
     string pdfLocation = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
+	Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.ScanPdf(Supplier));
+
 }
 
 <!DOCTYPE html>
@@ -22,8 +24,13 @@
 <body>
     @*<div class="viewmenu_tablecontainer" style="overflow-x:auto;">*@
     <div class="viewmenu_tablecontainer">
-        <form method="post"></form>
-        @Html.Raw(Model.ScanPdf(Supplier))
+        <form method="post">
+			<table id="fueldata" style="width:90%">
+				@table
+			</table>
+			<button type="submit" asp-page-handler="Submit">Submit</button>
+		</form>
+        
     </div>
    @* <div class="pdf_container">*@
         @*<embed src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" type="application/pdf" width="100%" height="600px" />*@

@@ -16,7 +16,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         public ViewmenuFilterInputs Filter_Inputs { get; set; }
 
         //generate table displaying all available submitted forms
-        public string ViewmenuGenerateTable(List<SqlFilter> filters, SqlSort sort)
+        public string ViewmenuGenerateTable(List<SqlFilter> filters, List<SqlSort> sorts)
         {
             //list columns
             List<SqlColumn> columns = new List<SqlColumn>
@@ -54,67 +54,14 @@ namespace MODS.Pages.Services.EngineConfiguration
             string query = sql.Select(columns) +
                 sql.From(tables) +
                 sql.Where(filters, "engineconfig_viewfilter") +
-                sql.Order(sort, "engineconfig_viewsort");
+                sql.Order(sorts, "engineconfig_viewsort");
 
-            using (SqlConnection engineconfig_view_con = new SqlConnection())
+            using (SqlConnection engineConfigViewMenuCon = new SqlConnection())
             {
-                engineconfig_view_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-                    "user id=" + SqlInfo.UserID + ";" +
-                    "password=" + SqlInfo.PassWord + ";" +
-                    "database=" + SqlInfo.DataBase + ";" +
-                    "Connect Timeout=10;");
-
-                SqlCommand engineconfig_view_cmd = new SqlCommand(query, engineconfig_view_con);
-
-                //add parameters to query
-                if (filters != null)
-                {
-                    for (int i = 0; i < filters.Count; i++)
-                    {
-                        if (filters[i].Type != "default")
-                        {
-                            engineconfig_view_cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
-                        }
-                    }
-                }
-
-                engineconfig_view_con.Open();
-                SqlDataReader engineconfig_view_rdr = engineconfig_view_cmd.ExecuteReader();
-
-                //create string of sql data and html elements to make table
-                string engineconfig_tablehtml = null;
-                int row = 0;
-                while (engineconfig_view_rdr.Read())
-                {
-                    if (row == 0)
-                    {
-                        engineconfig_tablehtml += "<thead>";
-                        engineconfig_tablehtml += "<tr>";
-                        for (int i = 0; i < engineconfig_view_rdr.FieldCount; i++)
-                        {
-                            engineconfig_tablehtml += "<th>";
-                            engineconfig_tablehtml += engineconfig_view_rdr.GetName(i);
-                            engineconfig_tablehtml += "</th>";
-                        }
-                        engineconfig_tablehtml += "</tr>";
-                        engineconfig_tablehtml += "</thead>";
-                        engineconfig_tablehtml += "<tbody>";
-                    }
-                    row++;
-                    engineconfig_tablehtml += "<tr>";
-                    for (int i = 0; i < engineconfig_view_rdr.FieldCount; i++)
-                    {
-                        engineconfig_tablehtml += "<td>";
-                        engineconfig_tablehtml += engineconfig_view_rdr.GetValue(i);
-                        engineconfig_tablehtml += "</td>";
-                    }
-                    engineconfig_tablehtml += "</tr>";
-                }
-                engineconfig_tablehtml += "</tbody>";
-                //close sql connection
-                engineconfig_view_rdr.Close();
-                engineconfig_view_con.Close();
-
+				sql.Connect(engineConfigViewMenuCon);
+				List<TableRow> rows = sql.ExecuteTable(engineConfigViewMenuCon, query, columns, filters);
+				HtmlBuilder html = new HtmlBuilder();
+				string engineconfig_tablehtml = html.BuildTable(rows);
                 return engineconfig_tablehtml;
             }
         }
@@ -196,10 +143,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             return (filters);
         }
-        public SqlSort ViewmenuSort()
+        public List<SqlSort> ViewmenuSort()
         {
             string sort_display = HttpContext.Session.GetString("engineconfig_viewmenu_sortdisplay");
-            SqlSort sort = new SqlSort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order };
+			List<SqlSort> sort = new List<SqlSort>
+			{
+				new SqlSort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order }
+			};
 
             if (Sort_Inputs.Type == "default")
             {

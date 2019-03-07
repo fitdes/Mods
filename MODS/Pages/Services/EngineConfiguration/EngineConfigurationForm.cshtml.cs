@@ -154,10 +154,15 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				"boostLoc1", "boostLoc2", "boostLoc3", "boostLoc4"
 			};
+			List<SqlSort> turbLocSorts = new List<SqlSort>
+			{
+				new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }
+			};
+
 			string turbLocQuery = sql.Select(turbLocColumns, "TOP 1") +
 				sql.From(turbLocTables) +
 				sql.Where(commonFilters, null) +
-				sql.Order(new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }, null);
+				sql.Order(turbLocSorts, null);
 
 			//##### turbo queries - data #####
 			List<SqlColumn> turbConfigColumns = new List<SqlColumn>();
@@ -169,6 +174,10 @@ namespace MODS.Pages.Services.EngineConfiguration
             {
                 new SqlTable { Name = "turbConfig" }
             };
+			List<SqlSort> turbConfigSorts = new List<SqlSort>
+			{
+				new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }
+			};
             List<SqlColumn> turbDataColumns = new List<SqlColumn>
             {
                 new SqlColumn { Name = "boostingType" },
@@ -188,7 +197,11 @@ namespace MODS.Pages.Services.EngineConfiguration
             {
                 turbDataFilters.Add(new SqlFilter { Type = "turbId", Variable = "turbId" + i, Or = true }); //make equal to sql variable values
             }
-			List<string> turbDataSessionVariables = new List<string>();
+			List<SqlSort> turbDataSorts = new List<SqlSort>
+			{
+				new SqlSort { Type = "turbAdded", Order = "ASC" }
+			};
+			List<string> turbDataSessionVariables = new List<string>();	//create list of variables (to be stored in session by query execution fn.) to store values
 			for (int i = 1; i <= 4; i++)
 			{
 				turbDataSessionVariables.Add("boostType" + i);
@@ -199,11 +212,11 @@ namespace MODS.Pages.Services.EngineConfiguration
                 sql.Select(turbConfigColumns, "TOP 1") +   //select turbid values into variables
                 sql.From(turbConfigTables) +               //from turbconfig table
                 sql.Where(commonFilters, null) +                  //where engid matches form
-                sql.Order(new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }, null) +  //get most recent
+                sql.Order(turbConfigSorts, null) +  //get most recent
                 sql.Select(turbDataColumns) +              //now get turbo data
                 sql.From(turbDataTables) +                 //from turbo table joined to turbType and boostingType
                 sql.Where(turbDataFilters, null) +         //where turbId = variable values
-                sql.Order(new SqlSort { Type = "turbAdded", Order = "ASC" }, null);            //sort by most recent again
+                sql.Order(turbDataSorts, null);            //sort by most recent again
 
 			//now instantiate connection to sql db and execute the queries
 			using (SqlConnection engineConfigLoadDataCon = new SqlConnection())

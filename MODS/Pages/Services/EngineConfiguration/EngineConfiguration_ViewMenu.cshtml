@@ -14,7 +14,7 @@
 
 	//for table sorting/filtering
 	List<SqlFilter> filters = new List<SqlFilter>();
-	SqlSort sorts = new SqlSort();  //ignore the plural name --> can't have two variables just called "sort" --> only one sort
+	List<SqlSort> sorts = new List<SqlSort>();
 	bool filter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_viewmenu_filter"));
 	bool sort = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_viewmenu_sort"));
 	if (filter == true)
@@ -36,7 +36,7 @@
 	{
 		if (HttpContext.Session.GetObject<List<SqlSort>>("engineconfig_viewmenu_sorts") != null)
 		{
-			sorts = HttpContext.Session.GetObject<SqlSort>("engineconfig_viewmenu_sorts");
+			sorts = HttpContext.Session.GetObject<List<SqlSort>>("engineconfig_viewmenu_sorts");
 		}
 	}
 	HttpContext.Session.Remove("engineconfig_viewmenu_filter");

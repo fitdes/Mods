@@ -1,8 +1,8 @@
-﻿:root {
+﻿/*:root {
     --fuel-table-width-col-1: 200px;
     --fuel-table-width-col-2: 150px;
     --fuel-table-width-col-3: 200px;
-}
+}*/
 
 .viewmenu_text {
     color: grey;
@@ -63,7 +63,6 @@ th {
     min-width: 160px;
     max-width: 160px;
 }
-
 td {
     padding-top: 5px;
     padding-bottom: 5px;
@@ -78,10 +77,10 @@ tr {
     transition: background-color linear 0.1s;
 }
 /* declarations for fuel data table */
-#fueldata td, th {
+/*#fueldata td, th {
     min-width: 180px;
     max-width: 200px;
-}
+}*/
 /* ensure header rows don't scroll with rest of table */
 thead tr {
     flex: 1 auto;
@@ -111,11 +110,10 @@ tr:hover {
     color: blue;
     transition: color ease-out 0.1s;
 }
-
-    .viewmenu_tablecontainer a:hover {
-        color: red;
-        transition: color ease-out 0.1s;
-    }
+.viewmenu_tablecontainer a:hover {
+    color: red;
+    transition: color ease-out 0.1s;
+}
 
     /* pdf container */
 .pdf_container {
