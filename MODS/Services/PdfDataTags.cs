@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MODS.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -8,14 +9,19 @@ namespace MODS.Services
 {
     public class PdfDataTags
     {
-        public static TableData ExtractPdfData(string fullText)
+        public static TableData ExtractPdfData(string fullText, int thisPage)
         {
             //list for ConcaweGasoline pdf fields
             List<BookEnd> bookEnds = ConcaweGasoline();
 
             TableData tableData = new TableData
             {
-                TableRows = new List<TableRow>{new TableRow
+                TableRows = new List<TableRow>()
+            };
+            
+            if (thisPage == 0)
+            {
+                tableData.TableRows.Add(new TableRow
                 {
                     Columns = new List<TableColumn>
                     {
@@ -23,10 +29,11 @@ namespace MODS.Services
                         new TableColumn{Value = "Value"},
                         new TableColumn{Value = "Comments"}
                     }
-                }
-                }
-            };
-            
+                });
+            }
+
+            //GitExtFtw
+
             foreach (BookEnd bookEnd in bookEnds)
             {
                 TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
