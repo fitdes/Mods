@@ -2,12 +2,11 @@
 using MODS.Tools;
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data.SqlClient;
 
 namespace MODS.Services
 {
-    public class SqlQueries
+	public class SqlQueries
     {
         //collection of methods and classes allowing user to build modular, parameterized sql queries using lists of objects
 
@@ -288,10 +287,10 @@ namespace MODS.Services
 			cmd.ExecuteNonQuery();
 			con.Close();
         }
-        public List<SqlValue> ExecuteList(SqlConnection con, string query, List<SqlColumn> columns, 
-			List<SqlFilter> filters, string sessionArea = null, List<string> sessionVariables = null)
+        public List<string> ExecuteList(SqlConnection con, string query, List<SqlColumn> columns, 
+			List<SqlFilter> filters = null, string sessionArea = null, List<string> sessionVariables = null)	//execute query and return string list of values
         {
-			List<SqlValue> data = new List<SqlValue>();
+			List<string> data = new List<string>();
 
 			//instantiate query
 			SqlCommand cmd = new SqlCommand(query, con);
@@ -309,7 +308,7 @@ namespace MODS.Services
 				for (int i = 0; i < rdr.FieldCount; i++)
 				{
 					//add all data to a list
-					data.Add(new SqlValue { Column = rdr.GetName(i).ToString(), Value = rdr.GetValue(i).ToString() });
+					data.Add(rdr.GetValue(i).ToString());
 				}
 			}
 
@@ -323,7 +322,7 @@ namespace MODS.Services
 				HttpContextAccessor access = new HttpContextAccessor();
 				for (int i = 0; i < data.Count; i++)
 				{
-					access.HttpContext.Session.SetString(sessionArea + "_" + sessionVariables[i], data[i].Value);
+					access.HttpContext.Session.SetString(sessionArea + "_" + sessionVariables[i], data[i]);
 				}
 			}
 
@@ -378,7 +377,7 @@ namespace MODS.Services
 		}
 
         //##### query parameterization #####
-        public void Parameterize(SqlCommand cmd, List<SqlColumn> columns, List<SqlFilter> filters)
+        public void Parameterize(SqlCommand cmd, List<SqlColumn> columns, List<SqlFilter> filters = null)
         {
             //as parameters are added to query, also add to list --> compare each new column/filter to list to ensure parameters can't get
             //added more than once
@@ -428,46 +427,49 @@ namespace MODS.Services
                     }
                 }
             }
-            for (int i = 0; i < filters.Count; i++)
-            {
-                if (added_parameters.Contains(filters[i].Type) && filters[i].ParameterName == null)	//still add param if alternative name specified
-                {
-                    if (i < filters.Count - 1)
-                    {
-						continue;
-                    }
-                    else
-                    {
-                        break;
-                    }
-                }
-                else
-                {
-                    added_parameters.Add(filters[i].Type);
-                }
-                if (filters[i].ParameterName != null)
-                {
-                    if (filters[i].Value == null || filters[i].Value == "")
-                    {
-                        cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, DBNull.Value);
-                    }
-                    else
-                    {
-                        cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, filters[i].Value);
-                    }
-                }
-                else
-                {
-                    if (filters[i].Value == null || filters[i].Value == "")
-                    {
-                        cmd.Parameters.AddWithValue("@" + filters[i].Type, DBNull.Value);
-                    }
-                    else
-                    {
-                        cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
-                    }
-                }
-            }
+			if (filters != null)
+			{
+				for (int i = 0; i < filters.Count; i++)
+				{
+					if (added_parameters.Contains(filters[i].Type) && filters[i].ParameterName == null) //still add param if alternative name specified
+					{
+						if (i < filters.Count - 1)
+						{
+							continue;
+						}
+						else
+						{
+							break;
+						}
+					}
+					else
+					{
+						added_parameters.Add(filters[i].Type);
+					}
+					if (filters[i].ParameterName != null)
+					{
+						if (filters[i].Value == null || filters[i].Value == "")
+						{
+							cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, DBNull.Value);
+						}
+						else
+						{
+							cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, filters[i].Value);
+						}
+					}
+					else
+					{
+						if (filters[i].Value == null || filters[i].Value == "")
+						{
+							cmd.Parameters.AddWithValue("@" + filters[i].Type, DBNull.Value);
+						}
+						else
+						{
+							cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
+						}
+					}
+				}
+			}
         }
     }
 
@@ -517,9 +519,4 @@ namespace MODS.Services
         public string Order;
         public string Join = null;      //if sorting by a column from another column joined to the main table
     }
-	public class SqlValue
-	{
-		public string Column;
-		public string Value;
-	}
 }

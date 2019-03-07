@@ -225,15 +225,15 @@ namespace MODS.Pages.Services.EngineConfiguration
                 sql.Connect(engineConfigLoadDataCon);
 
                 //query engine table --> execute query and store data in session
-				List<SqlValue> engList = sql.ExecuteList(engineConfigLoadDataCon, engQuery, engColumns, commonFilters, commonSessionArea, 
+				List<string> engList = sql.ExecuteList(engineConfigLoadDataCon, engQuery, engColumns, commonFilters, commonSessionArea, 
 					engSessionVariables);	//make session area and session variables parameters null if not storing in session
 
 				//oil
-				List<SqlValue> oilList = sql.ExecuteList(engineConfigLoadDataCon, oilQuery, oilColumns, commonFilters, commonSessionArea, 
+				List<string> oilList = sql.ExecuteList(engineConfigLoadDataCon, oilQuery, oilColumns, commonFilters, commonSessionArea, 
 					oilSessionVariables);
 
 				//coolant
-				List<SqlValue> cltList = sql.ExecuteList(engineConfigLoadDataCon, cltQuery, cltColumns, commonFilters, commonSessionArea, 
+				List<string> cltList = sql.ExecuteList(engineConfigLoadDataCon, cltQuery, cltColumns, commonFilters, commonSessionArea, 
 					cltSessionVariables);
 
 				//add lists together to form single engine data list
@@ -241,11 +241,11 @@ namespace MODS.Pages.Services.EngineConfiguration
 				engList.AddRange(cltList);
 
 				//turbo location
-				List<SqlValue> turbLocList = sql.ExecuteList(engineConfigLoadDataCon, turbLocQuery, turbLocColumns, commonFilters, 
+				List<string> turbLocList = sql.ExecuteList(engineConfigLoadDataCon, turbLocQuery, turbLocColumns, commonFilters, 
 					commonSessionArea, turbLocSessionVariables);
 
 				//turbo data
-				List<SqlValue> turbList = sql.ExecuteList(engineConfigLoadDataCon, turbDataQuery, turbDataColumns, commonFilters, 
+				List<string> turbList = sql.ExecuteList(engineConfigLoadDataCon, turbDataQuery, turbDataColumns, commonFilters, 
 					commonSessionArea, turbDataSessionVariables);
 
 				//add lists together --> interleave turbo data and location
@@ -254,7 +254,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				for (int i = 3; i <= turbList.Count; i += 4)
 				{
 					//increment boostNo if list elements are not null
-					if (turbList[i - 1].Value != null)
+					if (turbList[i - 1] != null)
 					{
 						boostNo++;
 					}
@@ -263,25 +263,17 @@ namespace MODS.Pages.Services.EngineConfiguration
 				}
 
 				//check turbLoc1 --> if value = "Null Placeholder" --> engine has no turbos
-				if (turbLocList[0].Value == "Null Placeholder")
+				if (turbLocList.Count > 0)
 				{
-					cs.FormArea("engineConfig", "boost");
-					boostNo = 0;
+					if (turbLocList[0] == "Null Placeholder")
+					{
+						cs.FormArea("engineConfig", "boost");
+						boostNo = 0;
+					}
 				}
 
-				//store lists in session (values only)
-				List<string> engListValues = new List<string>();
-				List<string> turbListValues = new List<string>();
-				foreach (SqlValue val in engList)
-				{
-					engListValues.Add(val.Value);
-				}
-				foreach (SqlValue val in turbList)
-				{
-					turbListValues.Add(val.Value);
-				}
-                HttpContext.Session.SetObject("engineConfig_engList", engListValues);
-                HttpContext.Session.SetObject("engineConfig_turbList", turbListValues);
+                HttpContext.Session.SetObject("engineConfig_engList", engList);
+                HttpContext.Session.SetObject("engineConfig_turbList", turbList);
 
                 return boostNo;	//turbDataRowNo = number of boost units
             }
@@ -634,82 +626,69 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public string DropDownHTML(string type, int boostno = 0)	//boostno only used for boostingtype --> optional input (0 is default value)
         {
-            string selected_value = null;
-            string table = null;
-            string column_query = null;
+            string selectedValue = null;
+			string selector = null;
+			List<SqlColumn> columns = new List<SqlColumn>();
+			List<SqlTable> tables = new List<SqlTable>();
 
             switch (type)
             {
                 case "Location":
-                    //get current value of dropdown from session storage --> if form is new then empty
-                    selected_value = HttpContext.Session.GetString("engineConfig_location");
-                    //read data from sql table
-                    table = "locationType";
-                    column_query = "locationType";
+                    //get current value of dropdown from session storage --> if form is new then empty (session is cleared on form submit)
+                    selectedValue = HttpContext.Session.GetString("engineConfig_location");
+					columns.Add(new SqlColumn { Name = "locationType" });
+					tables.Add(new SqlTable { Name = "locationType" });
                     break;
                 case "Project":
-                    selected_value = HttpContext.Session.GetString("engineConfig_project");
-                    table = "project";
-                    column_query = "(projectCode + ' ' + engineType)";
+                    selectedValue = HttpContext.Session.GetString("engineConfig_project");
+					columns.Add(new SqlColumn { Name = "(projectCode + ' ' + engineType)" });
+					tables.Add(new SqlTable { Name = "project" });
                     break;
                 case "EngineType":
-                    selected_value = HttpContext.Session.GetString("engineConfig_engineType");
-                    table = "engType";
-                    column_query = "engType";
+                    selectedValue = HttpContext.Session.GetString("engineConfig_engineType");
+					columns.Add(new SqlColumn { Name = "engType" });
+					tables.Add(new SqlTable { Name = "engType" });
                     break;
                 case "BoostType":
-                    selected_value = HttpContext.Session.GetString("engineConfig_boostType" + boostno);
-                    table = "boostingType ORDER BY boostingTypeId ASC";
-                    column_query = "boostingType";
+                    selectedValue = HttpContext.Session.GetString("engineConfig_boostType" + boostno);
+					columns.Add(new SqlColumn { Name = "boostingType" });
+					tables.Add(new SqlTable { Name = "boostingType" });
                     break;
                 case "OilManufacturer":
-                    selected_value = HttpContext.Session.GetString("engineConfig_oilManufacturer");
-                    table = "oilType";
-                    column_query = "DISTINCT oilManufacturer";
+                    selectedValue = HttpContext.Session.GetString("engineConfig_oilManufacturer");
+					selector = "DISTINCT";
+					columns.Add(new SqlColumn { Name = "oilManufacturer" });
+					tables.Add(new SqlTable { Name = "oilType" });
                     break;
                 case "CoolantType":
-                    selected_value = HttpContext.Session.GetString("engineConfig_cltType");
-                    table = "coolantType";
-                    column_query = "DISTINCT coolantType";
+                    selectedValue = HttpContext.Session.GetString("engineConfig_cltType");
+					selector = "DISTINCT";
+					columns.Add(new SqlColumn { Name = "coolantType" });
+					tables.Add(new SqlTable { Name = "coolantType" });
                     break;
                 default:
                     return "";
             }
-            using (SqlConnection engineConfig_dropdown_con = new SqlConnection())
+
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Select(columns, selector) +
+				sql.From(tables);
+
+            using (SqlConnection dropDownCon = new SqlConnection())
             {
-                engineConfig_dropdown_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-                    "user id=" + SqlInfo.UserID + ";" +
-                    "password=" + SqlInfo.PassWord + ";" +
-                    "database=" + SqlInfo.DataBase + ";" +
-                    "Connect Timeout=10;");
-
-                SqlCommand engineConfig_dropdown_cmd = new SqlCommand(
-                    "SELECT " + column_query + " FROM " + table, engineConfig_dropdown_con);
-
-                engineConfig_dropdown_con.Open();
-                SqlDataReader engineConfig_dropdown_rdr = engineConfig_dropdown_cmd.ExecuteReader();
-
-                //create string of sql data and html elements to make table
-                string dropdown_html = null;
-                while (engineConfig_dropdown_rdr.Read())
-                {
-                    dropdown_html += "<option";
-                    //if value matches current value then add selected attribute
-                    if (Convert.ToString(engineConfig_dropdown_rdr.GetValue(0)) == selected_value)
-                    {
-                        dropdown_html += " selected='selected'";
-                    }
-                    dropdown_html += " value='" + engineConfig_dropdown_rdr.GetValue(0) + "'>" +
-                        engineConfig_dropdown_rdr.GetValue(0) + "</option>";
-                }
-                //close sql connection
-                engineConfig_dropdown_rdr.Close();
-                engineConfig_dropdown_con.Close();
-                return dropdown_html;
+				sql.Connect(dropDownCon);
+				List<string> dropdownOptions = sql.ExecuteList(dropDownCon, query, columns);
+				HtmlBuilder html = new HtmlBuilder();
+				string dropdownHTML = html.BuildDropdown(dropdownOptions, selectedValue);
+                return dropdownHTML;
             }
         }
+
+		//dropdowns --> normal dropdowns call string fn, conditional call onget json fn which then calls string fn
+		//both call class fn (dropdowns.cs?) which sets sql variables, then call sql stuff and htmlbuilder dropdowns --> return
+
         //function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
-        public JsonResult OnGetConditionalDD(string type, string condition1, string condition2, int boostno, int maxboost, bool loadbool)	//ajax request handlers need return type "jsonresult"
+        public JsonResult OnGetConditionalDropDown(string type, string condition1, string condition2, int boostno, int maxboost, bool loadbool)	//ajax request handlers need return type "jsonresult"
         {
             if (boostno > maxboost)
             {

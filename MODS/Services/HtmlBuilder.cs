@@ -46,6 +46,14 @@ namespace MODS.Services
 		private static readonly string _bodyClose = "</tbody>";
 		#endregion
 
+		#region dropdown html
+		private static readonly string _dropdownOpen = "<option ";
+		private static readonly string _dropdownSelected = "selected=\"selected\" ";
+		private static readonly string _dropdownValue = "value=\"";
+		private static readonly string _dropdownClose = "\">";
+		private static readonly string _dropdownCloseTag = "</option>";
+		#endregion
+
 		//build html table
 		public string BuildTable (List<TableRow> rows)	//call inside table tags --> id etc already applied
 		{
@@ -141,9 +149,19 @@ namespace MODS.Services
 		}
 		
 		//build html dropdown
-		public string BuildDropdown (List<Dropdown> dropdowns)
+		public string BuildDropdown (List<string> options, string selected = null)
 		{
-			return "";
+			string dropdownHTML = null;
+			for (int i = 0; i < options.Count; i++)
+			{
+				dropdownHTML += _dropdownOpen;
+				if (options[i] == selected)
+				{
+					dropdownHTML += _dropdownSelected;
+				}
+				dropdownHTML += _dropdownValue + options[i] + _dropdownClose + options[i] + _dropdownCloseTag;
+			}
+			return dropdownHTML;
 		}
 	}
 	public class TableRow
@@ -163,9 +181,5 @@ namespace MODS.Services
 	{
 		public string Type;
 		public string Name; //name = model binding variable	--> https://www.learnrazorpages.com/razor-pages/model-binding#binding-complex-collections
-	}
-	public class Dropdown
-	{
-		public string Value;
 	}
 }
