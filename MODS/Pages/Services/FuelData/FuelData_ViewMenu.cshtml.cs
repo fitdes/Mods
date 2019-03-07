@@ -21,14 +21,9 @@ namespace MODS.Pages.Services.FuelData
             //instantiate class to build html queries
             HtmlBuilder htmlBuilder = new HtmlBuilder();
 
-            //instantiate structure to receive fuel data
-            //PdfDataTags.DataandSourceDoc fuel_certificate = new PdfDataTags.DataandSourceDoc;
-
             if (Supplier == "Concawe")
             {
                 PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (httpObjects.fuelCert);
-
-                //List<string> columns = new List<string> { "Field", "Value", "Comments"};
 
                 html = htmlBuilder.BuildTable(fuel_certificate.TableRow);
             }
