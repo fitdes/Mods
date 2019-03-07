@@ -1,5 +1,8 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using MODS.Tools;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 
 namespace MODS.Services
@@ -14,12 +17,11 @@ namespace MODS.Services
         public static readonly string Output_engId = "OUTPUT INSERTED.engId INTO @engId_newtable ";
         public static readonly string Select_engId = "SELECT @engId_new = engId FROM @engId_newtable;";
         public static readonly string Declare_turbId = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
-        public static readonly string Delete_turbConfig = "DELETE FROM turbConfig WHERE engId = @engId;";
         public static readonly string End = ";";
         #endregion
 
         //##### query building functions #####
-        public string Select(List<Column> columns, string selector = null)
+        public string Select(List<SqlColumn> columns, string selector = null)
         {
             //build select string
             string select = "SELECT ";
@@ -75,7 +77,7 @@ namespace MODS.Services
             return select;
         }
 
-        public string Insert(List<Column> columns, string table)
+        public string Insert(List<SqlColumn> columns, string table)
         {
             string insert = "INSERT INTO " + table + " (";
             for (int i = 0; i < columns.Count; i++) //add all column names
@@ -94,7 +96,7 @@ namespace MODS.Services
             //much more versatile and easier to read
         }
 
-        public string Update(List<Column> columns, string table)
+        public string Update(List<SqlColumn> columns, string table)
         {
             string update = "UPDATE " + table + " SET ";
             for (int i = 0; i < columns.Count; i++)
@@ -128,7 +130,7 @@ namespace MODS.Services
             return update;
         }
 
-        public string From(List<Table> tables)
+        public string From(List<SqlTable> tables)
         {
             string from = "FROM ";
             for (int i = 0; i < tables.Count; i++)
@@ -173,125 +175,233 @@ namespace MODS.Services
             }
             return from;
         }
-        public string Where(List<Filter> filters, string clear = null)
+        public string Where(List<SqlFilter> filters, string clear = null)
         {
             //##### add functionality for (filterA OR filterB) AND filterC etc? #####
 
             ClearSession ss = new ClearSession(); //created class to clear variables for table sorting/filtering
             string where = null;
-            if (filters != null)    //otherwise just return no filter string
+            for (int i = 0; i < filters.Count; i++)	//if filter list is empty, count = 0 --> return null string
             {
-                for (int i = 0; i < filters.Count; i++)
+                if (i == 0)
                 {
-                    if (i == 0)
+                    if (filters[i].Type == "default")
                     {
-                        if (filters[i].Type == "default")
-                        {
-                            ss.Table(clear);
-                            return ""; //reset filters if no filtering selected
-                        }
-                        else
-                        {
-                            where += "WHERE ";
-                        }
+                        ss.Table(clear);
+                        return ""; //reset filters if no filtering selected
                     }
                     else
                     {
-                        if (filters[i].Type == "default")
-                        {
+                        where += "WHERE ";
+                    }
+                }
+                else
+                {
+                    if (filters[i].Type == "default")
+                    {
 
-                            ss.Table(clear);
-                            return "";  //reset filters
+                        ss.Table(clear);
+                        return "";  //reset filters
+                    }
+                    else
+                    {
+                        if (filters[i].Or)  //if filter is or
+                        {
+                            where += "OR ";
                         }
                         else
                         {
-                            if (filters[i].Or)  //if filter is or
-                            {
-                                where += "OR ";
-                            }
-                            else
-                            {
-                                where += "AND ";
-                            }
+                            where += "AND ";
                         }
                     }
-                    if (filters[i].Join != null)    //if filtered column is part of a joined table
-                    {
-                        where += filters[i].Join + ".";
-                    }
-                    if (filters[i].Variable != null)    //if getting value from sql variable
-                    {
-                        where += filters[i].Type + " = @" + filters[i].Variable + " ";
-                    }
-                    else if (filters[i].ParameterName != null)
-                    {
-                        where += filters[i].Type + " = @" + filters[i].ParameterName + " ";
-                    }
-                    else    //if getting value from parameter as normal
-                    {
-                        where += filters[i].Type + " = @" + filters[i].Type + " ";
-                    }
+                }
+                if (filters[i].Join != null)    //if filtered column is part of a joined table
+                {
+                    where += filters[i].Join + ".";
+                }
+                if (filters[i].Variable != null)    //if getting value from sql variable
+                {
+                    where += filters[i].Type + " = @" + filters[i].Variable + " ";
+                }
+                else if (filters[i].ParameterName != null)
+                {
+                    where += filters[i].Type + " = @" + filters[i].ParameterName + " ";
+                }
+                else    //if getting value from parameter as normal
+                {
+                    where += filters[i].Type + " = @" + filters[i].Type + " ";
                 }
             }
             return where;
         }
-        public string Order(Sort sort, string clear)
+		public string Order(List<SqlSort> sorts, string clear = null)
         {
             ClearSession ss = new ClearSession();
             string order = null;
-            if (sort != null)
-            {
-                if (sort.Type == "default") //no sort --> reset sort
-                {
-                    ss.Table(clear);
-                    return "";
-                }
-                else
-                {
-                    order = "ORDER BY ";
-                    if (sort.Join != null)
-                    {
-                        order += sort.Join + ".";
-                    }
-                    order += sort.Type + " " + sort.Order + ";";    //add semicolon as order by is always last line of command
-                }
-            }
+			for (int i = 0; i < sorts.Count; i++)
+			{
+				if (sorts[i].Type == "default") //if any sort is default, return no sort query
+				{
+					ss.Table(clear);
+					return "";
+				}
+				else
+				{
+					if (i == 0)
+					{
+						order += "ORDER BY ";
+					}
+					else
+					{
+						order += ", ";
+					}
+					if (sorts[i].Join != null)
+					{
+						order += sorts[i].Join + ".";
+					}
+					order += sorts[i].Type + " " + sorts[i].Order;
+					if (i == sorts.Count - 1)
+					{
+						order += ";";	//semicolon as order is last line of query
+					}
+				}
+			}
             return order;
         }
 
         //##### sql connection setup #####
-        public void Connect()
+        public void Connect(SqlConnection con)
         {
-
+            con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
+                    "user id=" + SqlInfo.UserID + ";" +
+                    "password=" + SqlInfo.PassWord + ";" +
+                    "database=" + SqlInfo.DataBase + ";" +
+                    "Connect Timeout=10;");
         }
 
         //##### query execution functions #####
-        public void ExecuteNoReturn(string query)
+        public void ExecuteVoid(SqlConnection con, string query, List<SqlColumn> columns, List<SqlFilter> filters)
         {
+			SqlCommand cmd = new SqlCommand(query, con);
+			Parameterize(cmd, columns, filters);
+			con.Open();
+			cmd.ExecuteNonQuery();
+			con.Close();
+        }
+        public List<SqlValue> ExecuteList(SqlConnection con, string query, List<SqlColumn> columns, 
+			List<SqlFilter> filters, string sessionArea = null, List<string> sessionVariables = null)
+        {
+			List<SqlValue> data = new List<SqlValue>();
 
+			//instantiate query
+			SqlCommand cmd = new SqlCommand(query, con);
+
+			//parameterize query --> method below
+			Parameterize(cmd, columns, filters);
+
+			//open connection
+			con.Open();
+
+			//read data using data reader object
+			SqlDataReader rdr = cmd.ExecuteReader();
+			while (rdr.Read())
+			{
+				for (int i = 0; i < rdr.FieldCount; i++)
+				{
+					//add all data to a list
+					data.Add(new SqlValue { Column = rdr.GetName(i).ToString(), Value = rdr.GetValue(i).ToString() });
+				}
+			}
+
+			//close reader and connection
+			rdr.Close();
+			con.Close();
+
+			//store data in session if required
+			if (sessionArea != null)
+			{
+				HttpContextAccessor access = new HttpContextAccessor();
+				for (int i = 0; i < data.Count; i++)
+				{
+					access.HttpContext.Session.SetString(sessionArea + "_" + sessionVariables[i], data[i].Value);
+				}
+			}
+
+			//return data list and column/row values
+            return data;
         }
-        public List<string> ExecuteList(string query)
-        {
-            return new List<string>();
-        }
-        public string ExecuteTable(string query)
-        {
-            return "";
-        }
-        public string ExecuteDropdown(string query)
-        {
-            return "";
-        }
+		public List<TableRow> ExecuteTable (SqlConnection con, string query, List<SqlColumn> sqlColumns, 
+			List<SqlFilter> sqlFilters)
+		{
+			//execute sql query and return a list of table rows such that they can be passed to html table building function
+
+			TableRow tableHeader = new TableRow();
+			List<TableRow> tableRows = new List<TableRow>();
+			List<List<TableColumn>> tableColumns = new List<List<TableColumn>>();
+
+			//instantiate query
+			SqlCommand cmd = new SqlCommand(query, con);
+
+			//parameterize query --> method below
+			Parameterize(cmd, sqlColumns, sqlFilters);
+
+			//open connection
+			con.Open();
+
+			//read data using data reader object
+			SqlDataReader rdr = cmd.ExecuteReader();
+			int rowNo = 0;
+			while (rdr.Read())
+			{
+				tableRows.Add(new TableRow());
+				tableColumns.Add(new List<TableColumn>());
+				for (int i = 0; i < rdr.FieldCount; i++)	//body
+				{
+					if (rowNo == 0)
+					{
+						tableColumns[rowNo].Add(new TableColumn { Value = rdr.GetName(i).ToString() });	//headings
+					}
+					else
+					{
+						tableColumns[rowNo].Add(new TableColumn { Value = rdr.GetValue(i).ToString() });//data
+					}
+				}
+				tableRows[rowNo].Columns = tableColumns[rowNo];
+				rowNo++;
+			}
+
+			//close reader and connection
+			rdr.Close();
+			con.Close();
+
+			return tableRows;
+		}
 
         //##### query parameterization #####
-        public void Parameterize(SqlCommand cmd, List<Column> columns, List<Filter> filters)
+        public void Parameterize(SqlCommand cmd, List<SqlColumn> columns, List<SqlFilter> filters)
         {
-            //token to ensure engId parameter (often in multiple queries) only gets added once --> can add similar tokens for
-            //other often repeated parameter values
-            bool engId_token = false;
+            //as parameters are added to query, also add to list --> compare each new column/filter to list to ensure parameters can't get
+            //added more than once
+            List<string> added_parameters = new List<string>();
+
             //add parameters for all columns where "parameterized" attribute is true
             for (int i = 0; i < columns.Count; i++)
             {
+                if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+                {
+                    if (i < columns.Count - 1)  //skip to next value
+                    {
+						continue;	//go to next iteration of loop
+                    }
+                    else    //or exit loop if last index --> avoids index out of range error
+                    {
+                        break;
+                    }
+                }
+                else
+                {
+                    added_parameters.Add(columns[i].Name);  //otherwise add new value to list
+                }
                 if (columns[i].Parameterized)
                 {
                     if (columns[i].ParameterName != null)
@@ -320,41 +430,49 @@ namespace MODS.Services
             }
             for (int i = 0; i < filters.Count; i++)
             {
-                if (!engId_token)
+                if (added_parameters.Contains(filters[i].Type) && filters[i].ParameterName == null)	//still add param if alternative name specified
                 {
-                    if (filters[i].ParameterName != null)
+                    if (i < filters.Count - 1)
                     {
-                        if (filters[i].Value == null || filters[i].Value == "")
-                        {
-                            cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, DBNull.Value);
-                        }
-                        else
-                        {
-                            cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, filters[i].Value);
-                        }
+						continue;
                     }
                     else
                     {
-                        if (filters[i].Value == null || filters[i].Value == "")
-                        {
-                            cmd.Parameters.AddWithValue("@" + filters[i].Type, DBNull.Value);
-                        }
-                        else
-                        {
-                            cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
-                        }
+                        break;
                     }
                 }
-                if (filters[i].Type == "engId")
+                else
                 {
-                    engId_token = true;
+                    added_parameters.Add(filters[i].Type);
+                }
+                if (filters[i].ParameterName != null)
+                {
+                    if (filters[i].Value == null || filters[i].Value == "")
+                    {
+                        cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, DBNull.Value);
+                    }
+                    else
+                    {
+                        cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, filters[i].Value);
+                    }
+                }
+                else
+                {
+                    if (filters[i].Value == null || filters[i].Value == "")
+                    {
+                        cmd.Parameters.AddWithValue("@" + filters[i].Type, DBNull.Value);
+                    }
+                    else
+                    {
+                        cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
+                    }
                 }
             }
         }
     }
 
     //custom data types for data input to functions
-    public class Column
+    public class SqlColumn
     {
         public string Name;                     //column name
         public string Alias = null;             //nickname e.g. SELECT Name AS 'Alias' etc.
@@ -367,13 +485,13 @@ namespace MODS.Services
         public string JoinName = null;          //if name of column in joined table is different to main table, otherwise same
         //columns can only be one of the three of joined, parameterized, or variablized
     }
-    public class Table
+    public class SqlTable
     {
         public string Name;
         public string Alias = null;                 //alias for joins e.g. ...FROM Name AS Alias INNER JOIN etc.
-        public List<InnerJoin> InnerJoins = null;   //list of inner joins related to this table
+        public List<SqlInnerJoin> InnerJoins = null;   //list of inner joins related to this table
     }
-    public class InnerJoin
+    public class SqlInnerJoin
     {
         public string Table;            //table to join
         public string AliasA;           //name given to target table --> not necessarily main table which (can be a join on a join)
@@ -382,7 +500,7 @@ namespace MODS.Services
         public string ColumnB = null;   //column to join on joined table --> null because column name is usually the same for both tables --> use A
                                         //e.g. INNER JOIN dbo.Table AS AliasB ON AliasA.ColumnA = AliasB.ColumnB
     }
-    public class Filter
+    public class SqlFilter
     {
         public string Type;
         public string ParameterName = null; //if parameter has a different name to column (e.g in a loop) --> otherwise same as column
@@ -393,10 +511,15 @@ namespace MODS.Services
                                             //e.g. WHERE Join.Name = @Name
                                             //value is used to set parameters --> command.Parameters.AddWithValue(@Name, Value)
     }
-    public class Sort
+    public class SqlSort
     {
         public string Type;
         public string Order;
         public string Join = null;      //if sorting by a column from another column joined to the main table
     }
+	public class SqlValue
+	{
+		public string Column;
+		public string Value;
+	}
 }

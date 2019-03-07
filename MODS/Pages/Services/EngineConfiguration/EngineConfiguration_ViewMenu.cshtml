@@ -13,8 +13,8 @@
 	HttpContext.Session.SetObject("accesslevels", accesslevels);
 
 	//for table sorting/filtering
-	List<Filter> filters = new List<Filter>();
-	Sort sorts = new Sort();	//ignore the plural name --> can't have two variables just called "sort" --> only one sort
+	List<SqlFilter> filters = new List<SqlFilter>();
+	List<SqlSort> sorts = new List<SqlSort>();
 	bool filter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_viewmenu_filter"));
 	bool sort = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_viewmenu_sort"));
 	if (filter == true)
@@ -23,7 +23,10 @@
 	}
 	else
 	{
-		filters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters");
+		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters") != null)
+		{
+			filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters");
+		}
 	}
 	if (sort == true)
 	{
@@ -31,7 +34,10 @@
 	}
 	else
 	{
-		sorts = HttpContext.Session.GetObject<Sort>("engineconfig_viewmenu_sorts");
+		if (HttpContext.Session.GetObject<List<SqlSort>>("engineconfig_viewmenu_sorts") != null)
+		{
+			sorts = HttpContext.Session.GetObject<List<SqlSort>>("engineconfig_viewmenu_sorts");
+		}
 	}
 	HttpContext.Session.Remove("engineconfig_viewmenu_filter");
 	HttpContext.Session.Remove("engineconfig_viewmenu_sort");

@@ -15,15 +15,24 @@ namespace MODS.Services
 
             TableData tableData = new TableData
             {
-                TableRows = new List<TableRow>()
+                TableRows = new List<TableRow>{new TableRow
+                {
+                    Columns = new List<TableColumn>
+                    {
+                        new TableColumn{Value = "Field"},
+                        new TableColumn{Value = "Value"},
+                        new TableColumn{Value = "Comments"}
+                    }
+                }
+                }
             };
-
+            
             foreach (BookEnd bookEnd in bookEnds)
             {
                 TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
 
-                if (row.Data != string.Empty)
-                {                    
+                if (row.Columns[1].Value != string.Empty)
+                {
                     tableData.TableRows.Add(row);
                 }
             }
@@ -60,19 +69,6 @@ namespace MODS.Services
             {
                 TableRow = tableRow;
                 SourceFile = sourceFile;
-            }
-        }
-
-        public class TableRow
-        {
-            public string Column;
-            public string Data;
-            public string Comment = string.Empty;
-            public TableRow(string column, string data, string comment)
-            {
-                Column = column;
-                Data = data;
-                Comment = comment;
             }
         }
 
@@ -115,14 +111,6 @@ namespace MODS.Services
                 new BookEnd("Sulphur content", "Sulfur", "EN ISO 20846mg/kg", "Aromatics", 2, nullDub, 10.0)
             };
             return bookEnds;
-        }
-    }
-
-    public static class ListExtenstions
-    {
-        public static void AddMany<T>(this List<T> list, params T[] elements)
-        {
-            list.AddRange(elements);
         }
     }
 }

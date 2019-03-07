@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -9,7 +8,7 @@ using MODS.Services;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
-    public class EngineConfiguration_ViewMenuModel : PageModel
+	public class EngineConfiguration_ViewMenuModel : PageModel
     {
         [BindProperty]
         public ViewmenuSortInputs Sort_Inputs { get; set; }
@@ -17,36 +16,36 @@ namespace MODS.Pages.Services.EngineConfiguration
         public ViewmenuFilterInputs Filter_Inputs { get; set; }
 
         //generate table displaying all available submitted forms
-        public string ViewmenuGenerateTable(List<Filter> filters, Sort sort)
+        public string ViewmenuGenerateTable(List<SqlFilter> filters, List<SqlSort> sorts)
         {
             //list columns
-            List<Column> columns = new List<Column>
+            List<SqlColumn> columns = new List<SqlColumn>
             {
-                new Column { Name = "engNumb", Alias = "Engine Number" },
-                new Column { Name = "engDesc", Alias = "Description" },
-                new Column { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
-                new Column { Name = "locationType", Alias = "Location" },
-                new Column { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
-                new Column { Name = "userName", Alias = "Username" },
-                new Column { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
-                new Column { Name = "cylNo", Alias = "Cylinders" },
-                new Column { Name = "capacity", Alias = "Capacity (cm\xB3)" },
-                new Column { Name = "bore", Alias = "Bore (mm)" },
-                new Column { Name = "stroke", Alias = "Stroke (mm)" },
-                new Column { Name = "crankOffset", Alias = "Crank Offset (\xB0)" },
-                new Column { Name = "rodLength", Alias = "Rod Len. (mm)" },
-                new Column { Name = "cr", Alias = "Comp. Ratio" }
+                new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
+                new SqlColumn { Name = "engDesc", Alias = "Description" },
+                new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
+                new SqlColumn { Name = "locationType", Alias = "Location" },
+                new SqlColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
+                new SqlColumn { Name = "userName", Alias = "Username" },
+                new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
+                new SqlColumn { Name = "cylNo", Alias = "Cylinders" },
+                new SqlColumn { Name = "capacity", Alias = "Capacity (cm\xB3)" },
+                new SqlColumn { Name = "bore", Alias = "Bore (mm)" },
+                new SqlColumn { Name = "stroke", Alias = "Stroke (mm)" },
+                new SqlColumn { Name = "crankOffset", Alias = "Crank Offset (\xB0)" },
+                new SqlColumn { Name = "rodLength", Alias = "Rod Len. (mm)" },
+                new SqlColumn { Name = "cr", Alias = "Comp. Ratio" }
             };
 
             //list table and inner joins to that table
-            List<Table> tables = new List<Table>
+            List<SqlTable> tables = new List<SqlTable>
             {
-                new Table { Name = "eng", Alias = "a", InnerJoins = new List<InnerJoin>
+                new SqlTable { Name = "eng", Alias = "a", InnerJoins = new List<SqlInnerJoin>
                 {
-                    new InnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
-                    new InnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
-                    new InnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" },
-                    new InnerJoin { Table = "employees", AliasA = "a", AliasB = "e", ColumnA = "employeeId" }
+                    new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
+                    new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
+                    new SqlInnerJoin { Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" },
+                    new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "e", ColumnA = "employeeId" }
                 }}
             };
 
@@ -55,78 +54,25 @@ namespace MODS.Pages.Services.EngineConfiguration
             string query = sql.Select(columns) +
                 sql.From(tables) +
                 sql.Where(filters, "engineconfig_viewfilter") +
-                sql.Order(sort, "engineconfig_viewsort");
+                sql.Order(sorts, "engineconfig_viewsort");
 
-            using (SqlConnection engineconfig_view_con = new SqlConnection())
+            using (SqlConnection engineConfigViewMenuCon = new SqlConnection())
             {
-                engineconfig_view_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-                    "user id=" + SqlInfo.UserID + ";" +
-                    "password=" + SqlInfo.PassWord + ";" +
-                    "database=" + SqlInfo.DataBase + ";" +
-                    "Connect Timeout=10;");
-
-                SqlCommand engineconfig_view_cmd = new SqlCommand(query, engineconfig_view_con);
-
-                //add parameters to query
-                if (filters != null)
-                {
-                    for (int i = 0; i < filters.Count; i++)
-                    {
-                        if (filters[i].Type != "default")
-                        {
-                            engineconfig_view_cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
-                        }
-                    }
-                }
-
-                engineconfig_view_con.Open();
-                SqlDataReader engineconfig_view_rdr = engineconfig_view_cmd.ExecuteReader();
-
-                //create string of sql data and html elements to make table
-                string engineconfig_tablehtml = null;
-                int row = 0;
-                while (engineconfig_view_rdr.Read())
-                {
-                    if (row == 0)
-                    {
-                        engineconfig_tablehtml += "<thead>";
-                        engineconfig_tablehtml += "<tr>";
-                        for (int i = 0; i < engineconfig_view_rdr.FieldCount; i++)
-                        {
-                            engineconfig_tablehtml += "<th>";
-                            engineconfig_tablehtml += engineconfig_view_rdr.GetName(i);
-                            engineconfig_tablehtml += "</th>";
-                        }
-                        engineconfig_tablehtml += "</tr>";
-                        engineconfig_tablehtml += "</thead>";
-                        engineconfig_tablehtml += "<tbody>";
-                    }
-                    row++;
-                    engineconfig_tablehtml += "<tr>";
-                    for (int i = 0; i < engineconfig_view_rdr.FieldCount; i++)
-                    {
-                        engineconfig_tablehtml += "<td>";
-                        engineconfig_tablehtml += engineconfig_view_rdr.GetValue(i);
-                        engineconfig_tablehtml += "</td>";
-                    }
-                    engineconfig_tablehtml += "</tr>";
-                }
-                engineconfig_tablehtml += "</tbody>";
-                //close sql connection
-                engineconfig_view_rdr.Close();
-                engineconfig_view_con.Close();
-
+				sql.Connect(engineConfigViewMenuCon);
+				List<TableRow> rows = sql.ExecuteTable(engineConfigViewMenuCon, query, columns, filters);
+				HtmlBuilder html = new HtmlBuilder();
+				string engineconfig_tablehtml = html.BuildTable(rows);
                 return engineconfig_tablehtml;
             }
         }
         //create query string and string to display current filters to user --> add extra cases for concatenated values
-        public List<Filter> ViewmenuFilter()
+        public List<SqlFilter> ViewmenuFilter()
         {
             string filter_display = HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay");
-            List<Filter> filters = new List<Filter>();
-            if (HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters") != null)
+            List<SqlFilter> filters = new List<SqlFilter>();
+            if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters") != null)
             {
-                filters = HttpContext.Session.GetObject<List<Filter>>("engineconfig_viewmenu_filters");
+                filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters");
             }
             string new_filter_type = Filter_Inputs.Type;
             string new_filter_value = null;
@@ -138,7 +84,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             switch (new_filter_type)
             {
                 case "default": //"no filtering" option
-                    filters.Add(new Filter { Type = "default", Value = "" });
+                    filters.Add(new SqlFilter { Type = "default", Value = "" });
                     filter_display = "";
                     break;
                 case "lastName":
@@ -147,10 +93,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string firstname = name[1].Trim();
                     string lastname = name[0];
                     //assign firstname to array
-                    filters.AddRange(new List<Filter>
+                    filters.AddRange(new List<SqlFilter>
                     {
-                        new Filter { Type = "lastName", Value = lastname },
-                        new Filter { Type = "firstName", Value = firstname }
+                        new SqlFilter { Type = "lastName", Value = lastname },
+                        new SqlFilter { Type = "firstName", Value = firstname }
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
@@ -165,10 +111,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                     string[] project = new_filter_value.Split(" ");
                     string engType = project[1].Trim();
                     string code = project[0];
-                    filters.AddRange(new List<Filter>
+                    filters.AddRange(new List<SqlFilter>
                     {
-                        new Filter { Type = "engineType", Value = engType },
-                        new Filter { Type = "projectCode", Value = code }
+                        new SqlFilter { Type = "engineType", Value = engType },
+                        new SqlFilter { Type = "projectCode", Value = code }
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
@@ -180,7 +126,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     }
                     break;
                 default:
-                    filters.Add(new Filter { Type = new_filter_type, Value = new_filter_value });
+                    filters.Add(new SqlFilter { Type = new_filter_type, Value = new_filter_value });
                     if (string.IsNullOrEmpty(filter_display))
                     {
                         filter_display = ConvertString(new_filter_type) + "/" + new_filter_value;
@@ -197,10 +143,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             return (filters);
         }
-        public Sort ViewmenuSort()
+        public List<SqlSort> ViewmenuSort()
         {
             string sort_display = HttpContext.Session.GetString("engineconfig_viewmenu_sortdisplay");
-            Sort sort = new Sort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order };
+			List<SqlSort> sort = new List<SqlSort>
+			{
+				new SqlSort { Type = Sort_Inputs.Type, Order = Sort_Inputs.Order }
+			};
 
             if (Sort_Inputs.Type == "default")
             {

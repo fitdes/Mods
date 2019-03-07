@@ -1,131 +1,171 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using MODS.Tools;
+﻿using System.Collections.Generic;
 
 namespace MODS.Services
 {
-    public class HtmlBuilder
-    {
-        #region table ID
-        private static readonly int _tableWidthPercent = 90;
-        private static readonly string _tableOpen = "<table id=\"fueldata\" style=\"width:" + _tableWidthPercent + "%\">";
-        private static readonly string _tableClose = "</table>";
-        #endregion
+	public class HtmlBuilder
+	{
+		#region generic html strings
+		private static readonly string _closeTag = ">";
+		private static readonly string _close = "\" ";
+		private static readonly string _class = "class=\"";
+		private static readonly string _classParam = "{0}";
+		private static readonly string _id = "id=\"";
+		private static readonly string _idParam = "{1}";
+		#endregion
 
-        #region table header html
-        private static readonly string _headerOpen = "<thead><tr>";
-        private static readonly string _colOpen = "<th>";
-        private static readonly string _colClose = "</th>";
-        private static readonly string _headerClose = "</tr></head>";
-        #endregion
+		#region table header html
+		private static readonly string _headerOpen = "<thead>";
+		private static readonly string _headerColOpen = "<th>";
+		private static readonly string _headerColClose = "</th>";
+		private static readonly string _headerClose = "</thead>";
+		#endregion
 
-        #region table cell content html
-        private static readonly string _rowOpen = "<tr>";
-        private static readonly string _cellOpen = "<td>";
-        private static readonly string _cellClose = "</td>";
-        private static readonly string _rowClose = "</tr>";
-        #endregion
+		#region table cell content html
+		private static readonly string _rowOpen = "<tr>";
+		private static readonly string _bodyColOpen = "<td>";
+		private static readonly string _bodyColClose = "</td>";
+		private static readonly string _rowClose = "</tr>";
+		#endregion
 
-        #region table cell text input html
-        private static readonly string _input1Open = "<input type=\"text\" size=\"15\" id=\"";
-        private static readonly string _input2IdName = "\" name=\"";
-        private static readonly string _input3NameValue = "\" value=\"";
-        private static readonly string _input4Close = "\">";
-        #endregion
+		#region input html
+		private static readonly string _inputOpen = "<input ";
+		private static readonly string _inputType = "type=\"";
+        private static readonly string _inputName = "name=\"";
+		private static readonly string _inputValue = "value=\"";
+        private static readonly string _inputClose = " />";
+		#endregion
 
-        #region table body strings
-        //private static readonly string bodyOpen = "<table id=\"fueldata\" style=\"width:90%\"><tbody>";
-        private static readonly string _bodyOpen = "<tbody>";
-        //private static readonly string bodyClose = "</tbody></table>";
-        private static readonly string _bodyClose = "</tbody>";
-        #endregion
+		#region link html
+		private static readonly string _linkOpen = "<a ";
+		private static readonly string _linkHref = "href =\"";
+		private static readonly string _linkClose = "</a>";
+		#endregion
 
-        public string Table(List<string> columns, PdfDataTags.DataandSourceDoc fuel_certificate = null,
-            PdfDataTags.TableData tableData = null)
-        {
-            string html = string.Empty;
-            int cols;
-            //build html string
-            html += _tableOpen;
-            (html, cols) = TableColumns(html, columns);
-            if (tableData == null && fuel_certificate != null)
-            {
-                //html = TableContent(html, fuel_certificate.TableData[0], cols, true);
-                html = TableContent(html, fuel_certificate.TableRow, cols, true);
-            }
-            else if (tableData != null && fuel_certificate == null)
-            {
-                html = TableContent(html, tableData, cols, false);
-            }
+		#region table body strings
+		private static readonly string _bodyOpen = "<tbody>";
+		private static readonly string _bodyClose = "</tbody>";
+		#endregion
 
-            html += _tableClose;
-            return html;
-        }
+		//build html table
+		public string BuildTable (List<TableRow> rows)	//call inside table tags --> id etc already applied
+		{
+			string tableHTML = null;
 
-        private Tuple<string, int> TableColumns(string html, List<string> columns)
-        {
-            //column counter
-            int cols = 0;
-            //starting string
-            html += _headerOpen;
-            //generate columns
-            foreach (string colName in columns)
-            {
-                html += _colOpen + colName + _colClose;
-                cols++;
-            }
-            //return (html += _headerClose, cols);
-            return Tuple.Create(html += _headerClose, cols);
-        }
+			for (int i = 0; i < rows.Count; i++)
+			{
+				if (i == 0)
+				{
+					tableHTML += _headerOpen;					//<thead>
+					tableHTML += BuildRow(rows[0], "header");	//<tr><th>...</th></tr>
+					tableHTML += _headerClose;                  //</thead>
+					tableHTML += _bodyOpen;						//<tbody>
+				}
+				else
+				{
+					tableHTML += BuildRow(rows[i], "body");
+				}
+			}
+			tableHTML += _bodyClose;
 
-        private string TableContent(string html, PdfDataTags.TableData tableData, int cols, bool isFuelCheck)
-        {
-            html += _bodyOpen;
+			return tableHTML;
+		}
+		private string BuildRow (TableRow row, string columnType)
+		{
+			//columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
+			string rowHTML = null;
+			rowHTML += _rowOpen;
+			foreach (TableColumn c in row.Columns)
+			{
+				rowHTML += BuildColumn(c, columnType);
+			}
+			rowHTML += _rowClose;
+			return rowHTML;
+		}
+		private string BuildColumn (TableColumn column, string columnType)
+		{
+			string columnHTML = null;
+			string startTag = null;
+			string endTag = null;
+			if (columnType == "header")
+			{
+				startTag = _headerColOpen;	//<th>
+				endTag = _headerColClose;
+			}
+			else
+			{
+				startTag = _bodyColOpen;	//<td>
+				endTag = _bodyColClose;
+			}
+			columnHTML += startTag;
+			if (column.Link_Href != null)
+			{
+				columnHTML += _linkOpen +
+					_classParam + _idParam + 
+					_linkHref + column.Link_Href + 
+					_close + _closeTag + 
+					column.Value + 
+					_linkClose;
+				//<a {0}{1} href="Link_Href">Value</a> --> {0} is optional class, {1} is optional id parameter
+			}
+			else if (column.Input != null)
+			{
+				columnHTML += _inputOpen +
+					_classParam + _idParam +
+					_inputType + column.Input.Type + _close +
+					_inputName + column.Input.Name + _close +
+					_inputValue + column.Value + _close +
+					_inputClose;
+				//<input {0}{1} type="" name="" value="" /> --> name attribute is used for model binding (see class below)
+			}
+			else						//normal table value
+			{
+				columnHTML += column.Value; //value should be converted as required beforehand
+			}
+			columnHTML += endTag;
 
-            //for (int i = 0; i < tableData.TableRows.Count; i++)
-            //{
-            //    PdfDataTags.TableRow row = tableData.TableRows[i];
-            //    foreach (List<string> table in row)
-            //    {
+			//add optional class and id as required --> applies to all cell types apart from normal value cell
+			string classParam = "";
+			string idParam = "";
+			if (column.Class != null)
+			{
+				classParam = _class + column.Class + _close;
+			}
+			if (column.Id != null)
+			{
+				idParam = _id + column.Id + _close;
+			}
+			columnHTML = string.Format(columnHTML, classParam, idParam);
 
-            //    }
-            //}
-
-            //foreach (PdfDataTags.TableData field in tableData)
-            for (int i = 0; i < tableData.TableRows.Count; i++)
-            {
-                PdfDataTags.TableRow row = tableData.TableRows[i];
-            //}
-            //foreach (PdfDataTags.TableRow row in tableData)
-            //{
-                html += _rowOpen;
-
-                //col 1
-                html += _cellOpen + row.Column + _cellClose;
-                //col 2
-                if (isFuelCheck)
-                {
-                    html += _cellOpen + _input1Open + row.Column + _input2IdName + row.Column + _input3NameValue + row.Data + _input4Close + _cellClose;
-                }
-                else
-                {
-                    html += _cellOpen + row.Data + _cellClose;
-                }
-                //col 3
-                html += _cellOpen + row.Comment + _cellClose;
-                //col 4
-
-
-                html += _rowClose;
-
-                //html += rowOpen + cellOpen + field.Field + cellClose;
-                //html += cellOpen + field.Data + cellClose;
-                //html += cellOpen + field.Comment + cellClose + rowClose;
-
-            }
-            return html += _bodyClose;
-        }
-    }
+			//return string
+			return columnHTML;
+		}
+		
+		//build html dropdown
+		public string BuildDropdown (List<Dropdown> dropdowns)
+		{
+			return "";
+		}
+	}
+	public class TableRow
+	{
+		public List<TableColumn> Columns;
+	}
+	public class TableColumn
+	{
+		public string Value;
+		public string Class = null;
+		public string Id = null;
+		public string Link_Href = null;	//if link to page --> <a href="Link_HRef">Value</a>
+		//public bool Input = false;		//if text input --> <input value="Value" />
+		public TableColumn_Input Input = null;
+	}
+	public class TableColumn_Input
+	{
+		public string Type;
+		public string Name; //name = model binding variable	--> https://www.learnrazorpages.com/razor-pages/model-binding#binding-complex-collections
+	}
+	public class Dropdown
+	{
+		public string Value;
+	}
 }

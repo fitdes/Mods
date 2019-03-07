@@ -158,8 +158,10 @@ function boostHide() {	//for aspiration selection dropdown
 		boostNo(0);
 	} else {
 		$("#boost_selection_container").show();
+		$("input:radio[name='Boost_No.Number'][value='1']").prop("checked", true);
+		$("#boost1type option[value='Single Scroll Turbo']").prop("selected", true);
 		$(".boost_radio").prop("disabled", false);
-		$("#boost1type").prop("disabled", false);
+		boostNo(1);
 	}
 }
 //js function to show and hide elements of boost system section on form
@@ -183,11 +185,9 @@ function boostNo(number, load = false) {	//optional load input --> avoids cleari
 			$("#boost" + i + "existing_sn_label").css({ "color": "grey" });
 			$("#boost" + i + "new_sn_label").css({ "color": "grey" });
 			$("input:radio[name='boost" + i + "_pnchoice'][value='existing']").prop("checked", true);
-			$("input:radio[name='boost" + i + "_snchoice'][value='existing']").prop("checked", true);
-			boostNew("pn", "existing", i);
-			boostNew("sn", "existing", i);
+			boostNew("existing", i);
+			boostNew("existing", i);
 			$(".boost" + i + "_pnchoice_radio").prop("disabled", true);
-			$(".boost" + i + "_snchoice_radio").prop("disabled", true);
 			//type dropdown
 			$("#boost" + i + "type option[value='Single Scroll Turbo']").prop("selected", true);
 			//inputs
