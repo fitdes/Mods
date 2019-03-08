@@ -58,9 +58,11 @@
 	}
 
 /* login page title */
-.system_name {
+#system_name {
     position: relative;
     float: left;
+    margin-left: 20px;
+    margin-top: 0px;
 }
 
 button {

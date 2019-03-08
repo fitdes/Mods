@@ -32,8 +32,6 @@ namespace MODS.Services
                 });
             }
 
-            //GitExtFtw
-
             foreach (BookEnd bookEnd in bookEnds)
             {
                 TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
