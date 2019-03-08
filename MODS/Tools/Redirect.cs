@@ -13,8 +13,8 @@ namespace MODS.Tools
 			HttpContextAccessor Access = new HttpContextAccessor();
 
 			//get user login and access level from session storage (stored when user logs in)
-			bool loggedin = Convert.ToBoolean(Access.HttpContext.Session.GetBoolean("loggedin"));
-			int accesslevel = Convert.ToInt32(Access.HttpContext.Session.GetInt32("accesslevel"));
+			bool loggedin = Convert.ToBoolean(Access.HttpContext.Session.GetBoolean("loginData_loggedIn"));
+			int accesslevel = Convert.ToInt32(Access.HttpContext.Session.GetInt32("loginData_accessLevel"));
 
 			//first check if user is logged in
 			if (!loggedin == true) //if they aren't

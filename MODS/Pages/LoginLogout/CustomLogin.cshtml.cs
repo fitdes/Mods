@@ -5,6 +5,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using MODS.Tools;
+using System.Collections.Generic;
+using MODS.Services;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -12,78 +14,72 @@ namespace MODS.Pages.LoginLogout
     {
 		//bind client-side inputs to server-side variables (uses custom class, see below)
 		[BindProperty]
-		public LoginDataClass LoginData { get; set; }
+		public LoginData LoginData { get; set; }
 
 		//checks password entered by user against password stored in sql db
-		public (bool uncheck, bool pwcheck, string name, string email, int accesslevel, string accesslevel_string) CheckPassword(LoginDataClass data)
+		public (bool userNameCheck, bool passwordCheck, string name, string email, int accessLevel, string accessLevelString) CheckPassword()
 		{
-			string username = data.Username;
-			HashCreator hc = new HashCreator();
-			string password_given = hc.CreateSHA2_512Hash(data.Password);	//passwords stored with SHA2-512 encryption in db (not plaintext)
-
-			using (SqlConnection customlogin_con = new SqlConnection())
+			List<SqlColumn> columns = new List<SqlColumn>
 			{
-				customlogin_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-				//search for user info in sql db using entered username
-				SqlCommand customlogin_cmd = new SqlCommand("SELECT lastName, firstName, internalEmail, a.accessLevelId, accessLevel, " +
-					"passwordEncrypted " + 
-					"FROM employees AS a " +
-					"INNER JOIN dbo.employeeAccessLevel AS b ON a.accessLevelId = b.accessLevelId " +
-					"WHERE userName = @userName", customlogin_con);
-
-				customlogin_cmd.Parameters.AddWithValue("@userName", username);
-
-				customlogin_con.Open();
-
-				SqlDataReader customlogin_rdr = customlogin_cmd.ExecuteReader();
-				string name = null;
-				string email = null;
-				int accesslevel = 0;
-				string accesslevel_string = null;
-				string password_correct = null;
-
-				while (customlogin_rdr.Read())
+				new SqlColumn { Name = "(firstName + ' ' + lastName)" },
+				new SqlColumn { Name = "internalEmail" },
+				new SqlColumn { Name = "accessLevelId", Join = "a" },
+				new SqlColumn { Name = "accessLevel" },
+				new SqlColumn { Name = "passwordEncrypted" }
+			};
+			List<SqlTable> tables = new List<SqlTable>
+			{
+				new SqlTable { Name = "employees", Alias = "a", InnerJoins = new List<SqlInnerJoin>
 				{
-					name = customlogin_rdr.GetValue(1).ToString() + " " + customlogin_rdr.GetValue(0).ToString();
-					email = customlogin_rdr.GetValue(2).ToString();
-					accesslevel = Convert.ToInt32(customlogin_rdr.GetValue(3));
-					accesslevel_string = customlogin_rdr.GetValue(4).ToString();
-					password_correct = customlogin_rdr.GetValue(5).ToString();	//encrypted
-				}
-				customlogin_rdr.Close();
-				customlogin_con.Close();
+					new SqlInnerJoin { Table = "employeeAccessLevel", AliasA = "a", AliasB = "b", ColumnA = "accessLevelId" }
+				}}
+			};
+			string userName = LoginData.UserName;
+			List<SqlFilter> filters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "userName", Value = userName }
+			};
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
+
+			using (SqlConnection customLoginCon = new SqlConnection())
+			{
+				sql.Connect(customLoginCon);
+				List<string> sqlData = sql.ExecuteList(customLoginCon, query, columns, filters);
+				string name = sqlData[0];
+				string email = sqlData[1];
+				int accessLevel = Convert.ToInt32(sqlData[2]);
+				string accessLevelString = sqlData[3];
+				string passwordCorrectSHA512 = sqlData[4];
 
 				//if no name (and therefore no data at all) is returned by query, username is invalid, flag
-				bool uncheck = false;
+				bool userNameCheck = false;
 				if (!string.IsNullOrEmpty(name))
 				{
-					uncheck = true;
+					userNameCheck = true;
 				}
 
 				//check if password entered matches password stored, flag
-				bool pwcheck = false;
-				password_correct = System.Text.RegularExpressions.Regex.Unescape(password_correct);	//prevent escape characters in strings (messes up comparison)
-				if (password_given == password_correct)	//compare encrypted strings --> encryption same every time using SHA2-512 algorithm
+				bool passwordCheck = false;
+				HashCreator hc = new HashCreator();
+				string passwordGivenSHA512 = hc.CreateSHA2_512Hash(LoginData.Password);   //passwords stored with SHA2-512 encryption in db (not plaintext)
+				passwordCorrectSHA512 = System.Text.RegularExpressions.Regex.Unescape(passwordCorrectSHA512);	//prevent escape characters in strings (messes up comparison)
+				if (passwordGivenSHA512 == passwordCorrectSHA512)	//compare encrypted strings --> encryption same every time using SHA2-512 algorithm
 				{
-					pwcheck = true;
+					passwordCheck = true;
 				}
-				return (uncheck, pwcheck, name, email, accesslevel, accesslevel_string);
+				return (userNameCheck, passwordCheck, name, email, accessLevel, accessLevelString);
 			}
 		}
 
-		public void StoreCustomUserData(string username, string name, string email, int accesslevel, string accesslevel_string)
+		public void StoreCustomUserData(string userName, string name, string email, int accessLevel, string accessLevelString)
 		{
-			HttpContext.Session.SetString("username", username);
-			HttpContext.Session.SetString("name", name);
-			HttpContext.Session.SetString("email", email);
-			HttpContext.Session.SetInt32("accesslevel", accesslevel);
-			HttpContext.Session.SetString("accesslevel_string", accesslevel_string);
-			HttpContext.Session.SetBoolean("loggedin", true);
+			HttpContext.Session.SetString("loginData_username", userName);
+			HttpContext.Session.SetString("loginData_name", name);
+			HttpContext.Session.SetString("loginData_email", email);
+			HttpContext.Session.SetInt32("loginData_accesslevel", accessLevel);
+			HttpContext.Session.SetString("loginData_accesslevel_string", accessLevelString);
+			HttpContext.Session.SetBoolean("loginData_loggedin", true);
 		}
 
 		public IActionResult OnPost()
@@ -92,20 +88,20 @@ namespace MODS.Pages.LoginLogout
 			if (ModelState.IsValid == true)
 			{
 				//check user inputs
-				(bool uncheck, bool pwcheck, string name, string email, int accesslevel, string accesslevel_string) = CheckPassword(LoginData);
+				(bool userNameCheck, bool passwordCheck, string name, string email, int accessLevel, string accessLevelString) = CheckPassword();
 				//if username is valid
-				if (uncheck == true)
+				if (userNameCheck == true)
 				{
 					//and if password is correct
-					if (pwcheck == true)
+					if (passwordCheck == true)
 					{
 						//save user data in session storage
-						StoreCustomUserData(LoginData.Username, name, email, accesslevel, accesslevel_string);
-						bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginredirecttoken"));
+						StoreCustomUserData(LoginData.UserName, name, email, accessLevel, accessLevelString);
+						bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginRedirectToken"));
 						//redirect
 						if (!token == true)
 						{
-							string url = "/Menus/" + accesslevel_string + "_MainMenu";
+							string url = "/Menus/" + accessLevelString + "_MainMenu";
 							return new RedirectToPageResult(url);
 						}
 						else
@@ -134,11 +130,11 @@ namespace MODS.Pages.LoginLogout
         }
     }
 	//custom class to bind form data and apply server-side validation
-	public class LoginDataClass
+	public class LoginData
 	{
 		//square brackets [] enclose server-side validation attributes
 		[Required(ErrorMessage = "Username Required!")]
-		public string Username { get; set; }
+		public string UserName { get; set; }
 
 		[Required(ErrorMessage = "Password Required!")]
 		public string Password { get; set; }

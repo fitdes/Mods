@@ -12,12 +12,12 @@ namespace MODS.Pages.Components.UserData
 		public IViewComponentResult Invoke()
 		{
 			//get user data from session storage
-			string username = HttpContext.Session.GetString("username");
-			string name = HttpContext.Session.GetString("name");
-			string accesslevel_string = HttpContext.Session.GetString("accesslevel_string");
-			bool loggedin = Convert.ToBoolean(HttpContext.Session.GetBoolean("loggedin"));
+			string userName = HttpContext.Session.GetString("loginData_userName");
+			string name = HttpContext.Session.GetString("loginData_name");
+			string accessLevelString = HttpContext.Session.GetString("loginData_accessLevelString");
+			bool loggedIn = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginData_loggedIn"));
 
-			return View("UserDataDefault", (username, name, accesslevel_string, loggedin));	//return data to view ("view name", model type)
+			return View("UserDataDefault", (userName, name, accessLevelString, loggedIn));	//return data to view ("view name", model type)
 		}
 	}
 }

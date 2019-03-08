@@ -3,12 +3,12 @@
 @{
 	ViewData["Title"] = "Main Menu (Technician)";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
 	HttpContext.Session.SetString("page", "/Menus/Tech_MainMenu");
 
-	int[] accesslevels = { 1 };
-	HttpContext.Session.SetObject("accesslevels", accesslevels);
+	int[] accessLevels = { 1 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 }
 
 <head>

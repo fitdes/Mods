@@ -94,7 +94,6 @@ H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.Views.pdb
 H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.dll
 H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.pdb
 H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.csproj.CopyComplete
-H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Components\LayoutRedirect\LayoutRedirectDefault.g.cshtml.cs
 C:\Users\m0064900\Documents\Test Engineering\Web Front End\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Components\LayoutRedirect\LayoutRedirectDefault.g.cshtml.cs
 H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\EngineComponents\NewBoost.g.cshtml.cs
 C:\Users\m0064900\Documents\Test Engineering\Web Front End\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\EngineComponents\NewBoost.g.cshtml.cs
@@ -164,3 +163,4 @@ C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.AssemblyInfoInputs.cache
 C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.AssemblyInfo.cs
 C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.dll
 C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.pdb
+H:\Projects\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Components\LayoutRedirect\LogoutRedirectDefault.g.cshtml.cs

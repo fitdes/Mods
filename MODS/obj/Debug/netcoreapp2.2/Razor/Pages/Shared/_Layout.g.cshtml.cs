@@ -37,7 +37,6 @@ using Microsoft.AspNetCore.Http;
     [global::Microsoft.AspNetCore.Razor.Hosting.RazorSourceChecksumAttribute(@"SHA1", @"a71e8ad1d01200a6e7b68d4d29afcc41d784d5fd", @"/Pages/_ViewImports.cshtml")]
     public class Pages_Shared__Layout : global::Microsoft.AspNetCore.Mvc.Razor.RazorPage<dynamic>
     {
-        private global::MODS.Pages.Shared.Pages_Shared__Layout.__Generated__LayoutRedirectViewComponentTagHelper __LayoutRedirectViewComponentTagHelper;
         private global::MODS.Pages.Shared.Pages_Shared__Layout.__Generated__UserDataViewComponentTagHelper __UserDataViewComponentTagHelper;
         private static readonly global::Microsoft.AspNetCore.Razor.TagHelpers.TagHelperAttribute __tagHelperAttribute_0 = new global::Microsoft.AspNetCore.Razor.TagHelpers.TagHelperAttribute("src", new global::Microsoft.AspNetCore.Html.HtmlString("~/lib/jquery/dist/jquery.min.js"), global::Microsoft.AspNetCore.Razor.TagHelpers.HtmlAttributeValueStyle.DoubleQuotes);
         private static readonly global::Microsoft.AspNetCore.Razor.TagHelpers.TagHelperAttribute __tagHelperAttribute_1 = new global::Microsoft.AspNetCore.Razor.TagHelpers.TagHelperAttribute("type", new global::Microsoft.AspNetCore.Html.HtmlString("text/javascript"), global::Microsoft.AspNetCore.Razor.TagHelpers.HtmlAttributeValueStyle.DoubleQuotes);
@@ -78,12 +77,12 @@ using Microsoft.AspNetCore.Http;
             WriteLiteral("<!-- layout page - used to set basic html formatting for multiple pages at once -->\r\n<!-- layouts do not have any server-side components (ie. no pagemodel) -->\r\n\r\n<!DOCTYPE html>\r\n\r\n<html lang=\"en-gb\">\r\n\r\n");
             EndContext();
             BeginContext(205, 867, false);
-            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("head", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b98090", async() => {
+            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("head", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b97936", async() => {
                 BeginContext(211, 127, true);
                 WriteLiteral("\r\n\r\n\t<!-- js script to check user access level and redirect them if they don\'t have access to a page or aren\'t logged in -->\r\n\t");
                 EndContext();
                 BeginContext(338, 78, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("script", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b98606", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("script", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b98452", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -102,7 +101,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("\r\n\t<!-- js script to get and display system time and date on page -->\r\n\t");
                 EndContext();
                 BeginContext(488, 69, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("script", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b910017", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("script", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b99863", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -131,7 +130,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("</title>\r\n\r\n\t<!-- links to css sheets for page formatting -->\r\n\t");
                 EndContext();
                 BeginContext(834, 63, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b911966", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b911811", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -151,7 +150,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("\r\n\t");
                 EndContext();
                 BeginContext(900, 81, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b913384", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b913229", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -171,7 +170,7 @@ using Microsoft.AspNetCore.Http;
                 WriteLiteral("\r\n\t");
                 EndContext();
                 BeginContext(984, 77, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b914802", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("link", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b914647", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -206,29 +205,12 @@ using Microsoft.AspNetCore.Http;
             WriteLiteral("\r\n\r\n");
             EndContext();
             BeginContext(1076, 1017, false);
-            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("body", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b917030", async() => {
-                BeginContext(1082, 92, true);
-                WriteLiteral("\r\n\t<!-- view component to check user login access and redirect them if not sufficient -->\r\n\t");
-                EndContext();
-                BeginContext(1174, 41, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("vc:layout-redirect", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b917509", async() => {
-                }
-                );
-                __LayoutRedirectViewComponentTagHelper = CreateTagHelper<global::MODS.Pages.Shared.Pages_Shared__Layout.__Generated__LayoutRedirectViewComponentTagHelper>();
-                __tagHelperExecutionContext.Add(__LayoutRedirectViewComponentTagHelper);
-                await __tagHelperRunner.RunAsync(__tagHelperExecutionContext);
-                if (!__tagHelperExecutionContext.Output.IsContentModified)
-                {
-                    await __tagHelperExecutionContext.SetOutputContentAsync();
-                }
-                Write(__tagHelperExecutionContext.Output);
-                __tagHelperExecutionContext = __tagHelperScopeManager.End();
-                EndContext();
-                BeginContext(1215, 79, true);
-                WriteLiteral("\r\n\r\n\t<!-- header -->\r\n\t<div class=\"menu_header\">\r\n\t\t<div class=\"mpt_logo\">\r\n\t\t\t");
+            __tagHelperExecutionContext = __tagHelperScopeManager.Begin("body", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b916875", async() => {
+                BeginContext(1082, 212, true);
+                WriteLiteral("\r\n\t<!-- view component to check user login access and redirect them if not sufficient -->\r\n\t<vc:layout-redirect></vc:layout-redirect>\r\n\r\n\t<!-- header -->\r\n\t<div class=\"menu_header\">\r\n\t\t<div class=\"mpt_logo\">\r\n\t\t\t");
                 EndContext();
                 BeginContext(1294, 70, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("img", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b918751", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("img", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.SelfClosing, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b917496", async() => {
                 }
                 );
                 __Microsoft_AspNetCore_Mvc_Razor_TagHelpers_UrlResolutionTagHelper = CreateTagHelper<global::Microsoft.AspNetCore.Mvc.Razor.TagHelpers.UrlResolutionTagHelper>();
@@ -258,7 +240,7 @@ WriteAttributeValue("", 1404, ViewData["HomePage"], 1404, 21, false);
                 WriteLiteral(">Main Menu</a>\r\n\t\t<a id=\"info_button\" href=\"/Information\">Information</a>\r\n\t\t<div class=\"userdatapanel_container\">\r\n\t\t\t");
                 EndContext();
                 BeginContext(1545, 29, false);
-                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("vc:user-data", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b920742", async() => {
+                __tagHelperExecutionContext = __tagHelperScopeManager.Begin("vc:user-data", global::Microsoft.AspNetCore.Razor.TagHelpers.TagMode.StartTagAndEndTag, "a1b36972f0f83e45cfcfccfc330e5cfef787f9b919487", async() => {
                 }
                 );
                 __UserDataViewComponentTagHelper = CreateTagHelper<global::MODS.Pages.Shared.Pages_Shared__Layout.__Generated__UserDataViewComponentTagHelper>();
@@ -331,24 +313,6 @@ Write(RenderSection("Scripts", required: false));
         public global::Microsoft.AspNetCore.Mvc.Rendering.IJsonHelper Json { get; private set; }
         [global::Microsoft.AspNetCore.Mvc.Razor.Internal.RazorInjectAttribute]
         public global::Microsoft.AspNetCore.Mvc.Rendering.IHtmlHelper<dynamic> Html { get; private set; }
-        [Microsoft.AspNetCore.Razor.TagHelpers.HtmlTargetElementAttribute("vc:layout-redirect")]
-        public class __Generated__LayoutRedirectViewComponentTagHelper : Microsoft.AspNetCore.Razor.TagHelpers.TagHelper
-        {
-            private readonly global::Microsoft.AspNetCore.Mvc.IViewComponentHelper _helper = null;
-            public __Generated__LayoutRedirectViewComponentTagHelper(global::Microsoft.AspNetCore.Mvc.IViewComponentHelper helper)
-            {
-                _helper = helper;
-            }
-            [Microsoft.AspNetCore.Razor.TagHelpers.HtmlAttributeNotBoundAttribute, global::Microsoft.AspNetCore.Mvc.ViewFeatures.ViewContextAttribute]
-            public global::Microsoft.AspNetCore.Mvc.Rendering.ViewContext ViewContext { get; set; }
-            public override async global::System.Threading.Tasks.Task ProcessAsync(Microsoft.AspNetCore.Razor.TagHelpers.TagHelperContext context, Microsoft.AspNetCore.Razor.TagHelpers.TagHelperOutput output)
-            {
-                (_helper as global::Microsoft.AspNetCore.Mvc.ViewFeatures.IViewContextAware)?.Contextualize(ViewContext);
-                var content = await _helper.InvokeAsync("LayoutRedirect", new {  });
-                output.TagName = null;
-                output.Content.SetHtmlContent(content);
-            }
-        }
         [Microsoft.AspNetCore.Razor.TagHelpers.HtmlTargetElementAttribute("vc:user-data")]
         public class __Generated__UserDataViewComponentTagHelper : Microsoft.AspNetCore.Razor.TagHelpers.TagHelper
         {

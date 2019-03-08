@@ -5,13 +5,13 @@
 
 	ViewData["Title"] = "New Boost Unit Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
 	//redirect to previous menu on login
 	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
 
-	int[] accesslevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("accesslevels", accesslevels);
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 }
 
 <head>

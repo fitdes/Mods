@@ -400,7 +400,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 sql.Where(engFilters) +
                 SqlQueries.End;
 
-            //##### oil queries ##### adsfffffffffffffffffff
+            //##### oil queries #####
             List<SqlColumn> oilColumns = new List<SqlColumn>
             {
                 new SqlColumn { Name = "engId", FromVariable = "engId_new" },  //select engId from variable
@@ -624,94 +624,57 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.ExecuteVoid(engineConfigSaveDataCon, query, allColumns, allFilters);
             }
         }
-        public string DropDownHTML(string type, int boostno = 0)	//boostno only used for boostingtype --> optional input (0 is default value)
+        public string DropDownHTML(string type, int boostNo = 0, string condition1 = null, string condition2 = null)
         {
             string selectedValue = null;
 			string selector = null;
 			List<SqlColumn> columns = new List<SqlColumn>();
 			List<SqlTable> tables = new List<SqlTable>();
+			List<SqlFilter> filters = new List<SqlFilter>();
+			List<SqlSort> sorts = new List<SqlSort>();
 
-            switch (type)
+			switch (type)
             {
-                case "Location":
-                    //get current value of dropdown from session storage --> if form is new then empty (session is cleared on form submit)
+                case "location":
                     selectedValue = HttpContext.Session.GetString("engineConfig_location");
 					columns.Add(new SqlColumn { Name = "locationType" });
 					tables.Add(new SqlTable { Name = "locationType" });
                     break;
-                case "Project":
+                case "project":
                     selectedValue = HttpContext.Session.GetString("engineConfig_project");
 					columns.Add(new SqlColumn { Name = "(projectCode + ' ' + engineType)" });
 					tables.Add(new SqlTable { Name = "project" });
                     break;
-                case "EngineType":
+                case "engineType":
                     selectedValue = HttpContext.Session.GetString("engineConfig_engineType");
 					columns.Add(new SqlColumn { Name = "engType" });
 					tables.Add(new SqlTable { Name = "engType" });
                     break;
-                case "BoostType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_boostType" + boostno);
+                case "boostingType":
+                    selectedValue = HttpContext.Session.GetString("engineConfig_boostType" + boostNo);
 					columns.Add(new SqlColumn { Name = "boostingType" });
 					tables.Add(new SqlTable { Name = "boostingType" });
                     break;
-                case "OilManufacturer":
+                case "oilManufacturer":
                     selectedValue = HttpContext.Session.GetString("engineConfig_oilManufacturer");
 					selector = "DISTINCT";
 					columns.Add(new SqlColumn { Name = "oilManufacturer" });
 					tables.Add(new SqlTable { Name = "oilType" });
                     break;
-                case "CoolantType":
+                case "coolantType":
                     selectedValue = HttpContext.Session.GetString("engineConfig_cltType");
 					selector = "DISTINCT";
 					columns.Add(new SqlColumn { Name = "coolantType" });
 					tables.Add(new SqlTable { Name = "coolantType" });
                     break;
-                default:
-                    return "";
-            }
-
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns, selector) +
-				sql.From(tables);
-
-            using (SqlConnection dropdownCon = new SqlConnection())
-            {
-				sql.Connect(dropdownCon);
-				List<string> dropdownOptions = sql.ExecuteList(dropdownCon, query, columns);
-				HtmlBuilder html = new HtmlBuilder();
-				string dropdownHTML = html.BuildDropdown(dropdownOptions, selectedValue);
-                return dropdownHTML;
-            }
-        }
-
-		//dropdowns --> normal dropdowns call string fn, conditional call onget json fn which then calls string fn
-		//both call class fn (dropdowns.cs?) which sets sql variables, then call sql stuff and htmlbuilder dropdowns --> return
-
-        //function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
-        public JsonResult OnGetConditionalDropDown(string type, string condition1, string condition2, int boostno, int maxboost, bool loadbool)	//ajax request handlers need return type "jsonresult"
-        {
-            if (boostno > maxboost)
-            {
-                return new JsonResult("");
-            }
-
-            string selectedValue = null;
-			List<SqlColumn> columns = new List<SqlColumn>();
-			List<SqlTable> tables = new List<SqlTable>();
-			List<SqlFilter> filters = new List<SqlFilter>();
-			List<SqlSort> sorts = new List<SqlSort>();
-
-            //set up query
-            switch (type)
-            {
-                case "oiltype":
+				case "oiltype":
 					selectedValue = HttpContext.Session.GetString("engineConfig_oilType");
 					columns.Add(new SqlColumn { Name = "oilRange" });
 					tables.Add(new SqlTable { Name = "oilType" });
 					filters.Add(new SqlFilter { Type = "oilManufacturer", Value = condition1 });
 					sorts.Add(new SqlSort { Type = "oilRange", Order = "ASC" });
-                    break;
-                case "oilgrade":
+					break;
+				case "oilgrade":
 					selectedValue = HttpContext.Session.GetString("engineConfig_oilGrade");
 					columns.Add(new SqlColumn { Name = "oilGrade" });
 					tables.Add(new SqlTable { Name = "oilType" });
@@ -720,29 +683,37 @@ namespace MODS.Pages.Services.EngineConfiguration
 						new SqlFilter { Type = "oilRange", Value = condition2 },
 					});
 					sorts.Add(new SqlSort { Type = "oilGrade", Order = "ASC" });
-                    break;
-                case "cltratio":
+					break;
+				case "cltratio":
 					selectedValue = HttpContext.Session.GetString("engineConfig_cltRatio");
 					columns.Add(new SqlColumn { Name = "coolantRatio" });
 					tables.Add(new SqlTable { Name = "coolantType" });
 					filters.Add(new SqlFilter { Type = "coolantType", Value = condition1 });
 					sorts.Add(new SqlSort { Type = "coolantRatio", Order = "ASC" });
-                    break;
-                case "boostcust":
-					selectedValue = HttpContext.Session.GetString("engineConfig_boostCust" + boostno);
+					break;
+				case "boostcust":
+					selectedValue = HttpContext.Session.GetString("engineConfig_boostCust" + boostNo);
 					columns.Add(new SqlColumn { Name = "customerPn" });
-					tables.Add(new SqlTable { Name = "turbType", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+					tables.Add(new SqlTable
+					{
+						Name = "turbType",
+						Alias = "a",
+						InnerJoins = new List<SqlInnerJoin>
 					{
 						new SqlInnerJoin { Table = "boostingType", AliasA = "a", AliasB = "b", ColumnA = "boostingTypeId" }
 					}
 					});
 					filters.Add(new SqlFilter { Type = "boostingType", Value = condition1 });
 					sorts.Add(new SqlSort { Type = "customerPn", Order = "ASC" });
-                    break;
-                case "boostsn":
-					selectedValue = HttpContext.Session.GetString("engineConfig_boostSn" + boostno);
+					break;
+				case "boostsn":
+					selectedValue = HttpContext.Session.GetString("engineConfig_boostSn" + boostNo);
 					columns.Add(new SqlColumn { Name = "turbSn" });
-					tables.Add(new SqlTable { Name = "turbo", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+					tables.Add(new SqlTable
+					{
+						Name = "turbo",
+						Alias = "a",
+						InnerJoins = new List<SqlInnerJoin>
 					{
 						new SqlInnerJoin { Table = "turbType", AliasA = "a", AliasB = "b", ColumnA = "turbTypeId" },
 						new SqlInnerJoin { Table = "boostingType", AliasA = "b", AliasB = "c", ColumnA = "boostingTypeId" }
@@ -753,24 +724,35 @@ namespace MODS.Pages.Services.EngineConfiguration
 						new SqlFilter { Type = "customerPn", Value = condition2 },
 					});
 					break;
-                default:
-                    return new JsonResult("");
+				default:
+                    return "";
             }
 
 			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns, null) +
+			string query = sql.Select(columns, selector) +
 				sql.From(tables) +
 				sql.Where(filters) +
-				sql.Order(sorts);
+				sql.Order(sorts) +
+				SqlQueries.End;
 
-			using (SqlConnection conditionalDropdownCon = new SqlConnection())
+			using (SqlConnection dropdownCon = new SqlConnection())
             {
-				sql.Connect(conditionalDropdownCon);
-				List<string> dropdownOptions = sql.ExecuteList(conditionalDropdownCon, query, columns, filters);
+				sql.Connect(dropdownCon);
+				List<string> dropdownOptions = sql.ExecuteList(dropdownCon, query, columns, filters);
 				HtmlBuilder html = new HtmlBuilder();
-				string dropdownHTML = html.BuildDropdown(dropdownOptions);
-                return new JsonResult(dropdownHTML);
+				string dropdownHTML = html.BuildDropdown(dropdownOptions, selectedValue);
+                return dropdownHTML;
             }
+        }
+		//function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
+        public JsonResult OnGetConditionalDropDown(string type, int boostNo, int maxBoost, string condition1, string condition2)
+        {
+			if (boostNo > maxBoost)
+			{
+				return new JsonResult("");
+			}
+			string dropdownHTML = DropDownHTML(type, boostNo, condition1, condition2);	//call dropdown function
+			return new JsonResult(dropdownHTML);
         }
         public IActionResult OnPostSubmit()
         {
