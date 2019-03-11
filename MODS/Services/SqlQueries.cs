@@ -17,10 +17,15 @@ namespace MODS.Services
         public static readonly string Select_engId = "SELECT @engId_new = engId FROM @engId_newtable;";
         public static readonly string Declare_turbId = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
         public static readonly string End = ";";
-        #endregion
+		public static readonly string Declare_turbId_newBoost_new = "DECLARE @turbTypeId_table TABLE(turbTypeId INT); DECLARE @turbTypeId_new INT;";
+		public static readonly string Output_turbId_newBoost_new = "OUTPUT INSERTED.turbTypeId INTO @turbTypeId_table ";
+		public static readonly string Select_turbId_newBoost_new = "SELECT @turbTypeId_new = turbTypeId FROM @turbTypeId_table;";
+		public static readonly string Declare_turbId_newBoost_existing = "DECLARE @turbTypeId_existing INT;";
+		public static readonly string Select_turbId_newBoost_existing = "SELECT @turbTypeId_existing = turbTypeId ";
+		#endregion
 
-        //##### query building functions #####
-        public string Select(List<SqlColumn> columns, string selector = null)
+		//##### query building functions #####
+		public string Select(List<SqlColumn> columns, string selector = null)
         {
             //build select string
             string select = "SELECT ";

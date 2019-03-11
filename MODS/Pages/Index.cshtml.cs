@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using MODS.Tools;
+using System.Collections.Generic;
+using MODS.Services;
 
 namespace MODS.Pages
 {
@@ -12,111 +14,88 @@ namespace MODS.Pages
 	public class IndexModel : PageModel
 	{
 		//login function to get user info from sql db based on windows username (same as mods username)
-		public (string username, string name, string email, int accesslevel, string accesslevel_string) Login()
+		public (string userName, string name, string email, int accessLevel, string accesslevelString) Login()
 		{
-			//get windows username
-			string username = Environment.UserName;
-
-			using (SqlConnection login_con = new SqlConnection())
+			List<SqlColumn> columns = new List<SqlColumn>
 			{
-				//instantiate sql server connection
-				login_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-				//define sql command (get info where username = ...)
-				SqlCommand login_cmd = new SqlCommand("SELECT lastName, firstName, internalEmail, a.accessLevelId, accessLevel " +
-					"FROM employees AS a " +
-					"INNER JOIN dbo.employeeAccessLevel AS b ON a.accessLevelId = b.accessLevelId " +
-					"WHERE userName = @userName", login_con);
-
-				//parameterize to prevent sql injection attacks
-				login_cmd.Parameters.AddWithValue("@userName", username);
-
-				login_con.Open();
-
-				//instantiate data reader to deal with data returned by sql query
-				SqlDataReader login_rdr = login_cmd.ExecuteReader();
-				string name = null;
-				string email = null;
-				int accesslevel = 0;
-				string accesslevel_string = null;
-
-				while (login_rdr.Read())
+				new SqlColumn { Name = "(firstName + ' ' + lastName)" },
+				new SqlColumn { Name = "internalEmail" },
+				new SqlColumn { Name = "accessLevelId", Join = "a" },
+				new SqlColumn { Name = "accessLevel" }
+			};
+			List<SqlTable> tables = new List<SqlTable>
+			{
+				new SqlTable { Name = "employees", Alias = "a", InnerJoins = new List<SqlInnerJoin>
 				{
-					name = login_rdr.GetValue(1).ToString() + " " + login_rdr.GetValue(0).ToString();
-					email = login_rdr.GetValue(2).ToString();
-					accesslevel = Convert.ToInt32(login_rdr.GetValue(3));
-					accesslevel_string = login_rdr.GetValue(4).ToString();
-				}
+					new SqlInnerJoin { Table = "employeeAccessLevel", AliasA = "a", AliasB = "b", ColumnA = "accessLevelId" }
+				}}
+			};
+			string userName = Environment.UserName; //windows username
+			List<SqlFilter> filters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "userName", Value = userName }	
+			};
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
 
-				//don't forget to close sql connection at the end!
-				login_rdr.Close();
-				login_con.Close();
-
-				return (username, name, email, accesslevel, accesslevel_string);
+			using (SqlConnection loginCon = new SqlConnection())
+			{
+				sql.Connect(loginCon);
+				List<string> loginData = sql.ExecuteList(loginCon, query, columns, filters);
+				return (userName, loginData[0], loginData[1], Convert.ToInt32(loginData[2]), loginData[3]);
 			}
 		}
-		//function to store user data in server-side session storage (called upon login)
-		public void StoreUserData(string username, string name, string email, int accesslevel, string accesslevel_string)
+		//function to store user data in server-side session storage (called upon login) --> not included as part of sql execution function ...
+		//because only want to store data on login, not initial data load
+		public void StoreUserData(string userName, string name, string email, int accessLevel, string accessLevelString)
 		{
-			HttpContext.Session.SetString("username", username);
-			HttpContext.Session.SetString("name", name);
-			HttpContext.Session.SetString("email", email);
-			HttpContext.Session.SetInt32("accesslevel", accesslevel);
-			HttpContext.Session.SetString("accesslevel_string", accesslevel_string);
-			HttpContext.Session.SetBoolean("loggedin", true);
+			HttpContext.Session.SetString("loginData_userName", userName);
+			HttpContext.Session.SetString("loginData_name", name);
+			HttpContext.Session.SetString("loginData_email", email);
+			HttpContext.Session.SetInt32("loginData_accessLevel", accessLevel);
+			HttpContext.Session.SetString("loginData_accessLevelString", accessLevelString);
+			HttpContext.Session.SetBoolean("loginData_loggedIn", true);
 		}
 		//determines what happens when "login" button is pressed
 		public IActionResult OnPostSubmit()
 		{
-			//get login data
-			(string username, string name, string email, int accesslevel, string accesslevel_string) = Login();
-			//store user data in session storage
-			StoreUserData(username, name, email, accesslevel, accesslevel_string);
-			//if user has been redirected to login page, redirect them backl where they came from after logging in (if token = true)
-			//else redirect to main menu based on access level
-			bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginredirecttoken"));
-			if (!token == true)
+			if (ModelState.IsValid)
 			{
-				string url = "/Menus/" + accesslevel_string + "_MainMenu";
-				return new RedirectToPageResult(url);
+				//get login data
+				(string userName, string name, string email, int accessLevel, string accessLevelString) = Login();
+				//store user data in session storage
+				StoreUserData(userName, name, email, accessLevel, accessLevelString);
+				//if user has been redirected to login page, redirect them back where they came from after logging in (if token = true)
+				//else redirect to main menu based on access level
+				bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginRedirectToken"));
+				if (!token == true)
+				{
+					string url = "/Menus/" + accessLevelString + "_MainMenu";
+					return new RedirectToPageResult(url);
+				}
+				else
+				{
+					string page = HttpContext.Session.GetString("page");
+					return new RedirectToPageResult(page);
+				}
 			}
 			else
 			{
-				string page = HttpContext.Session.GetString("page");
-				return new RedirectToPageResult(page);
+				return Page();
 			}
+			
 		}
 		//determine what happens when "login as different user" button is pressed
 		public IActionResult OnPostDifferentUser()
 		{
-			return new RedirectToPageResult("/LoginLogout/CustomLogin");
-		}
-		//used to display access level in full (ie. not an abbreviation eg. admin --> administrator)
-		public string AccessLevelLong(string accesslevel)
-		{
-			switch (accesslevel)
+			if (ModelState.IsValid)
 			{
-				case "Tech":
-					accesslevel = "Technician";
-					break;
-				case "Eng":
-					accesslevel = "Engineer";
-					break;
-				case "Cell":
-					accesslevel = "TestCell";
-					break;
-				case "Calib":
-					accesslevel = "Calibration";
-					break;
-				case "Admin":
-					accesslevel = "Administrator";
-					break;
+				return new RedirectToPageResult("/LoginLogout/CustomLogin");
 			}
-			return accesslevel;
+			else
+			{
+				return Page();
+			}
 		}
 	}
 }

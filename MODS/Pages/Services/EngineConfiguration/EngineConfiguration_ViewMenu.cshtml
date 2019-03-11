@@ -5,12 +5,12 @@
 
 	ViewData["Title"] = "Engine Configuration (Data Viewer)";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
 	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_ViewMenu");
 
-	int[] accesslevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("accesslevels", accesslevels);
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
 	//for table sorting/filtering
 	List<SqlFilter> filters = new List<SqlFilter>();

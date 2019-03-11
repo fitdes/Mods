@@ -1,8 +1,10 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.Services;
 using MODS.Tools;
 
 namespace MODS.Pages.Services.EngineComponents
@@ -14,57 +16,88 @@ namespace MODS.Pages.Services.EngineComponents
 
 		public string TurboDropDown(string type)
 		{
-			string query = null;
+			List<SqlColumn> columns = new List<SqlColumn>();
+			List<SqlTable> tables = new List<SqlTable>();
 
 			switch (type)
 			{
 				case "boosttype":
-					query = "SELECT boostingType " +
-						"FROM boostingType " +
-						"ORDER BY boostingTypeId ASC;";
+					columns.Add(new SqlColumn { Name = "boostingType" });
+					tables.Add(new SqlTable { Name = "boostingType" });
 					break;
 				case "manufacturer":
-					query = "SELECT manufacturer " +
-						"FROM manufacturer " +
-						"ORDER BY manufacturer ASC;";
+					columns.Add(new SqlColumn { Name = "manufacturer" });
+					tables.Add(new SqlTable { Name = "manufacturer" });
 					break;
 			}
-			using (SqlConnection newturbo_load_con = new SqlConnection())
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Select(columns) + sql.From(tables) + SqlQueries.End;
+			using (SqlConnection newBoostLoadCon = new SqlConnection())
 			{
-				newturbo_load_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-				SqlCommand newturbo_load_cmd = new SqlCommand(query, newturbo_load_con);
-
-				newturbo_load_con.Open();
-				SqlDataReader newturbo_load_rdr = newturbo_load_cmd.ExecuteReader();
-
-				string dropdown = null;
-				while (newturbo_load_rdr.Read())
-				{
-					dropdown += "<option";
-					dropdown += " value='" + newturbo_load_rdr.GetValue(0) + "'>" + newturbo_load_rdr.GetValue(0);
-					dropdown += "</option>";
-				}
-				newturbo_load_rdr.Close();
-				newturbo_load_con.Close();
-				return dropdown;
+				sql.Connect(newBoostLoadCon);
+				List<string> dropdownOptions = sql.ExecuteList(newBoostLoadCon, query, columns);
+				HtmlBuilder html = new HtmlBuilder();
+				string dropdownHTML = html.BuildDropdown(dropdownOptions);
+				return dropdownHTML;
 			}
 		}
 		public void SaveTurbo()
 		{
-			//check to see if entry id exists in table
+			List<SqlColumn> checkColumns = new List<SqlColumn>
+			{
+				new SqlColumn { Name = "turbTypeId" }
+			};
+			List<SqlTable> checkTables = new List<SqlTable>
+			{
+				new SqlTable { Name = "turbType", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+				{
+					new SqlInnerJoin { Table = "manufacturer", AliasA = "a", AliasB = "b", ColumnA = "manufacturerId" },
+					new SqlInnerJoin { Table = "boostingType", AliasA = "a", AliasB = "c", ColumnA = "boostingTypeId" }
+				}}
+			};
+			List<SqlFilter> checkFilters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "manufacturer", Join = "b", Value = Turbo_Data.Manufacturer },
+				new SqlFilter { Type = "boostingType", Join = "c", Value = Turbo_Data.BoostingType },
+				new SqlFilter { Type = "customerPn", Value = Turbo_Data.CustomerPn },
+				new SqlFilter { Type = "manufacturerPn", Value = Turbo_Data.ManufacturerPn }
+			};
+			SqlQueries sql = new SqlQueries();
+			string checkQuery = sql.Select(checkColumns) + sql.From(checkTables) + sql.Where(checkFilters) + SqlQueries.End;
 
-			string check_query = "SELECT turbTypeId " +
-				"FROM ((turbType AS a " +
-				"INNER JOIN dbo.manufacturer AS b ON a.manufacturerId = b.manufacturerId)" +
-				"INNER JOIN dbo.boostingType AS c ON a.boostingTypeId = c.boostingTypeId)" +
-				"WHERE b.manufacturer = @manufacturer AND c.boostingType = @boostingType " +
-				"AND customerPn = @customerPn AND manufacturerPn = @manufacturerPn;";
-
+			List<SqlColumn> newColumns_turbType = new List<SqlColumn>
+			{
+				new SqlColumn { Name = "manufacturerId", Join = "a" },
+				new SqlColumn { Name = "manufacturerPn", Parameterized = true, Value = Turbo_Data.ManufacturerPn },
+				new SqlColumn { Name = "customerPn", Parameterized = true, Value = Turbo_Data.CustomerPn },
+				new SqlColumn { Name = "boostingTypeId", Join = "b" }
+			};
+			List<SqlTable> newTables_turbType = new List<SqlTable>
+			{
+				new SqlTable { Name = "manufacturer", Alias = "a" },
+				new SqlTable { Name = "boostingType", Alias = "b" }
+			};
+			List<SqlFilter> newFilters_turbType = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "manufacturer", Join = "a", Value = Turbo_Data.Manufacturer },
+				new SqlFilter { Type = "boostingType", Join = "b", Value = Turbo_Data.BoostingType },
+			};
+			List<SqlColumn> newColumns_turbo = new List<SqlColumn>
+			{
+				new SqlColumn { Name = "turbSn", Parameterized = true, Value = Turbo_Data.SerialNo },
+				new SqlColumn { Name = "turbTypeId", FromVariable = "turbTypeId_new" }
+			};
+			string newQuery = SqlQueries.Declare_turbId_newBoost_new +
+				sql.Insert(newColumns_turbType, "turbType") +
+				SqlQueries.Output_turbId_newBoost_new +
+				sql.Select(newColumns_turbType) +
+				sql.From(newTables_turbType) +
+				sql.Where(newFilters_turbType) +
+				SqlQueries.End +
+				SqlQueries.Select_turbId_newBoost_new +
+				sql.Insert(newColumns_turbo, "turbo") +
+				sql.Select(newColumns_turbo) +
+				SqlQueries.End;
 			string new_query = "DECLARE @turbTypeId_table TABLE(turbTypeId INT);" +
 				"DECLARE @turbTypeId_new INT;" +
 				"INSERT INTO turbType (manufacturerId, manufacturerPn, customerPn, boostingTypeId) " +
@@ -75,7 +108,7 @@ namespace MODS.Pages.Services.EngineComponents
 				"SELECT @turbTypeId_new = turbTypeId " +
 				"FROM @turbTypeId_table;" +
 				"INSERT INTO turbo (turbSn, turbTypeId) " +
-				"VALUES (@turbSn, @turbTypeId_new);";
+				"VALUES (@turbSn, @turbTypeId_new);";//good
 
 			string existing_query = "DECLARE @turbTypeId_existing INT;" +
 				"SELECT @turbTypeId_existing = turbTypeId " +
@@ -86,7 +119,7 @@ namespace MODS.Pages.Services.EngineComponents
 				"AND customerPn = @customerPn AND manufacturerPn = @manufacturerPn;" +"" +
 				"INSERT INTO turbo (turbSn, turbTypeId) " +
 				"VALUES (@turbSn, @turbTypeId_existing);";
-
+			//check to see if entry id exists in table
 			using (SqlConnection newturbo_save_con = new SqlConnection())
 			{
 				newturbo_save_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
@@ -95,7 +128,7 @@ namespace MODS.Pages.Services.EngineComponents
 					"database=" + SqlInfo.DataBase + ";" +
 					"Connect Timeout=10;");
 
-				SqlCommand newturbo_check_cmd = new SqlCommand(check_query, newturbo_save_con);
+				SqlCommand newturbo_check_cmd = new SqlCommand(checkQuery, newturbo_save_con);
 
 				newturbo_check_cmd.Parameters.AddWithValue("@manufacturerPn", Turbo_Data.ManufacturerPn);
 				newturbo_check_cmd.Parameters.AddWithValue("@customerPn", Turbo_Data.CustomerPn);

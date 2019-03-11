@@ -10,8 +10,9 @@
 	ViewData["Title"] = "Login";
 
 	//call login function in pagemodel file associated with this page (press F7) to display user info on page
-	(string username, string name, string email, int accesslevel, string accesslevel_string) = Model.Login();
-	accesslevel_string = Model.AccessLevelLong(accesslevel_string);
+	(string userName, string name, string email, int accessLevel, string accessLevelString) = Model.Login();
+	StringConverter sc = new StringConverter();
+	accessLevelString = sc.AccessLevel(accessLevelString);
 }
 
 <head>
@@ -22,8 +23,7 @@
 	<div id="loginmenu_container">
 		<div class="loginmenu_datacontainer">
 			<div class="loginmenu_text">Username:</div>
-			<!-- use ampersand (@@) to indicate you want to use a C# variable value -->
-			<div class="loginmenu_data">@username</div>
+			<div class="loginmenu_data">@userName</div>
 		</div>
 		<div class="loginmenu_datacontainer">
 			<div class="loginmenu_text">Name:</div>
@@ -35,7 +35,7 @@
 		</div>
 		<div class="loginmenu_datacontainer">
 			<div class="loginmenu_text">Account Type:</div>
-			<div class="loginmenu_data">@accesslevel_string (Clearance @accesslevel)</div>
+			<div class="loginmenu_data">@accessLevelString (Clearance @accessLevel)</div>
 		</div>
 		<div class="loginmenu_buttons">
 			<!-- associate buttons with specific handler methods in the associated pagemodel (ie. call a specific C# function when you 

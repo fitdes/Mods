@@ -3,7 +3,7 @@
 @{
 	ViewData["Title"] = "Sitemap";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
 	HttpContext.Session.SetString("page", "/Sitemap");
 	ViewData["Page"] = "/Sitemap";
@@ -25,10 +25,10 @@
 						<ul class="sitemap_list3">
 							<li>
 								Services<br />
-										<ul class="sitemap_list4">
-											<li><a href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine Configuration</a></li>
-											<!-- add other services as they come online, make sure to list access -->
-										</ul>
+								<ul class="sitemap_list4">
+									<li><a href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine Configuration</a></li>
+									<!-- add other services as they come online, make sure to list access -->
+								</ul>
 							</li>
 						</ul>
 					</li>

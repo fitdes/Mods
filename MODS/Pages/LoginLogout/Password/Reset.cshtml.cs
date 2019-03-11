@@ -5,6 +5,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Data.SqlClient;
 using System.Net.Mail;
 using MODS.Tools;
+using System.Collections.Generic;
+using MODS.Services;
 
 namespace MODS.Pages.LoginLogout.Password
 {
@@ -15,87 +17,73 @@ namespace MODS.Pages.LoginLogout.Password
 		public string Email { get; set; }
 
 		//get user data from sql db based on email entered to inlcude in email message
-		public (string username, string name) GetUserInfo()
+		public (string userName, string name) GetUserInfo()
 		{
-			using (SqlConnection reset_getinfo_con = new SqlConnection())
+			List<SqlColumn> columns = new List<SqlColumn>
 			{
-				reset_getinfo_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-				SqlCommand reset_getinfo_cmd = new SqlCommand("SELECT lastName, firstName, userName " +
-					"FROM employees " +
-					"WHERE internalEmail = @email", reset_getinfo_con);
-
-				reset_getinfo_cmd.Parameters.AddWithValue("@email", Email);	//paramaterize with value from form
-
-				reset_getinfo_con.Open();
-
-				SqlDataReader reset_getinfo_rdr = reset_getinfo_cmd.ExecuteReader();
-				string name = null;
-				string username = null;
-
-				while (reset_getinfo_rdr.Read())
-				{
-					name = reset_getinfo_rdr.GetValue(1).ToString() + " " + reset_getinfo_rdr.GetValue(0).ToString();
-					username = reset_getinfo_rdr.GetValue(2).ToString();
-				}
-				reset_getinfo_rdr.Close();
-				reset_getinfo_con.Close();
-
-				return (name, username);
+				new SqlColumn { Name = "(firstName + ' ' + lastName)" },
+				new SqlColumn { Name = "userName" }
+			};
+			List<SqlTable> tables = new List<SqlTable>
+			{
+				new SqlTable { Name = "employees" }
+			};
+			List<SqlFilter> filters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "internalEmail", Value = Email }
+			};
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
+			using (SqlConnection resetPasswordCheckEmailCon = new SqlConnection())
+			{
+				sql.Connect(resetPasswordCheckEmailCon);
+				List<string> data = sql.ExecuteList(resetPasswordCheckEmailCon, query, columns, filters);
+				return (data[0], data[1]);
 			}
 		}
 		//create unique link to go in email
 		public string CreateLink(string hash)
 		{
 			string domain = Request.Scheme + "://" + Request.Host + Request.PathBase;
-			string sitearea = "/LoginLogout/Password/NewPasswordEntry/";
-			string link = domain + sitearea + hash;
+			string siteArea = "/LoginLogout/Password/NewPasswordEntry/";
+			string link = domain + siteArea + hash;
 			return link;
 		}
 		//store randomly generated 64-character hash in sql table to later be able to check it when user follows pw reset link
-		public void StoreHash(string username, string hash)
+		public void StoreHash(string userName, string hash)
 		{
-			string username_set = username;
-			string hash_set = hash;
-
-			using (SqlConnection reset_storehash_con = new SqlConnection())
+			List<SqlColumn> columns = new List<SqlColumn>
 			{
-				reset_storehash_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-				SqlCommand reset_storehash_cmd = new SqlCommand("INSERT INTO employeePasswordResets (employeeId, hash)" +
-					"SELECT a.employeeId, @hash " +
-					"FROM dbo.employees AS a " +
-					"WHERE a.userName = @userName", reset_storehash_con);
-
-				reset_storehash_cmd.Parameters.AddWithValue("@userName", username_set);
-				reset_storehash_cmd.Parameters.AddWithValue("@hash", hash_set);
-
-				reset_storehash_con.Open();
-
-				reset_storehash_cmd.ExecuteNonQuery();
-
-				reset_storehash_con.Close();
+				new SqlColumn { Name = "employeeId", Join = "a" },
+				new SqlColumn { Name = "hash", Parameterized = true, Value = hash }
+			};
+			List<SqlTable> tables = new List<SqlTable>
+			{
+				new SqlTable { Name = "employees", Alias = "a" }
+			};
+			List<SqlFilter> filters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "userName", Join = "a", Value = userName }
+			};
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Insert(columns, "employeePasswordResets") + sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
+			using (SqlConnection resetPasswordStoreHashcon = new SqlConnection())
+			{
+				sql.Connect(resetPasswordStoreHashcon);
+				sql.ExecuteVoid(resetPasswordStoreHashcon, query, columns, filters);
 			}
 		}
 		//send email to user containing unique pw reset link
-		public void SendEmail(string username, string name, string link)
+		public void SendEmail(string userName, string name, string link)
 		{
-			var mail_body = $"Hello {username}/{name}," + Environment.NewLine + Environment.NewLine +
-							"You recently requested a password reset for your MODS account." + Environment.NewLine +
-							"Follow the link below to reset your password:" + Environment.NewLine + Environment.NewLine +
-							$"{link}" + Environment.NewLine + Environment.NewLine +
-							"If you have been sent multiple password reset links, use only the most recent one." + Environment.NewLine +
-							"Password reset links expire 1 day (24 hours) after the request is made." + Environment.NewLine + Environment.NewLine +
-							"If you didn't request this password reset, ignore this message." + Environment.NewLine + Environment.NewLine +
-							"Please don't reply to this message as this inbox is not monitored.";
+			var mailBody = $"Hello {userName}/{name}," + Environment.NewLine + Environment.NewLine +
+				"You recently requested a password reset for your MODS account." + Environment.NewLine +
+				"Follow the link below to reset your password:" + Environment.NewLine + Environment.NewLine +
+				$"{link}" + Environment.NewLine + Environment.NewLine +
+				"If you have been sent multiple password reset links, use only the most recent one." + Environment.NewLine +
+				"Password reset links expire 1 day (24 hours) after the request is made." + Environment.NewLine + Environment.NewLine +
+				"If you didn't request this password reset, ignore this message." + Environment.NewLine + Environment.NewLine +
+				"Please don't reply to this message as this inbox is not monitored.";
 
 			string sender = "mods.password.reset@gb.mahle.com";
 
@@ -103,7 +91,7 @@ namespace MODS.Pages.LoginLogout.Password
 			msg.From = new MailAddress(sender, "MODS Password Reset");
 			msg.To.Add(new MailAddress(Email));
 			msg.Subject = "Your MODS Password Reset Link";
-			msg.Body = mail_body;
+			msg.Body = mailBody;
 
 			SmtpClient client = new SmtpClient	//mail client
 			{
@@ -118,9 +106,9 @@ namespace MODS.Pages.LoginLogout.Password
         {
 			if (ModelState.IsValid == true)
 			{
-				(string name, string username) = GetUserInfo();
+				(string name, string userName) = GetUserInfo();
 				//check email is valid (else sql query returns no data)
-				if (!string.IsNullOrEmpty(username))
+				if (!string.IsNullOrEmpty(userName))
 				{
 					//randomly generate 64-character hash (using external class --> see "Tools" folder)
 					HashCreator hashcreator = new HashCreator();
@@ -128,9 +116,9 @@ namespace MODS.Pages.LoginLogout.Password
 					//create reset link using hash
 					string link = CreateLink(hash);
 					//store hash in db
-					StoreHash(username, hash);
+					StoreHash(userName, hash);
 					//send email to user
-					SendEmail(username, name, link);
+					SendEmail(userName, name, link);
 					//set flag to hide "send email" button
 					ViewData["EmailSent"] = "Password Reset Email Sent" + "<br>" + 
 						"Password Reset Links Expire After 24 Hours";

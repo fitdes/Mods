@@ -4,7 +4,7 @@
 //includes both normal js functions and ajax calls to c# handler methods
 
 //ajax call to function to make dropdown box html for conditional dropdowns
-function conditionalDropDown(target, cond1, cond2, iboost, load = false) {
+function conditionalDropDown(target, cond1, cond2, iboost) {
 	//get target and conditions
 	var cond1_element;
 	var cond1_value;
@@ -37,7 +37,7 @@ function conditionalDropDown(target, cond1, cond2, iboost, load = false) {
 			target_element = document.getElementById(target);
 			break;
 	}
-	var maximum_boostno = $("input:radio[name='Boost_No.Number']:checked").val()
+	var maximum_boostno = $("input:radio[name='BoostUnit_Count.Count']:checked").val()
 	//ajax call vars
 	var pathname = window.location.pathname;
 	var handler = "?handler=ConditionalDropDown";
@@ -50,11 +50,10 @@ function conditionalDropDown(target, cond1, cond2, iboost, load = false) {
 		//data as { parameter: value }
 		data: {
 			type: target,	//make sure target value (html element id of target) is same as switch/case statement value on server side
-			condition1: cond1_value,
-			condition2: cond2_value,
 			boostno: iboost,
-			maxboost: maximum_boostno,
-			loadbool: load
+			maxBoost: maximum_boostno,
+			condition1: cond1_value,
+			condition2: cond2_value
 		},
 		//send verification token
 		beforeSend: function (xhr) {
@@ -106,7 +105,7 @@ function engineConfigPageLoad(iBoost, formType) {
 			//show boost menu
 			boostHide();
 			//enable as many options as required
-			$("input:radio[name='Boost_No.Number'][value=" + iBoost + "]").prop("checked", true);
+			$("input:radio[name='BoostUnit_Count.Count'][value=" + iBoost + "]").prop("checked", true);
 			boostNo(iBoost);
 			//fill in menu options
 			for (var i = 1; i <= iBoost; i++) {
@@ -153,12 +152,12 @@ function boostHide() {	//for aspiration selection dropdown
 	if (asp_value == "NA") {
 		$("#boost_selection_container").hide();
 		//disable all inputs and reset to original state --> allows input validation to work properly
-		$("input:radio[name='Boost_No.Number'][value='1']").prop("checked", true);
+		$("input:radio[name='BoostUnit_Count.Count'][value='1']").prop("checked", true);
 		$(".boost_radio").prop("disabled", true);
 		boostNo(0);
 	} else {
 		$("#boost_selection_container").show();
-		$("input:radio[name='Boost_No.Number'][value='1']").prop("checked", true);
+		$("input:radio[name='BoostUnit_Count.Count'][value='1']").prop("checked", true);
 		$("#boost1type option[value='Single Scroll Turbo']").prop("selected", true);
 		$(".boost_radio").prop("disabled", false);
 		boostNo(1);
@@ -270,7 +269,7 @@ function enableInputs() {	//enables all inputs on form which are both required a
 
 	//enable boost unit inputs as required
 	if ($("#aspiration").val() == "FI") {	//if aspiration != NA
-		var boost = $("input:radio[name='Boost_No.Number']:checked").val();
+		var boost = $("input:radio[name='BoostUnit_Count.Count']:checked").val();
 		for (var i = 1; i <= boost; i++) {
 			$("#boost" + i + "cust").prop("disabled", false);
 			$("#boost" + i + "sn").prop("disabled", false);

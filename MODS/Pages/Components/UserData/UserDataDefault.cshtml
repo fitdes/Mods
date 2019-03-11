@@ -1,4 +1,4 @@
-﻿@model (string username, string name, string accesslevel_string, bool loggedin)
+﻿@model (string userName, string name, string accessLevelString, bool loggedin)
 @{ 
 	//view component used to display user data on every page
 	//included in _Layout
@@ -9,25 +9,8 @@
 	//why isn't it just part of the layout itself? --> layout (partial) pages can't have server-side functions (so can't access session storage to get
 	//user data), but view components can, so use a vc instead
 
-	string level = null;
-	switch (Model.accesslevel_string)
-	{
-		case "Tech":
-			level = "Technician";
-			break;
-		case "Eng":
-			level = "Engineer";
-			break;
-		case "Cell":
-			level = "TestCell";
-			break;
-		case "Calib":
-			level = "Calibration";
-			break;
-		case "Admin":
-			level = "Administrator";
-			break;
-	}
+	StringConverter sc = new StringConverter();
+	string accessLevel = sc.AccessLevel(Model.accessLevelString);
 }
 
 @{ 
@@ -38,7 +21,7 @@
 		}
 	else
 	{
-		<div id="userdatapanel_name">@Model.username/@Model.name</div>
-		<div id="userdatapanel_access">@level</div>
+		<div id="userdatapanel_name">@Model.userName/@Model.name</div>
+		<div id="userdatapanel_access">@accessLevel</div>
 	}
 }

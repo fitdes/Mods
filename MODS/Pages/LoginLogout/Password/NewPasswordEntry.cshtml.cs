@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using System.Data.SqlClient;
 using MODS.Tools;
+using System.Collections.Generic;
+using MODS.Services;
 
 namespace MODS.Pages.LoginLogout.Password
 {
@@ -11,49 +13,43 @@ namespace MODS.Pages.LoginLogout.Password
     {
 		[BindProperty]
 		[Required(ErrorMessage = "Required")]
-		public string PageUsername { get; set; }
-
+		public string UserName { get; set; }
 		[BindProperty]
 		public PasswordChange NewPassword { get; set; }
 
 		//check hash code in web address (as sent to user in reset email) against hash stored in database
-		public bool CheckHash(string page_hash)
+		public bool CheckHash(string hashGiven)
 		{
-			string username = PageUsername;
-
-			using (SqlConnection newpw_hashcheck_con = new SqlConnection())
+			List<SqlColumn> columns = new List<SqlColumn>
 			{
-				newpw_hashcheck_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-				//query username in hash table, select most recent hash code
-				SqlCommand newpw_hashcheck_cmd = new SqlCommand("SELECT TOP 1 Hash, Expiry " +
-					"FROM employeePasswordResets AS a " +
-					"INNER JOIN dbo.employees AS b ON a.employeeId = b.employeeId " +
-					"WHERE userName = @username " +
-					"ORDER BY resetId DESC", newpw_hashcheck_con);
-
-				newpw_hashcheck_cmd.Parameters.AddWithValue("@username", username);
-
-				newpw_hashcheck_con.Open();
-
-				SqlDataReader newpw_hashcheck_rdr = newpw_hashcheck_cmd.ExecuteReader();
-				string db_hash = null;
-				string expiry_string = null;
-
-				while (newpw_hashcheck_rdr.Read())
+				new SqlColumn { Name = "hash" },
+				new SqlColumn { Name = "expiry" }
+			};
+			List<SqlTable> tables = new List<SqlTable>
+			{
+				new SqlTable { Name = "employeePasswordResets", Alias = "a", InnerJoins = new List<SqlInnerJoin>
 				{
-					db_hash = newpw_hashcheck_rdr.GetValue(0).ToString();
-					expiry_string = newpw_hashcheck_rdr.GetValue(1).ToString();
-				}
-				newpw_hashcheck_rdr.Close();
-				newpw_hashcheck_con.Close();
+					new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "b", ColumnA = "employeeId" }
+				}}
+			};
+			List<SqlFilter> filters = new List<SqlFilter>
+			{
+				new SqlFilter { Type = "userName", Value = UserName }
+			};
+			List<SqlSort> sorts = new List<SqlSort>
+			{
+				new SqlSort { Type = "resetId", Order = "DESC" }
+			};
+			SqlQueries sql = new SqlQueries();
+			string query = sql.Select(columns, "TOP 1") + sql.From(tables) + sql.Where(filters) + sql.Order(sorts) + SqlQueries.End;
+			using (SqlConnection newPasswordHashCheckCon = new SqlConnection())
+			{
+				sql.Connect(newPasswordHashCheckCon);
+				List<string> data = sql.ExecuteList(newPasswordHashCheckCon, query, columns, filters);
+				string hashCorrect = data[0];
+				DateTime expiry = Convert.ToDateTime(data[1]);
 
-				bool hash_valid = false;
-				DateTime expiry = Convert.ToDateTime(expiry_string);
+				bool hashValid = false;
 				if (expiry.Year == 0001)	//if query returns no data, set expiry date as current time (ensures error message is correct)
 				{
 					expiry = DateTime.Now;
@@ -62,16 +58,16 @@ namespace MODS.Pages.LoginLogout.Password
 				if ((DateTime.Now - expiry).TotalDays < 1)
 				{
 					//check hash string is not empty
-					if (!string.IsNullOrEmpty(db_hash))
+					if (!string.IsNullOrEmpty(hashCorrect))
 					{
 						//check hash in page address matches that stored in db
-						if (page_hash == db_hash)
+						if (hashGiven == hashCorrect)
 						{
-							hash_valid = true;
+							hashValid = true;
 						}
 						else
 						{
-							ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid/Expired";
+							ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid";
 							ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 						}
 					}
@@ -82,63 +78,50 @@ namespace MODS.Pages.LoginLogout.Password
 				}
 				else
 				{
-					ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid/Expired";
+					ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Expired";
 					ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 				}
-				return hash_valid;
+				return hashValid;
 			}
 		}
-
 		public void UpdatePassword()
 		{
-			string username = PageUsername;
-			string password1 = NewPassword.NewPassword1;
-			string password2 = NewPassword.NewPassword2;
 			//if new passwords entered match
-			if (password1 == password2)
+			if (NewPassword.NewPassword1 == NewPassword.NewPassword2)
 			{
 				HashCreator hc = new HashCreator();
-				string password_encrypted = hc.CreateSHA2_512Hash(password1);
-				using (SqlConnection newpw_pwchange_con = new SqlConnection())
+				string newPasswordEncrypted = hc.CreateSHA2_512Hash(NewPassword.NewPassword1);
+				List<SqlColumn> columns = new List<SqlColumn>
 				{
-					newpw_pwchange_con.ConnectionString = ("Data source=" + SqlInfo.Source + ";" +
-					"user id=" + SqlInfo.UserID + ";" +
-					"password=" + SqlInfo.PassWord + ";" +
-					"database=" + SqlInfo.DataBase + ";" +
-					"Connect Timeout=10;");
-
-					//update main sql table with new password
-					SqlCommand newpw_pwchange_cmd = new SqlCommand("UPDATE employees " +
-						"SET passwordEncrypted = @password " +
-						"WHERE userName = @username", newpw_pwchange_con);
-
-					newpw_pwchange_cmd.Parameters.AddWithValue("@password", password_encrypted);
-					newpw_pwchange_cmd.Parameters.AddWithValue("@username", username);
-
-					newpw_pwchange_con.Open();
-
-					newpw_pwchange_cmd.ExecuteNonQuery();
-
-					newpw_pwchange_con.Close();
+					new SqlColumn { Name = "passwordEncrypted", Parameterized = true, Value = newPasswordEncrypted }
+				};
+				List<SqlFilter> filters = new List<SqlFilter>
+				{
+					new SqlFilter { Type = "userName", Value = UserName }
+				};
+				SqlQueries sql = new SqlQueries();
+				string query = sql.Update(columns, "employees") + sql.Where(filters) + SqlQueries.End;
+				using (SqlConnection newPasswordSetCon = new SqlConnection())
+				{
+					sql.Connect(newPasswordSetCon);
+					sql.ExecuteVoid(newPasswordSetCon, query, columns, filters);
 				}
 			}
 		}
-
         public IActionResult OnPost()
         {
 			if (ModelState.IsValid)
 			{
 				//get hash string from page address
-				string hash = RouteData.Values["id"].ToString();
+				string hashGiven = RouteData.Values["id"].ToString();
 				//check hash against db
-				bool hash_valid = CheckHash(hash);
+				bool hashValid = CheckHash(hashGiven);
 				//if hash is valid
-				if (hash_valid ==  true)
+				if (hashValid ==  true)
 				{
 					//display success message with link to login page
 					UpdatePassword();
-					ViewData["loginform"] = true;
-					return Page();
+					return new RedirectToPageResult("/LoginLogout/CustomLogin");
 				}
 				else
 				{
@@ -149,11 +132,6 @@ namespace MODS.Pages.LoginLogout.Password
 			{
 				return Page();
 			}
-		}
-		//determine what happens when login button on success message is pressed
-		public IActionResult OnPostRedirect()
-		{
-			return new RedirectToPageResult("/LoginLogout/CustomLogin");
 		}
     }
 	public class PasswordChange

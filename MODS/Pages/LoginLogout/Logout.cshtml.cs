@@ -9,22 +9,37 @@ namespace MODS.Pages.LoginLogout
 
 		public IActionResult OnPost()
 		{
-			//clear session storage as user is logged out
-			HttpContext.Session.Clear();
-			return new RedirectToPageResult("/Index");
+			if (ModelState.IsValid)
+			{
+				//clear session storage as user is logged out
+				HttpContext.Session.Clear();
+				return new RedirectToPageResult("/Index");
+			}
+			else
+			{
+				return Page();
+			}
+			
 		}
 		//use session storage to allow user to redirect back where they came from if they don't want to logout
 		public IActionResult OnPostCancelLogout()
 		{
-			string previouspage = HttpContext.Session.GetString("page");
-			if (string.IsNullOrEmpty(previouspage))
+			if (ModelState.IsValid)
 			{
-				return Page();
+				string previouspage = HttpContext.Session.GetString("page");
+				if (string.IsNullOrEmpty(previouspage))
+				{
+					return Page();
+				}
+				else
+				{
+					return new RedirectToPageResult(previouspage);
+				}
 			}
 			else
 			{
-				return new RedirectToPageResult(previouspage);
-			}	
+				return Page();
+			}				
 		}
     }
 }

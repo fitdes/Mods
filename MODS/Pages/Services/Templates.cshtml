@@ -3,13 +3,13 @@
 @{
 	ViewData["Title"] = "Template"; //title displayed in bottom menu bar (layout)
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";   //link for main menu button (layout)
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";   //link for main menu button (layout)
 
 	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");   //page to redirect back to if logged out
 
 	//access levels for redirect view component --> included as part of layout
-	int[] accesslevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("accesslevels", accesslevels);
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 }
 
 <head>
