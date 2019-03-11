@@ -23,7 +23,7 @@
 	<div class="newturbo_container">
 		<form method="post" autocomplete="off">
 			<div class="newturbo_text">Boost Unit Type <span style="color: red">*</span>:</div>
-			<select class="input" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("boosttype"))</select>
+			<select class="input" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("boostType"))</select>
 			<span asp-validation-for="Turbo_Data.BoostingType"></span>
 			<div class="newturbo_text">Manufacturer<span style="color: red">*</span>:</div>
 			<select class="input" asp-for="Turbo_Data.Manufacturer">@Html.Raw(Model.TurboDropDown("manufacturer"))</select>

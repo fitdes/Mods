@@ -138,6 +138,9 @@ namespace MODS.Pages.Services.EngineConfiguration
                 filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_" + type_lowercase + "filters");
             }
 
+			//instantiate string conversion class
+			StringConverter sc = new StringConverter();
+
             //create query string
             switch (new_filter_type)
             {
@@ -156,11 +159,11 @@ namespace MODS.Pages.Services.EngineConfiguration
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
-                        filter_display += ConvertString(new_filter_type) + "/" + lastname + ", " + firstname;
+                        filter_display += sc.EngineConfig(new_filter_type) + "/" + lastname + ", " + firstname;
                     }
                     else
                     {
-                        filter_display += "<br>" + ConvertString(new_filter_type) + "/" + lastname + ", " + firstname;
+                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + lastname + ", " + firstname;
                     }
                     break;
                 case "projectCode":
@@ -174,22 +177,22 @@ namespace MODS.Pages.Services.EngineConfiguration
                     });
                     if (string.IsNullOrEmpty(filter_display))
                     {
-                        filter_display += ConvertString(new_filter_type) + "/" + code + " " + engType;
+                        filter_display += sc.EngineConfig(new_filter_type) + "/" + code + " " + engType;
                     }
                     else
                     {
-                        filter_display += "<br>" + ConvertString(new_filter_type) + "/" + code + " " + engType;
+                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + code + " " + engType;
                     }
                     break;
                 default:
                     filters.Add(new SqlFilter { Type = new_filter_type, Value = new_filter_value });
                     if (string.IsNullOrEmpty(filter_display))
                     {
-                        filter_display += ConvertString(new_filter_type) + "/" + new_filter_value;
+                        filter_display += sc.EngineConfig(new_filter_type) + "/" + new_filter_value;
                     }
                     else
                     {
-                        filter_display += "<br>" + ConvertString(new_filter_type) + "/" + new_filter_value;
+                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + new_filter_value;
                     }
                     break;
             }
@@ -198,59 +201,6 @@ namespace MODS.Pages.Services.EngineConfiguration
             HttpContext.Session.SetString("engineconfig_entermenu_" + type_lowercase + "filterdisplay", filter_display);
 
             return (filters);
-        }
-        public string ConvertString(string input_string)
-        {
-            string return_string = "";
-            switch (input_string)
-            {
-                case "engNumb":
-                    return_string = "Engine Number";
-                    break;
-                case "engDesc":
-                    return_string = "Description";
-                    break;
-                case "projectCode":
-                    return_string = "Project";
-                    break;
-                case "locationType":
-                    return_string = "Location";
-                    break;
-                case "lastName":
-                    return_string = "Author";
-                    break;
-                case "engUpdated":
-                    return_string = "Date Updated";
-                    break;
-                case "engType":
-                    return_string = "Engine Type";
-                    break;
-                case "capacity":
-                    return_string = "Capacity (cm\xB3)";
-                    break;
-                case "cylNo":
-                    return_string = "Cylinders";
-                    break;
-                case "bore":
-                    return_string = "Bore (mm)";
-                    break;
-                case "stroke":
-                    return_string = "Stroke (mm)";
-                    break;
-                case "crankOffset":
-                    return_string = "Crank Offset (\xB0)";
-                    break;
-                case "rodLength":
-                    return_string = "Rod Length (mm)";
-                    break;
-                case "cr":
-                    return_string = "Compression Ratio";
-                    break;
-                default:
-                    return_string = input_string;
-                    break;
-            }
-            return return_string;
         }
         public IActionResult OnPostUpdateFilter()
         {

@@ -15,8 +15,8 @@
 	//...come back to submit and get redirected and lose all their data
 
 	//new component forms --> no redirect buttons, instructions to close + return to form instead
-	bool newcomponent = Convert.ToBoolean(HttpContext.Session.GetBoolean("submit_newcomponent"));
-	HttpContext.Session.Remove("submit_newcomponent");
+	bool newComponent = Convert.ToBoolean(HttpContext.Session.GetBoolean("submit_newComponent"));
+	HttpContext.Session.Remove("submit_newComponent");
 }
 
 <head>
@@ -37,7 +37,7 @@
 		</div>
 		<div class="formsubmit_buttons">
 			@{
-				if (newcomponent)
+				if (newComponent)
 				{
 					<div class="formsubmit_text"><span style="color: red">New Component Data Submitted!</span><br />
 						Close this tab/window and return to parent form.<br />

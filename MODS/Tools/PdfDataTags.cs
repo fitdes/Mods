@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 
-namespace MODS.Services
+namespace MODS.Tools
 {
     public class PdfDataTags
     {

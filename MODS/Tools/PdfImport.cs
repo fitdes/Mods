@@ -8,7 +8,7 @@ using PdfSharp.Pdf.IO;
 using PdfSharp.Pdf.Content;
 using PdfSharp.Pdf.Content.Objects;
 
-namespace MODS.Services
+namespace MODS.Tools
 {
     //Class of fuel data categories
     public class FuelData
