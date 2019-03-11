@@ -7,6 +7,9 @@ function filterInput_hideall(target) {
 	}
 }
 function filterInput_dropdown(column, tabletype) {
+	//function allows user to filter a table based on the values contained in a given column of the table
+	//actually applying filters to sql tables when they load, and storing/stacking filters, is handled by server-side functions
+	
 	//set dom elements based on table type
 	switch (tabletype) {
 		case "Viewmenu":
@@ -25,11 +28,11 @@ function filterInput_dropdown(column, tabletype) {
 			var table = document.getElementById('entermenu_edittable');
 			break;
 	}
-	//if hidden, unhide div
+	//if hidden, unhide div containing dropdowns
 	if (container.style.display == 'none') {
 		container.style.display = 'inline-block';
 	}
-	//if hidden, unhide dropdown
+	//if hidden, unhide dropdown box itself
 	if (dropdown.style.display != 'inline-block') {
 		dropdown.style.display = 'inline-block';
 	}
@@ -63,6 +66,7 @@ function filterInput_dropdown(column, tabletype) {
 
 //extra functions to make filtering work
 function arrayContains(array, value) {
+	//check if array co
 	var i = array.length;
 	while (i--) {
 		if (array[i] === value) {

@@ -266,3 +266,8 @@ __pycache__/
 *.dll
 *.pdb
 /MODS/obj/Debug/netcoreapp2.2/MODS.pdb
+/MODS/obj/Debug/netcoreapp2.2/MODS.assets.cache
+/MODS/obj/Debug/netcoreapp2.2/MODS.csproj.CoreCompileInputs.cache
+/MODS/obj/MODS.csproj.nuget.cache
+/MODS/obj/MODS.csproj.nuget.g.props
+/MODS/obj/project.assets.json
