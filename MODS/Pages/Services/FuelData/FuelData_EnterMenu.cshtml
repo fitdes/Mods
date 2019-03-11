@@ -10,18 +10,9 @@
     ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
     HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_EnterMenu");
-
-<<<<<<< HEAD
-    int[] accesslevels = { 1, 2, 3, 4, 5 };
-    HttpContext.Session.SetObject("accesslevels", accesslevels);
-    
-=======
+        
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
-
-
-
->>>>>>> 41a1d25e1e61a0ac140a14745b4b73e5e773d489
 
     Layout = null;
 

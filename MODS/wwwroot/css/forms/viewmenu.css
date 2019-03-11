@@ -21,6 +21,20 @@
     box-sizing: border-box;
 }
 
+.container {
+    width: 100%;
+    margin: auto;
+    padding: 1px;
+}
+
+.viewmenu_tablecontainer_one {
+    width: 45%;
+}
+
+.viewmenu_tablecontainer_two {
+    margin-left: 50%;
+}
+
 table {
     border: 2px solid rgb(30, 42, 99);
     border-collapse: collapse;
