@@ -266,3 +266,4 @@ __pycache__/
 *.dll
 *.pdb
 /MODS/obj/Debug/netcoreapp2.2/MODS.pdb
+*.cache
