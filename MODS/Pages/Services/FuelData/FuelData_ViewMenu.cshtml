@@ -1,6 +1,6 @@
 ﻿@page
 @model MODS.Pages.Services.FuelData.FuelData_ViewMenuModel
-@using MODS.Services;
+@using MODS.Tools;
 @{
     //page for viewing imported fuel data
     ViewData["Title"] = "Fuel Data Viewer";
@@ -32,7 +32,7 @@
 
 <body>
     @*<div class="viewmenu_tablecontainer" style="overflow-x:auto;">*@
-    <section id="sides">
+    @*<div id="sides">*@
         <div class="viewmenu_tablecontainer" id="left">
             <form method="post">
                 <table id="fueldata" style="width:90%">
@@ -47,7 +47,7 @@
             <embed src="~/images/testpdf.pdf#toolbar=0" type="application/pdf" width="100%" height="1000px" />
         </div>
 
-    </section>
+    @*</div>*@
     @* <div class="pdf_container">*@
     @*<embed src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" type="application/pdf" width="100%" height="600px" />*@
     @*<object width="400" height="500" type="application/pdf" data="~/Services/FuelData/testpdf.pdf">

@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Data.SqlClient;
 using MODS.Tools;
 using System.Collections.Generic;
-using MODS.Services;
+using MODS.Tools;
 
 namespace MODS.Pages.LoginLogout.Password
 {
