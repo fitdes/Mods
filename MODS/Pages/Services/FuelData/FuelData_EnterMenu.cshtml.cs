@@ -28,11 +28,18 @@ namespace MODS.Pages.Services.FuelData
 
         public IActionResult OnPostShowPdf()
         {
-            //return new RedirectResult("/Services/FuelData/Testing");
-            return new RedirectResult("/Services/pdfRenderer/web/viewer");
+            return new RedirectResult("/Services/FuelData/Testing");
+            //return new RedirectResult("/Services/pdfRenderer/web/viewer.html");
+
+
             //C: \Users\m0064900\Documents\Test Engineering\MODS\MODS\Services\pdfRenderer\web\viewer.html
 
 
+        }
+
+        public IActionResult OnTestPdf()
+        {
+            return new ContentResult() { Content = "/Services/pdfRenderer/web/viewer.html", ContentType = "html" };
         }
 
 

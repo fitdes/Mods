@@ -10,18 +10,18 @@ namespace MODS.Pages.Services.FuelData
 {
 
 	public class FuelData_ViewMenuModel : PageModel
-    {
+	{
 		HttpSessionObjects httpObjects = new HttpSessionObjects();
 
-        public string ScanPdf(string Supplier)
-        {
-            string html = string.Empty;
+		public string ScanPdf(string Supplier)
+		{
+			string html = string.Empty;
 
-            //instantiate class to build html queries
-            HtmlBuilder htmlBuilder = new HtmlBuilder();
+			//instantiate class to build html queries
+			HtmlBuilder htmlBuilder = new HtmlBuilder();
 
-            if (Supplier == "Concawe")
-            {
+			if (Supplier == "Concawe")
+			{
 				PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (httpObjects.fuelCert);
 				for (int i = 1; i < fuel_certificate.TableRow.Count; i++)
 				{
@@ -32,14 +32,13 @@ namespace MODS.Pages.Services.FuelData
 				}
 				html = htmlBuilder.BuildTable(fuel_certificate.TableRow);
 			}
-
 			return html;
-        }
+		}
 
-        public string GetPdf()
-        {
-            return string.Empty;
-        }
+		public string GetPdf()
+		{
+			return string.Empty;
+		}
 		public void OnPostSubmit(List<FuelTableData> fuelTableData)	//add form data classes/lists to parameters of function called on submission to access form data
 		{
 			if (ModelState.IsValid)
@@ -51,7 +50,7 @@ namespace MODS.Pages.Services.FuelData
 				}
 			}
 		}
-    }
+	}
 	public class FuelTableData
 	{
 		[Required]

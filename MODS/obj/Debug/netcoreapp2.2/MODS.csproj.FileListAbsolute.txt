@@ -164,3 +164,4 @@ C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.AssemblyInfoInputs.cache
 C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.AssemblyInfo.cs
 C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.dll
 C:\Web Front End\MODS\MODS\obj\Debug\netcoreapp2.2\MODS.pdb
+C:\Users\m0064900\Documents\Test Engineering\MODS\MODS\obj\Debug\netcoreapp2.2\Razor\Pages\Services\pdfRenderer\web\_viewer.g.cshtml.cs

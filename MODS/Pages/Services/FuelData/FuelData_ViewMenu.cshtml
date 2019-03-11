@@ -5,9 +5,12 @@
     //page for viewing imported fuel data
     ViewData["Title"] = "Fuel Data Viewer";
 
+    HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_ViewMenu");
+
     string Supplier = "Concawe";
-    string pdfLocation = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
-	Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.ScanPdf(Supplier));
+    string pdfLocation = "file://ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
+
+    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.ScanPdf(Supplier));
 
 }
 
@@ -16,50 +19,54 @@
 <html>
 
 <head>
-    <link rel="stylesheet" href="~/css/forms/viewmenu.css" />
-    <meta name="viewport" content="width=device-width" />
-    <title>FuelData_ViewMenu</title>
+	<link rel="stylesheet" href="~/css/forms/viewmenu.css" />
+	<meta name="viewport" content="width=device-width" />
+	<title>FuelData_ViewMenu</title>
 </head>
 
 <body>
     @*<div class="viewmenu_tablecontainer" style="overflow-x:auto;">*@
     <div class="viewmenu_tablecontainer">
         <form method="post">
-			<table id="fueldata" style="width:90%">
-				@table
-			</table>
-			<button type="submit" asp-page-handler="Submit">Submit</button>
-		</form>
-        
+            <table id="fueldata" style="width:90%">
+                @table
+            </table>
+            <button type="submit" asp-page-handler="Submit">Submit</button>
+        </form>
     </div>
-   @* <div class="pdf_container">*@
-        @*<embed src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" type="application/pdf" width="100%" height="600px" />*@
-        @*<object width="400" height="500" type="application/pdf" data="~/Services/FuelData/testpdf.pdf">
+
+    @*<a href="~/images/testpdf.pdf">Link to a pdf</a>*@
+    <div class="viewmenu_pdfcontainer">
+        <embed src="~/images/testpdf.pdf#toolbar=0" type="application/pdf" width="100%" height="600px" />
+    </div>
+    @* <div class="pdf_container">*@
+    @*<embed src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" type="application/pdf" width="100%" height="600px" />*@
+    @*<object width="400" height="500" type="application/pdf" data="~/Services/FuelData/testpdf.pdf">
             <p>Can't load PDF.</p>
         </object>*@
 
 
-        @*<iframe src=@File(Model.GetPdf(),"application/pdf") width="100%" height="700px">*@
-        @*<iframe src="@Url.Action(Model.GetPdf())" alt="Person Image" >*@
+    @*<iframe src=@File(Model.GetPdf(),"application/pdf") width="100%" height="700px">*@
+    @*<iframe src="@Url.Action(Model.GetPdf())" alt="Person Image" >*@
 
-        @* https://stackoverflow.com/questions/19654577/html-embedded-pdf-iframe*@
-        @*<object title="Pdf Preview" data="data:pdf;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf" width="100%" height="700px">*@
-            @*<embed src="data:pdf;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf" />*@
-            
-        @*</object>*@
+    @* https://stackoverflow.com/questions/19654577/html-embedded-pdf-iframe*@
+    @*<object title="Pdf Preview" data="data:pdf;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf" width="100%" height="700px">*@
+    @*<embed src="data:pdf;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf" />*@
 
-
-        @*<iframe src=" data:jpg;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf"/>*@
+    @*</object>*@
 
 
+    @*<iframe src=" data:jpg;base64,@System.Convert.ToBase64String(Model.GetPdf())" type="application/pdf"/>*@
 
-        @*<iframe src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" width="100%" height="700px"></iframe>*@
-        @*<iframe src="~/images/testpdf.pdf" width="100%" height="700px"></iframe>*@
-        @*<iframe src=pdfLocation width="100%" height="700px"></iframe>*@
-        @*<iframe src=@TempData["SourcePdf"] width="100%" height="700px"></iframe>*@
-        @*    <h1>@TempData["SourcePdf"]</h1>*@
 
-        @*<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
+
+    @*<iframe src="C:/Users/m0064900/Documents/Test Engineering/PdfTests/testpdf.pdf" width="100%" height="700px"></iframe>*@
+    @*<iframe src="~/images/testpdf.pdf" width="100%" height="700px"></iframe>*@
+    @*<iframe src=pdfLocation width="100%" height="700px"></iframe>*@
+    @*<iframe src=@TempData["SourcePdf"] width="100%" height="700px"></iframe>*@
+    @*    <h1>@TempData["SourcePdf"]</h1>*@
+
+    @*<asp:Content ID="Content2" ContentPlaceHolderID="MainContent" runat="server">
             <iframe src="<%=Url.Content(" ../testpdf.pdf")%>" width="100%" height="500" frameborder="0">
         </asp:Content>*@
     @*</div>*@
