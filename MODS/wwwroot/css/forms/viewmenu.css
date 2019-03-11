@@ -15,35 +15,44 @@
     box-sizing: border-box;
 }
 
+.fuel_comparitor {
+    /*https: //developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout*/
+    display: grid;
+    grid: auto-flow / 1fr 1fr 1fr;
+    grid-template-columns: 1fr 2fr;
+    grid-gap: 1px;
+    grid-auto-rows: auto;
+}
+
 /* table and pdf */
-.container {
-    width: 100%;
-    margin: auto;
-    padding: 1px;
-}
+    /*.viewmenu_tablecontainer > div {
+        white-space: nowrap;
+        margin: 0;
+        padding: 0px;
+        display: inline-block;
+        vertical-align: top;
+        width: 50%;
+    }*/
 
-
-#sides{
-    margin:0;
-    max-height: 1000px;
-}
-#left {
-    float: left;
-    width: 45%;
-    overflow: hidden;
-}
-
-#right {
-    float: left;
-    width: 55%;
-    overflow: hidden;
-} 
+    .left {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .right{
+        grid-column: 2;
+        grid-row: 1;
+    }
+    
 
 table {
     border: 2px solid rgb(30, 42, 99);
     border-collapse: collapse;
     margin: auto;
     table-layout: fixed;
+}
+
+#fueldata{
+    
 }
 
 th, td {
@@ -81,6 +90,7 @@ th {
     min-width: 160px;
     max-width: 160px;
 }
+
 td {
     padding-top: 5px;
     padding-bottom: 5px;
@@ -128,12 +138,13 @@ tr:hover {
     color: blue;
     transition: color ease-out 0.1s;
 }
-.viewmenu_tablecontainer a:hover {
-    color: red;
-    transition: color ease-out 0.1s;
-}
 
-    /* pdf container */
+    .viewmenu_tablecontainer a:hover {
+        color: red;
+        transition: color ease-out 0.1s;
+    }
+
+/* pdf container */
 .pdf_container {
     padding: 30px;
 }
