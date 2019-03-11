@@ -15,39 +15,71 @@
     box-sizing: border-box;
 }
 
-.fuel_comparitor {
-    /*https: //developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout*/
+
+
+/*https: //developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout*/
+/*.fuel_comparitor {
     display: grid;
     grid: auto-flow / 1fr 1fr 1fr;
     grid-template-columns: 1fr 2fr;
     grid-gap: 1px;
     grid-auto-rows: auto;
-}
+}*/
 
 /* table and pdf */
-    /*.viewmenu_tablecontainer > div {
-        white-space: nowrap;
-        margin: 0;
-        padding: 0px;
-        display: inline-block;
-        vertical-align: top;
-        width: 50%;
-    }*/
+#fuel_comparitor, #fuel_comparitor_data, #fuel_comparitor_pdf {
+    /*width: 100px;
+    height: 100px;*/
+    display: table;
+    table-layout: fixed;
+    width: 90%;
+    /*margin-right: 10px;
+    float: left;*/
+}
 
-    .left {
-        grid-column: 1;
-        grid-row: 1;
+
+    #fuel_comparitor div {
+        display: table-cell;
+        height: 100px;
+        /*display: inline-block;
+        vertical-align: top;
+        width: 50%;*/
     }
-    .right{
-        grid-column: 2;
-        grid-row: 1;
+
+.fuel_div_1 {
+    float: left;
+    margin-right: 5px;
+    width: 50%;
+}
+
+#wrapper {
+    display: table;
+    table-layout: fixed;
+    width: 100%;
+    height: 1000px;
+    background-color: Gray;
+}
+
+    #wrapper div {
+        display: table-cell;
+        height: 500px;
     }
+
+#one {
+    background-color: green;
+    margin-right: 5px;
+}
+
+#two {
+    background-color: blue;
+    margin-left: 5px;
+    height: 500px;
+}
     
 
 table {
     border: 2px solid rgb(30, 42, 99);
     border-collapse: collapse;
-    margin: auto;
     table-layout: fixed;
 }
 
