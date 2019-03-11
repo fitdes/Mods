@@ -1,11 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Tools;
-using MODS.Tools;
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
-    public class EngineConfiguration_MainMenuModel : PageModel
+	public class EngineConfiguration_MainMenuModel : PageModel
     {
 		public void ClearFormSession()
 		{

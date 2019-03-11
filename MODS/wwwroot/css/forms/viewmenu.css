@@ -26,6 +26,7 @@
 #sides{
     margin:0;
     max-height: 1000px;
+	position:relative;
 }
 #left {
     float: left;
@@ -94,11 +95,6 @@ tr {
     background-color: white;
     transition: background-color linear 0.1s;
 }
-/* declarations for fuel data table */
-/*#fueldata td, th {
-    min-width: 180px;
-    max-width: 200px;
-}*/
 /* ensure header rows don't scroll with rest of table */
 thead tr {
     flex: 1 auto;

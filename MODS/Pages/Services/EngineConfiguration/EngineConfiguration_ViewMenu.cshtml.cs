@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
-using MODS.Tools;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -27,8 +26,9 @@ namespace MODS.Pages.Services.EngineConfiguration
                 new SqlColumn { Name = "locationType", Alias = "Location" },
                 new SqlColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
                 new SqlColumn { Name = "userName", Alias = "Username" },
-                new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
-                new SqlColumn { Name = "cylNo", Alias = "Cylinders" },
+				new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" },
+				new SqlColumn { Name = "engType", Alias = "Engine Type" },
+				new SqlColumn { Name = "cylNo", Alias = "Cylinders" },
                 new SqlColumn { Name = "capacity", Alias = "Capacity (cm\xB3)" },
                 new SqlColumn { Name = "bore", Alias = "Bore (mm)" },
                 new SqlColumn { Name = "stroke", Alias = "Stroke (mm)" },
@@ -51,10 +51,11 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             //get strings from sql query builder
             SqlQueries sql = new SqlQueries();
-            string query = sql.Select(columns) +
-                sql.From(tables) +
-                sql.Where(filters, "engineconfig_viewfilter") +
-                sql.Order(sorts, "engineconfig_viewsort");
+			string query = sql.Select(columns) +
+				sql.From(tables) +
+				sql.Where(filters, "engineconfig_viewfilter") +
+				sql.Order(sorts, "engineconfig_viewsort") +
+				SqlQueries.End;
 
             using (SqlConnection engineConfigViewMenuCon = new SqlConnection())
             {
@@ -68,80 +69,95 @@ namespace MODS.Pages.Services.EngineConfiguration
         //create query string and string to display current filters to user --> add extra cases for concatenated values
         public List<SqlFilter> ViewmenuFilter()
         {
-            string filter_display = HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay");
+            string filterDisplay = HttpContext.Session.GetString("engineconfig_viewmenu_filterdisplay");
             List<SqlFilter> filters = new List<SqlFilter>();
             if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters") != null)
             {
                 filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_viewmenu_filters");
             }
-            string new_filter_type = Filter_Inputs.Type;
-            string new_filter_value = null;
+            string newFilterType = Filter_Inputs.Type;
+            string newFilterValue = null;
             if (Filter_Inputs.DropDownValue != null)
             {
-                new_filter_value = Filter_Inputs.DropDownValue.ToString().Replace(",", "");
+                newFilterValue = Filter_Inputs.DropDownValue.ToString().Replace(",", "");
             }
 
 			StringConverter sc = new StringConverter();
 
-            switch (new_filter_type)
+            switch (newFilterType)
             {
                 case "default": //"no filtering" option
                     filters.Add(new SqlFilter { Type = "default", Value = "" });
-                    filter_display = "";
+                    filterDisplay = "";
                     break;
+				/*case "engNumb":
+					break;
+				case "engDesc":
+					break;*/
+				case "locationType":
+					filters.Add(new SqlFilter { Type = "locationType", Join = "b", Value = newFilterValue });
+					if (string.IsNullOrEmpty(filterDisplay))
+					{
+						filterDisplay = sc.EngineConfig(newFilterType) + "/" + newFilterValue;
+					}
+					else
+					{
+						filterDisplay += "<br>" + sc.EngineConfig(newFilterType) + "/" + newFilterValue;
+					}
+					break;
                 case "lastName":
                     //turn filter string into first and last name
-                    string[] name = new_filter_value.Split(" ");
+                    string[] name = newFilterValue.Split(" ");
                     string firstname = name[1].Trim();
                     string lastname = name[0];
                     //assign firstname to array
                     filters.AddRange(new List<SqlFilter>
                     {
-                        new SqlFilter { Type = "lastName", Value = lastname },
-                        new SqlFilter { Type = "firstName", Value = firstname }
+                        new SqlFilter { Type = "lastName", Join = "e", Value = lastname },
+                        new SqlFilter { Type = "firstName", Join = "e", Value = firstname }
                     });
-                    if (string.IsNullOrEmpty(filter_display))
+                    if (string.IsNullOrEmpty(filterDisplay))
                     {
-                        filter_display = sc.EngineConfig(new_filter_type) + "/" + lastname + ", " + firstname;
+                        filterDisplay = sc.EngineConfig(newFilterType) + "/" + lastname + ", " + firstname;
                     }
                     else
                     {
-                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + lastname + ", " + firstname;
+                        filterDisplay += "<br>" + sc.EngineConfig(newFilterType) + "/" + lastname + ", " + firstname;
                     }
                     break;
                 case "projectCode":
-                    string[] project = new_filter_value.Split(" ");
+                    string[] project = newFilterValue.Split(" ");
                     string engType = project[1].Trim();
                     string code = project[0];
                     filters.AddRange(new List<SqlFilter>
                     {
-                        new SqlFilter { Type = "engineType", Value = engType },
-                        new SqlFilter { Type = "projectCode", Value = code }
+                        new SqlFilter { Type = "engineType", Join = "c", Value = engType },
+                        new SqlFilter { Type = "projectCode", Join = "c", Value = code }
                     });
-                    if (string.IsNullOrEmpty(filter_display))
+                    if (string.IsNullOrEmpty(filterDisplay))
                     {
-                        filter_display = sc.EngineConfig(new_filter_type) + "/" + code + " " + engType;
+                        filterDisplay = sc.EngineConfig(newFilterType) + "/" + code + " " + engType;
                     }
                     else
                     {
-                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + code + " " + engType;
+                        filterDisplay += "<br>" + sc.EngineConfig(newFilterType) + "/" + code + " " + engType;
                     }
                     break;
                 default:
-                    filters.Add(new SqlFilter { Type = new_filter_type, Value = new_filter_value });
-                    if (string.IsNullOrEmpty(filter_display))
+                    filters.Add(new SqlFilter { Type = newFilterType, Value = newFilterValue });
+                    if (string.IsNullOrEmpty(filterDisplay))
                     {
-                        filter_display = sc.EngineConfig(new_filter_type) + "/" + new_filter_value;
+                        filterDisplay = sc.EngineConfig(newFilterType) + "/" + newFilterValue;
                     }
                     else
                     {
-                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + new_filter_value;
+                        filterDisplay += "<br>" + sc.EngineConfig(newFilterType) + "/" + newFilterValue;
                     }
                     break;
             }
             //save filter data to session again
             HttpContext.Session.SetObject("engineconfig_viewmenu_filters", filters);
-            HttpContext.Session.SetString("engineconfig_viewmenu_filterdisplay", filter_display);
+            HttpContext.Session.SetString("engineconfig_viewmenu_filterdisplay", filterDisplay);
 
             return (filters);
         }
@@ -170,25 +186,53 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostFilter()
         {
-            HttpContext.Session.SetBoolean("engineconfig_viewmenu_filter", true);
-            return Page();
+			if (ModelState.IsValid)
+			{
+				HttpContext.Session.SetBoolean("engineconfig_viewmenu_filter", true);
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostFilterReset()
         {
-            ClearSession ss = new ClearSession();
-            ss.Table("engineconfig_viewfilter");
-            return Page();
+			if (ModelState.IsValid)
+			{
+				ClearSession ss = new ClearSession();
+				ss.Table("engineconfig_viewfilter");
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostSort()
         {
-            HttpContext.Session.SetBoolean("engineconfig_viewmenu_sort", true);
-            return Page();
+			if (ModelState.IsValid)
+			{
+				HttpContext.Session.SetBoolean("engineconfig_viewmenu_sort", true);
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostSortReset()
         {
-            ClearSession ss = new ClearSession();
-            ss.Table("engineconfig_viewsort");
-            return Page();
+			if (ModelState.IsValid)
+			{
+				ClearSession ss = new ClearSession();
+				ss.Table("engineconfig_viewsort");
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
     }
     public class ViewmenuSortInputs

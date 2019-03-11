@@ -406,24 +406,24 @@ namespace MODS.Tools
             //add parameters for all columns where "parameterized" attribute is true
             for (int i = 0; i < columns.Count; i++)
             {
-                if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+                if (columns[i].Parameterized)	//if column needs a parameter
                 {
-                    if (i < columns.Count - 1)  //skip to next value
-                    {
-						continue;	//go to next iteration of loop
-                    }
-                    else    //or exit loop if last index --> avoids index out of range error
-                    {
-                        break;
-                    }
-                }
-                else
-                {
-                    added_parameters.Add(columns[i].Name);  //otherwise add new value to list
-                }
-                if (columns[i].Parameterized)
-                {
-                    if (columns[i].ParameterName != null)
+					if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+					{
+						if (i < columns.Count - 1)  //skip to next value
+						{
+							continue;   //go to next iteration of loop
+						}
+						else    //or exit loop if last index --> avoids index out of range error
+						{
+							break;
+						}
+					}
+					else
+					{
+						added_parameters.Add(columns[i].Name);  //otherwise add new value to list
+					}
+					if (columns[i].ParameterName != null)
                     {
                         if (columns[i].Value == null || columns[i].Value == "")
                         {

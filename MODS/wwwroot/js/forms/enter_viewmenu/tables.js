@@ -10,7 +10,7 @@ function filterInput_dropdown(column, tabletype) {
 	//function allows user to filter a table based on the values contained in a given column of the table
 	//actually applying filters to sql tables when they load, and storing/stacking filters, is handled by server-side functions
 	
-	//set dom elements based on table type
+	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
 	switch (tabletype) {
 		case "Viewmenu":
 			var container = document.getElementById('viewmenu_filter_value_container');
@@ -40,7 +40,7 @@ function filterInput_dropdown(column, tabletype) {
 	for (var x = dropdown.options.length - 1; x >= 0; x--) {
 		dropdown.remove(x)
 	}
-	//add new options to dropdown (from table)	
+	//add new options to dropdown (from table) --> value selected by user is sent to server when form is submitted, used to build sql query for table
 	var options = [];
 	var i = 0;
 	for (var r = 1, n = table.rows.length; r < n; r++) {	//start at row 1 to avoid header row (0)

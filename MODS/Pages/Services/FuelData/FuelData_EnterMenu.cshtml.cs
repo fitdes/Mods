@@ -5,7 +5,6 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
-using MODS.Tools;
 
 namespace MODS.Pages.Services.FuelData
 {

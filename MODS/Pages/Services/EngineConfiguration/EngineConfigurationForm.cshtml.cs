@@ -8,7 +8,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
 using MODS.Tools;
-using MODS.Tools;
 using System.Linq;
 
 namespace MODS.Pages.Services.EngineConfiguration
@@ -18,8 +17,6 @@ namespace MODS.Pages.Services.EngineConfiguration
         //bind form data to server-side properties --> "FormData" class must be defined for every page
         [BindProperty]
         public EngineData Engine_Data { get; set; }
-        [BindProperty]
-        public BoostRequired Boost_Required { get; set; }
         [BindProperty]
         public OilData Oil_Data { get; set; }
         [BindProperty]
@@ -310,7 +307,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             //turbo data
             List<string> turbListCurrent = new List<string>();
 			List<object> turbObject = new List<object>();
-			for (int i = 0; i < BoostUnit_Count.Count; i++)
+			for (int i = 0; i < BoostUnit_Count.Count; i++)	//if count = 0 (no turbo) --> list empty
 			{
 				turbObject.Add(BoostUnit_Data[i]);
 			}
@@ -624,7 +621,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.ExecuteVoid(engineConfigSaveDataCon, query, allColumns, allFilters);
             }
         }
-        public string DropDownHTML(string type, int boostNo = 0, string condition1 = null, string condition2 = null)
+        public string DropDownHTML(string type, int componentNo = 0, string condition1 = null, string condition2 = null)
         {
             string selectedValue = null;
 			string selector = null;
@@ -651,7 +648,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					tables.Add(new SqlTable { Name = "engType" });
                     break;
                 case "boostingType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_boostType" + boostNo);
+                    selectedValue = HttpContext.Session.GetString("engineConfig_boostType" + componentNo);
 					columns.Add(new SqlColumn { Name = "boostingType" });
 					tables.Add(new SqlTable { Name = "boostingType" });
                     break;
@@ -692,7 +689,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					sorts.Add(new SqlSort { Type = "coolantRatio", Order = "ASC" });
 					break;
 				case "boostcust":
-					selectedValue = HttpContext.Session.GetString("engineConfig_boostCust" + boostNo);
+					selectedValue = HttpContext.Session.GetString("engineConfig_boostCust" + componentNo);
 					columns.Add(new SqlColumn { Name = "customerPn" });
 					tables.Add(new SqlTable
 					{
@@ -707,7 +704,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					sorts.Add(new SqlSort { Type = "customerPn", Order = "ASC" });
 					break;
 				case "boostsn":
-					selectedValue = HttpContext.Session.GetString("engineConfig_boostSn" + boostNo);
+					selectedValue = HttpContext.Session.GetString("engineConfig_boostSn" + componentNo);
 					columns.Add(new SqlColumn { Name = "turbSn" });
 					tables.Add(new SqlTable
 					{
@@ -745,41 +742,46 @@ namespace MODS.Pages.Services.EngineConfiguration
             }
         }
 		//function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
-        public JsonResult OnGetConditionalDropDown(string type, int boostNo, int maxBoost, string condition1, string condition2)
+        public JsonResult OnGetConditionalDropDown(string type, string condition1, string condition2 = null, int componentNo = 0, 
+			int maxComponentNo = 0)
         {
-			if (boostNo > maxBoost)
+			if (componentNo > maxComponentNo)
 			{
 				return new JsonResult("");
 			}
-			string dropdownHTML = DropDownHTML(type, boostNo, condition1, condition2);	//call dropdown function
+			string dropdownHTML = DropDownHTML(type, componentNo, condition1, condition2);	//call dropdown function
 			return new JsonResult(dropdownHTML);
         }
         public IActionResult OnPostSubmit()
         {
-			//save data to sql db
-			SaveData();
-
-            //clear all session variables for this form
-            ClearSession cs = new ClearSession();
-            cs.Form("engineConfig");
-
-            //add values to session storage for "FormSubmit" success message then redirect
-            HttpContext.Session.SetString("submit_service", "Eng. Config.");
-            HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
-            HttpContext.Session.SetString("submit_heading", "Engine Number/Project:");
-            HttpContext.Session.SetString("submit_title", Engine_Data.EngineNo + "/" + Engine_Data.Project);
-            HttpContext.Session.SetString("submit_menu", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
-            return new RedirectResult("/Services/FormSubmit");
+			if (ModelState.IsValid)
+			{
+				//save data to sql db
+				SaveData();
+				//clear all session variables for this form
+				ClearSession cs = new ClearSession();
+				cs.Form("engineConfig");
+				//add values to session storage for "FormSubmit" success message
+				HttpContext.Session.SetString("submit_service", "Eng. Config.");
+				HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
+				HttpContext.Session.SetString("submit_heading", "Engine Number/Project:");
+				HttpContext.Session.SetString("submit_title", Engine_Data.EngineNo + "/" + Engine_Data.Project);
+				HttpContext.Session.SetString("submit_menu", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
+				//redirect
+				return new RedirectResult("/Services/FormSubmit");
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostBack()
-		{ 
+		{
             //reset form type on going back to menu
             HttpContext.Session.SetBoolean("engineConfig_formtype", false);
-
             //clear session variables
             ClearSession cs = new ClearSession();
             cs.Form("engineConfig");
-
             //redirect back to menu
             return new RedirectToPageResult("/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
         }
@@ -854,11 +856,6 @@ namespace MODS.Pages.Services.EngineConfiguration
 
         [RegularExpression(@"^-?\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]  //allows -ve values
         public decimal? PinOffset { get; set; }
-    }
-    public class BoostRequired	//use to determine whether or not to save turbo data
-    {
-        [Required(ErrorMessage = "Select Aspiration!")]
-        public string Required { get; set; }
     }
     public class BoostUnitCount	//number of boost units --> used to determine number of entries to add/update in turbo data sql table
     {

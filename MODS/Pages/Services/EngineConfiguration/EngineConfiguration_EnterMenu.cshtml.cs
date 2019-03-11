@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
-using MODS.Tools;
 using System.Collections.Generic;
 
 namespace MODS.Pages.Services.EngineConfiguration
@@ -19,8 +18,15 @@ namespace MODS.Pages.Services.EngineConfiguration
         //on pressing "create new form" button
         public IActionResult OnPostCreate()
         {
-            //set formtype to new
-            return new RedirectResult("/Services/EngineConfiguration/EngineConfigurationForm/new/0");
+			if (ModelState.IsValid)
+			{
+				//set formtype to new
+				return new RedirectResult("/Services/EngineConfiguration/EngineConfigurationForm/new/0");
+			}
+			else
+			{
+				return Page();
+			}
         }
         //create table displaying previously saved forms ready to be updated
         public string EntermenuGenerateTable(string tableType, List<SqlFilter> filters)
@@ -204,27 +210,55 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostUpdateFilter()
         {
-            HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter", true);
-            return Page();
+			if (ModelState.IsValid)
+			{
+				HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter", true);
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostUpdateFilterReset()
         {
-            HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter_reset", true);
-            ClearSession ss = new ClearSession();
-            ss.Table("engineconfig_updatefilter");
-            return Page();
+			if (ModelState.IsValid)
+			{
+				HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter_reset", true);
+				ClearSession ss = new ClearSession();
+				ss.Table("engineconfig_updatefilter");
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostEditFilter()
         {
-            HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter", true);
-            return Page();
+			if (ModelState.IsValid)
+			{
+				HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter", true);
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
         public IActionResult OnPostEditFilterReset()
         {
-            HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter_reset", true);
-            ClearSession ss = new ClearSession();
-            ss.Table("engineconfig_editfilter");
-            return Page();
+			if (ModelState.IsValid)
+			{
+				HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter_reset", true);
+				ClearSession ss = new ClearSession();
+				ss.Table("engineconfig_editfilter");
+				return Page();
+			}
+			else
+			{
+				return Page();
+			}
         }
     }
     public class EntermenuFilterInputs
