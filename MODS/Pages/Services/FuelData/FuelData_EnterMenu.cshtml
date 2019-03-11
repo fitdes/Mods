@@ -11,11 +11,17 @@
 
     HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_EnterMenu");
 
+<<<<<<< HEAD
+    int[] accesslevels = { 1, 2, 3, 4, 5 };
+    HttpContext.Session.SetObject("accesslevels", accesslevels);
+    
+=======
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
 
 
+>>>>>>> 41a1d25e1e61a0ac140a14745b4b73e5e773d489
 
     Layout = null;
 
@@ -26,7 +32,7 @@
 <html>
 <head>
     <link rel="stylesheet" href="~/css/forms/entermenu.css" />
-
+    <link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
     <!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
     <script src="~/js/forms/enter_viewmenu/entermenu.js" type="text/javascript"></script>
     <script src="~/js/forms/enter_viewmenu/tables.js" type="text/javascript"></script>
@@ -51,7 +57,6 @@
                 <button class="entermenu_testbutton" type="submit" asp-page-handler="ShowPdf">Create</button>
             </form>
         </div>
-
     </div>
 </body>
 </html>
