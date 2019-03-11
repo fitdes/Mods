@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace MODS.Services
+namespace MODS.Tools
 {
 	public class ListComparison
 	{

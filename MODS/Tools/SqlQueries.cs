@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
 
-namespace MODS.Services
+namespace MODS.Tools
 {
 	public class SqlQueries
     {
@@ -379,6 +379,21 @@ namespace MODS.Services
 			con.Close();
 
 			return tableRows;
+		}
+		public bool ExecuteBool(SqlConnection con, string query, List<SqlColumn> columns, List<SqlFilter> filters)
+		{
+			SqlCommand cmd = new SqlCommand(query, con);
+			Parameterize(cmd, columns, filters);
+			con.Open();
+			SqlDataReader rdr = cmd.ExecuteReader();
+			bool check = false;
+			while (rdr.Read())
+			{
+				check = true;	//if data is returned by query, set true --> function used to check if given data exists
+			}
+			rdr.Close();
+			con.Close();
+			return check;
 		}
 
         //##### query parameterization #####

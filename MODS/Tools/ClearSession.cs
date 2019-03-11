@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 
-namespace MODS.Services
+namespace MODS.Tools
 {
     public class ClearSession
     {
