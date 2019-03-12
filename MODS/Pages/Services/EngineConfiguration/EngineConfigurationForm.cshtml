@@ -127,82 +127,120 @@
 				</div>
 			</div>
 
+			<!-- cams -->
+			<div class="accordion_single">
+				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Camshaft</button>
+				<div class="accordion_panel">
+					<div class="accordion_datacontainer">
+						<div class="accordion_dc_fullwidth">
+							<div class="accordion_text">Number of Camshafts<span style="color: red">*</span>:</div>
+							@for (int i = 1; i <= 4; i++)
+							{
+								if (i == 3) { continue; }
+								<label><input class="cam_radio" onclick="componentNo('cam', @i, false)" asp-for="Turbo_Count.Count" type="radio" value=@(i) />@i</label>
+							}
+							<span asp-validation-for="Turbo_Count.Count"></span>
+						</div>
+						<hr />
+						@for (int i = 1; i <= 4; i++)
+						{
+							Model.Cam_Data.Add(new CamData());
+							string side = (i == 1 || i == 3) ? "left" : "right";
+							<div class="accordion_dc_@side">
+								<div class="accordion_heading" id="cam@(i)heading">CAMSHAFT @i</div>
+								<hr class="hr_half" />
+								<div class="accordion_text">Camshaft Type<span style="color: red" class="cam@(i)asterisk">*</span>:</div>
+								<select class="input" id="cam@(i)type" asp-for="@Model.Cam_Data[i - 1].Type" onclick="conditionalDropDown('cam', 'camsn', null)">@Html.Raw(Model.DropDownHTML("camType", componentNo: i))></select>
+								<span asp-validation-for="@Model.Cam_Data[i - 1].Type"></span>
+								<div class="accordion_text">Serial Number<span style="color: red" class="cam@(i)asterisk">*</span>: <span style="color: red" id="cam@(i)cust_red">(Select Camshaft Type First)</span></div>
+								<label><input class="cam@(i)_snchoice_radio" onclick="componentNew(##########)" type="radio" name="cam@(i)_snchoice" value="existing" checked="checked" disabled="disabled" /><span id="cam@(i)existing_pn_label" style="color: grey">Existing</span></label>
+								<label><input class="cam@(i)_snchoice_radio" onclick="componentNew(##########)" type="radio" name="cam@(i)_snchoice" value="new" disabled="disabled" /><span id="cam@(i)new_pn_label" style="color: grey">New</span></label><br />
+								<select class="input" id="cam@(i)sn" asp-for="@Model.Cam_Data[i - 1].Serial" disabled="disabled"></select>
+								<span asp-validation-for="@Model.Cam_Data[i - 1].Serial"></span>
+								<div class="accordion_text" id="cam@(i)mop_label">Maximum Opening Point (MOP) (#####Degrees?#####)<span style="color: red" class="cam@(i)asterisk">*</span>:</div>
+								<input class="input" id="cam@(i)mop" asp-for="@Model.Cam_Data[i - 1].MOP" value="@HttpContext.Session.GetString("engineConfig_camMop" + i)" />
+								<span asp-validation-for="@Model.Cam_Data[i - 1].MOP"></span>
+								<div class="accordion_text" id="cam@(i)loc_label">Location<span style="color: red" class="cam@(i)asterisk">*</span>:</div>
+								<input class="input" id="cam@(i)loc" asp-for="@Model.Cam_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_camLoc" + i)" />
+								<span asp-validation-for="@Model.Cam_Data[i - 1].Location"></span>
+								@{
+									if (i < 3)
+									{ <hr class="hr_half" /> }
+								}
+							</div>
+						}
+					</div>
+				</div>
+			</div>
+
 			@*<!-- injectors -->
-				<div class="accordion_single">
-					<button class="accordion_button" type="button" onclick="accordionmenu(2)">Injectors</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-							<!-- inputs - inj serial no and angle go here -->
-							<!-- if new inj - link to new inj form (like new boost) -->
-						</div>
+			<div class="accordion_single">
+				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Injectors</button>
+				<div class="accordion_panel">
+					<div class="accordion_datacontainer">
+						<!-- inputs - inj serial no and angle go here -->
+						<!-- if new inj - link to new inj form (like new boost) -->
 					</div>
 				</div>
+			</div>
 
-				<!-- cams -->
-				<div class="accordion_single">
-					<button class="accordion_button" type="button" onclick="accordionmenu(3)">Camshaft</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-						</div>
+			<!-- head -->
+			<div class="accordion_single">
+				<button class="accordion_button" type="button" onclick="accordionmenu(4)">Head</button>
+				<div class="accordion_panel">
+					<div class="accordion_datacontainer">
 					</div>
 				</div>
+			</div>
 
-				<!-- head -->
-				<div class="accordion_single">
-					<button class="accordion_button" type="button" onclick="accordionmenu(4)">Head</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-						</div>
+			<!-- pistons -->
+			<div class="accordion_single">
+				<button class="accordion_button" type="button" onclick="accordionmenu(5)">Pistons</button>
+				<div class="accordion_panel">
+					<div class="accordion_datacontainer">
 					</div>
 				</div>
+			</div>*@
 
-				<!-- pistons -->
-				<div class="accordion_single">
-					<button class="accordion_button" type="button" onclick="accordionmenu(5)">Pistons</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-						</div>
-					</div>
-				</div>*@
-
-			<!-- boosting system -->
+			<!-- turbos -->
 			<div class="accordion_single" id="boost_selection_container">
-				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Boosting System</button>
+				<button class="accordion_button" type="button" onclick="accordionmenu(3)">Boosting System</button>
 				<div class="accordion_panel">
 					<div class="accordion_datacontainer">
 						<div class="accordion_dc_fullwidth">
 							<div class="accordion_text">Number of Boost Units<span style="color: red">*</span>:</div>
 							@for (int i = 0; i <= 4; i++)
 							{
-								<label><input class="boost_radio" onclick="componentNo('boost', @i)" asp-for="BoostUnit_Count.Count" type="radio" value=@(i) />@i</label>
+								<label><input class="boost_radio" onclick="componentNo('boost', @i, false)" asp-for="Turbo_Count.Count" type="radio" value=@(i) />@i</label>
 							}
-							<span asp-validation-for="BoostUnit_Count.Count"></span>
+							<span asp-validation-for="Turbo_Count.Count"></span>
 						</div>
 						<hr />
 						@for (int i = 1; i <= 4; i++)
 						{
-							Model.BoostUnit_Data.Add(new BoostUnitData());
+							Model.Turbo_Data.Add(new TurboData());
 							string side = (i == 1 || i == 3) ? "left" : "right";
 							<div class="accordion_dc_@side">
 								<div class="accordion_heading" id="boost@(i)heading">BOOST UNIT @i</div>
 								<hr class="hr_half" />
 								<div class="accordion_text">Boost Unit Type<span style="color: red" class="boost@(i)asterisk">*</span>:</div>
-								<select class="input" id="boost@(i)type" asp-for="@Model.BoostUnit_Data[i - 1].Type" onclick="conditionalDropDown('boost', 'boostcust', 'boosttype', null, @i)">@Html.Raw(Model.DropDownHTML("boostingType", componentNo: i))></select>
-								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].Type"></span>
+								<select class="input" id="boost@(i)type" asp-for="@Model.Turbo_Data[i - 1].Type" onclick="conditionalDropDown('boost', 'boostcust', 'boosttype', null, @i)">@Html.Raw(Model.DropDownHTML("boostingType", componentNo: i))></select>
+								<span asp-validation-for="@Model.Turbo_Data[i - 1].Type"></span>
 								<div class="accordion_text">Customer Part Number<span style="color: red" class="boost@(i)asterisk">*</span>: <span style="color: red" id="boost@(i)cust_red">(Select Boost Unit Type First)</span></div>
 								<label><input class="boost@(i)_pnchoice_radio" onclick="componentNew('boost', @i, 'existing')" type="radio" name="boost@(i)_pnchoice" value="existing" checked="checked" disabled="disabled" /><span id="boost@(i)existing_pn_label" style="color: grey">Existing</span></label>
 								<label><input class="boost@(i)_pnchoice_radio" onclick="componentNew('boost', @i, 'new')" type="radio" name="boost@(i)_pnchoice" value="new" disabled="disabled" /><span id="boost@(i)new_pn_label" style="color: grey">New</span></label><br />
-								<select class="input" id="boost@(i)cust" asp-for="@Model.BoostUnit_Data[i - 1].CustomerPartNo" onclick="conditionalDropDown('boost', 'boostsn', 'boosttype', 'boostcust', @i)" disabled="disabled"></select>
-								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].CustomerPartNo"></span>
+								<select class="input" id="boost@(i)cust" asp-for="@Model.Turbo_Data[i - 1].CustomerPartNo" onclick="conditionalDropDown('boost', 'boostsn', 'boosttype', 'boostcust', @i)" disabled="disabled"></select>
+								<span asp-validation-for="@Model.Turbo_Data[i - 1].CustomerPartNo"></span>
 								<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="boost@(i)cust_text" href="/Services/EngineComponents/NewBoost" target="_blank" hidden="hidden">Create New Boost Unit</a></div>
 								<div class="accordion_text" id="boost@(i)sn_label">Serial Number<span style="color: red" class="boost@(i)asterisk">*</span>: <span style="color: red" id="boost@(i)sn_red">(Select Customer Part Number First)</span></div>
-								<select class="input" id="boost@(i)sn" asp-for="@Model.BoostUnit_Data[i - 1].Serial" disabled="disabled"></select>
-								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].Serial"></span>
+								<select class="input" id="boost@(i)sn" asp-for="@Model.Turbo_Data[i - 1].Serial" disabled="disabled"></select>
+								<span asp-validation-for="@Model.Turbo_Data[i - 1].Serial"></span>
 								<div class="accordion_text" id="boost@(i)loc_label">Location<span style="color: red" class="boost@(i)asterisk">*</span>:</div>
-								<input class="input" id="boost@(i)loc" asp-for="@Model.BoostUnit_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_boostLoc" + i)" />
-								<span asp-validation-for="@Model.BoostUnit_Data[i - 1].Location"></span>
-								@{ 
-									if (i < 3) { <hr class="hr_half" /> }
+								<input class="input" id="boost@(i)loc" asp-for="@Model.Turbo_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_boostLoc" + i)" />
+								<span asp-validation-for="@Model.Turbo_Data[i - 1].Location"></span>
+								@{
+									if (i < 3)
+									{ <hr class="hr_half" /> }
 								}
 							</div>
 						}
