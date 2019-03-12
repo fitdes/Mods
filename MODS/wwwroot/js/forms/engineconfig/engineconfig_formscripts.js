@@ -59,7 +59,8 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 	$.ajax({
 		dataType: 'json',
 		url: actionpath,
-		type: 'GET',
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
 		//data as { parameter: value }
 		data: {
 			type: target,	//make sure target value (html element id of target) is same as switch/case statement value on server side
@@ -67,11 +68,6 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 			condition2: condition2Value,
 			componentNo: componentNo,
 			maxComponentNo: maxComponentNo
-		},
-		//send verification token
-		beforeSend: function (xhr) {
-			xhr.setRequestHeader("XSRF-TOKEN",
-				$('input:hidden[name="__RequestVerificationToken"]').val());
 		},
 		success: function (data) {
 			//set data as html (even if null --> no options)

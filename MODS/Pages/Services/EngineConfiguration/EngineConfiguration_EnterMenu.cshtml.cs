@@ -11,9 +11,9 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         //bind client-side user inputs to server-side variables using model binding
         [BindProperty]
-        public EntermenuFilterInputs Update_Filter { get; set; }
+        public FilterInput Update_Filter { get; set; }
         [BindProperty]
-        public EntermenuFilterInputs Edit_Filter { get; set; }
+        public FilterInput Edit_Filter { get; set; }
 
         //on pressing "create new form" button
         public IActionResult OnPostCreate()
@@ -88,7 +88,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			};
 
             //create sql string
-            //instantiate sql queries class (from MODS.Services)
+            //instantiate sql queries class (from MODS.Tools)
             SqlQueries sql = new SqlQueries();
             string query = sql.Select(columns) +
                 sql.From(tables) +
@@ -115,104 +115,11 @@ namespace MODS.Pages.Services.EngineConfiguration
                 return engineconfig_tablehtml;
             }
         }
-        public List<SqlFilter> EntermenuFilter(string tabletype)
-        {
-            List<SqlFilter> filters = new List<SqlFilter>();
-            string new_filter_type = null;
-            string new_filter_value = null;
-            string filter_display = null;
-            string type_lowercase = tabletype.ToLower();
-            object obj = null;
-
-            switch (tabletype)
-            {
-                case "Update":
-                    obj = Update_Filter;
-                    break;
-                case "Edit":
-                    obj = Edit_Filter;
-                    break;
-            }
-            new_filter_type = obj.GetType().GetProperty("Type").GetValue(obj, null).ToString();
-            if (obj.GetType().GetProperty("DropDownValue").GetValue(obj, null) != null)
-            {
-                new_filter_value = obj.GetType().GetProperty("DropDownValue").GetValue(obj, null).ToString().Replace(",", "");
-            }
-            filter_display = HttpContext.Session.GetString("engineconfig_entermenu_" + type_lowercase + "filterdisplay");
-            if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_" + type_lowercase + "filters") != null)
-            {
-                filters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_" + type_lowercase + "filters");
-            }
-
-			//instantiate string conversion class
-			StringConverter sc = new StringConverter();
-
-            //create query string
-            switch (new_filter_type)
-            {
-                case "default":
-                    filters.Add(new SqlFilter { Type = "default", Value = "" });
-                    filter_display = "";
-                    break;
-                case "lastName":
-                    string[] name = new_filter_value.Split(" ");
-                    string firstname = name[1].Trim();
-                    string lastname = name[0];
-                    filters.AddRange(new List<SqlFilter>
-                    {
-                        new SqlFilter { Type = "lastName", Value = lastname },
-                        new SqlFilter { Type = "firstName", Value = firstname }
-                    });
-                    if (string.IsNullOrEmpty(filter_display))
-                    {
-                        filter_display += sc.EngineConfig(new_filter_type) + "/" + lastname + ", " + firstname;
-                    }
-                    else
-                    {
-                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + lastname + ", " + firstname;
-                    }
-                    break;
-                case "projectCode":
-                    string[] project = new_filter_value.Split(" ");
-                    string engType = project[1].Trim();
-                    string code = project[0];
-                    filters.AddRange(new List<SqlFilter>
-                    {
-                        new SqlFilter { Type = "engineType", Value = engType },
-                        new SqlFilter { Type = "projectCode", Value = code }
-                    });
-                    if (string.IsNullOrEmpty(filter_display))
-                    {
-                        filter_display += sc.EngineConfig(new_filter_type) + "/" + code + " " + engType;
-                    }
-                    else
-                    {
-                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + code + " " + engType;
-                    }
-                    break;
-                default:
-                    filters.Add(new SqlFilter { Type = new_filter_type, Value = new_filter_value });
-                    if (string.IsNullOrEmpty(filter_display))
-                    {
-                        filter_display += sc.EngineConfig(new_filter_type) + "/" + new_filter_value;
-                    }
-                    else
-                    {
-                        filter_display += "<br>" + sc.EngineConfig(new_filter_type) + "/" + new_filter_value;
-                    }
-                    break;
-            }
-            //save query string to session
-            HttpContext.Session.SetObject("engineconfig_entermenu_" + type_lowercase + "filters", filters);
-            HttpContext.Session.SetString("engineconfig_entermenu_" + type_lowercase + "filterdisplay", filter_display);
-
-            return (filters);
-        }
         public IActionResult OnPostUpdateFilter()
         {
 			if (ModelState.IsValid)
 			{
-				HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter", true);
+				HttpContext.Session.SetBoolean("engineConfig_enterMenuUpdateFilter_applied", true);
 				return Page();
 			}
 			else
@@ -224,7 +131,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				HttpContext.Session.SetBoolean("engineconfig_entermenu_updatefilter_reset", true);
+				HttpContext.Session.SetBoolean("engineConfig_enterMenuUpdateFilter_reset", true);
 				ClearSession ss = new ClearSession();
 				ss.Table("engineconfig_updatefilter");
 				return Page();
@@ -238,7 +145,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter", true);
+				HttpContext.Session.SetBoolean("engineConfig_enterMenuEditFilter_applied", true);
 				return Page();
 			}
 			else
@@ -250,7 +157,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				HttpContext.Session.SetBoolean("engineconfig_entermenu_editfilter_reset", true);
+				HttpContext.Session.SetBoolean("engineConfig_enterMenuEditFilter_reset", true);
 				ClearSession ss = new ClearSession();
 				ss.Table("engineconfig_editfilter");
 				return Page();
@@ -265,6 +172,6 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         public string Type { get; set; }
 
-        public string DropDownValue { get; set; }
+        public string Value { get; set; }
     }
 }

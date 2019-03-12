@@ -338,8 +338,6 @@ namespace MODS.Tools
 			List<SqlFilter> sqlFilters)
 		{
 			//execute sql query and return a list of table rows such that they can be passed to html table building function
-
-			TableRow tableHeader = new TableRow();
 			List<TableRow> tableRows = new List<TableRow>();
 			List<List<TableColumn>> tableColumns = new List<List<TableColumn>>();
 
@@ -359,11 +357,17 @@ namespace MODS.Tools
 			{
 				tableRows.Add(new TableRow());
 				tableColumns.Add(new List<TableColumn>());
+				if (rowNo == 0)
+				{
+					tableRows.Add(new TableRow());					//add another row and columns list to store both headings and first row values
+					tableColumns.Add(new List<TableColumn>());
+				}
 				for (int i = 0; i < rdr.FieldCount; i++)	//body
 				{
 					if (rowNo == 0)
 					{
-						tableColumns[rowNo].Add(new TableColumn { Value = rdr.GetName(i).ToString() });	//headings
+						tableColumns[rowNo].Add(new TableColumn { Value = rdr.GetName(i).ToString() }); //headings
+						tableColumns[rowNo + 1].Add(new TableColumn { Value = rdr.GetValue(i).ToString() });//data
 					}
 					else
 					{
@@ -372,6 +376,11 @@ namespace MODS.Tools
 				}
 				tableRows[rowNo].Columns = tableColumns[rowNo];
 				rowNo++;
+				if (rowNo == 1)
+				{
+					tableRows[rowNo].Columns = tableColumns[rowNo];	//set first set of values to row
+					rowNo++;	//increment twice as have added two rows --> headers and first value row
+				}
 			}
 
 			//close reader and connection

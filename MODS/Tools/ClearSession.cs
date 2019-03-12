@@ -10,25 +10,25 @@ namespace MODS.Tools
             switch (tabletype)
             {
                 case "engineconfig_updatefilter":
-                    Access.HttpContext.Session.Remove("engineconfig_entermenu_updatefilter");
-                    Access.HttpContext.Session.Remove("engineconfig_entermenu_updatefilters");
-                    Access.HttpContext.Session.Remove("engineconfig_entermenu_updatefilterdisplay");
+                    Access.HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilter_applied");
+                    Access.HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilters");
+                    Access.HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilterString");
                     break;
                 case "engineconfig_editfilter":
-                    Access.HttpContext.Session.Remove("engineconfig_entermenu_editfilter");
-                    Access.HttpContext.Session.Remove("engineconfig_entermenu_editfilters");
-                    Access.HttpContext.Session.Remove("engineconfig_entermenu_editfilterdisplay");
-                    break;
+					Access.HttpContext.Session.Remove("engineConfig_enterMenuEditFilter_applied");
+					Access.HttpContext.Session.Remove("engineConfig_enterMenuEditFilters");
+					Access.HttpContext.Session.Remove("engineConfig_enterMenuEditFilterString");
+					break;
                 case "engineconfig_viewsort":
-                    Access.HttpContext.Session.Remove("engineconfig_viewmenu_sort");
-                    Access.HttpContext.Session.Remove("engineconfig_viewmenu_sorts");
-                    Access.HttpContext.Session.Remove("engineconfig_viewmenu_sortdisplay");
-                    break;
+					Access.HttpContext.Session.Remove("engineConfig_viewMenuSort_applied");
+					Access.HttpContext.Session.Remove("engineConfig_viewMenuSorts");
+					Access.HttpContext.Session.Remove("engineConfig_viewMenuSortString");
+					break;
                 case "engineconfig_viewfilter":
-                    Access.HttpContext.Session.Remove("engineconfig_viewmenu_filter");
-                    Access.HttpContext.Session.Remove("engineconfig_viewmenu_filters");
-                    Access.HttpContext.Session.Remove("engineconfig_viewmenu_filterdisplay");
-                    break;
+					Access.HttpContext.Session.Remove("engineConfig_viewMenuFilter_applied");
+					Access.HttpContext.Session.Remove("engineConfig_viewMenuFilters");
+					Access.HttpContext.Session.Remove("engineConfig_viewMenuFilterString");
+					break;
                 default:
                     break;
             }

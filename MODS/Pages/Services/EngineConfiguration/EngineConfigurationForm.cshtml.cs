@@ -742,7 +742,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             }
         }
 		//function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
-        public JsonResult OnGetConditionalDropDown(string type, string condition1, string condition2 = null, int componentNo = 0, 
+        public JsonResult OnPostConditionalDropDown(string type, string condition1, string condition2 = null, int componentNo = 0, 
 			int maxComponentNo = 0)
         {
 			if (componentNo > maxComponentNo)
