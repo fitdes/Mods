@@ -137,10 +137,10 @@ tr {
     transition: background-color linear 0.1s;
 }
 /* declarations for fuel data table */
-/*#fueldata td, th {
-    min-width: 180px;
-    max-width: 200px;
-}*/
+#fueldata td, th {
+    min-width: 140px;
+    max-width: 140px;
+}
 /* ensure header rows don't scroll with rest of table */
 thead tr {
     flex: 1 auto;

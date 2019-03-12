@@ -37,14 +37,12 @@
 /* top menu button */
 #home_button {
     top: 0;
-    /*left: 9%;*/
     left: 100px;
     width: 130px;
 }
 
 #info_button {
     top: 0;
-    /*left: 24%;*/
     left: 230px;
     width: 130px;
 }
@@ -59,7 +57,6 @@
     top: 0;
     left: 1%;
     width: 200px;
-    /*width: 20%;*/
 }
 
 #page_id {
@@ -74,7 +71,6 @@
 .mpt_logo {
     position: relative;
     width: 100px;
-    /*width: 9%;*/
     height: 50px;
     float: left;
     background-color: white;
