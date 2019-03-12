@@ -78,7 +78,6 @@ tr {
 #fueldata td, th {
     min-width: 120px;
     max-width: 120px;
-    max-height: 1001px;
 }
 div.noscroll {
     /*overflow:visible;*/
@@ -93,6 +92,10 @@ tbody {
     max-width: 100%;
     overflow-y: scroll;
     max-height: 400px;
+}
+
+#fueldata tbody {
+    max-height: 1000px;
 }
 
 thead, tbody {
