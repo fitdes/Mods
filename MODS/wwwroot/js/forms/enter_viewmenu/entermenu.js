@@ -1,4 +1,5 @@
 ﻿//js functions to make div hiding and showing work on enter menu
+//only one div should be shown at a time --> need to both show the required table and hide the other one
 
 function showUpdate() {
 	var update = document.getElementById("entermenu_update");
@@ -10,7 +11,7 @@ function showUpdate() {
 		}
 		$(update).slideToggle(500);
 		update.style.display = "block";
-		$("html, body").animate({ scrollTop: $("#update").offset().top }, 500);	//slowly scroll down to show table
+		$("html, body").animate({ scrollTop: $("#update").offset().top }, 500);	//scroll to show table
 	} else {
 		$(update).slideToggle(500);
 		setTimeout(function () { update.style.display = "none"; }, 500);
@@ -28,7 +29,7 @@ function showEdit() {
 		}
 		$(edit).slideToggle(500);
 		edit.style.display = "block";
-		if (check) {
+		if (check) {	//only need to scroll if other table was displayed and has now been hidden
 			setTimeout(function () { $("html, body").animate({ scrollTop: $("#edit").offset().top }, 500); }, 500)
 		} else {
 			$("html, body").animate({ scrollTop: $("#edit").offset().top }, 500);

@@ -338,8 +338,6 @@ namespace MODS.Tools
 			List<SqlFilter> sqlFilters)
 		{
 			//execute sql query and return a list of table rows such that they can be passed to html table building function
-
-			TableRow tableHeader = new TableRow();
 			List<TableRow> tableRows = new List<TableRow>();
 			List<List<TableColumn>> tableColumns = new List<List<TableColumn>>();
 
@@ -359,11 +357,17 @@ namespace MODS.Tools
 			{
 				tableRows.Add(new TableRow());
 				tableColumns.Add(new List<TableColumn>());
+				if (rowNo == 0)
+				{
+					tableRows.Add(new TableRow());					//add another row and columns list to store both headings and first row values
+					tableColumns.Add(new List<TableColumn>());
+				}
 				for (int i = 0; i < rdr.FieldCount; i++)	//body
 				{
 					if (rowNo == 0)
 					{
-						tableColumns[rowNo].Add(new TableColumn { Value = rdr.GetName(i).ToString() });	//headings
+						tableColumns[rowNo].Add(new TableColumn { Value = rdr.GetName(i).ToString() }); //headings
+						tableColumns[rowNo + 1].Add(new TableColumn { Value = rdr.GetValue(i).ToString() });//data
 					}
 					else
 					{
@@ -372,6 +376,11 @@ namespace MODS.Tools
 				}
 				tableRows[rowNo].Columns = tableColumns[rowNo];
 				rowNo++;
+				if (rowNo == 1)
+				{
+					tableRows[rowNo].Columns = tableColumns[rowNo];	//set first set of values to row
+					rowNo++;	//increment twice as have added two rows --> headers and first value row
+				}
 			}
 
 			//close reader and connection
@@ -406,24 +415,24 @@ namespace MODS.Tools
             //add parameters for all columns where "parameterized" attribute is true
             for (int i = 0; i < columns.Count; i++)
             {
-                if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+                if (columns[i].Parameterized)	//if column needs a parameter
                 {
-                    if (i < columns.Count - 1)  //skip to next value
-                    {
-						continue;	//go to next iteration of loop
-                    }
-                    else    //or exit loop if last index --> avoids index out of range error
-                    {
-                        break;
-                    }
-                }
-                else
-                {
-                    added_parameters.Add(columns[i].Name);  //otherwise add new value to list
-                }
-                if (columns[i].Parameterized)
-                {
-                    if (columns[i].ParameterName != null)
+					if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+					{
+						if (i < columns.Count - 1)  //skip to next value
+						{
+							continue;   //go to next iteration of loop
+						}
+						else    //or exit loop if last index --> avoids index out of range error
+						{
+							break;
+						}
+					}
+					else
+					{
+						added_parameters.Add(columns[i].Name);  //otherwise add new value to list
+					}
+					if (columns[i].ParameterName != null)
                     {
                         if (columns[i].Value == null || columns[i].Value == "")
                         {

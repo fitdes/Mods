@@ -17,41 +17,42 @@
 	List<SqlFilter> updatefilters = new List<SqlFilter>();
 	List<SqlFilter> editfilters = new List<SqlFilter>();
 	//get boolean values from session storage --> determine whether a filter (or filter reset) has been applied by user
-	bool updatefilter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_updatefilter"));
-	bool editfilter = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_editfilter"));
-	bool updatereset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_updatefilter_reset"));
-	bool editreset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineconfig_entermenu_editfilter_reset"));
-	//if a filter has been applied
-	if (updatefilter == true)
+	bool updateFilterApplied = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuUpdateFilter_applied"));
+	bool editFilterApplied = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuEditFilter_applied"));
+	//resets only affect table display, not table content --> handled by filters
+	bool updateFilterReset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuUpdateFilter_reset"));
+	bool editFilterReset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuEditFilter_reset"));
+	//instantitate new table filtering class
+	FilterTable ft = new FilterTable();
+	//now get/set filters
+	if (updateFilterApplied)
 	{
-		//fill string arrays with applied filters using pagemodel function --> function uses model binding to determine what filter to apply
-		//string arrays passed to table building function further down the page
-		(updatefilters) = Model.EntermenuFilter("Update");
+		updatefilters = ft.EngineConfig(Model.Update_Filter, "enterMenu", "update");
 	}
 	else
 	{
-		//otherwise filter string is just the same as last time, as stored in session at end of filter function (can be empty)
-		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_updatefilters") != null)
+		//otherwise filter string is just the same as last time
+		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuUpdateFilters") != null)
 		{
-			updatefilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_updatefilters");
+			updatefilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuUpdateFilters");
 		}
 	}
-	if (editfilter == true)
+	if (editFilterApplied)
 	{
-		(editfilters) = Model.EntermenuFilter("Edit");
+		editfilters = ft.EngineConfig(Model.Edit_Filter, "enterMenu", "edit");
 	}
 	else
 	{
-		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_editfilters") != null)
+		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuEditFilters") != null)
 		{
-			editfilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_entermenu_editfilters");
+			editfilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuEditFilters");
 		}
 	}
 	//remove booleans to make sure they don't interfere next time
-	HttpContext.Session.Remove("engineconfig_entermenu_updatefilter");
-	HttpContext.Session.Remove("engineconfig_entermenu_editfilter");
-	HttpContext.Session.Remove("engineconfig_entermenu_updatefilter_reset");
-	HttpContext.Session.Remove("engineconfig_entermenu_editfilter_reset");
+	HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilter_applied");
+	HttpContext.Session.Remove("engineConfig_enterMenuEditFilter_applied");
+	HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilter_reset");
+	HttpContext.Session.Remove("engineConfig_enterMenuEditFilter_reset");
 }
 
 <head>
@@ -70,7 +71,7 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Configuration:</div>
+			<div class="entermenu_text">Create New Engine Configuration:</div>
 			<form method="post">
 				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create</button>
 			</form>
@@ -78,10 +79,10 @@
 	</div>
 	<hr />
 	<div class="entermenu_container" id="update">
-		<div class="entermenu_text">Update Existing Configuration:<br />(e.g. If engine components have changed)</div>
+		<div class="entermenu_text">Update Existing Engine Configuration:</div>
 		<button class="entermenu_updatebutton" onclick="showUpdate()">Update</button>
 		<!-- hide div by default, show from page load if user has applied a filter/just reset filters -->
-		<div id="entermenu_update" style="@(updatefilter||updatereset ? "display:block" : "display:none")">
+		<div id="entermenu_update" style="@(updateFilterApplied||updateFilterReset ? "display:block" : "display:none")">
 			<div class="entermenu_text">Choose Engine to Update:</div>
 			<!-- table filtering (accordion menu) -->
 			<form method="post">
@@ -99,18 +100,18 @@
 							</div>
 							<div id="entermenu_updatefilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
-								<select id="entermenu_updatefilter_value_select" style="display: none" asp-for="Update_Filter.DropDownValue"></select>
-								<span asp-validation-for="Update_Filter.DropDownValue"></span>
+								<select id="entermenu_updatefilter_value_select" style="display: none" asp-for="Update_Filter.Value"></select>
+								<span asp-validation-for="Update_Filter.Value"></span>
 							</div>
 							<div class="filter_current_container">
 								<div class="filter_titles">Current Filters:</div>
-								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineconfig_entermenu_updatefilterdisplay")))
+								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineConfig_enterMenuUpdateFilterString")))
 								{
 									<span>None</span>
 								}
 								else
 								{
-									<span>@Html.Raw(HttpContext.Session.GetString("engineconfig_entermenu_updatefilterdisplay"))</span>
+									<span>@Html.Raw(HttpContext.Session.GetString("engineConfig_enterMenuUpdateFilterString"))</span>
 								}
 							</div>
 							<div class="filter_button_container">
@@ -130,9 +131,9 @@
 	</div>
 	<hr />
 	<div class="entermenu_container">
-		<div class="entermenu_text" id="edit">Correct Errors in Existing Configuration:</div>
+		<div class="entermenu_text" id="edit">Correct Errors in Existing Engine Configuration:</div>
 		<button class="entermenu_editbutton" onclick="showEdit()">Correct Errors</button>
-		<div id="entermenu_edit" style="@(editfilter||editreset ? "display:block" : "display:none")">
+		<div id="entermenu_edit" style="@(editFilterApplied||editFilterReset ? "display:block" : "display:none")">
 			<div class="entermenu_text">Choose Configuration to Edit:</div>
 			<form method="post">
 				<div class="accordion_single">
@@ -152,18 +153,18 @@
 							</div>
 							<div id="entermenu_editfilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
-								<select id="entermenu_editfilter_value_select" style="display: none" asp-for="Edit_Filter.DropDownValue"></select>
-								<span asp-validation-for="Edit_Filter.DropDownValue"></span>
+								<select id="entermenu_editfilter_value_select" style="display: none" asp-for="Edit_Filter.Value"></select>
+								<span asp-validation-for="Edit_Filter.Value"></span>
 							</div>
 							<div class="filter_current_container">
 								<div class="filter_titles">Current Filters:</div>
-								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineconfig_entermenu_editfilterdisplay")))
+								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineConfig_enterMenuEditFilterString")))
 								{
 									<span>None</span>
 								}
 								else
 								{
-									<span>@Html.Raw(HttpContext.Session.GetString("engineconfig_entermenu_editfilterdisplay"))</span>
+									<span>@Html.Raw(HttpContext.Session.GetString("engineConfig_enterMenuEditFilterString"))</span>
 								}
 							</div>
 							<div class="filter_button_container">
