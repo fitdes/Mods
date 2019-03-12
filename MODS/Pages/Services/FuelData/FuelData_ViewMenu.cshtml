@@ -10,13 +10,11 @@
 
     string Supplier = "Concawe";
     string pdfLocation = "file://ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
-    int pdfWidth = 700;
 
     Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.ScanPdf(Supplier));
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
-
 }
 
 <!DOCTYPE html>
@@ -30,28 +28,43 @@
 </head>
 
 <body>
-    <div class="viewmenu_tablecontainer" style="width: 100%; margin: 0px auto">
-        <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="float: left">
-            @table
-        </table>
+    <div class="viewmenu_tablecontainer" style="width: 100%; margin: 0px auto; position: relative">
+        <div class="viewmenu_fuel">
+            <div id="left" style="position:relative"> @*; max-width:413px">*@
+                @*width: 40%">*@
 
-        <table cellspacing="0" cellpadding=450 border="0" style="float: left">
-            <tr>
-                <td>
+                <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="width:30%; float: left; overflow: hidden">
+                    @table
+                </table>
+            </div>
 
-                    <object data="~/images/testpdf.pdf#toolbar=0" type="application/pdf" width=600 height="500">
-                        <embed src="~/images/testpdf.pdf#toolbar=0" width=600 height="500" >
-                        <p>
-                            This browser does not support PDFs. Please download the PDF to view it:
-                            <a href="~/images/testpdf.pdf">Download PDF</a>.
-                        </p>
-                        </embed>
-                    </object>
-                    @*<embed src="~/images/testpdf.pdf#toolbar=0" type="application/pdf" width="500" height="1000" />*@
-                </td>
-            </tr>
-        </table>
+            @*<table cellspacing="0" cellpadding=450 border="0" style="float: left">
+                    <tr>
+                        <td>
+                            <div class="noscroll">
+                            </div>
+                        </td>
+                    </tr>
+                </table>*@
+
+            <div id="right" style="position:relative">
+                @*; width: 60%">*@
+                <embed src="~/images/testpdf.pdf#toolbar=0" style="min-height: 1000px; max-height: 1000px; width:70%; float: left"/>
+                @*<object data="~/images/testpdf.pdf#toolbar=0" type="application/pdf" style="min-height: 1000px; max-height: 1000px; width:60%; float: left">
+
+                    <p>
+                        This browser does not support PDFs. Please download the PDF to view it:
+                        <a href="~/images/testpdf.pdf">Download PDF</a>.
+                    </p>
+                </object>*@
+
+
+            </div>
+        </div>
     </div>
 </body>
 
 </html>
+
+
+@*<embed src="~/images/testpdf.pdf#toolbar=0" type="application/pdf" width="500" height="1000" />*@

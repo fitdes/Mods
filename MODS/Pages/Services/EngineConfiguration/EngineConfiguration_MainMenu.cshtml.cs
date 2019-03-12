@@ -1,10 +1,6 @@
-<<<<<<< HEAD
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Tools; 
-=======
-﻿using Microsoft.AspNetCore.Mvc.RazorPages;
->>>>>>> 17c16456f9863b219c78288b25f0335620a3ece4
+using MODS.Tools;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
