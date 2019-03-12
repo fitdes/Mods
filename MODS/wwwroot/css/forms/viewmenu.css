@@ -1,4 +1,5 @@
-﻿.viewmenu_text {
+﻿
+.viewmenu_text {
     color: grey;
     margin-bottom: 10px;
 }
@@ -14,32 +15,10 @@
     background-color: white;
     box-sizing: border-box;
 }
-
-/* table and pdf */
-.container {
-    width: 100%;
-    margin: auto;
-    padding: 1px;
+.viewmenu_tablecontainer {
+    max-height: 1000px !important;
+    min-height: 1000px !important;
 }
-
-
-#sides{
-    margin:0;
-    max-height: 1000px;
-	position:relative;
-}
-#left {
-    float: left;
-    width: 45%;
-    overflow: hidden;
-}
-
-#right {
-    float: left;
-    width: 55%;
-    overflow: hidden;
-} 
-
 table {
     border: 2px solid rgb(30, 42, 99);
     border-collapse: collapse;
@@ -95,6 +74,14 @@ tr {
     background-color: white;
     transition: background-color linear 0.1s;
 }
+/* declarations for fuel data table */
+#fueldata td, th {
+    min-width: 120px;
+    max-width: 120px;
+}
+div.noscroll {
+    /*overflow:visible;*/
+}
 /* ensure header rows don't scroll with rest of table */
 thead tr {
     flex: 1 auto;
@@ -105,6 +92,10 @@ tbody {
     max-width: 100%;
     overflow-y: scroll;
     max-height: 400px;
+}
+
+#fueldata tbody {
+    max-height: 1000px;
 }
 
 thead, tbody {
@@ -124,12 +115,13 @@ tr:hover {
     color: blue;
     transition: color ease-out 0.1s;
 }
-.viewmenu_tablecontainer a:hover {
-    color: red;
-    transition: color ease-out 0.1s;
-}
 
-    /* pdf container */
+    .viewmenu_tablecontainer a:hover {
+        color: red;
+        transition: color ease-out 0.1s;
+    }
+
+/* pdf container */
 .pdf_container {
     padding: 30px;
 }
