@@ -32,6 +32,7 @@ namespace MODS.Tools
         private static readonly string _inputType = "type=\"";
         private static readonly string _inputName = "name=\"";
         private static readonly string _inputValue = "value=\"";
+        private static readonly string _inputSize = "size=\"";
         private static readonly string _inputClose = " />";
         #endregion
 
@@ -122,7 +123,7 @@ namespace MODS.Tools
                     _inputType + column.Input.Type + _close +
                     _inputName + column.Input.Name + _close +
                     _inputValue + column.Value + _close +
-                    "size=" + inputWidth + _close +
+                    _inputSize + inputWidth + _close +
                     _inputClose;
                 //<input {0}{1} type="" name="" value="" /> --> name attribute is used for model binding (see class below)
             }

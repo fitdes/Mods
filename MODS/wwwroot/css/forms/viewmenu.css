@@ -15,76 +15,10 @@
     box-sizing: border-box;
 }
 
-
-
-/*https: //developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout*/
-/*.fuel_comparitor {
-    display: grid;
-    grid: auto-flow / 1fr 1fr 1fr;
-    grid-template-columns: 1fr 2fr;
-    grid-gap: 1px;
-    grid-auto-rows: auto;
-}*/
-
-/* table and pdf */
-#fuel_comparitor, #fuel_comparitor_data, #fuel_comparitor_pdf {
-    /*width: 100px;
-    height: 100px;*/
-    display: table;
-    table-layout: fixed;
-    width: 90%;
-    /*margin-right: 10px;
-    float: left;*/
-}
-
-
-    #fuel_comparitor div {
-        display: table-cell;
-        height: 100px;
-        /*display: inline-block;
-        vertical-align: top;
-        width: 50%;*/
-    }
-
-.fuel_div_1 {
-    float: left;
-    margin-right: 5px;
-    width: 50%;
-}
-
-#wrapper {
-    display: table;
-    table-layout: fixed;
-    width: 100%;
-    height: 1000px;
-    background-color: Gray;
-}
-
-    #wrapper div {
-        display: table-cell;
-        height: 500px;
-    }
-
-#one {
-    background-color: green;
-    margin-right: 5px;
-}
-
-#two {
-    background-color: blue;
-    margin-left: 5px;
-    height: 500px;
-}
-    
-
 table {
     border: 2px solid rgb(30, 42, 99);
     border-collapse: collapse;
     table-layout: fixed;
-}
-
-#fueldata{
-    
 }
 
 th, td {
@@ -138,8 +72,8 @@ tr {
 }
 /* declarations for fuel data table */
 #fueldata td, th {
-    min-width: 140px;
-    max-width: 140px;
+    min-width: 120px;
+    max-width: 120px;
 }
 /* ensure header rows don't scroll with rest of table */
 thead tr {
