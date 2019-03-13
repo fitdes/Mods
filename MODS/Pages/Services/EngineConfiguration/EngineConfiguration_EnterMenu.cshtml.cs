@@ -31,57 +31,25 @@ namespace MODS.Pages.Services.EngineConfiguration
         //create table displaying previously saved forms ready to be updated
         public string EntermenuGenerateTable(string tableType, List<SqlFilter> filters)
         {
-            List<SqlColumn> columns = new List<SqlColumn>();  //list of columns --> custom data type defined in SqlQueries.cs
-            List<SqlTable> tables = new List<SqlTable>();
-
-            //create lists of columns, tables and joins for queries
-            switch (tableType)
+			List<SqlColumn> columns = new List<SqlColumn> 
             {
-                case "Update":
-                    columns.AddRange(new List<SqlColumn>
-                    {
-                        new SqlColumn { Name = "engId", Alias = "Link"},
-                        new SqlColumn { Name = "engNumb", Alias = "Engine Number"},
-                        new SqlColumn { Name = "engDesc", Alias = "Description"},
-                        new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project"}
-                    });
-                    tables.Add(new SqlTable
-                    {
-                        Name = "eng",
-                        Alias = "a",
-                        InnerJoins = new List<SqlInnerJoin>
-                    {
-                        new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" }
-                    }
-                    });
-                    break;
-                case "Edit":
-                    columns.AddRange(new List<SqlColumn>
-                    {
-                        new SqlColumn { Name = "engId", Alias = "Link" },
-                        new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
-                        new SqlColumn { Name = "engDesc", Alias = "Description" },
-                        new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
-                        new SqlColumn { Name = "locationType", Alias = "Location" },
-                        new SqlColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
-                        new SqlColumn { Name = "userName", Alias = "Username" },
-                        new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" }
-                    });
-                    tables.Add(new SqlTable
-                    {
-                        Name = "eng",
-                        Alias = "a",
-                        InnerJoins = new List<SqlInnerJoin>
-                    {
-                        new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" },
-                        new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "c", ColumnA = "locationTypeId" },
-                        new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "d", ColumnA = "employeeId" }
-                    }
-                    });
-                    break;
-                default:
-                    return "";
-            }
+                new SqlColumn { Name = "engId", Alias = "Link" },
+                new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
+                new SqlColumn { Name = "engDesc", Alias = "Description" },
+                new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
+                new SqlColumn { Name = "locationType", Alias = "Location" },
+                new SqlColumn { Name = "(lastName + ', ' + firstName)", Alias = "Author" },
+                new SqlColumn { Name = "CONVERT(varchar(19), engUpdated, 120)", Alias = "Date Updated" }
+            };
+			List<SqlTable> tables = new List<SqlTable>
+			{
+				new SqlTable{ Name = "eng", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+				{
+					new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" },
+					new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "c", ColumnA = "locationTypeId" },
+					new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "d", ColumnA = "employeeId" }
+				}}	
+            };
 			List<SqlSort> sorts = new List<SqlSort>
 			{
 				new SqlSort { Type = "engNumb", Order = "ASC" }

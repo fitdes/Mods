@@ -1,0 +1,33 @@
+﻿@page
+@model MODS.Pages.Services.EngineComponents.NewCamModel
+@{
+	//form allowing users to enter new cam data
+
+	ViewData["Title"] = "New Camshaft Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+}
+
+<head>
+
+</head>
+
+<body>
+	<div class="newcam_heading">Create New Boost Unit</div><br />
+	<div class="newcam_container">
+		<form method="post" autocomplete="off">
+			
+			<div class="newturbo_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+			<button type="submit" asp-page-handler="Submit">Submit</button>
+		</form>
+	</div>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>

@@ -15,8 +15,6 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 			switch (target) {
 				case "boostcust":
 					condition1Element = document.getElementById("boost" + componentNo + "type");
-					condition1Value = condition1Element.options[condition1Element.selectedIndex].text;
-					//condition2 null
 					targetElement = document.getElementById("boost" + componentNo + "cust");
 					break;
 				case "boostsn":
@@ -25,6 +23,25 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 					condition2Element = document.getElementById("boost" + componentNo + "cust");
 					condition2Value = $(condition2Element).val();
 					targetElement = document.getElementById("boost" + componentNo + "sn");
+					break;
+				default:
+					condition1Element = document.getElementById(condition1);
+					condition1Value = condition1Element.options[condition1Element.selectedIndex].text;
+					if (condition2 != null) {
+						condition2Element = condition2Element = document.getElementById(condition2);
+						condition2Value = condition2Element.options[condition2Element.selectedIndex].text;
+					} else {
+						condition2Value = null;
+					}
+					targetElement = document.getElementById(target);
+					break;
+			}
+			break;
+		case "cam":
+			switch (target) {
+				case "camsn":
+					condition1Element = document.getElementById("cam" + componentNo + "type");
+					targetElement = document.getElementById("cam" + componentNo + "sn");
 					break;
 				default:
 					condition1Element = document.getElementById(condition1);
@@ -142,10 +159,10 @@ function engineConfigPageLoad(boostNo, formType) {	//add extra parameters for in
 						break;
 				}
 			}
-			componentNo('boost', boostNo);	//disables inputs which aren't required
+			componentNo('boost', boostNo, true);	//disables inputs which aren't required
 		}
 		else {
-			componentNo('boost', 0);
+			componentNo('boost', 0, false);
 		}
 		//fill conditional dropdown menus for oil + coolant
 		conditionalDropDown('engineData', 'oiltype', 'oilman', null, 0)
@@ -158,11 +175,11 @@ function engineConfigPageLoad(boostNo, formType) {	//add extra parameters for in
 	}
 	else {
 		$("input:radio[name='BoostUnit_Count.Count'][value=0]").prop("checked", true);
-		componentNo('boost', 0);
+		componentNo('boost', 0, false);
 	}
 }
 //js function to show and hide elements of boost system section on form
-function componentNo(formArea, number, load = false) {	//optional load input avoids clearing location inputs on load
+function componentNo(formArea, number, load) {	//optional load input avoids clearing location inputs on load
 	switch (formArea) {
 		case "boost":
 			for (var i = 1; i <= 4; i++) {

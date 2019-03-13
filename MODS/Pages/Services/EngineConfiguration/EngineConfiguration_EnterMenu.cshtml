@@ -96,6 +96,9 @@
 								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
 								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engDesc" />Description</label><br />
 								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="projectCode" />Project</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="locationType" />Location</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="lastName" />Author</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
 								<span asp-validation-for="Update_Filter.Type"></span>
 							</div>
 							<div id="entermenu_updatefilter_value_container" style="display: none">
@@ -148,7 +151,7 @@
 								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="projectCode" />Project</label><br />
 								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="locationType" />Location</label><br />
 								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="lastName" />Author</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(7, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
 								<span asp-validation-for="Edit_Filter.Type"></span>
 							</div>
 							<div id="entermenu_editfilter_value_container" style="display: none">

@@ -24,10 +24,13 @@ namespace MODS.Pages.Services.EngineConfiguration
         [BindProperty]
         public BlockGeometry Block_Geometry { get; set; }
         [BindProperty]
-        public BoostUnitCount BoostUnit_Count { get; set; }
-		//for multiple instances of the same model binding object
+        public TurboCount Turbo_Count { get; set; }
 		[BindProperty]
-		public List<BoostUnitData> BoostUnit_Data { get; set; } = new List<BoostUnitData>();
+		public List<TurboData> Turbo_Data { get; set; } = new List<TurboData>();	//create a list when binding multiple instances of the same object --> add new members to list when binding (on page)
+		[BindProperty]
+		public CamCount Cam_Count { get; set; }
+		[BindProperty]
+		public List<CamData> Cam_Data { get; set; } = new List<CamData>();
 
         //load data from sql db
         public int LoadData()
@@ -307,9 +310,9 @@ namespace MODS.Pages.Services.EngineConfiguration
             //turbo data
             List<string> turbListCurrent = new List<string>();
 			List<object> turbObject = new List<object>();
-			for (int i = 0; i < BoostUnit_Count.Count; i++)	//if count = 0 (no turbo) --> list empty
+			for (int i = 0; i < Turbo_Count.Count; i++)	//if count = 0 (no turbo) --> list empty
 			{
-				turbObject.Add(BoostUnit_Data[i]);
+				turbObject.Add(Turbo_Data[i]);
 			}
             foreach (object obj in turbObject)
             {
@@ -475,11 +478,11 @@ namespace MODS.Pages.Services.EngineConfiguration
             char z = 'a';  //use a character as alias --> can increment in loop
             object boostObj = null;    //for form data objects
 
-            for (int i = 1; i <= BoostUnit_Count.Count; i++)  //for as many boost units as specified by user
+            for (int i = 1; i <= Turbo_Count.Count; i++)  //for as many boost units as specified by user
             {
                 string zz = z.ToString() + z.ToString();
                 string zzz = z.ToString() + z.ToString() + z.ToString();
-				boostObj = BoostUnit_Data[i - 1];
+				boostObj = Turbo_Data[i - 1];
                 turbColumns.AddRange(new List<SqlColumn>
                 {
                     new SqlColumn { Name = "turbId" + i, JoinName = "turbId", Join = z.ToString() },  //different parameter name changes param name set in parameterization function
@@ -857,11 +860,11 @@ namespace MODS.Pages.Services.EngineConfiguration
         [RegularExpression(@"^-?\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]  //allows -ve values
         public decimal? PinOffset { get; set; }
     }
-    public class BoostUnitCount	//number of boost units --> used to determine number of entries to add/update in turbo data sql table
+    public class TurboCount	//number of boost units --> used to determine number of entries to add/update in turbo data sql table
     {
         public int Count { get; set; }
     }
-    public class BoostUnitData	//boost unit data --> one set per unit, need to bind 4 times
+    public class TurboData	//boost unit data --> one set per unit, need to bind 4 times
     {
         [Required(ErrorMessage = "Boost Unit Type Required!")]
         public string Type { get; set; }
@@ -875,12 +878,22 @@ namespace MODS.Pages.Services.EngineConfiguration
         [Required(ErrorMessage = "Location Required!")]
         public string Location { get; set; }
     }
-	public class InjectorCount
+	public class CamCount
 	{
-		public int Number { get; set; }
+		public int Count { get; set; }
 	}
-	public class InjectorData
+	public class CamData
 	{
+		[Required(ErrorMessage = "Camshaft Type Required!")]
+		public string Type { get; set; }
 
+		[Required(ErrorMessage = "Serial Number Required!")]
+		public string Serial { get; set; }
+
+		[Required(ErrorMessage = "MOP Required!")]
+		public string MOP { get; set; }
+
+		[Required(ErrorMessage = "Location Required!")]
+		public string Location { get; set; }
 	}
 }
