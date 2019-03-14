@@ -33,7 +33,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public List<CamData> Cam_Data { get; set; } = new List<CamData>();
 
         //load data from sql db
-        public int LoadData()
+        public (int boostNo, int camNo) LoadData()
         {
             //clear session variables first to avoid previous values being loaded into form
             ClearSession cs = new ClearSession();
@@ -45,7 +45,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             if (formType == "new")	//exit if form is new --> no data to load
             {
-                return 0;
+                return (0, 1);	//no turbo, 1 cam etc.
             }
             //otherwise load data from sql db
 
@@ -208,7 +208,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				turbDataSessionVariables.Add("boostCust" + i);
 				turbDataSessionVariables.Add("boostSn" + i);
 			}
-            string turbDataQuery = SqlQueries.Declare_turbId + //declare variables
+            string turbDataQuery = SqlQueries.Declare_turbId_engineConfig_new + //declare variables
                 sql.Select(turbConfigColumns, "TOP 1") +   //select turbid values into variables
                 sql.From(turbConfigTables) +               //from turbconfig table
                 sql.Where(commonFilters, null) +                  //where engid matches form
@@ -275,7 +275,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 HttpContext.Session.SetObject("engineConfig_engList", engList);
                 HttpContext.Session.SetObject("engineConfig_turbList", turbList);
 
-                return boostNo;	//turbDataRowNo = number of boost units
+                return (boostNo, 1);	//turbDataRowNo = number of boost units
             }
         }
         //save data to sql db
@@ -381,14 +381,14 @@ namespace MODS.Pages.Services.EngineConfiguration
                 new SqlFilter { Type = "userName", Join = "d", Value = HttpContext.Session.GetString("username") }
             };
             //INSERT query
-            string engInsert = SqlQueries.Declare_engId +      //declare table + variable to store engId value
+            string engInsert = SqlQueries.Declare_engId_engineConfig_new +      //declare table + variable to store engId value
                 sql.Insert(engColumns, "eng") +                //insert into listed columns in eng table
-                SqlQueries.Output_engId +                       //output new engId into variable
+                SqlQueries.Output_engId_engineConfig_new +                       //output new engId into variable
                 sql.Select(engColumns) +                       //select columns
                 sql.From(engTables) +                          //from tables
                 sql.Where(engFilters) +                        //where columns = parameters
                 SqlQueries.End +                                //semicolon
-                SqlQueries.Select_engId;                        //select new engId into variable
+                SqlQueries.Select_engId_engineConfig_new;                        //select new engId into variable
 
             //make any changes to lists as required by each query here
             engColumns.Add(new SqlColumn { Name = "engEdited", Parameterized = true, Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") });   //add extra columns for UPDATE query

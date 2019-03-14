@@ -138,7 +138,7 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_name", "New Boost Unit Form");
 				HttpContext.Session.SetString("submit_heading", "Boost Unit Type/Customer Part No:");
 				HttpContext.Session.SetString("submit_title", Turbo_Data.BoostingType + "/" + Turbo_Data.CustomerPn);
-				HttpContext.Session.SetString("submit_menu", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
+				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
 				HttpContext.Session.SetBoolean("submit_newComponent", true);    //tell confirmation page that this is a form within a form
 				return new RedirectResult("/Services/FormSubmit");
 			}
