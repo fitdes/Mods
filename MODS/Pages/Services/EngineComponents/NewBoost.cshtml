@@ -7,15 +7,14 @@
 
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
-	//redirect to previous menu on login
-	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/newboost/newboost.css" />
+	<link rel="stylesheet" href="~/css/forms/enginecomponents/newboost.css" />
 </head>
 
 <body>

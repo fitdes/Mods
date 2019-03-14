@@ -35,6 +35,8 @@ tr:last-child td {
 }
 tr td:first-child, tr th:first-child {
 	border-left: none;
+	min-width: 75px;	/* link column width */
+	max-width: 75px;
 }
 tr td:last-child, tr th:last-child {
 	border-right: none;
