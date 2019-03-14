@@ -1,0 +1,29 @@
+﻿.threetilemenu_image_left01 {
+	background-image: url("/images/turbo.png");
+	background-size: cover;
+}
+
+.threetilemenu_image_centre01 {
+	background-image: url("/images/cam.png");
+	background-size: cover;
+	filter: blur(0.5px);
+}
+
+.threetilemenu_image_right01 {
+	background-image: url("/images/engineproductionline.png");
+}
+
+.threetilemenu_image_left02 {
+	background-image: url("/images/pistons.png");
+}
+
+.threetilemenu_image_centre02 {
+	background-image: url("/images/oil.png");
+	background-size: cover;
+	filter: blur(0.5px);
+}
+
+.threetilemenu_image_right02 {
+	background-image: url("/images/coolant.png");
+	filter: blur(0.5px);
+}

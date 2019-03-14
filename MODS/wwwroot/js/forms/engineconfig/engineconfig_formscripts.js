@@ -11,7 +11,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 	var maxComponentNo = 0;
 	switch (formArea) {	//special cases
 		case "boost":
-			maxComponentNo = $("input:radio[name='BoostUnit_Count.Count']:checked").val()
+			maxComponentNo = $("input:radio[name='Turbo_Count.Count']:checked").val()
 			switch (target) {
 				case "boostcust":
 					condition1Element = document.getElementById("boost" + componentNo + "type");
@@ -38,6 +38,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 			}
 			break;
 		case "cam":
+			maxComponentNo = $("input:radio[name='Cam_Count.Count']:checked").val()
 			switch (target) {
 				case "camsn":
 					condition1Element = document.getElementById("cam" + componentNo + "type");
@@ -115,6 +116,19 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 							break;
 					}
 					break;
+				case "cam":
+					switch (target) {
+						case 'camsn':
+							$("input:radio[name='cam" + componentNo + "_snchoice'][value='existing']").prop("checked", true);
+							componentNew("cam", componentNo, "existing");
+							$(".cam" + componentNo + "_snchoice_radio").prop("disabled", false);
+							$("#cam" + componentNo + "existing_sn_label").css({ "color": "black" });
+							$("#cam" + componentNo + "new_sn_label").css({ "color": "black" });
+							break;
+						default:
+							break;
+					}
+					break;
 				default:
 					break;
 			}
@@ -126,12 +140,13 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 }
 
 //function to make sure all data gets loaded into the right places/form settings are set correctly on page load
-function engineConfigPageLoad(boostNo, formType) {	//add extra parameters for injectorNo etc.
+function engineConfigPageLoad(boostNo, camNo, formType) {	//add extra parameters for injectorNo etc.
 	accordionmenu(0);
 	if (formType == "upd" || formType == "edt") {
+		//turbo data
 		if (boostNo > 0) {
 			//enable as many options as required
-			$("input:radio[name='BoostUnit_Count.Count'][value=" + boostNo + "]").prop("checked", true);
+			$("input:radio[name='Turbo_Count.Count'][value=" + boostNo + "]").prop("checked", true);
 			//fill in menu options
 			for (var i = 1; i <= boostNo; i++) {
 				componentNew("boost", boostNo, "existing");
@@ -160,11 +175,21 @@ function engineConfigPageLoad(boostNo, formType) {	//add extra parameters for in
 				}
 			}
 			componentNo('boost', boostNo, true);	//disables inputs which aren't required
-		}
-		else {
+		} else {
 			componentNo('boost', 0, false);
 		}
-		//fill conditional dropdown menus for oil + coolant
+		//cam data
+		if (camNo > 0) {
+			$("input:radio[name='Cam_Count.Count'][value=" + camNo + "]").prop("checked", true);
+			for (var i = 1; i <= camNo; i++) {
+				componentNew("cam", camNo, "existing");
+				conditionalDropDown('cam', 'camsn', 'camtype', null, i);	//only one dropdown for cam
+			}
+			componentNo('cam', camNo, true);
+		} else {
+			componentNo('cam', 1, false);	//can't have zero cams --> set to 1 empty cam
+		}
+		//other engine data (oil + coolant)
 		conditionalDropDown('engineData', 'oiltype', 'oilman', null, 0)
 		setTimeout(function () {	//use settimeout to give html some time to update --> it's supposed to be instantaneous but of course it doesn't work like that
 			conditionalDropDown('engineData', 'oilgrade', 'oilman', 'oiltype', 0);
@@ -174,17 +199,19 @@ function engineConfigPageLoad(boostNo, formType) {	//add extra parameters for in
 		capacityCalculated();
 	}
 	else {
-		$("input:radio[name='BoostUnit_Count.Count'][value=0]").prop("checked", true);
+		$("input:radio[name='Turbo_Count.Count'][value=0]").prop("checked", true);
 		componentNo('boost', 0, false);
+		$("input:radio[name='Cam_Count.Count'][value=1]").prop("checked", true);
+		componentNo('cam', 1, false);
 	}
 }
 //js function to show and hide elements of boost system section on form
-function componentNo(formArea, number, load) {	//optional load input avoids clearing location inputs on load
+function componentNo(formArea, componentNo, load) {	//optional load input avoids clearing location inputs on load
 	switch (formArea) {
 		case "boost":
 			for (var i = 1; i <= 4; i++) {
-				if (i <= number) {
-					//activate inputs
+				if (i <= componentNo) {
+					//activate inputs and do css
 					$("#boost" + i + "heading").css({ "color": "red" });
 					$("#boost" + i + "type").prop("disabled", false);
 					$("#boost" + i + "loc").prop("disabled", false);
@@ -221,6 +248,37 @@ function componentNo(formArea, number, load) {	//optional load input avoids clea
 				}
 			}
 			break;
+		case "cam":
+			for (var i = 1; i <= 4; i++) {
+				if (i <= componentNo) {
+					$("#cam" + i + "heading").css({ "color": "red" });
+					$("#cam" + i + "type").prop("disabled", false);
+					$("#cam" + i + "mop").prop("disabled", false);
+					$("#cam" + i + "loc").prop("disabled", false);
+					$("#cam" + i + "sn_red").css({ "color": "red" });
+					$(".cam" + i + "asterisk").css({ "color": "red" });
+				} else {
+					$("#cam" + i + "heading").css({ "color": "grey" });
+					$("#cam" + i + "existing_sn_label").css({ "color": "grey" });
+					$("#cam" + i + "new_sn_label").css({ "color": "grey" });
+					$("input:radio[name='cam" + i + "_snchoice'][value='existing']").prop("checked", true);
+					componentNew("cam", i, "existing");
+					$(".cam" + i + "_snchoice_radio").prop("disabled", true);
+					$("#cam" + i + "type option[value='#####']").prop("selected", true);	//#####change this#####
+					$("#cam" + i + "type").prop("disabled", true);
+					$("#cam" + i + "sn").html("");
+					$("#cam" + i + "sn").prop("disabled", true);
+					if (!load) {
+						$("#cam" + i + "mop").val("");
+						$("#cam" + i + "loc").val("");
+					}
+					$("#cam" + i + "mop").prop("disabled", true);
+					$("#cam" + i + "loc").prop("disabled", true);
+					$("#cam" + i + "sn_red").css({ "color": "grey" });
+					$(".cam" + i + "asterisk").css({ "color": "grey" });
+				}
+			}
+			break;
 		default:
 			break;
 	}
@@ -244,15 +302,49 @@ function componentNew(formArea, number, type) {	//script to hide/show form eleme
 				$("#boost" + number + "loc").prop("hidden", true);
 				$("#boost" + number + "loc_label").prop("hidden", true);
 				//show link
-				$("#boost" + number + "cust_text").prop("hidden", false);
+				$("#boost" + number + "cust_link").prop("hidden", false);
 			} else if (type == "existing") {
-				$("#boost" + number + "loc").prop("disabled", false);
+				$("#boost" + number + "loc").prop("disabled", false);	//only re-enable location text input --> pn and sn dropdowns re-enabled by selecting values from previous dropdowns
 				$("#boost" + number + "cust").prop("hidden", false);
 				$("#boost" + number + "sn").prop("hidden", false);
 				$("#boost" + number + "sn_label").prop("hidden", false);
 				$("#boost" + number + "loc").prop("hidden", false);
 				$("#boost" + number + "loc_label").prop("hidden", false);
-				$("#boost" + number + "cust_text").prop("hidden", true);	//link
+				$("#boost" + number + "cust_link").prop("hidden", true);	//link
+			}
+			break;
+		case "cam":
+			if (type == "new") {
+				//clear inputs
+				$("#cam" + number + "sn").html("");
+				$("#cam" + number + "mop").html("");
+				$("#cam" + number + "loc").val("");
+				//disable inputs
+				$("#cam" + number + "sn").prop("disabled", true);
+				$("#cam" + number + "mop").prop("disabled", true);
+				$("#cam" + number + "loc").prop("disabled", true);
+				//hide inputs
+				$("#cam" + number + "sn").prop("hidden", true);
+				$("#cam" + number + "sn_label").prop("hidden", true);
+				$("#cam" + number + "mop").prop("hidden", true);
+				$("#cam" + number + "mop_label").prop("hidden", true);
+				$("#cam" + number + "loc").prop("hidden", true);
+				$("#cam" + number + "loc_label").prop("hidden", true);
+				//show link
+				$("#cam" + number + "sn_link").prop("hidden", false);
+			} else if (type == "existing") {
+				//enable inputs --> not sn dropdown --> enabled when selecting cam type from previosu dropdown (conditionalDropDown fn)
+				$("#cam" + number + "mop").prop("disabled", false);
+				$("#cam" + number + "loc").prop("disabled", false);
+				//show inputs
+				$("#cam" + number + "sn").prop("hidden", false);
+				$("#cam" + number + "sn_label").prop("hidden", false);
+				$("#cam" + number + "mop").prop("hidden", false);
+				$("#cam" + number + "mop_label").prop("hidden", false);
+				$("#cam" + number + "loc").prop("hidden", false);
+				$("#cam" + number + "loc_label").prop("hidden", false);
+				//hide link
+				$("#cam" + number + "sn_link").prop("hidden", true);
 			}
 			break;
 		default:
@@ -282,16 +374,24 @@ function enableInputs() {
 		accordion_panels[i].style.maxHeight = accordion_panels[i].scrollHeight + 20 + "px";
 		accordion_buttons[i].classList.toggle("accordion_button_active");
 	}
-	//enable inputs
+	//enable inputs (engine data dropdowns)
 	$("#oiltype").prop("disabled", false);
 	$("#oilgrade").prop("disabled", false);
 	$("#cltratio").prop("disabled", false);
 
 	//enable boost unit inputs as required
-	var boostNo = $("input:radio[name='BoostUnit_Count.Count']:checked").val();
+	var boostNo = $("input:radio[name='Turbo_Count.Count']:checked").val();
 	for (var i = 1; i <= boostNo; i++) {
 		$("#boost" + i + "cust").prop("disabled", false);
 		$("#boost" + i + "sn").prop("disabled", false);
 		$("#boost" + i + "loc").prop("disabled", false);
+	}
+
+	//enable cam inputs as required
+	var camNo = $("input:radio[name='Cam_Count.Count']:checked").val();
+	for (var i = 1; i <= camNo; i++) {
+		$("#cam" + i + "sn").prop("disabled", false);
+		$("#cam" + i + "mop").prop("disabled", false);
+		$("#cam" + i + "loc").prop("disabled", false);
 	}
 }

@@ -8,20 +8,31 @@ namespace MODS.Tools
 {
 	public class SqlQueries
     {
-        //collection of methods and classes allowing user to build modular, parameterized sql queries using lists of objects
+		//collection of methods and classes allowing user to build modular, parameterized sql queries using lists of objects
 
-        #region fixed queries
-        //declare commands --> variables and tables
-        public static readonly string Declare_engId = "DECLARE @engId_newtable TABLE(engId INT); DECLARE @engId_new INT;";
-        public static readonly string Output_engId = "OUTPUT INSERTED.engId INTO @engId_newtable ";
-        public static readonly string Select_engId = "SELECT @engId_new = engId FROM @engId_newtable;";
-        public static readonly string Declare_turbId = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
-        public static readonly string End = ";";
+		#region fixed queries - general
+		public static readonly string End = ";";
+		#endregion
+		#region fixed queries - engineConfig
+		//declare commands --> variables and tables
+		public static readonly string Declare_engId_engineConfig_new = "DECLARE @engId_newtable TABLE(engId INT); DECLARE @engId_new INT;";
+        public static readonly string Output_engId_engineConfig_new = "OUTPUT INSERTED.engId INTO @engId_newtable ";
+        public static readonly string Select_engId_engineConfig_new = "SELECT @engId_new = engId FROM @engId_newtable;";
+        public static readonly string Declare_turbId_engineConfig_new = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
+		#endregion
+		#region fixed queries - newBoost
 		public static readonly string Declare_turbId_newBoost_new = "DECLARE @turbTypeId_table TABLE(turbTypeId INT); DECLARE @turbTypeId_new INT;";
 		public static readonly string Output_turbId_newBoost_new = "OUTPUT INSERTED.turbTypeId INTO @turbTypeId_table ";
 		public static readonly string Select_turbId_newBoost_new = "SELECT @turbTypeId_new = turbTypeId FROM @turbTypeId_table;";
 		public static readonly string Declare_turbId_newBoost_existing = "DECLARE @turbTypeId_existing INT;";
 		public static readonly string Select_turbId_newBoost_existing = "SELECT @turbTypeId_existing = turbTypeId ";
+		#endregion
+		#region fixed queries - newCam
+		public static readonly string Declare_camId_newCam_new = "DECLARE @camTypeId_table TABLE(camTypeId INT); DECLARE @camTypeId_new INT;";
+		public static readonly string Output_camId_newCam_new = "OUTPUT INSERTED.camTypeId INTO @camTypeId_table ";
+		public static readonly string Select_camId_newCam_new = "SELECT @camTypeId_new = camTypeId FROM @camTypeId_table;";
+		public static readonly string Declare_camId_newCam_existing = "DECLARE @camTypeId_existing INT;";
+		public static readonly string Select_camId_newCam_existing = "SELECT @camTypeId_existing = camTypeId ";
 		#endregion
 
 		//##### query building functions #####

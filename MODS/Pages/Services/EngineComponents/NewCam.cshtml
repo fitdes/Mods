@@ -14,15 +14,35 @@
 }
 
 <head>
-
+	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
 </head>
 
 <body>
-	<div class="newcam_heading">Create New Boost Unit</div><br />
-	<div class="newcam_container">
-		<form method="post" autocomplete="off">
-			
-			<div class="newturbo_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+	<div class="newcomponent_heading">Create New Camshaft</div>
+	<hr style="width: 30%; margin-left: 35%" />
+	<div class="newcomponent_container">
+		<form method="post" enctype="multipart/form-data" autocomplete="off">
+			<div class="newcomponent_text">Camshaft Type<span style="color: red">*</span>:</div>
+			<select class="input" asp-for="Cam_Data.Type">
+				<option value="Intake">Intake</option>
+				<option value="Exhaust">Exhaust</option>
+			</select>
+			<span asp-validation-for="Cam_Data.Type"></span>
+			<div class="newcomponent_text">Duration (&#xB0)<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Cam_Data.Duration" value="" type="text" />
+			<span asp-validation-for="Cam_Data.Duration"></span>
+			<div class="newcomponent_text">Max Lift (mm)<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Cam_Data.MaxLift" value="" type="text" />
+			<span asp-validation-for="Cam_Data.MaxLift"></span>
+			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Cam_Data.Serial" value="" type="text" />
+			<span asp-validation-for="Cam_Data.Serial"></span>
+			<div class="newcomponent_text">Camshaft Profile (.pdf/.PDF)<span style="color: red">*</span>:</div>
+			<input class="inputFile" id="file" type="file" asp-for="Cam_Data.Profile" hidden="hidden" />
+			<label for="file" style="line-height: 50px; display: flex;"><img src="~/images/cloudupload.png" style="width: 50px; height: 50px; padding-left: 20px" /><span>Choose a File</span></label>
+			<span asp-validation-for="Cam_Data.Profile"></span>
+			<hr style="width: 30%; margin-left: 35%" />
+			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div>
 			<button type="submit" asp-page-handler="Submit">Submit</button>
 		</form>
 	</div>

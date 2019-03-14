@@ -14,29 +14,31 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/enginecomponents/newboost.css" />
+	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
 </head>
 
 <body>
-	<div class="newturbo_heading">Create New Boost Unit</div><br />
-	<div class="newturbo_container">
+	<div class="newcomponent_heading">Create New Boost Unit</div>
+	<hr style="width: 30%; margin-left: 35%" />
+	<div class="newcomponent_container">
 		<form method="post" autocomplete="off">
-			<div class="newturbo_text">Boost Unit Type <span style="color: red">*</span>:</div>
+			<div class="newcomponent_text">Boost Unit Type <span style="color: red">*</span>:</div>
 			<select class="input" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("boostType"))</select>
 			<span asp-validation-for="Turbo_Data.BoostingType"></span>
-			<div class="newturbo_text">Manufacturer<span style="color: red">*</span>:</div>
+			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
 			<select class="input" asp-for="Turbo_Data.Manufacturer">@Html.Raw(Model.TurboDropDown("manufacturer"))</select>
 			<span asp-validation-for="Turbo_Data.Manufacturer"></span>
-			<div class="newturbo_text">Manufacturer Part Number:</div>
+			<div class="newcomponent_text">Manufacturer Part Number:</div>
 			<input class="input" asp-for="Turbo_Data.ManufacturerPn" value="" type="text" />
 			<span asp-validation-for="Turbo_Data.ManufacturerPn"></span>
-			<div class="newturbo_text">Customer Part Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Turbo_Data.CustomerPn" value="" type="text" /><br />
+			<div class="newcomponent_text">Customer Part Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Turbo_Data.CustomerPn" value="" type="text" />
 			<span asp-validation-for="Turbo_Data.CustomerPn"></span>
-			<div class="newturbo_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Turbo_Data.SerialNo" value="" type="text" /><br />
+			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Turbo_Data.SerialNo" value="" type="text" />
 			<span asp-validation-for="Turbo_Data.SerialNo"></span>
-			<div class="newturbo_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+			<hr style="width: 30%; margin-left: 35%" />
+			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div>
 			<button type="submit" asp-page-handler="Submit">Submit</button>
 		</form>
 	</div>
