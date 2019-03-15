@@ -1,8 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Data.SqlClient;
 using System.IO;
+using System.Text;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -40,21 +40,17 @@ namespace MODS.Pages.Services.EngineComponents
 			{
 				new SqlFilter { Type = "camDuration", Value = Cam_Data.Duration.ToString() },
 				new SqlFilter { Type = "camMaxLift", Value = Cam_Data.MaxLift.ToString() },
-				new SqlFilter { Type = "camProfile", Value = Convert.ToBase64String(fileBytes) },	//pdf byte array
+				new SqlFilter { Type = "camProfile", Value = Encoding.ASCII.GetString(fileBytes), ByteArray = true },	//pdf byte array
 				new SqlFilter { Type = "camType", Value = Cam_Data.Type },
 			};
 			SqlQueries sql = new SqlQueries();
 			string checkQuery = sql.Select(checkColumns) + sql.From(checkTables) + sql.Where(checkFilters) + SqlQueries.End;
 			List<SqlColumn> newColumns_camType = new List<SqlColumn>
 			{
-				new SqlColumn { Name = "camDuration", Value = Cam_Data.Duration.ToString() },
-				new SqlColumn { Name = "camMaxLift", Value = Cam_Data.MaxLift.ToString() },
-				new SqlColumn { Name = "camProfile", Value = Convert.ToBase64String(fileBytes) },
-				new SqlColumn { Name = "camType", Value = Cam_Data.Type }
-			};
-			List<SqlTable> newTables_camType = new List<SqlTable>
-			{
-				new SqlTable { Name = "camType" }
+				new SqlColumn { Name = "camDuration", Parameterized = true, Value = Cam_Data.Duration.ToString() },
+				new SqlColumn { Name = "camMaxLift", Parameterized = true, Value = Cam_Data.MaxLift.ToString() },
+				new SqlColumn { Name = "camProfile", Parameterized = true, Value = Encoding.ASCII.GetString(fileBytes), ByteArray = true },
+				new SqlColumn { Name = "camType", Parameterized = true, Value = Cam_Data.Type }
 			};
 			List<SqlColumn> newColumns_cam = new List<SqlColumn>
 			{
@@ -69,7 +65,6 @@ namespace MODS.Pages.Services.EngineComponents
 				sql.Insert(newColumns_camType, "camType") +
 				SqlQueries.Output_camId_newCam_new +
 				sql.Select(newColumns_camType) +
-				sql.From(newTables_camType) +
 				SqlQueries.End +
 				SqlQueries.Select_camId_newCam_new +
 				sql.Insert(newColumns_cam, "cam") +
@@ -101,7 +96,7 @@ namespace MODS.Pages.Services.EngineComponents
 		}
 		public IActionResult OnPostSubmit()
         {
-			if (ModelState.IsValid)
+			if (ModelState.IsValid && Cam_Data.Profile.ContentType == "application/pdf")
 			{
 				//save data
 				SaveCam();
@@ -127,7 +122,7 @@ namespace MODS.Pages.Services.EngineComponents
 		public string Type { get; set; }
 
 		[Required(ErrorMessage = "Duration Required!")]
-		[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+		[RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]
 		public decimal Duration { get; set; }
 
 		[Required(ErrorMessage = "Max Lift Required!")]

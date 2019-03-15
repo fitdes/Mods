@@ -43,11 +43,11 @@ namespace MODS.Pages.Services.EngineConfiguration
             };
 			List<SqlTable> tables = new List<SqlTable>
 			{
-				new SqlTable{ Name = "eng", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+				new SqlTable{ Name = "eng", Alias = "a", Joins = new List<SqlJoin>
 				{
-					new SqlInnerJoin { Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" },
-					new SqlInnerJoin { Table = "locationType", AliasA = "a", AliasB = "c", ColumnA = "locationTypeId" },
-					new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "d", ColumnA = "employeeId" }
+					new SqlJoin { Type = "INNER", Table = "project", AliasA = "a", AliasB = "b", ColumnA = "projectId" },
+					new SqlJoin { Type = "INNER", Table = "locationType", AliasA = "a", AliasB = "c", ColumnA = "locationTypeId" },
+					new SqlJoin { Type = "INNER", Table = "employees", AliasA = "a", AliasB = "d", ColumnA = "employeeId" }
 				}}	
             };
 			List<SqlSort> sorts = new List<SqlSort>

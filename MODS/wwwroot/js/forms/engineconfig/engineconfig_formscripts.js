@@ -15,6 +15,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 			switch (target) {
 				case "boostcust":
 					condition1Element = document.getElementById("boost" + componentNo + "type");
+					condition1Value = condition1Element.options[condition1Element.selectedIndex].text;
 					targetElement = document.getElementById("boost" + componentNo + "cust");
 					break;
 				case "boostsn":
@@ -42,6 +43,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 			switch (target) {
 				case "camsn":
 					condition1Element = document.getElementById("cam" + componentNo + "type");
+					condition1Value = condition1Element.options[condition1Element.selectedIndex].text;
 					targetElement = document.getElementById("cam" + componentNo + "sn");
 					break;
 				default:

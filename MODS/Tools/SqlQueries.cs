@@ -1,8 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
-using MODS.Tools;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Text;
 
 namespace MODS.Tools
 {
@@ -15,9 +15,9 @@ namespace MODS.Tools
 		#endregion
 		#region fixed queries - engineConfig
 		//declare commands --> variables and tables
-		public static readonly string Declare_engId_engineConfig_new = "DECLARE @engId_newtable TABLE(engId INT); DECLARE @engId_new INT;";
+		public static readonly string Declare_engId_engineConfig_new = "DECLARE @engId_newtable TABLE(engId INT) DECLARE @engId_new INT ";
         public static readonly string Output_engId_engineConfig_new = "OUTPUT INSERTED.engId INTO @engId_newtable ";
-        public static readonly string Select_engId_engineConfig_new = "SELECT @engId_new = engId FROM @engId_newtable;";
+        public static readonly string Select_engId_engineConfig_new = "SELECT @engId_new = engId FROM @engId_newtable ";
         public static readonly string Declare_turbId_engineConfig_new = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
 		#endregion
 		#region fixed queries - newBoost
@@ -151,43 +151,45 @@ namespace MODS.Tools
             for (int i = 0; i < tables.Count; i++)
             {
                 //add same number of opening braces as inner joins
-                if (tables[i].InnerJoins != null)
+                if (tables[i].Joins != null)
                 {
-                    from += new string('(', tables[i].InnerJoins.Count);
+                    from += new string('(', tables[i].Joins.Count);
                 }
                 from += "dbo." + tables[i].Name + " ";
                 if (tables[i].Alias != null)
                 {
                     from += "AS " + tables[i].Alias;
                 }
-                if (tables[i].InnerJoins != null)
+                if (tables[i].Joins != null)
                 {
-                    for (int u = 0; u < tables[i].InnerJoins.Count; u++)
+                    for (int u = 0; u < tables[i].Joins.Count; u++)
                     {
-                        from += " INNER JOIN dbo." + tables[i].InnerJoins[u].Table;
-                        from += " AS " + tables[i].InnerJoins[u].AliasB;
-                        from += " ON " + tables[i].InnerJoins[u].AliasA + "." + tables[i].InnerJoins[u].ColumnA;
-                        from += " = " + tables[i].InnerJoins[u].AliasB + ".";
-                        if (tables[i].InnerJoins[u].ColumnB != null)    //if name has been provided for both columns
+						if (u == 0)
+						{
+							from += " ";
+						}
+						from += tables[i].Joins[u].Type;
+                        from += " JOIN dbo." + tables[i].Joins[u].Table;
+                        from += " AS " + tables[i].Joins[u].AliasB;
+                        from += " ON " + tables[i].Joins[u].AliasA + "." + tables[i].Joins[u].ColumnA;
+                        from += " = " + tables[i].Joins[u].AliasB + ".";
+                        if (tables[i].Joins[u].ColumnB != null)    //if name has been provided for both columns
                         {
-                            from += tables[i].InnerJoins[u].ColumnB;
+                            from += tables[i].Joins[u].ColumnB;
                         }
                         else    //most of the time, name is the same --> use the ColumnA so ColumnB can be left blank
                         {
-                            from += tables[i].InnerJoins[u].ColumnA;
+                            from += tables[i].Joins[u].ColumnA;
                         }
                         from += ")";
                     }
                 }
                 if (i < tables.Count - 1)
                 {
-                    from += ", ";
-                }
-                else
-                {
-                    from += " ";
+                    from += ",";
                 }
             }
+			from += " ";
             return from;
         }
         public string Where(List<SqlFilter> filters, string clear = null)
@@ -323,8 +325,11 @@ namespace MODS.Tools
 			{
 				for (int i = 0; i < rdr.FieldCount; i++)
 				{
-					//add all data to a list
-					data.Add(rdr.GetValue(i).ToString());
+					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()))
+					{
+						//add all data to a list
+						data.Add(rdr.GetValue(i).ToString());
+					}
 				}
 			}
 
@@ -447,11 +452,18 @@ namespace MODS.Tools
                     {
                         if (columns[i].Value == null || columns[i].Value == "")
                         {
-                            cmd.Parameters.AddWithValue("@" + columns[i].ParameterName, DBNull.Value);
-                        }
+							cmd.Parameters.AddWithValue("@" + columns[i].ParameterName, DBNull.Value);
+						}
                         else
                         {
-                            cmd.Parameters.AddWithValue("@" + columns[i].ParameterName, columns[i].Value);
+							if (columns[i].ByteArray)	//convert to byte array to store in db
+							{
+								cmd.Parameters.AddWithValue("@" + columns[i].ParameterName, Encoding.ASCII.GetBytes(columns[i].Value));
+							}
+							else
+							{
+								cmd.Parameters.AddWithValue("@" + columns[i].ParameterName, columns[i].Value);
+							}
                         }
                     }
                     else
@@ -462,7 +474,14 @@ namespace MODS.Tools
                         }
                         else
                         {
-                            cmd.Parameters.AddWithValue("@" + columns[i].Name, columns[i].Value);
+							if (columns[i].ByteArray)
+							{
+								cmd.Parameters.AddWithValue("@" + columns[i].Name, Encoding.ASCII.GetBytes(columns[i].Value));
+							}
+							else
+							{
+								cmd.Parameters.AddWithValue("@" + columns[i].Name, columns[i].Value);
+							}
                         }
                     }
                 }
@@ -494,7 +513,14 @@ namespace MODS.Tools
 						}
 						else
 						{
-							cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, filters[i].Value);
+							if (filters[i].ByteArray)
+							{
+								cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, Encoding.ASCII.GetBytes(filters[i].Value));
+							}
+							else
+							{
+								cmd.Parameters.AddWithValue("@" + filters[i].ParameterName, filters[i].Value);
+							}
 						}
 					}
 					else
@@ -505,7 +531,14 @@ namespace MODS.Tools
 						}
 						else
 						{
-							cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
+							if (filters[i].ByteArray)
+							{
+								cmd.Parameters.AddWithValue("@" + filters[i].Type, Encoding.ASCII.GetBytes(filters[i].Value));
+							}
+							else
+							{
+								cmd.Parameters.AddWithValue("@" + filters[i].Type, filters[i].Value);
+							}
 						}
 					}
 				}
@@ -523,6 +556,7 @@ namespace MODS.Tools
         public bool Parameterized = false;      //if being used in INSERT INTO ... SELECT --> then selecting a value from a parameter
         public string ParameterName = null;     //if parameter name is different from column name (e.g. in a loop), otherwise same as column
         public string Value = null;             //value for parameter --> need to be used for INSERT and UPDATE queries
+		public bool ByteArray = false;		//if value is byte array --> converts parameter to byte[]
         public string Join = null;              //if selecting from joined table e.g. SELECT Join.Name FROM table INNER JOIN etc.
         public string JoinName = null;          //if name of column in joined table is different to main table, otherwise same
         //columns can only be one of the three of joined, parameterized, or variablized
@@ -530,23 +564,25 @@ namespace MODS.Tools
     public class SqlTable
     {
         public string Name;
-        public string Alias = null;                 //alias for joins e.g. ...FROM Name AS Alias INNER JOIN etc.
-        public List<SqlInnerJoin> InnerJoins = null;   //list of inner joins related to this table
+        public string Alias = null;					//alias for joins e.g. ...FROM Name AS Alias INNER JOIN etc.
+        public List<SqlJoin> Joins = null;		//list of inner joins related to this table
     }
-    public class SqlInnerJoin
+    public class SqlJoin
     {
+		public string Type;				//type of join e.g. INNER, LEFT etc.
         public string Table;            //table to join
         public string AliasA;           //name given to target table --> not necessarily main table which (can be a join on a join)
         public string AliasB;           //name given to joined table
         public string ColumnA;          //column to join on main table
         public string ColumnB = null;   //column to join on joined table --> null because column name is usually the same for both tables --> use A
-                                        //e.g. INNER JOIN dbo.Table AS AliasB ON AliasA.ColumnA = AliasB.ColumnB
+                                        //e.g. Type JOIN dbo.Table AS AliasB ON AliasA.ColumnA = AliasB.ColumnB
     }
     public class SqlFilter
     {
         public string Type;
         public string ParameterName = null; //if parameter has a different name to column (e.g in a loop) --> otherwise same as column
         public string Value = null;         //parameter value
+		public bool ByteArray = false;	//if parameter value is byte array (e.g storing pdf)
         public string Variable = null;      //read value from sql variable e.g. WHERE type = @sql_variable --> doesn't add parameter
         public bool Or = false;             //replace AND with OR
         public string Join = null;          //for if table is from a joined table (optional)

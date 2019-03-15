@@ -28,9 +28,9 @@ namespace MODS.Pages.LoginLogout
 			};
 			List<SqlTable> tables = new List<SqlTable>
 			{
-				new SqlTable { Name = "employees", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+				new SqlTable { Name = "employees", Alias = "a", Joins = new List<SqlJoin>
 				{
-					new SqlInnerJoin { Table = "employeeAccessLevel", AliasA = "a", AliasB = "b", ColumnA = "accessLevelId" }
+					new SqlJoin { Type = "INNER", Table = "employeeAccessLevel", AliasA = "a", AliasB = "b", ColumnA = "accessLevelId" }
 				}}
 			};
 			string userName = LoginData.UserName;

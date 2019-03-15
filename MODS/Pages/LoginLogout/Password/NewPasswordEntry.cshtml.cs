@@ -26,9 +26,9 @@ namespace MODS.Pages.LoginLogout.Password
 			};
 			List<SqlTable> tables = new List<SqlTable>
 			{
-				new SqlTable { Name = "employeePasswordResets", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+				new SqlTable { Name = "employeePasswordResets", Alias = "a", Joins = new List<SqlJoin>
 				{
-					new SqlInnerJoin { Table = "employees", AliasA = "a", AliasB = "b", ColumnA = "employeeId" }
+					new SqlJoin { Type = "INNER", Table = "employees", AliasA = "a", AliasB = "b", ColumnA = "employeeId" }
 				}}
 			};
 			List<SqlFilter> filters = new List<SqlFilter>

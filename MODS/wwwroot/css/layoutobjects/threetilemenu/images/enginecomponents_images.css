@@ -4,13 +4,12 @@
 }
 
 .threetilemenu_image_centre01 {
-	background-image: url("/images/cam.png");
-	background-size: cover;
-	filter: blur(0.5px);
+	background-image: url("/images/cam2.png");
 }
 
 .threetilemenu_image_right01 {
-	background-image: url("/images/engineproductionline.png");
+	background-image: url("/images/headporting.png");
+	filter: blur(0.5px);
 }
 
 .threetilemenu_image_left02 {
@@ -18,8 +17,7 @@
 }
 
 .threetilemenu_image_centre02 {
-	background-image: url("/images/oil.png");
-	background-size: cover;
+	background-image: url("/images/oil2.png");
 	filter: blur(0.5px);
 }
 

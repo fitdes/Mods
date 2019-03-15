@@ -48,10 +48,10 @@ namespace MODS.Pages.Services.EngineComponents
 			};
 			List<SqlTable> checkTables = new List<SqlTable>
 			{
-				new SqlTable { Name = "turbType", Alias = "a", InnerJoins = new List<SqlInnerJoin>
+				new SqlTable { Name = "turbType", Alias = "a", Joins = new List<SqlJoin>
 				{
-					new SqlInnerJoin { Table = "manufacturer", AliasA = "a", AliasB = "b", ColumnA = "manufacturerId" },
-					new SqlInnerJoin { Table = "boostingType", AliasA = "a", AliasB = "c", ColumnA = "boostingTypeId" }
+					new SqlJoin { Type = "INNER", Table = "manufacturer", AliasA = "a", AliasB = "b", ColumnA = "manufacturerId" },
+					new SqlJoin { Type = "INNER", Table = "boostingType", AliasA = "a", AliasB = "c", ColumnA = "boostingTypeId" }
 				}}
 			};
 			List<SqlFilter> checkFilters = new List<SqlFilter>
