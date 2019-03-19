@@ -36,7 +36,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
 
         //load data from sql db
-        public (int boostNo, int camNo) LoadData()
+        public (int boostNo, int camNo, int headNo, int injNo, int pistonNo) LoadData()
         {
             //clear session variables first to avoid previous values being loaded into form
             ClearSession cs = new ClearSession();
@@ -48,7 +48,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             if (formType == "new")	//exit if form is new --> no data to load
             {
-                return (0, 1);	//no turbo, 1 cam etc.
+                return (0, 1, 1, 2, 1);	//no turbo, 1 cam, 1 head --> empty form inputs
             }
             //otherwise load data from sql db
 
@@ -196,7 +196,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			};
 			List<SqlSort> camSort = new List<SqlSort>
 			{
-				new SqlSort { Type = "camConfigAdded", Order = "DESC" }
+				new SqlSort { Type = "camConfigUpdated", Order = "DESC" }
 			};
 			List<string> camSessionVariables = new List<string>();
 			z = 'a';	//alias (instantiated above)
@@ -227,38 +227,72 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Where(commonFilters) +
 				sql.Order(camSort);
 
+			//##### head query #####
+			List<SqlColumn> headColumns = new List<SqlColumn>();
+			List<SqlTable> headTables = new List<SqlTable>
+			{
+				new SqlTable { Name = "headConfig", Alias = "a", Joins = new List<SqlJoin>() }
+			};
+			List<SqlSort> headSort = new List<SqlSort>
+			{
+				new SqlSort { Type = "headConfigUpdated", Order = "DESC" }
+			};
+			List<string> headSessionVariables = new List<string>();
+			z = 'a';
+			for (int i = 1; i <= 4; i++)
+			{
+				string zz = z.ToString() + z.ToString();
+				string zzz = z.ToString() + z.ToString() + z.ToString();
+				headColumns.AddRange(new List<SqlColumn>
+				{
+					new SqlColumn { Name = "headSn", Join = zz },
+					new SqlColumn { Name = "headLoc" + i }
+				});
+				headTables[0].Joins.AddRange(new List<SqlJoin>
+				{
+					new SqlJoin { Type = "LEFT", Table = "head", AliasA = "a", AliasB = zz, ColumnA = "headId" + i, ColumnB = "headId" },
+				});
+				z++;
+				headSessionVariables.AddRange(new List<string>
+				{
+					"headSn" + i, "headLoc" + i
+				});
+			}
+			string headQuery = sql.Select(headColumns, "TOP 1") +
+				sql.From(headTables) +
+				sql.Where(commonFilters) +
+				sql.Order(headSort);
+
 			//now instantiate connection to sql db and execute the queries
 			using (SqlConnection engineConfigLoadDataCon = new SqlConnection())
             {
                 //configure connection to db
                 sql.Connect(engineConfigLoadDataCon);
-
                 //query engine table --> execute query and store data in session
 				List<string> engList = sql.ExecuteList(engineConfigLoadDataCon, engQuery, engColumns, commonFilters, commonSessionArea, 
-					engSessionVariables, true);	//make session area and session variables parameters null if not storing in session
-
+					engSessionVariables);	//make session area and session variables parameters null if not storing in session
 				//oil
 				List<string> oilList = sql.ExecuteList(engineConfigLoadDataCon, oilQuery, oilColumns, commonFilters, commonSessionArea, 
-					oilSessionVariables, true);
-
+					oilSessionVariables);
 				//coolant
 				List<string> cltList = sql.ExecuteList(engineConfigLoadDataCon, cltQuery, cltColumns, commonFilters, commonSessionArea, 
-					cltSessionVariables, true);
-
+					cltSessionVariables);
 				//add lists together to form single engine data list
 				engList.AddRange(oilList);
 				engList.AddRange(cltList);
-
 				//turbo query
 				List<string> turbList = sql.ExecuteList(engineConfigLoadDataCon, turbQuery, turbColumns, commonFilters, commonSessionArea, 
 					turbSessionVariables);
-
+				//cam
 				List<string> camList = sql.ExecuteList(engineConfigLoadDataCon, camQuery, camColumns, commonFilters, commonSessionArea,
 					camSessionVariables);
+				//head
+				List<string> headList = sql.ExecuteList(engineConfigLoadDataCon, headQuery, headColumns, commonFilters, commonSessionArea,
+					headSessionVariables);
 
 				//get number of boost units
 				int boostNo = 0;
-				for (int i = 3; i <= turbList.Count; i += 4)
+				for (int i = 3; i <= turbList.Count; i += 4)	//iterate through list, starting from index 4, in steps of 4
 				{
 					if (i == 3)
 					{
@@ -284,12 +318,23 @@ namespace MODS.Pages.Services.EngineConfiguration
 					}
 				}
 
+				//get number of heads
+				int headNo = 0;
+				for (int i = 1; i <= headList.Count; i += 2)
+				{
+					if (headList[i] != null)
+					{
+						headNo++;
+					}
+				}
+
 				//store variables in session
                 HttpContext.Session.SetObject("engineConfig_engList", engList);
                 HttpContext.Session.SetObject("engineConfig_turbList", turbList);
 				HttpContext.Session.SetObject("engineConfig_camList", camList);
+				HttpContext.Session.SetObject("engineConfig_headList", headList);
 
-                return (boostNo, camNo);	//turbDataRowNo = number of boost units
+                return (boostNo, camNo, headNo, 2, 1);
             }
         }
         //save data to sql db
@@ -303,18 +348,21 @@ namespace MODS.Pages.Services.EngineConfiguration
             List<string> engListLoad = new List<string>();
             List<string> turbListLoad = new List<string>();
 			List<string> camListLoad = new List<string>();
+			List<string> headListLoad = new List<string>();
 			if (formType != "new")
 			{
 				engListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_engList");
 				turbListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_turbList");
 				camListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_camList");
+				headListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_headList");
 			}
-
+			//get data from form into lists --> for comparison
 			List<List<object>> objectLists = new List<List<object>>
 			{
 				new List<object>(),
 				new List<object>(),
-				new List<object>()		//add a new list for each part
+				new List<object>(),
+				new List<object>()
 			};
 			objectLists[0].AddRange(new List<object>	//engine, oil, coolant data
 			{
@@ -328,8 +376,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				objectLists[2].Add(Cam_Data[i]);
 			}
+			for (int i = 0; i < Head_Count.Count; i++)	//head data
+			{
+				objectLists[3].Add(Head_Data[i]);
+			}
 			List<List<string>> valueLists = new List<List<string>>
 			{
+				new List<string>(),
 				new List<string>(),
 				new List<string>(),
 				new List<string>()
@@ -353,6 +406,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             bool turbDataChanged = false;
 			bool turbRemoved = false;   //for engine which previously had turbos and has now had them removed
 			bool camDataChanged = false;
+			bool headDataChanged = false;
             engDataChanged = lc.Compare(engListLoad, valueLists[0]);
             turbDataChanged = lc.Compare(turbListLoad, valueLists[1]);
 			if (valueLists[1].Count == 0 && turbListLoad.Count != 0)
@@ -360,6 +414,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				turbRemoved = true;
 			}
 			camDataChanged = lc.Compare(camListLoad, valueLists[2]);
+			headDataChanged = lc.Compare(headListLoad, valueLists[3]);
 
             //create building blocks of sql queries
             SqlQueries sql = new SqlQueries();
@@ -486,8 +541,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             //##### turbo queries #####
             List<SqlColumn> turbColumns = new List<SqlColumn>();
-            if ((formType == "upd" && !engDataChanged && turbDataChanged) ||    //"update" --> updating turbo data only --> new turbConfig for old engId
-				(formType == "edt"))											//"edit" --> editing engine to have turbos where it didn't previously
+            if ((formType == "upd" && !engDataChanged && turbDataChanged) ||    //"update" and updating turbo data only --> new turbConfig for old engId
+				(formType == "edt"))											//"edit" --> editing existing turbConfig
 			{
                 turbColumns.Add(new SqlColumn { Name = "engId", Parameterized = true, Value = engineId.ToString() });    //engId value from url
             }
@@ -590,7 +645,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			List<SqlFilter> camFilters = new List<SqlFilter>();
 			z = 'a';  //reset alias character
 			object camObj = null;
-			for (int i = 1; i <= Cam_Count.Count; i++)  //for as many boost units as specified by user
+			for (int i = 1; i <= Cam_Count.Count; i++)
 			{
 				string zz = z.ToString() + z.ToString();
 				string zzz = z.ToString() + z.ToString() + z.ToString();
@@ -632,6 +687,56 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Where(camFilters) +
 				SqlQueries.End;
 
+			//##### head queries #####
+			List<SqlColumn> headColumns = new List<SqlColumn>();
+			if ((formType == "upd" && !engDataChanged && headDataChanged) || (formType == "edt"))
+			{
+				headColumns.Add(new SqlColumn { Name = "engId", Parameterized = true, Value = engineId.ToString() });
+			}
+			else
+			{
+				headColumns.Add(new SqlColumn { Name = "engId", FromVariable = "engId_new" });
+			}
+			List<SqlTable> headTables = new List<SqlTable>();
+			List<SqlFilter> headFilters = new List<SqlFilter>();
+			z = 'a';
+			object headObj = null;
+			for (int i = 1; i <= Head_Count.Count; i++)
+			{
+				string zz = z.ToString() + z.ToString();
+				headObj = Head_Data[i - 1];
+				headColumns.AddRange(new List<SqlColumn>
+				{
+					new SqlColumn { Name = "headId" + i, JoinName = "headId", Join = z.ToString() },
+					new SqlColumn { Name = "headLoc" + i, Parameterized = true, Value = Head_Data[i - 1].Location }
+				});
+				headTables.AddRange(new List<SqlTable>
+				{
+					new SqlTable { Name = "head", Alias = z.ToString() }
+				});
+				headFilters.AddRange(new List<SqlFilter>
+				{
+					new SqlFilter { Type = "headSn", ParameterName = "headSn" + i, Join = z.ToString(), Value = Head_Data[i - 1].Serial }
+				});
+				z++;
+			}
+			//INSERT
+			string headInsert = sql.Insert(headColumns, "headConfig") +
+				sql.Select(headColumns) +
+				sql.From(headTables) +
+				sql.Where(headFilters) +
+				SqlQueries.End;
+
+			//update lists
+			headColumns.RemoveAll(x => x.Name == "engId");
+			headFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
+
+			//UPDATE
+			string headUpdate = sql.Update(headColumns, "headConfig") +
+				sql.From(headTables) +
+				sql.Where(headFilters) +
+				SqlQueries.End;
+
 			//now build the query
 			string eng = null;
 			string oil = null;
@@ -639,6 +744,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			string turb = null;
 			string turbNull = null; //for updating/editing turbConfig entries to have no turbo data in them
 			string cam = null;
+			string head = null;
 			string query = null;
 
 			switch (formType)
@@ -650,6 +756,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					turb = turbUpdate;
 					turbNull = turbUpdateNull;
 					cam = camUpdate;
+					head = headUpdate;
 					break;
 				default:	//else insert new entries ("new"/"update")
 					eng = engInsert;
@@ -658,6 +765,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					turb = turbInsert;
 					turbNull = turbInsertNull;
 					cam = camInsert;
+					head = headInsert;
 					break;
 			}
 			if (engDataChanged) //if engine data has changed
@@ -684,17 +792,18 @@ namespace MODS.Pages.Services.EngineConfiguration
 			}
 			else
 			{
-				if (valueLists[1].Count != 0 && formType == "upd")
+				if (valueLists[1].Count != 0 && formType == "upd" && engDataChanged)
 				{ 
-					query += turb;	//if turbos do exist but haven't changed from load (turbDataChanged = false)
-									//if "new" --> turbos can't exist on load as form is empty
-									//if "update" --> create a new turbConfig to match new engId containing old data
-									//if "edit" --> engId has not changed so no new turbConfig requierd
+					query += turb;	//if "update" and turbos alraeady existed but haven't changed --> create a new turbConfig to match new engId (if new engId is created as engine data has changed) containing old data
 				}
 			}
-			if (camDataChanged || formType == "upd")
+			if (camDataChanged || (formType == "upd" && engDataChanged))
 			{
 				query += cam;	//create new camConfig either if cam data has changed, or if updating engine (always have cam data --> new config to match engId)
+			}
+			if (headDataChanged || (formType == "upd" && engDataChanged))
+			{
+				query += head;
 			}
 
             //query sql db
@@ -706,12 +815,17 @@ namespace MODS.Pages.Services.EngineConfiguration
 				engColumns.AddRange(turbColumns);
 				engColumns.AddRange(turbNullColumns);
 				engColumns.AddRange(camColumns);
+				engColumns.AddRange(headColumns);
 				engFilters.AddRange(oilFilters);
 				engFilters.AddRange(cltFilters);
 				engFilters.AddRange(turbFilters);
 				engFilters.AddRange(turbNullFilters);
 				engFilters.AddRange(camFilters);
-				sql.ExecuteVoid(engineConfigSaveDataCon, query, engColumns, engFilters);
+				engFilters.AddRange(headFilters);
+				if (query != null)
+				{
+					sql.ExecuteVoid(engineConfigSaveDataCon, query, engColumns, engFilters);
+				}
 				engineConfigSaveDataCon.Dispose();
 			}
         }
@@ -753,7 +867,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					tables.Add(new SqlTable { Name = "oilType" });
                     break;
                 case "coolantType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_cltType");
+                    selectedValue = HttpContext.Session.GetString("engineConfig_coolantType");
 					selector = "DISTINCT";
 					columns.Add(new SqlColumn { Name = "coolantType" });
 					tables.Add(new SqlTable { Name = "coolantType" });
@@ -776,7 +890,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					sorts.Add(new SqlSort { Type = "oilGrade", Order = "ASC" });
 					break;
 				case "cltratio":
-					selectedValue = HttpContext.Session.GetString("engineConfig_cltRatio");
+					selectedValue = HttpContext.Session.GetString("engineConfig_coolantRatio");
 					columns.Add(new SqlColumn { Name = "coolantRatio" });
 					tables.Add(new SqlTable { Name = "coolantType" });
 					filters.Add(new SqlFilter { Type = "coolantType", Value = condition1 });
@@ -825,16 +939,21 @@ namespace MODS.Pages.Services.EngineConfiguration
 					});
 					filters.Add(new SqlFilter { Type = "camType", Join = "b", Value = condition1 });
 					break;
+				case "headSn":
+					selectedValue = HttpContext.Session.GetString("engineConfig_headSn" + componentNo);
+					columns.Add(new SqlColumn { Name = "headSn" });
+					tables.Add(new SqlTable { Name = "head" });
+					sorts.Add(new SqlSort { Type = "headAdded", Order = "DESC" });
+					break;
 				default:
                     return "";
             }
 
 			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns, selector) +
-				sql.From(tables) +
-				sql.Where(filters) +
-				sql.Order(sorts) +
-				SqlQueries.End;
+			string query = sql.Select(columns, selector) + sql.From(tables);
+			if (filters != null) { query += sql.Where(filters); }
+			if (sorts != null) { query += sql.Order(sorts); }
+			query += SqlQueries.End;
 
 			using (SqlConnection dropdownCon = new SqlConnection())
             {
@@ -987,5 +1106,21 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public string Serial { get; set; }
 		[Required(ErrorMessage = "Location Required!")]
 		public string Location { get; set; }
+	}
+	public class InjCount
+	{
+
+	}
+	public class InjData
+	{
+
+	}
+	public class PistonCount
+	{
+
+	}
+	public class PistonData
+	{
+
 	}
 }

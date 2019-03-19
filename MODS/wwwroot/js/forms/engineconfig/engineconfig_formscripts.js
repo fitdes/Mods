@@ -142,7 +142,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 }
 
 //function to make sure all data gets loaded into the right places/form settings are set correctly on page load
-function engineConfigPageLoad(boostNo, camNo, formType) {	//add extra parameters for injectorNo etc.
+function engineConfigPageLoad(boostNo, camNo, headNo, injNo, pistonNo, formType) {	//add extra parameters for injectorNo etc.
 	accordionmenu(0);
 	if (formType == "upd" || formType == "edt") {
 		//turbo data
@@ -191,6 +191,15 @@ function engineConfigPageLoad(boostNo, camNo, formType) {	//add extra parameters
 		} else {
 			componentNo('cam', 1, false);	//can't have zero cams --> set to 1 empty cam
 		}
+		if (headNo > 0) {
+			$("input:radio[name='Head_Count.Count'][value=" + headNo + "]").prop("checked", true);
+			for (var i = 1; i <= headNo; i++) {
+				componentNew("head", headNo, "existing");
+			}
+			componentNo('head', headNo, true);
+		} else {
+			componentNo('head', 1, false);
+		}
 		//other engine data (oil + coolant)
 		conditionalDropDown('engineData', 'oiltype', 'oilman', null, 0)
 		setTimeout(function () {	//use settimeout to give html some time to update --> it's supposed to be instantaneous but of course it doesn't work like that
@@ -205,6 +214,8 @@ function engineConfigPageLoad(boostNo, camNo, formType) {	//add extra parameters
 		componentNo('boost', 0, false);
 		$("input:radio[name='Cam_Count.Count'][value=1]").prop("checked", true);
 		componentNo('cam', 1, false);
+		$("input:radio[name='Head_Count.Count'][value=1]").prop("checked", true);
+		componentNo('head', 1, false);
 	}
 }
 //js function to show and hide elements of boost system section on form
@@ -266,7 +277,7 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("input:radio[name='cam" + i + "_snchoice'][value='existing']").prop("checked", true);
 					componentNew("cam", i, "existing");
 					$(".cam" + i + "_snchoice_radio").prop("disabled", true);
-					$("#cam" + i + "type option[value='#####']").prop("selected", true);	//#####change this#####
+					$("#cam" + i + "type option[value='Intake']").prop("selected", true);
 					$("#cam" + i + "type").prop("disabled", true);
 					$("#cam" + i + "sn").html("");
 					$("#cam" + i + "sn").prop("disabled", true);
@@ -278,6 +289,35 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#cam" + i + "loc").prop("disabled", true);
 					$("#cam" + i + "sn_red").css({ "color": "grey" });
 					$(".cam" + i + "asterisk").css({ "color": "grey" });
+				}
+			}
+			break;
+		case "head":
+			for (var i = 1; i <= 4; i++) {
+				if (i <= componentNo) {
+					$("#head" + i + "heading").css({ "color": "red" });
+					$("#head" + i + "existing_sn_label").css({ "color": "black" });
+					$("#head" + i + "new_sn_label").css({ "color": "black" });
+					$(".head" + i + "_snchoice_radio").prop("disabled", false);
+					$("#head" + i + "sn").prop("disabled", false);
+					$("#head" + i + "loc").prop("disabled", false);
+					$("#head" + i + "sn_red").css({ "color": "red" });
+					$(".head" + i + "asterisk").css({ "color": "red" });
+				} else {
+					$("#head" + i + "heading").css({ "color": "grey" });
+					$("#head" + i + "existing_sn_label").css({ "color": "grey" });
+					$("#head" + i + "new_sn_label").css({ "color": "grey" });
+					$("input:radio[name='head" + i + "_snchoice'][value='existing']").prop("checked", true);
+					componentNew("head", i, "existing");
+					$(".head" + i + "_snchoice_radio").prop("disabled", true);
+					$("#head" + i + "sn option:first").prop("selected", true);
+					$("#head" + i + "sn").prop("disabled", true);
+					if (!load) {
+						$("#head" + i + "loc").val("");
+					}
+					$("#head" + i + "loc").prop("disabled", true);
+					$("#head" + i + "sn_red").css({ "color": "grey" });
+					$(".head" + i + "asterisk").css({ "color": "grey" });
 				}
 			}
 			break;
@@ -349,6 +389,25 @@ function componentNew(formArea, number, type) {	//script to hide/show form eleme
 				$("#cam" + number + "sn_link").prop("hidden", true);
 			}
 			break;
+		case "head":
+			if (type == "new") {
+				$("#head" + number + "sn").prop("disabled", true);
+				$("#head" + number + "sn").prop("hidden", true);
+				$("#head" + number + "loc").val("");
+				$("#head" + number + "loc").prop("disabled", true);
+				$("#head" + number + "loc").prop("hidden", true);
+				$("#head" + number + "loc_label").prop("hidden", true);
+				$("#head" + number + "sn_link").prop("hidden", false);
+			} else if (type == "existing") {
+				$("#head" + number + "sn").prop("disabled", false);
+				$("#head" + number + "sn").prop("hidden", false);
+				$("#head" + number + "loc").prop("disabled", false);
+				$("#head" + number + "loc").prop("hidden", false);
+				$("#head" + number + "loc_label").prop("hidden", false);
+				$("#head" + number + "sn_link").prop("hidden", true);
+				$("#head" + number + "sn option:first").prop("selected", true);
+			}
+			break;
 		default:
 			break;
 	}
@@ -395,5 +454,11 @@ function enableInputs() {
 		$("#cam" + i + "sn").prop("disabled", false);
 		$("#cam" + i + "mop").prop("disabled", false);
 		$("#cam" + i + "loc").prop("disabled", false);
+	}
+
+	//head
+	var headNo = $("input:radio[name='Head_Count.Count']:checked").val();
+	for (var i = 1; i <= headNo; i++) {
+		$("#head" + i + "loc").prop("disabled", false);
 	}
 }
