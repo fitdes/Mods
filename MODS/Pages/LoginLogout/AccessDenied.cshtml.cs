@@ -13,7 +13,7 @@ namespace MODS.Pages.LoginLogout
 			string reason = null;
 			int reasoncode = 0;
 			//check session storage to see if user is logged in
-			bool log = Convert.ToBoolean(HttpContext.Session.GetBoolean("loggedin"));
+			bool log = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginData_loggedIn"));
 			if (!log == true) //if they aren't
 			{
 				reason = "User is Not Logged In!" + "<br>" + "(Connection Timeout - 120 Minutes)";
@@ -28,12 +28,12 @@ namespace MODS.Pages.LoginLogout
 		}
 		public IActionResult OnPost()
 		{
-			HttpContext.Session.SetBoolean("loginredirecttoken", true);
+			HttpContext.Session.SetBoolean("loginRedirectToken", true);
 			return new RedirectToPageResult("/Index");
 		}
 		public IActionResult OnPostReturn()
 		{
-			string url = "/Menus/" + HttpContext.Session.GetString("accesslevel_string") + "_MainMenu";
+			string url = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 			return new RedirectToPageResult(url);
 		}
     }

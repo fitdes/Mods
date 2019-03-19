@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using MODS.Tools;
 
-namespace MODS.Pages.Components.LayoutRedirect
+namespace MODS.Pages.Components.LogoutRedirect
 {
 	public class LogoutRedirectViewComponent : ViewComponent
 	{
@@ -10,7 +10,7 @@ namespace MODS.Pages.Components.LayoutRedirect
 		public IViewComponentResult Invoke()
 		{
 			int[] accessLevels = HttpContext.Session.GetObject<int[]>("loginData_accessLevels");
-			return View("LayoutRedirectDefault", accessLevels);
+			return View("LogoutRedirectDefault", accessLevels);
 		}
 	}
 }

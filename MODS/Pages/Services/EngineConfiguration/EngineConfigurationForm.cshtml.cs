@@ -8,11 +8,10 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
 using MODS.Tools;
-using System.Linq;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
-    public class EngineConfigurationFormModel : PageModel
+	public class EngineConfigurationFormModel : PageModel
     {
         //bind form data to server-side properties --> "FormData" class must be defined for every page
         [BindProperty]
@@ -31,6 +30,10 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public CamCount Cam_Count { get; set; }
 		[BindProperty]
 		public List<CamData> Cam_Data { get; set; } = new List<CamData>();
+		[BindProperty]
+		public HeadCount Head_Count { get; set; }
+		[BindProperty]
+		public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
 
         //load data from sql db
         public (int boostNo, int camNo) LoadData()
@@ -232,15 +235,15 @@ namespace MODS.Pages.Services.EngineConfiguration
 
                 //query engine table --> execute query and store data in session
 				List<string> engList = sql.ExecuteList(engineConfigLoadDataCon, engQuery, engColumns, commonFilters, commonSessionArea, 
-					engSessionVariables);	//make session area and session variables parameters null if not storing in session
+					engSessionVariables, true);	//make session area and session variables parameters null if not storing in session
 
 				//oil
 				List<string> oilList = sql.ExecuteList(engineConfigLoadDataCon, oilQuery, oilColumns, commonFilters, commonSessionArea, 
-					oilSessionVariables);
+					oilSessionVariables, true);
 
 				//coolant
 				List<string> cltList = sql.ExecuteList(engineConfigLoadDataCon, cltQuery, cltColumns, commonFilters, commonSessionArea, 
-					cltSessionVariables);
+					cltSessionVariables, true);
 
 				//add lists together to form single engine data list
 				engList.AddRange(oilList);
@@ -344,57 +347,6 @@ namespace MODS.Pages.Services.EngineConfiguration
 					}
 				}
 			}
-
-            //get entered values --> engine data
-            /*List<string> engListCurrent = new List<string>();
-            List<object> engObject = new List<object>
-            {
-                Engine_Data, Block_Geometry, Oil_Data, Coolant_Data
-            };
-            foreach (object obj in engObject)
-            {
-                foreach (var prop in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-                {
-					if (prop.GetValue(obj) != null)
-					{
-						engListCurrent.Add(Convert.ToString(prop.GetValue(obj)));
-					}
-                }
-            }
-            //turbo data
-            List<string> turbListCurrent = new List<string>();
-			List<object> turbObject = new List<object>();
-			for (int i = 0; i < Turbo_Count.Count; i++)	//if count = 0 (no turbo) --> list empty
-			{
-				turbObject.Add(Turbo_Data[i]);
-			}
-            foreach (object obj in turbObject)
-            {
-                foreach (var prop in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-                {
-                    if (prop.GetValue(obj) != null) //inputs not nullable so if value is null it's because the turbo doesn't exist on the form
-                    {
-                        turbListCurrent.Add(Convert.ToString(prop.GetValue(obj)));
-                    }
-                }
-            }
-			//cam data
-			List<string> camListCurrent = new List<string>();
-			List<object> camObject = new List<object>();
-			for (int i = 0; i < Cam_Count.Count; i++)
-			{
-				camObject.Add(Cam_Data[i]);
-			}
-			foreach(object obj in camObject)
-			{
-				foreach (var prop in obj.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-				{
-					if (prop.GetValue(obj) != null)
-					{
-						camListCurrent.Add(Convert.ToString(prop.GetValue(obj)));
-					}
-				}
-			}*/
             //now pass lists to comparison function and get tokens as output --> use to build query
             ListComparison lc = new ListComparison();
             bool engDataChanged = false;
@@ -451,22 +403,20 @@ namespace MODS.Pages.Services.EngineConfiguration
                 new SqlFilter { Type = "projectCode", Join = "b", Value = projectCode},
                 new SqlFilter { Type = "engineType", Join = "b", Value = engineType },
                 new SqlFilter { Type = "engType", Join = "c", Value = Engine_Data.Type },
-                new SqlFilter { Type = "userName", Join = "d", Value = HttpContext.Session.GetString("username") }
+                new SqlFilter { Type = "userName", Join = "d", Value = HttpContext.Session.GetString("loginData_userName") }
             };
 			//INSERT query
-			string engInsert = SqlQueries.Declare_engId_engineConfig_new +      //declare table + variable to store engId value
-				//"DECLARE @engId_new INT; " +
-				sql.Insert(engColumns, "eng") +                //insert into listed columns in eng table
-				SqlQueries.Output_engId_engineConfig_new +                       //output new engId into variable
-				sql.Select(engColumns) +                       //select columns
-				sql.From(engTables) +                          //from tables
-				sql.Where(engFilters) +                        //where columns = parameters
-				SqlQueries.End +
-				//"SELECT TOP 1 @engId_new = engId FROM eng ORDER BY engUpdated DESC; ";
-                SqlQueries.Select_engId_engineConfig_new;      //select new engId into variable
+			string engInsert = SqlQueries.Declare_engId_engineConfig_new +		//declare table + variable to store engId value
+				sql.Insert(engColumns, "eng") +                                 //insert into listed columns in eng table
+				SqlQueries.Output_engId_engineConfig_new +                      //output new engId into variable
+				sql.Select(engColumns) +                                        //select columns
+				sql.From(engTables) +                                           //from tables
+				sql.Where(engFilters) +                                         //where columns = parameters
+				SqlQueries.End +												//semicolon
+				SqlQueries.Select_engId_engineConfig_new;                       //select new engId into variable
 
-            //make any changes to lists as required by each query here
-            engColumns.Add(new SqlColumn { Name = "engEdited", Parameterized = true, Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") });   //add extra columns for UPDATE query
+			//make any changes to lists as required by each query here
+			engColumns.Add(new SqlColumn { Name = "engEdited", Parameterized = true, Value = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") });   //add extra columns for UPDATE query
             engFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });   //add extra filters for UPDATE query
 
 			//UPDATE query
@@ -478,7 +428,6 @@ namespace MODS.Pages.Services.EngineConfiguration
             List<SqlColumn> oilColumns = new List<SqlColumn>
             {
                 new SqlColumn { Name = "engId", FromVariable = "engId_new" },  //select engId from variable
-                new SqlColumn { Name = "oilQuantity", Parameterized = true, Value = null },    //no field for oil/coolant quantity yet
                 new SqlColumn { Name = "oilTypeId", Join = "a" }
             };
             List<SqlTable> oilTables = new List<SqlTable>
@@ -510,7 +459,6 @@ namespace MODS.Pages.Services.EngineConfiguration
             List<SqlColumn> cltColumns = new List<SqlColumn>
             {
                 new SqlColumn { Name = "engId", FromVariable = "engId_new" },
-                new SqlColumn { Name = "coolantQuantity", Parameterized = true, Value = null },
                 new SqlColumn { Name = "coolantTypeId", Join = "a" }
             };
             List<SqlTable> cltTables = new List<SqlTable>
@@ -550,13 +498,11 @@ namespace MODS.Pages.Services.EngineConfiguration
             List<SqlTable> turbTables = new List<SqlTable>();
             List<SqlFilter> turbFilters = new List<SqlFilter>();
             char z = 'a';  //use a character as alias --> can increment in loop
-            //object boostObj = null;    //for form data objects
 
             for (int i = 1; i <= Turbo_Count.Count; i++)  //for as many boost units as specified by user
             {
                 string zz = z.ToString() + z.ToString();
                 string zzz = z.ToString() + z.ToString() + z.ToString();
-				/*boostObj = Turbo_Data[i - 1];*/
                 turbColumns.AddRange(new List<SqlColumn>
                 {
                     new SqlColumn { Name = "turbId" + i, JoinName = "turbId", Join = z.ToString() },  //different parameter name changes param name set in parameterization function
@@ -716,9 +662,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 			}
 			if (engDataChanged) //if engine data has changed
 			{
-				query += eng + oil; //+ clt;
+				query = eng + oil + clt;
 			}
-			/*if (turbDataChanged)	//if turbo data has changed
+			if (turbDataChanged)	//if turbo data has changed
 			{
 				if (turbRemoved)	//if turbos have been removed
 				{
@@ -749,14 +695,12 @@ namespace MODS.Pages.Services.EngineConfiguration
 			if (camDataChanged || formType == "upd")
 			{
 				query += cam;	//create new camConfig either if cam data has changed, or if updating engine (always have cam data --> new config to match engId)
-			}*/
+			}
 
             //query sql db
             using (SqlConnection engineConfigSaveDataCon = new SqlConnection())
             {
 				sql.Connect(engineConfigSaveDataCon);
-
-				//add all columns and filters together for parameterization
 				engColumns.AddRange(oilColumns);
 				engColumns.AddRange(cltColumns);
 				engColumns.AddRange(turbColumns);
@@ -768,7 +712,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 				engFilters.AddRange(turbNullFilters);
 				engFilters.AddRange(camFilters);
 				sql.ExecuteVoid(engineConfigSaveDataCon, query, engColumns, engFilters);
-            }
+				engineConfigSaveDataCon.Dispose();
+			}
         }
         public string DropDownHTML(string type, int componentNo = 0, string condition1 = null, string condition2 = null)
         {
@@ -950,19 +895,14 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         [Required(ErrorMessage = "Engine Number Required!")]
         public string EngineNo { get; set; }
-
         [Required(ErrorMessage = "Engine Description Required!")]
         public string Description { get; set; }
-
         [Required(ErrorMessage = "Project Code Required!")]
         public string Project { get; set; }
-
         [Required(ErrorMessage = "Location Required!")]
         public string Location { get; set; }
-
         [Required(ErrorMessage = "Engine Type Required!")]
         public string Type { get; set; }
-
         [Required(ErrorMessage = "Cylinder Number Required!")]
         [Range(1, 12, ErrorMessage = "1 \u2264 Cylinder Number \u2264 12")]
         public int CylinderNo { get; set; }
@@ -971,10 +911,8 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         [Required(ErrorMessage = "Oil Manufacturer Required!")]
         public string Manufacturer { get; set; }
-
         [Required(ErrorMessage = "Oil Range Required!")]
         public string Range { get; set; }
-
         [Required(ErrorMessage = "Oil Grade Required!")]
         public string Grade { get; set; }
     }
@@ -982,7 +920,6 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         [Required(ErrorMessage = "Coolant Type Required!")]
         public string Type { get; set; }
-
         [Required(ErrorMessage = "Coolant Grade Required!")]
         public string Ratio { get; set; }
     }
@@ -990,29 +927,22 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         [RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]     //1 d.p. --> calculated automatically, can also be entered by user
         public decimal Capacity { get; set; }
-
         [Required(ErrorMessage = "Bore Required!")]
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]    //values to 2 d.p.
         public decimal Bore { get; set; }
-
         [Required(ErrorMessage = "Stroke Required!")]
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
         public decimal Stroke { get; set; }
-
         [Required(ErrorMessage = "Crank Offset Required!")]
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
         public decimal CrankOffset { get; set; }
-
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
         [Required(ErrorMessage = "Rod Length Required!")]
         public decimal RodLength { get; set; }
-
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
         public decimal? CRNominal { get; set; }
-
         [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
         public decimal? CrankThrow { get; set; }
-
         [RegularExpression(@"^-?\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]  //allows -ve values
         public decimal? PinOffset { get; set; }
     }
@@ -1024,13 +954,10 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
         [Required(ErrorMessage = "Boost Unit Type Required!")]
         public string Type { get; set; }
-
         [Required(ErrorMessage = "Part Number Required!")]	//will only look at either dropdown or text input for value --> one will always be disabled so no conflict
         public string CustomerPartNo { get; set; }
-
         [Required(ErrorMessage = "Serial Number Required!")]
         public string Serial { get; set; }
-
         [Required(ErrorMessage = "Location Required!")]
         public string Location { get; set; }
     }
@@ -1042,14 +969,22 @@ namespace MODS.Pages.Services.EngineConfiguration
 	{
 		[Required(ErrorMessage = "Camshaft Type Required!")]
 		public string Type { get; set; }
-
 		[Required(ErrorMessage = "Serial Number Required!")]
 		public string Serial { get; set; }
-
 		[Required(ErrorMessage = "MOP Required!")]
 		[RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]
 		public decimal MOP { get; set; }
-
+		[Required(ErrorMessage = "Location Required!")]
+		public string Location { get; set; }
+	}
+	public class HeadCount
+	{
+		public int Count { get; set; }
+	}
+	public class HeadData
+	{
+		[Required(ErrorMessage = "Serial Number Required!")]
+		public string Serial { get; set; }
 		[Required(ErrorMessage = "Location Required!")]
 		public string Location { get; set; }
 	}
