@@ -15,9 +15,9 @@ namespace MODS.Tools
 		#endregion
 		#region fixed queries - engineConfig
 		//declare commands --> variables and tables
-		public static readonly string Declare_engId_engineConfig_new = "DECLARE @engId_newtable TABLE(engId INT) DECLARE @engId_new INT ";
+		public static readonly string Declare_engId_engineConfig_new = "DECLARE @engId_newtable TABLE(engId INT); DECLARE @engId_new INT; ";
         public static readonly string Output_engId_engineConfig_new = "OUTPUT INSERTED.engId INTO @engId_newtable ";
-        public static readonly string Select_engId_engineConfig_new = "SELECT @engId_new = engId FROM @engId_newtable ";
+        public static readonly string Select_engId_engineConfig_new = "SELECT @engId_new = engId FROM @engId_newtable; ";
         public static readonly string Declare_turbId_engineConfig_new = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
 		#endregion
 		#region fixed queries - newBoost
@@ -50,6 +50,10 @@ namespace MODS.Tools
                 {
                     select += "@" + columns[i].FromVariable;
                 }
+				else if (columns[i].FromFunction != null)
+				{
+					select += columns[i].FromFunction;
+				}
                 else
                 {
                     //before column name
@@ -306,7 +310,7 @@ namespace MODS.Tools
 			con.Close();
         }
         public List<string> ExecuteList(SqlConnection con, string query, List<SqlColumn> columns, 
-			List<SqlFilter> filters = null, string sessionArea = null, List<string> sessionVariables = null)	//execute query and return string list of values
+			List<SqlFilter> filters = null, string sessionArea = null, List<string> sessionVariables = null, bool keepNulls = false)	//execute query and return string list of values
         {
 			List<string> data = new List<string>();
 
@@ -325,7 +329,7 @@ namespace MODS.Tools
 			{
 				for (int i = 0; i < rdr.FieldCount; i++)
 				{
-					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()))
+					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()) || keepNulls)	//if string is not null, or if keepNulls is true, all strings
 					{
 						//add all data to a list
 						data.Add(rdr.GetValue(i).ToString());
@@ -553,6 +557,7 @@ namespace MODS.Tools
         public string Alias = null;             //nickname e.g. SELECT Name AS 'Alias' etc.
         public string ToVariable = null;        //select value TO a sql variable in SELECT statement e.g SELECT @ToVariable = Name
         public string FromVariable = null;      //select value FROM a variable e.g INSERT INTO (table) (Name) SELECT @FromVariable
+		public string FromFunction = null;		//select value from sql function
         public bool Parameterized = false;      //if being used in INSERT INTO ... SELECT --> then selecting a value from a parameter
         public string ParameterName = null;     //if parameter name is different from column name (e.g. in a loop), otherwise same as column
         public string Value = null;             //value for parameter --> need to be used for INSERT and UPDATE queries

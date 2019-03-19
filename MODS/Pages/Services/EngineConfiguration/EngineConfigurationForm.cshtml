@@ -119,17 +119,57 @@
 							<input class="input" id="capacitycalculated" asp-for="Block_Geometry.Capacity" value="@HttpContext.Session.GetString("engineConfig_capacity")" />
 							<span asp-validation-for="Block_Geometry.Capacity"></span>
 							<div class="accordion_text">
-								Calculated Automatically - Enter Nominal Value if Applicable<br />
-								<span style="color: red">Note:</span> Changing Cylinder No/Bore/Stroke will re-calculate Capacity
+								<span style="color: red">Calculated Automatically - Enter Nominal Value if Applicable</span>
 							</div>
 						</div>
 					</div>
 				</div>
 			</div>
 
+			@*<!-- head -->
+			<div class="accordion_single">
+				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Cylinder Head(s)</button>
+				<div class="accordion_panel">
+					<div class="accordion_datacontainer">
+						<div class="accordion_dc_fullwidth">
+							<div class="accordion_text">Number of Cylinder Heads<span style="color: red">*</span>:</div>
+							@for (int i = 1; i <= 4; i++)
+							{
+								if (i == 3) { continue; }
+								<label><input class="cam_radio" onclick="componentNo('head', @i, false)" asp-for="Head_Count.Count" type="radio" value=@(i) />@i</label>
+							}
+							<span asp-validation-for="Head_Count.Count"></span>
+						</div>
+						<hr />
+						@for (int i = 1; i <= 4; i++)
+						{
+							Model.Head_Data.Add(new HeadData());
+							string side = (i == 1 || i == 3) ? "left" : "right";
+							<div class="accordion_dc_@side">
+								<div class="accordion_heading" id="cam@(i)heading">CYLINDER HEAD @i</div>
+								<hr class="hr_half" />
+								<div class="accordion_text">Serial Number<span style="color: red" class="head@(i)asterisk">*</span>: <span style="color: red" id="head@(i)sn_red"></span></div>
+								<label><input class="head@(i)_snchoice_radio" onclick="componentNew('head', @i, 'existing')" type="radio" name="head@(i)_snchoice" value="existing" checked="checked" disabled="disabled" /><span id="head@(i)existing_sn_label" style="color: grey">Existing</span></label>
+								<label><input class="head@(i)_snchoice_radio" onclick="componentNew('head', @i, 'new')" type="radio" name="head@(i)_snchoice" value="new" disabled="disabled" /><span id="head@(i)new_sn_label" style="color: grey">New</span></label><br />
+								<select class="input" id="head@(i)sn" asp-for="@Model.Head_Data[i - 1].Serial" disabled="disabled"></select>
+								<span asp-validation-for="@Model.Head_Data[i - 1].Serial"></span>
+								<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="head@(i)sn_text" href="/Services/EngineComponents/NewHead" target="_blank" hidden="hidden">Create New Cylinder Head</a></div>
+								<div class="accordion_text" id="head@(i)loc_label">Location<span style="color: red" class="head@(i)asterisk">*</span>:</div>
+								<input class="input" id="head@(i)loc" asp-for="@Model.Head_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_headLoc" + i)" />
+								<span asp-validation-for="@Model.Head_Data[i - 1].Location"></span>
+							</div>
+							if (i == 2 || i == 4)
+							{
+								<hr />
+							}
+						}
+					</div>
+				</div>
+			</div>*@
+
 			<!-- cams -->
 			<div class="accordion_single">
-				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Camshaft</button>
+				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Camshaft(s)</button>
 				<div class="accordion_panel">
 					<div class="accordion_datacontainer">
 						<div class="accordion_dc_fullwidth">
@@ -160,7 +200,7 @@
 								<label><input class="cam@(i)_snchoice_radio" onclick="componentNew('cam', @i, 'new')" type="radio" name="cam@(i)_snchoice" value="new" disabled="disabled" /><span id="cam@(i)new_sn_label" style="color: grey">New</span></label><br />
 								<select class="input" id="cam@(i)sn" asp-for="@Model.Cam_Data[i - 1].Serial" disabled="disabled"></select>
 								<span asp-validation-for="@Model.Cam_Data[i - 1].Serial"></span>
-								<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="cam@(i)sn_text" href="/Services/EngineComponents/NewCam" target="_blank" hidden="hidden">Create New Camshaft</a></div>
+								<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="cam@(i)sn_link" href="/Services/EngineComponents/NewCam" target="_blank" hidden="hidden">Create New Camshaft</a></div>
 								<div class="accordion_text" id="cam@(i)mop_label">Maximum Opening Point (MOP) (&#xB0)<span style="color: red" class="cam@(i)asterisk">*</span>:</div>
 								<input class="input" id="cam@(i)mop" asp-for="@Model.Cam_Data[i - 1].MOP" value="@HttpContext.Session.GetString("engineConfig_camMop" + i)" />
 								<span asp-validation-for="@Model.Cam_Data[i - 1].MOP"></span>
@@ -177,29 +217,18 @@
 				</div>
 			</div>
 
-			@*<!-- injectors -->
-			<div class="accordion_single">
-				<button class="accordion_button" type="button" onclick="accordionmenu(2)">Injectors</button>
-				<div class="accordion_panel">
-					<div class="accordion_datacontainer">
-						<!-- inputs - inj serial no and angle go here -->
-						<!-- if new inj - link to new inj form (like new boost) -->
-					</div>
-				</div>
-			</div>
-
-			<!-- head -->
-			<div class="accordion_single">
-				<button class="accordion_button" type="button" onclick="accordionmenu(4)">Head</button>
-				<div class="accordion_panel">
-					<div class="accordion_datacontainer">
-					</div>
-				</div>
-			</div>
-
 			<!-- pistons -->
+			@*<div class="accordion_single">
+				<button class="accordion_button" type="button" onclick="accordionmenu(4)">Pistons</button>
+				<div class="accordion_panel">
+					<div class="accordion_datacontainer">
+					</div>
+				</div>
+			</div>
+
+			<!-- injectors -->
 			<div class="accordion_single">
-				<button class="accordion_button" type="button" onclick="accordionmenu(5)">Pistons</button>
+				<button class="accordion_button" type="button" onclick="accordionmenu(5)">Injectors</button>
 				<div class="accordion_panel">
 					<div class="accordion_datacontainer">
 					</div>
