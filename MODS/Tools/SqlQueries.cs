@@ -310,7 +310,7 @@ namespace MODS.Tools
 			con.Close();
         }
         public List<string> ExecuteList(SqlConnection con, string query, List<SqlColumn> columns, 
-			List<SqlFilter> filters = null, string sessionArea = null, List<string> sessionVariables = null, bool keepNulls = false)	//execute query and return string list of values
+			List<SqlFilter> filters = null, string sessionArea = null, List<string> sessionVariables = null)	//execute query and return string list of values
         {
 			List<string> data = new List<string>();
 
@@ -325,31 +325,26 @@ namespace MODS.Tools
 
 			//read data using data reader object
 			SqlDataReader rdr = cmd.ExecuteReader();
+			//instantiate httpcontext accessor to store data in session
+			HttpContextAccessor access = new HttpContextAccessor();
 			while (rdr.Read())
 			{
 				for (int i = 0; i < rdr.FieldCount; i++)
 				{
-					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()) || keepNulls)	//if string is not null, or if keepNulls is true, all strings
+					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()))	//if string is not null, or if keepNulls is true, all strings
 					{
 						//add all data to a list
 						data.Add(rdr.GetValue(i).ToString());
 					}
+					if (sessionArea != null)	//store data in session if required
+					{
+						access.HttpContext.Session.SetString(sessionArea + "_" + sessionVariables[i], rdr.GetValue(i).ToString()); //store all data irrespective of null to pass to form
+					}
 				}
 			}
-
 			//close reader and connection
 			rdr.Close();
 			con.Close();
-
-			//store data in session if required
-			if (sessionArea != null)
-			{
-				HttpContextAccessor access = new HttpContextAccessor();
-				for (int i = 0; i < data.Count; i++)
-				{
-					access.HttpContext.Session.SetString(sessionArea + "_" + sessionVariables[i], data[i]);
-				}
-			}
 
 			//return data list and column/row values
             return data;
