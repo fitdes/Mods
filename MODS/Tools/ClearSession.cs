@@ -56,8 +56,8 @@ namespace MODS.Tools
                     access.HttpContext.Session.Remove("engineConfig_oilManufacturer");
                     access.HttpContext.Session.Remove("engineConfig_oilType");
                     access.HttpContext.Session.Remove("engineConfig_oilGrade");
-                    access.HttpContext.Session.Remove("engineConfig_cltType");
-                    access.HttpContext.Session.Remove("engineConfig_cltRatio");
+                    access.HttpContext.Session.Remove("engineConfig_coolantType");
+                    access.HttpContext.Session.Remove("engineConfig_coolantRatio");
                     for (int i = 1; i <= 4; i++)
                     {
                         access.HttpContext.Session.Remove("engineConfig_boostType" + i);

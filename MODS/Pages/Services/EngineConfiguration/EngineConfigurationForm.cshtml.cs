@@ -96,8 +96,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 				"rodLength", "compressionRatio", "crankThrow", "pinOffset"
 			};
 			//building query
-			string engQuery = sql.Select(engColumns) +    //SELECT these columns
-                sql.From(engTables) +                      //FROM this table (joined to other tables as required)
+			string engQuery = sql.Select(engColumns) +      //SELECT these columns
+                sql.From(engTables) +                       //FROM this table (joined to other tables as required)
                 sql.Where(commonFilters, null);             //WHERE these filters
 
             //##### oil query #####
@@ -737,6 +737,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Where(headFilters) +
 				SqlQueries.End;
 
+            //##### injector queries #####
+            //##### piston queries #####
+
 			//now build the query
 			string eng = null;
 			string oil = null;
@@ -1000,8 +1003,6 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostBack()
 		{
-            //reset form type on going back to menu
-            HttpContext.Session.SetBoolean("engineConfig_formtype", false);
             //clear session variables
             ClearSession cs = new ClearSession();
             cs.Form("engineConfig");

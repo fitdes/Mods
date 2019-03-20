@@ -44,4 +44,5 @@ transition: background-color 0.2s ease-in;
 	width: 33.33%;
 	height: 250px;
 	opacity: 0.7;
+	overflow: hidden;
 }

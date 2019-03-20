@@ -1,0 +1,33 @@
+﻿@page
+@model MODS.Pages.Services.EngineComponents.NewInjectorModel
+@{
+	//form allowing users to enter new fuel injector data
+
+	ViewData["Title"] = "New Fuel Injector Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+</head>
+
+<body>
+	<div class="newcomponent_heading">Create New Fuel Injector</div>
+	<hr style="width: 30%; margin-left: 35%" />
+	<div class="newcomponent_container">
+		<form method="post" autocomplete="off">
+			<!--form inputs here-->
+			<button type="submit" asp-page-handler="Submit">Submit</button>
+		</form>
+	</div>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>

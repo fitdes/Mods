@@ -1,9 +1,33 @@
 ﻿@page
 @model MODS.Pages.Services.EngineComponents.NewHeadModel
 @{
-    ViewData["Title"] = "NewHead";
-    Layout = "~/Pages/Shared/_Layout.cshtml";
+	//form allowing users to enter new head data
+
+	ViewData["Title"] = "New Cylinder Head Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 }
 
-<h1>NewHead</h1>
+<head>
+	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+</head>
 
+<body>
+	<div class="newcomponent_heading">Create New Cylinder Head</div>
+	<hr style="width: 30%; margin-left: 35%" />
+	<div class="newcomponent_container">
+		<form method="post" autocomplete="off">
+			<!--form inputs here-->
+			<button type="submit" asp-page-handler="Submit">Submit</button>
+		</form>
+	</div>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>
