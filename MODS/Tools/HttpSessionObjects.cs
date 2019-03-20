@@ -7,6 +7,7 @@ namespace MODS.Tools
 {
     public class HttpSessionObjects
     {
-        public string fuelCert = "FuelData_NewCert";
+        public static readonly string fuelCert = "FuelData_NewCert";
+        public static readonly string pdfBytes = "PdfByteArray";
     }
 }

@@ -7,6 +7,7 @@ using PdfSharp.Pdf;
 using PdfSharp.Pdf.IO;
 using PdfSharp.Pdf.Content;
 using PdfSharp.Pdf.Content.Objects;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace MODS.Tools
 {
@@ -39,10 +40,11 @@ namespace MODS.Tools
     {
         public static PdfDataTags.DataandSourceDoc ImportPdf(string fileName)
         {
-            //example filename - should be driven by form
-            fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
+
+            //example filename - should be driven by form
+            fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //find document
             PdfDocument inputDocument = PdfReader.Open(fileName, PdfDocumentOpenMode.ReadOnly);
             //count pages for loop
@@ -74,7 +76,7 @@ namespace MODS.Tools
                 }
             }
 
-            PdfDataTags.DataandSourceDoc fuelandSource = new PdfDataTags.DataandSourceDoc(tableRow, pdfBytes);
+            PdfDataTags.DataandSourceDoc fuelandSource = new PdfDataTags.DataandSourceDoc(tableRow, pdfBytes, fileName);
 
             //return fuelData;
             return fuelandSource;
