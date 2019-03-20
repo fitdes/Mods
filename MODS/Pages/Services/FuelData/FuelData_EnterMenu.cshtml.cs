@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Caching.Memory;
 using MODS.Tools;
 
 namespace MODS.Pages.Services.FuelData
@@ -11,8 +12,6 @@ namespace MODS.Pages.Services.FuelData
     [BindProperties]
     public class FuelData_EnterMenuModel : PageModel
     {
-        HttpSessionObjects httpObjects = new HttpSessionObjects();
-
         //on pressing "New Fuel Record" button
         public IActionResult OnPostScan()
         {
@@ -20,7 +19,7 @@ namespace MODS.Pages.Services.FuelData
 
             //List<PdfDataTags.FuelData> fuelDatas = new List<PdfDataTags.FuelData>();
 
-            HttpContext.Session.SetObject(httpObjects.fuelCert, FuelCertificateImport.ImportPdf(""));
+            HttpContext.Session.SetObject(HttpSessionObjects.fuelCert, FuelCertificateImport.ImportPdf(""));
 
             return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
         }

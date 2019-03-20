@@ -4,6 +4,7 @@ using MODS.Tools;
 using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc;
+using System.IO;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -21,7 +22,7 @@ namespace MODS.Pages.Services.FuelData
 
 			if (Supplier == "Concawe")
 			{
-				PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (httpObjects.fuelCert);
+				PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (HttpSessionObjects.fuelCert);
 				for (int i = 1; i < fuel_certificate.TableRow.Count; i++)
 				{
 					int j = i - 1;
@@ -29,7 +30,7 @@ namespace MODS.Pages.Services.FuelData
 					//set name attribute as name (as string) of object to bind to
 					fuel_certificate.TableRow[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
 				}
-				html = htmlBuilder.BuildTable(fuel_certificate.TableRow, 7);
+				html = htmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
 			}
 			return html;
 		}
@@ -49,6 +50,19 @@ namespace MODS.Pages.Services.FuelData
 				}
 			}
 		}
+
+		public string PdfFromBytes()
+		{
+			//https://viethoblog.wordpress.com/2016/08/30/loaddisplay-pdf-from-base64-string-bonus-ie-workaround/
+
+			//get byte array out of session storage here
+			PdfDataTags.DataandSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc>(HttpSessionObjects.fuelCert);
+			byte[] pdfBytes = dataandSourceDoc.SourceFileBytes;
+
+			string s = System.Convert.ToBase64String(pdfBytes, 0, pdfBytes.Length);
+			return s;
+		}
+
 	}
 	public class FuelTableData
 	{

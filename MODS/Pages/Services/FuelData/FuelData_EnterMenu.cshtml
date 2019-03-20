@@ -14,7 +14,6 @@
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
-    Layout = null;
 
 }
 
@@ -43,9 +42,9 @@
             </form>
         </div>
         <div class="entermenu_test">
-            <div class="entermenu_test">Test PDF Import:</div>
+            <div class="entermenu_test">  </div>
             <form method="post">
-                <button class="entermenu_testbutton" type="submit" asp-page-handler="ShowPdf">Create</button>
+              @*  <button class="entermenu_testbutton" type="submit" asp-page-handler="ShowPdf">Create</button>*@
             </form>
         </div>
     </div>

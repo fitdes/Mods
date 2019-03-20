@@ -15,9 +15,9 @@
     background-color: white;
     box-sizing: border-box;
 }
-.viewmenu_tablecontainer {
-    max-height: 1000px !important;
-    min-height: 1000px !important;
+.viewmenu_fuel {
+    max-height: 1050px !important;
+    min-height: 1050px !important;
 }
 table {
     border: 2px solid rgb(30, 42, 99);
@@ -83,6 +83,7 @@ div.noscroll {
     /*overflow:visible;*/
 }
 /* ensure header rows don't scroll with rest of table */
+
 thead tr {
     flex: 1 auto;
     display: block;
@@ -95,7 +96,8 @@ tbody {
 }
 
 #fueldata tbody {
-    max-height: 1000px;
+    min-height: 900px;
+    max-height: 900px;
 }
 
 thead, tbody {
