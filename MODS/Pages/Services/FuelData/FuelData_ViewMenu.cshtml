@@ -2,6 +2,8 @@
 @model MODS.Pages.Services.FuelData.FuelData_ViewMenuModel
 @using MODS.Tools;
 @using System.Web;
+@using Microsoft.AspNetCore.Http;
+
 @{
     //page for viewing imported fuel data
     ViewData["Title"] = "Fuel Data Viewer";
@@ -9,29 +11,24 @@
 
     HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_ViewMenu");
 
-    PdfDataTags.DataandSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc>(HttpSessionObjects.fuelCert);
+    PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
 
     byte[] pdfArray = dataandSourceDoc.SourceFileBytes;
 
     string base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
 
-    string fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
+    string fileName = dataandSourceDoc.Document.FileName;
 
     //System.IO.File.WriteAllBytes("content/fuelPdf.pdf", pdfArray);
 
+    string Supplier =  "Concawe"; //dataandSourceDoc.Document.S //
 
-    string Supplier = "Concawe";
-    //string pdfLocation = "file://ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
-
-    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.ScanPdf(Supplier));
+    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf(Supplier));
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
-    string name = Request.Headers["User-Agent"].ToString();
-
-        int s = 1;
-
+    string browserName = Request.Headers["User-Agent"].ToString();
 }
 
 <!DOCTYPE html>
@@ -47,9 +44,9 @@
 <body>
     <div class="viewmenu_tablecontainer" style="width: 100%; margin: 0px auto; position: relative; min-height: 1100px; max-height: 1100px">
         <div class="viewmenu_fuel">
-            @if (!(name.Contains("Chrome") || name.Contains("Safari") || name.Contains("Firefox")))
+            @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
             {
-            <p>Please click "Show all content" if prompted at bottom of page.</p>
+                <p>Please click "Show all content" if prompted at bottom of page.</p>
             }
 
             <div id="left" style="position:relative">
@@ -65,11 +62,11 @@
 
                 @*trial code*@
                 @*<object data="data:application/pdf;base64,@pdfArray"
-            width="900" height="600" type="application/pdf"></object>*@
+                    width="900" height="600" type="application/pdf"></object>*@
 
                 @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
 
-                @if (name.Contains("Chrome") || name.Contains("Safari") || name.Contains("Firefox"))
+                @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
                 {
                     <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
                 }
