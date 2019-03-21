@@ -1,16 +1,16 @@
 ﻿@page
 @model MODS.Pages.Services.EngineComponents.NewCamModel
 @{
-	//form allowing users to enter new cam data
+    //form allowing users to enter new cam data
 
-	ViewData["Title"] = "New Camshaft Form";
+    ViewData["Title"] = "New Camshaft Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+    HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
 
-	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+    int[] accessLevels = { 1, 2, 3, 4, 5 };
+    HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
     //global strings
     string text_ChosenFile = GlobalNames.text_ChosenFile;
@@ -18,14 +18,14 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
-	<script src="~/js/forms/pdfButton.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+    <script src="~/js/forms/pdfButton.js" type="text/javascript"></script>
 </head>
 
 <body onload="pdfButton(document, window, 0)">
-	<div class="newcomponent_heading">Create New Camshaft</div>
-	<hr style="width: 30%; margin-left: 35%" />
-	<div class="newcomponent_container">
+    <div class="newcomponent_heading">Create New Camshaft</div>
+    <hr style="width: 30%; margin-left: 35%" />
+    <div class="newcomponent_container">
         <form method="post" enctype="multipart/form-data" autocomplete="off">
             <div class="newcomponent_text">Camshaft Type<span style="color: red">*</span>:</div>
             <select class="input" asp-for="Cam_Data.Type">
@@ -58,9 +58,9 @@
             <div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div>
             <button type="submit" asp-page-handler="Submit">Submit</button>
         </form>
-	</div>
+    </div>
 
-	@section scripts {
-		@await Html.PartialAsync("_ValidationScriptsPartial")
-	}
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
 </body>

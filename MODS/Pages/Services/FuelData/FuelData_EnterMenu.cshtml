@@ -46,13 +46,12 @@
                         <label for="Pdf_Data_Document" style="line-height: 50px; display: flex; padding-left: 5px; overflow: hidden"><img src="~/images/logos-icons_png/cloudupload.png" style="min-width: 50px; max-width: 50px; height: 50px" /><span style="padding-left: 5px">Choose a File</span></label>
                         <span asp-validation-for="Pdf_Data.Document" style="position: absolute; left: 64.9%; top: 283px"></span> @* manually position error message *@
                     </div>
-                    <div class="inputFileIntroDiv" hidden="hidden">
+                    <div class="inputFileIntroDiv" hidden="hidden" style="margin-left: 35%">
                         @text_ChosenFile
                     </div>
                     <div class="inputFileDiv" hidden="hidden">
 
                     </div>
-
                     <hr style="width: 30%; margin-left: 35%" />
                     <div class="newcomponent_text"><span style="color: red">*</span>@text_RequiredFieldNotice</div>
                     <button class="entermenu_createbutton" type="submit" asp-page-handler="Submit">Submit</button>
@@ -61,4 +60,7 @@
         </div>
     </div>
 </body>
+@section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
 </html>
