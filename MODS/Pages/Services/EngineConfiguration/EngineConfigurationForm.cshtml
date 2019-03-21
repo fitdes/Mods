@@ -55,7 +55,7 @@
 							<input class="input" asp-for="Engine_Data.Description" value="@HttpContext.Session.GetString("engineConfig_description")" />
 							<span asp-validation-for="Engine_Data.Description"></span>
 							<div class="accordion_text">Number of Cylinders<span style="color: red">*</span>:</div>
-							<input class="input" id="cylinders" asp-for="Engine_Data.CylinderNo" value="@HttpContext.Session.GetString("engineConfig_cylinders")" type="number" onchange="capacityCalculated()" />
+							<input class="input" id="cylinders" asp-for="Engine_Data.CylinderNo" value="@HttpContext.Session.GetString("engineConfig_cylinders")" type="number" onchange="capacityCalculated(); componentNo('inj', 0, false);" /><!--also do pistons here-->
 							<span asp-validation-for="Engine_Data.CylinderNo"></span>
 							<div class="accordion_text">Engine Type<span style="color: red">*</span>:</div>
 							<select class="input" asp-for="Engine_Data.Type">@Html.Raw(Model.DropDownHTML("engineType"))</select>
@@ -226,11 +226,48 @@
 				</div>
 			</div>
 
-			<!-- injectors --><!--location, --><!--select number based on number of cylinders, same with pistons-->
+			<!-- injectors -->
 			<div class="accordion_single">
 				<button class="accordion_button" type="button" onclick="accordionmenu(5)">Fuel Injectors</button>
-				<div class="accordion_panel">
+				<div class="accordion_panel" id="inj_panel">
 					<div class="accordion_datacontainer">
+						<div class="accordion_dc_fullwidth">Number of Fuel Injectors selected automatically based on cylinder number (above), and number of injectors per cylinder (below).</div>
+						<hr />
+						<div class="accordion_dc_fullwidth" id="inj_message" style="color: red" hidden="hidden">Enter cylinder number first!</div>
+						<div class="accordion_dc_fullwidth" id="inj_selection">
+							<div class="accordion_text">Fuel Injection Type<span style="color: red">*</span>:</div>
+							<select class="input" id="inj_type" asp-for="Inj_ConfigData.Type" onchange="componentNo('inj', 0, false)">
+								<option value="PFI">Port Fuel Injection (PFI)</option>
+								<option value="GDI">Gasoline Direct Injection (GDI)</option>
+							</select>
+							<span asp-validation-for="Inj_ConfigData.Type"></span>
+							<div class="accordion_text">Number of Injectors Per Cylinder<span style="color: red">*</span>:</div>
+							@for (int i = 1; i <= 2; i++)
+							{
+								<label><input class="inj_radio" onclick="componentNo('inj', 0, false)" asp-for="Inj_ConfigData.PerCylinder" type="radio" value=@(i) />@i</label>
+							}
+							<span asp-validation-for="Inj_ConfigData.PerCylinder"></span>
+							<hr />
+							@for (int i = 1; i <= 24; i++)
+							{
+								Model.Inj_Data.Add(new InjData());
+								string side = ((i % 2) != 0) ? "left" : "right";
+								<div class="accordion_dc_@side" id="inj@(i)container">
+									<div class="accordion_heading" id="inj@(i)heading">FUEL INJECTOR @i</div>
+									<hr class="hr_half" />
+									<div class="accordion_text">Serial Number<span style="color: red" class="inj@(i)asterisk">*</span>: <span style="color: red" id="inj@(i)sn_red">(Select Fuel Injector Type First)</span></div>
+									<label><input class="inj@(i)_snchoice_radio" onclick="componentNew('inj', @i, 'existing')" type="radio" name="inj@(i)_snchoice" value="existing" checked="checked" disabled="disabled" /><span id="inj@(i)existing_sn_label" style="color: grey">Existing</span></label>
+									<label><input class="inj@(i)_snchoice_radio" onclick="componentNew('inj', @i, 'new')" type="radio" name="inj@(i)_snchoice" value="new" disabled="disabled" /><span id="inj@(i)new_sn_label" style="color: grey">New</span></label><br />
+									<select class="input" id="inj@(i)sn" asp-for="@Model.Inj_Data[i - 1].Serial" disabled="disabled"></select>
+									<span asp-validation-for="@Model.Inj_Data[i - 1].Serial"></span>
+									<div class="engineconfig_form_linkcontainer"><a class="engineconfig_form_link" id="inj@(i)sn_link" href="/Services/EngineComponents/NewInjector" target="_blank" hidden="hidden">Create New Fuel Injector</a></div>
+									<div class="accordion_text" id="inj@(i)loc_label">Location<span style="color: red" class="inj@(i)asterisk">*</span>:</div>
+									<input class="input" id="inj@(i)loc" asp-for="@Model.Inj_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_injLoc" + i)" />
+									<span asp-validation-for="@Model.Inj_Data[i - 1].Location"></span>
+									<hr class="hr_half" />
+								</div>
+							}
+						</div>
 					</div>
 				</div>
 			</div>
