@@ -6,7 +6,7 @@
     //// "\\ukmptnhc0101\Non Project Data\Fuel Sample Data"
 
     //menu for entering and viewing fuel data
-    ViewData["Title"] = "Fuel Sample Data Entry Menu";
+    ViewData["Title"] = "Fuel Sample Data Entry";
     ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
     HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_EnterMenu");
@@ -14,38 +14,44 @@
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
-
+    //global strings
+    string aspForButtonProfile = GlobalNames.aspModel_FuelPdfSupplier; // "Pdf_Data.Supplier";
+    string requiredField = GlobalNames.text_RequiredFieldNotice;
+    string aspForButtonLabel = GlobalNames.aspModel_FuelPdfSupplierLabel;
 }
 
 <!DOCTYPE html>
 
 <html>
 <head>
-    <link rel="stylesheet" href="~/css/forms/entermenu.css" />
-    <link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
-    <!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
-    <script src="~/js/forms/enter_viewmenu/entermenu.js" type="text/javascript"></script>
-    <script src="~/js/forms/enter_viewmenu/tables.js" type="text/javascript"></script>
-
-    <!-- stylesheets for accordion menus -->
-    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
-    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/filtersort.css" />
-    <script src="~/js/accordionmenu.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+    <script src="~/js/forms/pdfButton.js" type="text/javascript"></script>
 </head>
 
 <body>
     <div class="entermenu_container">
         <div class="entermenu_create">
-            <div class="entermenu_text">Create New Fuel Sample:</div>
-            <form method="post">
-                <button class="entermenu_createbutton" type="submit" asp-page-handler="Scan">Create</button>
-            </form>
-        </div>
-        <div class="entermenu_test">
-            <div class="entermenu_test">  </div>
-            <form method="post">
-              @*  <button class="entermenu_testbutton" type="submit" asp-page-handler="ShowPdf">Create</button>*@
-            </form>
+            <div class="newcomponent_heading">Import Fuel Sample</div>
+            <hr style="width: 30%; margin-left: 35%" />
+            <div class="newcomponent_container">
+                <form method="post" enctype="multipart/form-data" autocomplete="off">
+                    <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
+                    <select class="input" asp-for="Pdf_Data.Supplier">
+                        <option value="Concawe">Concawe</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <div class="newcomponent_text">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
+                    <div>
+                        <input class="inputFile" type="file" accept=".pdf" asp-for="Pdf_Data.Document" />
+                        <label for="Pdf_Data_Document" style="line-height: 50px; display: flex; padding-left: 5px; overflow: hidden"><img src="~/images/logos-icons_png/cloudupload.png" style="width: 50px; height: 50px" /><span style="padding-left: 5px">Choose a File</span></label>
+                        <span asp-validation-for="Pdf_Data.Document" style="position: absolute; left: 64.9%; top: 283px"></span> @* manually position error message *@
+                    </div>
+
+                    <hr style="width: 30%; margin-left: 35%" />
+                    <div class="newcomponent_text"><span style="color: red">*</span>@requiredField</div>
+                    <button class="entermenu_createbutton" type="submit" asp-page-handler="Submit">Submit</button>
+                </form>
+            </div>
         </div>
     </div>
 </body>

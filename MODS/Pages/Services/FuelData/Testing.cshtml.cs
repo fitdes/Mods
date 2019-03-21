@@ -11,7 +11,7 @@ namespace MODS.Pages.Services.FuelData
 {
     public class TestingModel : PageModel
     {
-        HttpSessionObjects httpObjects = new HttpSessionObjects();
+        GlobalNames httpObjects = new GlobalNames();
 
         public string PreviewPdf()
         {
