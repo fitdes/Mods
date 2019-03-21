@@ -2,6 +2,8 @@
 @model MODS.Pages.Services.FuelData.FuelData_ViewMenuModel
 @using MODS.Tools;
 @using System.Web;
+@using Microsoft.AspNetCore.Http;
+
 @{
     //page for viewing imported fuel data
     ViewData["Title"] = "Fuel Data Viewer";
@@ -9,19 +11,19 @@
 
     HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_ViewMenu");
 
-    PdfDataTags.DataandSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+    PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
 
     byte[] pdfArray = dataandSourceDoc.SourceFileBytes;
 
     string base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
 
-    string fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
+    string fileName = dataandSourceDoc.Document.FileName;
 
     //System.IO.File.WriteAllBytes("content/fuelPdf.pdf", pdfArray);
 
-    string Supplier = "Concawe";
+    string Supplier =  "Concawe"; //dataandSourceDoc.Document.S //
 
-    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.ScanPdf(Supplier));
+    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf(Supplier));
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);

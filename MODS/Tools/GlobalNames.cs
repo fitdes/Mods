@@ -13,9 +13,11 @@ namespace MODS.Tools
 
         //asp model expressions
         public static readonly string aspModel_FuelPdfSupplier = "Pdf_Data.Supplier";
-        public static readonly string aspModel_FuelPdfSupplierLabel = "Pdf_Data_Supplier";
+        public static readonly string aspModel_FuelPdf = "Pdf_Data.Document";
+        public static readonly string aspModel_FuelPdfLabel = "Pdf_Data_Document";
 
         //on screen text
         public static readonly string text_RequiredFieldNotice = " Denotes Required Field";
+        public static readonly string text_ChosenFile = "Chosen file:";
     }
 }

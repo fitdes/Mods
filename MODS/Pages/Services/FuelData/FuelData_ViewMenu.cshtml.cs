@@ -11,9 +11,7 @@ namespace MODS.Pages.Services.FuelData
 
 	public class FuelData_ViewMenuModel : PageModel
 	{
-		GlobalNames httpObjects = new GlobalNames();
-
-		public string ScanPdf(string Supplier)
+		public string UploadPdf(string Supplier)
 		{
 			string html = string.Empty;
 
@@ -22,7 +20,7 @@ namespace MODS.Pages.Services.FuelData
 
 			if (Supplier == "Concawe")
 			{
-				PdfDataTags.DataandSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc> (GlobalNames.httpSessObj_FuelCert);
+				PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc> (GlobalNames.httpSessObj_FuelCert);
 				for (int i = 1; i < fuel_certificate.TableRow.Count; i++)
 				{
 					int j = i - 1;
@@ -56,7 +54,7 @@ namespace MODS.Pages.Services.FuelData
 			//https://viethoblog.wordpress.com/2016/08/30/loaddisplay-pdf-from-base64-string-bonus-ie-workaround/
 
 			//get byte array out of session storage here
-			PdfDataTags.DataandSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataandSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+			PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
 			byte[] pdfBytes = dataandSourceDoc.SourceFileBytes;
 
 			string s = System.Convert.ToBase64String(pdfBytes, 0, pdfBytes.Length);

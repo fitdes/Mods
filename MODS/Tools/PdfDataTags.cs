@@ -1,6 +1,8 @@
-﻿using MODS.Tools;
+﻿using Microsoft.AspNetCore.Http;
+using MODS.Tools;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -65,17 +67,23 @@ namespace MODS.Tools
             }
         }
 
-        public class DataandSourceDoc
+        public class DataAndSourceDoc
         {
             //holds fuel datas and source pdf as byte array
             public List<TableRow> TableRow { get; set; }
             public byte[] SourceFileBytes { get; set; }
-            public string FileName { get; set; }
-            public DataandSourceDoc(List<TableRow> tableRow, byte[] sourceFileBytes, string fileName)
+
+            [Required(ErrorMessage = "Fuel data required")]
+            public IFormFile Document { get; set; }
+            [Required(ErrorMessage = "Please pick supplier")]
+            public string Supplier { get; set; }
+            public DataAndSourceDoc(List<TableRow> tableRow, byte[] sourceFileBytes, 
+                IFormFile document, string supplier)
             {
                 TableRow = tableRow;
                 SourceFileBytes = sourceFileBytes;
-                FileName = fileName;
+                Document = document;
+                Supplier = supplier;
             }
         }
 
