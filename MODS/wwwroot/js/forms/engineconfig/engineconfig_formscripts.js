@@ -599,7 +599,6 @@ function componentNew(formArea, number, type) {	//script to hide/show form eleme
 				$("#inj" + number + "loc").prop("hidden", false);
 				$("#inj" + number + "loc_label").prop("hidden", false);
 				$("#inj" + number + "sn_link").prop("hidden", true);
-				$("#inj" + number + "sn option:first").prop("selected", true);
 			}
 			break;
 		case "pist":
@@ -618,7 +617,6 @@ function componentNew(formArea, number, type) {	//script to hide/show form eleme
 				$("#pist" + number + "loc").prop("hidden", false);
 				$("#pist" + number + "loc_label").prop("hidden", false);
 				$("#pist" + number + "sn_link").prop("hidden", true);
-				$("#pist" + number + "sn option:first").prop("selected", true);
 			}
 			break;
 		default:
