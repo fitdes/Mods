@@ -34,9 +34,15 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public HeadCount Head_Count { get; set; }
 		[BindProperty]
 		public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
+        [BindProperty]
+        public InjConfigData Inj_ConfigData { get; set; }
+        [BindProperty]
+        public List<InjData> Inj_Data { get; set; } = new List<InjData>();
+        [BindProperty]
+        public List<PistonData> Piston_Data { get; set; } = new List<PistonData>(); //no Piston_Count class required --> always same as cylinder no
 
         //load data from sql db
-        public (int boostNo, int camNo, int headNo, int injNo, int pistonNo) LoadData()
+        public (int boostNo, int camNo, int headNo, int injNo, int pistNo) LoadData()
         {
             //clear session variables first to avoid previous values being loaded into form
             ClearSession cs = new ClearSession();
@@ -48,7 +54,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 
             if (formType == "new")	//exit if form is new --> no data to load
             {
-                return (0, 1, 1, 2, 1);	//no turbo, 1 cam, 1 head --> empty form inputs
+                return (0, 0, 0, 0, 0);
             }
             //otherwise load data from sql db
 
@@ -242,7 +248,6 @@ namespace MODS.Pages.Services.EngineConfiguration
 			for (int i = 1; i <= 4; i++)
 			{
 				string zz = z.ToString() + z.ToString();
-				string zzz = z.ToString() + z.ToString() + z.ToString();
 				headColumns.AddRange(new List<SqlColumn>
 				{
 					new SqlColumn { Name = "headSn", Join = zz },
@@ -263,8 +268,78 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Where(commonFilters) +
 				sql.Order(headSort);
 
-			//now instantiate connection to sql db and execute the queries
-			using (SqlConnection engineConfigLoadDataCon = new SqlConnection())
+            //##### injector query #####
+            List<SqlColumn> injColumns = new List<SqlColumn>();
+            List<SqlTable> injTables = new List<SqlTable>
+            {
+                new SqlTable { Name = "injConfig", Alias = "a", Joins = new List<SqlJoin>() }
+            };
+            List<SqlSort> injSort = new List<SqlSort>
+            {
+                new SqlSort { Type = "injConfigUpdated", Order = "DESC" }
+            };
+            List<string> injSessionVariables = new List<string>();
+            z = 'a';
+            for (int i = 1; i <= 24; i++)
+            {
+                string zz = z.ToString() + z.ToString();
+                injColumns.AddRange(new List<SqlColumn>
+                {
+                    new SqlColumn { Name = "injSn", Join = zz },
+                    new SqlColumn { Name = "injLoc" + i }
+                });
+                injTables[0].Joins.AddRange(new List<SqlJoin>
+                {
+                    new SqlJoin { Type = "LEFT", Table = "inj", AliasA = "a", AliasB = zz, ColumnA = "injId" + i, ColumnB = "injId" },
+                });
+                z++;
+                injSessionVariables.AddRange(new List<string>
+                {
+                    "injSn" + i, "injLoc" + i
+                });
+            }
+            string injQuery = sql.Select(injColumns, "TOP 1") +
+                sql.From(injTables) +
+                sql.Where(commonFilters) +
+                sql.Order(injSort);
+
+            //##### piston query #####
+            List<SqlColumn> pistColumns = new List<SqlColumn>();
+            List<SqlTable> pistTables = new List<SqlTable>
+            {
+                new SqlTable { Name = "pistonConfig", Alias = "a", Joins = new List<SqlJoin>() }
+            };
+            List<SqlSort> pistSort = new List<SqlSort>
+            {
+                new SqlSort { Type = "pistonConfigUpdated", Order = "DESC" }
+            };
+            List<string> pistSessionVariables = new List<string>();
+            z = 'a';
+            for (int i = 1; i <= 12; i++)
+            {
+                string zz = z.ToString() + z.ToString();
+                pistColumns.AddRange(new List<SqlColumn>
+                {
+                    new SqlColumn { Name = "pistonSn", Join = zz },
+                    new SqlColumn { Name = "pistonLoc" + i }
+                });
+                pistTables[0].Joins.AddRange(new List<SqlJoin>
+                {
+                    new SqlJoin { Type = "LEFT", Table = "piston", AliasA = "a", AliasB = zz, ColumnA = "pistonId" + i, ColumnB = "pistonId" },
+                });
+                z++;
+                pistSessionVariables.AddRange(new List<string>
+                {
+                    "pistSn" + i, "pistLoc" + i
+                });
+            }
+            string pistQuery = sql.Select(pistColumns, "TOP 1") +
+                sql.From(pistTables) +
+                sql.Where(commonFilters) +
+                sql.Order(pistSort);
+
+            //now instantiate connection to sql db and execute the queries
+            using (SqlConnection engineConfigLoadDataCon = new SqlConnection())
             {
                 //configure connection to db
                 sql.Connect(engineConfigLoadDataCon);
@@ -289,9 +364,15 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//head
 				List<string> headList = sql.ExecuteList(engineConfigLoadDataCon, headQuery, headColumns, commonFilters, commonSessionArea,
 					headSessionVariables);
+                //injectors
+                List<string> injList = sql.ExecuteList(engineConfigLoadDataCon, injQuery, injColumns, commonFilters, commonSessionArea,
+                    injSessionVariables);
+                //pistons
+                List<string> pistList = sql.ExecuteList(engineConfigLoadDataCon, pistQuery, pistColumns, commonFilters, commonSessionArea,
+                    pistSessionVariables);
 
-				//get number of boost units
-				int boostNo = 0;
+                //get number of boost units
+                int boostNo = 0;
 				for (int i = 3; i <= turbList.Count; i += 4)	//iterate through list, starting from index 4, in steps of 4
 				{
 					if (i == 3)
@@ -328,13 +409,35 @@ namespace MODS.Pages.Services.EngineConfiguration
 					}
 				}
 
-				//store variables in session
+                //get number of injectors
+                int injNo = 0;
+                for (int i = 1; i <= injList.Count; i += 2)
+                {
+                    if (injList[i] != null)
+                    {
+                        injNo++;
+                    }
+                }
+
+                //get number of pistons
+                int pistNo = 0;
+                for (int i = 1; i <= pistList.Count; i += 2)
+                {
+                    if (pistList[i] != null)
+                    {
+                        pistNo++;
+                    }
+                }
+
+                //store variables in session
                 HttpContext.Session.SetObject("engineConfig_engList", engList);
                 HttpContext.Session.SetObject("engineConfig_turbList", turbList);
 				HttpContext.Session.SetObject("engineConfig_camList", camList);
 				HttpContext.Session.SetObject("engineConfig_headList", headList);
+                HttpContext.Session.SetObject("engineConfig_injList", injList);
+                HttpContext.Session.SetObject("engineConfig_pistList", pistList);
 
-                return (boostNo, camNo, headNo, 2, 1);
+                return (boostNo, camNo, headNo, injNo, pistNo);
             }
         }
         //save data to sql db
@@ -349,20 +452,26 @@ namespace MODS.Pages.Services.EngineConfiguration
             List<string> turbListLoad = new List<string>();
 			List<string> camListLoad = new List<string>();
 			List<string> headListLoad = new List<string>();
-			if (formType != "new")
+            List<string> injListLoad = new List<string>();
+            List<string> pistListLoad = new List<string>();
+            if (formType != "new")
 			{
 				engListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_engList");
 				turbListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_turbList");
 				camListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_camList");
 				headListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_headList");
-			}
+                injListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_injList");
+                pistListLoad = HttpContext.Session.GetObject<List<string>>("engineConfig_pistList");
+            }
 			//get data from form into lists --> for comparison
 			List<List<object>> objectLists = new List<List<object>>
 			{
 				new List<object>(),
 				new List<object>(),
 				new List<object>(),
-				new List<object>()
+				new List<object>(),
+                new List<object>(),
+                new List<object>()
 			};
 			objectLists[0].AddRange(new List<object>	//engine, oil, coolant data
 			{
@@ -380,12 +489,24 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				objectLists[3].Add(Head_Data[i]);
 			}
+            int injNo = (Engine_Data.CylinderNo * Inj_ConfigData.PerCylinder);  //injector data
+            for (int i = 0; i < injNo; i++) 
+            {
+                objectLists[4].Add(Inj_Data[i]);
+            }
+            int pistNo = Engine_Data.CylinderNo;
+            for (int i = 0; i < pistNo; i++)
+            {
+                objectLists[5].Add(Piston_Data[i]);
+            }
 			List<List<string>> valueLists = new List<List<string>>
 			{
 				new List<string>(),
 				new List<string>(),
 				new List<string>(),
-				new List<string>()
+				new List<string>(),
+                new List<string>(),
+                new List<string>()
 			};
 			for (int i = 0; i < objectLists.Count; i++)
 			{
@@ -407,6 +528,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 			bool turbRemoved = false;   //for engine which previously had turbos and has now had them removed
 			bool camDataChanged = false;
 			bool headDataChanged = false;
+            bool injDataChanged = false;
+            bool pistDataChanged = false;
+
             engDataChanged = lc.Compare(engListLoad, valueLists[0]);
             turbDataChanged = lc.Compare(turbListLoad, valueLists[1]);
 			if (valueLists[1].Count == 0 && turbListLoad.Count != 0)
@@ -415,6 +539,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 			}
 			camDataChanged = lc.Compare(camListLoad, valueLists[2]);
 			headDataChanged = lc.Compare(headListLoad, valueLists[3]);
+            injDataChanged = lc.Compare(injListLoad, valueLists[4]);
+            pistDataChanged = lc.Compare(pistListLoad, valueLists[5]);
 
             //create building blocks of sql queries
             SqlQueries sql = new SqlQueries();
@@ -738,17 +864,121 @@ namespace MODS.Pages.Services.EngineConfiguration
 				SqlQueries.End;
 
             //##### injector queries #####
-            //##### piston queries #####
+            List<SqlColumn> injColumns = new List<SqlColumn>();
+            if ((formType == "upd" && !engDataChanged && injDataChanged) || (formType == "edt"))
+            {
+                injColumns.Add(new SqlColumn { Name = "engId", Parameterized = true, Value = engineId.ToString() });
+            }
+            else
+            {
+                injColumns.Add(new SqlColumn { Name = "engId", FromVariable = "engId_new" });
+            }
+            List<SqlTable> injTables = new List<SqlTable>();
+            List<SqlFilter> injFilters = new List<SqlFilter>();
+            z = 'a';
+            object injObj = null;
+            for (int i = 1; i <= injNo; i++)
+            {
+                string zz = z.ToString() + z.ToString();
+                injObj = Inj_Data[i - 1];
+                injColumns.AddRange(new List<SqlColumn>
+                {
+                    new SqlColumn { Name = "injId" + i, JoinName = "injId", Join = z.ToString() },
+                    new SqlColumn { Name = "injLoc" + i, Parameterized = true, Value = Inj_Data[i - 1].Location }
+                });
+                injTables.AddRange(new List<SqlTable>
+                {
+                    new SqlTable { Name = "inj", Alias = z.ToString(), Joins = new List<SqlJoin>
+                    {
+                        new SqlJoin { Type = "INNER", Table = "injType", AliasA = z.ToString(), AliasB = zz, ColumnA = "injTypeId" }
+                    }}
+                });
+                injFilters.AddRange(new List<SqlFilter>
+                {
+                    new SqlFilter { Type = "injSn", ParameterName = "injSn" + i, Join = z.ToString(), Value = Inj_Data[i - 1].Serial },
+                    new SqlFilter { Type = "injType", Join = zz, Value = Inj_ConfigData.Type }
+                });
+                z++;
+            }
+            //INSERT
+            string injInsert = sql.Insert(injColumns, "injConfig") +
+                sql.Select(injColumns) +
+                sql.From(injTables) +
+                sql.Where(injFilters) +
+                SqlQueries.End;
 
-			//now build the query
-			string eng = null;
+            //update lists
+            injColumns.RemoveAll(x => x.Name == "engId");
+            injFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
+
+            //UPDATE
+            string injUpdate = sql.Update(injColumns, "injConfig") +
+                sql.From(injTables) +
+                sql.Where(injFilters) +
+                SqlQueries.End;
+
+            //##### piston queries #####
+            List<SqlColumn> pistColumns = new List<SqlColumn>();
+            if ((formType == "upd" && !engDataChanged && pistDataChanged) || (formType == "edt"))
+            {
+                pistColumns.Add(new SqlColumn { Name = "engId", Parameterized = true, Value = engineId.ToString() });
+            }
+            else
+            {
+                pistColumns.Add(new SqlColumn { Name = "engId", FromVariable = "engId_new" });
+            }
+            List<SqlTable> pistTables = new List<SqlTable>();
+            List<SqlFilter> pistFilters = new List<SqlFilter>();
+            z = 'a';
+            object pistObj = null;
+            for (int i = 1; i <= Engine_Data.CylinderNo; i++)
+            {
+                string zz = z.ToString() + z.ToString();
+                pistObj = Piston_Data[i - 1];
+                pistColumns.AddRange(new List<SqlColumn>
+                {
+                    new SqlColumn { Name = "pistonId" + i, JoinName = "pistonId", Join = z.ToString() },
+                    new SqlColumn { Name = "pistonLoc" + i, Parameterized = true, Value = Piston_Data[i - 1].Location }
+                });
+                pistTables.AddRange(new List<SqlTable>
+                {
+                    new SqlTable { Name = "piston", Alias = z.ToString() }
+                });
+                pistFilters.AddRange(new List<SqlFilter>
+                {
+                    new SqlFilter { Type = "pistonSn", ParameterName = "pistonSn" + i, Join = z.ToString(), Value = Piston_Data[i - 1].Serial }
+                });
+                z++;
+            }
+            //INSERT
+            string pistInsert = sql.Insert(pistColumns, "pistonConfig") +
+                sql.Select(pistColumns) +
+                sql.From(pistTables) +
+                sql.Where(pistFilters) +
+                SqlQueries.End;
+
+            //update lists
+            pistColumns.RemoveAll(x => x.Name == "engId");
+            pistFilters.Add(new SqlFilter { Type = "engId", Value = engineId.ToString() });
+
+            //UPDATE
+            string pistUpdate = sql.Update(pistColumns, "pistonConfig") +
+                sql.From(pistTables) +
+                sql.Where(pistFilters) +
+                SqlQueries.End;
+
+            //now build the query
+            string eng = null;
 			string oil = null;
 			string clt = null;
 			string turb = null;
 			string turbNull = null; //for updating/editing turbConfig entries to have no turbo data in them
 			string cam = null;
 			string head = null;
-			string query = null;
+            string inj = null;
+            string pist = null;
+
+            string query = null;
 
 			switch (formType)
 			{
@@ -760,7 +990,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 					turbNull = turbUpdateNull;
 					cam = camUpdate;
 					head = headUpdate;
-					break;
+                    inj = injUpdate;
+                    pist = pistUpdate;
+                    break;
 				default:	//else insert new entries ("new"/"update")
 					eng = engInsert;
 					oil = oilInsert;
@@ -769,7 +1001,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 					turbNull = turbInsertNull;
 					cam = camInsert;
 					head = headInsert;
-					break;
+                    inj = injInsert;
+                    pist = pistInsert;
+                    break;
 			}
 			if (engDataChanged) //if engine data has changed
 			{
@@ -808,24 +1042,39 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				query += head;
 			}
+            if (injDataChanged || (formType == "upd" && engDataChanged))
+            {
+                query += inj;
+            }
+            if (pistDataChanged || (formType == "upd" && engDataChanged))
+            {
+                query += pist;
+            }
 
             //query sql db
             using (SqlConnection engineConfigSaveDataCon = new SqlConnection())
             {
 				sql.Connect(engineConfigSaveDataCon);
+
 				engColumns.AddRange(oilColumns);
 				engColumns.AddRange(cltColumns);
 				engColumns.AddRange(turbColumns);
 				engColumns.AddRange(turbNullColumns);
 				engColumns.AddRange(camColumns);
 				engColumns.AddRange(headColumns);
-				engFilters.AddRange(oilFilters);
+                engColumns.AddRange(injColumns);
+                engColumns.AddRange(pistColumns);
+
+                engFilters.AddRange(oilFilters);
 				engFilters.AddRange(cltFilters);
 				engFilters.AddRange(turbFilters);
 				engFilters.AddRange(turbNullFilters);
 				engFilters.AddRange(camFilters);
 				engFilters.AddRange(headFilters);
-				if (query != null)
+                engFilters.AddRange(injFilters);
+                engFilters.AddRange(pistFilters);
+
+                if (query != null)
 				{
 					sql.ExecuteVoid(engineConfigSaveDataCon, query, engColumns, engFilters);
 				}
@@ -941,13 +1190,35 @@ namespace MODS.Pages.Services.EngineConfiguration
 					}
 					});
 					filters.Add(new SqlFilter { Type = "camType", Join = "b", Value = condition1 });
-					break;
+                    sorts.Add(new SqlSort { Type = "camAdded", Order = "DESC" });
+                    break;
 				case "headSn":
 					selectedValue = HttpContext.Session.GetString("engineConfig_headSn" + componentNo);
 					columns.Add(new SqlColumn { Name = "headSn" });
 					tables.Add(new SqlTable { Name = "head" });
 					sorts.Add(new SqlSort { Type = "headAdded", Order = "DESC" });
 					break;
+                case "injsn":
+                    selectedValue = HttpContext.Session.GetString("engineConfig_injSn" + componentNo);
+                    columns.Add(new SqlColumn { Name = "injSn" });
+                    tables.Add(new SqlTable
+                    {
+                        Name = "inj",
+                        Alias = "a",
+                        Joins = new List<SqlJoin>
+                        {
+                            new SqlJoin { Type = "INNER", Table = "injType", AliasA = "a", AliasB = "b", ColumnA = "injTypeId" }
+                        }
+                    });
+                    filters.Add(new SqlFilter { Type = "injType", Join = "b", Value = condition1 });
+                    sorts.Add(new SqlSort { Type = "injAdded", Order = "DESC" });
+                    break;
+                case "pistSn":
+                    selectedValue = HttpContext.Session.GetString("engineConfig_pistSn" + componentNo);
+                    columns.Add(new SqlColumn { Name = "pistonSn" });
+                    tables.Add(new SqlTable { Name = "piston" });
+                    sorts.Add(new SqlSort { Type = "pistonAdded", Order = "DESC" });
+                    break;
 				default:
                     return "";
             }
@@ -971,7 +1242,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         public JsonResult OnPostConditionalDropDown(string type, string condition1, string condition2 = null, int componentNo = 0, 
 			int maxComponentNo = 0)
         {
-			if (componentNo > maxComponentNo)
+			if (componentNo > maxComponentNo)   //check
 			{
 				return new JsonResult("");
 			}
@@ -1108,20 +1379,23 @@ namespace MODS.Pages.Services.EngineConfiguration
 		[Required(ErrorMessage = "Location Required!")]
 		public string Location { get; set; }
 	}
-	public class InjCount
+	public class InjConfigData
 	{
-
+        public string Type { get; set; }
+        public int PerCylinder { get; set; }
 	}
 	public class InjData
 	{
-
-	}
-	public class PistonCount
-	{
-
-	}
+        [Required(ErrorMessage = "Serial Number Required!")]
+        public string Serial { get; set; }
+        [Required(ErrorMessage = "Location Required!")]
+        public string Location { get; set; }
+    }
 	public class PistonData
 	{
-
-	}
+        [Required(ErrorMessage = "Serial Number Required!")]
+        public string Serial { get; set; }
+        [Required(ErrorMessage = "Location Required!")]
+        public string Location { get; set; }
+    }
 }
