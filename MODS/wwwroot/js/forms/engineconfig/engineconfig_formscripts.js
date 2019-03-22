@@ -182,7 +182,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, component
 }
 
 //function to make sure all data gets loaded into the right places/form settings are set correctly on page load
-function engineConfigPageLoad(boostNo, camNo, headNo, injNo, pistonNo, formType) {	//add extra parameters for injectorNo etc.
+function engineConfigPageLoad(boostNo, camNo, headNo, injNo, pistNo, formType) {	//add extra parameters for injectorNo etc.
 	accordionmenu(0);
 	if (formType == "upd" || formType == "edt") {
 		//turbo data
@@ -253,6 +253,15 @@ function engineConfigPageLoad(boostNo, camNo, headNo, injNo, pistonNo, formType)
 			$("input:radio[name='Inj_ConfigData.PerCylinder'][value=1]").prop("checked", true);
 			componentNo('inj', 0, false);
 		}
+		//pistons
+		if (pistNo > 0) {
+			for (var i = 1; i <= pistNo; i++) {
+				componentNew("pist", pistNo, "existing");
+			}
+			componentNo('pist', 0, true);
+		} else {
+			componentNo('pist', 0, false);
+		}
 		//other engine data (oil + coolant)
 		conditionalDropDown('engineData', 'oiltype', 'oilman', null, 0);
 		setTimeout(function () {	//use settimeout to give html some time to update --> it's supposed to be instantaneous but of course it doesn't work like that
@@ -271,6 +280,7 @@ function engineConfigPageLoad(boostNo, camNo, headNo, injNo, pistonNo, formType)
 		componentNo('head', 1, false);
 		$("input:radio[name='Inj_ConfigData.PerCylinder'][value=1]").prop("checked", true);
 		componentNo('inj', 0, false);
+		componentNo('pist', 0, false);
 	}
 }
 //js function to show and hide elements of boost system section on form
@@ -434,7 +444,57 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 			}
 			//resize accordion container to fit
 			if (document.getElementById("inj_panel").style.maxHeight) {
-				document.getElementById("inj_panel").style.maxHeight = document.getElementById("inj_panel").scrollHeight + 20 + "px";
+				document.getElementById("inj_panel").style.maxHeight = document.getElementById("inj_panel").scrollHeight + "px";
+			}
+			break;
+		case "pist":
+			var cylNo = $("#cylinders").val();
+			if (!cylNo) {
+				$("#pist_message").show();
+				$("#pist_selection").hide();
+				if (document.getElementById("pist_panel").style.maxHeight) {
+					document.getElementById("pist_panel").style.maxHeight = document.getElementById("pist_panel").scrollHeight + 20 + "px";
+				}
+				break;
+			} else {
+				$("#pist_message").hide();
+				$("#pist_selection").show();
+			}
+			for (var i = 1; i <= 12; i++) {
+				if (i <= cylNo) {
+					//show div
+					$("#pist" + i + "container").show();
+					//enable inputs etc.
+					$("#pist" + i + "heading").css({ "color": "red" });
+					$("#pist" + i + "existing_sn_label").css({ "color": "black" });
+					$("#pist" + i + "new_sn_label").css({ "color": "black" });
+					$(".pist" + i + "_snchoice_radio").prop("disabled", false);
+					$("#pist" + i + "sn").prop("disabled", false);
+					$("#pist" + i + "loc").prop("disabled", false);
+					//automatically fill in location (cylinder) if not already entered (changed by user)
+					if (!($("#pist" + i + "loc").val() && $("#pist" + i + "loc").val() != "Cylinder " + i)) {
+						$("#pist" + i + "loc").val("Cylinder " + i);
+					}
+					$("#pist" + i + "sn_red").css({ "color": "red" });
+					$(".pist" + i + "asterisk").css({ "color": "red" });
+				} else {
+					//hide div first
+					$("#pist" + i + "container").hide();
+					$("#pist" + i + "heading").css({ "color": "grey" });
+					$("#pist" + i + "existing_sn_label").css({ "color": "grey" });
+					$("#pist" + i + "new_sn_label").css({ "color": "grey" });
+					$("input:radio[name='pist" + i + "_snchoice'][value='existing']").prop("checked", true);
+					componentNew("pist", i, "existing");
+					$(".pist" + i + "_snchoice_radio").prop("disabled", true);
+					$("#pist" + i + "sn option:first").prop("selected", true);
+					$("#pist" + i + "sn").prop("disabled", true);
+					$("#pist" + i + "loc").prop("disabled", true);
+					$("#pist" + i + "sn_red").css({ "color": "grey" });
+					$(".pist" + i + "asterisk").css({ "color": "grey" });
+				}
+			}
+			if (document.getElementById("pist_panel").style.maxHeight) {
+				document.getElementById("pist_panel").style.maxHeight = document.getElementById("pist_panel").scrollHeight + "px";
 			}
 			break;
 		default:
@@ -542,6 +602,25 @@ function componentNew(formArea, number, type) {	//script to hide/show form eleme
 				$("#inj" + number + "sn option:first").prop("selected", true);
 			}
 			break;
+		case "pist":
+			if (type == "new") {
+				$("#pist" + number + "sn").prop("disabled", true);
+				$("#pist" + number + "sn").prop("hidden", true);
+				$("#pist" + number + "loc").val("");
+				$("#pist" + number + "loc").prop("disabled", true);
+				$("#pist" + number + "loc").prop("hidden", true);
+				$("#pist" + number + "loc_label").prop("hidden", true);
+				$("#pist" + number + "sn_link").prop("hidden", false);
+			} else if (type == "existing") {
+				$("#pist" + number + "sn").prop("disabled", false);
+				$("#pist" + number + "sn").prop("hidden", false);
+				$("#pist" + number + "loc").prop("disabled", false);
+				$("#pist" + number + "loc").prop("hidden", false);
+				$("#pist" + number + "loc_label").prop("hidden", false);
+				$("#pist" + number + "sn_link").prop("hidden", true);
+				$("#pist" + number + "sn option:first").prop("selected", true);
+			}
+			break;
 		default:
 			break;
 	}
@@ -600,5 +679,11 @@ function enableInputs() {
 	var injNo = $("#cylinders").val() * $("input:radio[name='Inj_ConfigData.PerCylinder']:checked").val();
 	for (var i = 1; i <= injNo; i++) {
 		$("#inj" + i + "loc").prop("disabled", false);
+	}
+
+	//pistons
+	var pistNo = $("#cylinders").val();
+	for (var i = 1; i <= pistNo; i++) {
+		$("#pist" + i + "loc").prop("disabled", false);
 	}
 }
