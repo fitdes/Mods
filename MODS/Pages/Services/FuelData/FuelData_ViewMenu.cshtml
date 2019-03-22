@@ -3,6 +3,7 @@
 @using MODS.Tools;
 @using System.Web;
 @using Microsoft.AspNetCore.Http;
+@using MODS.Pages.Services.FuelData;
 
 @{
     //page for viewing imported fuel data
@@ -17,7 +18,7 @@
 
     string base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
 
-    string fileName = dataandSourceDoc.Document.FileName;
+    string fileName = dataandSourceDoc.FileName;
 
     //System.IO.File.WriteAllBytes("content/fuelPdf.pdf", pdfArray);
 
@@ -37,6 +38,7 @@
 
 <head>
     <link rel="stylesheet" href="~/css/forms/viewmenu.css" />
+
     <meta name="viewport" content="width=device-width" />
     <title>FuelData_ViewMenu</title>
 </head>
@@ -46,7 +48,9 @@
         <div class="viewmenu_fuel">
             @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
             {
+            <div class="headFont"> @*</div> style="color: gray">*@
                 <p>Please click "Show all content" if prompted at bottom of page.</p>
+            </div>
             }
 
             <div id="left" style="position:relative">
