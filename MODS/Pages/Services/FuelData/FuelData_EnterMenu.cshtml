@@ -35,16 +35,30 @@
             <hr style="width: 30%; margin-left: 35%" />
             <div class="newcomponent_container">
                 <form method="post" enctype="multipart/form-data" autocomplete="off">
+                    <div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
+                    <select class="input" asp-for="Pdf_Data.FuelType">
+                        <option value="Gasoline">Gasoline</option>
+                        <option value="Diesel">Diesel</option>
+                    </select>
                     <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
-                    <select class="input" asp-for=@aspForButtonProfile>
+                    <select class="input" asp-for="Pdf_Data.Supplier">
                         <option value="Concawe">Concawe</option>
                         <option value="Other">Other</option>
                     </select>
+                    <div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
+                    <select class="input" asp-for="Pdf_Data.RON">
+                        <option value="95">95</option>
+                        <option value="98">98</option>
+                        <option value="100">100</option>
+                        <option value="102">102</option>
+                    </select>
                     <div class="newcomponent_text">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
                     <div>
-                        <input class="inputFile" type="file" accept=".pdf" asp-for="Pdf_Data.Document" />
-                        <label for="Pdf_Data_Document" style="line-height: 50px; display: flex; padding-left: 5px; overflow: hidden"><img src="~/images/logos-icons_png/cloudupload.png" style="min-width: 50px; max-width: 50px; height: 50px" /><span style="padding-left: 5px">Choose a File</span></label>
-                        <span asp-validation-for="Pdf_Data.Document" style="position: absolute; left: 64.9%; top: 283px"></span> @* manually position error message *@
+                        <input class="inputFile" type="file" accept=".pdf" asp-for="ThisFile" />
+                        @*<input class="inputFile" type="file" accept=".pdf" asp-for="Pdf_Data.Document" />*@
+                        <label for="ThisFile" style="line-height: 50px; display: flex; padding-left: 5px; overflow: hidden"><img src="~/images/logos-icons_png/cloudupload.png" style="min-width: 50px; max-width: 50px; height: 50px" /><span style="padding-left: 5px">Choose a File</span></label>
+                        @*<span asp-validation-for="Pdf_Data.Document" style="position: absolute; left: 64.9%; top: 283px"></span>*@
+                        <span asp-validation-for="ThisFile" style="position: absolute; left: 64.9%; top: 283px"></span> @* manually position error message *@
                     </div>
                     <div class="inputFileIntroDiv" hidden="hidden" style="margin-left: 35%">
                         @text_ChosenFile

@@ -9,6 +9,7 @@ using PdfSharp.Pdf.Content;
 using PdfSharp.Pdf.Content.Objects;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.Http;
+using MODS.Pages.Services.FuelData;
 
 namespace MODS.Tools
 {
@@ -39,7 +40,8 @@ namespace MODS.Tools
 
     public static class FuelCertificateImport
     {
-        public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile document)
+        //public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile document)
+        public static PdfDataTags.DataAndSourceDoc ImportPdf(FuelPdfData Pdf_Data)
         {
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
@@ -47,7 +49,7 @@ namespace MODS.Tools
             //example filename - should be driven by form
            // fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //find document
-            PdfDocument inputDocument = PdfReader.Open(document.FileName, PdfDocumentOpenMode.ReadOnly);
+            PdfDocument inputDocument = PdfReader.Open(Pdf_Data.FileName, PdfDocumentOpenMode.ReadOnly);
             //count pages for loop
             int count = inputDocument.PageCount;
             //import pages
@@ -66,7 +68,7 @@ namespace MODS.Tools
             }
 
             //NEW structure to hold fuel and source file
-            byte[] pdfBytes = System.IO.File.ReadAllBytes(document.FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
+            byte[] pdfBytes = System.IO.File.ReadAllBytes(Pdf_Data.FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
             //pulls paginated rows into single structure
             List<TableRow> tableRow = new List<TableRow>();
             for (int i = 0; i < tableData.Count; i++)
@@ -77,7 +79,7 @@ namespace MODS.Tools
                 }
             }
 
-            PdfDataTags.DataAndSourceDoc fuelandSource = new PdfDataTags.DataAndSourceDoc(tableRow, pdfBytes, document, "");
+            PdfDataTags.DataAndSourceDoc fuelandSource = new PdfDataTags.DataAndSourceDoc(tableRow, pdfBytes, Pdf_Data.FileName, Pdf_Data.Supplier);
 
             //return fuelData;
             return fuelandSource;

@@ -127,3 +127,8 @@ tr:hover {
 .pdf_container {
     padding: 30px;
 }
+
+.headFont {
+    color: grey;
+    margin-left: 35%;
+}
