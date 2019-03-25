@@ -190,10 +190,7 @@
 								<div class="accordion_heading" id="cam@(i)heading">CAMSHAFT @i</div>
 								<hr class="hr_half" />
 								<div class="accordion_text">Camshaft Type<span style="color: red" class="cam@(i)asterisk">*</span>:</div>
-								<select class="input" id="cam@(i)type" asp-for="@Model.Cam_Data[i - 1].Type" onclick="conditionalDropDown('cam', 'camsn', 'camtype', null, @i)">
-									<option value="Intake">Intake</option>
-									<option value="Exhaust">Exhaust</option>
-								</select>
+								<select class="input" id="cam@(i)type" asp-for="@Model.Cam_Data[i - 1].Type" onclick="conditionalDropDown('cam', 'camsn', 'camtype', null, @i)">@Html.Raw(Model.DropDownHTML("camType", componentNo: i))</select>
 								<span asp-validation-for="@Model.Cam_Data[i - 1].Type"></span>
 								<div class="accordion_text">Serial Number<span style="color: red" class="cam@(i)asterisk">*</span>: <span style="color: red" id="cam@(i)sn_red">(Select Camshaft Type First)</span></div>
 								<label><input class="cam@(i)_snchoice_radio" onclick="componentNew('cam', @i, 'existing')" type="radio" name="cam@(i)_snchoice" value="existing" checked="checked" disabled="disabled" /><span id="cam@(i)existing_sn_label" style="color: grey">Existing</span></label>
@@ -260,10 +257,7 @@
 						<div class="accordion_dc_fullwidth" id="inj_message" style="color: red" hidden="hidden">Enter cylinder number first!</div>
 						<div class="accordion_dc_fullwidth" id="inj_selection">
 							<div class="accordion_text">Fuel Injection Type<span style="color: red">*</span>:</div>
-							<select class="input" id="inj_type" asp-for="Inj_ConfigData.Type" onchange="componentNo('inj', 0, false)">
-								<option value="PFI">Port Fuel Injection (PFI)</option>
-								<option value="GDI">Gasoline Direct Injection (GDI)</option>
-							</select>
+							<select class="input" id="inj_type" asp-for="Inj_ConfigData.Type" onchange="componentNo('inj', 0, false)">@Html.Raw(Model.DropDownHTML("injType"))</select>
 							<span asp-validation-for="Inj_ConfigData.Type"></span>
 							<div class="accordion_text">Number of Injectors Per Cylinder<span style="color: red">*</span>:</div>
 							@for (int i = 1; i <= 2; i++)

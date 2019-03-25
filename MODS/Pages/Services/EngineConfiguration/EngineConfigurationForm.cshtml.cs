@@ -269,7 +269,10 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Order(headSort);
 
             //##### injector query #####
-            List<SqlColumn> injColumns = new List<SqlColumn>();
+            List<SqlColumn> injColumns = new List<SqlColumn>
+            {
+                new SqlColumn { Name = "injType", Join = "aaa" }    //type of first injector only
+            };
             List<SqlTable> injTables = new List<SqlTable>
             {
                 new SqlTable { Name = "injConfig", Alias = "a", Joins = new List<SqlJoin>() }
@@ -278,7 +281,10 @@ namespace MODS.Pages.Services.EngineConfiguration
             {
                 new SqlSort { Type = "injConfigUpdated", Order = "DESC" }
             };
-            List<string> injSessionVariables = new List<string>();
+            List<string> injSessionVariables = new List<string>
+            {
+                "injType"
+            };
             z = 'a';
             for (int i = 1; i <= 24; i++)
             {
@@ -292,6 +298,10 @@ namespace MODS.Pages.Services.EngineConfiguration
                 {
                     new SqlJoin { Type = "LEFT", Table = "inj", AliasA = "a", AliasB = zz, ColumnA = "injId" + i, ColumnB = "injId" },
                 });
+                if (i == 1) //get injector type of first injector to set dropdown
+                {
+                    injTables[0].Joins.Add(new SqlJoin { Type = "INNER", Table = "injType", AliasA = "aa", AliasB = "aaa", ColumnA = "injTypeId" });
+                }
                 z++;
                 injSessionVariables.AddRange(new List<string>
                 {
@@ -411,6 +421,10 @@ namespace MODS.Pages.Services.EngineConfiguration
 
                 //get number of injectors
                 int injNo = 0;
+                if (injList != null)
+                {
+                    injList.RemoveAt(0); //remove injType from list --> already sent to session by sql execution function, not required in saving data
+                }
                 for (int i = 1; i <= injList.Count; i += 2)
                 {
                     if (injList[i] != null)
@@ -1181,6 +1195,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 						new SqlFilter { Type = "customerPn", Value = condition2 },
 					});
 					break;
+                case "camType":
+                    selectedValue = HttpContext.Session.GetString("engineConfig_camType" + componentNo);
+                    selector = "DISTINCT";
+                    columns.Add(new SqlColumn { Name = "camType" });
+                    tables.Add(new SqlTable { Name = "camType" });
+                    sorts.Add(new SqlSort { Type = "camType", Order = "DESC" });    //intake first
+                    break;
 				case "camsn":
 					selectedValue = HttpContext.Session.GetString("engineConfig_camSn" + componentNo);
 					columns.Add(new SqlColumn { Name = "camSn" });
@@ -1198,6 +1219,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 					tables.Add(new SqlTable { Name = "head" });
 					sorts.Add(new SqlSort { Type = "headAdded", Order = "DESC" });
 					break;
+                case "injType":
+                    selectedValue = HttpContext.Session.GetString("engineConfig_injType");
+                    selector = "DISTINCT";
+                    columns.Add(new SqlColumn { Name = "injType" });
+                    tables.Add(new SqlTable { Name = "injType" });
+                    sorts.Add(new SqlSort { Type = "injType", Order = "DESC" });    //PFI first
+                    break;
                 case "injsn":
                     selectedValue = HttpContext.Session.GetString("engineConfig_injSn" + componentNo);
                     columns.Add(new SqlColumn { Name = "injSn" });
