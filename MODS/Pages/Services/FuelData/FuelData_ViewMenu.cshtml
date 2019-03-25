@@ -39,7 +39,7 @@
 
 <head>
     <link rel="stylesheet" href="~/css/forms/viewmenu.css" />
-
+    <link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
     <meta name="viewport" content="width=device-width" />
     <title>FuelData_ViewMenu</title>
 </head>
@@ -54,11 +54,14 @@
                     <p>Please click "Show all content" if prompted at bottom of page.</p>
                 </div>
             }
-
-            <div id="fuelMetaData">
+            @*section for confirming the fuel type*@
+            <div class="fuel_metadata">
                 <div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
                 <select class="input" asp-for="Pdf_Data.FuelType">
-                    <option value="Gasoline">Gasoline</option>
+                    <option value="95 RON">95 RON</option>
+                    <option value="98 RON">98 RON</option>
+                    <option value="100 RON">100 RON</option>
+                    <option value="102 RON">102 RON</option>
                     <option value="Diesel">Diesel</option>
                 </select>
                 <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
@@ -66,48 +69,50 @@
                     <option value="Concawe">Concawe</option>
                     <option value="Other">Other</option>
                 </select>
-                <div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
-                <select class="input" asp-for="Pdf_Data.RON">
-                    <option value="95">95</option>
-                    <option value="98">98</option>
-                    <option value="100">100</option>
-                    <option value="102">102</option>
-                </select>
+                @*<div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
+            <select class="input" asp-for="Pdf_Data.RON">
+                <option value="95">95</option>
+                <option value="98">98</option>
+                <option value="100">100</option>
+                <option value="102">102</option>
+            </select>*@
             </div>
-            <div id="left" style="position:relative">
-                @*; max-width:413px">*@
-                @*width: 40%">*@
+            <hr style="width: 30%; margin-left: 35%" />
+            <div id="main_content">
+                <div id="left" style="position:relative">
+                    @*; max-width:413px">*@
+                    @*width: 40%">*@
 
-                <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="width:30%; float: left; overflow: visible">
-                    @table
-                </table>
-            </div>
+                    <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="width:30%; float: left; overflow: visible">
+                        @table
+                    </table>
+                </div>
 
-            <div id="right" style="position:relative">
+                <div id="right" style="position:relative">
 
-                @*trial code*@
-                @*<object data="data:application/pdf;base64,@pdfArray"
-                    width="900" height="600" type="application/pdf"></object>*@
+                    @*trial code*@
+                    @*<object data="data:application/pdf;base64,@pdfArray"
+                width="900" height="600" type="application/pdf"></object>*@
 
-                @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
+                    @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
 
-                @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
-                {
-                    <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
-                }
-                else
-                {
-                    <embed src="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
-                }
+                    @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
+                    {
+                        <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
+                    }
+                    else
+                    {
+                        <embed src="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
+                    }
 
-                @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
+                    @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
 
-                @*trial code*@
+                    @*trial code*@
 
-                @*below code works*@
-                @*<embed src="~/images/testpdf.pdf#toolbar=0" style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
+                    @*below code works*@
+                    @*<embed src="~/images/testpdf.pdf#toolbar=0" style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
 
-
+                </div>
             </div>
         </div>
     </div>
