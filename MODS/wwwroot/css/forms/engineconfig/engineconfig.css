@@ -25,6 +25,7 @@ hr {
 	border: 0;
 	margin-top: 10px;
 	margin-bottom: 10px;
+	text-align: left;
 }
 hr .hr_half {
 	text-align: left;

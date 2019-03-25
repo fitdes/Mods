@@ -33,10 +33,23 @@ namespace MODS.Tools
 		public static readonly string Select_camId_newCam_new = "SELECT @camTypeId_new = camTypeId FROM @camTypeId_table;";
 		public static readonly string Declare_camId_newCam_existing = "DECLARE @camTypeId_existing INT;";
 		public static readonly string Select_camId_newCam_existing = "SELECT @camTypeId_existing = camTypeId ";
-		#endregion
+        #endregion
+        #region fixed queries - newHead
+        public static readonly string Declare_headId_newHead = "DECLARE @headId_table TABLE(headId INT); DECLARE @headId_new INT;";
+        public static readonly string Output_headId_newHead = "OUTPUT INSERTED.headId INTO @headId_table ";
+        public static readonly string Select_headId_newHead = "SELECT @headId_new = headId FROM @headId_table;";
+        #endregion
+        #region fixed queries - newInjector
+        #endregion
+        #region fixed queries - newPiston
+        #endregion
+        #region fixed queries - newOil
+        #endregion
+        #region fixed queries - newCoolant 
+        #endregion
 
-		//##### query building functions #####
-		public string Select(List<SqlColumn> columns, string selector = null)
+        //##### query building functions #####
+        public string Select(List<SqlColumn> columns, string selector = null)
         {
             //build select string
             string select = "SELECT ";
@@ -301,7 +314,7 @@ namespace MODS.Tools
         }
 
         //##### query execution functions #####
-        public void ExecuteVoid(SqlConnection con, string query, List<SqlColumn> columns, List<SqlFilter> filters)
+        public void ExecuteVoid(SqlConnection con, string query, List<SqlColumn> columns, List<SqlFilter> filters = null)
         {
 			SqlCommand cmd = new SqlCommand(query, con);
 			Parameterize(cmd, columns, filters);
