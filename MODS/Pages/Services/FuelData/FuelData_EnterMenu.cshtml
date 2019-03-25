@@ -35,23 +35,6 @@
             <hr style="width: 30%; margin-left: 35%" />
             <div class="newcomponent_container">
                 <form method="post" enctype="multipart/form-data" autocomplete="off">
-                    <div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
-                    <select class="input" asp-for="Pdf_Data.FuelType">
-                        <option value="Gasoline">Gasoline</option>
-                        <option value="Diesel">Diesel</option>
-                    </select>
-                    <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
-                    <select class="input" asp-for="Pdf_Data.Supplier">
-                        <option value="Concawe">Concawe</option>
-                        <option value="Other">Other</option>
-                    </select>
-                    <div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
-                    <select class="input" asp-for="Pdf_Data.RON">
-                        <option value="95">95</option>
-                        <option value="98">98</option>
-                        <option value="100">100</option>
-                        <option value="102">102</option>
-                    </select>
                     <div class="newcomponent_text">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
                     <div>
                         <input class="inputFile" type="file" accept=".pdf" asp-for="ThisFile" />

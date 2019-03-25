@@ -22,9 +22,10 @@
 
     //System.IO.File.WriteAllBytes("content/fuelPdf.pdf", pdfArray);
 
-    string Supplier =  "Concawe"; //dataandSourceDoc.Document.S //
+    string Supplier = "Concawe"; //dataandSourceDoc.Document.S //
 
-    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf(Supplier));
+    Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf());
+    //Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf(Supplier));
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
@@ -48,11 +49,31 @@
         <div class="viewmenu_fuel">
             @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
             {
-            <div class="headFont"> @*</div> style="color: gray">*@
-                <p>Please click "Show all content" if prompted at bottom of page.</p>
-            </div>
+                <div class="headFont">
+                    @*</div> style="color: gray">*@
+                    <p>Please click "Show all content" if prompted at bottom of page.</p>
+                </div>
             }
 
+            <div id="fuelMetaData">
+                <div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
+                <select class="input" asp-for="Pdf_Data.FuelType">
+                    <option value="Gasoline">Gasoline</option>
+                    <option value="Diesel">Diesel</option>
+                </select>
+                <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
+                <select class="input" asp-for="Pdf_Data.Supplier">
+                    <option value="Concawe">Concawe</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
+                <select class="input" asp-for="Pdf_Data.RON">
+                    <option value="95">95</option>
+                    <option value="98">98</option>
+                    <option value="100">100</option>
+                    <option value="102">102</option>
+                </select>
+            </div>
             <div id="left" style="position:relative">
                 @*; max-width:413px">*@
                 @*width: 40%">*@

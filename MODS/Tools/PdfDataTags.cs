@@ -75,13 +75,17 @@ namespace MODS.Tools
             public byte[] SourceFileBytes { get; set; }
             public string FileName { get; set; }
             public string Supplier { get; set; }
+            public string FuelType { get; set; }
+            public int RON { get; set; }
             public DataAndSourceDoc(List<TableRow> tableRow, byte[] sourceFileBytes,
-                string fileName, string supplier)
+                string fileName, string supplier = "", string fuelType = "", int ron = 0)
             {
                 TableRow = tableRow;
                 SourceFileBytes = sourceFileBytes;
                 FileName = fileName;
                 Supplier = supplier;
+                FuelType = fuelType;
+                RON = ron;
             }
         }
 
