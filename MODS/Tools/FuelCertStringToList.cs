@@ -29,6 +29,7 @@ namespace MODS.Tools
             {
                 line = s.Substring(startIndex, endIndex - startIndex);
                 //check existence of method, min and max
+
                 if (!line.Contains(bookEnd.StrMiddle))
                 {
                     comment += analysisWarning;

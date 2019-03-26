@@ -7,6 +7,9 @@ namespace MODS.Tools
 {
     public class PdfBookends
     {
+        private static readonly string methodEvap3405 = "EN ISO 3405ºC";
+        private static readonly string[] methodEvap = {"EN ISO 3405ºC", "ASTM D86ºC" };
+
         public static List<PdfDataTags.BookEnd> GenerateBookends(int fuel)
         {
             List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>();
@@ -57,17 +60,17 @@ namespace MODS.Tools
                 new PdfDataTags.BookEnd("E100", "E100", "EN ISO 3405% v/v", "E150", 3, 46.0, 71.0),
                 new PdfDataTags.BookEnd("E150", "E150", "EN ISO 3405% v/v", "E180", 3, 75.0, nullVal),
                 new PdfDataTags.BookEnd("E180", "E180", "EN ISO 3405% v/v", "IBP", 3, nullVal, nullVal),
-                new PdfDataTags.BookEnd("IBP", "IBP", "EN ISO 3405ºC", "10% Volume Evaporated", 3, nullVal, nullVal),
-                new PdfDataTags.BookEnd("10% Vol. Evap.", "10% Volume Evaporated", "EN ISO 3405ºC", "20%", 3, nullVal, nullVal),
-                new PdfDataTags.BookEnd("20% Vol. Evap.", "20% Volume Evaporated", "EN ISO 3405ºC", "30%", 3, nullVal, nullVal),
-                new PdfDataTags.BookEnd("30% Vol. Evap.", "30% Volume Evaporated", "EN ISO 3405ºC", "40%", 3, nullVal, nullVal),
-                new PdfDataTags.BookEnd("40% Vol. Evap.", "40% Volume Evaporated", "EN ISO 3405ºC", "50%", 3, nullVal, nullVal),
-                new PdfDataTags.BookEnd("50% Vol. Evap.", "50% Volume Evaporated", "EN ISO 3405ºC", "60%", 4, nullVal, nullVal),
-                new PdfDataTags.BookEnd("60% Vol. Evap.", "60% Volume Evaporated", "EN ISO 3405ºC", "70%", 4, nullVal, nullVal),
-                new PdfDataTags.BookEnd("70% Vol. Evap.", "70% Volume Evaporated", "EN ISO 3405ºC", "80%", 4, nullVal, nullVal),
-                new PdfDataTags.BookEnd("80% Vol. Evap.", "80% Volume Evaporated", "EN ISO 3405ºC", "90%", 4, nullVal, nullVal),
-                new PdfDataTags.BookEnd("90% Vol. Evap.", "90% Volume Evaporated", "EN ISO 3405ºC", "95%", 4, nullVal, nullVal),
-                new PdfDataTags.BookEnd("FBP", "FBP", "EN ISO 3405ºC", "Residue", 4, nullVal, 210.0),
+                new PdfDataTags.BookEnd("IBP", "IBP", methodEvap3405, "10% Volume Evaporated", 3, nullVal, nullVal),
+                new PdfDataTags.BookEnd("10% Vol. Evap.", "10% Volume Evaporated", methodEvap3405, "20%", 3, nullVal, nullVal),
+                new PdfDataTags.BookEnd("20% Vol. Evap.", "20% Volume Evaporated", methodEvap3405, "30%", 3, nullVal, nullVal),
+                new PdfDataTags.BookEnd("30% Vol. Evap.", "30% Volume Evaporated", methodEvap3405, "40%", 3, nullVal, nullVal),
+                new PdfDataTags.BookEnd("40% Vol. Evap.", "40% Volume Evaporated", methodEvap3405, "50%", 3, nullVal, nullVal),
+                new PdfDataTags.BookEnd("50% Vol. Evap.", "50% Volume Evaporated", methodEvap3405, "60%", 4, nullVal, nullVal),
+                new PdfDataTags.BookEnd("60% Vol. Evap.", "60% Volume Evaporated", methodEvap3405, "70%", 4, nullVal, nullVal),
+                new PdfDataTags.BookEnd("70% Vol. Evap.", "70% Volume Evaporated", methodEvap3405, "80%", 4, nullVal, nullVal),
+                new PdfDataTags.BookEnd("80% Vol. Evap.", "80% Volume Evaporated", methodEvap3405, "90%", 4, nullVal, nullVal),
+                new PdfDataTags.BookEnd("90% Vol. Evap.", "90% Volume Evaporated", methodEvap3405, "95%", 4, nullVal, nullVal),
+                new PdfDataTags.BookEnd("FBP", "FBP", methodEvap3405, "Residue", 4, nullVal, 210.0),
                 new PdfDataTags.BookEnd("Residue", "Residue", "EN ISO 3405% v/v", "Sample", 2, nullVal, 2.0)
                 };
             return bookEnds;
