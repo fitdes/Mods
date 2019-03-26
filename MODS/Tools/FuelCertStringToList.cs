@@ -66,7 +66,7 @@ namespace MODS.Tools
                 //check value is a number
                 if (!IsNumeric(line))
                 {
-                    comment += NaN;
+                    comment = NaN;
                 }
             }
             //confirm good data
