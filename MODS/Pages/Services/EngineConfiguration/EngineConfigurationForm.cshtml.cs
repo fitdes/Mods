@@ -421,7 +421,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 
                 //get number of injectors
                 int injNo = 0;
-                if (injList != null)
+                if (injList != null && injList.Count != 0)
                 {
                     injList.RemoveAt(0); //remove injType from list --> already sent to session by sql execution function, not required in saving data
                 }
