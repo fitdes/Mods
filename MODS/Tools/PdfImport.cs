@@ -114,9 +114,14 @@ namespace MODS.Tools
 
         private static PdfDataTags.TableData DecipherPdf(string fullText, int thisPage)
         {
-
+            int fuel = 0;
+            //determine pdf type using data on first page
+            if (thisPage == 0)
+            {
+                fuel = PdfFuelType.Fuel(fullText);
+            }
             //breaks down long string into ordered List of Fuel Data
-            return PdfDataTags.ExtractPdfData(fullText, thisPage);
+            return PdfDataTags.ExtractPdfData(fullText, thisPage, fuel);
 
             /*
                 calculate hc and oc ratios, AFR unox and AFR ox.

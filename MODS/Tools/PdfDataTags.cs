@@ -12,11 +12,8 @@ namespace MODS.Tools
 {
     public class PdfDataTags
     {
-        public static TableData ExtractPdfData(string fullText, int thisPage)
+        public static TableData ExtractPdfData(string fullText, int thisPage, int fuel)
         {
-            //list for ConcaweGasoline pdf fields
-            List<BookEnd> bookEnds = ConcaweGasoline();
-
             TableData tableData = new TableData
             {
                 TableRows = new List<TableRow>()
@@ -34,6 +31,14 @@ namespace MODS.Tools
                     }
                 });
             }
+
+            //fuel 1 = 95 RON
+            //fuel 2 = 98 RON
+            //fuel 3 = 100 RON
+            //fuel 4 = 102 RON
+            //fuel 5 = diesel
+            List<BookEnd> bookEnds = new List<BookEnd>();
+            bookEnds = PdfBookends.GenerateBookends(fuel);
 
             foreach (BookEnd bookEnd in bookEnds)
             {
@@ -92,42 +97,6 @@ namespace MODS.Tools
         public class TableData
         {
             public List<TableRow> TableRows;
-        }
-
-        private static List<BookEnd> ConcaweGasoline()
-        {
-            double nullDub = -999.999;
-            List<BookEnd> bookEnds = new List<BookEnd>
-            {
-                //start, method/unit and end strings
-                new BookEnd("RON", "RON", "EN ISO 5164", "MON", 4, 101.5, 102.5),
-                new BookEnd("MON", "MON", "EN ISO 5163", "Density", 3, 85.0, nullDub),
-                new BookEnd("Density @ 15°C", "Density", "ISO 12185kg/L", "DVPE", 5, 0.7200, 0.7750),
-                new BookEnd("Sulfur", "Sulfur", "EN ISO 20846mg/kg", "Aromatics", 2, nullDub, 10.0),
-                new BookEnd("Ethanol", "Ethanol", "ASTM D6730 mod% v/v", "MTBE", 2, 3.7, 4.1),
-                new BookEnd("Carbon", "Carbon", "ASTM D6730 mod% m/m", "Hydrogen", 4, nullDub, nullDub),
-                new BookEnd("Hydrogen", "Hydrogen", "ASTM D6730 mod% m/m", "OxygenASTM", 4, nullDub, nullDub),
-                new BookEnd("Oxygen", "Oxygen", "ASTM D6730 mod% m/m", "Gross", 3, 1.90, 2.10),
-                new BookEnd("Gross Cal. Val.", "Gross Calorific Value", "ASTM D240MJ/kg", "Net", 4, nullDub, nullDub),
-                new BookEnd("Net Cal. Val.", "Net Calorific Value", "ASTM D240MJ/kg", "Report", 4, nullDub, nullDub),
-                new BookEnd("E70", "E70", "EN ISO 3405% v/v", "E100", 3, 20.0, 48.0),
-                new BookEnd("E100", "E100", "EN ISO 3405% v/v", "E150", 3, 46.0, 71.0),
-                new BookEnd("E150", "E150", "EN ISO 3405% v/v", "E180", 3, 75.0, nullDub),
-                new BookEnd("E180", "E180", "EN ISO 3405% v/v", "IBP", 3, nullDub, nullDub),
-                new BookEnd("IBP", "IBP", "EN ISO 3405ºC", "10% Volume Evaporated", 3, nullDub, nullDub),
-                new BookEnd("10% Vol. Evap.", "10% Volume Evaporated", "EN ISO 3405ºC", "20%", 3, nullDub, nullDub),
-                new BookEnd("20% Vol. Evap.", "20% Volume Evaporated", "EN ISO 3405ºC", "30%", 3, nullDub, nullDub),
-                new BookEnd("30% Vol. Evap.", "30% Volume Evaporated", "EN ISO 3405ºC", "40%", 3, nullDub, nullDub),
-                new BookEnd("40% Vol. Evap.", "40% Volume Evaporated", "EN ISO 3405ºC", "50%", 3, nullDub, nullDub),
-                new BookEnd("50% Vol. Evap.", "50% Volume Evaporated", "EN ISO 3405ºC", "60%", 4, nullDub, nullDub),
-                new BookEnd("60% Vol. Evap.", "60% Volume Evaporated", "EN ISO 3405ºC", "70%", 4, nullDub, nullDub),
-                new BookEnd("70% Vol. Evap.", "70% Volume Evaporated", "EN ISO 3405ºC", "80%", 4, nullDub, nullDub),
-                new BookEnd("80% Vol. Evap.", "80% Volume Evaporated", "EN ISO 3405ºC", "90%", 4, nullDub, nullDub),
-                new BookEnd("90% Vol. Evap.", "90% Volume Evaporated", "EN ISO 3405ºC", "95%", 4, nullDub, nullDub),
-                new BookEnd("FBP", "FBP", "EN ISO 3405ºC", "Residue", 4, nullDub, 210.0),
-                new BookEnd("Residue", "Residue", "EN ISO 3405% v/v", "Sample", 2, nullDub, 2.0)                
-            };
-            return bookEnds;
         }
     }
 }
