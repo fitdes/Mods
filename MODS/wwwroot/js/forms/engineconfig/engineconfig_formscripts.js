@@ -444,7 +444,7 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 			}
 			//resize accordion container to fit
 			if (document.getElementById("inj_panel").style.maxHeight) {
-				document.getElementById("inj_panel").style.maxHeight = document.getElementById("inj_panel").scrollHeight + "px";
+				document.getElementById("inj_panel").style.maxHeight = document.getElementById("inj_panel").scrollHeight + 20 + "px";
 			}
 			break;
 		case "pist":
@@ -494,7 +494,7 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 				}
 			}
 			if (document.getElementById("pist_panel").style.maxHeight) {
-				document.getElementById("pist_panel").style.maxHeight = document.getElementById("pist_panel").scrollHeight + "px";
+				document.getElementById("pist_panel").style.maxHeight = document.getElementById("pist_panel").scrollHeight + 20 + "px";
 			}
 			break;
 		default:

@@ -21,18 +21,36 @@ namespace MODS.Tools
         public static readonly string Declare_turbId_engineConfig_new = "DECLARE @turbId1 int, @turbId2 int, @turbId3 int, @turbId4 int;";
 		#endregion
 		#region fixed queries - newBoost
-		public static readonly string Declare_turbId_newBoost_new = "DECLARE @turbTypeId_table TABLE(turbTypeId INT); DECLARE @turbTypeId_new INT;";
-		public static readonly string Output_turbId_newBoost_new = "OUTPUT INSERTED.turbTypeId INTO @turbTypeId_table ";
-		public static readonly string Select_turbId_newBoost_new = "SELECT @turbTypeId_new = turbTypeId FROM @turbTypeId_table;";
-		public static readonly string Declare_turbId_newBoost_existing = "DECLARE @turbTypeId_existing INT;";
-		public static readonly string Select_turbId_newBoost_existing = "SELECT @turbTypeId_existing = turbTypeId ";
+		public static readonly string Declare_turbTypeId_newBoost_new = "DECLARE @turbTypeId_table TABLE(turbTypeId INT); DECLARE @turbTypeId_new INT;";
+		public static readonly string Output_turbTypeId_newBoost_new = "OUTPUT INSERTED.turbTypeId INTO @turbTypeId_table ";
+		public static readonly string Select_turbTypeId_newBoost_new = "SELECT @turbTypeId_new = turbTypeId FROM @turbTypeId_table;";
+		public static readonly string Declare_turbTypeId_newBoost_existing = "DECLARE @turbTypeId_existing INT;";
 		#endregion
 		#region fixed queries - newCam
-		public static readonly string Declare_camId_newCam_new = "DECLARE @camTypeId_table TABLE(camTypeId INT); DECLARE @camTypeId_new INT;";
-		public static readonly string Output_camId_newCam_new = "OUTPUT INSERTED.camTypeId INTO @camTypeId_table ";
-		public static readonly string Select_camId_newCam_new = "SELECT @camTypeId_new = camTypeId FROM @camTypeId_table;";
-		public static readonly string Declare_camId_newCam_existing = "DECLARE @camTypeId_existing INT;";
-		public static readonly string Select_camId_newCam_existing = "SELECT @camTypeId_existing = camTypeId ";
+		public static readonly string Declare_camTypeId_newCam_new = "DECLARE @camTypeId_table TABLE(camTypeId INT); DECLARE @camTypeId_new INT;";
+		public static readonly string Output_camTypeId_newCam_new = "OUTPUT INSERTED.camTypeId INTO @camTypeId_table ";
+		public static readonly string Select_camTypeId_newCam_new = "SELECT @camTypeId_new = camTypeId FROM @camTypeId_table;";
+		public static readonly string Declare_camTypeId_newCam_existing = "DECLARE @camTypeId_existing INT;";
+        #endregion
+        #region fixed queries - newHead
+        public static readonly string Declare_headId_newHead = "DECLARE @headId_table TABLE(headId INT); DECLARE @headId_new INT;";
+        public static readonly string Output_headId_newHead = "OUTPUT INSERTED.headId INTO @headId_table ";
+        public static readonly string Select_headId_newHead = "SELECT @headId_new = headId FROM @headId_table;";
+		#endregion
+		#region fixed queries - newInjector
+		public static readonly string Declare_injTypeId_newInjector_new = "DECLARE @injTypeId_table TABLE(injTypeId INT); DECLARE @injTypeId_new INT;";
+		public static readonly string Output_injTypeId_newInjector_new = "OUTPUT INSERTED.injTypeId INTO @injTypeId_table ";
+		public static readonly string Select_injTypeId_newInjector_new = "SELECT @injTypeId_new = injTypeId FROM @injTypeId_table;";
+		public static readonly string Declare_injTypeId_newInjector_existing = "DECLARE @injTypeId_existing INT;";
+		#endregion
+		#region fixed queries - newPiston
+		public static readonly string Declare_pistonId_newPiston = "DECLARE @pistonId_table TABLE(pistonId INT); DECLARE @pistonId_new INT;";
+		public static readonly string Output_pistonId_newPiston = "OUTPUT INSERTED.pistonId INTO @pistonId_table ";
+		public static readonly string Select_pistonId_newPiston = "SELECT @pistonId_new = pistonId FROM @pistonId_table;";
+		#endregion
+		#region fixed queries - newOil
+		#endregion
+		#region fixed queries - newCoolant 
 		#endregion
 
 		//##### query building functions #####
@@ -74,6 +92,10 @@ namespace MODS.Tools
                     {
                         select += columns[i].JoinName;
                     }
+					else if (columns[i].ParameterName != null)
+					{
+						select += columns[i].ParameterName;
+					}
                     else
                     {
                         select += columns[i].Name;  //add column name
@@ -301,7 +323,7 @@ namespace MODS.Tools
         }
 
         //##### query execution functions #####
-        public void ExecuteVoid(SqlConnection con, string query, List<SqlColumn> columns, List<SqlFilter> filters)
+        public void ExecuteVoid(SqlConnection con, string query, List<SqlColumn> columns, List<SqlFilter> filters = null)
         {
 			SqlCommand cmd = new SqlCommand(query, con);
 			Parameterize(cmd, columns, filters);
@@ -432,7 +454,7 @@ namespace MODS.Tools
             {
                 if (columns[i].Parameterized)	//if column needs a parameter
                 {
-					if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+					if (added_parameters.Contains(columns[i].Name) && columns[i].ParameterName == null)    //skip adding parameter if it has already been added unless it has a unique param name
 					{
 						if (i < columns.Count - 1)  //skip to next value
 						{

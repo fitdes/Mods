@@ -82,8 +82,19 @@ button:hover {
 	background-color: grey;
 	transition: background-color 0.1s ease-in;
 }
+#newhead_accordion_button, #newhead_accordion_panel {
+	width: 30%;
+	margin-left: 35%;
+}
+.newcomponent_accordion_container {
+	width: 100%;
+}
+.newcomponent_accordion_container > input, .newcomponent_accordion_container > .newcomponent_text, .newcomponent_accordion_container > .newcomponent_heading {
+	width: 100%;
+	margin-left: 0%;
+}
 hr {
-	height: 1.5px;
+	height: 1px;
 	background-color: lightgrey;
 	border: 0;
 	margin-top: 10px;
