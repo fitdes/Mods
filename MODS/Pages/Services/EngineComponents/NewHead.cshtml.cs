@@ -45,7 +45,6 @@ namespace MODS.Pages.Services.EngineComponents
                 sql.Connect(headCon);
                 headColumns.AddRange(headMeasColumns);
                 sql.ExecuteVoid(headCon, query, headColumns);
-                headCon.Dispose();
             }
         }
         public IActionResult OnPostSubmit()

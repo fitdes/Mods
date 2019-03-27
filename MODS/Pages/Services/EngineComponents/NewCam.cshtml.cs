@@ -61,12 +61,12 @@ namespace MODS.Pages.Services.EngineComponents
 			{
 				new SqlTable { Name = "cam" }
 			};
-			string newQuery = SqlQueries.Declare_camId_newCam_new +
+			string newQuery = SqlQueries.Declare_camTypeId_newCam_new +
 				sql.Insert(newColumns_camType, "camType") +
-				SqlQueries.Output_camId_newCam_new +
+				SqlQueries.Output_camTypeId_newCam_new +
 				sql.Select(newColumns_camType) +
 				SqlQueries.End +
-				SqlQueries.Select_camId_newCam_new +
+				SqlQueries.Select_camTypeId_newCam_new +
 				sql.Insert(newColumns_cam, "cam") +
 				sql.Select(newColumns_cam) +
 				SqlQueries.End;
@@ -74,7 +74,7 @@ namespace MODS.Pages.Services.EngineComponents
 			checkColumns[0].ToVariable = "camTypeId_existing";
 			newColumns_cam[1].FromVariable = "camTypeId_existing";
 																		
-			string existingQuery = SqlQueries.Declare_camId_newCam_existing +
+			string existingQuery = SqlQueries.Declare_camTypeId_newCam_existing +
 				sql.Select(checkColumns) +
 				sql.From(checkTables) +
 				sql.Where(checkFilters) +

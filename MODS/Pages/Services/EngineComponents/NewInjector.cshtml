@@ -22,7 +22,29 @@
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off">
-			<!--form inputs here-->
+			<div class="newcomponent_text">Injector Type <span style="color: red">*</span>:</div>
+			<select class="input" asp-for="Injector_Data.Type">
+				<option value="PFI">PFI</option>
+				<option value="GDI">GDI</option>
+			</select>
+			<span asp-validation-for="Injector_Data.Type"></span>
+			<div class="newcomponent_text">Manufacturer <span style="color: red">*</span>:</div>
+			<select class="input" asp-for="Injector_Data.Manufacturer">@Html.Raw(Model.InjectorDropDown("manufacturer"))</select>
+			<span asp-validation-for="Injector_Data.Manufacturer"></span>
+			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Injector_Data.Serial" value="" type="text" />
+			<span asp-validation-for="Injector_Data.Serial"></span>
+			<div class="newcomponent_text">Static Reference Pressure (kPa)<span style="color: red">*</span>:</div>@*kpa or bar?*@
+			<input class="input" asp-for="Injector_Data.QStatRefPress" value="" type="text" />@*data type --> int or decimal? ask Des*@
+			<span asp-validation-for="Injector_Data.QStatRefPress"></span>
+			<div class="newcomponent_text">Maximum Pressure (kPa)<span style="color: red">*</span>:</div>@*kpa or bar?*@
+			<input class="input" asp-for="Injector_Data.MaxPress" value="" type="text" />
+			<span asp-validation-for="Injector_Data.MaxPress"></span>
+			<div class="newcomponent_text">Nozzle Count <span style="color: red">*</span>:</div>
+			<input class="input" asp-for="Injector_Data.NozzleCount" value="" type="number" />
+			<span asp-validation-for="Injector_Data.NozzleCount"></span>
+			<hr style="width: 30%; margin-left: 35%" />
+			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
 			<button type="submit" asp-page-handler="Submit">Submit</button>
 		</form>
 	</div>

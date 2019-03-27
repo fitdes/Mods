@@ -62,7 +62,7 @@ namespace MODS.Pages.Services.EngineComponents
 				new SqlFilter { Type = "manufacturerPn", Value = Turbo_Data.ManufacturerPn }
 			};
 			SqlQueries sql = new SqlQueries();
-			//query to check if turbo spec already exists --> manufacturer PN and customer PN can be shared by multiple turbos having unique serial no
+			//query to check if turbo spec (turbTypeId) already exists --> manufacturer PN and customer PN can be shared by multiple turbos having unique serial no
 			string checkQuery = sql.Select(checkColumns) + sql.From(checkTables) + sql.Where(checkFilters) + SqlQueries.End;
 
 			List<SqlColumn> newColumns_turbType = new List<SqlColumn>
@@ -88,22 +88,23 @@ namespace MODS.Pages.Services.EngineComponents
 				new SqlColumn { Name = "turbTypeId", FromVariable = "turbTypeId_new" }
 			};
 			//query for completely new turbo entry (new manufacturer and customer PN)
-			string newQuery = SqlQueries.Declare_turbId_newBoost_new +	
+			string newQuery = SqlQueries.Declare_turbTypeId_newBoost_new +	
 				sql.Insert(newColumns_turbType, "turbType") +
-				SqlQueries.Output_turbId_newBoost_new +
+				SqlQueries.Output_turbTypeId_newBoost_new +
 				sql.Select(newColumns_turbType) +
 				sql.From(newTables_turbType) +
 				sql.Where(newFilters_turbType) +
 				SqlQueries.End +
-				SqlQueries.Select_turbId_newBoost_new +
+				SqlQueries.Select_turbTypeId_newBoost_new +
 				sql.Insert(newColumns_turbo, "turbo") +
 				sql.Select(newColumns_turbo) +
 				SqlQueries.End;
 
 			checkColumns[0].ToVariable = "turbTypeId_existing";			//add attribute to select turbTypeId into variable
 			newColumns_turbo[1].FromVariable = "turbTypeId_existing";	//change to select from turbTypeId_existing variable
+
 			//query for when turbo spec exists (existing manufacturer and customer pn) --> serial no is only new item
-			string existingQuery = SqlQueries.Declare_turbId_newBoost_existing +
+			string existingQuery = SqlQueries.Declare_turbTypeId_newBoost_existing +
 				sql.Select(checkColumns) + 
 				sql.From(checkTables) + 
 				sql.Where(checkFilters) +
@@ -112,10 +113,10 @@ namespace MODS.Pages.Services.EngineComponents
 				sql.Select(newColumns_turbo) +
 				SqlQueries.End;
 
-			//check to see if entry id exists in table
 			using (SqlConnection newBoostSaveCon = new SqlConnection())
 			{
 				sql.Connect(newBoostSaveCon);
+				//check if turbType entry already exists
 				bool check = sql.ExecuteBool(newBoostSaveCon, checkQuery, checkColumns, checkFilters);
 				//now execute second command based on result
 				string saveQuery =	check ? existingQuery : newQuery;
