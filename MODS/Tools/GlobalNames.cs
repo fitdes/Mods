@@ -19,5 +19,10 @@ namespace MODS.Tools
         //on screen text
         public static readonly string text_RequiredFieldNotice = " Denotes Required Field";
         public static readonly string text_ChosenFile = "Chosen file:";
+
+        //fuel types
+        public static readonly string gas_95 = "95 E10";
+        public static readonly string gas_98 = "98 E0";
+        public static readonly string diesel = "Diesel";
     }
 }

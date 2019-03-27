@@ -11,8 +11,8 @@ namespace MODS.Tools
     {
         #region warning messages
         private static readonly string analysisWarning = "-Method mismatch-";
-        private static readonly string lowerWarning = "-Min limit-";
-        private static readonly string upperWarning = "-Max limit-";
+        private static readonly string lowerWarning = "-Under-";
+        private static readonly string upperWarning = "-Over-";
         private static readonly string NaN = "-NaN-";
         private static readonly string noWarning = "Pass";
         private static readonly string noData = "No match";
@@ -200,10 +200,9 @@ namespace MODS.Tools
             {
                 return false;
             }
-
         }
 
-        public static TableRow ExtractDate(string fullText)
+        public static string ExtractDate(string fullText)
         {
             string docDate = string.Empty;
             //    https://stackoverflow.com/questions/14917203/finding-if-a-string-contains-a-date-and-time
@@ -211,22 +210,20 @@ namespace MODS.Tools
             MatchCollection matches = rx.Matches(fullText);
             if (matches[0].Value != string.Empty)
             {
-                docDate = matches[0].Value;
+                return matches[0].Value;
             }
             else
             {
-                docDate = "N/A";
+                return "N/A";
             }
-            TableRow row = new TableRow()
-            {
-                Columns = new List<TableColumn>
-                    {
-                    new TableColumn{Value = "Date"},
-                    new TableColumn{Value = docDate},
-                    new TableColumn{Value = (docDate == "N/A" ? "No match" : "Pass") }
-                    }
-            };
-            return row;
+        }
+
+        public static string ExtractFuelBlend(string fullText)
+        {
+            PdfDataTags.BookEnd bookEnd = new PdfDataTags.BookEnd("Fuel Blend No", "Fuel Blend No:", "", "Contact:", 11);
+            TableRow blendRow = ExtractString(fullText, bookEnd);
+
+            return blendRow.Columns[1].Value;
         }
     }
 }

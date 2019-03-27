@@ -25,23 +25,16 @@ namespace MODS.Pages.Services.FuelData
         //[BindProperty] //makes accessible on page and model
         //public PdfDataTags.DataAndSourceDoc Pdf_Data { get; set; }
 
-        public void SavePdf()
-        {
-            //convert pdf to byte array
-            //byte[] pdfBytes = System.IO.File.ReadAllBytes(ThisFile.FileName);
-            FileName = ThisFile.FileName;
-            //put supplier into class
-            //Pdf_Data.Supplier = Pdf_Data.Supplier;
-        }
-
         //on pressing "New Fuel Record" button
         public IActionResult OnPostSubmit()
         {
             if (ModelState.IsValid) //&& Pdf_Data.FileName.ContentType == "application/pdf")
             {
                 //HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, FuelCertificateImport.ImportPdf(Pdf_Data.Document));
-                SavePdf();
-                HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, FuelCertificateImport.ImportPdf(FileName));
+
+                PdfDataTags.DataAndSourceDoc dataAndSourceDoc = FuelCertificateImport.ImportPdf(ThisFile);
+
+                HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
             }
             else

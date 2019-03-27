@@ -7,42 +7,40 @@ namespace MODS.Tools
 {
     public class PdfFuelType
     {
-        public static int Fuel(string s)
+        public static string Fuel(string s)
         {
+            List<string> fuelInfo = new List<string>();
             if (s.Contains("R95") || s.Contains("95RON"))
             {
-                return 1;
+                return GlobalNames.gas_95;
             }
             else
             {
                 if (s.Contains("R98") || s.Contains("98RON") || s.Contains("98 RON"))
                 {
-                    return 2;
+                    return GlobalNames.gas_98;
                 }
                 else
                 {
-
-                    if (s.Contains("R100"))
+                    //if (s.Contains("R100"))
+                    //{
+                    //    return 3;
+                    //}
+                    //else
+                    //{
+                    //    if (s.Contains("R102"))
+                    //    {
+                    //        return 4;
+                    //    }
+                    //    else
+                    //    {
+                    if (s.Contains("Diesel"))
                     {
-                        return 3;
+                        return GlobalNames.diesel;
                     }
                     else
                     {
-                        if (s.Contains("R102"))
-                        {
-                            return 4;
-                        }
-                        else
-                        {
-                            if (s.Contains("Diesel"))
-                            {
-                                return 5;
-                            }
-                            else
-                            {
-                                return 0;
-                            }
-                        }
+                        return "";
                     }
                 }
             }
