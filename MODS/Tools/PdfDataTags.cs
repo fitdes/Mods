@@ -7,42 +7,51 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
 namespace MODS.Tools
 {
     public class PdfDataTags
     {
-        public static TableData ExtractPdfData(string fullText, int thisPage, int fuel)
+        public static TableData ExtractPdfData(string fullText, List<BookEnd> bookEnds)
         {
             TableData tableData = new TableData
             {
                 TableRows = new List<TableRow>()
             };
 
-            if (thisPage == 0)
-            {
-                tableData.TableRows.Add(new TableRow
-                {
-                    Columns = new List<TableColumn>
-                    {
-                        new TableColumn{Value = "Test"},
-                        new TableColumn{Value = "Result"},
-                        new TableColumn{Value = "Import"}
-                    }
-                });
-            }
+            //if (thisPage == 0)
+            //{
+
+            //}
 
             //fuel 1 = 95 RON
             //fuel 2 = 98 RON
             //fuel 3 = 100 RON
             //fuel 4 = 102 RON
             //fuel 5 = diesel
-            List<BookEnd> bookEnds = new List<BookEnd>();
-            bookEnds = PdfBookends.GenerateBookends(fuel);
+
+            //List<BookEnd> bookEnds = new List<BookEnd>();
+            //bookEnds = PdfBookends.GenerateBookends(fuel);
+
+            //find date in first page
+
+            tableData.TableRows.Add(new TableRow
+            {
+                Columns = new List<TableColumn>
+                    {
+                        new TableColumn{Value = "Test"},
+                        new TableColumn{Value = "Result"},
+                        new TableColumn{Value = "Import"}
+                    }
+            });
+            TableRow row = FuelCertStringToList.ExtractDate(fullText);
+            tableData.TableRows.Add(row);
+
 
             foreach (BookEnd bookEnd in bookEnds)
             {
-                TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
+                row = FuelCertStringToList.ExtractString(fullText, bookEnd);
 
                 if (row.Columns[1].Value != string.Empty)
                 {
@@ -61,7 +70,7 @@ namespace MODS.Tools
             public int Chars { get; set; }
             public double LimMin { get; set; }
             public double LimMax { get; set; }
-            public BookEnd(string column, string strStart, string strMiddle, string strEnd, int chars, double limMin, double limMax)
+            public BookEnd(string column, string strStart, string strMiddle, string strEnd, int chars, double limMin = -99999, double limMax = 99999)
             {
                 Column = column;
                 StrStart = strStart;

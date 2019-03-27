@@ -45,15 +45,16 @@ namespace MODS.Tools
         {
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
-
+            //string to hold pdf
+            string fullText = string.Empty;
             //example filename - should be driven by form
            // fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //find document
             PdfDocument inputDocument = PdfReader.Open(FileName, PdfDocumentOpenMode.ReadOnly);
             //count pages for loop
-            int count = inputDocument.PageCount;
+            //int count = inputDocument.PageCount;
             //import pages
-            for (int thisPage = 0; thisPage < count; thisPage++)
+            for (int thisPage = 0; thisPage < inputDocument.PageCount; thisPage++)
             {
                 //extract page
                 PdfPage page = inputDocument.Pages[thisPage];
@@ -61,14 +62,29 @@ namespace MODS.Tools
                 var content = ContentReader.ReadContent(page);
                 //convert to text
                 var text = content.ExtractAllText();
-                //break down text using definitions
-                PdfDataTags.TableData newFuelData = DecipherPdf(String.Join("", text), thisPage);
-
-                tableData.Add(newFuelData);
+                //concantenate pages
+                fullText += String.Join("", text);
             }
+
+            //determine pdf type using data
+            //int fuel = PdfFuelType.Fuel(fullText);
+
+            List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>();
+            bookEnds = PdfBookends.GenerateBookends(PdfFuelType.Fuel(fullText));
+
+            //break down text using definitions
+            //PdfDataTags.TableData newFuelData = PdfDataTags.ExtractPdfData(fullText, bookEnds);
+            /*
+                calculate hc and oc ratios, AFR unox and AFR ox.
+                sanity check on H+C+O.
+            */
+
+           // tableData.Add(newFuelData);            
+            tableData.Add(PdfDataTags.ExtractPdfData(fullText, bookEnds));            
 
             //NEW structure to hold fuel and source file
             byte[] pdfBytes = System.IO.File.ReadAllBytes(FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
+
             //pulls paginated rows into single structure
             List<TableRow> tableRow = new List<TableRow>();
             for (int i = 0; i < tableData.Count; i++)
@@ -112,22 +128,6 @@ namespace MODS.Tools
             }
         }
 
-        private static PdfDataTags.TableData DecipherPdf(string fullText, int thisPage)
-        {
-            int fuel = 0;
-            //determine pdf type using data on first page
-            if (thisPage == 0)
-            {
-                fuel = PdfFuelType.Fuel(fullText);
-            }
-            //breaks down long string into ordered List of Fuel Data
-            return PdfDataTags.ExtractPdfData(fullText, thisPage, fuel);
-
-            /*
-                calculate hc and oc ratios, AFR unox and AFR ox.
-                sanity check on H+C+O.
-            */
-        }
 
         public static string DataCharacters(string s, PdfDataTags.BookEnd bookEnd)
         {

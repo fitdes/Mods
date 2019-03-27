@@ -9,13 +9,13 @@ namespace MODS.Tools
     {
         public static int Fuel(string s)
         {
-            if (s.Contains("R95"))
+            if (s.Contains("R95") || s.Contains("95RON"))
             {
                 return 1;
             }
             else
             {
-                if (s.Contains("R98"))
+                if (s.Contains("R98") || s.Contains("98RON") || s.Contains("98 RON"))
                 {
                     return 2;
                 }
