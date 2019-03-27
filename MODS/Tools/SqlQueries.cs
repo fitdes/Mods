@@ -92,6 +92,10 @@ namespace MODS.Tools
                     {
                         select += columns[i].JoinName;
                     }
+					else if (columns[i].ParameterName != null)
+					{
+						select += columns[i].ParameterName;
+					}
                     else
                     {
                         select += columns[i].Name;  //add column name
@@ -450,7 +454,7 @@ namespace MODS.Tools
             {
                 if (columns[i].Parameterized)	//if column needs a parameter
                 {
-					if (added_parameters.Contains(columns[i].Name))    //skip adding parameter if it has already been added
+					if (added_parameters.Contains(columns[i].Name) && columns[i].ParameterName == null)    //skip adding parameter if it has already been added unless it has a unique param name
 					{
 						if (i < columns.Count - 1)  //skip to next value
 						{

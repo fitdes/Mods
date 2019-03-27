@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Tools;
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -8,7 +6,7 @@ namespace MODS.Pages.Services.EngineConfiguration
     {
 		public void ClearFormSession()
 		{
-            //remove session variables associated with form
+            //remove session variables associated with form	--> move to class
             //viewmenu
 			HttpContext.Session.Remove("engineConfig_viewMenuFilter_applied");
 			HttpContext.Session.Remove("engineConfig_viewMenuFilters");

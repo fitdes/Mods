@@ -1,0 +1,31 @@
+﻿@page
+@model MODS.Pages.Services.EngineComponents.OilCoolantMenuModel
+@{
+	ViewData["Title"] = "Engine Components (Oil/Coolant Menu)";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/OilCoolantMenu");
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
+</head>
+
+<body>
+	<div class="twotilemenu_container">
+		<div class="twotilemenu_buttons">
+			<div class="twotilemenu_links">
+				<a class="twotilemenu_link_left" href="/Services/EngineComponents/NewOil">Oil</a>
+				<a class="twotilemenu_link_right" href="/Services/EngineComponents/NewCoolant">Coolant</a>
+			</div>
+		</div>
+		<div class="twotilemenu_images">
+			<div class="twotilemenu_image_left"><img src="~/images/web_sources/oilgauge_cropped_640x360_2.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+			<div class="twotilemenu_image_right"><img src="~/images/web_sources/coolant_612x408.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+		</div>
+	</div>
+</body>

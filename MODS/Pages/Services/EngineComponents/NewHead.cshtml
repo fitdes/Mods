@@ -26,7 +26,7 @@
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off">
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Head_Data.Serial" value="" type="text" spellcheck="false"/>
+			<input class="input" asp-for="Head_Data.Serial" value="" type="text" spellcheck="false" />
 			<span asp-validation-for="Head_Data.Serial"></span>
 			<div class="newcomponent_text">Number of Cylinders<span style="color: red">*</span>:</div>
 			<input class="input" id="cylinders" asp-for="Head_Data.CylNo" value="" type="number" onchange="newHead()" />
@@ -42,7 +42,7 @@
 								{
 									Model.Head_Cyl.Add(new HeadCyl());
 									<div class="newcomponent_accordion_container" id="newhead@(i)container">
-										<div class="newcomponent_heading">CYLINDER @i</div>									
+										<div class="newcomponent_heading">CYLINDER @i</div>
 										<div class="newcomponent_text">Volume (cm&#xB3)<span style="color: red">*</span>:</div>
 										<input class="input" id="newhead_cylvol@(i)" asp-for="@Model.Head_Cyl[i - 1].Volume" value="" type="text" />
 										<span asp-validation-for="@Model.Head_Cyl[i - 1].Volume"></span>
@@ -54,6 +54,8 @@
 					</div>
 				</div>
 			</div>
+			<hr style="width: 30%; margin-left: 35%" />
+			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
 			<button type="submit" asp-page-handler="Submit">Submit</button>
 		</form>
 	</div>
