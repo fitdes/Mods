@@ -60,32 +60,33 @@
             }
             <hr style="width: 30%; margin-left: 35%" />
             @*section for confirming the fuel type*@
-            <div class="headFont">                
+            <div class="headFont">
                 @*<div id="headInfo">*@
-                    <div id="date">Date: <span style="font-weight: bold">@date</span></div>
-                    <div id="fuelType">Fuel Type: <span style="font-weight: bold">@fuelType</span></div>
-                    <div id="fuelBlend">Fuel Blend No: <span style="font-weight: bold">@fuelBlend</span></div>
-@*</div>*@
+                @*<div id="date">Date: <span style="font-weight: bold">@date</span></div>*@
+                <div id="date"><span style="font-weight: bold">Date: </span>@date</div>
+                <div id="fuelType"><span style="font-weight: bold">Fuel Type: </span>@fuelType</div>
+                <div id="fuelBlend"><span style="font-weight: bold">Fuel Blend No: </span>@fuelBlend</div>
+                @*</div>*@
                 @*<div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
-            <select class="input" asp-for="Pdf_Data.FuelType">
-                <option value="95 RON">95 RON</option>
-                <option value="98 RON">98 RON</option>
-                <option value="100 RON">100 RON</option>
-                <option value="102 RON">102 RON</option>
-                <option value="Diesel">Diesel</option>
-            </select>
-            <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
-            <select class="input" asp-for="Pdf_Data.Supplier">
-                <option value="Concawe">Concawe</option>
-                <option value="Other">Other</option>
-            </select>*@
+        <select class="input" asp-for="Pdf_Data.FuelType">
+            <option value="95 RON">95 RON</option>
+            <option value="98 RON">98 RON</option>
+            <option value="100 RON">100 RON</option>
+            <option value="102 RON">102 RON</option>
+            <option value="Diesel">Diesel</option>
+        </select>
+        <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
+        <select class="input" asp-for="Pdf_Data.Supplier">
+            <option value="Concawe">Concawe</option>
+            <option value="Other">Other</option>
+        </select>*@
                 @*<div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
-            <select class="input" asp-for="Pdf_Data.RON">
-                <option value="95">95</option>
-                <option value="98">98</option>
-                <option value="100">100</option>
-                <option value="102">102</option>
-            </select>*@
+        <select class="input" asp-for="Pdf_Data.RON">
+            <option value="95">95</option>
+            <option value="98">98</option>
+            <option value="100">100</option>
+            <option value="102">102</option>
+        </select>*@
             </div>
             <hr style="width: 30%; margin-left: 35%" />
             <div id="main_content">

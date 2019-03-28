@@ -32,20 +32,49 @@ namespace MODS.Tools
             {
                 line = s.Substring(startIndex, endIndex - startIndex);
                 //check existence of method, min and max
+                string tempMethod = bookEnd.StrMiddle;
+                string lineTemp = string.Empty;
 
-                    if (!line.Contains(bookEnd.StrMiddle))
+                if (IsContained(tempMethod," zxz "))
+                {
+                    int erCount = 0;
+                    tempMethod = DataCharactersStart(bookEnd.StrMiddle, 0, bookEnd.StrMiddle.IndexOf(" zxz "));
+                    if (IsContained(line, tempMethod))
+                    {
+                        bookEnd.StrMiddle = tempMethod;
+                        lineTemp = DataCharactersStart(line, line.IndexOf(tempMethod)+tempMethod.Count()+4,6);
+                    }
+                    else
+                    {
+                        erCount++;
+                        tempMethod = DataCharactersEnd(bookEnd.StrMiddle, bookEnd.StrMiddle.IndexOf(" zxz ")-2);
+                        if (IsContained(line, tempMethod))
+                        {
+                            bookEnd.StrEnd = tempMethod;
+                            lineTemp = DataCharactersStart(line, line.IndexOf(tempMethod) + tempMethod.Count() + 4, 6);
+                            erCount--;
+                        }
+                    }
+                    if (erCount > 0)
                     {
                         comment += analysisWarning;
                     }
-
-                if (comment.Contains(lowerWarning) && comment.Contains(upperWarning))
+                }
+                else
                 {
-                    comment = string.Empty;
+                    //if (!line.Contains(tempMethod))
+                    if (!IsContained(line,tempMethod))
+                    {
+                        comment += analysisWarning;
+                    }
                 }
 
-
                 //strip out data, reusing line
-                string lineTemp = DataCharactersEnd(line, bookEnd);
+                if (lineTemp == string.Empty)
+                {
+                    lineTemp = DataCharactersEnd(line, bookEnd);
+                }
+                
 
                 //EXCEPTION SECTION - pdf's are not fun to mine
                 //fuel blend number exception
@@ -98,15 +127,15 @@ namespace MODS.Tools
 
                     //if (bookEnd.StrEnd == "CONFIDENTIAL")
                     //{
-                        startIndex = line.IndexOf("MJ/Kg");
+                    startIndex = line.IndexOf("MJ/Kg");
                     if (startIndex == -1)
                     {
                         startIndex = line.IndexOf("MJ/kg");
                     }
-                        if (startIndex > 0 && endIndex > 0)
-                        {
-                            line = DataCharactersStart(line, (startIndex + 5));
-                        }
+                    if (startIndex > 0 && endIndex > 0)
+                    {
+                        line = DataCharactersStart(line, (startIndex + 5));
+                    }
                     //}
                     //else if (lineTemp.ToCharArray()[0] != '1' && lineTemp.ToCharArray()[1] == '9')
                     //{
@@ -123,11 +152,9 @@ namespace MODS.Tools
                     line = lineTemp;
                 }
 
-
-
                 //check value is a number
                 if (bookEnd.Column != "Fuel Blend No")
-                {                    
+                {
                     if (!IsNumeric(line))
                     {
                         comment = NaN;
@@ -183,6 +210,13 @@ namespace MODS.Tools
             //returns end characters of string plus corrFact. Send 0 to remove one from front
             return s.Substring(s.Length - (bookEnd.Chars + corrFact));
         }
+
+        private static string DataCharactersEnd(string s, int charCount)
+        {
+            //returns end characters of string plus corrFact. Send 0 to remove one from front
+            return s.Substring(s.Length - charCount);
+        }
+
         private static string DataCharactersStart(string s, int startIndex, int length = 5)
         {
             //returns end characters of string plus corrFact. Send 0 to remove one from front
@@ -204,18 +238,11 @@ namespace MODS.Tools
 
         public static string ExtractDate(string fullText)
         {
-            string docDate = string.Empty;
             //    https://stackoverflow.com/questions/14917203/finding-if-a-string-contains-a-date-and-time
             Regex rx = new Regex(@"\d{2}\/\d{2}\/\d{4}", RegexOptions.Compiled | RegexOptions.IgnoreCase);
             MatchCollection matches = rx.Matches(fullText);
-            if (matches[0].Value != string.Empty)
-            {
-                return matches[0].Value;
-            }
-            else
-            {
-                return "N/A";
-            }
+
+            return (matches[0].Value.Length > 0 ? matches[0].Value : "N/A");
         }
 
         public static string ExtractFuelBlend(string fullText)
@@ -224,6 +251,12 @@ namespace MODS.Tools
             TableRow blendRow = ExtractString(fullText, bookEnd);
 
             return blendRow.Columns[1].Value;
+        }
+
+        private static bool IsContained(string s, string match)
+        {
+
+            return s.Contains(match) ? true : false;
         }
     }
 }

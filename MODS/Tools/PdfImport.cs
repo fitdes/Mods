@@ -16,29 +16,18 @@ using System.Text;
 namespace MODS.Tools
 {
  
-    public static class FuelCertificateImport
+    public static class PdfImport
     {
-        //public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile document)
-        //public static PdfDataTags.DataAndSourceDoc ImportPdf(string FileName)
-
-        //https://stackoverflow.com/questions/40045147/how-to-read-into-memory-the-lines-of-a-text-file-from-an-iformfile-in-asp-net-co/40045456
-
-        //public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile ThisFile)
         public static PdfDataTags.DataAndSourceDoc ImportPdf(MemoryStream ThisFile, string FileName, byte[] pdfBytes)
         {
-
-            //string FileName = ThisFile.FileName;
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
             //string to hold pdf
             string fullText = string.Empty;
-            //example filename - should be driven by form
-           // fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
+
             //find document
             PdfDocument inputDocument = PdfReader.Open(ThisFile, PdfDocumentOpenMode.ReadOnly);
 
-            //count pages for loop
-            //int count = inputDocument.PageCount;
             //import pages
             for (int thisPage = 0; thisPage < inputDocument.PageCount; thisPage++)
             {
@@ -70,9 +59,6 @@ namespace MODS.Tools
            // tableData.Add(newFuelData);            
             tableData.Add(ExtractPdfData(fullText, bookEnds));
 
-            //NEW structure to hold fuel and source file
-            //byte[] pdfBytes = System.IO.File.ReadAllBytes(FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
-
             //structure to hold metadata
             PdfDataTags.MetaData metaData = new PdfDataTags.MetaData(FileName, fuel, FuelCertStringToList.ExtractFuelBlend(fullText), FuelCertStringToList.ExtractDate(fullText));
 
@@ -92,6 +78,7 @@ namespace MODS.Tools
             return fuelandSource;
         }
 
+        //"black-box" code snippet from PdfSharp
         public static IEnumerable<string> ExtractAllText(this CObject cObject)
         {
             if (cObject is COperator)
@@ -117,12 +104,6 @@ namespace MODS.Tools
                 var cString = cObject as CString;
                 yield return cString.Value;
             }
-        }
-
-
-        public static string DataCharacters(string s, PdfDataTags.BookEnd bookEnd)
-        {
-            return s.Substring(s.Length - (bookEnd.Chars + 1));
         }
 
         public static PdfDataTags.TableData ExtractPdfData(string fullText, List<PdfDataTags.BookEnd> bookEnds)
