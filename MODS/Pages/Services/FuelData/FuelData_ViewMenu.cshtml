@@ -52,17 +52,20 @@
         <div class="viewmenu_fuel">
             @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
             {
-                <div class="headFont">
-                    @*</div> style="color: gray">*@
-                    <p>Please click "Show all content" if prompted at bottom of page.</p>
-                </div>
+            <div class="headFont">
+                Please click <span style="font-weight: bold">Show all content </span>if prompted at bottom of page.
+      @*</div> style="color: gray">*@
+                <div></div>
+            </div>
             }
             <hr style="width: 30%; margin-left: 35%" />
             @*section for confirming the fuel type*@
-            <div class="newcomponent_text">
-                <div id="fuelBlend">Fuel Blend No: @fuelBlend</div>
-                <div id="fuelType">Fuel Type: @fuelType</div>
-                <div id="date">Date: @date</div>
+            <div class="headFont">                
+                @*<div id="headInfo">*@
+                    <div id="date">Date: <span style="font-weight: bold">@date</span></div>
+                    <div id="fuelType">Fuel Type: <span style="font-weight: bold">@fuelType</span></div>
+                    <div id="fuelBlend">Fuel Blend No: <span style="font-weight: bold">@fuelBlend</span></div>
+@*</div>*@
                 @*<div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
             <select class="input" asp-for="Pdf_Data.FuelType">
                 <option value="95 RON">95 RON</option>

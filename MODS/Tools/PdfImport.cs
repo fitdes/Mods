@@ -23,10 +23,11 @@ namespace MODS.Tools
 
         //https://stackoverflow.com/questions/40045147/how-to-read-into-memory-the-lines-of-a-text-file-from-an-iformfile-in-asp-net-co/40045456
 
-        public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile ThisFile)
+        //public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile ThisFile)
+        public static PdfDataTags.DataAndSourceDoc ImportPdf(MemoryStream ThisFile, string FileName, byte[] pdfBytes)
         {
 
-            string FileName = ThisFile.FileName;
+            //string FileName = ThisFile.FileName;
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
             //string to hold pdf
@@ -34,7 +35,8 @@ namespace MODS.Tools
             //example filename - should be driven by form
            // fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //find document
-            PdfDocument inputDocument = PdfReader.Open(FileName, PdfDocumentOpenMode.ReadOnly);
+            PdfDocument inputDocument = PdfReader.Open(ThisFile, PdfDocumentOpenMode.ReadOnly);
+
             //count pages for loop
             //int count = inputDocument.PageCount;
             //import pages
@@ -69,7 +71,7 @@ namespace MODS.Tools
             tableData.Add(ExtractPdfData(fullText, bookEnds));
 
             //NEW structure to hold fuel and source file
-            byte[] pdfBytes = System.IO.File.ReadAllBytes(FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
+            //byte[] pdfBytes = System.IO.File.ReadAllBytes(FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
 
             //structure to hold metadata
             PdfDataTags.MetaData metaData = new PdfDataTags.MetaData(FileName, fuel, FuelCertStringToList.ExtractFuelBlend(fullText), FuelCertStringToList.ExtractDate(fullText));

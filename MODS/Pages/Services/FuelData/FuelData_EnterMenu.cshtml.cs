@@ -31,8 +31,17 @@ namespace MODS.Pages.Services.FuelData
             if (ModelState.IsValid) //&& Pdf_Data.FileName.ContentType == "application/pdf")
             {
                 //HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, FuelCertificateImport.ImportPdf(Pdf_Data.Document));
-
-                PdfDataTags.DataAndSourceDoc dataAndSourceDoc = FuelCertificateImport.ImportPdf(ThisFile);
+                PdfDataTags.DataAndSourceDoc dataAndSourceDoc;
+                using (MemoryStream memStream = new MemoryStream())
+                {
+                    ThisFile.CopyTo(memStream);
+                    byte[] pdfBytes = memStream.ToArray();
+                    dataAndSourceDoc = FuelCertificateImport.ImportPdf(memStream, ThisFile.FileName, pdfBytes);
+                }
+                
+                //PdfDataTags.DataAndSourceDoc dataAndSourceDoc = FuelCertificateImport.ImportPdf(ThisFile);
+                
+                //dataAndSourceDoc.SourceFileBytes = System.IO.Stream (ThisFile);
 
                 HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
