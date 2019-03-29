@@ -59,13 +59,13 @@
 	<link rel="stylesheet" href="~/css/forms/entermenu.css" />
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
-	<script src="~/js/forms/enter_viewmenu/entermenu.js" type="text/javascript"></script>
-	<script src="~/js/forms/enter_viewmenu/tables.js" type="text/javascript"></script>
+	<script src="~/js/forms/enterViewMenu/enterMenu.js" type="text/javascript"></script>
+	<script src="~/js/forms/enterViewMenu/enterViewMenuTables.js" type="text/javascript"></script>
 
 	<!-- stylesheets for accordion menus -->
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/filtersort.css" />
-	<script src="~/js/accordionmenu.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/filtersort.css" />
+	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
 </head>
 
 <body>
@@ -87,7 +87,7 @@
 			<!-- table filtering (accordion menu) -->
 			<form method="post">
 				<div class="accordion_single">
-					<button class="accordion_button" type="button" onclick="accordionmenu(0)">Filter Data</button>
+					<button class="accordion_button" type="button" onclick="accordionMenu(0)">Filter Data</button>
 					<div class="accordion_panel">
 						<div class="accordion_datacontainer">
 							<div class="filter_variable_container">
@@ -140,7 +140,7 @@
 			<div class="entermenu_text">Choose Configuration to Edit:</div>
 			<form method="post">
 				<div class="accordion_single">
-					<button class="accordion_button" type="button" onclick="accordionmenu(1)">Filter Data</button>
+					<button class="accordion_button" type="button" onclick="accordionMenu(1)">Filter Data</button>
 					<div class="accordion_panel">
 						<div class="accordion_datacontainer">
 							<div class="filter_variable_container">

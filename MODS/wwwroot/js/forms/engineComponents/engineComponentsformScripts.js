@@ -1,5 +1,36 @@
 ﻿//functions to manage formatting of engine component forms during runtime
-//code for pdfButton.js is in js/forms folder as it can apply to more than just engine component forms
+
+function newExistingValue(form, type, value) {
+	var dropdown = "#" + form + "_" + type + "_dropDown";
+	var input = "#" + form + "_" + type + "_input";
+	var newbutton = "#" + form + "_" + type + "_newButton";
+	var existingbutton = "#" + form + "_" + type + "_existingButton";
+
+	if (value == "new") {
+		$(dropdown).prop("disabled", true);
+		$(dropdown).hide();
+		$(newbutton).prop("disabled", true);
+		$(newbutton).hide();
+		$(input).show();
+		$(input).prop("disabled", false);
+		$(existingbutton).show();
+		$(existingbutton).prop("disabled", false);
+	} else if (value == "existing") {
+		$(dropdown).prop("disabled", false);
+		$(dropdown).show();
+		$(newbutton).prop("disabled", false);
+		$(newbutton).show();
+		$(input).hide();
+		$(input).prop("disabled", true);
+		$(existingbutton).hide();
+		$(existingbutton).prop("disabled", true);
+	}	
+}
+
+function formSubmit() {
+	$(".newComponent_addNewButton").hide();
+	$(".newComponent_selectExistingButton").hide();
+}
 
 function newHead() {
 	var cylNo = $("#cylinders").val();

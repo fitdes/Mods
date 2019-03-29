@@ -15,33 +15,52 @@
 
 <head>
 	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<script src="~/js/forms/engineComponents/engineComponentsFormScripts.js" type="text/javascript"></script>
+	<script src="~/js/forms/engineComponents/newBoost.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
 </head>
 
 <body>
 	<div class="newcomponent_heading">Create New Boost Unit</div>
 	<hr style="width: 30%; margin-left: 35%" />
+
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off">
+
 			<div class="newcomponent_text">Boost Unit Type <span style="color: red">*</span>:</div>
-			<select class="input" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("boostType"))</select>
+			<select class="input" id="newBoost_type_dropDown" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
 			<span asp-validation-for="Turbo_Data.BoostingType"></span>
+
 			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
-			<select class="input" asp-for="Turbo_Data.Manufacturer">@Html.Raw(Model.TurboDropDown("manufacturer"))</select>
+			<select class="input" id="newBoost_manufacturer_dropDown" asp-for="Turbo_Data.Manufacturer">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
 			<span asp-validation-for="Turbo_Data.Manufacturer"></span>
-			<div class="newcomponent_text">Manufacturer Part Number:</div>
-			<input class="input" asp-for="Turbo_Data.ManufacturerPn" value="" type="text" />
-			<span asp-validation-for="Turbo_Data.ManufacturerPn"></span>
+
 			<div class="newcomponent_text">Customer Part Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Turbo_Data.CustomerPn" value="" type="text" />
+			<div class="newComponent_addNewButton" id="newBoost_customerPn_newButton">Add New</div>
+			<div class="newComponent_selectExistingButton" id="newBoost_customerPn_existingButton" hidden="hidden">Existing</div>
+			<select class="input" id="newBoost_customerPn_dropDown" asp-for="Turbo_Data.Manufacturer"></select>
+			<input class="input" id="newBoost_customerPn_input" asp-for="Turbo_Data.CustomerPn" value="" type="text" hidden="hidden" />
 			<span asp-validation-for="Turbo_Data.CustomerPn"></span>
+
+			<div class="newcomponent_text">Manufacturer Part Number (if applicable):</div>
+			<input class="input" id="newBoost_manufacturerPn_input" asp-for="Turbo_Data.ManufacturerPn" value="" type="text" />
+			<span asp-validation-for="Turbo_Data.ManufacturerPn"></span>
+
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Turbo_Data.SerialNo" value="" type="text" />
 			<span asp-validation-for="Turbo_Data.SerialNo"></span>
+
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
-			<button type="submit" asp-page-handler="Submit">Submit</button>
+
+			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
+
 		</form>
 	</div>
+
+	<script>
+		boostListeners();	//call event listeners to run js functions
+	</script>
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")

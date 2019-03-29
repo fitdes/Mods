@@ -1,5 +1,6 @@
 ﻿.input {
 	width: 60%;
+	height: 30px;
 	font-size: 20px;
 	box-sizing: border-box;
 	background-color: rgba(30, 42, 99, 0.05);
@@ -51,4 +52,7 @@ hr .hr_half {
 .engineconfig_form_link:hover, .engineconfig_form_link:focus {
 	color: red;
 	transition: color 0.1s ease-in;
+}
+span {
+	color: red;
 }

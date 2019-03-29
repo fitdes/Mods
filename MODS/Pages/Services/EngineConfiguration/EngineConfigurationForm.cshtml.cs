@@ -22,24 +22,24 @@ namespace MODS.Pages.Services.EngineConfiguration
         public CoolantData Coolant_Data { get; set; }
         [BindProperty]
         public BlockGeometry Block_Geometry { get; set; }
-        [BindProperty]
-        public TurboCount Turbo_Count { get; set; }
 		[BindProperty]
-		public List<TurboData> Turbo_Data { get; set; } = new List<TurboData>();	//create a list when binding multiple instances of the same object --> add new members to list when binding (on page)
+		public HeadCount Head_Count { get; set; }
+		[BindProperty]
+		public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
 		[BindProperty]
 		public CamCount Cam_Count { get; set; }
 		[BindProperty]
 		public List<CamData> Cam_Data { get; set; } = new List<CamData>();
 		[BindProperty]
-		public HeadCount Head_Count { get; set; }
+		public List<PistonData> Piston_Data { get; set; } = new List<PistonData>(); //no Piston_Count class required --> always same as cylinder no
 		[BindProperty]
-		public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
-        [BindProperty]
-        public InjConfigData Inj_ConfigData { get; set; }
-        [BindProperty]
-        public List<InjData> Inj_Data { get; set; } = new List<InjData>();
-        [BindProperty]
-        public List<PistonData> Piston_Data { get; set; } = new List<PistonData>(); //no Piston_Count class required --> always same as cylinder no
+		public InjConfigData Injector_ConfigData { get; set; }
+		[BindProperty]
+		public List<InjData> Injector_Data { get; set; } = new List<InjData>();
+		[BindProperty]
+		public BoostCount Boost_Count { get; set; }
+		[BindProperty]
+		public List<BoostData> Boost_Data { get; set; } = new List<BoostData>();	//create a list when binding multiple instances of the same object --> add new members to list when binding (on page)
 
         //load data from sql db
         public (int boostNo, int camNo, int headNo, int injNo, int pistNo) LoadData()
@@ -340,7 +340,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 z++;
                 pistSessionVariables.AddRange(new List<string>
                 {
-                    "pistSn" + i, "pistLoc" + i
+                    "pistonSn" + i, "pistonLoc" + i
                 });
             }
             string pistQuery = sql.Select(pistColumns, "TOP 1") +
@@ -491,9 +491,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				Engine_Data, Block_Geometry, Oil_Data, Coolant_Data
 			});
-			for (int i = 0; i < Turbo_Count.Count; i++) //turbo data --> if count = 0 (no turbo) --> list empty
+			for (int i = 0; i < Boost_Count.Count; i++) //turbo data --> if count = 0 (no turbo) --> list empty
 			{
-				objectLists[1].Add(Turbo_Data[i]);
+				objectLists[1].Add(Boost_Data[i]);
 			}
 			for (int i = 0; i < Cam_Count.Count; i++)	//cam data
 			{
@@ -503,10 +503,10 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				objectLists[3].Add(Head_Data[i]);
 			}
-            int injNo = (Engine_Data.CylinderNo * Inj_ConfigData.PerCylinder);  //injector data
+            int injNo = (Engine_Data.CylinderNo * Injector_ConfigData.PerCylinder);  //injector data
             for (int i = 0; i < injNo; i++) 
             {
-                objectLists[4].Add(Inj_Data[i]);
+                objectLists[4].Add(Injector_Data[i]);
             }
             int pistNo = Engine_Data.CylinderNo;
             for (int i = 0; i < pistNo; i++)
@@ -694,14 +694,14 @@ namespace MODS.Pages.Services.EngineConfiguration
             List<SqlFilter> turbFilters = new List<SqlFilter>();
             char z = 'a';  //use a character as alias --> can increment in loop
 
-            for (int i = 1; i <= Turbo_Count.Count; i++)  //for as many boost units as specified by user
+            for (int i = 1; i <= Boost_Count.Count; i++)  //for as many boost units as specified by user
             {
                 string zz = z.ToString() + z.ToString();
                 string zzz = z.ToString() + z.ToString() + z.ToString();
                 turbColumns.AddRange(new List<SqlColumn>
                 {
                     new SqlColumn { Name = "turbId" + i, JoinName = "turbId", Join = z.ToString() },  //different parameter name changes param name set in parameterization function
-                    new SqlColumn { Name = "turbLoc" + i, Parameterized = true, Value = Turbo_Data[i - 1].Location }
+                    new SqlColumn { Name = "turbLoc" + i, Parameterized = true, Value = Boost_Data[i - 1].Location }
                 });
                 turbTables.AddRange(new List<SqlTable>
                 {
@@ -713,9 +713,9 @@ namespace MODS.Pages.Services.EngineConfiguration
                 });
                 turbFilters.AddRange(new List<SqlFilter>
                 {
-                    new SqlFilter { Type = "turbSn", ParameterName = "turbSn" + i, Join = z.ToString(), Value = Turbo_Data[i - 1].Serial },   //serial no from turbo table
-                    new SqlFilter { Type = "customerPn", ParameterName = "customerPn" + i, Join = zz, Value = Turbo_Data[i - 1].CustomerPartNo },    //part no from turbType
-                    new SqlFilter { Type = "boostingType", ParameterName = "boostingType" + i, Join = zzz, Value = Turbo_Data[i - 1].Type }    //boosting type from boostingType
+                    new SqlFilter { Type = "turbSn", ParameterName = "turbSn" + i, Join = z.ToString(), Value = Boost_Data[i - 1].Serial },   //serial no from turbo table
+                    new SqlFilter { Type = "customerPn", ParameterName = "customerPn" + i, Join = zz, Value = Boost_Data[i - 1].CustomerPartNo },    //part no from turbType
+                    new SqlFilter { Type = "boostingType", ParameterName = "boostingType" + i, Join = zzz, Value = Boost_Data[i - 1].Type }    //boosting type from boostingType
                 });
                 z++;    //increment character index a --> b --> c etc.
             }
@@ -894,11 +894,11 @@ namespace MODS.Pages.Services.EngineConfiguration
             for (int i = 1; i <= injNo; i++)
             {
                 string zz = z.ToString() + z.ToString();
-                injObj = Inj_Data[i - 1];
+                injObj = Injector_Data[i - 1];
                 injColumns.AddRange(new List<SqlColumn>
                 {
                     new SqlColumn { Name = "injId" + i, JoinName = "injId", Join = z.ToString() },
-                    new SqlColumn { Name = "injLoc" + i, Parameterized = true, Value = Inj_Data[i - 1].Location }
+                    new SqlColumn { Name = "injLoc" + i, Parameterized = true, Value = Injector_Data[i - 1].Location }
                 });
                 injTables.AddRange(new List<SqlTable>
                 {
@@ -909,8 +909,8 @@ namespace MODS.Pages.Services.EngineConfiguration
                 });
                 injFilters.AddRange(new List<SqlFilter>
                 {
-                    new SqlFilter { Type = "injSn", ParameterName = "injSn" + i, Join = z.ToString(), Value = Inj_Data[i - 1].Serial },
-                    new SqlFilter { Type = "injType", Join = zz, Value = Inj_ConfigData.Type }
+                    new SqlFilter { Type = "injSn", ParameterName = "injSn" + i, Join = z.ToString(), Value = Injector_Data[i - 1].Serial },
+                    new SqlFilter { Type = "injType", Join = zz, Value = Injector_ConfigData.Type }
                 });
                 z++;
             }
@@ -1095,188 +1095,22 @@ namespace MODS.Pages.Services.EngineConfiguration
 				engineConfigSaveDataCon.Dispose();
 			}
         }
-        public string DropDownHTML(string type, int componentNo = 0, string condition1 = null, string condition2 = null)
+        public string DropDownHTML(string target, int componentNo = 0)
         {
-            string selectedValue = null;
-			string selector = null;
-			List<SqlColumn> columns = new List<SqlColumn>();
-			List<SqlTable> tables = new List<SqlTable>();
-			List<SqlFilter> filters = new List<SqlFilter>();
-			List<SqlSort> sorts = new List<SqlSort>();
-
-			switch (type)
-            {
-                case "location":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_location");
-					columns.Add(new SqlColumn { Name = "locationType" });
-					tables.Add(new SqlTable { Name = "locationType" });
-                    break;
-                case "project":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_project");
-					columns.Add(new SqlColumn { Name = "(projectCode + ' ' + engineType)" });
-					tables.Add(new SqlTable { Name = "project" });
-                    break;
-                case "engineType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_engineType");
-					columns.Add(new SqlColumn { Name = "engType" });
-					tables.Add(new SqlTable { Name = "engType" });
-                    break;
-                case "boostingType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_boostType" + componentNo);
-					columns.Add(new SqlColumn { Name = "boostingType" });
-					tables.Add(new SqlTable { Name = "boostingType" });
-                    break;
-                case "oilManufacturer":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_oilManufacturer");
-					selector = "DISTINCT";
-					columns.Add(new SqlColumn { Name = "oilManufacturer" });
-					tables.Add(new SqlTable { Name = "oilType" });
-                    break;
-                case "coolantType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_coolantType");
-					selector = "DISTINCT";
-					columns.Add(new SqlColumn { Name = "coolantType" });
-					tables.Add(new SqlTable { Name = "coolantType" });
-                    break;
-				case "oiltype":
-					selectedValue = HttpContext.Session.GetString("engineConfig_oilType");
-					columns.Add(new SqlColumn { Name = "oilRange" });
-					tables.Add(new SqlTable { Name = "oilType" });
-					filters.Add(new SqlFilter { Type = "oilManufacturer", Value = condition1 });
-					sorts.Add(new SqlSort { Type = "oilRange", Order = "ASC" });
-					break;
-				case "oilgrade":
-					selectedValue = HttpContext.Session.GetString("engineConfig_oilGrade");
-					columns.Add(new SqlColumn { Name = "oilGrade" });
-					tables.Add(new SqlTable { Name = "oilType" });
-					filters.AddRange(new List<SqlFilter> {
-						new SqlFilter { Type = "oilManufacturer", Value = condition1 },
-						new SqlFilter { Type = "oilRange", Value = condition2 },
-					});
-					sorts.Add(new SqlSort { Type = "oilGrade", Order = "ASC" });
-					break;
-				case "cltratio":
-					selectedValue = HttpContext.Session.GetString("engineConfig_coolantRatio");
-					columns.Add(new SqlColumn { Name = "coolantRatio" });
-					tables.Add(new SqlTable { Name = "coolantType" });
-					filters.Add(new SqlFilter { Type = "coolantType", Value = condition1 });
-					sorts.Add(new SqlSort { Type = "coolantRatio", Order = "ASC" });
-					break;
-				case "boostcust":
-					selectedValue = HttpContext.Session.GetString("engineConfig_boostCust" + componentNo);
-					columns.Add(new SqlColumn { Name = "customerPn" });
-					tables.Add(new SqlTable
-					{
-						Name = "turbType",
-						Alias = "a",
-						Joins = new List<SqlJoin>
-					{
-						new SqlJoin { Type = "INNER", Table = "boostingType", AliasA = "a", AliasB = "b", ColumnA = "boostingTypeId" }
-					}
-					});
-					filters.Add(new SqlFilter { Type = "boostingType", Value = condition1 });
-					sorts.Add(new SqlSort { Type = "customerPn", Order = "ASC" });
-					break;
-				case "boostsn":
-					selectedValue = HttpContext.Session.GetString("engineConfig_boostSn" + componentNo);
-					columns.Add(new SqlColumn { Name = "turbSn" });
-					tables.Add(new SqlTable
-					{
-						Name = "turbo",
-						Alias = "a",
-						Joins = new List<SqlJoin>
-					{
-						new SqlJoin { Type = "INNER", Table = "turbType", AliasA = "a", AliasB = "b", ColumnA = "turbTypeId" },
-						new SqlJoin { Type = "INNER", Table = "boostingType", AliasA = "b", AliasB = "c", ColumnA = "boostingTypeId" }
-					}
-					});
-					filters.AddRange(new List<SqlFilter> {
-						new SqlFilter { Type = "boostingType", Value = condition1 },
-						new SqlFilter { Type = "customerPn", Value = condition2 },
-					});
-					break;
-                case "camType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_camType" + componentNo);
-                    selector = "DISTINCT";
-                    columns.Add(new SqlColumn { Name = "camType" });
-                    tables.Add(new SqlTable { Name = "camType" });
-                    sorts.Add(new SqlSort { Type = "camType", Order = "DESC" });    //intake first
-                    break;
-				case "camsn":
-					selectedValue = HttpContext.Session.GetString("engineConfig_camSn" + componentNo);
-					columns.Add(new SqlColumn { Name = "camSn" });
-					tables.Add(new SqlTable { Name = "cam", Alias = "a", Joins = new List<SqlJoin>
-					{
-						new SqlJoin { Type = "INNER", Table = "camType", AliasA = "a", AliasB = "b", ColumnA = "camTypeId" }
-					}
-					});
-					filters.Add(new SqlFilter { Type = "camType", Join = "b", Value = condition1 });
-                    sorts.Add(new SqlSort { Type = "camAdded", Order = "DESC" });
-                    break;
-				case "headSn":
-					selectedValue = HttpContext.Session.GetString("engineConfig_headSn" + componentNo);
-					columns.Add(new SqlColumn { Name = "headSn" });
-					tables.Add(new SqlTable { Name = "head" });
-					sorts.Add(new SqlSort { Type = "headAdded", Order = "DESC" });
-					break;
-                case "injType":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_injType");
-                    selector = "DISTINCT";
-                    columns.Add(new SqlColumn { Name = "injType" });
-                    tables.Add(new SqlTable { Name = "injType" });
-                    sorts.Add(new SqlSort { Type = "injType", Order = "DESC" });    //PFI first
-                    break;
-                case "injsn":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_injSn" + componentNo);
-                    columns.Add(new SqlColumn { Name = "injSn" });
-                    tables.Add(new SqlTable
-                    {
-                        Name = "inj",
-                        Alias = "a",
-                        Joins = new List<SqlJoin>
-                        {
-                            new SqlJoin { Type = "INNER", Table = "injType", AliasA = "a", AliasB = "b", ColumnA = "injTypeId" }
-                        }
-                    });
-                    filters.Add(new SqlFilter { Type = "injType", Join = "b", Value = condition1 });
-                    sorts.Add(new SqlSort { Type = "injAdded", Order = "DESC" });
-                    break;
-                case "pistSn":
-                    selectedValue = HttpContext.Session.GetString("engineConfig_pistSn" + componentNo);
-                    columns.Add(new SqlColumn { Name = "pistonSn" });
-                    tables.Add(new SqlTable { Name = "piston" });
-                    sorts.Add(new SqlSort { Type = "pistonAdded", Order = "DESC" });
-                    break;
-				default:
-                    return "";
-            }
-
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns, selector) + sql.From(tables);
-			if (filters != null) { query += sql.Where(filters); }
-			if (sorts != null) { query += sql.Order(sorts); }
-			query += SqlQueries.End;
-
-			using (SqlConnection dropdownCon = new SqlConnection())
-            {
-				sql.Connect(dropdownCon);
-				List<string> dropdownOptions = sql.ExecuteList(dropdownCon, query, columns, filters);
-				HtmlBuilder html = new HtmlBuilder();
-				string dropdownHTML = html.BuildDropdown(dropdownOptions, selectedValue);
-                return dropdownHTML;
-            }
+			FormInputs fi = new FormInputs();
+			return fi.DropDowns(target, componentNo: componentNo);
         }
 		//function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
-        public JsonResult OnPostConditionalDropDown(string type, string condition1, string condition2 = null, int componentNo = 0, 
-			int maxComponentNo = 0)
+        public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {
-			if (componentNo > maxComponentNo)   //check
-			{
-				return new JsonResult("");
-			}
-			string dropdownHTML = DropDownHTML(type, componentNo, condition1, condition2);	//call dropdown function
-			return new JsonResult(dropdownHTML);
+			FormInputs fi = new FormInputs();
+			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
+		public JsonResult OnPostAJAXRedirect(string type)
+		{
+			HttpContext.Session.SetBoolean("newComponent_subForm", true);
+			return new JsonResult("Success!");
+		}
         public IActionResult OnPostSubmit()
         {
 			if (ModelState.IsValid)
@@ -1365,21 +1199,21 @@ namespace MODS.Pages.Services.EngineConfiguration
         [RegularExpression(@"^-?\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]  //allows -ve values
         public decimal? PinOffset { get; set; }
     }
-    public class TurboCount	//number of boost units --> used to determine number of entries to add/update in turbo data sql table
-    {
-        public int Count { get; set; }
-    }
-    public class TurboData	//boost unit data --> one set per unit, need to bind 4 times
-    {
-        [Required(ErrorMessage = "Boost Unit Type Required!")]
-        public string Type { get; set; }
-        [Required(ErrorMessage = "Part Number Required!")]	//will only look at either dropdown or text input for value --> one will always be disabled so no conflict
-        public string CustomerPartNo { get; set; }
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
-        public string Location { get; set; }
-    }
+	public class HeadCount
+	{
+		public int Count { get; set; }
+	}
+	public class HeadData
+	{
+		[Required(ErrorMessage = "Manufacturer Required!")]
+		public string Manufacturer { get; set; }
+		[Required(ErrorMessage = "Part Number Required!")]
+		public string PartNo { get; set; }
+		[Required(ErrorMessage = "Serial Number Required!")]
+		public string Serial { get; set; }
+		[Required(ErrorMessage = "Location Required!")]
+		public string Location { get; set; }
+	}
 	public class CamCount
 	{
 		public int Count { get; set; }
@@ -1388,22 +1222,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 	{
 		[Required(ErrorMessage = "Camshaft Type Required!")]
 		public string Type { get; set; }
+		[Required(ErrorMessage = "Part Number Required!")]
+		public string PartNo { get; set; }
 		[Required(ErrorMessage = "Serial Number Required!")]
 		public string Serial { get; set; }
 		[Required(ErrorMessage = "MOP Required!")]
 		[RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]
 		public decimal MOP { get; set; }
-		[Required(ErrorMessage = "Location Required!")]
-		public string Location { get; set; }
-	}
-	public class HeadCount
-	{
-		public int Count { get; set; }
-	}
-	public class HeadData
-	{
-		[Required(ErrorMessage = "Serial Number Required!")]
-		public string Serial { get; set; }
 		[Required(ErrorMessage = "Location Required!")]
 		public string Location { get; set; }
 	}
@@ -1414,16 +1239,41 @@ namespace MODS.Pages.Services.EngineConfiguration
 	}
 	public class InjData
 	{
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
-        public string Location { get; set; }
-    }
+        [Required(ErrorMessage = "Manufacturer Required!")]
+		public string Manufacturer { get; set; }
+		[Required(ErrorMessage = "Part Number Required!")]
+		public string PartNo { get; set; }
+		[Required(ErrorMessage = "Serial Number Required!")]
+		public string Serial { get; set; }
+		[Required(ErrorMessage = "Location Required!")]
+		public string Location { get; set; }
+	}
 	public class PistonData
 	{
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
+		[Required(ErrorMessage = "Manufacturer Required!")]
+		public string Manufacturer { get; set; }
+		[Required(ErrorMessage = "Part Number Required!")]
+		public string PartNo { get; set; }
+		[Required(ErrorMessage = "Serial Number Required!")]
+		public string Serial { get; set; }
+		[Required(ErrorMessage = "Location Required!")]
         public string Location { get; set; }
     }
+	public class BoostCount //number of boost units --> used to determine number of entries to add/update in turbo data sql table
+	{
+		public int Count { get; set; }
+	}
+	public class BoostData  //boost unit data --> one set per unit, need to bind 4 times
+	{
+		[Required(ErrorMessage = "Boost Unit Type Required!")]
+		public string Type { get; set; }
+		[Required(ErrorMessage = "Manufacturer Required!")]
+		public string Manufacturer { get; set; }
+		[Required(ErrorMessage = "Part Number Required!")]  //will only look at either dropdown or text input for value --> one will always be disabled so no conflict
+		public string CustomerPartNo { get; set; }
+		[Required(ErrorMessage = "Serial Number Required!")]
+		public string Serial { get; set; }
+		[Required(ErrorMessage = "Location Required!")]
+		public string Location { get; set; }
+	}
 }

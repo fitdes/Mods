@@ -1,0 +1,179 @@
+﻿function conditionalAutoFill(formArea, target, condition1, componentNo) {
+	//elements and values
+	var targetElementName;
+	var condition1ElementName;
+	if (componentNo != null && componentNo > 0) {
+		targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
+		condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+	} else {
+		targetElementName = "#" + formArea + "_" + target + "_input";
+		condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
+	}
+	var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+	var maxComponentNo = maxComponentNoFn(formArea);
+
+	//ajax call setup
+	var pathname = window.location.pathname;
+	var handler = "?handler=AJAX";
+	var actionpath = pathname + handler;
+
+	//ajax call
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			type: "autoFill",
+			target: formArea + "_" + target,
+			condition1: condition1Value,
+			condition2: null,
+			componentNo: componentNo,
+			maxComponentNo: maxComponentNo
+		},
+		success: function (data) {
+			$(targetElementName).prop("disabled", false);
+			$(targetElementName).val(data);
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+}
+
+function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo) {
+	//get target and condition element names and values
+	var targetElementName;
+	var condition1ElementName;
+	var condition2ElementName;
+	var condition3ElementName;
+	if (componentNo != null && componentNo > 0) {
+		targetElementName = "#" + formArea + "_" + target + componentNo + "_dropDown";
+		condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+		condition2ElementName = "#" + formArea + "_" + condition2 + componentNo + "_dropDown";
+		condition3ElementName = "#" + formArea + "_" + condition3 + componentNo + "_dropDown";
+	} else {
+		targetElementName = "#" + formArea + "_" + target + "_dropDown";
+		condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
+		condition2ElementName = "#" + formArea + "_" + condition2 + "_dropDown";
+		condition3ElementName = "#" + formArea + "_" + condition3 + "_dropDown";
+	}
+
+	//special case --> injector type
+	if (formArea == "engineConfig_injector" && condition1 == "type") {
+		condition1ElementName = "#engineConfig_injector_type_dropDown";
+	}
+
+	var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+	var condition2Value;
+	if (condition2 != null) {
+		condition2Value = $(condition2ElementName).children("option").filter(":selected").text();
+	}
+	var condition3Value;
+	if (condition3 != null) {
+		condition3Value = $(condition3ElementName).children("option").filter(":selected").text();
+	}
+	var maxComponentNo = maxComponentNoFn(formArea);
+
+	//ajax call vars
+	var pathname = window.location.pathname;
+	var handler = "?handler=AJAX";
+	var actionpath = pathname + handler;
+
+	//ajax call
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			type: "dropDown",
+			target: formArea + "_" + target,
+			condition1: condition1Value,
+			condition2: condition2Value,
+			condition3: condition3Value,
+			componentNo: componentNo,
+			maxComponentNo: maxComponentNo
+		},
+		success: function (data) {
+			$(targetElementName).prop("disabled", false);
+			$(targetElementName).html(data);
+			//conditionalDropDownFormatting(formArea, target, componentNo);
+		},
+		error: function () {
+			alert("AJAX Request Failed, Contact Support");
+		}
+	});
+}
+
+function maxComponentNoFn(formArea) {
+	var maxComponentNo;
+	switch (formArea) {
+		case "engineConfig_head":
+			maxComponentNo = 4;//change
+			break;
+		case "engineConfig_cam":
+			maxComponentNo = 4;
+			//maxComponentNo = $("input:radio[name='Cam_Count.Count']:checked").val()
+			break;
+		case "engineConfig_piston":
+			maxComponentNo = 12;
+			break;
+		case "engineConfig_injector":
+			maxComponentNo = 24;
+			/*var cylNo = $("#cylinders").val();
+			var perCyl = $("input:radio[name='Inj_ConfigData.PerCylinder']:checked").val();
+			if (!cylNo) {
+				maxComponentNo = perCyl;
+			} else {
+				maxComponentNo = cylNo * perCyl;
+			}*/
+			break;
+		case "engineConfig_boost":
+			maxComponentNo = 4;
+			//maxComponentNo = $("input:radio[name='Turbo_Count.Count']:checked").val()
+			break;
+		default:
+			maxComponentNo = 0;
+			break;
+	}
+	return maxComponentNo;
+}
+
+function redirect(type) {
+	//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
+	var component;
+	switch (type) {
+		case "engineConfig_head":
+			component = "Head";
+			break;
+		case "engineConfig_cam":
+			component = "Cam";
+			break;
+		case "engineConfig_piston":
+			component = "Piston";
+			break;
+		case "engineConfig_injector":
+			component = "Injector";
+			break;
+		case "engineConfig_boost":
+			component = "Boost";
+			break;
+	}
+	window.open("/Services/EngineComponents/New" + component, "_blank");
+	var pathname = window.location.pathname;
+	var handler = "?handler=AJAXRedirect";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			type: type
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+}

@@ -156,6 +156,10 @@ namespace MODS.Tools
             string dropdownHTML = null;
             for (int i = 0; i < options.Count; i++)
             {
+				if (options[i] == "N/A" || options[i] == "Null Placeholder")
+				{
+					continue;
+				}
                 dropdownHTML += _dropdownOpen;
                 if (options[i] == selected)
                 {
