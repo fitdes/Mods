@@ -66,7 +66,7 @@ namespace MODS.Tools
         private static List<PdfDataTags.BookEnd> Gas_98E0()
         {
             List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>
-            {                
+            {
                 new PdfDataTags.BookEnd("RON", "RON", "EN ISO 5164", "MON", 3, 98.0, 99.5),
                 new PdfDataTags.BookEnd("MON", "MON", "EN ISO 5163", "Density", 3),
                 new PdfDataTags.BookEnd("Density", "15°C", "ISO 12185", "DVPE", 5),
@@ -113,18 +113,6 @@ namespace MODS.Tools
                 new PdfDataTags.BookEnd("Net Cal. Val.", "Net Calorific Value", "ASTM D240", "Sample", 4)
 
             };
-            return bookEnds;
-        }
-        
-        private static List<PdfDataTags.BookEnd> CommonDiesel()
-        {
-            double nullVal = -999.999;
-            List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>
-            {
-                new PdfDataTags.BookEnd("MON", "MON", "EN ISO 5163", "Density", 3, 85.0, nullVal),
-
-                new PdfDataTags.BookEnd("Residue", "Residue", "EN ISO 3405% v/v", "Sample", 2, nullVal, 2.0)
-                };
             return bookEnds;
         }
     }

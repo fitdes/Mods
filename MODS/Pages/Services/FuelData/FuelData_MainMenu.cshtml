@@ -1,0 +1,41 @@
+﻿@page
+@model MODS.Pages.Services.FuelData.FuelData_MainMenuModel
+@{
+    //service main menu/landing page
+
+    ViewData["Title"] = "Fuel Data (Main Menu)";
+
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+    HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_MainMenu");
+
+    int[] accessLevels = { 1, 2, 3, 4, 5 };
+    HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
+    //reset form session storage variables
+    //Model.ClearFormSession();
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
+</head>
+
+<body>
+    <div class="twotilemenu_container">
+        <div class="twotilemenu_buttons">
+            <div class="twotilemenu_links">
+                <!-- form main menu just has links to sub-menus -->
+                <a class="twotilemenu_link_left" style="padding-top: 75px" href="/Services/FuelData/FuelData_EnterMenu">Enter New<br />Fuel Report</a>
+                <a class="twotilemenu_link_right" style="padding-top: 75px" href="/Services/FuelData/FuelData_ViewMenu">View / Update<br />Fuel Report</a>
+            </div>
+        </div>
+        <div class="twotilemenu_images">            
+            <div class="twotilemenu_image_left"><img src="~/images/web_sources/oil_drill_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.00)" /></div>
+            <div class="twotilemenu_image_right"><img src="~/images/web_sources/fuel2_cropped_640x360.jpg" style="filter: blur(0.75px); transform: scale(1.00)" /></div>
+        </div>
+    </div>
+</body>
+</html>
