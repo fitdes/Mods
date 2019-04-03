@@ -50,7 +50,6 @@ button:hover {
 	font-size: 20px;
 	margin-top: 1px;
 	box-sizing: border-box;
-	outline: 1px solid black;
 	text-align: center;
 	color: white;
 	background-color: rgb(30, 42, 99);

@@ -15,6 +15,9 @@ function newExistingValue(form, type, value) {
 		$(input).prop("disabled", false);
 		$(existingbutton).show();
 		$(existingbutton).prop("disabled", false);
+		/*//clear autofill inputs
+		$("#" + form + "_manufacturerPn_input").val("");
+		$("#" + form + "_" + "description_input").val("");*/
 	} else if (value == "existing") {
 		$(dropdown).prop("disabled", false);
 		$(dropdown).show();

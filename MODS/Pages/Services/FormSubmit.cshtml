@@ -15,8 +15,8 @@
 	//...come back to submit and get redirected and lose all their data
 
 	//new component forms --> no redirect buttons, instructions to close + return to form instead
-	bool newComponent = Convert.ToBoolean(HttpContext.Session.GetBoolean("submit_newComponent"));
-	HttpContext.Session.Remove("submit_newComponent");
+	bool newComponent = Convert.ToBoolean(HttpContext.Session.GetBoolean("newComponent_subForm"));
+	HttpContext.Session.Remove("newComponent_subForm");
 }
 
 <head>

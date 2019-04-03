@@ -129,9 +129,7 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_name", "New Injector Form");
 				HttpContext.Session.SetString("submit_heading", "Injector Serial No:");
 				HttpContext.Session.SetString("submit_title", Injector_Data.Serial);
-				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
-				HttpContext.Session.SetBoolean("submit_newComponent", true);
-				//redirect
+				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
 			else

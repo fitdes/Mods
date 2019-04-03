@@ -110,28 +110,27 @@ function maxComponentNoFn(formArea) {
 	var maxComponentNo;
 	switch (formArea) {
 		case "engineConfig_head":
-			maxComponentNo = 4;//change
+			maxComponentNo = $("input:radio[name='Head_Count.Count']:checked").val();
 			break;
 		case "engineConfig_cam":
-			maxComponentNo = 4;
-			//maxComponentNo = $("input:radio[name='Cam_Count.Count']:checked").val()
+			maxComponentNo = $("input:radio[name='Cam_Count.Count']:checked").val();
 			break;
 		case "engineConfig_piston":
-			maxComponentNo = 12;
+			//same as cylinderNo
+			maxComponentNo = $("#engineConfig_cylinders").val();
 			break;
 		case "engineConfig_injector":
-			maxComponentNo = 24;
-			/*var cylNo = $("#cylinders").val();
-			var perCyl = $("input:radio[name='Inj_ConfigData.PerCylinder']:checked").val();
+			//cylinderNo * injectors per cylinder
+			var cylNo = $("#engineConfig_cylinders").val();
+			var perCyl = $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
 			if (!cylNo) {
 				maxComponentNo = perCyl;
 			} else {
 				maxComponentNo = cylNo * perCyl;
-			}*/
+			}			
 			break;
 		case "engineConfig_boost":
-			maxComponentNo = 4;
-			//maxComponentNo = $("input:radio[name='Turbo_Count.Count']:checked").val()
+			maxComponentNo = $("input:radio[name='Boost_Count.Count']:checked").val();
 			break;
 		default:
 			maxComponentNo = 0;

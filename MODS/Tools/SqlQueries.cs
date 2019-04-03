@@ -353,7 +353,7 @@ namespace MODS.Tools
 			{
 				for (int i = 0; i < rdr.FieldCount; i++)
 				{
-					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()))	//if string is not null, or if keepNulls is true, all strings
+					if (!string.IsNullOrEmpty(rdr.GetValue(i).ToString()))	//if string is not null
 					{
 						//add all data to a list
 						data.Add(rdr.GetValue(i).ToString());
@@ -570,6 +570,7 @@ namespace MODS.Tools
     //custom data types for data input to functions
     public class SqlColumn
     {
+		string Test { get; set; }
         public string Name;                     //column name
         public string Alias = null;             //nickname e.g. SELECT Name AS 'Alias' etc.
         public string ToVariable = null;        //select value TO a sql variable in SELECT statement e.g SELECT @ToVariable = Name

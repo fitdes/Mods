@@ -54,9 +54,7 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_name", "New Coolant Form");
 				HttpContext.Session.SetString("submit_heading", "Coolant Type:");
 				HttpContext.Session.SetString("submit_title", Coolant_Data.Type);
-				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
-				HttpContext.Session.SetBoolean("submit_newComponent", true);
-				//redirect
+				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
 			else
