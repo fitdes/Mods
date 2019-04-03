@@ -5,6 +5,8 @@
 .menu_header, .menu_footer, .loginlogout_header, .loginlogout_footer {
     position: relative;
     width: 75%;
+    min-width: 900px;
+    max-width: 1200px;
     height: 50px;
     margin: auto;
     margin-bottom: 10px;
@@ -89,6 +91,8 @@
 .body_content, .loginlogout_body_content {
     position: relative;
     width: 75%;
+    min-width: 900px;
+    max-width: 1200px;
     margin: auto;
     margin-bottom: 10px;
     background-color: white;
