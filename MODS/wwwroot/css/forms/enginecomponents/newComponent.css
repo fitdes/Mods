@@ -23,19 +23,19 @@
 }
 
 button {
-    position: relative;
-    width: 19.6%;
-    height: 50px;
-    font-size: 20px;
-    text-align: center;
-    color: white;
-    background-color: rgb(30, 42, 99);
-    transition: background-color 0.1s ease-in;
-    border: none;
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
-    margin-left: 40.2%;
+	position: relative;
+	width: 19.6%;
+	height: 50px;
+	font-size: 20px;
+	text-align: center;
+	color: white;
+	background-color: rgb(30, 42, 99);
+	transition: background-color 0.1s ease-in;
+	border: none;
+	border-radius: 4px;
+	outline: none;
+	cursor: pointer;
+	margin-left: 40.2%;
 }
 button:hover {
 	background-color: grey;
@@ -65,20 +65,20 @@ button:hover {
 }
 
 .newcomponent_text, .inputFileDiv {
-    color: grey;
-    margin-left: 35%;
+	color: grey;
+	margin-left: 35%;
 }
 .inputFileDiv {
-    margin-left: 35%;
+	margin-left: 35%;
 }
 
 .newcomponent_heading, .inputFileIntroDiv {
-    color: red;
-    font-size: 20px;
-    margin-left: 35%;
+	color: red;
+	font-size: 20px;
+	margin-left: 35%;
 }
 .inputFileIntroDiv {
-    font-size: 18px;
+	font-size: 18px;
 }
 
 
@@ -92,21 +92,21 @@ button:hover {
 }
 
 .inputFile + label {
-    position: relative;
-    display: inline-block;
-    box-sizing: border-box;
-    width: 30%;
-    height: 50px;
-    font-size: 20px;
-    text-align: center;
-    color: white;
-    background-color: rgb(30, 42, 99);
-    transition: background-color 0.1s ease-in;
-    border: none;
-    border-radius: 4px;
-    outline: none;
-    cursor: pointer;
-    margin-left: 35%;
+	position: relative;
+	display: inline-block;
+	box-sizing: border-box;
+	width: 30%;
+	height: 50px;
+	font-size: 20px;
+	text-align: center;
+	color: white;
+	background-color: rgb(30, 42, 99);
+	transition: background-color 0.1s ease-in;
+	border: none;
+	border-radius: 4px;
+	outline: none;
+	cursor: pointer;
+	margin-left: 35%;
 }
 .inputFile + label:hover {
 	background-color: grey;

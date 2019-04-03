@@ -18,14 +18,12 @@
 
     string base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
 
-    string fileName = dataandSourceDoc.FileName;
-
-    //System.IO.File.WriteAllBytes("content/fuelPdf.pdf", pdfArray);
-
-    string Supplier = "Concawe"; //dataandSourceDoc.Document.S //
+    string fileName = dataandSourceDoc.MetaData.FileName;
+    string fuelType = dataandSourceDoc.MetaData.FuelType;
+    string fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
+    string date = dataandSourceDoc.MetaData.Date;
 
     Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf());
-    //Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.UploadPdf(Supplier));
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
@@ -38,80 +36,69 @@
 <html>
 
 <head>
-    <link rel="stylesheet" href="~/css/forms/viewmenu.css" />
-    <link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+    <!--accordion menu js-->
+    <script src="~/js/accordionmenu.js"></script>
+
+    <!--accordion menu css-->
+    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
+    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionbuttons.css" />
     <meta name="viewport" content="width=device-width" />
     <title>FuelData_ViewMenu</title>
 </head>
 
 <body>
-    <div class="viewmenu_tablecontainer" style="width: 100%; margin: 0px auto; position: relative; min-height: 1100px; max-height: 1100px">
-        <div class="viewmenu_fuel">
-            @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
-            {
-                <div class="headFont">
-                    @*</div> style="color: gray">*@
-                    <p>Please click "Show all content" if prompted at bottom of page.</p>
-                </div>
-            }
-            @*section for confirming the fuel type*@
-            <div class="fuel_metadata">
-                <div class="newcomponent_text">Fuel Type<span style="color: red">*</span>:</div>
-                <select class="input" asp-for="Pdf_Data.FuelType">
-                    <option value="95 RON">95 RON</option>
-                    <option value="98 RON">98 RON</option>
-                    <option value="100 RON">100 RON</option>
-                    <option value="102 RON">102 RON</option>
-                    <option value="Diesel">Diesel</option>
-                </select>
-                <div class="newcomponent_text">Fuel Supplier<span style="color: red">*</span>:</div>
-                <select class="input" asp-for="Pdf_Data.Supplier">
-                    <option value="Concawe">Concawe</option>
-                    <option value="Other">Other</option>
-                </select>
-                @*<div class="newcomponent_text">RON<span style="color: red">*</span>:</div>
-            <select class="input" asp-for="Pdf_Data.RON">
-                <option value="95">95</option>
-                <option value="98">98</option>
-                <option value="100">100</option>
-                <option value="102">102</option>
-            </select>*@
-            </div>
-            <hr style="width: 30%; margin-left: 35%" />
-            <div id="main_content">
-                <div id="left" style="position:relative">
-                    @*; max-width:413px">*@
-                    @*width: 40%">*@
+    @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
+    {
+        <div class="headFont">
+            Please click <span style="font-weight: bold">Show all content </span>if prompted at bottom of page.
+            <div></div>
+        </div>
+    }
+    <!--accordion menu-->
+    <!-- wrap in container and form tags if using as part of a form, buttons go after last accordion block -->
+    <div class="accordion_single">
+        <button class="accordion_button" type="button" onclick="accordionmenu(0)">Current Certificate</button>
+        <div class="accordion_panel">
+            <div class="accordion_datacontainer">
+                <!--inputs go here-->
+                inputs<br />
+                <!--form buttons go here-->
+                buttons
 
-                    <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="width:30%; float: left; overflow: visible">
-                        @table
-                    </table>
-                </div>
 
-                <div id="right" style="position:relative">
+                <div class="viewmenu_tablecontainer" style="width: 100%; margin: 0px auto; position: relative; min-height: 1100px; max-height: 1100px">
+                    <div class="viewmenu_fuel">
 
-                    @*trial code*@
-                    @*<object data="data:application/pdf;base64,@pdfArray"
-                width="900" height="600" type="application/pdf"></object>*@
+                        <hr style="width: 30%; margin-left: 35%" />
+                        @*section for confirming the fuel type*@
+                        <div class="headFont">
+                            <div id="date"><span style="font-weight: bold">Date: </span>@date</div>
+                            <div id="fuelType"><span style="font-weight: bold">Fuel Type: </span>@fuelType</div>
+                            <div id="fuelBlend"><span style="font-weight: bold">Fuel Blend No: </span>@fuelBlend</div>
+                        </div>
+                        <hr style="width: 30%; margin-left: 35%" />
+                        <div id="main_content">
+                            <div id="left" style="position:relative">
 
-                    @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
+                                <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="width:30%; float: left; overflow: visible">
+                                    @table
+                                </table>
+                            </div>
 
-                    @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
-                    {
-                        <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
-                    }
-                    else
-                    {
-                        <embed src="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
-                    }
+                            <div id="right" style="position:relative">
+                                @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
+                                {
+                                    <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 900px; max-height: 900px; width:70%; float: left" />
+                                }
+                                else
+                                {
+                                    <IFRAME SRC="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; width:65%; float: left" />
+                                }
 
-                    @*<embed src=@Model.PdfFromBytes() style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
 
-                    @*trial code*@
-
-                    @*below code works*@
-                    @*<embed src="~/images/testpdf.pdf#toolbar=0" style="min-height: 1000px; max-height: 1000px; width:70%; float: left" />*@
-
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

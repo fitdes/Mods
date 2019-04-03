@@ -10,50 +10,26 @@ using PdfSharp.Pdf.Content.Objects;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.AspNetCore.Http;
 using MODS.Pages.Services.FuelData;
+using System.IO;
+using System.Text;
 
 namespace MODS.Tools
 {
-    //Class of fuel data categories
-    public class FuelData
+ 
+    public static class PdfImport
     {
-        public string Test { get; set; }
-        public string Method { get; set; }
-        public string Unit { get; set; }
-        public string LimMax { get; set; }
-        public string LimMin { get; set; }
-        public string Result { get; set; }
-    }
-    public class SupplierData
-    {
-        public string FuelBlendNo { get; set; }
-        public string FuelType { get; set; }
-        public string Customer { get; set; }
-        public string Contact { get; set; }
-        public string OrderNo { get; set; }
-        public DateTime Date { get; set; }
-        public string SampleRecCondition { get; set; }
-        public DateTime DateRec { get; set; }
-        public string Notes { get; set; }
-        public string WhoAuth { get; set; }
-        public DateTime DateAuth { get; set; }
-    }
-
-    public static class FuelCertificateImport
-    {
-        //public static PdfDataTags.DataAndSourceDoc ImportPdf(IFormFile document)
-        public static PdfDataTags.DataAndSourceDoc ImportPdf(string FileName)
+        public static PdfDataTags.DataAndSourceDoc ImportPdf(MemoryStream ThisFile, string FileName, byte[] pdfBytes)
         {
             //structure to hold fuel data
             List<PdfDataTags.TableData> tableData = new List<PdfDataTags.TableData>();
+            //string to hold pdf
+            string fullText = string.Empty;
 
-            //example filename - should be driven by form
-           // fileName = "\\\\ukmptnhc0101\\Non Project Data\\Fuel Sample Data\\Barrelled fuel CofA's\\Concawe\\CAF-W18-814 Certificate of Analysis Concawe Case 2 R102-10-3.4.pdf";
             //find document
-            PdfDocument inputDocument = PdfReader.Open(FileName, PdfDocumentOpenMode.ReadOnly);
-            //count pages for loop
-            int count = inputDocument.PageCount;
+            PdfDocument inputDocument = PdfReader.Open(ThisFile, PdfDocumentOpenMode.ReadOnly);
+
             //import pages
-            for (int thisPage = 0; thisPage < count; thisPage++)
+            for (int thisPage = 0; thisPage < inputDocument.PageCount; thisPage++)
             {
                 //extract page
                 PdfPage page = inputDocument.Pages[thisPage];
@@ -61,14 +37,31 @@ namespace MODS.Tools
                 var content = ContentReader.ReadContent(page);
                 //convert to text
                 var text = content.ExtractAllText();
-                //break down text using definitions
-                PdfDataTags.TableData newFuelData = DecipherPdf(String.Join("", text), thisPage);
-
-                tableData.Add(newFuelData);
+                //concantenate pages
+                fullText += String.Join("", text);
             }
 
-            //NEW structure to hold fuel and source file
-            byte[] pdfBytes = System.IO.File.ReadAllBytes(FileName); //System.IO.File.WriteAllBytes("myfile.pdf", bytes);
+            //determine pdf type using data
+            string fuel = PdfFuelType.Fuel(fullText);
+
+            List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>();
+            bookEnds = PdfBookends.GenerateBookends(fuel);
+
+            //break down text using definitions
+            //PdfDataTags.TableData newFuelData = PdfDataTags.ExtractPdfData(fullText, bookEnds);
+            /*
+                calculate hc and oc ratios, AFR unox and AFR ox.
+                sanity check on H+C+O.
+            */
+
+            //find date and blend to show on screen
+
+           // tableData.Add(newFuelData);            
+            tableData.Add(ExtractPdfData(fullText, bookEnds));
+
+            //structure to hold metadata
+            PdfDataTags.MetaData metaData = new PdfDataTags.MetaData(FileName, fuel, FuelCertStringToList.ExtractFuelBlend(fullText), FuelCertStringToList.ExtractDate(fullText));
+
             //pulls paginated rows into single structure
             List<TableRow> tableRow = new List<TableRow>();
             for (int i = 0; i < tableData.Count; i++)
@@ -78,13 +71,14 @@ namespace MODS.Tools
                     tableRow.Add(tableData[i].TableRows[j]);
                 }
             }
-
-            PdfDataTags.DataAndSourceDoc fuelandSource = new PdfDataTags.DataAndSourceDoc(tableRow, pdfBytes, FileName); //, Pdf_Data.Supplier);
+            
+            PdfDataTags.DataAndSourceDoc fuelandSource = new PdfDataTags.DataAndSourceDoc(tableRow, pdfBytes, metaData); //, Pdf_Data.Supplier);
 
             //return fuelData;
             return fuelandSource;
         }
 
+        //"black-box" code snippet from PdfSharp
         public static IEnumerable<string> ExtractAllText(this CObject cObject)
         {
             if (cObject is COperator)
@@ -112,26 +106,49 @@ namespace MODS.Tools
             }
         }
 
-        private static PdfDataTags.TableData DecipherPdf(string fullText, int thisPage)
+        public static PdfDataTags.TableData ExtractPdfData(string fullText, List<PdfDataTags.BookEnd> bookEnds)
         {
-            int fuel = 0;
-            //determine pdf type using data on first page
-            if (thisPage == 0)
+            PdfDataTags.TableData tableData = new PdfDataTags.TableData
             {
-                fuel = PdfFuelType.Fuel(fullText);
+                TableRows = new List<TableRow>()
+            };
+
+            //if (thisPage == 0)
+            //{
+
+            //}
+
+            //fuel 1 = 95 RON
+            //fuel 2 = 98 RON
+            //fuel 3 = 100 RON
+            //fuel 4 = 102 RON
+            //fuel 5 = diesel
+
+            //List<BookEnd> bookEnds = new List<BookEnd>();
+            //bookEnds = PdfBookends.GenerateBookends(fuel);
+
+            //find date in first page
+
+            tableData.TableRows.Add(new TableRow
+            {
+                Columns = new List<TableColumn>
+                    {
+                        new TableColumn{Value = "Test"},
+                        new TableColumn{Value = "Result"},
+                        new TableColumn{Value = "Info"}
+                    }
+            });
+
+            foreach (PdfDataTags.BookEnd bookEnd in bookEnds)
+            {
+                TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
+
+                if (row.Columns[1].Value != string.Empty)
+                {
+                    tableData.TableRows.Add(row);
+                }
             }
-            //breaks down long string into ordered List of Fuel Data
-            return PdfDataTags.ExtractPdfData(fullText, thisPage, fuel);
-
-            /*
-                calculate hc and oc ratios, AFR unox and AFR ox.
-                sanity check on H+C+O.
-            */
-        }
-
-        public static string DataCharacters(string s, PdfDataTags.BookEnd bookEnd)
-        {
-            return s.Substring(s.Length - (bookEnd.Chars + 1));
+            return tableData;
         }
     }
 }

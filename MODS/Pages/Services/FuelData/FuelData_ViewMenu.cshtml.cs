@@ -79,7 +79,6 @@ namespace MODS.Pages.Services.FuelData
         public string FuelType { get; set; }
         [Required(ErrorMessage = "Please select RON")]
         public int RON { get; set; }
-
         public string FileName { get; set; }
     }
 

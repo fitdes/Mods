@@ -131,4 +131,9 @@ tr:hover {
 .headFont {
     color: grey;
     margin-left: 35%;
+
+}
+#headInfo {
+    display: flex;
+    align-items: stretch;
 }
