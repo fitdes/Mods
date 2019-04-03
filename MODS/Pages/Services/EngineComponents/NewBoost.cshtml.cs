@@ -13,32 +13,10 @@ namespace MODS.Pages.Services.EngineComponents
 		[BindProperty]
 		public TurboTypeData Turbo_Data { get; set; }
 
-		public string TurboDropDown(string type)
+		public string TurboDropDown(string target)
 		{
-			List<SqlColumn> columns = new List<SqlColumn>();
-			List<SqlTable> tables = new List<SqlTable>();
-
-			switch (type)
-			{
-				case "boostType":
-					columns.Add(new SqlColumn { Name = "boostingType" });
-					tables.Add(new SqlTable { Name = "boostingType" });
-					break;
-				case "manufacturer":
-					columns.Add(new SqlColumn { Name = "manufacturer" });
-					tables.Add(new SqlTable { Name = "manufacturer" });
-					break;
-			}
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns) + sql.From(tables) + SqlQueries.End;
-			using (SqlConnection newBoostDropdownCon = new SqlConnection())
-			{
-				sql.Connect(newBoostDropdownCon);
-				List<string> dropdownOptions = sql.ExecuteList(newBoostDropdownCon, query, columns);
-				HtmlBuilder html = new HtmlBuilder();
-				string dropdownHTML = html.BuildDropdown(dropdownOptions);
-				return dropdownHTML;
-			}
+			FormInputs fi = new FormInputs();
+			return fi.DropDowns(target);
 		}
 		public void SaveTurbo()
 		{
@@ -129,6 +107,11 @@ namespace MODS.Pages.Services.EngineComponents
 				sql.ExecuteVoid(newBoostSaveCon, saveQuery, checkColumns, checkFilters);
 			}
 		}
+		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
+		{
+			FormInputs fi = new FormInputs();
+			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
+		}
 		public IActionResult OnPostSubmit()
 		{
 			if (ModelState.IsValid)
@@ -140,7 +123,6 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_heading", "Boost Unit Type/Customer Part No:");
 				HttpContext.Session.SetString("submit_title", Turbo_Data.BoostingType + "/" + Turbo_Data.CustomerPn);
 				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
-				HttpContext.Session.SetBoolean("submit_newComponent", true);    //tell confirmation page that this is a form within a form
 				return new RedirectResult("/Services/FormSubmit");
 			}
 			else

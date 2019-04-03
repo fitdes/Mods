@@ -1,12 +1,12 @@
 ﻿//functions to make entermenu/viewmenu table filtering work
 
-function filterInput_hideall(target) {
+function filterInputHideAll(target) {
 	var container = document.getElementById(target);
 	if (container.style.display != 'none') {
 		container.style.display = 'none';
 	}
 }
-function filterInput_dropdown(column, tabletype) {
+function filterInputDropDown(column, tabletype) {
 	//function allows user to filter a table based on the values contained in a given column of the table
 	//actually applying filters to sql tables when they load, and storing/stacking filters, is handled by server-side functions
 	

@@ -96,7 +96,7 @@ namespace MODS.Pages.Services.EngineComponents
 		}
 		public IActionResult OnPostSubmit()
         {
-			if (ModelState.IsValid && Cam_Data.Profile.ContentType == "application/pdf")
+			if (ModelState.IsValid)
 			{
 				//save data
 				SaveCam();
@@ -105,9 +105,7 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_name", "New Camshaft Form");
 				HttpContext.Session.SetString("submit_heading", "Cam Type/Serial No:");
 				HttpContext.Session.SetString("submit_title", Cam_Data.Type + "/" + Cam_Data.Serial);
-				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
-				HttpContext.Session.SetBoolean("submit_newComponent", true);
-				//redirect
+				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
 			else
@@ -120,18 +118,14 @@ namespace MODS.Pages.Services.EngineComponents
 	{
 		[Required(ErrorMessage = "Type Required!")]
 		public string Type { get; set; }
-
 		[Required(ErrorMessage = "Duration Required!")]
 		[RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]
 		public decimal Duration { get; set; }
-
 		[Required(ErrorMessage = "Max Lift Required!")]
 		[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
 		public decimal MaxLift { get; set; }
-
-		[Required(ErrorMessage = "Camshaft Profile Required!")]
+		[Tools.FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
 		public IFormFile Profile { get; set; }
-
 		[Required(ErrorMessage = "Serial Number Required!")]
 		public string Serial { get; set; }
 	}

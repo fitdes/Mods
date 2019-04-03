@@ -58,9 +58,7 @@ namespace MODS.Pages.Services.EngineComponents
                 HttpContext.Session.SetString("submit_name", "New Head Form");
                 HttpContext.Session.SetString("submit_heading", "Head Serial No:");
                 HttpContext.Session.SetString("submit_title", Head_Data.Serial);
-                HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
-                HttpContext.Session.SetBoolean("submit_newComponent", true);
-                //redirect
+                HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");                //redirect
                 return new RedirectResult("/Services/FormSubmit");
             }
             else
