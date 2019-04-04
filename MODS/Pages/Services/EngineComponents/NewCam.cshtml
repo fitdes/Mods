@@ -25,17 +25,17 @@
     <div class="newcomponent_heading">Create New Camshaft</div>
     <hr style="width: 30%; margin-left: 35%" />
     <div class="newcomponent_container">
-        <form method="post" enctype="multipart/form-data" autocomplete="off">
+        <form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
             <div class="newcomponent_text">Camshaft Type<span style="color: red">*</span>:</div>
             <select class="input" asp-for="Cam_Data.Type">
                 <option value="Intake">Intake</option>
                 <option value="Exhaust">Exhaust</option>
             </select>
             <span asp-validation-for="Cam_Data.Type"></span>
-            <div class="newcomponent_text">Duration (&#xB0)<span style="color: red">*</span>:</div>
+            <div class="newcomponent_text">Duration (&#xB0 / 1 d.p.)<span style="color: red">*</span>:</div>
             <input class="input" asp-for="Cam_Data.Duration" value="" type="text" />
             <span asp-validation-for="Cam_Data.Duration"></span>
-            <div class="newcomponent_text">Max Lift (mm)<span style="color: red">*</span>:</div>
+            <div class="newcomponent_text">Max Lift (mm / 2 d.p.)<span style="color: red">*</span>:</div>
             <input class="input" asp-for="Cam_Data.MaxLift" value="" type="text" />
             <span asp-validation-for="Cam_Data.MaxLift"></span>
             <div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>

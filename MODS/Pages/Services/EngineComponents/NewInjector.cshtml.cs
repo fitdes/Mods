@@ -147,10 +147,10 @@ namespace MODS.Pages.Services.EngineComponents
 		[Required(ErrorMessage = "Serial Number Required!")]
 		public string Serial { get; set; }
 		[Required(ErrorMessage = "Static Ref Pressure Required!")]
-		//[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+		[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
 		public int QStatRefPress { get; set; }
 		[Required(ErrorMessage = "Max Pressure Required!")]
-		//[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+		[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
 		public int MaxPress { get; set; }
 		[Required(ErrorMessage = "Nozzle Count Required!")]
 		public int NozzleCount { get; set; }

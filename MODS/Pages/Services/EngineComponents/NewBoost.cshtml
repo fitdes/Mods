@@ -25,7 +25,7 @@
 	<hr style="width: 30%; margin-left: 35%" />
 
 	<div class="newcomponent_container">
-		<form method="post" autocomplete="off">
+		<form method="post" autocomplete="off" spellcheck="false">
 
 			<div class="newcomponent_text">Boost Unit Type <span style="color: red">*</span>:</div>
 			<select class="input" id="newBoost_type_dropDown" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>

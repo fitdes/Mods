@@ -15,6 +15,7 @@
 
 	//load previously saved data on page load
 	(int boostNo, int camNo, int headNo, int injNo, int pistonNo) = Model.LoadData();
+
 	string formType = RouteData.Values["text"].ToString();
 	//run js to change boost options as required and populate dropdowns as required - must be after loading data + html elements
 }
@@ -36,7 +37,7 @@
 <body>
 	<!-- general engine info -->
 	<div class="accordion_container">
-		<form method="post" autocomplete="off">
+		<form method="post" autocomplete="off" spellcheck="false">
 			<div class="accordion_single">
 				<button class="accordion_button" type="button">General Engine Data</button>
 				<div class="accordion_panel">
@@ -107,38 +108,38 @@
 					<div class="accordion_datacontainer">
 						<div class="accordion_dc_left">
 
-							<div class="accordion_text">Bore (mm)<span>*</span>:</div>
+							<div class="accordion_text">Bore (mm / 2 decimal places)<span>*</span>:</div>
 							<input class="input" id="engineConfig_bore" asp-for="Block_Geometry.Bore" value="@HttpContext.Session.GetString("engineConfig_bore")" />
 							<span asp-validation-for="Block_Geometry.Bore"></span>
 
-							<div class="accordion_text">Stroke (mm)<span>*</span>:</div>
+							<div class="accordion_text">Stroke (mm / 2 d.p.)<span>*</span>:</div>
 							<input class="input" id="engineConfig_stroke" asp-for="Block_Geometry.Stroke" value="@HttpContext.Session.GetString("engineConfig_stroke")" />
 							<span asp-validation-for="Block_Geometry.Stroke"></span>
 
-							<div class="accordion_text">Rod Length (mm)<span>*</span>:</div>
+							<div class="accordion_text">Rod Length (mm / 2 d.p.)<span>*</span>:</div>
 							<input class="input" asp-for="Block_Geometry.RodLength" value="@HttpContext.Session.GetString("engineConfig_rodLength")" />
 							<span asp-validation-for="Block_Geometry.RodLength"></span>
 
-							<div class="accordion_text">Crank Throw (mm):</div>
+							<div class="accordion_text">Crank Throw (mm / 2 d.p.):</div>
 							<input class="input" asp-for="Block_Geometry.CrankThrow" value="@HttpContext.Session.GetString("engineConfig_crankThrow")" />
 							<span asp-validation-for="Block_Geometry.CrankThrow"></span>
 
-							<div class="accordion_text">Compression Ratio (Nominal):</div>
+							<div class="accordion_text">Compression Ratio (Nominal) (2 d.p.):</div>
 							<input class="input" asp-for="Block_Geometry.CRNominal" value="@HttpContext.Session.GetString("engineConfig_compressionRatio")" />
 							<span asp-validation-for="Block_Geometry.CRNominal"></span>
 
 						</div>
 						<div class="accordion_dc_right">
 
-							<div class="accordion_text">Crank Offset (&#xB0)<span>*</span>:</div>
+							<div class="accordion_text">Crank Offset (&#xB0 / 2 d.p.)<span>*</span>:</div>
 							<input class="input" asp-for="Block_Geometry.CrankOffset" value="@HttpContext.Session.GetString("engineConfig_crankOffset")" />
 							<span asp-validation-for="Block_Geometry.CrankOffset"></span>
 
-							<div class="accordion_text">Pin Offset (&#xB0):</div>
+							<div class="accordion_text">Pin Offset (&#xB0 / 2 d.p.):</div>
 							<input class="input" asp-for="Block_Geometry.PinOffset" value="@HttpContext.Session.GetString("engineConfig_pinOffset")" />
 							<span asp-validation-for="Block_Geometry.PinOffset"></span>
 
-							<div class="accordion_text">Capacity (cm&#xB3)<span>*</span>:<br /></div>
+							<div class="accordion_text">Capacity (cm&#xB3 / 1 d.p.)<span>*</span>:<br /></div>
 							<input class="input" id="engineConfig_capacityCalculated" asp-for="Block_Geometry.Capacity" value="@HttpContext.Session.GetString("engineConfig_capacity")" />
 							<span asp-validation-for="Block_Geometry.Capacity"></span>
 							<div class="accordion_text">
@@ -265,7 +266,7 @@
 								<select class="input" id="engineConfig_cam_serialNo@(i)_dropDown" asp-for="@Model.Cam_Data[i - 1].Serial" disabled="disabled"></select>
 								<span asp-validation-for="@Model.Cam_Data[i - 1].Serial"></span>
 
-								<div class="accordion_text">Maximum Opening Point (MOP) (&#xB0)<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
+								<div class="accordion_text">Maximum Opening Point (MOP / 1 d.p.) (&#xB0)<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
 								<input class="input" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.Cam_Data[i - 1].MOP" value="@HttpContext.Session.GetString("engineConfig_cam_mop" + i)" />
 								<span asp-validation-for="@Model.Cam_Data[i - 1].MOP"></span>
 
@@ -494,10 +495,8 @@
 					</div>
 				</div>
 			</div>
-
-			<div class="accordion_text">Use <span style="color: red">TAB &#x21B9</span> Button to Move Through Form in Order!</div>
 			<div class="accordion_text"><span style="color: red">*</span> Denotes Required Field</div>
-			<button class="accordionbutton_twobutton_submit" type="submit" asp-page-handler="Submit" onclick="enableInputs()">Submit</button>
+			<button class="accordionbutton_twobutton_submit" id="engineConfig_submit" type="submit" asp-page-handler="Submit">Submit</button>
 		</form>
 		<!-- back button in separate form to circumvent model binding when going back to menu -->
 		<form method="post">

@@ -21,23 +21,23 @@
 	<div class="newcomponent_heading">Create New Piston</div>
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
-		<form method="post" autocomplete="off">
+		<form method="post" autocomplete="off" spellcheck="false">
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Piston_Data.Serial" value="" type="text" />
 			<span asp-validation-for="Piston_Data.Serial"></span>
 			<div class="newcomponent_text">Piston Description<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Piston_Data.Description" value="" type="text" />
 			<span asp-validation-for="Piston_Data.Description"></span>
-			<div class="newcomponent_text">Crevice Volume (cm&#xB3)<span style="color: red">*</span>:</div>
+			<div class="newcomponent_text">Crevice Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Piston_Data.CreviceVol" value="" type="text" />
 			<span asp-validation-for="Piston_Data.CreviceVol"></span>
-			<div class="newcomponent_text">Butt Gap (mm)<span style="color: red">*</span>:</div>
+			<div class="newcomponent_text">Butt Gap (mm / 2 d.p.)<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Piston_Data.ButtGap" value="" type="text" />
 			<span asp-validation-for="Piston_Data.ButtGap"></span>
-			<div class="newcomponent_text">Cylinder Volume (cm&#xB3)<span style="color: red">*</span>:</div>
+			<div class="newcomponent_text">Cylinder Volume (cm&#xB3 / 3 d.p.)<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Piston_Data.CylVol" value="" type="text" />
 			<span asp-validation-for="Piston_Data.CylVol"></span>
-			<div class="newcomponent_text">Ring Gap (mm)<span style="color: red">*</span>:</div>
+			<div class="newcomponent_text">Ring Gap (mm / 3 d.p.)<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Piston_Data.RingGap" value="" type="text" />
 			<span asp-validation-for="Piston_Data.RingGap"></span>
 			<div class="newcomponent_text">Cylinder Number<span style="color: red">*</span>:</div>

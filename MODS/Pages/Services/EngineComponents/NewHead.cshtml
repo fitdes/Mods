@@ -25,7 +25,7 @@
 	<div class="newcomponent_heading">Create New Cylinder Head</div>
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
-		<form method="post" autocomplete="off">
+		<form method="post" autocomplete="off" spellcheck="false">
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="Head_Data.Serial" value="" type="text" spellcheck="false" />
 			<span asp-validation-for="Head_Data.Serial"></span>
@@ -44,7 +44,7 @@
 									Model.Head_Cyl.Add(new HeadCyl());
 									<div class="newcomponent_accordion_container" id="newhead@(i)container">
 										<div class="newcomponent_heading">CYLINDER @i</div>
-										<div class="newcomponent_text">Volume (cm&#xB3)<span style="color: red">*</span>:</div>
+										<div class="newcomponent_text">Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
 										<input class="input" id="newhead_cylvol@(i)" asp-for="@Model.Head_Cyl[i - 1].Volume" value="" type="text" />
 										<span asp-validation-for="@Model.Head_Cyl[i - 1].Volume"></span>
 										<hr class="hr_half" />
