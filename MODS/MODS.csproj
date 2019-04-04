@@ -24,4 +24,8 @@
     <PackageReference Include="PDFsharp" Version="1.50.5147" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\DbEFModel\DbEFModel.csproj" />
+  </ItemGroup>
+
 </Project>
