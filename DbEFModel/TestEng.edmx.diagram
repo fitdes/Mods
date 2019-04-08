@@ -4,8 +4,8 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="6a73c84f4d694786973d37a40aa56f58" Name="Diagram1" ZoomLevel="72">
-        <EntityTypeShape EntityType="TestEngModel.aveData" Width="1.5" PointX="35.125" PointY="0.5" IsExpanded="true" />
+      <Diagram DiagramId="6a73c84f4d694786973d37a40aa56f58" Name="Diagram1" ZoomLevel="67">
+        <EntityTypeShape EntityType="TestEngModel.aveData" Width="1.5" PointX="35.125" PointY="0.5" IsExpanded="false" />
         <EntityTypeShape EntityType="TestEngModel.aveDataTemplate" Width="1.5" PointX="29.125" PointY="0.5" IsExpanded="true" />
         <EntityTypeShape EntityType="TestEngModel.boostingType" Width="1.5" PointX="19.125" PointY="3.625" IsExpanded="true" />
         <EntityTypeShape EntityType="TestEngModel.cam" Width="1.5" PointX="15.125" PointY="8.625" IsExpanded="true" />
@@ -28,7 +28,7 @@
         <EntityTypeShape EntityType="TestEngModel.inj" Width="1.5" PointX="23.125" PointY="8.125" IsExpanded="true" />
         <EntityTypeShape EntityType="TestEngModel.injConfig" Width="1.5" PointX="21.125" PointY="8.125" IsExpanded="true" />
         <EntityTypeShape EntityType="TestEngModel.injType" Width="1.5" PointX="25.125" PointY="8.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="TestEngModel.liveData" Width="1.5" PointX="9.125" PointY="16.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="TestEngModel.liveData" Width="1.5" PointX="9.125" PointY="16.625" IsExpanded="false" />
         <EntityTypeShape EntityType="TestEngModel.locationType" Width="1.5" PointX="9.125" PointY="14" IsExpanded="true" />
         <EntityTypeShape EntityType="TestEngModel.manufacturer" Width="1.5" PointX="25.125" PointY="4.25" IsExpanded="true" />
         <EntityTypeShape EntityType="TestEngModel.normName" Width="1.5" PointX="27.125" PointY="0.5" IsExpanded="true" />
