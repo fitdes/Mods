@@ -79,6 +79,7 @@
     <Compile Include="C_metaData.cs">
       <DependentUpon>TestEng.tt</DependentUpon>
     </Compile>
+    <Compile Include="DbEFModel.cs" />
     <Compile Include="dyno.cs">
       <DependentUpon>TestEng.tt</DependentUpon>
     </Compile>
