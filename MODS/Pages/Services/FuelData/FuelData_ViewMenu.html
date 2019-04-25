@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <!--accordion menu js-->
+    <script src="~/js/accordionmenu.js"></script>
+
+    <!--accordion menu css-->
+    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionmenu.css" />
+    <link rel="stylesheet" href="~/css/layoutobjects/accordionmenu/accordionbuttons.css" />
+
+    <!--TO DO insert style css here-->
+    <link href="~/css/forms/viewmenu_v2.css" rel="stylesheet" />
+    <!--TO DO insert style css here-->
+    <meta name="viewport" content="width=device-width" />
+    <title>FuelData_ViewMenu</title>
+    <script type="text/javascript" src="~/js/accordionmenu.js"></script>
+    <script src="~/js/forms/AJAX.js"></script>
+</head>
+
+<body>
+
+    @*<button onclick="accordionmenu(0)">Test</button>*@
+    @if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
+    {
+        <div class="headFont">
+            Please click <span style="font-weight: bold">Show all content </span>if prompted at bottom of page.
+        </div>
+    }
+    <!--accordion menu-->
+    <!-- wrap in container and form tags if using as part of a form, buttons go after last accordion block -->
+    @*<div class="accordion_single">
+            <button class="accordion_button" type="button" onclick="accordionmenu(0)">Current Certificate</button>
+            <div class="accordion_panel">
+                <div class="accordion_datacontainer">
+                    <!--inputs go here-->
+                    inputs<br />
+                    <!--form buttons go here-->
+                    buttons
+                </div>
+            </div>
+        </div>*@
+
+    <div class="accordion_container">
+        <form method="post" autocomplete="off">
+            <div class="viewmenu_tablecontainer" style="width: 100%; margin: 0px auto; position: relative; min-height: 1100px; max-height: 1100px">
+                <div class="viewmenu_fuel">
+                    <hr style="width: 30%" />
+
+                    <!--upper section-->
+                    <div class="headFont">
+                        <div id="date"><span style="font-weight: bold">Date: </span>@date</div>
+                        <div id="fuelType"><span style="font-weight: bold">Fuel Type: </span>@fuelType</div>
+                        <div id="fuelBlend"><span style="font-weight: bold">Fuel Blend No: </span>@fuelBlend</div>
+                    </div>
+
+                    @using asdasdasdsss(Html.BeginForm("Index", "trans_junction", new { id = dataandSourceDoc.TableRow[0].Columns[0].Value }, FormMethod.Get))
+                    {
+                        @Html.TextBox("SearchString")
+                        <button type="submit">View Itsssems"</button>// style as a link if desired
+                    }
+                        <div>
+                            <button class="entermenu_createbutton" type="submit" asp-page-handler="Submit">Submit</button>
+                            <button>Submit</button>
+                        </div>
+                    <hr style="width: 30%" />
+
+                    <!--lower section-->
+                    <div id="main_content">
+                        <!--results from the import-->
+                        <div id="left" style="position:relative">
+                            <table id="fueldata" cellspacing="0" cellpadding="5" border="0" style="min-width: 280px; width:30%; float: left; overflow: visible">
+                                @table
+                            </table>
+                        </div>
+                        <!--pdf displayed on screen-->
+                        <div id="pdf">
+                            <div id="right" style="position:relative">
+                                @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
+                                {
+                                    <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 900px; max-height: 900px;  min-width: 350px; width:65%; float: left" />
+                                }
+                                else
+                                {
+                                    <iframe src="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; min-width: 500px; width:65%; float: left" />
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="accordionbutton_twobutton_submit" type="submit" asp-page-handler="Submit" onclick="enableInputs()">Submit</button>
+        </form>
+    </div>
+    <!-- back button in separate form to circumvent model binding when going back to menu -->
+    <form method="post">
+        <button class="accordionbutton_twobutton_back" type="submit" asp-page-handler="Back">Back</button>
+    </form>
+    </div>
+
+
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
+</body>
+
+
+</html>
