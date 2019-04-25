@@ -40,7 +40,8 @@ namespace MODS
 			if (env.IsDevelopment())
 			{
 				app.UseDeveloperExceptionPage();
-			}
+                app.UseBrowserLink();
+            }
 			app.UseHsts();
 			app.UseHttpsRedirection();
 
