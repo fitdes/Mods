@@ -73,20 +73,24 @@
                     </div>
                     <!--pdf displayed on screen-->
                     <div id="right">
-                        <div class="iframe-container">
-                            @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
-                            {
-                                <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="width: 100%" />
-                            }
-                            else
-                            {
-                                @*<iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>*@
-                                <iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>
-                            }
-                        </div>
+
+                        @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
+                        {
+                            <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="width: 100%" />
+                        }
+                        else
+                        {
+                            @*<iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>*@
+                            <iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>
+                        }
                     </div>
                 </div>
             </div>
+            <button class="accordionbutton_twobutton_submit" id="fueldata_submit" type="submit" asp-page-handler="Submit">Submit</button>
+        </form>
+        <!-- back button in separate form to circumvent model binding when going back to menu -->
+        <form method="post">
+            <button class="accordionbutton_twobutton_back" type="submit" asp-page-handler="Back">Back</button>
         </form>
     </div>
     @section scripts {

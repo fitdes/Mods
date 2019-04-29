@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
-using Microsoft.AspNetCore.Http;
-using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Mvc;
-using System.IO;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -42,7 +41,7 @@ namespace MODS.Pages.Services.FuelData
             return string.Empty;
         }
         //add form data classes/lists to parameters of function called on submission to access form data
-        public void OnPostSubmit(List<FuelTableData> fuelTableData) 
+        public void OnPostSubmit(List<FuelTableData> fuelTableData)
         {
             if (ModelState.IsValid)
             {
@@ -54,6 +53,12 @@ namespace MODS.Pages.Services.FuelData
                     System.Diagnostics.Debug.Write(fuelTableData[i].Value);
                 }
             }
+        }
+
+        public IActionResult OnPostBack()
+        {
+            //redirect back to menu
+            return new RedirectToPageResult("/Services/FuelData/FuelData_EnterMenu");
         }
 
         public string PdfFromBytes()
