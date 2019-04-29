@@ -11,7 +11,7 @@
 }
 
 hr {
-    border: 0px currentColor;
+    border: 0px;
     border-image: none;
     width: 35%;
     height: 1px;
@@ -38,15 +38,17 @@ td {
 
 .split {
     display: inline-block;
+
+    width: 100%;
 }
 
 #left {
-    width: 30%;
+    
     float: left;
 }
 
 #right {
-    width: 60%;
+    
     float: left;
 }
 
@@ -60,7 +62,7 @@ td {
 }
 
 #fuel-view-pdf {
-    min-width: 550px;
+    
     min-height: 1000px;
     max-height: 1000px;
 }
