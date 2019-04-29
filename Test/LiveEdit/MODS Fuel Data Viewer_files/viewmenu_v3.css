@@ -1,0 +1,34 @@
+#top {
+	color: grey;
+}
+
+.top-content-prompt {
+	text-align: center;
+}
+
+.top-text {
+	margin-left: 35%;
+}
+
+hr {
+	width: 35%;
+	height: 1px;
+	background-color: grey;
+	border: 0px;
+}
+
+table {
+	margin: auto;
+	border-collapse: collapse;
+}
+
+#fuel-view-table {
+	font-size: 16px;
+	min-width: 25%;
+	max-width: 25%;
+}
+
+#fuel-view-pdf {
+	min-width: 75%;
+	max-width: 75%;
+}

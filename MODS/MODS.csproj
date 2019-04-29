@@ -12,6 +12,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Pages\Services\FuelData\FuelData_ViewMenu2.html" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="wwwroot\images\testpdf.pdf" />
     <None Include="\\itc.global.mahle\nh-group\Build &amp; Test\10 Test Engineering\16. THE Database\2. Interface\SQL Website Matrix.xlsx" Link="README\SQL Website Matrix.xlsx" />
   </ItemGroup>
@@ -25,6 +29,10 @@
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.3" />
     <PackageReference Include="PDFsharp" Version="1.50.5147" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="4.5.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DbEFModel\DbEFModel.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,259 @@
+﻿<!DOCTYPE HTML>
+<!-- saved from url=(0059)https://localhost:44314/Services/FuelData/FuelData_ViewMenu -->
+<!-- layout page - used to set basic html formatting for multiple pages at once -->
+<!-- layouts do not have any server-side components (ie. no pagemodel) -->
+<!DOCTYPE html PUBLIC "" "">
+<HTML lang="en-gb">
+
+<HEAD>
+  <META content="IE=11.0000" http-equiv="X-UA-Compatible">
+  <!-- js script to check user access level and redirect them if they don't have access to a page or aren't logged in -->
+
+  <SCRIPT src="MODS%20Fuel%20Data%20Viewer_files/jquery.min.js" type="text/javascript"></SCRIPT>
+  <!-- js script to get and display system time and date on page -->
+  <SCRIPT src="MODS%20Fuel%20Data%20Viewer_files/systemDateTime.js" type="text/javascript"></SCRIPT>
+  <!-- metadata -->
+  <META charset="utf-8">
+  <META name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- page title (set in html head on each page)-->
+  <TITLE>MODS: Fuel Data Viewer</TITLE> <!-- links to css sheets for page formatting -->
+  <LINK href="MODS%20Fuel%20Data%20Viewer_files/site.css" rel="stylesheet" type="text/css">
+  <LINK href="MODS%20Fuel%20Data%20Viewer_files/general_layout.css" rel="stylesheet" type="text/css">
+  <LINK href="MODS%20Fuel%20Data%20Viewer_files/validationmessages.css" rel="stylesheet" type="text/css">
+  <META name="GENERATOR" content="MSHTML 11.00.10570.1001">
+</HEAD>
+
+<BODY>
+  <!-- view component to check user login access and redirect them if not sufficient -->
+  <!-- header -->
+  <DIV class="menu_header">
+    <DIV class="mpt_logo"><IMG id="mpt_logo_image" alt="mpt_logo" src="MODS%20Fuel%20Data%20Viewer_files/mpt_logo.png">
+    </DIV><A id="home_button" href="https://localhost:44314/Menus/Admin_MainMenu">Main Menu</A> <A id="info_button"
+      href="https://localhost:44314/Information">Information</A>
+    <DIV class="userdatapanel_container">
+      <DIV id="userdatapanel_name">M0064900/Tom Dwyer</DIV>
+      <DIV id="userdatapanel_access">Administrator</DIV>
+    </DIV><A id="logout_button" href="https://localhost:44314/LoginLogout/Logout">Logout</A>
+  </DIV><!-- show individual page html content here (between header and footer bars) -->
+
+  <DIV class="content">
+    <!--accordion menu js-->
+    <SCRIPT src="MODS%20Fuel%20Data%20Viewer_files/accordionmenu.js"></SCRIPT>
+    <!--accordion menu css-->
+    <LINK href="MODS%20Fuel%20Data%20Viewer_files/accordionmenu.css" rel="stylesheet">
+    <LINK href="MODS%20Fuel%20Data%20Viewer_files/accordionbuttons.css" rel="stylesheet">
+    <!--TO DO insert style css here-->
+    <LINK href="MODS%20Fuel%20Data%20Viewer_files/viewmenu_v3.css" rel="stylesheet">
+    <!--TO DO insert style css here-->
+    <META name="viewport" content="width=device-width">
+    <TITLE>FuelData_ViewMenu</TITLE>
+    <SCRIPT src="MODS%20Fuel%20Data%20Viewer_files/accordionmenu.js" type="text/javascript"></SCRIPT>
+
+    <SCRIPT src="MODS%20Fuel%20Data%20Viewer_files/AJAX.js"></SCRIPT>
+    <!--\\ukmptnhc0101\Non Project Data\Fuel Sample Data\Bulk delivery CofA's\Tank 1-->
+
+    <DIV id="container">
+      <DIV id="top">
+        <DIV class="top-content-prompt"> Please click <SPAN style="font-weight: bold;">Show all
+            content </SPAN>if prompted at bottom of page. </DIV>
+        <HR>
+        <DIV>
+          <DIV id="date" class="top-text"><SPAN style="font-weight: bold;">Date: </SPAN>27/03/2019</DIV>
+          <DIV id="fuelType" class="top-text"><SPAN style="font-weight: bold;">Fuel Type: </SPAN>95
+            E10</DIV>
+          <DIV id="fuelBlend" class="top-text"><SPAN style="font-weight: bold;">Fuel Blend No:
+            </SPAN>CAF-W19/1160</DIV>
+        </DIV>
+        <HR>
+      </DIV>
+      <DIV id="content split">
+        <FORM method="post" autocomplete="off">
+          <!--results from the import-->
+          <DIV id="left" style="position: relative;">
+            <TABLE id="fuel-view-table" style="overflow: visible; float: left;" border="0" cellspacing="0"
+              cellpadding="5">
+              <THEAD>
+                <TR>
+                  <TH>Test</TH>
+                  <TH>Result</TH>
+                  <TH>Info</TH>
+                </TR>
+              </THEAD>
+              <TBODY>
+                <TR>
+                  <TD>RON</TD>
+                  <TD><INPUT name="fuelTableData[0].Value" type="text" size="7" value="95.3"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>MON</TD>
+                  <TD><INPUT name="fuelTableData[1].Value" type="text" size="7" value="85.4"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Density</TD>
+                  <TD><INPUT name="fuelTableData[2].Value" type="text" size="7" value="0.7486"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Sulfur</TD>
+                  <TD><INPUT name="fuelTableData[3].Value" type="text" size="7" value="2.3"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Ethanol</TD>
+                  <TD><INPUT name="fuelTableData[4].Value" type="text" size="7" value="10.0"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Carbon</TD>
+                  <TD><INPUT name="fuelTableData[5].Value" type="text" size="7" value="82.84"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Hydrogen</TD>
+                  <TD><INPUT name="fuelTableData[6].Value" type="text" size="7" value="13.47"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Oxygen</TD>
+                  <TD><INPUT name="fuelTableData[7].Value" type="text" size="7" value="3.69"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Gross Cal. Val.</TD>
+                  <TD><INPUT name="fuelTableData[8].Value" type="text" size="7" value="44.28"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Net Cal. Val.</TD>
+                  <TD><INPUT name="fuelTableData[9].Value" type="text" size="7" value="41.43"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>E70</TD>
+                  <TD><INPUT name="fuelTableData[10].Value" type="text" size="7" value="41.5"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>E100</TD>
+                  <TD><INPUT name="fuelTableData[11].Value" type="text" size="7" value="56.1"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>E150</TD>
+                  <TD><INPUT name="fuelTableData[12].Value" type="text" size="7" value="90.5"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>E180</TD>
+                  <TD><INPUT name="fuelTableData[13].Value" type="text" size="7" value="97.4"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>IBP</TD>
+                  <TD><INPUT name="fuelTableData[14].Value" type="text" size="7" value="35.1"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>10% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[15].Value" type="text" size="7" value="54.3"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>20% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[16].Value" type="text" size="7" value="60.3"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>30% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[17].Value" type="text" size="7" value="64.7"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>40% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[18].Value" type="text" size="7" value="69.0"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>50% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[19].Value" type="text" size="7" value="89.9"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>60% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[20].Value" type="text" size="7" value="104.1"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>70% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[21].Value" type="text" size="7" value="112.2"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>80% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[22].Value" type="text" size="7" value="122.5"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>90% Vol. Evap.</TD>
+                  <TD><INPUT name="fuelTableData[23].Value" type="text" size="7" value="146.4"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>FBP</TD>
+                  <TD><INPUT name="fuelTableData[24].Value" type="text" size="7" value="189.0"></TD>
+                  <TD>Pass</TD>
+                </TR>
+                <TR>
+                  <TD>Residue</TD>
+                  <TD><INPUT name="fuelTableData[25].Value" type="text" size="7" value="0.8"></TD>
+                  <TD>Pass</TD>
+                </TR>
+              </TBODY>
+            </TABLE>
+          </DIV>
+          <!--pdf displayed on screen-->
+
+
+          <DIV id="right" style="position: relative;">
+            <DIV id="fuel-view-pdf">
+              <IFRAME src="about:blank"
+                style="width: 65%; float: left; min-height: 900px; max-height: 900px; min-width: 500px;">
+                &lt;/div&gt; &lt;/div&gt;
+                &lt;/div&gt; &lt;input name="__RequestVerificationToken"
+                type="hidden"
+                value="CfDJ8Ae27j-9EgBEr-CEiA8NC4p_3nmm8j34gYpwpXQKsWMbkPfTQlRBB6yFySUipRWC9d52ADzNkzoS5dWkFLWDFCDHssN5RV-WA_oMIRk6U806eRoHN82jLKEeQMFA1ivfw9OQ_dyGF0MhE5uiNnBT0EE"
+                /&gt;&lt;/form&gt; &lt;/div&gt; &lt;div id="footer"&gt;
+                &lt;form method="post"&gt; &lt;button
+                class="accordionbutton_twobutton_back" type="submit"
+                formaction="/Services/FuelData/FuelData_ViewMenu?handler=Back"&gt;Back&lt;/button&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden"
+                value="CfDJ8Ae27j-9EgBEr-CEiA8NC4p_3nmm8j34gYpwpXQKsWMbkPfTQlRBB6yFySUipRWC9d52ADzNkzoS5dWkFLWDFCDHssN5RV-WA_oMIRk6U806eRoHN82jLKEeQMFA1ivfw9OQ_dyGF0MhE5uiNnBT0EE"
+                /&gt;&lt;/form&gt; &lt;/div&gt; &lt;/div&gt; &lt;!--old
+                section--&gt;&lt; !-- Visual Studio Browser Link --&gt;&lt; script
+                type="text/javascript"
+                src="https://localhost:44399/564956dcf70b4ae6affd4ad333322341/browserLink"
+                async="async" id="__browserLink_initializationData"
+                data-requestId="c033b04322734d52adfeb829a3536e77"
+                data-requestMappingFromServer="False"&gt;&lt;/script&gt;&lt; !-- End Browser
+                Link --&gt;&lt; /body&gt;&lt; /html&gt; &lt;/div&gt; &lt;!-- footer --&gt;
+                &lt;div class="menu_footer"&gt; &lt;span id="systemdate"&gt;&lt;/span&gt;
+                &lt;span id="page_id"&gt;Fuel Data Viewer&lt;/span&gt; &lt;/div&gt; &lt;!--
+                run any js scripts contained in a &lt;script&gt; block on a page after html
+                loading is complete --&gt; &lt;!-- used for client-side input
+                validation/security --&gt; &lt;script
+                src="/lib/jquery-validation/dist/jquery.validate.js"&gt;&lt;/script&gt;
+                &lt;script
+                src="/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"&gt;&lt;/script&gt;
+                &lt; /body&gt;
+                &lt; /html&gt;</IFRAME>
+            </DIV>
+          </DIV>
+        </FORM>
+      </DIV>
+    </DIV>
+  </DIV>
+</BODY>
+
+</HTML>
