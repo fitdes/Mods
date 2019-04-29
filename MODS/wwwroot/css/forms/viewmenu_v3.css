@@ -37,32 +37,32 @@ td {
 
 
 .split {
-    display: inline-block;
-
     width: 100%;
+    display: inline-block;
 }
 
 #left {
-    
     float: left;
+    display: block;
+    width: 25%;
 }
 
 #right {
-    
     float: left;
+    display: block;
+    width: 70%;
 }
 
 #left,
 #right {
-    padding: 10px;
+    padding: 5px;
 }
 
 #fuel-view-table {
     font-size: 16px;
+    overflow: visible;
 }
 
-#fuel-view-pdf {
-    
-    min-height: 1000px;
-    max-height: 1000px;
+.iframe-container {
 }
+

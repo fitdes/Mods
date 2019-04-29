@@ -63,21 +63,25 @@
             <div id="content">
                 <div class="split">
                     <!--results from the import-->
-                    <div id="left" style="position:relative">
-                        <table id="fuel-view-table" style="overflow: visible; float: left;" border="0" cellspacing="0" cellpadding="5">
-                            @table
-                        </table>
+                    <div id="left">
+                        @*<table id="fuel-view-table" style="overflow: visible; float: left;" border="0" cellspacing="0" cellpadding="5">*@
+                        <div class="table-container">
+                            <table id="fuel-view-table" border="0" cellspacing="0" cellpadding="5">
+                                @table
+                            </table>
+                        </div>
                     </div>
                     <!--pdf displayed on screen-->
-                    <div id="right" style="position:relative">
-                        <div class="fuel-view-pdf">
+                    <div id="right">
+                        <div class="iframe-container">
                             @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
                             {
-                                <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="min-height: 1000px; max-height: 1000px;  min-width: 550px" />
+                                <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="width: 100%" />
                             }
                             else
                             {
-                                <iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>
+                                @*<iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>*@
+                                <iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>
                             }
                         </div>
                     </div>
