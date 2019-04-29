@@ -617,24 +617,4 @@ namespace MODS.Tools
 		public string Order;
 		public string Join = null;      //if sorting by a column from another column joined to the main table
 	}
-
-	//entity framework stored procedures
-	//create a class to return all data --> class can contain database entities e.g engine contains headConfig (which contains heads etc.) and oil etc.
-	//execute sp and return to class
-	//use class as normal
-	public class EFTest
-	{
-		static DbEFModel.TestEngEntities ent = new DbEFModel.TestEngEntities();
-        
-		
-		private void StoredProcedureExecute()
-		{
-			//add params and output params? may be handled by stored procedure object
-			//(OUTPUT PARAMS (as entity objects/lists thereof)) = ent.{STORED PROCEDURE NAME}(PARAMS);
-			//do stuff with output
-
-			//https://visualstudiomagazine.com/articles/2014/04/01/calling-stored-procedures-from-entity-framework.aspx
-		}
-	}
-
 }

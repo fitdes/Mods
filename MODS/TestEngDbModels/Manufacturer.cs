@@ -1,0 +1,20 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace MODS.TestEngDbModels
+{
+    public partial class Manufacturer
+    {
+        public Manufacturer()
+        {
+            InjType = new HashSet<InjType>();
+            TurbType = new HashSet<TurbType>();
+        }
+
+        public int ManufacturerId { get; set; }
+        public string Manufacturer1 { get; set; }
+
+        public virtual ICollection<InjType> InjType { get; set; }
+        public virtual ICollection<TurbType> TurbType { get; set; }
+    }
+}

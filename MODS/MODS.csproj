@@ -35,8 +35,4 @@
     <ProjectReference Include="..\DbEFModel\DbEFModel.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\DbEFModel\DbEFModel.csproj" />
-  </ItemGroup>
-
 </Project>
