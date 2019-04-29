@@ -11,7 +11,7 @@
 }
 
 hr {
-    border: 0px currentColor;
+    border: 0px;
     border-image: none;
     width: 35%;
     height: 1px;
@@ -37,30 +37,32 @@ td {
 
 
 .split {
+    width: 100%;
     display: inline-block;
 }
 
 #left {
-    width: 30%;
     float: left;
+    display: block;
+    width: 25%;
 }
 
 #right {
-    width: 60%;
     float: left;
+    display: block;
+    width: 70%;
 }
 
 #left,
 #right {
-    padding: 10px;
+    padding: 5px;
 }
 
 #fuel-view-table {
     font-size: 16px;
+    overflow: visible;
 }
 
-#fuel-view-pdf {
-    min-width: 550px;
-    min-height: 1000px;
-    max-height: 1000px;
+.iframe-container {
 }
+
