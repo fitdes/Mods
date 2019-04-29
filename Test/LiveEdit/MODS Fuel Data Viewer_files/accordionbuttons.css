@@ -1,0 +1,121 @@
+.accordionbutton_threebutton_save {
+	border-radius: 4px;
+	border: currentColor;
+	transition: background-color 0.1s ease-in;
+	border-image: none;
+	width: 19.6%;
+	height: 50px;
+	text-align: center;
+	color: white;
+	font-size: 20px;
+	position: relative;
+	cursor: pointer;
+	background-color: rgb(30, 42, 99);
+}
+
+.accordionbutton_threebutton_submit {
+	border-radius: 4px;
+	border: currentColor;
+	transition: background-color 0.1s ease-in;
+	border-image: none;
+	width: 19.6%;
+	height: 50px;
+	text-align: center;
+	color: white;
+	font-size: 20px;
+	position: relative;
+	cursor: pointer;
+	background-color: rgb(30, 42, 99);
+}
+
+.accordionbutton_twobutton_submit {
+	border-radius: 4px;
+	border: currentColor;
+	transition: background-color 0.1s ease-in;
+	border-image: none;
+	width: 19.6%;
+	height: 50px;
+	text-align: center;
+	color: white;
+	font-size: 20px;
+	position: relative;
+	cursor: pointer;
+	background-color: rgb(30, 42, 99);
+}
+
+.accordionbutton_threebutton_back {
+	border-radius: 4px;
+	border: currentColor;
+	transition: background-color 0.1s ease-in;
+	border-image: none;
+	width: 19.6%;
+	height: 50px;
+	text-align: center;
+	bottom: 10px;
+	color: white;
+	font-size: 20px;
+	position: absolute;
+	cursor: pointer;
+	background-color: rgb(30, 42, 99);
+}
+
+.accordionbutton_twobutton_back {
+	border-radius: 4px;
+	border: currentColor;
+	transition: background-color 0.1s ease-in;
+	border-image: none;
+	width: 19.6%;
+	height: 50px;
+	text-align: center;
+	bottom: 10px;
+	color: white;
+	font-size: 20px;
+	position: absolute;
+	cursor: pointer;
+	background-color: rgb(30, 42, 99);
+}
+
+.accordionbutton_threebutton_save {
+	margin-left: 19.5%;
+}
+
+.accordionbutton_threebutton_submit {
+	margin-left: 0.6%;
+}
+
+.accordionbutton_threebutton_back {
+	margin-left: 59.3%;
+}
+
+.accordionbutton_twobutton_submit {
+	margin-left: 30.3%;
+}
+
+.accordionbutton_twobutton_back {
+	margin-left: 50.1%;
+}
+
+.accordionbutton_threebutton_save:hover {
+	transition: background-color 0.1s ease-in;
+	background-color: grey;
+}
+
+.accordionbutton_threebutton_submit:hover {
+	transition: background-color 0.1s ease-in;
+	background-color: grey;
+}
+
+.accordionbutton_threebutton_back:hover {
+	transition: background-color 0.1s ease-in;
+	background-color: grey;
+}
+
+.accordionbutton_twobutton_submit:hover {
+	transition: background-color 0.1s ease-in;
+	background-color: grey;
+}
+
+.accordionbutton_twobutton_back:hover {
+	transition: background-color 0.1s ease-in;
+	background-color: grey;
+}

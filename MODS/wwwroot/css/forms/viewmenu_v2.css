@@ -1,6 +1,6 @@
 ﻿
 .viewmenu_text {
-    color: grey;
+    color: black;
     margin-bottom: 10px;
 }
 
@@ -15,11 +15,29 @@
     background-color: white;
     box-sizing: border-box;
 }
+    /* table links */
+    .viewmenu_tablecontainer a {
+        color: blue;
+        transition: color ease-out 0.1s;
+    }
+
+        .viewmenu_tablecontainer a:hover {
+            color: red;
+            transition: color ease-out 0.1s;
+        }
+
+
+.viewmenu_fuel_tablecontainer {
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
+
 .viewmenu_fuel {
     max-height: 1050px !important;
     min-height: 1050px !important;
     margin-left: 35px;
 }
+
 table {
     border: 2px solid rgb(30, 42, 99);
     border-collapse: collapse;
@@ -62,6 +80,7 @@ th {
     min-width: 160px;
     max-width: 160px;
 }
+
 td {
     padding-top: 5px;
     padding-bottom: 5px;
@@ -81,6 +100,7 @@ tr {
     max-width: 10px !important;
     /*table-layout: auto !important;*/
 }
+
 div.noscroll {
     /*overflow:visible;*/
 }
@@ -114,28 +134,39 @@ tr:hover {
     transition: background-color linear 0.1s;
 }
 
-/* table links */
-.viewmenu_tablecontainer a {
-    color: blue;
-    transition: color ease-out 0.1s;
-}
 
-    .viewmenu_tablecontainer a:hover {
-        color: red;
-        transition: color ease-out 0.1s;
-    }
-
-/* pdf container */
+/*
 .pdf_container {
     padding: 30px;
+}
+*/
+
+.pdf {
+    height: 940px;
+    min-width: 500px;
+    width: 65%;
+    float: left
 }
 
 .headFont {
     color: grey;
     margin-left: 35%;
-
 }
+
 #headInfo {
     display: flex;
     align-items: stretch;
+}
+/*
+shit gets real he-yah!
+*/
+
+#top {
+    color: grey;
+    margin-left: 35%;
+}
+
+
+hr {
+    width: 30%;
 }
