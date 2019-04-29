@@ -1,0 +1,23 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace MODS.TestEngDbModels
+{
+    public partial class Oil
+    {
+        public Oil()
+        {
+            OilMeas = new HashSet<OilMeas>();
+        }
+
+        public int OilId { get; set; }
+        public int EngId { get; set; }
+        public DateTime OilAdded { get; set; }
+        public decimal? OilQuantity { get; set; }
+        public int OilTypeId { get; set; }
+
+        public virtual Eng Eng { get; set; }
+        public virtual OilType OilType { get; set; }
+        public virtual ICollection<OilMeas> OilMeas { get; set; }
+    }
+}
