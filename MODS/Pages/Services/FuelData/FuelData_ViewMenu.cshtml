@@ -39,6 +39,7 @@
     <title>FuelData_ViewMenu</title>
 
 </head>
+
 <!--\\ukmptnhc0101\Non Project Data\Fuel Sample Data\Bulk delivery CofA's\Tank 1-->
 <body>
     <div id="container">
@@ -76,8 +77,10 @@
                             }
                             else
                             {
-                                @*<iframe src="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; min-width: 550px; width:65%; float: left" />*@
-                                <iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px;  min-width: 550px" />
+                                
+                                    @*<iframe src="@fileName#toolbar=0" style="min-height: 900px; max-height: 900px; min-width: 550px; width:65%; float: left" />*@
+                                   <iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px;  min-width: 550px" ></iframe>
+                                
                             }
                         </div>
                     </div>
@@ -85,8 +88,6 @@
             </div>
         </form>
     </div>
-
-
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")
     }

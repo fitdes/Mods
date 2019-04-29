@@ -35,11 +35,10 @@ td {
     box-sizing: border-box;
 }
 
-/*.split::after {
-    content: "";
-    display: table;
-    clear: both;
-}*/
+
+.split {
+    display: inline-block;
+}
 
 #left {
     width: 30%;
