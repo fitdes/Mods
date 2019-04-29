@@ -1,21 +1,22 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Tools;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Data.SqlClient;
+using DbEFModel;
 
 namespace MODS.Pages.Services.EngineComponents
 {
-    public class NewCoolantModel : PageModel
+	public class NewCoolantModel : PageModel
     {
+		//[BindProperty]
+		//public CoolantData Coolant_Data { get; set; }
 		[BindProperty]
-		public CoolantData Coolant_Data { get; set; }
+		public coolantType FormCoolantType { get; set; }
 
 		public void SaveCoolant()
 		{
-			List<List<SqlColumn>> coolantColumns = new List<List<SqlColumn>>();
+			/*List<List<SqlColumn>> coolantColumns = new List<List<SqlColumn>>();
 			SqlQueries sql = new SqlQueries();
 			string query = null;
 			for (int i = 50; i >= 20; i -= 10)	//start at 50, decrement by 10 to 20
@@ -41,6 +42,20 @@ namespace MODS.Pages.Services.EngineComponents
 			{
 				sql.Connect(coolantCon);
 				sql.ExecuteVoid(coolantCon, query, paramColumns);
+			}*/
+
+			List<coolantType> ratios = new List<coolantType>();
+			for (int i = 0; i <= 3; i++)
+			{
+				ratios.Add(new coolantType());
+				ratios[i].coolantType1 = FormCoolantType.coolantType1;
+				ratios[i].productCode = FormCoolantType.productCode;
+				ratios[i].coolantRatio = (50 - (i * 10)) + ":" + (50 + (i * 10));
+			}
+			using (var context = new TestEngEntities())
+			{
+				context.coolantTypes.AddRange(ratios);
+				context.SaveChanges();
 			}
 		}
         public IActionResult OnPostSubmit()
@@ -53,7 +68,7 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "New Coolant Form");
 				HttpContext.Session.SetString("submit_heading", "Coolant Type:");
-				HttpContext.Session.SetString("submit_title", Coolant_Data.Type);
+				HttpContext.Session.SetString("submit_title", FormCoolantType.coolantType1);
 				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
