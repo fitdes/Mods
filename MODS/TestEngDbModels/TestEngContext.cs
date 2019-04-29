@@ -58,10 +58,13 @@ namespace MODS.TestEngDbModels
         public virtual DbSet<TurbType> TurbType { get; set; }
         public virtual DbSet<Turbo> Turbo { get; set; }
 
+        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
                 optionsBuilder.UseSqlServer("data source=10.147.148.36\\TestEng,1433;initial catalog=TestEng;persist security info=True;user id=TestEng;password=testeng;MultipleActiveResultSets=True;");
             }
         }

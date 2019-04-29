@@ -9,7 +9,7 @@ namespace MODS.Pages.Services.EngineComponents
 	public class NewCoolantModel : PageModel
     {
 		[BindProperty]
-		public CoolantType FormCoolantType { get; set; }
+		public CoolantType UserCoolantType { get; set; }
 
 		public void SaveCoolant()
 		{
@@ -17,8 +17,8 @@ namespace MODS.Pages.Services.EngineComponents
 			for (int i = 0; i <= 3; i++)
 			{
 				NewCoolantTypes.Add(new CoolantType());
-				NewCoolantTypes[i].CoolantType1 = FormCoolantType.CoolantType1;
-				NewCoolantTypes[i].ProductCode = FormCoolantType.ProductCode;
+				NewCoolantTypes[i].CoolantType1 = UserCoolantType.CoolantType1;
+				NewCoolantTypes[i].ProductCode = UserCoolantType.ProductCode;
 				NewCoolantTypes[i].CoolantRatio = (50 - (i * 10)) + ":" + (50 + (i * 10));
 			}
 			using (var context = new TestEngContext())
@@ -37,7 +37,7 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "New Coolant Form");
 				HttpContext.Session.SetString("submit_heading", "Coolant Type:");
-				HttpContext.Session.SetString("submit_title", FormCoolantType.CoolantType1);
+				HttpContext.Session.SetString("submit_title", UserCoolantType.CoolantType1);
 				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
