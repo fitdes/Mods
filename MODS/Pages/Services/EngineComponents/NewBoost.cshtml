@@ -28,27 +28,27 @@
 		<form method="post" autocomplete="off" spellcheck="false">
 
 			<div class="newcomponent_text">Boost Unit Type <span style="color: red">*</span>:</div>
-			<select class="input" id="newBoost_type_dropDown" asp-for="Turbo_Data.BoostingType">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
-			<span asp-validation-for="Turbo_Data.BoostingType"></span>
+			<select class="input" id="newBoost_type_dropDown" asp-for="uBoostingType.BoostingType1">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
+			<span asp-validation-for="uBoostingType.BoostingType1"></span>
 
 			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
-			<select class="input" id="newBoost_manufacturer_dropDown" asp-for="Turbo_Data.Manufacturer">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
-			<span asp-validation-for="Turbo_Data.Manufacturer"></span>
+			<select class="input" id="newBoost_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
+			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
 
 			<div class="newcomponent_text">Customer Part Number<span style="color: red">*</span>:</div>
 			<div class="newComponent_addNewButton" id="newBoost_customerPn_newButton">Add New</div>
 			<div class="newComponent_selectExistingButton" id="newBoost_customerPn_existingButton" hidden="hidden">Existing</div>
-			<select class="input" id="newBoost_customerPn_dropDown" asp-for="Turbo_Data.Manufacturer"></select>
-			<input class="input" id="newBoost_customerPn_input" asp-for="Turbo_Data.CustomerPn" value="" type="text" hidden="hidden" />
-			<span asp-validation-for="Turbo_Data.CustomerPn"></span>
+			<select class="input" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
+			<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="" type="text" hidden="hidden" />
+			<span asp-validation-for="uTurbType.CustomerPn"></span>
 
 			<div class="newcomponent_text">Manufacturer Part Number (if applicable):</div>
-			<input class="input" id="newBoost_manufacturerPn_input" asp-for="Turbo_Data.ManufacturerPn" value="" type="text" />
-			<span asp-validation-for="Turbo_Data.ManufacturerPn"></span>
+			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="" type="text" />
+			<span asp-validation-for="uTurbType.ManufacturerPn"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Turbo_Data.SerialNo" value="" type="text" />
-			<span asp-validation-for="Turbo_Data.SerialNo"></span>
+			<input class="input" asp-for="uTurbo.TurbSn" value="" type="text" />
+			<span asp-validation-for="uTurbo.TurbSn"></span>
 
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />

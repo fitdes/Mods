@@ -78,7 +78,7 @@ namespace MODS.Tools
 			{
 				sql.Connect(newBoostDropdownCon);
 				List<string> autoFillValues = sql.ExecuteList(newBoostDropdownCon, query, columns, filters);
-				string autoFillValue = null;
+				string autoFillValue = null;//""?
 				if (autoFillValues.Count > 0)
 				{
 					autoFillValue = autoFillValues[0];
