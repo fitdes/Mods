@@ -570,8 +570,7 @@ namespace MODS.Tools
 	//custom data types for data input to functions
 	public class SqlColumn
 	{
-		string Test { get; set; }
-		public string Name;                     //column name
+		public string Name { get; set; }                     //column name
 		public string Alias = null;             //nickname e.g. SELECT Name AS 'Alias' etc.
 		public string ToVariable = null;        //select value TO a sql variable in SELECT statement e.g SELECT @ToVariable = Name
 		public string FromVariable = null;      //select value FROM a variable e.g INSERT INTO (table) (Name) SELECT @FromVariable

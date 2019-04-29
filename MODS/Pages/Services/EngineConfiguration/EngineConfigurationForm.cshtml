@@ -17,7 +17,6 @@
 	(int boostNo, int camNo, int headNo, int injNo, int pistonNo) = Model.LoadData();
 
 	string formType = RouteData.Values["text"].ToString();
-	//run js to change boost options as required and populate dropdowns as required - must be after loading data + html elements
 }
 
 <head>
@@ -505,6 +504,7 @@
 	</div>
 
 	<script>
+		//js scripts for loading data into form and making inputs function properly
 		engineConfigListeners();
 		engineConfigLoad(@boostNo, @camNo, @headNo, @injNo, @pistonNo, '@formType');
 	</script>

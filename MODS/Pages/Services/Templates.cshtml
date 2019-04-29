@@ -1,11 +1,12 @@
 ﻿@page
 @model MODS.Pages.Services.TemplatesModel
 @{
-	ViewData["Title"] = "Template"; //title displayed in bottom menu bar (layout)
+	ViewData["Title"] = "##### PAGE TITLE GOES HERE #####"; //title displayed in bottom menu bar (layout)
 
+	//move to layout
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";   //link for main menu button (layout)
 
-	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");   //page to redirect back to if logged out
+	HttpContext.Session.SetString("page", "##### PAGE ADDRESS GOES HERE #####");   //page to redirect back to if logged out
 
 	//access levels for redirect view component --> included as part of layout
 	int[] accessLevels = { 1, 2, 3, 4, 5 };

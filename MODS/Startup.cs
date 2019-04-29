@@ -8,8 +8,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace MODS
 {
-    //configures program startup
-    public class Startup
+	//configures program startup
+	public class Startup
 	{
 		public Startup(IConfiguration configuration)
 		{
