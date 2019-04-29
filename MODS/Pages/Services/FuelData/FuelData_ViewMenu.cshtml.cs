@@ -41,10 +41,13 @@ namespace MODS.Pages.Services.FuelData
         {
             return string.Empty;
         }
-        public void OnPostSubmit(List<FuelTableData> fuelTableData) //add form data classes/lists to parameters of function called on submission to access form data
+        //add form data classes/lists to parameters of function called on submission to access form data
+        public void OnPostSubmit(List<FuelTableData> fuelTableData) 
         {
             if (ModelState.IsValid)
             {
+                //save data to sql db
+                SubmitSqlData.SaveFuelData();
                 //now call sql function etc here
                 for (int i = 0; i < fuelTableData.Count; i++)
                 {
