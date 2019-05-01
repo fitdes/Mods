@@ -1,6 +1,4 @@
-﻿using System;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace MODS.TestEngDbModels
 {
@@ -66,6 +64,7 @@ namespace MODS.TestEngDbModels
             {
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
                 optionsBuilder.UseSqlServer("data source=10.147.148.36\\TestEng,1433;initial catalog=TestEng;persist security info=True;user id=TestEng;password=testeng;MultipleActiveResultSets=True;");
+#warning Heed my warnings Ben.
             }
         }
 

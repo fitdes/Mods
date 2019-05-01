@@ -1,27 +1,84 @@
 ﻿@page
-@using System.Web.Helpers;
-@model MODS.Pages.Services.Graphing.DashModel;
+@model MODS.Pages.Services.Graphing.DashModel
 @{
-    Layout = null;
+    ViewData["Title"] = "Chart Demo";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+    //retrieve data
 }
 
 <!DOCTYPE html>
 
 <html>
 <head>
-    <meta name="viewport" content="width=device-width" />
+    <!-- graphing scripts -->
+    <script src="~/js/importedLibs/ChartBundle.js" type="text/javascript"></script>
+    <!-- graphing css -->
+    <link href="~/css/pages/chart_container.css" rel="stylesheet" />
+
+    <!-- graphing scripts -->
+    @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
     <title>Dash</title>
 </head>
 <body>
-    @{
-        var dataSet = new System.Data.DataSet();
-        var myChart = new Chart(width: 600, height: 400)
-        .AddTitle("Chart Title")
-        .AddSeries(
-            name: "Employee",
-            xValue: new[] { "Peter", "Andrew", "Julie", "Mary", "Dave" },
-            yValues: new[] { "2", "6", "4", "5", "3" })
-        .Write();
-    }
+    <h3>Live data graphs</h3>
+    <div class="chart-config">
+        <div class="accordian_text">
+            Chart data channel:
+            <select class="input" asp-for="Chart_Data.Channel">@Html.Raw(Model.DropDownHTML())</select>
+            <span asp-validation-for="Chart_Data.Channel"></span>
+        </div>
+    </div>
+    <div class="box-body">
+        <div class="chart-container">
+            <canvas id="chart">
+                <p>Your browser does not suppot this chart.</p>
+            </canvas>
+
+
+        </div>
+    </div>
 </body>
 </html>
+
+@*demo here: https://codepen.io/chartjs/pen/YVWZbz*@
+<script>
+    var ctx = document.getElementById('chart');
+    var myChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
+            datasets: [{
+                label: '# of Votes',
+                data: [40.25, 19, 3, 5, 2, 3],
+                backgroundColor: [
+                    'rgb(255, 99, 132)',
+                    'rgb(54, 162, 235)',
+                    'rgb(255, 206, 86)',
+                    'rgb(75, 192, 192)',
+                    'rgb(153, 102, 255)',
+                    'rgb(255, 159, 64)'
+                ],
+                borderColor: [
+                    'rgb(255, 99, 132)',
+                    'rgb(54, 162, 235)',
+                    'rgb(255, 206, 86)',
+                    'rgb(75, 192, 192)',
+                    'rgb(153, 102, 255)',
+                    'rgb(255, 159, 64)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                yAxes: [{
+                    ticks: {
+                        beginAtZero: true
+                    }
+                }]
+            }
+        }
+    });
+
+</script>

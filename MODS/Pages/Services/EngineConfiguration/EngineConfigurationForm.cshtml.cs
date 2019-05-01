@@ -608,6 +608,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			string projectCode = project[0];
 			string engineType = project[1].Trim();
 			//filters
+
 			List<SqlFilter> engFilters = new List<SqlFilter>
 			{
 				new SqlFilter { Type = "locationType", Join = "a", Value = Engine_Data.Location }, //add value to filters if used in UPDATE or INSERT statements
