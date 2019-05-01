@@ -47,10 +47,10 @@
 			<input class="input" asp-for="uHead.HeadSn" value="" type="text" spellcheck="false" />
 			<span asp-validation-for="uHead.HeadSn"></span>
 
-			<div class="newcomponent_text" id="newhead_radiotitle" hidden="hidden">Enter Cylinder Head Measurement Data Now?</div>
+			<div class="newcomponent_text" id="newhead_radiotitle">Enter Cylinder Head Measurement Data Now?</div>
 			<div>
-				<label><input class="newcomponent_radio" asp-for="HeadMeasCheck" type="radio" value="yes" hidden="hidden" disabled="disabled" /><span class="newcomponent_radiotext" hidden="hidden">Yes</span></label>
-				<label><input class="newcomponent_radio" style="margin-left: 0.5%" asp-for="HeadMeasCheck" type="radio" value="no" checked="checked" hidden="hidden" disabled="disabled" /><span class="newcomponent_radiotext" hidden="hidden">No</span></label>
+				<label><input class="newcomponent_radio" asp-for="HeadMeasCheck" type="radio" value="yes" /><span class="newcomponent_radiotext">Yes</span></label>
+				<label><input class="newcomponent_radio" style="margin-left: 0.5%" asp-for="HeadMeasCheck" type="radio" value="no" checked="checked" /><span class="newcomponent_radiotext">No</span></label>
 			</div>
 			<span asp-validation-for="HeadMeasCheck"></span>
 

@@ -2,10 +2,6 @@
 	//##### new/existing buttons #####
 	$("#newHead_pn_newButton").on("click", function () {
 		newExistingValue('newHead', 'pn', 'new');
-		$(".newcomponent_radio").prop("disabled", false);
-		$(".newcomponent_radio").prop("hidden", false);
-		$(".newcomponent_radiotext").prop("hidden", false);
-		$("#newhead_radiotitle").prop("hidden", false);
 		$("input:radio[name='HeadMeasCheck'][value='no']").prop("checked", true);
 		for (var i = 1; i <= 12; i++) {
 			$("#newhead_cylvoltitle" + i).prop("hidden", true);
@@ -19,10 +15,6 @@
 	$("#newHead_pn_existingButton").on("click", function () {
 		newExistingValue('newHead', 'pn', 'existing');
 		conditionalAutoFill('newHead', 'description', 'pn', 0);
-		$(".newcomponent_radio").prop("disabled", true);
-		$(".newcomponent_radio").prop("hidden", true);
-		$(".newcomponent_radiotext").prop("hidden", true);
-		$("#newhead_radiotitle").prop("hidden", true);
 		$("#newhead_cylinders").prop("disabled", true);
 		$("#newhead_cylinders").prop("hidden", true);
 		$("#newhead_cylinders").val(0);

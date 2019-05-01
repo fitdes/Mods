@@ -10,35 +10,12 @@ namespace MODS.Pages.Services.EngineComponents
 {
     public class NewInjectorModel : PageModel
     {
-		[BindProperty]
-		public InjectorData Injector_Data { get; set; }
+		//[BindProperty]
+		//public InjectorData Injector_Data { get; set; }
 
-		public string InjectorDropDown(string type)
-		{
-			List<SqlColumn> columns = new List<SqlColumn>();
-			List<SqlTable> tables = new List<SqlTable>();
-
-			switch (type)
-			{
-				case "manufacturer":
-					columns.Add(new SqlColumn { Name = "manufacturer" });
-					tables.Add(new SqlTable { Name = "manufacturer" });
-					break;
-			}
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns) + sql.From(tables) + SqlQueries.End;
-			using (SqlConnection newInjectorDropdownCon = new SqlConnection())
-			{
-				sql.Connect(newInjectorDropdownCon);
-				List<string> dropdownOptions = sql.ExecuteList(newInjectorDropdownCon, query, columns);
-				HtmlBuilder html = new HtmlBuilder();
-				string dropdownHTML = html.BuildDropdown(dropdownOptions);
-				return dropdownHTML;
-			}
-		}
 		public void SaveInjector()
 		{
-			List<SqlColumn> checkColumns = new List<SqlColumn>
+			/*List<SqlColumn> checkColumns = new List<SqlColumn>
 			{
 				new SqlColumn { Name = "injTypeId" }
 			};
@@ -116,7 +93,17 @@ namespace MODS.Pages.Services.EngineComponents
 				checkColumns.AddRange(newColumns_inj);
 				checkFilters.AddRange(newFilters_injType);
 				sql.ExecuteVoid(newInjectorSaveCon, saveQuery, checkColumns, checkFilters);
-			}
+			}*/
+		}
+		public string InjectorDropDown(string target)
+		{
+			FormInputs fi = new FormInputs();
+			return fi.DropDowns(target);
+		}
+		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
+		{
+			FormInputs fi = new FormInputs();
+			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
 		}
 		public IActionResult OnPostSubmit()
         {
@@ -128,8 +115,9 @@ namespace MODS.Pages.Services.EngineComponents
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "New Injector Form");
 				HttpContext.Session.SetString("submit_heading", "Injector Serial No:");
-				HttpContext.Session.SetString("submit_title", Injector_Data.Serial);
-				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				//redirect
+				//HttpContext.Session.SetString("submit_title", Injector_Data.Serial);
+				HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");				
+				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
 			else
