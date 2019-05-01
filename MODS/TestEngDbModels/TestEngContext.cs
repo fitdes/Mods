@@ -63,16 +63,16 @@ namespace MODS.TestEngDbModels
 			return Startup.ConnectionString;
 		}
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
+		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+		{
+			if (!optionsBuilder.IsConfigured)
+			{
 				var con = GetConnectionString();
-                optionsBuilder.UseSqlServer(con);
-            }
-        }
+				optionsBuilder.UseSqlServer(con);
+			}
+		}
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.3-servicing-35854");
 
@@ -5762,9 +5762,7 @@ namespace MODS.TestEngDbModels
 
                 entity.Property(e => e.OilTypeId).HasColumnName("oilTypeId");
 
-                entity.Property(e => e.DataSheet)
-                    .HasColumnName("dataSheet")
-                    .HasMaxLength(50);
+                entity.Property(e => e.DataSheet).HasColumnName("dataSheet");
 
                 entity.Property(e => e.OilGrade)
                     .HasColumnName("oilGrade")
