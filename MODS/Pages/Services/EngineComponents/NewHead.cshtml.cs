@@ -22,15 +22,19 @@ namespace MODS.Pages.Services.EngineComponents
 		[BindProperty]
 		public string HeadMeasCheck { get; set; }
 		[BindProperty]
-		[Required(ErrorMessage = "Cylinder No. Required!")]
 		[Range(1, 12, ErrorMessage = "1 \u2264 Cylinder Number \u2264 12")]
 		public int CylNo { get; set; }
 		[BindProperty]
-		[Required(ErrorMessage = "Cylinder Volume Required!")]	//may need to change to individual components
-		[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
-		public List<decimal> CylVols { get; set; } = new List<decimal>();
+		public List<CylVol> CylVols { get; set; } = new List<CylVol>();
 
-        public void SaveHead()
+		public class CylVol //internal class for internal data type
+		{
+			[Required(ErrorMessage = "Cylinder Volume Required!")]
+			[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+			public decimal Vol { get; set; }
+		}
+
+		public void SaveHead()
         {
 			//save head and headmeas if applicable (null check)
 			using (var context = new TestEngContext())
@@ -52,11 +56,11 @@ namespace MODS.Pages.Services.EngineComponents
 				//save head
 				context.Head.Add(uHead);
 				//check if headMeas data exists --> assign data and save it
-				if (HeadMeasCheck ==  "true")
+				if (HeadMeasCheck ==  "yes")
 				{
-					for (int i = 0; i < CylNo; i++)
+					for (int i = 0; i < CylVols.Count; i++)
 					{
-						uHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(uHeadMeas, CylVols[i]);
+						uHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(uHeadMeas, CylVols[i].Vol);
 					}
 					uHeadMeas.HeadId = uHead.HeadId;
 					context.HeadMeas.Add(uHeadMeas);
@@ -82,7 +86,7 @@ namespace MODS.Pages.Services.EngineComponents
                 //save data to sql db
                 SaveHead();
                 //session
-                HttpContext.Session.SetString("submit_service", "Eng. Config.");
+                HttpContext.Session.SetString("submit_service", "Eng. Comp.");
                 HttpContext.Session.SetString("submit_name", "New Head Form");
                 HttpContext.Session.SetString("submit_heading", "Head Serial No:");
                 HttpContext.Session.SetString("submit_title", uHead.HeadSn);

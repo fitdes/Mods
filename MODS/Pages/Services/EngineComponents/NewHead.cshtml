@@ -49,27 +49,30 @@
 
 			<div class="newcomponent_text" id="newhead_radiotitle" hidden="hidden">Enter Cylinder Head Measurement Data Now?</div>
 			<div>
-				<label><input class="newcomponent_radio" asp-for="HeadMeasCheck" type="radio" value="yes" hidden="hidden" disabled="disabled"/><span class="newcomponent_radiotext" hidden="hidden">Yes</span></label>
+				<label><input class="newcomponent_radio" asp-for="HeadMeasCheck" type="radio" value="yes" hidden="hidden" disabled="disabled" /><span class="newcomponent_radiotext" hidden="hidden">Yes</span></label>
 				<label><input class="newcomponent_radio" style="margin-left: 0.5%" asp-for="HeadMeasCheck" type="radio" value="no" checked="checked" hidden="hidden" disabled="disabled" /><span class="newcomponent_radiotext" hidden="hidden">No</span></label>
 			</div>
 			<span asp-validation-for="HeadMeasCheck"></span>
 
 			<hr style="width: 30%; margin-left: 35%" />
 
-			<div class="newcomponent_text" hidden="hidden">Number of Cylinders<span style="color: red">*</span>:</div>
-			<input class="input" id="cylinders" asp-for="CylNo" value="" type="number" hidden="hidden" disabled="disabled" />
+			<div class="newcomponent_text" id="newhead_cylinderstitle" hidden="hidden">Number of Cylinders<span style="color: red">*</span>:</div>
+			<input class="input" id="newhead_cylinders" asp-for="CylNo" value="" type="number" hidden="hidden" disabled="disabled" />
 			<span asp-validation-for="CylNo"></span>
+
+			<hr id="newhead_hrtop" style="width: 30%; margin-left: 35%" hidden="hidden" />
 
 			@for (int i = 1; i <= 12; i++)
 			{
-				Model.CylVols.Add(new decimal());
+				Model.CylVols.Add(new NewHeadModel.CylVol());
 
-				<div class="newcomponent_text" id="newhead_cylindertitle@(i)" hidden="hidden">Cylinder @i Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
-				<input class="input" id="newhead_cylvol@(i)" asp-for="@Model.CylVols[i - 1]" value="" type="text" hidden="hidden" disabled="disabled" />
-				<span asp-validation-for="@Model.CylVols[i - 1]"></span>
-
-				<hr id="newhead_hr@(i)" style="width: 30%; margin-left: 35%" hidden="hidden"/>
+				<div class="newcomponent_text" id="newhead_cylvoltitle@(i)" hidden="hidden">Cylinder @i Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
+				<input class="input" id="newhead_cylvol@(i)" asp-for="@Model.CylVols[i - 1].Vol" value="" type="text" hidden="hidden" disabled="disabled" />
+				<span asp-validation-for="@Model.CylVols[i - 1].Vol"></span>
 			}
+
+			<hr id="newhead_hrbottom" style="width: 30%; margin-left: 35%" hidden="hidden" />
+
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
 
 			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>

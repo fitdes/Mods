@@ -9,6 +9,7 @@ namespace MODS.TestEngDbModels
         {
             HeadType = new HashSet<HeadType>();
             InjType = new HashSet<InjType>();
+            PistonType = new HashSet<PistonType>();
             TurbType = new HashSet<TurbType>();
         }
 
@@ -17,6 +18,7 @@ namespace MODS.TestEngDbModels
 
         public virtual ICollection<HeadType> HeadType { get; set; }
         public virtual ICollection<InjType> InjType { get; set; }
+        public virtual ICollection<PistonType> PistonType { get; set; }
         public virtual ICollection<TurbType> TurbType { get; set; }
     }
 }
