@@ -27,7 +27,7 @@ namespace MODS.Tools
 			}
 			return hash;
 		}
-		public string CreateSHA2_512Hash(string word)
+		public static string CreateSHA2_512Hash(string word)
 		{
 			byte[] word_byte = Encoding.ASCII.GetBytes(word);
 			SHA512Managed sha = new SHA512Managed();

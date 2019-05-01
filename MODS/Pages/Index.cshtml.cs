@@ -2,10 +2,10 @@
 using System;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using MODS.Tools;
-using System.Collections.Generic;
+using MODS.TestEngDbModels;
+using System.Linq;
 
 namespace MODS.Pages
 {
@@ -15,33 +15,11 @@ namespace MODS.Pages
 		//login function to get user info from sql db based on windows username (same as mods username)
 		public (string userName, string name, string email, int accessLevel, string accesslevelString) Login()
 		{
-			List<SqlColumn> columns = new List<SqlColumn>
+			using (var context = new TestEngContext())
 			{
-				new SqlColumn { Name = "(firstName + ' ' + lastName)" },
-				new SqlColumn { Name = "internalEmail" },
-				new SqlColumn { Name = "accessLevelId", Join = "a" },
-				new SqlColumn { Name = "accessLevel" }
-			};
-			List<SqlTable> tables = new List<SqlTable>
-			{
-				new SqlTable { Name = "employees", Alias = "a", Joins = new List<SqlJoin>
-				{
-					new SqlJoin { Type = "INNER", Table = "employeeAccessLevel", AliasA = "a", AliasB = "b", ColumnA = "accessLevelId" }
-				}}
-			};
-			string userName = Environment.UserName; //windows username
-			List<SqlFilter> filters = new List<SqlFilter>
-			{
-				new SqlFilter { Type = "userName", Value = userName }	
-			};
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
-
-			using (SqlConnection loginCon = new SqlConnection())
-			{
-				sql.Connect(loginCon);
-				List<string> loginData = sql.ExecuteList(loginCon, query, columns, filters);
-				return (userName, loginData[0], loginData[1], Convert.ToInt32(loginData[2]), loginData[3]);
+				var user = context.Employees.Where(x => x.UserName == Environment.UserName).SingleOrDefault();
+				var access = context.EmployeeAccessLevel.Where(x => x.AccessLevelId == user.AccessLevelId).SingleOrDefault();
+				return (user.UserName, user.FirstName + " " + user.LastName, user.InternalEmail, access.AccessLevelId, access.AccessLevel);
 			}
 		}
 		//function to store user data in server-side session storage (called upon login) --> not included as part of sql execution function ...
@@ -81,8 +59,7 @@ namespace MODS.Pages
 			else
 			{
 				return Page();
-			}
-			
+			}	
 		}
 		//determine what happens when "login as different user" button is pressed
 		public IActionResult OnPostDifferentUser()

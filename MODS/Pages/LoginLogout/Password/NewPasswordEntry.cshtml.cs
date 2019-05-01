@@ -89,7 +89,7 @@ namespace MODS.Pages.LoginLogout.Password
 			if (NewPassword.NewPassword1 == NewPassword.NewPassword2)
 			{
 				HashCreator hc = new HashCreator();
-				string newPasswordEncrypted = hc.CreateSHA2_512Hash(NewPassword.NewPassword1);
+				string newPasswordEncrypted = HashCreator.CreateSHA2_512Hash(NewPassword.NewPassword1);
 				List<SqlColumn> columns = new List<SqlColumn>
 				{
 					new SqlColumn { Name = "passwordEncrypted", Parameterized = true, Value = newPasswordEncrypted }
