@@ -14,13 +14,15 @@ namespace MODS
 	{
 		public Startup(IHostingEnvironment env)
 		{
-			Configuration = new ConfigurationBuilder()
+			ConfigurationRoot = new ConfigurationBuilder()
 				.SetBasePath(env.ContentRootPath)
 				.AddJsonFile("appSettings.json")
 				.Build();
 		}
 
-		public IConfigurationRoot Configuration { get; set; }
+		public IConfiguration Configuration { get; }
+
+		public IConfigurationRoot ConfigurationRoot { get; set; }
 
 		public static string ConnectionString { get; private set; }
 
@@ -42,7 +44,7 @@ namespace MODS
 
 			//EF core db connection
 			services.AddDbContext<TestEngContext>(options =>
-				options.UseSqlServer(Configuration.GetConnectionString("TestEngDatabase")));
+				options.UseSqlServer(ConfigurationRoot.GetConnectionString("TestEngDatabase")));
 		}
 
 		public void Configure(IApplicationBuilder app, IHostingEnvironment env)
@@ -65,7 +67,7 @@ namespace MODS
 					template: "{controller=Home}/{action=Index}/{id?}");
 			});
 
-			ConnectionString = Configuration["ConnectionStrings:TestEngContext"];
+			ConnectionString = ConfigurationRoot["ConnectionStrings:TestEngContext"];
 		}
 	}
 }

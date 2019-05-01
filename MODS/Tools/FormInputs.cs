@@ -67,15 +67,23 @@ namespace MODS.Tools
 					tables.Add(new SqlTable { Name = "turbType" });
 					filters.Add(new SqlFilter { Type = "customerPn", Value = condition1 });
 					break;
+				//newCam form
 				case "newCam_description":
 					columns.Add(new SqlColumn { Name = "camTypeDesc" });
 					tables.Add(new SqlTable { Name = "camType" });
 					filters.Add(new SqlFilter { Type = "camPartNo", Value = condition1 });
 					break;
+				//newHead form
 				case "newHead_description":
 					columns.Add(new SqlColumn { Name = "headTypeDesc" });
 					tables.Add(new SqlTable { Name = "headType" });
 					filters.Add(new SqlFilter { Type = "headPartNo", Value = condition1 });
+					break;
+				//newPiston form
+				case "newPiston_description":
+					columns.Add(new SqlColumn { Name = "pistonTypeDesc" });
+					tables.Add(new SqlTable { Name = "pistonType" });
+					filters.Add(new SqlFilter { Type = "pistonPartNo", Value = condition1 });
 					break;
 				default:
 					break;
@@ -398,11 +406,13 @@ namespace MODS.Tools
 						new SqlFilter { Type = "manufacturer", Join = "c", Value = condition2 }
 					});
 					break;
+					//new cam form
 				case "newCam_pn":
 					columns.Add(new SqlColumn { Name = "camPartNo" });
 					tables.Add(new SqlTable { Name = "camType" });
 					filters.Add(new SqlFilter { Type = "camType", Value = condition1 });
 					break;
+					//new head form
 				case "newHead_manufacturer":
 					columns.Add(new SqlColumn { Name = "manufacturer" });
 					tables.Add(new SqlTable { Name = "manufacturer" });
@@ -412,6 +422,46 @@ namespace MODS.Tools
 					tables.Add(new SqlTable
 					{
 						Name = "headType",
+						Alias = "a",
+						Joins = new List<SqlJoin>
+					{
+						new SqlJoin { Type = "INNER", Table = "manufacturer", AliasA = "a", AliasB = "b", ColumnA = "manufacturerId" }
+					}
+					});
+					filters.Add(new SqlFilter { Type = "manufacturer", Join = "b", Value = condition1 });
+					break;
+				//new inj form
+				case "newInj_manufacturer":
+					columns.Add(new SqlColumn { Name = "manufacturer" });
+					tables.Add(new SqlTable { Name = "manufacturer" });
+					break;
+				case "newInj_pn":
+					columns.Add(new SqlColumn { Name = "injPartNo" });
+					tables.Add(new SqlTable
+					{
+						Name = "injType",
+						Alias = "a",
+						Joins = new List<SqlJoin>
+					{
+						new SqlJoin { Type = "INNER", Table = "manufacturer", AliasA = "a", AliasB = "b", ColumnA = "manufacturerId" }
+					}
+					});
+					filters.AddRange(new List<SqlFilter>
+					{
+						new SqlFilter { Type = "injType", Value = condition1 },
+						new SqlFilter { Type = "manufacturer", Join = "b", Value = condition2 }
+					});
+					break;
+				//new piston form
+				case "newPiston_manufacturer":
+					columns.Add(new SqlColumn { Name = "manufacturer" });
+					tables.Add(new SqlTable { Name = "manufacturer" });
+					break;
+				case "newPiston_pn":
+					columns.Add(new SqlColumn { Name = "pistonPartNo" });
+					tables.Add(new SqlTable
+					{
+						Name = "pistonType",
 						Alias = "a",
 						Joins = new List<SqlJoin>
 					{

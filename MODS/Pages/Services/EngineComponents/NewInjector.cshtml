@@ -15,39 +15,61 @@
 
 <head>
 	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<script src="~/js/forms/engineComponents/engineComponentsformScripts.js" type="text/javascript"></script>
+	<script src="~/js/forms/engineComponents/newInj.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
 </head>
 
 <body>
 	<div class="newcomponent_heading">Create New Fuel Injector</div>
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
-		<!--<form method="post" autocomplete="off" spellcheck="false">
+		<form method="post" autocomplete="off" spellcheck="false">
+
 			<div class="newcomponent_text">Injector Type <span style="color: red">*</span>:</div>
-			<select class="input" asp-for="Injector_Data.Type">
+			<select class="input" id="newInj_type_dropDown" asp-for="uInjType.InjType1">
 				<option value="PFI">PFI</option>
 				<option value="GDI">GDI</option>
 			</select>
-			<span asp-validation-for="Injector_Data.Type"></span>
+			<span asp-validation-for="uInjType.InjType1"></span>
+
 			<div class="newcomponent_text">Manufacturer <span style="color: red">*</span>:</div>
-			<select class="input" asp-for="Injector_Data.Manufacturer">@Html.Raw(Model.InjectorDropDown("manufacturer"))</select>
-			<span asp-validation-for="Injector_Data.Manufacturer"></span>
+			<select class="input" id="newInj_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.InjectorDropDown("newInj_manufacturer"))</select>
+			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
+
+			<div class="newcomponent_text">Part Number<span style="color: red">*</span>:</div>
+			<div class="newComponent_addNewButton" id="newInj_pn_newButton">Enter New</div>
+			<div class="newComponent_selectExistingButton" id="newInj_pn_existingButton" hidden="hidden">Existing</div>
+			<select class="input" id="newInj_pn_dropDown" asp-for="uInjType.InjPartNo"></select>
+			<input class="input" id="newInj_pn_input" asp-for="uInjType.InjPartNo" value="" type="text" spellcheck="false" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uInjType.InjPartNo"></span>
+
+			<div class="newcomponent_text" id="newInj_qstattitle" hidden="hidden">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
+			<input class="input" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uInjType.QStatRefPress"></span>
+
+			<div class="newcomponent_text" id="newInj_maxpresstitle" hidden="hidden">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
+			<input class="input" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uInjType.MaxPress"></span>
+
+			<div class="newcomponent_text" id="newInj_nozcnttitle" hidden="hidden">Nozzle Count:</div>
+			<input class="input" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="" type="number" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uInjType.NozzelCnt"></span>
+
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Injector_Data.Serial" value="" type="text" />
-			<span asp-validation-for="Injector_Data.Serial"></span>
-			<div class="newcomponent_text">Static Reference Differential Pressure (QStatRef) (kPa / 2 d.p.)<span style="color: red">*</span>:</div>@*kpa or bar?*@
-			<input class="input" asp-for="Injector_Data.QStatRefPress" value="" type="text" />
-			<span asp-validation-for="Injector_Data.QStatRefPress"></span>
-			<div class="newcomponent_text">Maximum Pressure (kPa / 2 d.p.)<span style="color: red">*</span>:</div>@*kpa or bar?*@
-			<input class="input" asp-for="Injector_Data.MaxPress" value="" type="text" />
-			<span asp-validation-for="Injector_Data.MaxPress"></span>
-			<div class="newcomponent_text">Nozzle Count <span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Injector_Data.NozzleCount" value="" type="number" />
-			<span asp-validation-for="Injector_Data.NozzleCount"></span>
+			<input class="input" asp-for="uInj.InjSn" value="" type="text" />
+			<span asp-validation-for="uInj.InjSn"></span>
+
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
-			<button type="submit" asp-page-handler="Submit">Submit</button>
-		</form>-->
+
+			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
+		</form>
 	</div>
+
+	<script>
+		injListeners();
+	</script>
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")
