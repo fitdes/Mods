@@ -64,53 +64,20 @@ button:hover {
 	transition: background-color 0.1s ease-in;
 }
 
-.newcomponent_text, .inputFileDiv {
+.newcomponent_text {
 	color: grey;
 	margin-left: 35%;
 }
-.inputFileDiv {
-	margin-left: 35%;
-}
 
-.newcomponent_heading, .inputFileIntroDiv {
+.newcomponent_heading{
 	color: red;
 	font-size: 20px;
 	margin-left: 35%;
 }
-.inputFileIntroDiv {
-	font-size: 18px;
-}
-
-
 .inputFile {
-	width: 0.1px;
-	height: 0.1px;
-	opacity: 0;
-	overflow: hidden;
-	position: absolute;
-	z-index: -1;
-}
-
-.inputFile + label {
-	position: relative;
-	display: inline-block;
-	box-sizing: border-box;
-	width: 30%;
-	height: 50px;
-	font-size: 20px;
-	text-align: center;
-	color: white;
-	background-color: rgb(30, 42, 99);
-	transition: background-color 0.1s ease-in;
-	border: none;
-	border-radius: 4px;
-	outline: none;
-	cursor: pointer;
+	padding-top: 2.5px;
+	padding-bottom: 2.5px;
 	margin-left: 35%;
-}
-.inputFile + label:hover {
-	background-color: grey;
-	transition: background-color 0.1s ease-in;
 }
 #newhead_accordion_button, #newhead_accordion_panel {
 	width: 30%;
@@ -130,4 +97,7 @@ hr {
 	margin-top: 10px;
 	margin-bottom: 10px;
 	text-align: left;
+}
+.newcomponent_radio {
+	margin-left: 35%;
 }

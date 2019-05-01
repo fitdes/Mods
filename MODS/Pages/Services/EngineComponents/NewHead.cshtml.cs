@@ -1,53 +1,81 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.TestEngDbModels;
 using MODS.Tools;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Data.SqlClient;
+using System.Linq;
 
 namespace MODS.Pages.Services.EngineComponents
 {
-    public class NewHeadModel : PageModel
+	public class NewHeadModel : PageModel
     {
-        [BindProperty]
-        public HeadData Head_Data { get; set; }
-        [BindProperty]
-        public List<HeadCyl> Head_Cyl { get; set; } = new List<HeadCyl>();
+		[BindProperty]
+		public Head uHead { get; set; }
+		[BindProperty]
+		public HeadType uHeadType { get; set; }
+		[BindProperty]
+		public Manufacturer uManufacturer { get; set; }
+		[BindProperty]
+		public HeadMeas uHeadMeas { get; set; }
+		[BindProperty]
+		public string HeadMeasCheck { get; set; }
+		[BindProperty]
+		[Required(ErrorMessage = "Cylinder No. Required!")]
+		[Range(1, 12, ErrorMessage = "1 \u2264 Cylinder Number \u2264 12")]
+		public int CylNo { get; set; }
+		[BindProperty]
+		[Required(ErrorMessage = "Cylinder Volume Required!")]	//may need to change to individual components
+		[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+		public List<decimal> CylVols { get; set; } = new List<decimal>();
 
         public void SaveHead()
         {
-            List<SqlColumn> headColumns = new List<SqlColumn>
-            {
-                new SqlColumn { Name = "headSn", Parameterized = true, Value = Head_Data.Serial }
-            };
-            List<SqlColumn> headMeasColumns = new List<SqlColumn>
-            {
-                new SqlColumn { Name = "headId", FromVariable = "headId_new" }
-            };
-            for (int i = 0; i < Head_Data.CylNo; i++)
-            {
-                headMeasColumns.Add(new SqlColumn { Name = "chamberVol" + (i + 1), Parameterized = true, Value = Head_Cyl[i].Volume.ToString() });
-            }
-            SqlQueries sql = new SqlQueries();
-            string query = SqlQueries.Declare_headId_newHead +
-                sql.Insert(headColumns, "head") +
-                SqlQueries.Output_headId_newHead +
-                sql.Select(headColumns) +
-                SqlQueries.End +
-                SqlQueries.Select_headId_newHead +
-                sql.Insert(headMeasColumns, "headMeas") +
-                sql.Select(headMeasColumns) +
-                SqlQueries.End;
+			//save head and headmeas if applicable (null check)
+			using (var context = new TestEngContext())
+			{
+				var headTypeQuery = context.HeadType
+					.Where(x => x.Manufacturer.Manufacturer1 == uManufacturer.Manufacturer1)
+					.Where(x => x.HeadPartNo == uHeadType.HeadPartNo)
+					.SingleOrDefault();
+				if (headTypeQuery != null)
+				{
+					uHead.HeadTypeId = headTypeQuery.HeadTypeId;
+				}
+				else
+				{
+					uHead.HeadType = uHeadType;
+					uHead.HeadType.ManufacturerId =
+						context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
+				}
+				//save head
+				context.Head.Add(uHead);
+				//check if headMeas data exists --> assign data and save it
+				if (HeadMeasCheck ==  "true")
+				{
+					for (int i = 0; i < CylNo; i++)
+					{
+						uHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(uHeadMeas, CylVols[i]);
+					}
+					uHeadMeas.HeadId = uHead.HeadId;
+					context.HeadMeas.Add(uHeadMeas);
+				}
+				context.SaveChanges();
 
-            using (SqlConnection headCon = new SqlConnection())
-            {
-                sql.Connect(headCon);
-                headColumns.AddRange(headMeasColumns);
-                sql.ExecuteVoid(headCon, query, headColumns);
-            }
+			}
         }
-        public IActionResult OnPostSubmit()
+		public string HeadDropDown(string target)
+		{
+			FormInputs fi = new FormInputs();
+			return fi.DropDowns(target);
+		}
+		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
+		{
+			FormInputs fi = new FormInputs();
+			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
+		}
+		public IActionResult OnPostSubmit()
         {
             if (ModelState.IsValid)
             {
@@ -57,8 +85,9 @@ namespace MODS.Pages.Services.EngineComponents
                 HttpContext.Session.SetString("submit_service", "Eng. Config.");
                 HttpContext.Session.SetString("submit_name", "New Head Form");
                 HttpContext.Session.SetString("submit_heading", "Head Serial No:");
-                HttpContext.Session.SetString("submit_title", Head_Data.Serial);
-                HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");                //redirect
+                HttpContext.Session.SetString("submit_title", uHead.HeadSn);
+                HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");                
+				//redirect
                 return new RedirectResult("/Services/FormSubmit");
             }
             else
@@ -66,19 +95,5 @@ namespace MODS.Pages.Services.EngineComponents
                 return Page();
             }
         }
-    }
-    public class HeadData
-    {
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Cylinder No. Required!")]
-        [Range(1, 12, ErrorMessage = "1 \u2264 Cylinder Number \u2264 12")]
-        public int CylNo { get; set; }
-    }
-    public class HeadCyl
-    {
-        [Required(ErrorMessage = "Cylinder Volume Required!")]
-        [RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
-        public decimal Volume { get; set; }
     }
 }

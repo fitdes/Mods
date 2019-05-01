@@ -15,9 +15,9 @@ function newExistingValue(form, type, value) {
 		$(input).prop("disabled", false);
 		$(existingbutton).show();
 		$(existingbutton).prop("disabled", false);
-		/*//clear autofill inputs
+		//clear autofill inputs
 		$("#" + form + "_manufacturerPn_input").val("");
-		$("#" + form + "_" + "description_input").val("");*/
+		$("#" + form + "_" + "description_input").val("");
 	} else if (value == "existing") {
 		$(dropdown).prop("disabled", false);
 		$(dropdown).show();
@@ -31,11 +31,13 @@ function newExistingValue(form, type, value) {
 }
 
 function formSubmit() {
-	$(".newComponent_addNewButton").hide();
-	$(".newComponent_selectExistingButton").hide();
+	if (!$('form').valid()) {
+		$(".newComponent_addNewButton").css("margin-left", "23.5%");
+		$(".newComponent_selectExistingButton").css("margin-left", "23.5%");
+	}
 }
 
-function newHead() {
+/*function newHead() {
 	var cylNo = $("#cylinders").val();
 	if (!cylNo) {
 		$("#newhead_message").show();
@@ -61,4 +63,4 @@ function newHead() {
 	if (document.getElementById("newhead_accordion_panel").style.maxHeight) {
 		document.getElementById("newhead_accordion_panel").style.maxHeight = document.getElementById("newhead_accordion_panel").scrollHeight + 20 + "px";
 	}
-}
+}*/

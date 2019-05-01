@@ -7,6 +7,7 @@ namespace MODS.TestEngDbModels
     {
         public Manufacturer()
         {
+            HeadType = new HashSet<HeadType>();
             InjType = new HashSet<InjType>();
             TurbType = new HashSet<TurbType>();
         }
@@ -14,6 +15,7 @@ namespace MODS.TestEngDbModels
         public int ManufacturerId { get; set; }
         public string Manufacturer1 { get; set; }
 
+        public virtual ICollection<HeadType> HeadType { get; set; }
         public virtual ICollection<InjType> InjType { get; set; }
         public virtual ICollection<TurbType> TurbType { get; set; }
     }

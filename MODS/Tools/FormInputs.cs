@@ -67,6 +67,16 @@ namespace MODS.Tools
 					tables.Add(new SqlTable { Name = "turbType" });
 					filters.Add(new SqlFilter { Type = "customerPn", Value = condition1 });
 					break;
+				case "newCam_description":
+					columns.Add(new SqlColumn { Name = "camTypeDesc" });
+					tables.Add(new SqlTable { Name = "camType" });
+					filters.Add(new SqlFilter { Type = "camPartNo", Value = condition1 });
+					break;
+				case "newHead_description":
+					columns.Add(new SqlColumn { Name = "headTypeDesc" });
+					tables.Add(new SqlTable { Name = "headType" });
+					filters.Add(new SqlFilter { Type = "headPartNo", Value = condition1 });
+					break;
 				default:
 					break;
 			}
@@ -387,6 +397,28 @@ namespace MODS.Tools
 						new SqlFilter { Type = "boostingType", Join = "b", Value = condition1 },
 						new SqlFilter { Type = "manufacturer", Join = "c", Value = condition2 }
 					});
+					break;
+				case "newCam_pn":
+					columns.Add(new SqlColumn { Name = "camPartNo" });
+					tables.Add(new SqlTable { Name = "camType" });
+					filters.Add(new SqlFilter { Type = "camType", Value = condition1 });
+					break;
+				case "newHead_manufacturer":
+					columns.Add(new SqlColumn { Name = "manufacturer" });
+					tables.Add(new SqlTable { Name = "manufacturer" });
+					break;
+				case "newHead_pn":
+					columns.Add(new SqlColumn { Name = "headPartNo" });
+					tables.Add(new SqlTable
+					{
+						Name = "headType",
+						Alias = "a",
+						Joins = new List<SqlJoin>
+					{
+						new SqlJoin { Type = "INNER", Table = "manufacturer", AliasA = "a", AliasB = "b", ColumnA = "manufacturerId" }
+					}
+					});
+					filters.Add(new SqlFilter { Type = "manufacturer", Join = "b", Value = condition1 });
 					break;
 				default:
 					return "";

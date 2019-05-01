@@ -4276,6 +4276,7 @@ namespace MODS.TestEngDbModels
                     .HasColumnType("decimal(4, 2)");
 
                 entity.Property(e => e.CamPartNo)
+                    .IsRequired()
                     .HasColumnName("camPartNo")
                     .HasMaxLength(50)
                     .IsUnicode(false);
@@ -4283,6 +4284,7 @@ namespace MODS.TestEngDbModels
                 entity.Property(e => e.CamProfile).HasColumnName("camProfile");
 
                 entity.Property(e => e.CamType1)
+                    .IsRequired()
                     .HasColumnName("camType")
                     .HasMaxLength(20)
                     .IsUnicode(false);
@@ -4966,6 +4968,12 @@ namespace MODS.TestEngDbModels
                     .IsUnicode(false);
 
                 entity.Property(e => e.ManufacturerId).HasColumnName("manufacturerId");
+
+                entity.HasOne(d => d.Manufacturer)
+                    .WithMany(p => p.HeadType)
+                    .HasForeignKey(d => d.ManufacturerId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__headType__manufa__0ABF281A");
             });
 
             modelBuilder.Entity<Inj>(entity =>
