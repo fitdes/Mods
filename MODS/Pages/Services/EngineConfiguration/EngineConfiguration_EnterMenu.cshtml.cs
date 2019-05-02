@@ -77,8 +77,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					tableRows[i].Columns[0].Value = tableType;
 					tableRows[i].Columns[0].Class = "tablelink";
 				}
-				HtmlBuilder html = new HtmlBuilder();
-				string engineconfig_tablehtml = html.BuildTable(tableRows);
+				string engineconfig_tablehtml = HtmlBuilder.BuildTable(tableRows);
 
                 return engineconfig_tablehtml;
             }

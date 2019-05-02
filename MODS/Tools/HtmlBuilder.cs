@@ -2,7 +2,7 @@
 
 namespace MODS.Tools
 {
-    public class HtmlBuilder
+    public static class HtmlBuilder
     {
         #region generic html strings
         private static readonly string _closeTag = ">";
@@ -56,7 +56,7 @@ namespace MODS.Tools
         #endregion
 
         //build html table
-        public string BuildTable(List<TableRow> rows, int inputWidth = 10)   //call inside table tags --> id etc already applied
+        public static string BuildTable(List<TableRow> rows, int inputWidth = 10)   //call inside table tags --> id etc already applied
         {
             string tableHTML = null;
 
@@ -78,7 +78,7 @@ namespace MODS.Tools
 
             return tableHTML;
         }
-        private string BuildRow(TableRow row, string columnType, int inputWidth)
+        private static string BuildRow(TableRow row, string columnType, int inputWidth)
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
@@ -90,7 +90,7 @@ namespace MODS.Tools
             rowHTML += _rowClose;
             return rowHTML;
         }
-        private string BuildColumn(TableColumn column, string columnType, int inputWidth)
+        private static string BuildColumn(TableColumn column, string columnType, int inputWidth)
         {
             string columnHTML = null;
             string startTag = null;
@@ -151,7 +151,7 @@ namespace MODS.Tools
         }
 
         //build html dropdown
-        public string BuildDropdown(List<string> options, string selected = null)
+        public static string BuildDropdown(List<string> options, string selected = null)
         {
             string dropdownHTML = null;
             for (int i = 0; i < options.Count; i++)

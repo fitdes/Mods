@@ -62,8 +62,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Connect(engineConfigViewMenuCon);
 				List<string> data = sql.ExecuteList(engineConfigViewMenuCon, query, columns, filters);
 				List<TableRow> rows = sql.ExecuteTable(engineConfigViewMenuCon, query, columns, filters);
-				HtmlBuilder html = new HtmlBuilder();
-				string engineconfig_tablehtml = html.BuildTable(rows);
+				string engineconfig_tablehtml = HtmlBuilder.BuildTable(rows);
                 return engineconfig_tablehtml;
             }
         }

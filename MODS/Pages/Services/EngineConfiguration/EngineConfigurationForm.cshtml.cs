@@ -1135,15 +1135,13 @@ namespace MODS.Pages.Services.EngineConfiguration
 			}
 		}
 		public string DropDownHTML(string target, int componentNo = 0)
-		{
-			FormInputs fi = new FormInputs();
-			return fi.DropDowns(target, componentNo: componentNo);
+		{ 
+			return FormInputs.DropDowns(target, componentNo: componentNo);
 		}
 		//function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
 		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{
-			FormInputs fi = new FormInputs();
-			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
+			return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
 		}
 		public JsonResult OnPostAJAXRedirect(string type)
 		{

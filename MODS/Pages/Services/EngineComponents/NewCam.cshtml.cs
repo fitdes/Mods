@@ -31,7 +31,10 @@ namespace MODS.Pages.Services.EngineComponents
 				}
 				else
 				{
-					uCamType.CamProfile = FileToByteArray.Convert(Profile);
+					if (uCamType.CamProfile != null)
+					{
+						uCamType.CamProfile = FileToByteArray.Convert(Profile);
+					}
 					uCam.CamType = uCamType;
 				}
 				context.Cam.Add(uCam);
@@ -40,8 +43,7 @@ namespace MODS.Pages.Services.EngineComponents
 		}
 		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{
-			FormInputs fi = new FormInputs();
-			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
+			return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
 		}
 		public IActionResult OnPostSubmit()
         {

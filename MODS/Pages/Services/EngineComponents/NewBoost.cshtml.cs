@@ -49,13 +49,11 @@ namespace MODS.Pages.Services.EngineComponents
 		}
 		public string TurboDropDown(string target)
 		{
-			FormInputs fi = new FormInputs();
-			return fi.DropDowns(target);
+			return FormInputs.DropDowns(target);
 		}
 		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{
-			FormInputs fi = new FormInputs();
-			return fi.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
+			return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
 		}
 		public IActionResult OnPostSubmit()
 		{

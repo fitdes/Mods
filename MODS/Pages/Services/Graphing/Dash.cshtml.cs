@@ -40,8 +40,7 @@ namespace MODS.Pages.Services.Graphing
         {
             LiveData _liveData = new LiveData();
             List<string> channels = ListClassProperties.PropertiesFromType(_liveData).ToList();
-            HtmlBuilder htmlBuilder = new HtmlBuilder();
-            string dropdown = htmlBuilder.BuildDropdown(channels);
+            string dropdown = HtmlBuilder.BuildDropdown(channels);
             return dropdown;
         }
 
