@@ -2,16 +2,16 @@ using System;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
-using System.Data.SqlClient;
 using MODS.Tools;
-using System.Collections.Generic;
+using MODS.TestEngDbModels;
+using System.Linq;
 
 namespace MODS.Pages.LoginLogout.Password
 {
-    public class NewPasswordEntryModel : PageModel
+	public class NewPasswordEntryModel : PageModel
     {
 		[BindProperty]
-		[Required(ErrorMessage = "Required")]
+		[Required(ErrorMessage = "UserName Required!")]
 		public string UserName { get; set; }
 		[BindProperty]
 		public PasswordChange NewPassword { get; set; }
@@ -19,66 +19,48 @@ namespace MODS.Pages.LoginLogout.Password
 		//check hash code in web address (as sent to user in reset email) against hash stored in database
 		public bool CheckHash(string hashGiven)
 		{
-			List<SqlColumn> columns = new List<SqlColumn>
-			{
-				new SqlColumn { Name = "hash" },
-				new SqlColumn { Name = "expiry" }
-			};
-			List<SqlTable> tables = new List<SqlTable>
-			{
-				new SqlTable { Name = "employeePasswordResets", Alias = "a", Joins = new List<SqlJoin>
-				{
-					new SqlJoin { Type = "INNER", Table = "employees", AliasA = "a", AliasB = "b", ColumnA = "employeeId" }
-				}}
-			};
-			List<SqlFilter> filters = new List<SqlFilter>
-			{
-				new SqlFilter { Type = "userName", Value = UserName }
-			};
-			List<SqlSort> sorts = new List<SqlSort>
-			{
-				new SqlSort { Type = "resetId", Order = "DESC" }
-			};
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns, "TOP 1") + sql.From(tables) + sql.Where(filters) + sql.Order(sorts) + SqlQueries.End;
-			using (SqlConnection newPasswordHashCheckCon = new SqlConnection())
-			{
-				sql.Connect(newPasswordHashCheckCon);
-				List<string> data = sql.ExecuteList(newPasswordHashCheckCon, query, columns, filters);
-				string hashCorrect = data[0];
-				DateTime expiry = Convert.ToDateTime(data[1]);
+			bool hashValid = false;
 
-				bool hashValid = false;
-				if (expiry.Year == 0001)	//if query returns no data, set expiry date as current time (ensures error message is correct)
+			using (var context = new TestEngContext())
+			{
+				var user = context.Employees.Where(x => x.UserName == UserName).SingleOrDefault();
+				if (user != null)
 				{
-					expiry = DateTime.Now;
-				}
-				//check if hash is still valid (generated <24 hours ago)
-				if ((DateTime.Now - expiry).TotalDays < 1)
-				{
-					//check hash string is not empty
-					if (!string.IsNullOrEmpty(hashCorrect))
+					int userId = user.EmployeeId;
+					var reset = context.EmployeePasswordResets
+					.Where(x => x.EmployeeId == userId)
+					.OrderByDescending(x => x.Expiry)
+					.FirstOrDefault();
+
+					if (reset != null)
 					{
-						//check hash in page address matches that stored in db
-						if (hashGiven == hashCorrect)
+						if ((DateTime.Now - reset.Expiry).TotalDays < 1)
 						{
-							hashValid = true;
+							if (reset.Hash == hashGiven)
+							{
+								hashValid = true;
+							}
+							else
+							{
+								ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid";
+								ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
+							}
 						}
 						else
 						{
-							ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid";
+							ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Expired";
 							ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 						}
 					}
 					else
 					{
-						ViewData["Error"] = "Password Reset Unsuccessful - Username Not Found";
+						ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Not Found";
+						ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 					}
 				}
 				else
 				{
-					ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Expired";
-					ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
+					ViewData["Error"] = "Password Reset Unsuccessful - Username Not Found";
 				}
 				return hashValid;
 			}
@@ -88,21 +70,14 @@ namespace MODS.Pages.LoginLogout.Password
 			//if new passwords entered match
 			if (NewPassword.NewPassword1 == NewPassword.NewPassword2)
 			{
-				string newPasswordEncrypted = HashCreator.CreateSHA2_512Hash(NewPassword.NewPassword1);
-				List<SqlColumn> columns = new List<SqlColumn>
+				using (var context = new TestEngContext())
 				{
-					new SqlColumn { Name = "passwordEncrypted", Parameterized = true, Value = newPasswordEncrypted }
-				};
-				List<SqlFilter> filters = new List<SqlFilter>
-				{
-					new SqlFilter { Type = "userName", Value = UserName }
-				};
-				SqlQueries sql = new SqlQueries();
-				string query = sql.Update(columns, "employees") + sql.Where(filters) + SqlQueries.End;
-				using (SqlConnection newPasswordSetCon = new SqlConnection())
-				{
-					sql.Connect(newPasswordSetCon);
-					sql.ExecuteVoid(newPasswordSetCon, query, columns, filters);
+					var user = context.Employees.Where(x => x.UserName == UserName).SingleOrDefault();
+					if (user != null)
+					{
+						user.PasswordEncrypted = HashCreator.CreateSHA2_512Hash(NewPassword.NewPassword1);
+						context.SaveChanges();
+					}
 				}
 			}
 		}
@@ -110,10 +85,8 @@ namespace MODS.Pages.LoginLogout.Password
         {
 			if (ModelState.IsValid)
 			{
-				//get hash string from page address
-				string hashGiven = RouteData.Values["id"].ToString();
 				//check hash against db
-				bool hashValid = CheckHash(hashGiven);
+				bool hashValid = CheckHash(RouteData.Values["id"].ToString());
 				//if hash is valid
 				if (hashValid ==  true)
 				{
@@ -135,14 +108,13 @@ namespace MODS.Pages.LoginLogout.Password
 	public class PasswordChange
 	{
 		//example of multiple client-side validation requirements
-		[Required(ErrorMessage = "Required")]
+		[Required(ErrorMessage = "New Password Required!")]
 		[MinLength(8, ErrorMessage = "Password Invalid: Must be longer than 8 characters!")]
 		[MaxLength(30, ErrorMessage = "Password Invalid: Must be shorter than 30 characters!")]
 		[RegularExpression(@"^.*(?=.*[A-Z])(?=.*[a-z])(?=.*[\d])(?=.*[\W]).*$", ErrorMessage = "Password Invalid: " +
 			"Must contain specified characters")] //ensure password includes lowercase, uppercase, number and special character using regex
 		public string NewPassword1 { get; set; } 
-
-		[Required(ErrorMessage = "Required")]
+		[Required(ErrorMessage = "Password Confirmation Required!")]
 		[Compare(nameof(NewPassword1), ErrorMessage = "Passwords Must Match!")] //compare two fields and ensure they are the same
 		public string NewPassword2 { get; set; }
 	}
