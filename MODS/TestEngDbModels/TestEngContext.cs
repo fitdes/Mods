@@ -4456,6 +4456,12 @@ namespace MODS.TestEngDbModels
                     .HasColumnName("hash")
                     .HasMaxLength(64)
                     .IsUnicode(false);
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.EmployeePasswordResets)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__employeeP__emplo__10780170");
             });
 
             modelBuilder.Entity<Employees>(entity =>

@@ -5,6 +5,11 @@ namespace MODS.TestEngDbModels
 {
     public partial class Employees
     {
+        public Employees()
+        {
+            EmployeePasswordResets = new HashSet<EmployeePasswordResets>();
+        }
+
         public int EmployeeId { get; set; }
         public string LastName { get; set; }
         public string FirstName { get; set; }
@@ -17,5 +22,6 @@ namespace MODS.TestEngDbModels
         public int? ProjectId { get; set; }
 
         public virtual Project Project { get; set; }
+        public virtual ICollection<EmployeePasswordResets> EmployeePasswordResets { get; set; }
     }
 }

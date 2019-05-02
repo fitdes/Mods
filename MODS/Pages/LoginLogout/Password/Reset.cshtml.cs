@@ -2,42 +2,33 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
-using System.Data.SqlClient;
 using System.Net.Mail;
 using MODS.Tools;
-using System.Collections.Generic;
+using MODS.TestEngDbModels;
+using System.Linq;
 
 namespace MODS.Pages.LoginLogout.Password
 {
 	public class ResetModel : PageModel
     {
 		[BindProperty]
-		[Required(ErrorMessage = "Required")]
+		[Required(ErrorMessage = "Email Required!")]
 		public string Email { get; set; }
 
 		//get user data from sql db based on email entered to inlcude in email message
-		public (string userName, string name) GetUserInfo()
+		public (string userName, string name, int userId) GetUserInfo()
 		{
-			List<SqlColumn> columns = new List<SqlColumn>
+			using (var context = new TestEngContext())
 			{
-				new SqlColumn { Name = "(firstName + ' ' + lastName)" },
-				new SqlColumn { Name = "userName" }
-			};
-			List<SqlTable> tables = new List<SqlTable>
-			{
-				new SqlTable { Name = "employees" }
-			};
-			List<SqlFilter> filters = new List<SqlFilter>
-			{
-				new SqlFilter { Type = "internalEmail", Value = Email }
-			};
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
-			using (SqlConnection resetPasswordCheckEmailCon = new SqlConnection())
-			{
-				sql.Connect(resetPasswordCheckEmailCon);
-				List<string> data = sql.ExecuteList(resetPasswordCheckEmailCon, query, columns, filters);
-				return (data[0], data[1]);
+				var resetUser = context.Employees.Where(x => x.InternalEmail == Email).SingleOrDefault();
+				if (resetUser != null)
+				{
+					return (resetUser.UserName, resetUser.FirstName + " " + resetUser.LastName, resetUser.EmployeeId);
+				}
+				else
+				{
+					return (null, null, 0);
+				}
 			}
 		}
 		//create unique link to go in email
@@ -49,27 +40,17 @@ namespace MODS.Pages.LoginLogout.Password
 			return link;
 		}
 		//store randomly generated 64-character hash in sql table to later be able to check it when user follows pw reset link
-		public void StoreHash(string userName, string hash)
+		public void StoreHash(int userId, string hash)
 		{
-			List<SqlColumn> columns = new List<SqlColumn>
+			using (var context = new TestEngContext())
 			{
-				new SqlColumn { Name = "employeeId", Join = "a" },
-				new SqlColumn { Name = "hash", Parameterized = true, Value = hash }
-			};
-			List<SqlTable> tables = new List<SqlTable>
-			{
-				new SqlTable { Name = "employees", Alias = "a" }
-			};
-			List<SqlFilter> filters = new List<SqlFilter>
-			{
-				new SqlFilter { Type = "userName", Join = "a", Value = userName }
-			};
-			SqlQueries sql = new SqlQueries();
-			string query = sql.Insert(columns, "employeePasswordResets") + sql.Select(columns) + sql.From(tables) + sql.Where(filters) + SqlQueries.End;
-			using (SqlConnection resetPasswordStoreHashcon = new SqlConnection())
-			{
-				sql.Connect(resetPasswordStoreHashcon);
-				sql.ExecuteVoid(resetPasswordStoreHashcon, query, columns, filters);
+				var reset = new EmployeePasswordResets
+				{
+					EmployeeId = userId,
+					Hash = hash
+				};
+				context.EmployeePasswordResets.Add(reset);
+				context.SaveChanges();
 			}
 		}
 		//send email to user containing unique pw reset link
@@ -105,17 +86,16 @@ namespace MODS.Pages.LoginLogout.Password
         {
 			if (ModelState.IsValid == true)
 			{
-				(string name, string userName) = GetUserInfo();
+				(string name, string userName, int userId) = GetUserInfo();
 				//check email is valid (else sql query returns no data)
-				if (!string.IsNullOrEmpty(userName))
+				if (name != null && userName != null && userId != 0)
 				{
-					//randomly generate 64-character hash (using external class --> see "Tools" folder)
-					HashCreator hashcreator = new HashCreator();
-					string hash = hashcreator.CreateRNGHash(64);
-					//create reset link using hash
+					//generate hash
+					string hash = HashCreator.CreateRNGHash(64);
+					//create reset link using randomly generated hash
 					string link = CreateLink(hash);
 					//store hash in db
-					StoreHash(userName, hash);
+					StoreHash(userId, hash);
 					//send email to user
 					SendEmail(userName, name, link);
 					//set flag to hide "send email" button
