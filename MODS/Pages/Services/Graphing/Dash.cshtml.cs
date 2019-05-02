@@ -21,9 +21,8 @@ namespace MODS.Pages.Services.Graphing
 
         public void LoadData()
         {
-            //clear session variables first to avoid previous values being loaded into form
-            ClearSession cs = new ClearSession();
-            cs.Form("graphDemo");
+			//clear session variables first to avoid previous values being loaded into form
+			ClearSession.Form("graphDemo");
 
             //get names from class into list to use as a drop-down
             //https://stackoverflow.com/questions/737151/how-to-get-the-list-of-properties-of-a-class

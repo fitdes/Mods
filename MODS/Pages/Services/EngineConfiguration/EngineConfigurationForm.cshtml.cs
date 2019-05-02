@@ -8,6 +8,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
 using MODS.Tools;
+using MODS.TestEngDbModels;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -42,433 +45,71 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public List<BoostData> Boost_Data { get; set; } = new List<BoostData>();    //create a list when binding multiple instances of the same object --> add new members to list when binding (on page)
 
 		//load data from sql db
-		public (int boostNo, int camNo, int headNo, int injNo, int pistNo) LoadData()
+		public (int turbNo, int camNo, int headNo, int injNo, int pistNo) LoadData()
 		{
 			//clear session variables first to avoid previous values being loaded into form
-			ClearSession cs = new ClearSession();
-			cs.Form("engineConfig");
-
+			ClearSession.Form("engineConfig");
 			//use page url to determine form type and unique engine id
 			string formType = RouteData.Values["text"].ToString();
-			int engineId = Convert.ToInt32(RouteData.Values["id"]);
-
-			int boostNo = 0;
-			int pistNo = 0;
+			int formEngId = Convert.ToInt32(RouteData.Values["id"]);
+			//initialize variables for return
+			int turbNo = 0;
+			int pistonNo = 0;
 			int injNo = 0;
 			int headNo = 0;
 			int camNo = 0;
-
+			List<Turbo> turbList = new List<Turbo>();
+			List<Piston> pistonList = new List<Piston>();
+			List<Inj> injList = new List<Inj>();
+			List <Head> headList = new List<Head>();
+			List<Cam> camList = new List<Cam>();
 			if (formType != "new")  //exit if form is new --> no data to load
 			{
-
-				SqlQueries sql = new SqlQueries();  //instantiate sql queries class
-
-				//##### engine query #####
-				//columns
-				List<SqlColumn> engColumns = new List<SqlColumn>
+				using (var context = new TestEngContext())
 				{
-					new SqlColumn { Name = "engNumb" },
-					new SqlColumn { Name = "engDesc" },
-					new SqlColumn { Name = "(projectCode + ' ' + engineType)", Alias = "Project" },
-					new SqlColumn { Name = "locationType" },
-					new SqlColumn { Name = "engType" },
-					new SqlColumn { Name = "cylNo" },
-					new SqlColumn { Name = "capacity" },
-					new SqlColumn { Name = "bore" },
-					new SqlColumn { Name = "stroke" },
-					new SqlColumn { Name = "crankOffset" },
-					new SqlColumn { Name = "rodLength" },
-					new SqlColumn { Name = "cr" },
-					new SqlColumn { Name = "crankThrow" },
-					new SqlColumn { Name = "pinOffset" }
-				};
-				//table and joins
-				List<SqlTable> engTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "eng", Alias = "a", Joins = new List<SqlJoin>
-					{
-						new SqlJoin { Type = "INNER", Table = "locationType", AliasA = "a", AliasB = "b", ColumnA = "locationTypeId" },
-						new SqlJoin { Type = "INNER", Table = "project", AliasA = "a", AliasB = "c", ColumnA = "projectId" },
-						new SqlJoin { Type = "INNER", Table = "engType", AliasA = "a", AliasB = "d", ColumnA = "engTypeId" }
-					}}
-				};
-				//filters --> common to multiple queries hence name
-				List<SqlFilter> commonFilters = new List<SqlFilter>
-				{
-					new SqlFilter { Type = "engId", Value = engineId.ToString() }
-				};
-				//list of session variables to store values into (sessionArea_sessionVariable) --> only required if storing to session
-				string commonSessionArea = "engineConfig";    //common to all commands
-				List<string> engSessionVariables = new List<string>	//can be different to column names (e.g. project), hence new list
-				{
-					"engineNumber", "description", "project", "location", "engineType", "cylinders", "capacity", "bore", "stroke", "crankOffset",
-					"rodLength", "compressionRatio", "crankThrow", "pinOffset"
-				};
-				//building query
-				string engQuery = sql.Select(engColumns) +      //SELECT these columns
-					sql.From(engTables) +                       //FROM this table (joined to other tables as required)
-					sql.Where(commonFilters, null);             //WHERE these filters
-
-				//##### oil query #####
-				List<SqlColumn> oilColumns = new List<SqlColumn>
-				{
-					new SqlColumn { Name = "oilManufacturer" },
-					new SqlColumn { Name = "oilRange" },
-					new SqlColumn { Name = "oilGrade" }
-				};
-				List<SqlTable> oilTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "oil", Alias = "a", Joins = new List<SqlJoin>
-					{
-						new SqlJoin { Type = "INNER", Table = "oilType", AliasA = "a", AliasB = "b", ColumnA = "oilTypeId" }
-					}}
-				};
-				List<string> oilSessionVariables = new List<string>
-				{
-					"oil_manufacturer", "oil_type", "oil_grade"
-				};
-				string oilQuery = sql.Select(oilColumns) +
-					sql.From(oilTables) +
-					sql.Where(commonFilters, null);
-
-				//##### coolant query #####
-				List<SqlColumn> cltColumns = new List<SqlColumn>
-				{
-					new SqlColumn { Name = "coolantType" },
-					new SqlColumn { Name = "coolantRatio" }
-				};
-				List<SqlTable> cltTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "coolant", Alias = "a", Joins = new List<SqlJoin>
-					{
-						new SqlJoin { Type = "INNER", Table = "coolantType", AliasA = "a", AliasB = "b", ColumnA = "coolantTypeId" }
-					}}
-				};
-				List<string> cltSessionVariables = new List<string>
-				{
-					"coolant_type", "coolant_ratio"
-				};
-				string cltQuery = sql.Select(cltColumns) +
-					sql.From(cltTables) +
-					sql.Where(commonFilters, null);
-
-				//##### turbo query #####
-				List<SqlColumn> turbColumns = new List<SqlColumn>();
-				List<SqlTable> turbTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "turbConfig", Alias = "a", Joins = new List<SqlJoin>() }
-				};
-				List<SqlSort> turbSort = new List<SqlSort>
-				{
-					new SqlSort { Type = "turbConfigUpdated", Order = "DESC" }
-				};
-				List<string> turbSessionVariables = new List<string>();
-				char z = 'a'; //alias
-				for (int i = 1; i <= 4; i++)
-				{
-					//alias
-					string zz = z.ToString() + z.ToString();
-					string zzz = z.ToString() + z.ToString() + z.ToString();
-					string zzzz = z.ToString() + z.ToString() + z.ToString() + z.ToString();
-					string zzzzz = z.ToString() + z.ToString() + z.ToString() + z.ToString() + z.ToString();
-					//columns
-					turbColumns.AddRange(new List<SqlColumn>
-					{
-						new SqlColumn { Name = "boostingType", Join = zzzzz },   //manufacturerPartNo queried based on customerPartNo after page load --> readonly, nullable value
-						new SqlColumn { Name = "manufacturer", Join = zzzz },
-						new SqlColumn { Name = "customerPn", Join = zzz },
-						new SqlColumn { Name = "turbSn", Join = zz },
-						new SqlColumn { Name = "turbLoc" + i }
-					});
-					//table joins
-					turbTables[0].Joins.AddRange(new List<SqlJoin>
-					{
-						new SqlJoin { Type = "LEFT", Table = "turbo", AliasA = "a", AliasB = zz, ColumnA = "turbId" + i, ColumnB = "turbId" },
-						new SqlJoin { Type = "LEFT", Table = "turbType", AliasA = zz, AliasB = zzz, ColumnA = "turbTypeId" },
-						new SqlJoin { Type = "LEFT", Table = "manufacturer", AliasA = zzz, AliasB = zzzz, ColumnA = "manufacturerId" },
-						new SqlJoin { Type = "LEFT", Table = "boostingType", AliasA = zzz, AliasB = zzzzz, ColumnA = "boostingTypeId" }
-					});
-					z++;    //increment alias
-							//session variables
-					turbSessionVariables.AddRange(new List<string>
-					{
-						"boost_type" + i, "boost_manufacturer" + i, "boost_customerPartNo" + i, "boost_serialNo" + i, "boost_location" + i
-					});
-				}
-				string turbQuery = sql.Select(turbColumns, "TOP 1") +
-					sql.From(turbTables) +
-					sql.Where(commonFilters) +
-					sql.Order(turbSort);
-
-				//##### cam query #####
-				List<SqlColumn> camColumns = new List<SqlColumn>();
-				List<SqlTable> camTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "camConfig", Alias = "a", Joins = new List<SqlJoin>() }
-				};
-				List<SqlSort> camSort = new List<SqlSort>
-				{
-					new SqlSort { Type = "camConfigUpdated", Order = "DESC" }
-				};
-				List<string> camSessionVariables = new List<string>();
-				z = 'a';    //alias (instantiated above)
-				for (int i = 1; i <= 4; i++)
-				{
-					string zz = z.ToString() + z.ToString();
-					string zzz = z.ToString() + z.ToString() + z.ToString();
-					camColumns.AddRange(new List<SqlColumn>
-					{
-						new SqlColumn { Name = "camType", Join = zzz },
-						new SqlColumn { Name = "camPartNo", Join = zzz },
-						new SqlColumn { Name = "camSn", Join = zz },
-						new SqlColumn { Name = "mop" + i },
-						new SqlColumn { Name = "camLoc" + i }
-					});
-					camTables[0].Joins.AddRange(new List<SqlJoin>
-					{
-						new SqlJoin { Type = "LEFT", Table = "cam", AliasA = "a", AliasB = zz, ColumnA = "camId" + i, ColumnB = "camId" },
-						new SqlJoin { Type = "LEFT", Table = "camType", AliasA = zz, AliasB = zzz, ColumnA = "camTypeId" }
-					});
-					z++;
-					camSessionVariables.AddRange(new List<string>
-					{
-						"cam_type" + i, "cam_partNo" + i, "cam_serialNo" + i, "cam_mop" + i, "cam_location" + i
-					});
-				}
-				string camQuery = sql.Select(camColumns, "TOP 1") +
-					sql.From(camTables) +
-					sql.Where(commonFilters) +
-					sql.Order(camSort);
-
-				//##### head query #####
-				List<SqlColumn> headColumns = new List<SqlColumn>();
-				List<SqlTable> headTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "headConfig", Alias = "a", Joins = new List<SqlJoin>() }
-				};
-				List<SqlSort> headSort = new List<SqlSort>
-				{
-					new SqlSort { Type = "headConfigUpdated", Order = "DESC" }
-				};
-				List<string> headSessionVariables = new List<string>();
-				z = 'a';
-				for (int i = 1; i <= 4; i++)
-				{
-					string zz = z.ToString() + z.ToString();
-					string zzz = z.ToString() + z.ToString() + z.ToString();
-					string zzzz = z.ToString() + z.ToString() + z.ToString() + z.ToString();
-					headColumns.AddRange(new List<SqlColumn>
-					{
-						new SqlColumn { Name = "manufacturer", Join = zzzz },
-						new SqlColumn { Name = "headPartNo", Join = zzz },
-						new SqlColumn { Name = "headSn", Join = zz },
-						new SqlColumn { Name = "headLoc" + i }
-					});
-					headTables[0].Joins.AddRange(new List<SqlJoin>
-					{
-						new SqlJoin { Type = "LEFT", Table = "head", AliasA = "a", AliasB = zz, ColumnA = "headId" + i, ColumnB = "headId" },
-						new SqlJoin { Type = "LEFT", Table = "headType", AliasA = zz, AliasB = zzz, ColumnA = "headTypeId" },
-						new SqlJoin { Type = "LEFT", Table = "manufacturer", AliasA = zzz, AliasB = zzzz, ColumnA = "manufacturerId" }
-					});
-					z++;
-					headSessionVariables.AddRange(new List<string>
-					{
-						"head_manufacturer" + i, "head_partNo" + i, "head_serialNo" + i, "head_location" + i
-					});
-				}
-				string headQuery = sql.Select(headColumns, "TOP 1") +
-					sql.From(headTables) +
-					sql.Where(commonFilters) +
-					sql.Order(headSort);
-
-				//##### injector query #####
-				List<SqlColumn> injColumns = new List<SqlColumn>
-				{
-					new SqlColumn { Name = "injType", Join = "aaa" }    //type of first injector only
-				};
-				List<SqlTable> injTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "injConfig", Alias = "a", Joins = new List<SqlJoin>() }
-				};
-				List<SqlSort> injSort = new List<SqlSort>
-				{
-					new SqlSort { Type = "injConfigUpdated", Order = "DESC" }
-				};
-				List<string> injSessionVariables = new List<string>
-				{
-					"injector_type"
-				};
-				z = 'a';
-				for (int i = 1; i <= 24; i++)
-				{
-					string zz = z.ToString() + z.ToString();
-					string zzz = z.ToString() + z.ToString() + z.ToString();
-					string zzzz = z.ToString() + z.ToString() + z.ToString() + z.ToString();
-					injColumns.AddRange(new List<SqlColumn>
-					{
-						new SqlColumn { Name = "manufacturer", Join = zzzz },
-						new SqlColumn { Name = "injPartNo", Join = zzz },
-						new SqlColumn { Name = "injSn", Join = zz },
-						new SqlColumn { Name = "injLoc" + i }
-					});
-					injTables[0].Joins.AddRange(new List<SqlJoin>
-					{
-						new SqlJoin { Type = "LEFT", Table = "inj", AliasA = "a", AliasB = zz, ColumnA = "injId" + i, ColumnB = "injId" },
-						new SqlJoin { Type = "LEFT", Table = "injType", AliasA = zz, AliasB = zzz, ColumnA = "injTypeId" },
-						new SqlJoin { Type = "LEFT", Table = "manufacturer", AliasA = zzz, AliasB = zzzz, ColumnA = "manufacturerId" },
-					});
-					z++;
-					injSessionVariables.AddRange(new List<string>
-					{
-						"injector_manufacturer" + i, "injector_partNo" + i, "injector_serialNo" + i, "injector_location" + i
-					});
-				}
-				string injQuery = sql.Select(injColumns, "TOP 1") +
-					sql.From(injTables) +
-					sql.Where(commonFilters) +
-					sql.Order(injSort);
-
-				//##### piston query #####
-				List<SqlColumn> pistColumns = new List<SqlColumn>();
-				List<SqlTable> pistTables = new List<SqlTable>
-				{
-					new SqlTable { Name = "pistonConfig", Alias = "a", Joins = new List<SqlJoin>() }
-				};
-				List<SqlSort> pistSort = new List<SqlSort>
-				{
-					new SqlSort { Type = "pistonConfigUpdated", Order = "DESC" }
-				};
-				List<string> pistSessionVariables = new List<string>();
-				z = 'a';
-				for (int i = 1; i <= 12; i++)
-				{
-					string zz = z.ToString() + z.ToString();
-					string zzz = z.ToString() + z.ToString() + z.ToString();
-					string zzzz = z.ToString() + z.ToString() + z.ToString() + z.ToString();
-					pistColumns.AddRange(new List<SqlColumn>
-					{
-						new SqlColumn { Name = "manufacturer", Join = zzzz },
-						new SqlColumn { Name = "pistonPartNo", Join = zzz},
-						new SqlColumn { Name = "pistonSn", Join = zz },
-						new SqlColumn { Name = "pistonLoc" + i }
-					});
-					pistTables[0].Joins.AddRange(new List<SqlJoin>
-					{
-						new SqlJoin { Type = "LEFT", Table = "piston", AliasA = "a", AliasB = zz, ColumnA = "pistonId" + i, ColumnB = "pistonId" },
-						new SqlJoin { Type = "LEFT", Table = "pistonType", AliasA = zz, AliasB = zzz, ColumnA = "pistonTypeId" },
-						new SqlJoin { Type = "LEFT", Table = "manufacturer", AliasA = zzz, AliasB = zzzz, ColumnA = "manufacturerId" },
-					});
-					z++;
-					pistSessionVariables.AddRange(new List<string>
-					{
-						"piston_manufacturer" + i, "piston_partNo" + i, "piston_serialNo" + i, "piston_location" + i
-					});
-				}
-				string pistQuery = sql.Select(pistColumns, "TOP 1") +
-					sql.From(pistTables) +
-					sql.Where(commonFilters) +
-					sql.Order(pistSort);
-
-				//now instantiate connection to sql db and execute the queries
-				using (SqlConnection engineConfigLoadDataCon = new SqlConnection())
-				{
-					//configure connection to db
-					sql.Connect(engineConfigLoadDataCon);
-					//query engine table --> execute query and store data in session
-					List<string> engList = sql.ExecuteList(engineConfigLoadDataCon, engQuery, engColumns, commonFilters, commonSessionArea,
-						engSessionVariables);   //make session area and session variables parameters null if not storing in session
-												//oil
-					List<string> oilList = sql.ExecuteList(engineConfigLoadDataCon, oilQuery, oilColumns, commonFilters, commonSessionArea,
-						oilSessionVariables);
-					//coolant
-					List<string> cltList = sql.ExecuteList(engineConfigLoadDataCon, cltQuery, cltColumns, commonFilters, commonSessionArea,
-						cltSessionVariables);
-					//add lists together to form single engine data list
-					engList.AddRange(oilList);
-					engList.AddRange(cltList);
-					//turbo query
-					List<string> turbList = sql.ExecuteList(engineConfigLoadDataCon, turbQuery, turbColumns, commonFilters, commonSessionArea,
-						turbSessionVariables);
-					//cam
-					List<string> camList = sql.ExecuteList(engineConfigLoadDataCon, camQuery, camColumns, commonFilters, commonSessionArea,
-						camSessionVariables);
-					//head
-					List<string> headList = sql.ExecuteList(engineConfigLoadDataCon, headQuery, headColumns, commonFilters, commonSessionArea,
-						headSessionVariables);
-					//injectors
-					List<string> injList = sql.ExecuteList(engineConfigLoadDataCon, injQuery, injColumns, commonFilters, commonSessionArea,
-						injSessionVariables);
-					//pistons
-					List<string> pistList = sql.ExecuteList(engineConfigLoadDataCon, pistQuery, pistColumns, commonFilters, commonSessionArea,
-						pistSessionVariables);
-
-					//get number of boost units                
-					for (int i = 4; i <= turbList.Count; i += 5)    //iterate through list, starting from index 4, in steps of 5
-					{
-						if (i == 4)
-						{
-							if (turbList[i] == "Null Placeholder")  //check turbLoc1 --> if value = "Null Placeholder" --> engine has no turbos
-							{
-								boostNo = 0;
-								break;
-							}
-						}
-						if (!string.IsNullOrEmpty(turbList[i]))
-						{
-							boostNo++;
-						}
-					}
-
-					//get number of cams
-					for (int i = 4; i <= camList.Count; i += 5)
-					{
-						if (camList[i] != null)
-						{
-							camNo++;    //every engine should have a camConfig, so should be at least 1
-						}
-					}
-
-					//get number of heads
-					for (int i = 3; i <= headList.Count; i += 4)
-					{
-						if (headList[i] != null)
-						{
-							headNo++;
-						}
-					}
-
-					//get number of injectors
-					if (injList != null && injList.Count != 0)
-					{
-						injList.RemoveAt(0); //remove injType from list --> already sent to session by sql execution function, not required in saving data
-					}
-					for (int i = 3; i <= injList.Count; i += 4)
-					{
-						if (injList[i] != null)
-						{
-							injNo++;
-						}
-					}
-
-					//get number of pistons
-					for (int i = 3; i <= pistList.Count; i += 4)
-					{
-						if (pistList[i] != null)
-						{
-							pistNo++;
-						}
-					}
-
+					//engine data
+					var eng = context.Eng.Where(x => x.EngId == formEngId)
+						.Include(x => x.LocationType)
+						.Include(x => x.Project)
+						.Include(x => x.EngType)
+						.Single();
+					ECFEngSession.Eng(eng);
+					//oil data
+					var oil = context.Oil.Where(x => x.EngId == formEngId)
+						.Include(x => x.OilType).Single();
+					ECFOilSession.Oil(oil);
+					//coolant data
+					var coolant = context.Coolant.Where(x => x.EngId == formEngId)
+						.Include(x => x.CoolantType).Single();
+					ECFCoolantSession.Coolant(coolant);
+					//turbo data
+					var turbConfig = context.TurbConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.TurbConfigUpdated).First();
+					(turbNo, turbList) = ECFTurbSession.Turbo(turbConfig);
+					//camshaft data
+					var camConfig = context.CamConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.CamConfigUpdated).First();
+					(camNo, camList) = ECFCamSession.Cam(camConfig);
+					//cylinder head data
+					var headConfig = context.HeadConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.HeadConfigUpdated).First();
+					(headNo, headList) = ECFHeadSession.Head(headConfig);
+					//injector data
+					var injConfig = context.InjConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.InjConfigUpdated).First();
+					(injNo, injList) = ECFInjSession.Inj(injConfig);
+					//piston data
+					var pistonConfig = context.PistonConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.PistonConfigUpdated).First();
+					(pistonNo, pistonList) = ECFPistonSession.Piston(pistonConfig);
 					//store variables in session
-					HttpContext.Session.SetObject("engineConfig_engList", engList);
-					HttpContext.Session.SetObject("engineConfig_boostList", turbList);
+					/*HttpContext.Session.SetObject("engineConfig_eng", eng);
+					HttpContext.Session.SetObject("engineConfig_oil", oil);
+					HttpContext.Session.SetObject("engineConfig_coolant", coolant);
+					HttpContext.Session.SetObject("engineConfig_turbList", turbList);
 					HttpContext.Session.SetObject("engineConfig_camList", camList);
 					HttpContext.Session.SetObject("engineConfig_headList", headList);
-					HttpContext.Session.SetObject("engineConfig_injectorList", injList);
-					HttpContext.Session.SetObject("engineConfig_pistonList", pistList);
+					HttpContext.Session.SetObject("engineConfig_injList", injList);
+					HttpContext.Session.SetObject("engineConfig_pistonList", pistonList);*/
+					//need to rethink - json serialization error
 				}
 			}
-			return (boostNo, camNo, headNo, injNo, pistNo);
+			return (turbNo, camNo, headNo, injNo, pistonNo);
 		}
 		//save data to sql db
 		public void SaveData()
@@ -1155,8 +796,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//save data to sql db
 				SaveData();
 				//clear all session variables for this form
-				ClearSession cs = new ClearSession();
-				cs.Form("engineConfig");
+				ClearSession.Form("engineConfig");
 				//add values to session storage for "FormSubmit" success message
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
@@ -1174,8 +814,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public IActionResult OnPostBack()
 		{
 			//clear session variables
-			ClearSession cs = new ClearSession();
-			cs.Form("engineConfig");
+			ClearSession.Form("engineConfig");
 			//redirect back to menu
 			return new RedirectToPageResult("/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
 		}

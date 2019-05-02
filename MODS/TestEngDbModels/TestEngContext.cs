@@ -72,6 +72,7 @@ namespace MODS.TestEngDbModels
 			}
 		}
 
+
 		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.3-servicing-35854");
@@ -6036,7 +6037,7 @@ namespace MODS.TestEngDbModels
                     .WithMany(p => p.PistonType)
                     .HasForeignKey(d => d.ManufacturerId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__pistonTyp__manuf__0CA7708C");
+                    .HasConstraintName("FK__pistonType__manufacturer");
             });
 
             modelBuilder.Entity<Project>(entity =>
@@ -6282,22 +6283,22 @@ namespace MODS.TestEngDbModels
                     .WithMany(p => p.TurbConfigTurbId1Navigation)
                     .HasForeignKey(d => d.TurbId1)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_turbConfig_turbo");
+                    .HasConstraintName("FK__turbConfig__turbo4");
 
                 entity.HasOne(d => d.TurbId2Navigation)
                     .WithMany(p => p.TurbConfigTurbId2Navigation)
                     .HasForeignKey(d => d.TurbId2)
-                    .HasConstraintName("FK_turbConfig_turbo1");
+                    .HasConstraintName("FK__turbConfig__turbo1");
 
                 entity.HasOne(d => d.TurbId3Navigation)
                     .WithMany(p => p.TurbConfigTurbId3Navigation)
                     .HasForeignKey(d => d.TurbId3)
-                    .HasConstraintName("FK_turbConfig_turbo2");
+                    .HasConstraintName("FK__turbConfig__turbo3");
 
                 entity.HasOne(d => d.TurbId4Navigation)
                     .WithMany(p => p.TurbConfigTurbId4Navigation)
                     .HasForeignKey(d => d.TurbId4)
-                    .HasConstraintName("FK_turbConfig_turbo3");
+                    .HasConstraintName("FK__turbConfig__turbo2");
             });
 
             modelBuilder.Entity<TurbType>(entity =>

@@ -82,8 +82,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				ClearSession ss = new ClearSession();
-				ss.Table("engineconfig_viewfilter");
+				ClearSession.Table("engineconfig_viewfilter");
 				return Page();
 			}
 			else
@@ -107,8 +106,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				ClearSession ss = new ClearSession();
-				ss.Table("engineconfig_viewsort");
+				ClearSession.Table("engineconfig_viewsort");
 				return Page();
 			}
 			else
