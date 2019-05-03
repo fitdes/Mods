@@ -29,6 +29,7 @@
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
     string browserName = Request.Headers["User-Agent"].ToString();
+
 }
 
 <head>
@@ -74,16 +75,20 @@
                     <!--pdf displayed on screen-->
                     <div id="right">
 
-                        @if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
-                        {
-                            <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="width: 100%" />
-                        }
-                        else
-                        {
-                            @*<iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>*@
-                            <iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>
-
-                        }
+                        @*@if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
+                            {
+                                <embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="width: 100%" />
+                            }
+                            else
+                            {*@
+                        @*https://pdfobject.com*@
+                        @*<iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>*@
+                        @*<iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>*@
+                        @*<iframe src="~/images/testpdf.pdf#toolbar=0" style="width: 100%; height: 1000px"></iframe>*@
+                        @*<embed src="@Html.Raw(Model.Download())" />*@
+                        @*<iframe src="@Html.Raw(Model.Download())"></iframe>*@
+                        <div id="fuelpdf"></div>
+                        @*}*@
                     </div>
                 </div>
             </div>
@@ -94,6 +99,11 @@
             <button class="accordionbutton_twobutton_back" type="submit" asp-page-handler="Back">Back</button>
         </form>
     </div>
+    <!-- insert just before the closing body tag </body> -->
+    <script src="~/js/importedLibs/pdfimport/pdfobject.js"></script>
+    <script>
+        PDFObject.embed("file:/ukmptnhc0101/Non Project Data/temp.pdf", "#fuelpdf");
+    </script>
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")
     }

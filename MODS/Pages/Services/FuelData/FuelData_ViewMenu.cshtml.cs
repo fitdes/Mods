@@ -55,6 +55,12 @@ namespace MODS.Pages.Services.FuelData
             }
         }
 
+        //public ActionResult Download()
+        //{
+        //    PdfDataTags.DataAndSourceDoc document = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+        //    return File(document.SourceFileBytes, "application/pdf");
+        //}
+
         public IActionResult OnPostBack()
         {
             //redirect back to menu
