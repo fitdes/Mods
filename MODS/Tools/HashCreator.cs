@@ -1,14 +1,12 @@
-﻿using System.IO;
-using System.Runtime.Serialization.Formatters.Binary;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
 
 namespace MODS.Tools
 {
 	//class to randomly generate variable length hash codes to be used in password reset emails and forms
-	public class HashCreator
+	public static class HashCreator
 	{
-		public string CreateRNGHash(int length)
+		public static string CreateRNGHash(int length)
 		{
 			const string valid_characters = "abcdefghijklmnopqrtsuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 			string hash = "";
@@ -27,7 +25,7 @@ namespace MODS.Tools
 			}
 			return hash;
 		}
-		public string CreateSHA2_512Hash(string word)
+		public static string CreateSHA2_512Hash(string word)
 		{
 			byte[] word_byte = Encoding.ASCII.GetBytes(word);
 			SHA512Managed sha = new SHA512Managed();

@@ -15,6 +15,9 @@
 
 <head>
 	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<script src="~/js/forms/enginecomponents/engineComponentsformScripts.js" type="text/javascript"></script>
+	<script src="~/js/forms/enginecomponents/newPiston.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
 </head>
 
 <body>
@@ -22,32 +25,65 @@
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off" spellcheck="false">
+
+			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
+			<select class="input" id="newPiston_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.PistonDropDown("newPiston_manufacturer"))</select>
+			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
+
+			<div class="newcomponent_text">Part Number<span style="color: red">*</span>:</div>
+			<div class="newComponent_addNewButton" id="newPiston_pn_newButton">Enter New</div>
+			<div class="newComponent_selectExistingButton" id="newPiston_pn_existingButton" hidden="hidden">Existing</div>
+			<select class="input" id="newPiston_pn_dropDown" asp-for="uPistonType.PistonPartNo"></select>
+			<input class="input" id="newPiston_pn_input" asp-for="uPistonType.PistonPartNo" value="" type="text" spellcheck="false" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uPistonType.PistonPartNo"></span>
+
+			<div class="newcomponent_text">Piston Description:</div>
+			<input class="input" id="newPiston_description_input" asp-for="uPistonType.PistonTypeDesc" value="" type="text" />
+			<span asp-validation-for="uPistonType.PistonTypeDesc"></span>
+
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.Serial" value="" type="text" />
-			<span asp-validation-for="Piston_Data.Serial"></span>
-			<div class="newcomponent_text">Piston Description<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.Description" value="" type="text" />
-			<span asp-validation-for="Piston_Data.Description"></span>
-			<div class="newcomponent_text">Crevice Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.CreviceVol" value="" type="text" />
-			<span asp-validation-for="Piston_Data.CreviceVol"></span>
-			<div class="newcomponent_text">Butt Gap (mm / 2 d.p.)<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.ButtGap" value="" type="text" />
-			<span asp-validation-for="Piston_Data.ButtGap"></span>
-			<div class="newcomponent_text">Cylinder Volume (cm&#xB3 / 3 d.p.)<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.CylVol" value="" type="text" />
-			<span asp-validation-for="Piston_Data.CylVol"></span>
-			<div class="newcomponent_text">Ring Gap (mm / 3 d.p.)<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.RingGap" value="" type="text" />
-			<span asp-validation-for="Piston_Data.RingGap"></span>
-			<div class="newcomponent_text">Cylinder Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="Piston_Data.CylNo" value="" type="text" />
-			<span asp-validation-for="Piston_Data.CylNo"></span>
+			<input class="input" asp-for="uPiston.PistonSn" value="" type="text" />
+			<span asp-validation-for="uPiston.PistonSn"></span>
+
+			<div class="newcomponent_text" id="newhead_radiotitle">Enter Piston Measurement Data Now?</div>
+			<div>
+				<label><input class="newcomponent_radio" asp-for="PistonMeasCheck" type="radio" value="yes" /><span class="newcomponent_radiotext">Yes</span></label>
+				<label><input class="newcomponent_radio" style="margin-left: 0.5%" asp-for="PistonMeasCheck" type="radio" value="no" checked="checked" /><span class="newcomponent_radiotext">No</span></label>
+			</div>
+			<span asp-validation-for="PistonMeasCheck"></span>
+
+			<hr id="newPiston_hrmeas" style="width: 30%; margin-left: 35%" hidden="hidden" />
+
+			<div class="newcomponent_text" id="newPiston_crevvoltitle" hidden="hidden">Crevice Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
+			<input class="input" id="newPiston_crevvol" asp-for="uPistonMeas.CreviceVol" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uPistonMeas.CreviceVol"></span>
+
+			<div class="newcomponent_text" id="newPiston_buttgaptitle" hidden="hidden">Butt Gap (mm / 2 d.p.)<span style="color: red">*</span>:</div>
+			<input class="input" id="newPiston_buttgap" asp-for="uPistonMeas.ButtGap" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uPistonMeas.ButtGap"></span>
+
+			<div class="newcomponent_text" id="newPiston_cylvoltitle" hidden="hidden">Cylinder Volume (cm&#xB3 / 3 d.p.)<span style="color: red">*</span>:</div>
+			<input class="input" id="newPiston_cylvol" asp-for="uPistonMeas.CylVol" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uPistonMeas.CylVol"></span>
+
+			<div class="newcomponent_text" id="newPiston_ringgaptitle" hidden="hidden">Ring Gap (mm / 3 d.p.)<span style="color: red">*</span>:</div>
+			<input class="input" id="newPiston_ringgap" asp-for="uPistonMeas.RingGap" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uPistonMeas.RingGap"></span>
+
+			<div class="newcomponent_text" id="newPiston_cylnumtitle" hidden="hidden">Cylinder Number<span style="color: red">*</span>:</div>
+			<input class="input" id="newPiston_cylnum" asp-for="uPistonMeas.CylNum" value="" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="uPistonMeas.CylNum"></span>
+
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
-			<button type="submit" asp-page-handler="Submit">Submit</button>
+
+			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
 		</form>
 	</div>
+
+	<script>
+		pistonListeners();
+	</script>
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")

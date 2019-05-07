@@ -77,8 +77,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					tableRows[i].Columns[0].Value = tableType;
 					tableRows[i].Columns[0].Class = "tablelink";
 				}
-				HtmlBuilder html = new HtmlBuilder();
-				string engineconfig_tablehtml = html.BuildTable(tableRows);
+				string engineconfig_tablehtml = HtmlBuilder.BuildTable(tableRows);
 
                 return engineconfig_tablehtml;
             }
@@ -100,8 +99,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			if (ModelState.IsValid)
 			{
 				HttpContext.Session.SetBoolean("engineConfig_enterMenuUpdateFilter_reset", true);
-				ClearSession ss = new ClearSession();
-				ss.Table("engineconfig_updatefilter");
+				ClearSession.Table("engineconfig_updatefilter");
 				return Page();
 			}
 			else
@@ -126,8 +124,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			if (ModelState.IsValid)
 			{
 				HttpContext.Session.SetBoolean("engineConfig_enterMenuEditFilter_reset", true);
-				ClearSession ss = new ClearSession();
-				ss.Table("engineconfig_editfilter");
+				ClearSession.Table("engineconfig_editfilter");
 				return Page();
 			}
 			else

@@ -19,9 +19,6 @@ namespace MODS.Pages.Services.FuelData
         {
             string html = string.Empty;
 
-            //instantiate class to build html queries
-            HtmlBuilder htmlBuilder = new HtmlBuilder();
-
             //if (Supplier == "Concawe")
             //{
             PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
@@ -32,7 +29,7 @@ namespace MODS.Pages.Services.FuelData
                 //set name attribute as name (as string) of object to bind to
                 fuel_certificate.TableRow[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
             }
-            html = htmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
+            html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
                                                                          //}
             return html;
         }

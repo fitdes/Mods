@@ -2,9 +2,9 @@
 
 namespace MODS.Tools
 {
-    public class ClearSession
+    public static class ClearSession
     {
-        public void Table(string tabletype) //method to clear session variables used to sort/filter tables
+        public static void Table(string tabletype) //method to clear session variables used to sort/filter tables
         {
             HttpContextAccessor Access = new HttpContextAccessor(); //need to define an accessor for session when not in pagemodel
             switch (tabletype)
@@ -33,7 +33,7 @@ namespace MODS.Tools
                     break;
             }
         }
-        public void Form(string formtype)  //clear variables --> no data loads into forms
+        public static void Form(string formtype)  //clear variables --> no data loads into forms
         {
             HttpContextAccessor access = new HttpContextAccessor();
             switch (formtype)
@@ -73,7 +73,7 @@ namespace MODS.Tools
                     break;
             }
         }
-		public void FormArea(string formType, string area)
+		public static void FormArea(string formType, string area)
 		{
 			HttpContextAccessor access = new HttpContextAccessor();
 			switch (formType)

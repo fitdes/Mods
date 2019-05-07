@@ -222,7 +222,6 @@ namespace MODS.Tools
 		{
 			//##### add functionality for (filterA OR filterB) AND filterC etc? #####
 
-			ClearSession ss = new ClearSession(); //created class to clear variables for table sorting/filtering
 			string where = null;
 			for (int i = 0; i < filters.Count; i++)	//if filter list is empty, count = 0 --> return null string
 			{
@@ -230,7 +229,7 @@ namespace MODS.Tools
 				{
 					if (filters[i].Type == "default")
 					{
-						ss.Table(clear);
+						ClearSession.Table(clear);
 						return ""; //reset filters if no filtering selected
 					}
 					else
@@ -243,7 +242,7 @@ namespace MODS.Tools
 					if (filters[i].Type == "default")
 					{
 
-						ss.Table(clear);
+						ClearSession.Table(clear);
 						return "";  //reset filters
 					}
 					else
@@ -279,13 +278,12 @@ namespace MODS.Tools
 		}
 		public string Order(List<SqlSort> sorts, string clear = null)
 		{
-			ClearSession ss = new ClearSession();
 			string order = null;
 			for (int i = 0; i < sorts.Count; i++)
 			{
 				if (sorts[i].Type == "default") //if any sort is default, return no sort query
 				{
-					ss.Table(clear);
+					ClearSession.Table(clear);
 					return "";
 				}
 				else

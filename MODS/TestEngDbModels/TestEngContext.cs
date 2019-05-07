@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace MODS.TestEngDbModels
 {
@@ -56,19 +58,22 @@ namespace MODS.TestEngDbModels
         public virtual DbSet<TurbType> TurbType { get; set; }
         public virtual DbSet<Turbo> Turbo { get; set; }
 
-        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
+		public static string GetConnectionString()
+		{
+			return Startup.ConnectionString;
+		}
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer("data source=10.147.148.36\\TestEng,1433;initial catalog=TestEng;persist security info=True;user id=TestEng;password=testeng;MultipleActiveResultSets=True;");
-#warning Heed my warnings Ben.
-            }
-        }
+		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+		{
+			if (!optionsBuilder.IsConfigured)
+			{
+				var con = GetConnectionString();
+				optionsBuilder.UseSqlServer(con);
+			}
+		}
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.3-servicing-35854");
 
@@ -4275,6 +4280,7 @@ namespace MODS.TestEngDbModels
                     .HasColumnType("decimal(4, 2)");
 
                 entity.Property(e => e.CamPartNo)
+                    .IsRequired()
                     .HasColumnName("camPartNo")
                     .HasMaxLength(50)
                     .IsUnicode(false);
@@ -4282,6 +4288,7 @@ namespace MODS.TestEngDbModels
                 entity.Property(e => e.CamProfile).HasColumnName("camProfile");
 
                 entity.Property(e => e.CamType1)
+                    .IsRequired()
                     .HasColumnName("camType")
                     .HasMaxLength(20)
                     .IsUnicode(false);
@@ -4450,6 +4457,12 @@ namespace MODS.TestEngDbModels
                     .HasColumnName("hash")
                     .HasMaxLength(64)
                     .IsUnicode(false);
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.EmployeePasswordResets)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__employeeP__emplo__10780170");
             });
 
             modelBuilder.Entity<Employees>(entity =>
@@ -4965,6 +4978,12 @@ namespace MODS.TestEngDbModels
                     .IsUnicode(false);
 
                 entity.Property(e => e.ManufacturerId).HasColumnName("manufacturerId");
+
+                entity.HasOne(d => d.Manufacturer)
+                    .WithMany(p => p.HeadType)
+                    .HasForeignKey(d => d.ManufacturerId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_headType_manufacturer");
             });
 
             modelBuilder.Entity<Inj>(entity =>
@@ -5750,9 +5769,7 @@ namespace MODS.TestEngDbModels
 
                 entity.Property(e => e.OilTypeId).HasColumnName("oilTypeId");
 
-                entity.Property(e => e.DataSheet)
-                    .HasColumnName("dataSheet")
-                    .HasMaxLength(50);
+                entity.Property(e => e.DataSheet).HasColumnName("dataSheet");
 
                 entity.Property(e => e.OilGrade)
                     .HasColumnName("oilGrade")
@@ -6015,6 +6032,12 @@ namespace MODS.TestEngDbModels
                     .HasColumnName("pistonTypeDesc")
                     .HasMaxLength(50)
                     .IsUnicode(false);
+
+                entity.HasOne(d => d.Manufacturer)
+                    .WithMany(p => p.PistonType)
+                    .HasForeignKey(d => d.ManufacturerId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__pistonType__manufacturer");
             });
 
             modelBuilder.Entity<Project>(entity =>
@@ -6260,22 +6283,22 @@ namespace MODS.TestEngDbModels
                     .WithMany(p => p.TurbConfigTurbId1Navigation)
                     .HasForeignKey(d => d.TurbId1)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_turbConfig_turbo");
+                    .HasConstraintName("FK__turbConfig__turbo4");
 
                 entity.HasOne(d => d.TurbId2Navigation)
                     .WithMany(p => p.TurbConfigTurbId2Navigation)
                     .HasForeignKey(d => d.TurbId2)
-                    .HasConstraintName("FK_turbConfig_turbo1");
+                    .HasConstraintName("FK__turbConfig__turbo1");
 
                 entity.HasOne(d => d.TurbId3Navigation)
                     .WithMany(p => p.TurbConfigTurbId3Navigation)
                     .HasForeignKey(d => d.TurbId3)
-                    .HasConstraintName("FK_turbConfig_turbo2");
+                    .HasConstraintName("FK__turbConfig__turbo3");
 
                 entity.HasOne(d => d.TurbId4Navigation)
                     .WithMany(p => p.TurbConfigTurbId4Navigation)
                     .HasForeignKey(d => d.TurbId4)
-                    .HasConstraintName("FK_turbConfig_turbo3");
+                    .HasConstraintName("FK__turbConfig__turbo2");
             });
 
             modelBuilder.Entity<TurbType>(entity =>

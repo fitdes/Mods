@@ -15,6 +15,7 @@ namespace MODS.TestEngDbModels
         public int ManufacturerId { get; set; }
         public string PistonTypeDesc { get; set; }
 
+        public virtual Manufacturer Manufacturer { get; set; }
         public virtual ICollection<Piston> Piston { get; set; }
     }
 }

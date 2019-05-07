@@ -62,8 +62,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				sql.Connect(engineConfigViewMenuCon);
 				List<string> data = sql.ExecuteList(engineConfigViewMenuCon, query, columns, filters);
 				List<TableRow> rows = sql.ExecuteTable(engineConfigViewMenuCon, query, columns, filters);
-				HtmlBuilder html = new HtmlBuilder();
-				string engineconfig_tablehtml = html.BuildTable(rows);
+				string engineconfig_tablehtml = HtmlBuilder.BuildTable(rows);
                 return engineconfig_tablehtml;
             }
         }
@@ -83,8 +82,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				ClearSession ss = new ClearSession();
-				ss.Table("engineconfig_viewfilter");
+				ClearSession.Table("engineconfig_viewfilter");
 				return Page();
 			}
 			else
@@ -108,8 +106,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
 			if (ModelState.IsValid)
 			{
-				ClearSession ss = new ClearSession();
-				ss.Table("engineconfig_viewsort");
+				ClearSession.Table("engineconfig_viewsort");
 				return Page();
 			}
 			else
