@@ -86,8 +86,8 @@
                         @*<iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>*@
                         @*<iframe src="~/images/testpdf.pdf#toolbar=0" style="width: 100%; height: 1000px"></iframe>*@
                         @*<embed src="@Html.Raw(Model.Download())" />*@
-                        @*<iframe src="@Html.Raw(Model.Download())"></iframe>*@
-                        <div id="fuelpdf"></div>
+                        <iframe src=@Html.Raw(Model.Download())></iframe>
+
                         @*}*@
                     </div>
                 </div>
@@ -99,11 +99,8 @@
             <button class="accordionbutton_twobutton_back" type="submit" asp-page-handler="Back">Back</button>
         </form>
     </div>
-    <!-- insert just before the closing body tag </body> -->
-    <script src="~/js/importedLibs/pdfimport/pdfobject.js"></script>
-    <script>
-        PDFObject.embed("file:/ukmptnhc0101/Non Project Data/temp.pdf", "#fuelpdf");
-    </script>
+    @*PDFObject.embed("file:/ukmptnhc0101/Non Project Data/temp.pdf", "#fuelpdf");*@
+
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")
     }

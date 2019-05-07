@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
+using System.Web;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -55,11 +56,26 @@ namespace MODS.Pages.Services.FuelData
             }
         }
 
-        //public ActionResult Download()
-        //{
-        //    PdfDataTags.DataAndSourceDoc document = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
-        //    return File(document.SourceFileBytes, "application/pdf");
-        //}
+
+
+        public ActionResult Download()
+        {
+            PdfDataTags.DataAndSourceDoc document = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+            var cd = new System.Net.Mime.ContentDisposition
+            {
+                // for example foo.bak
+                FileName = document.MetaData.FileName,
+
+                // always prompt the user for downloading, set to true if you want 
+                // the browser to try to show the file inline
+                Inline = true,
+            };
+            Response.Headers.Add("Content-Disposition", cd.ToString());
+
+            return File(document.SourceFileBytes, "application/pdf");
+
+            //return PhysicalFile(document.MetaData.FileName, "application/pdf");
+        }
 
         public IActionResult OnPostBack()
         {
