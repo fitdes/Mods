@@ -81,12 +81,22 @@
                             }
                             else
                             {*@
+
+                        <iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>
+
+                        @*developmentsWIPdevelopmentsWIPdevelopments*@
                         @*https://pdfobject.com*@
+                        @*https://www.codeproject.com/Tips/697733/Display-PDF-within-web-browser-using-MVC3*@
                         @*<iframe src="@fileName#toolbar=0" style="min-height: 1000px; max-height: 1000px; min-width: 550px; max-width: 750px"></iframe>*@
-                        @*<iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>*@
+
                         @*<iframe src="~/images/testpdf.pdf#toolbar=0" style="width: 100%; height: 1000px"></iframe>*@
                         @*<embed src="@Html.Raw(Model.Download())" />*@
-                        <iframe src=@Html.Raw(Model.Download())></iframe>
+                        @*<embed src=@pdfFile , type="application/pdf" style="width: 100%; height: 100%" />*@
+
+                        @*<li>@Html.ActionLink("View PDF", "Download")</li>*@
+
+                        @*<iframe src=@Html.Raw(Model.Download()) style="width: 100%; height: 800px"></iframe>*@
+                        @*developmentsWIPdevelopmentsWIPdevelopments*@
 
                         @*}*@
                     </div>

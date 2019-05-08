@@ -5,9 +5,9 @@ using System.Data.SqlClient;
 
 namespace MODS.Tools
 {
-    public class FormInputs
+    public static class FormInputs
     {
-        public JsonResult FormInputsMain(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
+        public static JsonResult FormInputsMain(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {
             string result = "";
             if (componentNo > maxComponentNo)   //check
@@ -27,7 +27,7 @@ namespace MODS.Tools
             }
             return new JsonResult(result);
         }
-        public string AutoFills(string target, string condition1 = null, int componentNo = 0)
+        public static string AutoFills(string target, string condition1 = null, int componentNo = 0)
         {
             HttpContextAccessor access = new HttpContextAccessor();
 
@@ -86,7 +86,7 @@ namespace MODS.Tools
                 return autoFillValue;
             }
         }
-        public string DropDowns(string target, string condition1 = null, string condition2 = null, string condition3 = null, int componentNo = 0)
+        public static string DropDowns(string target, string condition1 = null, string condition2 = null, string condition3 = null, int componentNo = 0)
         {
             HttpContextAccessor access = new HttpContextAccessor();
 
@@ -406,8 +406,7 @@ namespace MODS.Tools
             {
                 sql.Connect(dropdownCon);
                 List<string> dropdownOptions = sql.ExecuteList(dropdownCon, query, columns, filters);
-                HtmlBuilder html = new HtmlBuilder();
-                string dropdownHTML = html.BuildDropdown(dropdownOptions, selectedValue);
+                string dropdownHTML = HtmlBuilder.BuildDropdown(dropdownOptions, selectedValue);
                 return dropdownHTML;
             }
         }

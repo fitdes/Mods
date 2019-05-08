@@ -1,10 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Net.Mime;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
-using System.Web;
+
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -18,6 +19,9 @@ namespace MODS.Pages.Services.FuelData
         //public string UploadPdf(string Supplier)
         {
             string html = string.Empty;
+
+            //instantiate class to build html queries
+            //HtmlBuilder htmlBuilder = new HtmlBuilder();
 
             //if (Supplier == "Concawe")
             //{
@@ -55,29 +59,58 @@ namespace MODS.Pages.Services.FuelData
 
 
 
-        public ActionResult Download()
-        {
-            PdfDataTags.DataAndSourceDoc document = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
-            var cd = new System.Net.Mime.ContentDisposition
-            {
-                // for example foo.bak
-                FileName = document.MetaData.FileName,
+        //public ActionResult Download()
+        //{
+        //    PdfDataTags.DataAndSourceDoc document = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
 
-                // always prompt the user for downloading, set to true if you want 
-                // the browser to try to show the file inline
-                Inline = true,
-            };
-            Response.Headers.Add("Content-Disposition", cd.ToString());
+        //    //var cd = new System.Net.Mime.ContentDisposition
+        //    //{
+        //    //    // for example foo.bak
+        //    //    FileName = document.MetaData.FileName,
 
-            return File(document.SourceFileBytes, "application/pdf");
+        //    //    // always prompt the user for downloading, set to true if you want 
+        //    //    // the browser to try to show the file inline
+        //    //    Inline = true,
+        //    //};
+        //    ////Response.AppendTrailer("Content-Disposition", cd.ToString());
 
-            //return PhysicalFile(document.MetaData.FileName, "application/pdf");
-        }
+        //    //Response.Headers["Content-Disposition"] = cd.ToString();
+
+        //    //https://github.com/aspnet/Announcements/issues/60
+        //    //HttpContext.Request.Headers["Content-Disposition"] = $"inline; filename={document.MetaData.FileName}";
+
+        //    //return File(document.SourceFileBytes, "application/pdf");
+        //    return File(document.SourceFileBytes, "application/pdf", new ContentDisposition
+        //    {
+        //        Inline = true,
+        //        FileName = document.MetaData.FileName
+        //    });
+        //}
+        //protected virtual FileContentResult File(byte[] fileContents, string contentType, ContentDisposition contentDisposition)
+        //{
+        //    var result = new FileContentResultWithContentDisposition(fileContents, contentType, contentDisposition);
+        //    return result;
+        //}
+
+        //public class FileContentResultWithContentDisposition : FileContentResult
+        //{
+        //    private const string ContentDispositionHeaderName = "Content-Disposition";
+
+        //    public FileContentResultWithContentDisposition(byte[] fileContents, string contentType, ContentDisposition contentDisposition)
+        //        : base(fileContents, contentType)
+        //    {
+        //        // check for null or invalid ctor arguments
+        //        ContentDisposition = contentDisposition;
+        //    }
+
+        //    public ContentDisposition ContentDisposition { get; private set; }
+
+        //}
 
         public IActionResult OnPostBack()
         {
             //redirect back to menu
-            return new RedirectToPageResult("/Services/FuelData/FuelData_EnterMenu");
+            return new RedirectToPageResult("/Services/FuelData/FuelData_MainMenu");
         }
 
         public string PdfFromBytes()
