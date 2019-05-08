@@ -39,16 +39,20 @@ namespace MODS.Pages.Services.Graphing
         }
         public string DropDownHTML()
         {
-            //pulls list of channels from LiveData table
-            //LiveData liveData = new LiveData();
-            //NormNames normNames = new NormNames();
+            //pulls list of channels from NormNames table
             TestEngContext testEngContext = new TestEngContext();
 
             //https://stackoverflow.com/questions/37205657/how-to-select-then-orderby-using-linq/37205907
-            List<string> channels = testEngContext.NormNames
-                .OrderBy(x => x)
-                .Select(x => x.NormName)
-                .ToList();
+            //List<string> channels = testEngContext.NormNames
+            //    .OrderBy(x => x)
+            //    .Select(x => x.NormName)
+            //    .ToList();
+            // ==
+            //https://docs.microsoft.com/en-us/aspnet/core/data/ef-rp/update-related-data?view=aspnetcore-2.2
+            var chanTemp = from d in testEngContext.NormNames
+                           orderby d.NormName
+                           select d.NormName;
+            List<string> channels = chanTemp.ToList();
 
             string dropdown = HtmlBuilder.BuildDropdown(channels);
             return dropdown;
@@ -56,6 +60,7 @@ namespace MODS.Pages.Services.Graphing
 
         public List<ChartData> ItemSelected(string channel)
         {
+            LiveData liveData = new LiveData();
             List<ChartData> chartDatas = new List<ChartData>();
 
 

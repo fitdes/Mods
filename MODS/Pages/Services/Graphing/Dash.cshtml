@@ -7,6 +7,7 @@
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
     //retrieve data
 }
 
@@ -25,8 +26,10 @@
     <h3>Live data graphs</h3>
     <div class="chart-config">
         <div class="accordian_text">
-            Chart data channel:
-            <select class="input" id="chart_channel_dropDown" asp-for="Chart_Data.Point">@Html.Raw(Model.DropDownHTML())</select>
+            Select channel:
+            <select class="input" id="chart_channel_dropDown" asp-for="Chart_Data.Point">
+                @Html.Raw(Model.DropDownHTML())
+            </select>
             <span asp-validation-for="Chart_Data.Point"></span>
         </div>
     </div>
@@ -35,8 +38,6 @@
             <canvas id="chart">
                 <p>Your browser does not support this chart.</p>
             </canvas>
-
-
         </div>
     </div>
 

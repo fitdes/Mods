@@ -58,24 +58,20 @@ namespace MODS.TestEngDbModels
         public virtual DbSet<TurbType> TurbType { get; set; }
         public virtual DbSet<Turbo> Turbo { get; set; }
 
-		public static string GetConnectionString()
-		{
-			return Startup.ConnectionString;
-		}
+        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
 
-		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-		{
-			if (!optionsBuilder.IsConfigured)
-			{
-				var con = GetConnectionString();
-				optionsBuilder.UseSqlServer(con);
-			}
-		}
-
-
-		protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            modelBuilder.HasAnnotation("ProductVersion", "2.2.3-servicing-35854");
+            if (!optionsBuilder.IsConfigured)
+            {
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
+                optionsBuilder.UseSqlServer("data source=10.147.148.36\\\\\\\\TestEng,1433;initial catalog=TestEng;persist security info=True;user id=TestEng;password=testeng;MultipleActiveResultSets=True;");
+            }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.HasAnnotation("ProductVersion", "2.2.1-servicing-10028");
 
             modelBuilder.Entity<AveData>(entity =>
             {
