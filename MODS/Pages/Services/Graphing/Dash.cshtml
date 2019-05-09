@@ -1,9 +1,29 @@
 ﻿@page
+<<<<<<< origin/master
 @model MODS.Pages.Services.Graphing.DashModel
 @{
     ViewData["Title"] = "Chart Demo";
 
     ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+=======
+@using System.Web.Helpers;
+@using System.Data;
+
+@using MODS.Tools;
+@using Microsoft.AspNetCore.Http;
+@using MODS.Pages.Services.FuelData;
+@model MODS.Pages.Services.Graphing.DashModel;
+
+@{
+    var myChart = new Chart(width: 600, height: 400)
+    .AddTitle("Chart Title")
+    .AddSeries(
+    name: "Employee",
+    xValue: new[] { "Peter", "Andrew", "Julie", "Mary", "Dave" },
+    yValues: new[] { "2", "6", "4", "5", "3" })
+    .Write();
+}
+>>>>>>> local
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
@@ -23,6 +43,7 @@
     <title>Dash</title>
 </head>
 <body>
+<<<<<<< origin/master
     <h3>Live data graphs</h3>
     <div class="chart-config">
         <div class="accordian_text">
@@ -50,4 +71,7 @@
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")
     }
+=======
+
+>>>>>>> local
 </body>
