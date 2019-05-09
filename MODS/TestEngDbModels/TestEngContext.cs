@@ -1,4 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Data.SqlClient;
+using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
@@ -14,7 +17,7 @@ namespace MODS.TestEngDbModels
             : base(options)
         {
         }
-
+        #region Properties
         public virtual DbSet<AveData> AveData { get; set; }
         public virtual DbSet<AveDataTemplate> AveDataTemplate { get; set; }
         public virtual DbSet<BoostingType> BoostingType { get; set; }
@@ -59,7 +62,7 @@ namespace MODS.TestEngDbModels
         public virtual DbSet<Turbo> Turbo { get; set; }
 
         // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
-
+        #endregion
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
@@ -71,6 +74,8 @@ namespace MODS.TestEngDbModels
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+
+            #region Model builder contents
             modelBuilder.HasAnnotation("ProductVersion", "2.2.1-servicing-10028");
 
             modelBuilder.Entity<AveData>(entity =>
@@ -6355,6 +6360,38 @@ namespace MODS.TestEngDbModels
                     .HasForeignKey(d => d.TurbTypeId)
                     .HasConstraintName("FK_turbo_turbType");
             });
+            #endregion
+
+            // manually written start
+            modelBuilder.Query<SpGetLiveDataChannel>();
+            // manually written end
         }
+
+        // manually written start
+        #region get live data by channel
+        public async Task<List<SpGetLiveDataChannel>> GetLiveDatabyChannelAsync(string channel)
+        {
+            // Initialisation
+            List<SpGetLiveDataChannel> lst = new List<SpGetLiveDataChannel>();
+
+            try
+            {
+                // Settings
+                SqlParameter channelParam = new SqlParameter("@Channel", channel.ToString() ?? (object)DBNull.Value);
+                // Processing
+                string sqlQuery = "EXEC [dbo].[GetLiveDataChannel] " +
+                    "@Channel";
+
+                lst = await this.Query<SpGetLiveDataChannel>()
+                    .FromSql(sqlQuery, channel).ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+            return lst;
+        }
+        #endregion
+        // manually written end
     }
 }

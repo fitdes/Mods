@@ -3,25 +3,102 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.TestEngDbModels;
 using MODS.Tools;
+using MODS.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using System.Threading.Tasks;
 
 namespace MODS.Pages.Services.Graphing
 {
     public class DashModel : PageModel
     {
+        #region Private Properties
+
+        private readonly TestEngContext databaseManager;
+
+        #endregion
+
+        #region Default Constructor method
+
+        public DashModel(TestEngContext databaseManagerContext)
+        {
+            try
+            {
+                this.databaseManager = databaseManagerContext;
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex);
+            }
+        }
+
+        #endregion
+
+        #region Public Properties
+
+        [BindProperty]
+        public DashDataViewModel DashDataVM { get; set; }
         [BindProperty]
         public ChartData Chart_Data { get; set; }
         [BindProperty]
-        public LiveData Live_Data { get; }
+        public LiveData Live_Data { get; set; }
 
+        #endregion
 
-        public void OnGet()
+        #region On Get method
+
+        public async Task OnGet(string channel = "")
         {
+            // Initialisation
+            this.DashDataVM = new DashDataViewModel();
+            this.DashDataVM.Channel = channel;
+            this.DashDataVM.GetLiveDataChannels = new List<SpGetLiveDataChannel>();
 
+            try
+            {
+                // Verification
+                if (this.DashDataVM.Channel != "")
+                {
+                    // Settings
+                    var details = await this.databaseManager.GetLiveDatabyChannelAsync(this.DashDataVM.Channel);
+                    this.DashDataVM.GetLiveDataChannels = details.ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex);
+            }
         }
+
+        #endregion
+
+        #region On Post Detail method
+
+        public IActionResult OnPostDetail()
+        {
+            try
+            {
+                // Verification
+                if (ModelState.IsValid)
+                {
+                    // Settings
+                    string path = "/Dash";
+
+                    // Info
+                    return this.RedirectToPage(path, new { channel = this.DashDataVM.Channel });
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.Write(ex);
+            }
+
+            // Info
+            return this.Page();
+        }
+
+        #endregion
 
         public void LoadData()
         {

@@ -7,12 +7,13 @@ namespace MODS.TestEngDbModels
 {
     public class SpGetLiveDataChannel
     {
-        public int liveDataID { get; }
-        public DateTime Time { get; }
-        public int locationTypeID { get; }
-        public long TestNo { get; }
-        public long LogNo { get; }
-        public decimal Data { get; }
+        public int liveDataID { get; set; }
+        public string Channel { get; set; }
+        public DateTime Time { get; set; }
+        public int locationTypeID { get; set; }
+        public long TestNo { get; set; }
+        public long LogNo { get; set; }
+        public decimal Data { get; set; }
     }
 }
 
