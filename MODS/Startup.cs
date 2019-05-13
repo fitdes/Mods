@@ -45,7 +45,6 @@ namespace MODS
             //EF core db connection
             services.AddDbContext<TestEngContext>(options =>
                 options.UseSqlServer(ConfigurationRoot.GetConnectionString("TestEngContext")));
-
         }
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)

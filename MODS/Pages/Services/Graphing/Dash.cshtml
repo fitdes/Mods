@@ -6,8 +6,9 @@
 @using Microsoft.AspNetCore.Http;
 @{
     ViewData["Title"] = "Chart Demo";
-
     ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+    HttpContext.Session.SetString("page", "/Services/Graphing/Dash");
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
@@ -30,11 +31,20 @@
     <h3>Live data graphs</h3>
     <div class="chart-config">
         <div class="accordian_text">
-            Select channel:
-            <select class="input" id="chart_channel_dropDown" asp-for="Chart_Data.Point">
-                @Html.Raw(Model.DropDownHTML())
-            </select>
-            <span asp-validation-for="Chart_Data.Point"></span>
+            <div class="form-group">
+                <form method="post">
+                    <p>
+                        Select channel:
+                        <select class="input" id="chart_channel_dropDown" asp-for="Chart_Data.Point">
+                            @Html.Raw(Model.DropDownHTML())
+                        </select>
+                        <span asp-validation-for="Chart_Data.Point"></span>
+
+                        <button class="btn btn-default" type="submit" asp-page-handler="Detail">Get channel data</button>
+
+                    </p>
+                </form>
+            </div>
         </div>
     </div>
     <div class="box-body">

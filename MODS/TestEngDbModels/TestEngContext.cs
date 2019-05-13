@@ -6384,6 +6384,11 @@ namespace MODS.TestEngDbModels
 
                 lst = await this.Query<SpGetLiveDataChannel>()
                     .FromSql(sqlQuery, channel).ToListAsync();
+
+                if (true)
+                {
+                    int a = 1;
+                }
             }
             catch (Exception ex)
             {

@@ -7,7 +7,11 @@ using MODS.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic;
 using System.Threading.Tasks;
+using System.Reflection;
+using System.Linq.Expressions;
+
 
 namespace MODS.Pages.Services.Graphing
 {
@@ -48,72 +52,103 @@ namespace MODS.Pages.Services.Graphing
 
         #region On Get method
 
-        public async Task OnGet(string channel = "")
+        public async Task OnGet(string column = "Eng_TorqueObs")
         {
-            // Initialisation
-            this.DashDataVM = new DashDataViewModel();
-            this.DashDataVM.Channel = channel;
-            this.DashDataVM.GetLiveDataChannels = new List<SpGetLiveDataChannel>();
+            BindSalesChart(column);
+            //    // Initialisation
+            //    this.DashDataVM = new DashDataViewModel();
+            //    this.DashDataVM.Channel = channel;
+            //    this.DashDataVM.GetLiveDataChannels = new List<SpGetLiveDataChannel>();
 
-            try
-            {
-                // Verification
-                if (this.DashDataVM.Channel != "")
-                {
-                    // Settings
-                    var details = await this.databaseManager.GetLiveDatabyChannelAsync(this.DashDataVM.Channel);
-                    this.DashDataVM.GetLiveDataChannels = details.ToList();
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.Write(ex);
-            }
+            //    try
+            //    {
+            //        // Verification
+            //        if (this.DashDataVM.Channel != "")
+            //        {
+            //            // Settings
+            //            var details = await this.databaseManager.GetLiveDatabyChannelAsync(this.DashDataVM.Channel);
+            //            this.DashDataVM.GetLiveDataChannels = details.ToList();
+            //        }
+            //    }
+            //    catch (Exception ex)
+            //    {
+            //        Console.Write(ex);
+            //    }
         }
 
         #endregion
 
         #region On Post Detail method
 
-        public IActionResult OnPostDetail()
+        //public IActionResult OnPostDetail()
+        //{
+        //    try
+        //    {
+        //        // Verification.
+        //        if (ModelState.IsValid)
+        //        {
+        //            // Settings.
+        //            string path = "/Dash";
+
+        //            // Info.
+        //            return this.RedirectToPage(path, new { channel = this.DashDataVM.Channel });
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Console.Write(ex);
+        //    }
+
+        //    // Info
+        //    return this.Page();
+        //}
+
+        #endregion
+
+        //public void LoadData()
+        //{
+        //    //clear session variables first to avoid previous values being loaded into form
+        //    ClearSession.Form("graphDemo");
+
+        //    //get names from class into list to use as a drop-down
+        //    //https://stackoverflow.com/questions/737151/how-to-get-the-list-of-properties-of-a-class
+        //    List<string> channels = ListClassProperties.PropertiesFromType(Chart_Data);
+
+        //    using (var context = new TestEngContext())
+        //    {
+
+        //    }
+        //}
+
+        #region to plot
+
+        protected void ChannelSelection(object sender, EventArgs e)
         {
-            try
-            {
-                // Verification
-                if (ModelState.IsValid)
-                {
-                    // Settings
-                    string path = "/Dash";
 
-                    // Info
-                    return this.RedirectToPage(path, new { channel = this.DashDataVM.Channel });
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.Write(ex);
-            }
+        }
 
-            // Info
-            return this.Page();
+        public void BindSalesChart(string column = "Eng_TorqueObs")
+        {
+            //using (TestEngContext _context = new TestEngContext())
+            //{
+            //    //var data = context.LiveData.Select(d => new { d.channell }).ToList();
+            //    var data = _context.LiveData.Where(e => e.GetType().GetProperty(column).GetValue(_context, null)).ToList();
+            //}
+
+
+            using (var context = new TestEngContext())
+            {
+                //https://stackoverflow.com/questions/24732724/dynamic-column-name-in-linq
+                var items = new List<ChartData>(); //fill it up
+
+                var result = context.LiveData
+                    .Select(x)
+                int debug = 1;
+            }
         }
 
         #endregion
 
-        public void LoadData()
-        {
-            //clear session variables first to avoid previous values being loaded into form
-            ClearSession.Form("graphDemo");
-
-            //get names from class into list to use as a drop-down
-            //https://stackoverflow.com/questions/737151/how-to-get-the-list-of-properties-of-a-class
-            List<string> channels = ListClassProperties.PropertiesFromType(Chart_Data);
-
-            using (var context = new TestEngContext())
-            {
-
-            }
-        }
         public string DropDownHTML()
         {
             //pulls list of channels from NormNames table
