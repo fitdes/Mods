@@ -16,4 +16,3 @@ namespace MODS.TestEngDbModels
         public double Data { get; set; }
     }
 }
-

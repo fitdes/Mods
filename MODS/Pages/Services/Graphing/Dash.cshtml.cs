@@ -11,7 +11,7 @@ using System.Linq.Dynamic;
 using System.Threading.Tasks;
 using System.Reflection;
 using System.Linq.Expressions;
-
+using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 
 namespace MODS.Pages.Services.Graphing
 {
@@ -52,7 +52,7 @@ namespace MODS.Pages.Services.Graphing
 
         #region On Get method
 
-        public async Task OnGet(string column = "Eng_TorqueObs")
+        public async Task OnGet(string column = "EngTorqueObs")
         {
             BindSalesChart(column);
             //    // Initialisation
@@ -127,7 +127,7 @@ namespace MODS.Pages.Services.Graphing
 
         }
 
-        public void BindSalesChart(string column = "Eng_TorqueObs")
+        public void BindSalesChart(string column = "EngCltFlow", int locID = 2)
         {
             //using (TestEngContext _context = new TestEngContext())
             //{
@@ -135,17 +135,47 @@ namespace MODS.Pages.Services.Graphing
             //    var data = _context.LiveData.Where(e => e.GetType().GetProperty(column).GetValue(_context, null)).ToList();
             //}
 
-
             using (var context = new TestEngContext())
             {
-                //https://stackoverflow.com/questions/24732724/dynamic-column-name-in-linq
-                var items = new List<ChartData>(); //fill it up
+                //https://stackoverflow.com/questions/21084916/dynamically-select-columns-in-runtime-using-entity-framework
 
-                var result = context.LiveData
-                    .Select(x)
-                int debug = 1;
+                // var res = context.GetType().GetProperty(column).GetValue(context, null);
+
+                List<object> _context = context.LiveData.Where(x => x.LocationTypeId == locID).Select(e => e.GetType().GetProperty(column).GetValue(e, null)).ToList();
+                //if (_context == null) return 0;
+
+                var _value = _context.GetType().GetProperties().Where(a => a.Name == column).Select(p => p.GetValue(_context, null)).FirstOrDefault();
+
+                //return _value != null ? Convert.ToInt32(_value.ToString()) : 0;
+
+                //https://stackoverflow.com/questions/24732724/dynamic-column-name-in-linq
+                //var items = new List<ChartData>(); //fill it up
+
+                //var result = context.LiveData
+                //    .Select(x)
+                //int debug = 1;
             }
         }
+        //protected override IQueryable<T> Execute<T>(IQueryable<T> original, string propertyName)
+        //{
+        //    var parameter = Expression.Parameter(typeof(T));
+        //    var property = Expression.PropertyOrField(parameter, propertyName);
+        //    var constant = Expression.Constant(Name);
+
+        //    Expression predicate;
+        //    //if (RequestExactMatch())
+        //    //{
+        //        predicate = Expression.Equal(property, constant);
+        //    //}
+        //    //else
+        //    //{
+        //    //    predicate = Expression.Call(property, "Contains", null, constant);
+        //    //}
+
+        //    var lambda = Expression.Lambda<Func<T, bool>>(predicate, parameter);
+
+        //    return original.Where(lambda);
+        //}
 
         #endregion
 

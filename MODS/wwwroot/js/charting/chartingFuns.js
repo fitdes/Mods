@@ -3,6 +3,7 @@
         var dropDownClicks = $(this).data("dropDownClicks");
         if (dropDownClicks) {
            // pull_data('chart_channel')
+
         }
         $(this).data("dropDownClicks", !dropDownClicks);
     });
