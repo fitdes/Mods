@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Reflection;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -14,7 +12,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
-    public class EngineConfigurationFormModel : PageModel
+	public class EngineConfigurationFormModel : PageModel
     {
         //bind form data to server-side properties --> "FormData" class must be defined for every page
         [BindProperty]
@@ -107,7 +105,35 @@ namespace MODS.Pages.Services.EngineConfiguration
         //save data to sql db
         public void SaveData()
         {
-            //page data
+			//get data off of form
+			//compare to old data
+			//insert/update db
+			//save changes
+
+			//get id's from session then get data from db
+			int engId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_engineId"));
+			int oilId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_oilId"));
+			int coolantId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_coolantId"));
+			int turbConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_turbConfigId"));
+			int camConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_camConfigId"));
+			int headConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_headConfigId"));
+			int injConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_injConfigId"));
+			int pistonConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_pistonConfigId"));
+
+			using (TestEngContext context = new TestEngContext())
+			{
+				var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : null;
+				var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Single() : null;
+				var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Single() : null;
+				var turbConfig = turbConfigId != 0 ? context.TurbConfig.Where(x => x.TurbConfigId == turbConfigId).Single() : null;
+				var camConfig = camConfigId != 0 ? context.CamConfig.Where(x => x.CamConfigId == camConfigId).Single() : null;
+				var headConfig = headConfigId != 0 ? context.HeadConfig.Where(x => x.HeadConfigId == headConfigId).Single() : null;
+				var injConfig = injConfigId != 0 ? context.InjConfig.Where(x => x.InjConfigId == injConfigId).Single() : null;
+				var pistonConfig = pistonConfigId != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigId).Single() : null;
+				//need to get config items and types etc.
+			}
+
+            /*//page data
             string formType = RouteData.Values["text"].ToString();
             int engineId = Convert.ToInt32(RouteData.Values["id"]);
 
@@ -766,7 +792,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     sql.ExecuteVoid(engineConfigSaveDataCon, query, engColumns, engFilters);
                 }
                 engineConfigSaveDataCon.Dispose();
-            }
+            }*/
         }
         public string DropDownHTML(string target, int componentNo = 0)
         {
