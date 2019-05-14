@@ -38,6 +38,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 							config.GetType().GetProperty("HeadLoc" + i).GetValue(config, null).ToString());
 					}
 				}
+				httpAccess.HttpContext.Session.SetInt32("engineConfig_headConfigId", config.HeadConfigId);
 			}
 			return (count, list);
 		}

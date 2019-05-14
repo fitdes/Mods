@@ -53,11 +53,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             string formType = RouteData.Values["text"].ToString();
             int formEngId = Convert.ToInt32(RouteData.Values["id"]);
             //initialize variables for return
-            int turbNo = 0;
-            int pistonNo = 0;
-            int injNo = 0;
-            int headNo = 0;
-            int camNo = 0;
+            int turbNo = 0, pistonNo = 0, injNo = 0, headNo = 0, camNo = 0;
             List<Turbo> turbList = new List<Turbo>();
             List<Piston> pistonList = new List<Piston>();
             List<Inj> injList = new List<Inj>();
@@ -73,40 +69,37 @@ namespace MODS.Pages.Services.EngineConfiguration
                         .Include(x => x.Project)
                         .Include(x => x.EngType)
                         .Single();
-                    ECFEngSession.Eng(eng);
+                    ECFEngSession.Eng(eng);	//store values to display on form, and id for comparison later
                     //oil data
                     var oil = context.Oil.Where(x => x.EngId == formEngId)
-                        .Include(x => x.OilType).Single();
-                    ECFOilSession.Oil(oil);
+                        .Include(x => x.OilType).SingleOrDefault();
+					if (oil != null)
+						ECFOilSession.Oil(oil);
                     //coolant data
                     var coolant = context.Coolant.Where(x => x.EngId == formEngId)
-                        .Include(x => x.CoolantType).Single();
-                    ECFCoolantSession.Coolant(coolant);
-                    //turbo data
-                    var turbConfig = context.TurbConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.TurbConfigUpdated).First();
-                    (turbNo, turbList) = ECFTurbSession.Turbo(turbConfig);
+                        .Include(x => x.CoolantType).SingleOrDefault();
+					if (coolant != null)
+						ECFCoolantSession.Coolant(coolant);
+					//turbo data
+                    var turbConfig = context.TurbConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.TurbConfigUpdated).FirstOrDefault();
+					if (turbConfig != null)
+						(turbNo, turbList) = ECFTurbSession.Turbo(turbConfig);
                     //camshaft data
-                    var camConfig = context.CamConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.CamConfigUpdated).First();
-                    (camNo, camList) = ECFCamSession.Cam(camConfig);
+                    var camConfig = context.CamConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.CamConfigUpdated).FirstOrDefault();
+					if (camConfig != null)
+						(camNo, camList) = ECFCamSession.Cam(camConfig);
                     //cylinder head data
-                    var headConfig = context.HeadConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.HeadConfigUpdated).First();
-                    (headNo, headList) = ECFHeadSession.Head(headConfig);
+                    var headConfig = context.HeadConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.HeadConfigUpdated).FirstOrDefault();
+					if (headConfig != null)
+						(headNo, headList) = ECFHeadSession.Head(headConfig);
                     //injector data
-                    var injConfig = context.InjConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.InjConfigUpdated).First();
-                    (injNo, injList) = ECFInjSession.Inj(injConfig);
+                    var injConfig = context.InjConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.InjConfigUpdated).FirstOrDefault();
+					if (injConfig != null)
+						(injNo, injList) = ECFInjSession.Inj(injConfig);
                     //piston data
-                    var pistonConfig = context.PistonConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.PistonConfigUpdated).First();
-                    (pistonNo, pistonList) = ECFPistonSession.Piston(pistonConfig);
-                    //store variables in session
-                    /*HttpContext.Session.SetObject("engineConfig_eng", eng);
-					HttpContext.Session.SetObject("engineConfig_oil", oil);
-					HttpContext.Session.SetObject("engineConfig_coolant", coolant);
-					HttpContext.Session.SetObject("engineConfig_turbList", turbList);
-					HttpContext.Session.SetObject("engineConfig_camList", camList);
-					HttpContext.Session.SetObject("engineConfig_headList", headList);
-					HttpContext.Session.SetObject("engineConfig_injList", injList);
-					HttpContext.Session.SetObject("engineConfig_pistonList", pistonList);*/
-                    //need to rethink - json serialization error
+                    var pistonConfig = context.PistonConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.PistonConfigUpdated).FirstOrDefault();
+					if (pistonConfig != null)
+						(pistonNo, pistonList) = ECFPistonSession.Piston(pistonConfig);
                 }
             }
             return (turbNo, camNo, headNo, injNo, pistonNo);

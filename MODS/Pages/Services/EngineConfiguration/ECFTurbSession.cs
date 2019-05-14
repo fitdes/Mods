@@ -45,6 +45,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 							config.GetType().GetProperty("TurbLoc" + i).GetValue(config, null).ToString());
 					}
 				}
+				httpAccess.HttpContext.Session.SetInt32("engineConfig_turbConfigId", config.TurbConfigId);
 			}
 			return (count, list);
 		}

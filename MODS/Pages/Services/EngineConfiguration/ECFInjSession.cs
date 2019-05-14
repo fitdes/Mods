@@ -38,6 +38,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 							config.GetType().GetProperty("InjLoc" + i).GetValue(config, null).ToString());
 					}
 				}
+				httpAccess.HttpContext.Session.SetInt32("engineConfig_injConfigId", config.InjConfigId);
 			}
 			return (count, list);
 		}

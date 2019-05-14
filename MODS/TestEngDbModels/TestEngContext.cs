@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Data.SqlClient;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
@@ -17,7 +14,7 @@ namespace MODS.TestEngDbModels
             : base(options)
         {
         }
-        #region Properties
+
         public virtual DbSet<AveData> AveData { get; set; }
         public virtual DbSet<AveDataTemplate> AveDataTemplate { get; set; }
         public virtual DbSet<BoostingType> BoostingType { get; set; }
@@ -61,22 +58,23 @@ namespace MODS.TestEngDbModels
         public virtual DbSet<TurbType> TurbType { get; set; }
         public virtual DbSet<Turbo> Turbo { get; set; }
 
-        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
-        #endregion
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer("data source=10.147.148.36\\\\\\\\TestEng,1433;initial catalog=TestEng;persist security info=True;user id=TestEng;password=testeng;MultipleActiveResultSets=True;");
-            }
-        }
+		public static string GetConnectionString()
+		{
+			return Startup.ConnectionString;
+		}
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
+		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+		{
+			if (!optionsBuilder.IsConfigured)
+			{
+				var con = GetConnectionString();
+				optionsBuilder.UseSqlServer(con);
+			}
+		}
 
-            #region Model builder contents
-            modelBuilder.HasAnnotation("ProductVersion", "2.2.1-servicing-10028");
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.HasAnnotation("ProductVersion", "2.2.3-servicing-35854");
 
             modelBuilder.Entity<AveData>(entity =>
             {
@@ -4180,11 +4178,9 @@ namespace MODS.TestEngDbModels
 
             modelBuilder.Entity<CamConfig>(entity =>
             {
-                entity.HasKey(e => e.CamConfig1);
-
                 entity.ToTable("camConfig");
 
-                entity.Property(e => e.CamConfig1).HasColumnName("camConfig");
+                entity.Property(e => e.CamConfigId).HasColumnName("camConfigId");
 
                 entity.Property(e => e.CamConfigUpdated)
                     .HasColumnName("camConfigUpdated")
@@ -5015,12 +5011,9 @@ namespace MODS.TestEngDbModels
 
             modelBuilder.Entity<InjConfig>(entity =>
             {
-                entity.HasKey(e => e.InjConfig1)
-                    .HasName("PK_injConfig1");
-
                 entity.ToTable("injConfig");
 
-                entity.Property(e => e.InjConfig1).HasColumnName("injConfig");
+                entity.Property(e => e.InjConfigId).HasColumnName("injConfigId");
 
                 entity.Property(e => e.EngId).HasColumnName("engId");
 
@@ -6360,43 +6353,6 @@ namespace MODS.TestEngDbModels
                     .HasForeignKey(d => d.TurbTypeId)
                     .HasConstraintName("FK_turbo_turbType");
             });
-            #endregion
-
-            // manually written start
-            modelBuilder.Query<SpGetLiveDataChannel>();
-            // manually written end
         }
-
-        // manually written start
-        #region get live data by channel
-        public async Task<List<SpGetLiveDataChannel>> GetLiveDatabyChannelAsync(string channel)
-        {
-            // Initialisation
-            List<SpGetLiveDataChannel> lst = new List<SpGetLiveDataChannel>();
-
-            try
-            {
-                // Settings
-                SqlParameter channelParam = new SqlParameter("@Channel", channel.ToString() ?? (object)DBNull.Value);
-                // Processing
-                string sqlQuery = "EXEC [dbo].[GetLiveDataChannel] " +
-                    "@Channel";
-
-                lst = await this.Query<SpGetLiveDataChannel>()
-                    .FromSql(sqlQuery, channel).ToListAsync();
-
-                if (true)
-                {
-                    int a = 1;
-                }
-            }
-            catch (Exception ex)
-            {
-                throw ex;
-            }
-            return lst;
-        }
-        #endregion
-        // manually written end
     }
 }

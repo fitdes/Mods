@@ -10,6 +10,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
 			httpAccess.HttpContext.Session.SetString("engineConfig_coolant_type", coolant.CoolantType.CoolantType1);
 			httpAccess.HttpContext.Session.SetString("engineConfig_coolant_ratio", coolant.CoolantType.CoolantRatio);
+			httpAccess.HttpContext.Session.SetInt32("engineConfig_coolantId", coolant.CoolantId);
 		}
 	}
 }

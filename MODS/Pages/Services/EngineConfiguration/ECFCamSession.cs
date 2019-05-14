@@ -40,6 +40,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 							config.GetType().GetProperty("CamLoc" + i).GetValue(config, null).ToString());
 					}
 				}
+				httpAccess.HttpContext.Session.SetInt32("engineConfig_camConfigId", config.CamConfigId);
 			}
 			return (count, list);
 		}

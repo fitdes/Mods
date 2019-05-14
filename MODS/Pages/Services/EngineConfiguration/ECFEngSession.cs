@@ -22,6 +22,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 			httpAccess.HttpContext.Session.SetString("engineConfig_crankOffset", eng.CrankOffset.ToString());
 			httpAccess.HttpContext.Session.SetString("engineConfig_pinOffset", eng.PinOffset.ToString());
 			httpAccess.HttpContext.Session.SetString("engineConfig_capacity", eng.Capacity.ToString());
+			//id for comparison
+			httpAccess.HttpContext.Session.SetInt32("engineConfig_engineId", eng.EngId);
 		}
 	}
 }

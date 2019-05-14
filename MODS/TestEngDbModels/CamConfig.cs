@@ -5,7 +5,7 @@ namespace MODS.TestEngDbModels
 {
     public partial class CamConfig
     {
-        public int CamConfig1 { get; set; }
+        public int CamConfigId { get; set; }
         public int EngId { get; set; }
         public int CamId1 { get; set; }
         public string CamLoc1 { get; set; }

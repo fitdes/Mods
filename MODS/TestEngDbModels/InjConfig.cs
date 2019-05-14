@@ -5,7 +5,7 @@ namespace MODS.TestEngDbModels
 {
     public partial class InjConfig
     {
-        public int InjConfig1 { get; set; }
+        public int InjConfigId { get; set; }
         public int EngId { get; set; }
         public int InjId1 { get; set; }
         public string InjLoc1 { get; set; }
