@@ -110,6 +110,10 @@ namespace MODS.Pages.Services.EngineConfiguration
 			//insert/update db
 			//save changes
 
+			//page data
+			string formType = RouteData.Values["text"].ToString();
+			int engineId = Convert.ToInt32(RouteData.Values["id"]);
+
 			//get id's from session then get data from db
 			int engId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_engineId"));
 			int oilId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_oilId"));
@@ -122,15 +126,20 @@ namespace MODS.Pages.Services.EngineConfiguration
 
 			using (TestEngContext context = new TestEngContext())
 			{
-				var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : null;
-				var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Single() : null;
-				var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Single() : null;
-				var turbConfig = turbConfigId != 0 ? context.TurbConfig.Where(x => x.TurbConfigId == turbConfigId).Single() : null;
-				var camConfig = camConfigId != 0 ? context.CamConfig.Where(x => x.CamConfigId == camConfigId).Single() : null;
-				var headConfig = headConfigId != 0 ? context.HeadConfig.Where(x => x.HeadConfigId == headConfigId).Single() : null;
-				var injConfig = injConfigId != 0 ? context.InjConfig.Where(x => x.InjConfigId == injConfigId).Single() : null;
-				var pistonConfig = pistonConfigId != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigId).Single() : null;
-				//need to get config items and types etc.
+				if (formType != "new")
+				{
+					//get loaded data for comparison
+					var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : null;
+					var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Single() : null;
+					var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Single() : null;
+					List<Turbo> turbListLoad = ECFGetComponents.GetTurbos(turbConfigId, context);
+					List<Cam> camListLoad = ECFGetComponents.GetCams(camConfigId, context);
+					List<Head> headListLoad = ECFGetComponents.GetHeads(headConfigId, context);
+					List<Inj> injListLoad = ECFGetComponents.GetInjs(injConfigId, context);
+					List<Piston> pistonListLoad = ECFGetComponents.GetPistons(pistonConfigId, context);
+					//compare data
+				}
+				//insert new records or update existing records based on comparison (or all new if new engine)
 			}
 
             /*//page data
