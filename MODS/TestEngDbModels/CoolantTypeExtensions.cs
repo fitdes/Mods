@@ -13,8 +13,6 @@ namespace MODS.TestEngDbModels
 		{
 			[Required(ErrorMessage = "Coolant Type Required!")]
 			public string CoolantType1 { get; set; }
-			[Required(ErrorMessage = "Product Code Required!")]
-			public string ProductCode { get; set; }
 		}
 	}
 }

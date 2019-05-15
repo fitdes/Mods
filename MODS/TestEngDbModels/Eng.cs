@@ -23,7 +23,7 @@ namespace MODS.TestEngDbModels
         public int ProjectId { get; set; }
         public int EngTypeId { get; set; }
         public decimal Capacity { get; set; }
-        public decimal CylNo { get; set; }
+        public int CylNo { get; set; }
         public int EmployeeId { get; set; }
         public DateTime EngUpdated { get; set; }
         public DateTime? EngEdited { get; set; }

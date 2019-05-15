@@ -4539,9 +4539,7 @@ namespace MODS.TestEngDbModels
                     .HasColumnName("crankThrow")
                     .HasColumnType("decimal(6, 2)");
 
-                entity.Property(e => e.CylNo)
-                    .HasColumnName("cylNo")
-                    .HasColumnType("decimal(2, 0)");
+                entity.Property(e => e.CylNo).HasColumnName("cylNo");
 
                 entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
 
