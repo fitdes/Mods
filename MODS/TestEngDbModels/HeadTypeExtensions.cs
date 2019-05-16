@@ -10,8 +10,6 @@ namespace MODS.TestEngDbModels
 		{
 			[Required(ErrorMessage = "Part No. Required")]
 			public string HeadPartNo { get; set; }
-			[Required(ErrorMessage = "Description Required")]
-			public string HeadTypeDesc { get; set; }
 		}
 	}
 }

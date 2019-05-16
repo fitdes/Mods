@@ -4967,7 +4967,6 @@ namespace MODS.TestEngDbModels
                     .IsUnicode(false);
 
                 entity.Property(e => e.HeadTypeDesc)
-                    .IsRequired()
                     .HasColumnName("headTypeDesc")
                     .HasMaxLength(50)
                     .IsUnicode(false);

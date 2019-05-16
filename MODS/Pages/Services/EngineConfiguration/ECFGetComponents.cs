@@ -22,7 +22,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Include(x => x.TurbType)
 					.Include(x => x.TurbType.BoostingType)
 					.Include(x => x.TurbType.Manufacturer)
-					.Single() : null;
+					.Single() : new Turbo();
 				turbList.Add(turb);
 			}
 			//return
@@ -38,7 +38,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				var cam = camId != 0 ? context.Cam
 					.Where(x => x.CamId == camId)
 					.Include(x => x.CamType)
-					.Single() : null;
+					.Single() : new Cam();
 				camList.Add(cam);
 			}
 			return (camList, camConfig);
@@ -54,7 +54,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Where(x => x.HeadId == headId)
 					.Include(x => x.HeadType)
 					.Include(x => x.HeadType.Manufacturer)
-					.Single() : null;
+					.Single() : new Head();
 				headList.Add(head);
 			}
 			return (headList, headConfig);
@@ -70,7 +70,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Where(x => x.InjId == injId)
 					.Include(x => x.InjType)
 					.Include(x => x.InjType.Manufacturer)
-					.Single() : null;
+					.Single() : new Inj();
 				injList.Add(inj);
 			}
 			return (injList, injConfig);
@@ -86,7 +86,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Where(x => x.PistonId == pistonId)
 					.Include(x => x.PistonType)
 					.Include(x => x.PistonType.Manufacturer)
-					.Single() : null;
+					.Single() : new Piston();
 				pistonList.Add(piston);
 			}
 			return (pistonList, pistonConfig);

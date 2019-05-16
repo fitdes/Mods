@@ -56,24 +56,40 @@ namespace MODS.Pages.Services.EngineConfiguration
 		[Required(ErrorMessage = "Cam Location Required!")]
 		public List<string> newCamLocation { get; set; } = new List<string>();
 		[BindProperty]
-		//[Required(ErrorMessage = "Cam MOP Required!")]
-		//[RegularExpression(@"/^\d+\.\d{1}$/", ErrorMessage = "1 Decimal Place Required")]
 		public List<MOP> newCamMop { get; set; } = new List<MOP>();
 		//head
-		//injector
-		//piston
-
-		//bind form data to server-side properties --> "FormData" class must be defined for every page
 		[BindProperty]
-        public HeadCount Head_Count { get; set; }
-        [BindProperty]
-        public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
-        [BindProperty]
-        public List<PistonData> Piston_Data { get; set; } = new List<PistonData>(); //no Piston_Count class required --> always same as cylinder no
-        [BindProperty]
-        public InjConfigData Injector_ConfigData { get; set; }
-        [BindProperty]
-        public List<InjData> Injector_Data { get; set; } = new List<InjData>();
+		public List<Head> newHead { get; set; } = new List<Head>();
+		[BindProperty]
+		public List<HeadType> newHeadType { get; set; } = new List<HeadType>();
+		[BindProperty]
+		public List<Manufacturer> newHeadManufacturer { get; set; } = new List<Manufacturer>();
+		[BindProperty]
+		[Required(ErrorMessage = "Head Location Required!")]
+		public List<string> newHeadLocation { get; set; } = new List<string>();
+		//injector
+		[BindProperty]
+		public List<Inj> newInj { get; set; } = new List<Inj>();
+		[BindProperty]
+		public List<InjType> newInjType { get; set; } = new List<InjType>();
+		[BindProperty]
+		public List<Manufacturer> newInjManufacturer { get; set; } = new List<Manufacturer>();
+		[BindProperty]
+		[Required(ErrorMessage = "Inj Location Required!")]
+		public List<string> newInjLocation { get; set; } = new List<string>();
+		[BindProperty]
+		[Required(ErrorMessage = "Inj Type Required!")]
+		public string newInjTypeString { get; set; }
+		//piston
+		[BindProperty]
+		public List<Piston> newPiston { get; set; } = new List<Piston>();
+		[BindProperty]
+		public List<PistonType> newPistonType { get; set; } = new List<PistonType>();
+		[BindProperty]
+		public List<Manufacturer> newPistonManufacturer { get; set; } = new List<Manufacturer>();
+		[BindProperty]
+		[Required(ErrorMessage = "Piston Location Required!")]
+		public List<string> newPistonLocation { get; set; } = new List<string>();
 
         //load data from sql db
         public (int turbNo, int camNo, int headNo, int injNo, int pistNo) LoadData()
@@ -184,14 +200,20 @@ namespace MODS.Pages.Services.EngineConfiguration
 					List<Head> headList = new List<Head>();
 					HeadConfig headConfig = new HeadConfig(), newHeadConfig = new HeadConfig();
 					(headList, headConfig) = ECFGetComponents.GetHeads(headConfigId, context);
+					(headCheck, newHeadConfig, newHead) = ECFCompare.CompareHead(headConfig, headList, newHead, newHeadType, newHeadManufacturer,
+						newHeadLocation, context);
 					//inj
 					List<Inj> injList = new List<Inj>();
 					InjConfig injConfig = new InjConfig(), newInjConfig = new InjConfig();
 					(injList, injConfig) = ECFGetComponents.GetInjs(injConfigId, context);
+					(injCheck, newInjConfig, newInj) = ECFCompare.CompareInj(injConfig, injList, newInj, newInjType, newInjManufacturer, newInjLocation,
+						context);
 					//piston
 					List<Piston> pistonList = new List<Piston>();
 					PistonConfig pistonConfig = new PistonConfig(), newPistonConfig = new PistonConfig();
 					(pistonList, pistonConfig) = ECFGetComponents.GetPistons(pistonConfigId, context);
+					(pistonCheck, newPistonConfig, newPiston) = ECFCompare.ComparePiston(pistonConfig, pistonList, newPiston, newPistonType,
+						newPistonManufacturer, newPistonLocation, context);
 				}
 				//insert new records or update existing records based on comparison (or all new if new engine)
 			}
@@ -298,7 +320,8 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public IActionResult OnPostSubmit()
         {
-            if (ModelState.IsValid)
+			ECFInjType.InjType(newInjType, newInjTypeString, ModelState);
+			if (ModelState.IsValid)
             {
                 //save data to sql db
                 SaveData();
@@ -308,7 +331,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 HttpContext.Session.SetString("submit_service", "Eng. Config.");
                 HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
                 HttpContext.Session.SetString("submit_heading", "Engine Number/Project:");
-                HttpContext.Session.SetString("submit_title", newEng.EngNumb + "/" /*+ uEngProjectCode*/);
+                HttpContext.Session.SetString("submit_title", newEng.EngNumb + "/" + newProjectCode);
 				HttpContext.Session.SetString("submit_menu", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
                 //redirect
                 return new RedirectResult("/Services/FormSubmit");
@@ -325,47 +348,5 @@ namespace MODS.Pages.Services.EngineConfiguration
             //redirect back to menu
             return new RedirectToPageResult("/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
         }
-    }
-    public class HeadCount
-    {
-        public int Count { get; set; }
-    }
-    public class HeadData
-    {
-        [Required(ErrorMessage = "Manufacturer Required!")]
-        public string Manufacturer { get; set; }
-        [Required(ErrorMessage = "Part Number Required!")]
-        public string PartNo { get; set; }
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
-        public string Location { get; set; }
-    }
-    public class InjConfigData
-    {
-        public string Type { get; set; }
-        public int PerCylinder { get; set; }
-    }
-    public class InjData
-    {
-        [Required(ErrorMessage = "Manufacturer Required!")]
-        public string Manufacturer { get; set; }
-        [Required(ErrorMessage = "Part Number Required!")]
-        public string PartNo { get; set; }
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
-        public string Location { get; set; }
-    }
-    public class PistonData
-    {
-        [Required(ErrorMessage = "Manufacturer Required!")]
-        public string Manufacturer { get; set; }
-        [Required(ErrorMessage = "Part Number Required!")]
-        public string PartNo { get; set; }
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
-        public string Location { get; set; }
     }
 }
