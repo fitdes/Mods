@@ -38,6 +38,9 @@
                         <select class="input" id="chart_cell_dropDown">
                             @Html.Raw(Model.CellDropDownHTML())
                         </select>
+                        <select class="input" id="chart_point_select">
+                            @Html.Raw(Model.PlotPoints())
+                        </select>
                         Select channel:
                         <select class="input" id="chart_channel_dropDown">
                             @Html.Raw(Model.ChannelDropDownHTML())

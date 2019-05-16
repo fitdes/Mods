@@ -180,7 +180,7 @@ function redirect(type) {
 function LoadChartData() {
     var column_dd = $("#chart_channel_dropDown").val();
     var locID_dd = $("#chart_cell_dropDown").val();
-
+    var points_dd = $("#chart_point_select").val();
     //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
@@ -194,7 +194,8 @@ function LoadChartData() {
         url: actionpath,
         data: {
             column: column_dd,
-            locID: locID_dd
+            locID: locID_dd,
+            points: points_dd
         },
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',

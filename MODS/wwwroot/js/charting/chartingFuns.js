@@ -15,9 +15,13 @@ function plot() {
  
 function plotChart(data, colName) {
     // charting version 2: https://github.com/FVANCOP/ChartNew.js/
-    // find chart
+
+    // renew chart
+    if (window.myLineChart) {
+        window.myLineChart.destroy();
+    }
     var ctx = document.getElementById('chart');
-    
+
     var myArr = jQuery.parseJSON(data);
     //var myArr = JSON.parse(data);
     // generate arrays
@@ -32,7 +36,7 @@ function plotChart(data, colName) {
     
     // push and pop http://book.mixu.net/node/ch5.html
 
-    new Chart(ctx, {
+    myLineChart = new Chart(ctx, {
         type: 'bar',
         data: {
             //labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],

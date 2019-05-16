@@ -63,11 +63,11 @@ namespace MODS.Pages.Services.Graphing
         }
 
         //public IActionResult OnPostBindChartData(string column = "EngTorqueObs", string locID = "2", int points = 10)
-        public IActionResult OnPostBindChartData(string column, string locID, int points = 10)
+        public IActionResult OnPostBindChartData(string column, string locID, string points = "10")
         //public IActionResult OnPostBindChartData() //string column = "EngTorqueObs", string locID = "2")
         {
             column = column.Replace("_", string.Empty);
-
+            int _points = Convert.ToInt16(points);
             //string column = "EngTorqueObs";
             //string locID = "12";
             //List<ChartData> chartDatas = new List<ChartData>();
@@ -91,7 +91,7 @@ namespace MODS.Pages.Services.Graphing
                         Value = Convert.ToString(e.GetType().GetProperty(column).GetValue(e, null)),
                         Label = Convert.ToString(e.LogNo)
                     })
-                    .Take(points)
+                    .Take(_points)
                     .ToList();
                 // https://forums.asp.net/t/1948070.aspx?Send+property+name+to+search+LINQ+query+with+AJAX
                 //var query = (from d in context.LiveData where d.LocationTypeId == Convert.ToInt16(locID) let property = d.GetType().GetProperty(column) select property.GetValue(d, null)).ToList();
@@ -136,7 +136,9 @@ namespace MODS.Pages.Services.Graphing
             //List<string> channels = ListClassProperties.PropertiesFromType(context.LiveData).ToList();
             //return CommonDD(channels);
             LiveData _liveData = new LiveData();
-            List<string> channels = ListClassProperties.PropertiesFromType(_liveData).ToList();
+            List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
+                .OrderBy(x => x)
+                .ToList();
             //string dropdown = HtmlBuilder.BuildDropdown(channels);
             return CommonDD(channels);
 
@@ -155,13 +157,12 @@ namespace MODS.Pages.Services.Graphing
         public string PlotPoints()
         {
             List<string> cells = new List<string>();
-            for (int i = 1; i < 11; i++)
+            for (int i = 1; i < 101; i++)
             {
                 cells.Add((i * 10).ToString());
             }
             return CommonDD(cells);
         }
-
 
         private string CommonDD(List<string> items)
         {
@@ -172,8 +173,6 @@ namespace MODS.Pages.Services.Graphing
         {
             LiveData liveData = new LiveData();
             List<ChartData> chartDatas = new List<ChartData>();
-
-
 
             return chartDatas;
         }
