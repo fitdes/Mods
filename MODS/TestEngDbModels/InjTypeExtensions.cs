@@ -13,9 +13,9 @@ namespace MODS.TestEngDbModels
 			[Required(ErrorMessage = "Part No. Required!")]
 			public string InjPartNo { get; set; }
 			public int? NozzelCnt { get; set; }
-			[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+			[RegularExpression(@"^\d+(?:\.\d{2})?|0$", ErrorMessage = "2 Decimal Places Required")]
 			public decimal? QStatRefPress { get; set; }
-			[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+			[RegularExpression(@"^\d+(?:\.\d{2})?|0$", ErrorMessage = "2 Decimal Places Required")]
 			public decimal? MaxPress { get; set; }
 		}
 	}

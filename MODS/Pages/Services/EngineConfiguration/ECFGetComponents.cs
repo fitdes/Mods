@@ -8,7 +8,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 {
 	public static class ECFGetComponents
 	{
-		public static List<Turbo> GetTurbos(int turbConfigId, TestEngContext context)
+		public static (List<Turbo>, TurbConfig) GetTurbos(int turbConfigId, TestEngContext context)
 		{
 			//get turbConfig
 			var turbConfig = turbConfigId != 0 ? context.TurbConfig.Where(x => x.TurbConfigId == turbConfigId).Single() : null;
@@ -26,9 +26,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 				turbList.Add(turb);
 			}
 			//return
-			return turbList;
+			return (turbList, turbConfig);
 		}
-		public static List<Cam> GetCams(int camConfigId, TestEngContext context)
+		public static (List<Cam>, CamConfig) GetCams(int camConfigId, TestEngContext context)
 		{
 			var camConfig = camConfigId != 0 ? context.CamConfig.Where(x => x.CamConfigId == camConfigId).Single() : null;
 			List<Cam> camList = new List<Cam>();
@@ -41,9 +41,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Single() : null;
 				camList.Add(cam);
 			}
-			return camList;
+			return (camList, camConfig);
 		}
-		public static List<Head> GetHeads(int headConfigId, TestEngContext context)
+		public static (List<Head>, HeadConfig) GetHeads(int headConfigId, TestEngContext context)
 		{
 			var headConfig = headConfigId != 0 ? context.HeadConfig.Where(x => x.HeadConfigId == headConfigId).Single() : null;
 			List<Head> headList = new List<Head>();
@@ -57,9 +57,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Single() : null;
 				headList.Add(head);
 			}
-			return headList;
+			return (headList, headConfig);
 		}
-		public static List<Inj> GetInjs(int injConfigId, TestEngContext context)
+		public static (List<Inj>, InjConfig) GetInjs(int injConfigId, TestEngContext context)
 		{
 			var injConfig = injConfigId != 0 ? context.InjConfig.Where(x => x.InjConfigId == injConfigId).Single() : null;
 			List<Inj> injList = new List<Inj>();
@@ -73,9 +73,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Single() : null;
 				injList.Add(inj);
 			}
-			return injList;
+			return (injList, injConfig);
 		}
-		public static List<Piston> GetPistons(int pistonConfigId, TestEngContext context)
+		public static (List<Piston>, PistonConfig) GetPistons(int pistonConfigId, TestEngContext context)
 		{
 			var pistonConfig = pistonConfigId != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigId).Single() : null;
 			List<Piston> pistonList = new List<Piston>();
@@ -89,7 +89,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 					.Single() : null;
 				pistonList.Add(piston);
 			}
-			return pistonList;
+			return (pistonList, pistonConfig);
 		}
 	}
 }

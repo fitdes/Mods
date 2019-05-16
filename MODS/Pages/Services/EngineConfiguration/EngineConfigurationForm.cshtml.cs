@@ -17,49 +17,57 @@ namespace MODS.Pages.Services.EngineConfiguration
 		//bind form data to server-side using ef entities
 		//engine
 		[BindProperty]
-		public Eng uEng { get; set; }
+		public Eng newEng { get; set; }
 		[BindProperty]
-		public LocationType uEngLocationType { get; set; }
+		public LocationType newEngLocationType { get; set; }
 		[BindProperty]
 		[Required(ErrorMessage = "Project Code Required!")]
-		public string uProjectCode { get; set; }
+		public string newProjectCode { get; set; }
 		[BindProperty]
-		public EngType uEngType { get; set; }
+		public EngType newEngType { get; set; }
 		//oil
 		[BindProperty]
-		public Oil uOil { get; set; }
+		public Oil newOil { get; set; }
 		[BindProperty]
-		public OilType uOilType { get; set; }
+		public OilType newOilType { get; set; }
 		//coolant
 		[BindProperty]
-		public Coolant uCoolant { get; set; }
+		public Coolant newCoolant { get; set; }
 		[BindProperty]
-		public CoolantType uCoolantType { get; set; }
+		public CoolantType newCoolantType { get; set; }
 		//turbo
 		[BindProperty]
-		public List<Turbo> uTurb { get; set; } = new List<Turbo>();
+		public List<Turbo> newTurb { get; set; } = new List<Turbo>();
 		[BindProperty]
-		public List<TurbType> uTurbType { get; set; } = new List<TurbType>();
+		public List<TurbType> newTurbType { get; set; } = new List<TurbType>();
 		[BindProperty]
-		public List<BoostingType> uBoostingType { get; set; } = new List<BoostingType>();
+		public List<BoostingType> newBoostingType { get; set; } = new List<BoostingType>();
 		[BindProperty]
-		public List<Manufacturer> uTurbManufacturer { get; set; } = new List<Manufacturer>();
+		public List<Manufacturer> newTurbManufacturer { get; set; } = new List<Manufacturer>();
 		[BindProperty]
-		public TurbConfig uTurbConfig { get; set; }
+		[Required(ErrorMessage = "Turbo Location Required!")]
+		public List<string> newTurbLocation { get; set; } = new List<string>();
 		//cam
+		[BindProperty]
+		public List<Cam> newCam { get; set; } = new List<Cam>();
+		[BindProperty]
+		public List<CamType> newCamType { get; set; } = new List<CamType>();
+		[BindProperty]
+		[Required(ErrorMessage = "Cam Location Required!")]
+		public List<string> newCamLocation { get; set; } = new List<string>();
+		[BindProperty]
+		//[Required(ErrorMessage = "Cam MOP Required!")]
+		//[RegularExpression(@"/^\d+\.\d{1}$/", ErrorMessage = "1 Decimal Place Required")]
+		public List<MOP> newCamMop { get; set; } = new List<MOP>();
 		//head
 		//injector
 		//piston
 
-        //bind form data to server-side properties --> "FormData" class must be defined for every page
-        [BindProperty]
+		//bind form data to server-side properties --> "FormData" class must be defined for every page
+		[BindProperty]
         public HeadCount Head_Count { get; set; }
         [BindProperty]
         public List<HeadData> Head_Data { get; set; } = new List<HeadData>();
-        [BindProperty]
-        public CamCount Cam_Count { get; set; }
-        [BindProperty]
-        public List<CamData> Cam_Data { get; set; } = new List<CamData>();
         [BindProperty]
         public List<PistonData> Piston_Data { get; set; } = new List<PistonData>(); //no Piston_Count class required --> always same as cylinder no
         [BindProperty]
@@ -92,38 +100,39 @@ namespace MODS.Pages.Services.EngineConfiguration
                         .Include(x => x.Project)
                         .Include(x => x.EngType)
                         .Single();
-                    ECFEngSession.Eng(eng);	//store values to display on form, and id for comparison later
+                    ECFSession.Eng(eng);	//store values to display on form, and id for comparison later
                     //oil data
                     var oil = context.Oil.Where(x => x.EngId == formEngId)
                         .Include(x => x.OilType).SingleOrDefault();
 					if (oil != null)
-						ECFOilSession.Oil(oil);
+						ECFSession.Oil(oil);
                     //coolant data
                     var coolant = context.Coolant.Where(x => x.EngId == formEngId)
                         .Include(x => x.CoolantType).SingleOrDefault();
 					if (coolant != null)
-						ECFCoolantSession.Coolant(coolant);
+						ECFSession.Coolant(coolant);
 					//turbo data
                     var turbConfig = context.TurbConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.TurbConfigUpdated).FirstOrDefault();
 					if (turbConfig != null)
-						(turbNo, turbList) = ECFTurbSession.Turbo(turbConfig);
+						(turbNo, turbList) = ECFSession.Turbo(turbConfig);
                     //camshaft data
                     var camConfig = context.CamConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.CamConfigUpdated).FirstOrDefault();
 					if (camConfig != null)
-						(camNo, camList) = ECFCamSession.Cam(camConfig);
+						(camNo, camList) = ECFSession.Cam(camConfig);
                     //cylinder head data
                     var headConfig = context.HeadConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.HeadConfigUpdated).FirstOrDefault();
 					if (headConfig != null)
-						(headNo, headList) = ECFHeadSession.Head(headConfig);
+						(headNo, headList) = ECFSession.Head(headConfig);
                     //injector data
                     var injConfig = context.InjConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.InjConfigUpdated).FirstOrDefault();
 					if (injConfig != null)
-						(injNo, injList) = ECFInjSession.Inj(injConfig);
+						(injNo, injList) = ECFSession.Inj(injConfig);
                     //piston data
                     var pistonConfig = context.PistonConfig.Where(x => x.EngId == formEngId).OrderByDescending(x => x.PistonConfigUpdated).FirstOrDefault();
 					if (pistonConfig != null)
-						(pistonNo, pistonList) = ECFPistonSession.Piston(pistonConfig);
+						(pistonNo, pistonList) = ECFSession.Piston(pistonConfig);
                 }
+				//update
             }
             return (turbNo, camNo, headNo, injNo, pistonNo);
         }
@@ -148,21 +157,41 @@ namespace MODS.Pages.Services.EngineConfiguration
 			{
 				if (formType != "new")
 				{
-					//get loaded data for comparison
+					//get loaded data for comparison and compare values
+					bool engCheck = false, oilCheck = false, coolantCheck = false, turbCheck = false, camCheck = false, headCheck = false,
+						injCheck = false, pistonCheck = false;
+					//eng
 					var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : null;
+					(engCheck, newEng) = ECFCompare.CompareEng(eng, newEng, newProjectCode, newEngLocationType, newEngType, context);
+					//oil
 					var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Include(x => x.OilType).Single() : null;
+					(oilCheck, newOil) = ECFCompare.CompareOil(oil, newOil, newOilType, context);
+					//coolant
 					var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Include(x => x.CoolantType).Single() : null;
-					List<Turbo> turbListLoad = ECFGetComponents.GetTurbos(turbConfigId, context);
-					List<Cam> camListLoad = ECFGetComponents.GetCams(camConfigId, context);
-					List<Head> headListLoad = ECFGetComponents.GetHeads(headConfigId, context);
-					List<Inj> injListLoad = ECFGetComponents.GetInjs(injConfigId, context);
-					List<Piston> pistonListLoad = ECFGetComponents.GetPistons(pistonConfigId, context);
-					//compare data
-					bool engCheck = false, oilCheck = false, coolantCheck = false, turbCheck = false;
-					(engCheck, uEng) = ECFCompare.CompareEng(eng, uEng, uProjectCode, uEngLocationType, uEngType, context);
-					(oilCheck, uOil) = ECFCompare.CompareOil(oil, uOil, uOilType, context);
-					(coolantCheck, uCoolant) = ECFCompare.CompareCoolant(coolant, uCoolant, uCoolantType, context);
-					(turbCheck, uTurb, uTurbConfig) = ECFCompare.CompareTurbo(turbc)
+					(coolantCheck, newCoolant) = ECFCompare.CompareCoolant(coolant, newCoolant, newCoolantType, context);
+					//turbo
+					List<Turbo> turbList = new List<Turbo>();
+					TurbConfig turbConfig = new TurbConfig(), newTurbConfig = new TurbConfig();
+					(turbList, turbConfig) = ECFGetComponents.GetTurbos(turbConfigId, context);
+					(turbCheck, newTurbConfig, newTurb) = ECFCompare.CompareTurbo(turbConfig, turbList, newTurb, newTurbType, newBoostingType, 
+						newTurbManufacturer, newTurbLocation, context);
+					//cam
+					List<Cam> camList = new List<Cam>();
+					CamConfig camConfig = new CamConfig(), newCamConfig = new CamConfig();
+					(camList, camConfig) = ECFGetComponents.GetCams(camConfigId, context);
+					(camCheck, newCamConfig, newCam) = ECFCompare.CompareCam(camConfig, camList, newCam, newCamType, newCamLocation, newCamMop, context);
+					//head
+					List<Head> headList = new List<Head>();
+					HeadConfig headConfig = new HeadConfig(), newHeadConfig = new HeadConfig();
+					(headList, headConfig) = ECFGetComponents.GetHeads(headConfigId, context);
+					//inj
+					List<Inj> injList = new List<Inj>();
+					InjConfig injConfig = new InjConfig(), newInjConfig = new InjConfig();
+					(injList, injConfig) = ECFGetComponents.GetInjs(injConfigId, context);
+					//piston
+					List<Piston> pistonList = new List<Piston>();
+					PistonConfig pistonConfig = new PistonConfig(), newPistonConfig = new PistonConfig();
+					(pistonList, pistonConfig) = ECFGetComponents.GetPistons(pistonConfigId, context);
 				}
 				//insert new records or update existing records based on comparison (or all new if new engine)
 			}
@@ -279,7 +308,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 HttpContext.Session.SetString("submit_service", "Eng. Config.");
                 HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
                 HttpContext.Session.SetString("submit_heading", "Engine Number/Project:");
-                HttpContext.Session.SetString("submit_title", uEng.EngNumb + "/" /*+ uEngProjectCode*/);
+                HttpContext.Session.SetString("submit_title", newEng.EngNumb + "/" /*+ uEngProjectCode*/);
 				HttpContext.Session.SetString("submit_menu", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
                 //redirect
                 return new RedirectResult("/Services/FormSubmit");
@@ -297,7 +326,6 @@ namespace MODS.Pages.Services.EngineConfiguration
             return new RedirectToPageResult("/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
         }
     }
-    //classes used for binding form data to server side --> for entering data into sql db
     public class HeadCount
     {
         public int Count { get; set; }
@@ -310,24 +338,6 @@ namespace MODS.Pages.Services.EngineConfiguration
         public string PartNo { get; set; }
         [Required(ErrorMessage = "Serial Number Required!")]
         public string Serial { get; set; }
-        [Required(ErrorMessage = "Location Required!")]
-        public string Location { get; set; }
-    }
-    public class CamCount
-    {
-        public int Count { get; set; }
-    }
-    public class CamData
-    {
-        [Required(ErrorMessage = "Camshaft Type Required!")]
-        public string Type { get; set; }
-        [Required(ErrorMessage = "Part Number Required!")]
-        public string PartNo { get; set; }
-        [Required(ErrorMessage = "Serial Number Required!")]
-        public string Serial { get; set; }
-        [Required(ErrorMessage = "MOP Required!")]
-        [RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]
-        public decimal MOP { get; set; }
         [Required(ErrorMessage = "Location Required!")]
         public string Location { get; set; }
     }

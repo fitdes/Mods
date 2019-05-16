@@ -12,9 +12,9 @@ namespace MODS.TestEngDbModels
 			public string CamType1 { get; set; }
 			[Required(ErrorMessage = "Part Number Required!")]
 			public string CamPartNo { get; set; }
-			[RegularExpression(@"^\d+\.\d{1}$", ErrorMessage = "1 Decimal Place Required")]
+			[RegularExpression(@"^\d+(?:\.\d{1})?|0$", ErrorMessage = "1 Decimal Place Required")]
 			public decimal? CamDuration { get; set; }
-			[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
+			[RegularExpression(@"^\d+(?:\.\d{2})?|0$", ErrorMessage = "2 Decimal Places Required")]
 			public decimal? CamMaxLift { get; set; }
 		}
 	}
