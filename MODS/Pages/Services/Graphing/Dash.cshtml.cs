@@ -47,34 +47,6 @@ namespace MODS.Pages.Services.Graphing
 
         #endregion
 
-        #region On Get method
-
-        public async Task OnGet(string column = "Eng_TorqueObs")
-        {
-            BindSalesChart(column);
-            //    // Initialisation
-            //    this.DashDataVM = new DashDataViewModel();
-            //    this.DashDataVM.Channel = channel;
-            //    this.DashDataVM.GetLiveDataChannels = new List<SpGetLiveDataChannel>();
-
-            //    try
-            //    {
-            //        // Verification
-            //        if (this.DashDataVM.Channel != "")
-            //        {
-            //            // Settings
-            //            var details = await this.databaseManager.GetLiveDatabyChannelAsync(this.DashDataVM.Channel);
-            //            this.DashDataVM.GetLiveDataChannels = details.ToList();
-            //        }
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        Console.Write(ex);
-            //    }
-        }
-
-        #endregion
-
         #region On Post Detail method
 
         //public IActionResult OnPostDetail()

@@ -26,7 +26,7 @@ namespace MODS.TestEngDbModels
         public int CylNo { get; set; }
         public int EmployeeId { get; set; }
         public DateTime EngUpdated { get; set; }
-        public DateTime? EngEdited { get; set; }
+        public string EngEdited { get; set; }
         public decimal Bore { get; set; }
         public decimal Stroke { get; set; }
         public decimal CrankOffset { get; set; }

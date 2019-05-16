@@ -1,4 +1,5 @@
-﻿using MODS.TestEngDbModels;
+﻿using Microsoft.AspNetCore.Http;
+using MODS.TestEngDbModels;
 using MODS.Tools;
 using System.Collections.Generic;
 using System.Linq;
@@ -21,6 +22,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 				.Single();
 			newEng.LocationTypeId = context.LocationType.Where(x => x.LocationType1 == newLocation.LocationType1).Select(x => x.LocationTypeId).Single();
 			newEng.EngTypeId = context.EngType.Where(x => x.EngType1 == newType.EngType1).Select(x => x.EngTypeId).Single();
+			HttpContextAccessor http = new HttpContextAccessor();
+			string employeeUserName = http.HttpContext.Session.GetString("loginData_userName");
+			newEng.EmployeeId = context.Employees.Where(x => x.UserName == employeeUserName).Select(x => x.EmployeeId).Single();
 			//now compare and return result
 			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "EngUpdated", "Oil",
 				"Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };

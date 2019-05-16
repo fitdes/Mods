@@ -9,7 +9,7 @@ namespace MODS.TestEngDbModels
         public int EngId { get; set; }
         public int InjId1 { get; set; }
         public string InjLoc1 { get; set; }
-        public int InjId2 { get; set; }
+        public int? InjId2 { get; set; }
         public string InjLoc2 { get; set; }
         public int? InjId3 { get; set; }
         public string InjLoc3 { get; set; }

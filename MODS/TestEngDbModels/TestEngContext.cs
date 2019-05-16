@@ -4550,7 +4550,7 @@ namespace MODS.TestEngDbModels
 
                 entity.Property(e => e.EngEdited)
                     .HasColumnName("engEdited")
-                    .HasColumnType("smalldatetime");
+                    .IsUnicode(false);
 
                 entity.Property(e => e.EngNumb)
                     .IsRequired()
@@ -5124,7 +5124,6 @@ namespace MODS.TestEngDbModels
                     .IsUnicode(false);
 
                 entity.Property(e => e.InjLoc2)
-                    .IsRequired()
                     .HasColumnName("injLoc2")
                     .HasMaxLength(50)
                     .IsUnicode(false);
@@ -5219,7 +5218,6 @@ namespace MODS.TestEngDbModels
                 entity.HasOne(d => d.InjId2Navigation)
                     .WithMany(p => p.InjConfigInjId2Navigation)
                     .HasForeignKey(d => d.InjId2)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_injConfig_inj1");
 
                 entity.HasOne(d => d.InjId3Navigation)

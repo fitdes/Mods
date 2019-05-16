@@ -9,6 +9,7 @@ using MODS.Tools;
 using MODS.TestEngDbModels;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
+using System.Globalization;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -171,92 +172,103 @@ namespace MODS.Pages.Services.EngineConfiguration
 
 			using (TestEngContext context = new TestEngContext())
 			{
-				if (formType != "new")
+				bool engCheck = false, oilCheck = false, coolantCheck = false, turbCheck = false, camCheck = false, headCheck = false, injCheck = false, 
+					pistonCheck = false;
+				List<Turbo> turbList = new List<Turbo>();
+				TurbConfig turbConfig = new TurbConfig(), newTurbConfig = new TurbConfig();
+				List<Cam> camList = new List<Cam>();
+				CamConfig camConfig = new CamConfig(), newCamConfig = new CamConfig();
+				List<Head> headList = new List<Head>();
+				HeadConfig headConfig = new HeadConfig(), newHeadConfig = new HeadConfig();
+				List<Inj> injList = new List<Inj>();
+				InjConfig injConfig = new InjConfig(), newInjConfig = new InjConfig();
+				List<Piston> pistonList = new List<Piston>();
+				PistonConfig pistonConfig = new PistonConfig(), newPistonConfig = new PistonConfig();
+
+				//compare values
+				//eng
+				var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : new Eng();
+				(engCheck, newEng) = ECFCompare.CompareEng(eng, newEng, newProjectCode, newEngLocationType, newEngType, context);
+				//oil
+				var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Include(x => x.OilType).Single() : new Oil();
+				(oilCheck, newOil) = ECFCompare.CompareOil(oil, newOil, newOilType, context);
+				//coolant
+				var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Include(x => x.CoolantType).Single() : new Coolant();
+				(coolantCheck, newCoolant) = ECFCompare.CompareCoolant(coolant, newCoolant, newCoolantType, context);
+				//turbo
+				(turbList, turbConfig) = ECFGetComponents.GetTurbos(turbConfigId, context);
+				(turbCheck, newTurbConfig, newTurb) = ECFCompare.CompareTurbo(turbConfig, turbList, newTurb, newTurbType, newBoostingType, 
+					newTurbManufacturer, newTurbLocation, context);
+				//cam
+				(camList, camConfig) = ECFGetComponents.GetCams(camConfigId, context);
+				(camCheck, newCamConfig, newCam) = ECFCompare.CompareCam(camConfig, camList, newCam, newCamType, newCamLocation, newCamMop, context);
+				//head
+				(headList, headConfig) = ECFGetComponents.GetHeads(headConfigId, context);
+				(headCheck, newHeadConfig, newHead) = ECFCompare.CompareHead(headConfig, headList, newHead, newHeadType, newHeadManufacturer,
+					newHeadLocation, context);
+				//inj
+				(injList, injConfig) = ECFGetComponents.GetInjs(injConfigId, context);
+				(injCheck, newInjConfig, newInj) = ECFCompare.CompareInj(injConfig, injList, newInj, newInjType, newInjManufacturer, newInjLocation,
+					context);
+				//piston
+				(pistonList, pistonConfig) = ECFGetComponents.GetPistons(pistonConfigId, context);
+				(pistonCheck, newPistonConfig, newPiston) = ECFCompare.ComparePiston(pistonConfig, pistonList, newPiston, newPistonType,
+					newPistonManufacturer, newPistonLocation, context);
+				//insert new records or update existing records based on comparison
+				if (formType == "new" || formType ==  "upd")
 				{
-					//get loaded data for comparison and compare values
-					bool engCheck = false, oilCheck = false, coolantCheck = false, turbCheck = false, camCheck = false, headCheck = false,
-						injCheck = false, pistonCheck = false;
-					//eng
-					var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : null;
-					(engCheck, newEng) = ECFCompare.CompareEng(eng, newEng, newProjectCode, newEngLocationType, newEngType, context);
-					//oil
-					var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Include(x => x.OilType).Single() : null;
-					(oilCheck, newOil) = ECFCompare.CompareOil(oil, newOil, newOilType, context);
-					//coolant
-					var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Include(x => x.CoolantType).Single() : null;
-					(coolantCheck, newCoolant) = ECFCompare.CompareCoolant(coolant, newCoolant, newCoolantType, context);
-					//turbo
-					List<Turbo> turbList = new List<Turbo>();
-					TurbConfig turbConfig = new TurbConfig(), newTurbConfig = new TurbConfig();
-					(turbList, turbConfig) = ECFGetComponents.GetTurbos(turbConfigId, context);
-					(turbCheck, newTurbConfig, newTurb) = ECFCompare.CompareTurbo(turbConfig, turbList, newTurb, newTurbType, newBoostingType, 
-						newTurbManufacturer, newTurbLocation, context);
-					//cam
-					List<Cam> camList = new List<Cam>();
-					CamConfig camConfig = new CamConfig(), newCamConfig = new CamConfig();
-					(camList, camConfig) = ECFGetComponents.GetCams(camConfigId, context);
-					(camCheck, newCamConfig, newCam) = ECFCompare.CompareCam(camConfig, camList, newCam, newCamType, newCamLocation, newCamMop, context);
-					//head
-					List<Head> headList = new List<Head>();
-					HeadConfig headConfig = new HeadConfig(), newHeadConfig = new HeadConfig();
-					(headList, headConfig) = ECFGetComponents.GetHeads(headConfigId, context);
-					(headCheck, newHeadConfig, newHead) = ECFCompare.CompareHead(headConfig, headList, newHead, newHeadType, newHeadManufacturer,
-						newHeadLocation, context);
-					//inj
-					List<Inj> injList = new List<Inj>();
-					InjConfig injConfig = new InjConfig(), newInjConfig = new InjConfig();
-					(injList, injConfig) = ECFGetComponents.GetInjs(injConfigId, context);
-					(injCheck, newInjConfig, newInj) = ECFCompare.CompareInj(injConfig, injList, newInj, newInjType, newInjManufacturer, newInjLocation,
-						context);
-					//piston
-					List<Piston> pistonList = new List<Piston>();
-					PistonConfig pistonConfig = new PistonConfig(), newPistonConfig = new PistonConfig();
-					(pistonList, pistonConfig) = ECFGetComponents.GetPistons(pistonConfigId, context);
-					(pistonCheck, newPistonConfig, newPiston) = ECFCompare.ComparePiston(pistonConfig, pistonList, newPiston, newPistonType,
-						newPistonManufacturer, newPistonLocation, context);
+					context.Eng.Add(newEng);
+					newOil.EngId = newEng.EngId;
+					context.Oil.Add(newOil);
+					newCoolant.EngId = newEng.EngId;
+					context.Coolant.Add(newCoolant);
+					newCamConfig.EngId = newEng.EngId;
+					context.CamConfig.Add(newCamConfig);
+					newHeadConfig.EngId = newEng.EngId;
+					context.HeadConfig.Add(newHeadConfig);
+					newInjConfig.EngId = newEng.EngId;
+					context.InjConfig.Add(newInjConfig);
+					newPistonConfig.EngId = newEng.EngId;
+					context.PistonConfig.Add(newPistonConfig);
+					if (newTurb.Count > 0)
+					{
+						newTurbConfig.EngId = newEng.EngId;
+						context.TurbConfig.Add(newTurbConfig);
+					}
+					context.SaveChanges();
 				}
-				//insert new records or update existing records based on comparison (or all new if new engine)
+				else //ie if formType == "edt"
+				{
+					//check all entries and update as required (replace wholesale)
+					//set date updated to current date
+					string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+					if (!engCheck)
+					{
+						newEng.EngId = engId;
+						newEng.EngEdited = now;
+						var editEng = context.Eng.Where(x => x.EngId == engId).Single();
+						context.Entry(editEng).CurrentValues.SetValues(newEng);
+						context.SaveChanges();
+						//individual properties --> function
+					}
+					//if (oilCheck)
+					//{
+					//	var editOil = context.Oil.Where(x => x.OilId == oilId).Single();
+					//	editOil = newOil;
+					//}
+					//else
+					//{
+					//	if (turbList.Count > 0)
+					//	{
+					//		newTurbConfig.TurbId1 = 31;
+					//		newTurbConfig.TurbLoc1 = "Null Placeholder"
+					//	}
+					//}
+				}
+				//functions after
 			}
 
             /*
-            //now build the query
-            string eng = null;
-            string oil = null;
-            string clt = null;
-            string turb = null;
-            string turbNull = null; //for updating/editing turbConfig entries to have no turbo data in them
-            string cam = null;
-            string head = null;
-            string inj = null;
-            string pist = null;
-
-            string query = null;
-
-            switch (formType)
-            {
-                case "edt": //use update queries if correcting errors ("edit")
-                    eng = engUpdate;
-                    oil = oilUpdate;
-                    clt = cltUpdate;
-                    turb = turbUpdate;
-                    turbNull = turbUpdateNull;
-                    cam = camUpdate;
-                    head = headUpdate;
-                    inj = injUpdate;
-                    pist = pistUpdate;
-                    break;
-                default:    //else insert new entries ("new"/"update")
-                    eng = engInsert;
-                    oil = oilInsert;
-                    clt = cltInsert;
-                    turb = turbInsert;
-                    turbNull = turbInsertNull;
-                    cam = camInsert;
-                    head = headInsert;
-                    inj = injInsert;
-                    pist = pistInsert;
-                    break;
-            }
             if (engDataChanged) //if engine data has changed
             {
                 query = eng + oil + clt;

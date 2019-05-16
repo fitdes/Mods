@@ -11,7 +11,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public static (List<Turbo>, TurbConfig) GetTurbos(int turbConfigId, TestEngContext context)
 		{
 			//get turbConfig
-			var turbConfig = turbConfigId != 0 ? context.TurbConfig.Where(x => x.TurbConfigId == turbConfigId).Single() : null;
+			var turbConfig = turbConfigId != 0 ? context.TurbConfig.Where(x => x.TurbConfigId == turbConfigId).Single() : new TurbConfig();
 			//get turbos and assign to list
 			List<Turbo> turbList = new List<Turbo>();
 			for (int i = 1; i <= 4; i++)
@@ -30,7 +30,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		}
 		public static (List<Cam>, CamConfig) GetCams(int camConfigId, TestEngContext context)
 		{
-			var camConfig = camConfigId != 0 ? context.CamConfig.Where(x => x.CamConfigId == camConfigId).Single() : null;
+			var camConfig = camConfigId != 0 ? context.CamConfig.Where(x => x.CamConfigId == camConfigId).Single() : new CamConfig();
 			List<Cam> camList = new List<Cam>();
 			for (int i = 1; i <= 4; i++)
 			{
@@ -45,7 +45,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		}
 		public static (List<Head>, HeadConfig) GetHeads(int headConfigId, TestEngContext context)
 		{
-			var headConfig = headConfigId != 0 ? context.HeadConfig.Where(x => x.HeadConfigId == headConfigId).Single() : null;
+			var headConfig = headConfigId != 0 ? context.HeadConfig.Where(x => x.HeadConfigId == headConfigId).Single() : new HeadConfig();
 			List<Head> headList = new List<Head>();
 			for (int i = 1; i <= 4; i++)
 			{
@@ -61,7 +61,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		}
 		public static (List<Inj>, InjConfig) GetInjs(int injConfigId, TestEngContext context)
 		{
-			var injConfig = injConfigId != 0 ? context.InjConfig.Where(x => x.InjConfigId == injConfigId).Single() : null;
+			var injConfig = injConfigId != 0 ? context.InjConfig.Where(x => x.InjConfigId == injConfigId).Single() : new InjConfig();
 			List<Inj> injList = new List<Inj>();
 			for (int i = 1; i <= 12; i++)
 			{
@@ -77,7 +77,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		}
 		public static (List<Piston>, PistonConfig) GetPistons(int pistonConfigId, TestEngContext context)
 		{
-			var pistonConfig = pistonConfigId != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigId).Single() : null;
+			var pistonConfig = pistonConfigId != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigId).Single() : new PistonConfig();
 			List<Piston> pistonList = new List<Piston>();
 			for (int i = 1; i <= 12; i++)
 			{
