@@ -9,12 +9,10 @@
     });
 };
 
-function plot() {
-    alert("In plot");
-}
- 
-function plotChart(data, colName) {
+function plotChart(data, colName, plotType) {
     // charting version 2: https://github.com/FVANCOP/ChartNew.js/
+
+    var myArr = jQuery.parseJSON(data);
 
     // renew chart
     if (window.myLineChart) {
@@ -22,22 +20,30 @@ function plotChart(data, colName) {
     }
     var ctx = document.getElementById('chart');
 
-    var myArr = jQuery.parseJSON(data);
     //var myArr = JSON.parse(data);
     // generate arrays
     var datetimeArray = [];
-    var dataArray = []; 
+    var dataArray = [];
     var labArray = [];
-    for (var i = 0; i < myArr.length ; i++) {
+    for (var i = 0; i < myArr.length; i++) {
         datetimeArray.push(Date(myArr[i].DateTime));
         dataArray.push(myArr[i].Value);
         labArray.push(myArr[i].Label);
+    } // push and pop http://book.mixu.net/node/ch5.html
+
+    // Line width
+    if (plotType == "line") {
+        var borderWidth = 2
+        var fill = false
     }
-    
-    // push and pop http://book.mixu.net/node/ch5.html
+    else {
+        var borderWidth = 1
+        var fill = true
+    };
 
     myLineChart = new Chart(ctx, {
-        type: 'bar',
+        
+        type: plotType,
         data: {
             //labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
             labels: labArray,
@@ -45,34 +51,22 @@ function plotChart(data, colName) {
                 label: colName,
                 //data: [10, 2, 1, 5, 2, 3],
                 data: dataArray,
-                //backgroundColor: [
-                //    'rgb(255, 99, 132)',
-                //    'rgb(54, 162, 235)',
-                //    'rgb(255, 206, 86)',
-                //    'rgb(75, 192, 192)',
-                //    'rgb(153, 102, 255)',
-                //    'rgb(255, 159, 64)'
-                //],
-                //borderColor: [
-                //    'rgb(255, 99, 132)',
-                //    'rgb(54, 162, 235)',
-                //    'rgb(255, 206, 86)',
-                //    'rgb(75, 192, 192)',
-                //    'rgb(153, 102, 255)',
-                //    'rgb(255, 159, 64)'
-                //],
-                borderWidth: 1
+                borderColor: "#3cba9f",
+                backgroundColor: "#3cba9f",
+                borderWidth: borderWidth,
+                fill: fill
             }]
         },
         options: {
+            
             maintainAspectRatio: false,
             scales: {
                 yAxes: [{
                     ticks: {
                         //beginAtZero: true
                     }
-                }]
-            }
+                }],
+            },
         }
     })
     var i = 1;

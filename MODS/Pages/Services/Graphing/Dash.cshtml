@@ -23,32 +23,45 @@
     <script src="~/js/importedLibs/ChartBundle.js" type="text/javascript"></script>
     <script src="~/js/charting/chartingFuns.js" type="text/javascript"></script>
     @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
-    <!-- graphing css -->
+    <!-- css -->
+    <link href="~/css/forms/viewmenu.css" rel="stylesheet" />
+
     <link href="~/css/pages/chart_container.css" rel="stylesheet" />
     <title>Dash</title>
 </head>
 <body>
-    <h3>Live data graphs</h3>
+    <h3>Live data chart</h3>
     <div class="chart-config">
         <div class="accordian_text">
             <div class="form-group">
                 <form method="post">
                     <p>
-                        Select test cell:
+                        Cell:
                         <select class="input" id="chart_cell_dropDown">
                             @Html.Raw(Model.CellDropDownHTML())
                         </select>
-                        <select class="input" id="chart_point_select">
-                            @Html.Raw(Model.PlotPoints())
-                        </select>
-                        Select channel:
+
+                        Channel:
                         <select class="input" id="chart_channel_dropDown">
                             @Html.Raw(Model.ChannelDropDownHTML())
                         </select>
+                        <br>
+
+                        <br>
+                        Plot type:
+                        <select class="input" id="chart_type">
+                            @Html.Raw(Model.PlotType())
+                        </select>
+                        Last n points:
+                        <select class="input" id="chart_point_select">
+                            @Html.Raw(Model.PlotPoints())
+                        </select>
+
                         @*<span asp-validation-for="Chart_Data.DateTime"></span>*@
 
-                        <button type="button" onclick="LoadChartData()">Go</button>
+                        <button class="sort_enterbutton" type="button" onclick="LoadChartData()">Go</button>
                     </p>
+                    <hr />
                 </form>
             </div>
         </div>
@@ -60,6 +73,7 @@
             </canvas>
         </div>
     </div>
+    <hr />
 
     <script>
         @* demo here: https://codepen.io/chartjs/pen/YVWZbz*@

@@ -120,10 +120,6 @@ namespace MODS.Pages.Services.Graphing
             public string DistroDesc { get; set; }
             public string Status { get; set; }
         }
-
-
-
-
         #endregion
 
         public string ChannelDropDownHTML()
@@ -146,12 +142,22 @@ namespace MODS.Pages.Services.Graphing
 
         public string CellDropDownHTML()
         {
-            List<string> cells = new List<string>();
+            List<string> list = new List<string>();
             for (int i = 1; i < 13; i++)
             {
-                cells.Add(i.ToString());
+                list.Add(i.ToString());
             }
-            return CommonDD(cells);
+            return CommonDD(list);
+        }
+
+        public string PlotType()
+        {
+            List<string> list = new List<string>
+            {
+                "line",
+                "bar"
+            };
+            return CommonDD(list);
         }
 
         public string PlotPoints()
