@@ -17,14 +17,14 @@
 }
 
 <head>
+    <!-- general JS -->
+    <script src="~/js/forms/AJAX.js"></script>
     <!-- graphing scripts -->
     <script src="~/js/importedLibs/ChartBundle.js" type="text/javascript"></script>
     <script src="~/js/charting/chartingFuns.js" type="text/javascript"></script>
+    @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
     <!-- graphing css -->
     <link href="~/css/pages/chart_container.css" rel="stylesheet" />
-
-    <!-- graphing scripts -->
-    @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
     <title>Dash</title>
 </head>
 <body>
@@ -34,14 +34,17 @@
             <div class="form-group">
                 <form method="post">
                     <p>
-                        Select channel:
-                        <select class="input" id="chart_channel_dropDown" asp-for="Chart_Data.Point">
-                            @Html.Raw(Model.DropDownHTML())
+                        Select test cell:
+                        <select class="input" id="chart_cell_dropDown">
+                            @Html.Raw(Model.CellDropDownHTML())
                         </select>
-                        <span asp-validation-for="Chart_Data.Point"></span>
+                        Select channel:
+                        <select class="input" id="chart_channel_dropDown">
+                            @Html.Raw(Model.ChannelDropDownHTML())
+                        </select>
+                        @*<span asp-validation-for="Chart_Data.DateTime"></span>*@
 
-                        <button class="btn btn-default" type="submit" asp-page-handler="Detail">Get channel data</button>
-
+                        <button type="button" onclick="LoadChartData()">Go</button>
                     </p>
                 </form>
             </div>
@@ -57,12 +60,13 @@
 
     <script>
         @* demo here: https://codepen.io/chartjs/pen/YVWZbz*@
-        plotChart();
+         //plotChart();
+        //LoadChartData();
         updateChart();
     </script>
 
     @section scripts {
-        @await Html.PartialAsync("_ValidationScriptsPartial")
+        @await Html.PartialAsync("_ValidationScriptsPartial") @*security feature to tell server data are as expected*@
     }
 
 </body>

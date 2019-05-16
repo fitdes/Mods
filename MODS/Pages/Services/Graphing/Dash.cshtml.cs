@@ -12,6 +12,7 @@ using System.Threading.Tasks;
 using System.Reflection;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
+using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.Graphing
 {
@@ -52,73 +53,7 @@ namespace MODS.Pages.Services.Graphing
 
         #region On Get method
 
-        public async Task OnGet(string column = "EngTorqueObs")
-        {
-            BindSalesChart(column);
-            //    // Initialisation
-            //    this.DashDataVM = new DashDataViewModel();
-            //    this.DashDataVM.Channel = channel;
-            //    this.DashDataVM.GetLiveDataChannels = new List<SpGetLiveDataChannel>();
-
-            //    try
-            //    {
-            //        // Verification
-            //        if (this.DashDataVM.Channel != "")
-            //        {
-            //            // Settings
-            //            var details = await this.databaseManager.GetLiveDatabyChannelAsync(this.DashDataVM.Channel);
-            //            this.DashDataVM.GetLiveDataChannels = details.ToList();
-            //        }
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        Console.Write(ex);
-            //    }
-        }
-
         #endregion
-
-        #region On Post Detail method
-
-        //public IActionResult OnPostDetail()
-        //{
-        //    try
-        //    {
-        //        // Verification.
-        //        if (ModelState.IsValid)
-        //        {
-        //            // Settings.
-        //            string path = "/Dash";
-
-        //            // Info.
-        //            return this.RedirectToPage(path, new { channel = this.DashDataVM.Channel });
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        Console.Write(ex);
-        //    }
-
-        //    // Info
-        //    return this.Page();
-        //}
-
-        #endregion
-
-        //public void LoadData()
-        //{
-        //    //clear session variables first to avoid previous values being loaded into form
-        //    ClearSession.Form("graphDemo");
-
-        //    //get names from class into list to use as a drop-down
-        //    //https://stackoverflow.com/questions/737151/how-to-get-the-list-of-properties-of-a-class
-        //    List<string> channels = ListClassProperties.PropertiesFromType(Chart_Data);
-
-        //    using (var context = new TestEngContext())
-        //    {
-
-        //    }
-        //}
 
         #region to plot
 
@@ -127,77 +62,110 @@ namespace MODS.Pages.Services.Graphing
 
         }
 
-        public void BindSalesChart(string column = "EngCltFlow", int locID = 2)
+        //public IActionResult OnPostBindChartData(string column = "EngTorqueObs", string locID = "2", int points = 10)
+        public IActionResult OnPostBindChartData(string column, string locID, int points = 10)
+        //public IActionResult OnPostBindChartData() //string column = "EngTorqueObs", string locID = "2")
         {
-            //using (TestEngContext _context = new TestEngContext())
-            //{
-            //    //var data = context.LiveData.Select(d => new { d.channell }).ToList();
-            //    var data = _context.LiveData.Where(e => e.GetType().GetProperty(column).GetValue(_context, null)).ToList();
-            //}
+            column = column.Replace("_", string.Empty);
 
-            using (var context = new TestEngContext())
+            //string column = "EngTorqueObs";
+            //string locID = "12";
+            //List<ChartData> chartDatas = new List<ChartData>();
+
+            using (TestEngContext context = new TestEngContext())
             {
-                //https://stackoverflow.com/questions/21084916/dynamically-select-columns-in-runtime-using-entity-framework
+                //https://stackoverflow.com/questions/44574225/ajax-call-for-json-using-ef-core-is-failing-aborting
+                //chartDatas 
+                //var chartDatas = context.CamType
+                //    .Where(x => x.CamType1 == "Intake")
+                var chartDatas = context.LiveData
+                    //.Where(x => x.LocationTypeId == Convert.ToInt16(locID))
+                    .Select(e => e)
+                    //.Where(x => x.TestNo == Convert.ToDecimal("3010"))
+                    .Where(x => x.LocationTypeId == Convert.ToInt16(locID))
+                    //.OrderBy(y => y.LiveDataId)
+                    //.Select(e => e)
+                    .Select(e => new ChartData
+                    {
+                        DateTime = Convert.ToString(e.Time),
+                        Value = Convert.ToString(e.GetType().GetProperty(column).GetValue(e, null)),
+                        Label = Convert.ToString(e.LogNo)
+                    })
+                    .Take(points)
+                    .ToList();
+                // https://forums.asp.net/t/1948070.aspx?Send+property+name+to+search+LINQ+query+with+AJAX
+                //var query = (from d in context.LiveData where d.LocationTypeId == Convert.ToInt16(locID) let property = d.GetType().GetProperty(column) select property.GetValue(d, null)).ToList();
 
-                // var res = context.GetType().GetProperty(column).GetValue(context, null);
+                int i = 1;
 
-                List<object> _context = context.LiveData.Where(x => x.LocationTypeId == locID).Select(e => e.GetType().GetProperty(column).GetValue(e, null)).ToList();
-                //if (_context == null) return 0;
+                // var testSerialised = JsonConvert.SerializeObject(chartDatas, Formatting.None);
+                return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
 
-                var _value = _context.GetType().GetProperties().Where(a => a.Name == column).Select(p => p.GetValue(_context, null)).FirstOrDefault();
-
-                //return _value != null ? Convert.ToInt32(_value.ToString()) : 0;
-
-                //https://stackoverflow.com/questions/24732724/dynamic-column-name-in-linq
-                //var items = new List<ChartData>(); //fill it up
-
-                //var result = context.LiveData
-                //    .Select(x)
-                //int debug = 1;
             }
+
+            //List<ResponseMessage> respmsg = new List<ResponseMessage>
+            //{
+            //    new ResponseMessage { ColorLongDesc = "BLUE", StyleNumber = "124578", DistroDesc = "MARIO BRACKEN", Status = "SUCCESS" }
+            //};
+
+            //var testSerialised = JsonConvert.SerializeObject(chartDatas, Formatting.None);
+
+            //return new JsonResult(testSerialised);
         }
-        //protected override IQueryable<T> Execute<T>(IQueryable<T> original, string propertyName)
-        //{
-        //    var parameter = Expression.Parameter(typeof(T));
-        //    var property = Expression.PropertyOrField(parameter, propertyName);
-        //    var constant = Expression.Constant(Name);
 
-        //    Expression predicate;
-        //    //if (RequestExactMatch())
-        //    //{
-        //        predicate = Expression.Equal(property, constant);
-        //    //}
-        //    //else
-        //    //{
-        //    //    predicate = Expression.Call(property, "Contains", null, constant);
-        //    //}
+        public class ResponseMessage
+        {
+            public string StyleNumber { get; set; }
+            public string ColorLongDesc { get; set; }
+            public string DistroDesc { get; set; }
+            public string Status { get; set; }
+        }
 
-        //    var lambda = Expression.Lambda<Func<T, bool>>(predicate, parameter);
 
-        //    return original.Where(lambda);
-        //}
+
 
         #endregion
 
-        public string DropDownHTML()
+        public string ChannelDropDownHTML()
         {
             //pulls list of channels from NormNames table
-            TestEngContext testEngContext = new TestEngContext();
+            //TestEngContext context = new TestEngContext();
 
-            //https://stackoverflow.com/questions/37205657/how-to-select-then-orderby-using-linq/37205907
-            //List<string> channels = testEngContext.NormNames
-            //    .OrderBy(x => x)
-            //    .Select(x => x.NormName)
-            //    .ToList();
-            // ==
-            //https://docs.microsoft.com/en-us/aspnet/core/data/ef-rp/update-related-data?view=aspnetcore-2.2
-            var chanTemp = from d in testEngContext.NormNames
-                           orderby d.NormName
-                           select d.NormName;
-            List<string> channels = chanTemp.ToList();
+            ////https://docs.microsoft.com/en-us/aspnet/core/data/ef-rp/update-related-data?view=aspnetcore-2.2
 
-            string dropdown = HtmlBuilder.BuildDropdown(channels);
-            return dropdown;
+            //List<string> channels = ListClassProperties.PropertiesFromType(context.LiveData).ToList();
+            //return CommonDD(channels);
+            LiveData _liveData = new LiveData();
+            List<string> channels = ListClassProperties.PropertiesFromType(_liveData).ToList();
+            //string dropdown = HtmlBuilder.BuildDropdown(channels);
+            return CommonDD(channels);
+
+        }
+
+        public string CellDropDownHTML()
+        {
+            List<string> cells = new List<string>();
+            for (int i = 1; i < 13; i++)
+            {
+                cells.Add(i.ToString());
+            }
+            return CommonDD(cells);
+        }
+
+        public string PlotPoints()
+        {
+            List<string> cells = new List<string>();
+            for (int i = 1; i < 11; i++)
+            {
+                cells.Add((i * 10).ToString());
+            }
+            return CommonDD(cells);
+        }
+
+
+        private string CommonDD(List<string> items)
+        {
+            return HtmlBuilder.BuildDropdown(items);
         }
 
         public List<ChartData> ItemSelected(string channel)
@@ -212,8 +180,14 @@ namespace MODS.Pages.Services.Graphing
 
         public class ChartData
         {
-            public string Point { get; set; }
-            public decimal? Value { get; set; }
+            public string DateTime { get; set; }
+            public string Value { get; set; }
+            public string Label { get; set; }
+        }
+
+        public interface IChartData
+        {
+            List<ChartData> GetAll();
         }
 
     }

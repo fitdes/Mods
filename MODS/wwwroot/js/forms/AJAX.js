@@ -1,178 +1,235 @@
 ﻿function conditionalAutoFill(formArea, target, condition1, componentNo) {
-	//elements and values
-	var targetElementName;
-	var condition1ElementName;
-	if (componentNo != null && componentNo > 0) {
-		targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
-		condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
-	} else {
-		targetElementName = "#" + formArea + "_" + target + "_input";
-		condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
-	}
-	var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
-	var maxComponentNo = maxComponentNoFn(formArea);
+    //elements and values
+    var targetElementName;
+    var condition1ElementName;
+    if (componentNo != null && componentNo > 0) {
+        targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
+        condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+    } else {
+        targetElementName = "#" + formArea + "_" + target + "_input";
+        condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
+    }
+    var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+    var maxComponentNo = maxComponentNoFn(formArea);
 
-	//ajax call setup
-	var pathname = window.location.pathname;
-	var handler = "?handler=AJAX";
-	var actionpath = pathname + handler;
+    //ajax call setup
+    var pathname = window.location.pathname;
+    var handler = "?handler=AJAX";
+    var actionpath = pathname + handler;
 
-	//ajax call
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			type: "autoFill",
-			target: formArea + "_" + target,
-			condition1: condition1Value,
-			condition2: null,
-			componentNo: componentNo,
-			maxComponentNo: maxComponentNo
-		},
-		success: function (data) {
-			$(targetElementName).prop("disabled", false);
-			$(targetElementName).val(data);
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+    //ajax call
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            type: "autoFill",
+            target: formArea + "_" + target,
+            condition1: condition1Value,
+            condition2: null,
+            componentNo: componentNo,
+            maxComponentNo: maxComponentNo
+        },
+        success: function (data) {
+            $(targetElementName).prop("disabled", false);
+            $(targetElementName).val(data);
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 }
 
 function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo) {
-	//get target and condition element names and values
-	var targetElementName;
-	var condition1ElementName;
-	var condition2ElementName;
-	var condition3ElementName;
-	if (componentNo != null && componentNo > 0) {
-		targetElementName = "#" + formArea + "_" + target + componentNo + "_dropDown";
-		condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
-		condition2ElementName = "#" + formArea + "_" + condition2 + componentNo + "_dropDown";
-		condition3ElementName = "#" + formArea + "_" + condition3 + componentNo + "_dropDown";
-	} else {
-		targetElementName = "#" + formArea + "_" + target + "_dropDown";
-		condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
-		condition2ElementName = "#" + formArea + "_" + condition2 + "_dropDown";
-		condition3ElementName = "#" + formArea + "_" + condition3 + "_dropDown";
-	}
+    //get target and condition element names and values
+    var targetElementName;
+    var condition1ElementName;
+    var condition2ElementName;
+    var condition3ElementName;
+    if (componentNo != null && componentNo > 0) {
+        targetElementName = "#" + formArea + "_" + target + componentNo + "_dropDown";
+        condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+        condition2ElementName = "#" + formArea + "_" + condition2 + componentNo + "_dropDown";
+        condition3ElementName = "#" + formArea + "_" + condition3 + componentNo + "_dropDown";
+    } else {
+        targetElementName = "#" + formArea + "_" + target + "_dropDown";
+        condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
+        condition2ElementName = "#" + formArea + "_" + condition2 + "_dropDown";
+        condition3ElementName = "#" + formArea + "_" + condition3 + "_dropDown";
+    }
 
-	//special case --> injector type
-	if (formArea == "engineConfig_injector" && condition1 == "type") {
-		condition1ElementName = "#engineConfig_injector_type_dropDown";
-	}
+    //special case --> injector type
+    if (formArea == "engineConfig_injector" && condition1 == "type") {
+        condition1ElementName = "#engineConfig_injector_type_dropDown";
+    }
 
-	var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
-	var condition2Value;
-	if (condition2 != null) {
-		condition2Value = $(condition2ElementName).children("option").filter(":selected").text();
-	}
-	var condition3Value;
-	if (condition3 != null) {
-		condition3Value = $(condition3ElementName).children("option").filter(":selected").text();
-	}
-	var maxComponentNo = maxComponentNoFn(formArea);
+    var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+    var condition2Value;
+    if (condition2 != null) {
+        condition2Value = $(condition2ElementName).children("option").filter(":selected").text();
+    }
+    var condition3Value;
+    if (condition3 != null) {
+        condition3Value = $(condition3ElementName).children("option").filter(":selected").text();
+    }
+    var maxComponentNo = maxComponentNoFn(formArea);
 
-	//ajax call vars
-	var pathname = window.location.pathname;
-	var handler = "?handler=AJAX";
-	var actionpath = pathname + handler;
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=AJAX";
+    var actionpath = pathname + handler;
 
-	//ajax call
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			type: "dropDown",
-			target: formArea + "_" + target,
-			condition1: condition1Value,
-			condition2: condition2Value,
-			condition3: condition3Value,
-			componentNo: componentNo,
-			maxComponentNo: maxComponentNo
-		},
-		success: function (data) {
-			$(targetElementName).prop("disabled", false);
-			$(targetElementName).html(data);
-			//conditionalDropDownFormatting(formArea, target, componentNo);
-		},
-		error: function () {
-			alert("AJAX Request Failed, Contact Support");
-		}
-	});
+    //ajax call
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            type: "dropDown",
+            target: formArea + "_" + target,
+            condition1: condition1Value,
+            condition2: condition2Value,
+            condition3: condition3Value,
+            componentNo: componentNo,
+            maxComponentNo: maxComponentNo
+        },
+        success: function (data) {
+            $(targetElementName).prop("disabled", false);
+            $(targetElementName).html(data);
+            //conditionalDropDownFormatting(formArea, target, componentNo);
+        },
+        error: function () {
+            alert("AJAX Request Failed, Contact Support");
+        }
+    });
 }
 
 function maxComponentNoFn(formArea) {
-	var maxComponentNo;
-	switch (formArea) {
-		case "engineConfig_head":
-			maxComponentNo = $("input:radio[name='Head_Count.Count']:checked").val();
-			break;
-		case "engineConfig_cam":
-			maxComponentNo = $("input:radio[name='Cam_Count.Count']:checked").val();
-			break;
-		case "engineConfig_piston":
-			//same as cylinderNo
-			maxComponentNo = $("#engineConfig_cylinders").val();
-			break;
-		case "engineConfig_injector":
-			//cylinderNo * injectors per cylinder
-			var cylNo = $("#engineConfig_cylinders").val();
-			var perCyl = $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
-			if (!cylNo) {
-				maxComponentNo = perCyl;
-			} else {
-				maxComponentNo = cylNo * perCyl;
-			}			
-			break;
-		case "engineConfig_boost":
-			maxComponentNo = $("input:radio[name='Boost_Count.Count']:checked").val();
-			break;
-		default:
-			maxComponentNo = 0;
-			break;
-	}
-	return maxComponentNo;
+    var maxComponentNo;
+    switch (formArea) {
+        case "engineConfig_head":
+            maxComponentNo = $("input:radio[name='Head_Count.Count']:checked").val();
+            break;
+        case "engineConfig_cam":
+            maxComponentNo = $("input:radio[name='Cam_Count.Count']:checked").val();
+            break;
+        case "engineConfig_piston":
+            //same as cylinderNo
+            maxComponentNo = $("#engineConfig_cylinders").val();
+            break;
+        case "engineConfig_injector":
+            //cylinderNo * injectors per cylinder
+            var cylNo = $("#engineConfig_cylinders").val();
+            var perCyl = $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
+            if (!cylNo) {
+                maxComponentNo = perCyl;
+            } else {
+                maxComponentNo = cylNo * perCyl;
+            }
+            break;
+        case "engineConfig_boost":
+            maxComponentNo = $("input:radio[name='Boost_Count.Count']:checked").val();
+            break;
+        default:
+            maxComponentNo = 0;
+            break;
+    }
+    return maxComponentNo;
 }
 
 function redirect(type) {
-	//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-	var component;
-	switch (type) {
-		case "engineConfig_head":
-			component = "Head";
-			break;
-		case "engineConfig_cam":
-			component = "Cam";
-			break;
-		case "engineConfig_piston":
-			component = "Piston";
-			break;
-		case "engineConfig_injector":
-			component = "Injector";
-			break;
-		case "engineConfig_boost":
-			component = "Boost";
-			break;
-	}
-	window.open("/Services/EngineComponents/New" + component, "_blank");
-	var pathname = window.location.pathname;
-	var handler = "?handler=AJAXRedirect";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			type: type
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+    //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
+    var component;
+    switch (type) {
+        case "engineConfig_head":
+            component = "Head";
+            break;
+        case "engineConfig_cam":
+            component = "Cam";
+            break;
+        case "engineConfig_piston":
+            component = "Piston";
+            break;
+        case "engineConfig_injector":
+            component = "Injector";
+            break;
+        case "engineConfig_boost":
+            component = "Boost";
+            break;
+    }
+    window.open("/Services/EngineComponents/New" + component, "_blank");
+    var pathname = window.location.pathname;
+    var handler = "?handler=AJAXRedirect";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            type: type
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 }
+
+function LoadChartData() {
+    var column_dd = $("#chart_channel_dropDown").val();
+    var locID_dd = $("#chart_cell_dropDown").val();
+
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=BindChartData";
+    var actionpath = pathname + handler;
+    //testing
+//    alert("preAjax");    
+    //ajax call
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+            column: column_dd,
+            locID: locID_dd
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'json',
+        success: function (retData) {
+            plotChart(retData);
+        },
+        error: function () {
+            plotChart();
+            alert("AJAX Request Failed, Contact Support");
+        }
+    })
+}
+
+
+//Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/
+function SendAjax(urlMethod, jsonData, returnFunction) {
+    $.ajax({
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        url: urlMethod,
+        data: jsonData,
+        dataType: "json",
+        success: function (msg) {
+            // Do something interesting here.
+            if (msg != null) {
+                returnFunction(msg);
+            }
+        },
+        error: function (xhr, status, error) {
+            // Boil the ASP.NET AJAX error down to JSON.
+            var err = eval("(" + xhr.responseText + ")");
+
+            // Display the specific error raised by the server
+            alert(err.Message);
+        }
+    });
+}
+
