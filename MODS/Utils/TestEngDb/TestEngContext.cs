@@ -2,7 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-namespace MODS.TestEngDbModels
+namespace MODS.Utils.TestEngDb
 {
     public partial class TestEngContext : DbContext
     {
