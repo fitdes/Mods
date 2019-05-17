@@ -277,7 +277,6 @@ namespace MODS.Pages.Services.EngineConfiguration
                 SaveData();
                 //clear all session variables for this form
                 ClearSession.Form("engineConfig");
-				HttpContext.Session.Remove("engineConfig_turbConfigId");
 				//add values to session storage for "FormSubmit" success message
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
                 HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
