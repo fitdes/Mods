@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MODS.Pages.Services.EngineConfiguration
+namespace MODS.Utils.EngineConfigurationUtils
 {
 	public static class ECFGetComponents
 	{

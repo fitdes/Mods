@@ -2,7 +2,7 @@
 using MODS.TestEngDbModels;
 using System.Collections.Generic;
 
-namespace MODS.Pages.Services.EngineConfiguration
+namespace MODS.Utils.EngineConfigurationUtils
 {
 	public static class ECFInjType
 	{

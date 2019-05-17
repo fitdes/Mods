@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Http;
 using MODS.TestEngDbModels;
 using Microsoft.EntityFrameworkCore;
 
-namespace MODS.Pages.Services.EngineConfiguration
+namespace MODS.Utils.EngineConfigurationUtils
 {
 	public static class ECFSession
 	{

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MODS.Pages.Services.EngineConfiguration
+namespace MODS.Utils.EngineConfigurationUtils
 {
 	public class MOP    //need a separate class to apply regex --> won't apply to a list
 	{
