@@ -14,7 +14,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
 
-namespace MODS.Pages.Services.Graphing
+namespace MODS.Pages.Services.Charting
 {
     public class DashModel : PageModel
     {

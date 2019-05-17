@@ -1,36 +1,27 @@
-﻿function updateChart() {
-    $("#chart_channel_dropDown").on("click", function () {
-        var dropDownClicks = $(this).data("dropDownClicks");
-        if (dropDownClicks) {
-            // pull_data('chart_channel')
-
-        }
-        $(this).data("dropDownClicks", !dropDownClicks);
-    });
-};
-
-function plotChart(data, colName, plotType) {
+﻿function plotChart(data, colName, plotType) {
     // charting version 2: https://github.com/FVANCOP/ChartNew.js/
-
     var myArr = jQuery.parseJSON(data);
-
     // renew chart
     if (window.myLineChart) {
         window.myLineChart.destroy();
     }
-    var ctx = document.getElementById('chart');
-
-    //var myArr = JSON.parse(data);
+    var ctx = document.getElementById('chart').getContext("2d");;
     // generate arrays
     var datetimeArray = [];
     var dataArray = [];
     var labArray = [];
+    var plotData = [];
+   // var 2dArray = [,];
+    testmom = moment('01/12/2016', 'DD/MM/YYYY', true).format();
+    
     for (var i = 0; i < myArr.length; i++) {
         datetimeArray.push(Date(myArr[i].DateTime));
         dataArray.push(myArr[i].Value);
         labArray.push(myArr[i].Label);
+        // generate 2d array
+        plotData.push({ 'x': Date(myArr[i].DateTime), 'y': myArr[i].Value})
     } // push and pop http://book.mixu.net/node/ch5.html
-
+    
     // Line width
     if (plotType == "line") {
         var borderWidth = 2
@@ -40,17 +31,15 @@ function plotChart(data, colName, plotType) {
         var borderWidth = 1
         var fill = true
     };
-
-    myLineChart = new Chart(ctx, {
+    
+    let myLineChart = new Chart(ctx, {
         
         type: plotType,
         data: {
-            //labels: ['Red', 'Blue', 'Yellow', 'Green', 'Purple', 'Orange'],
             labels: labArray,
             datasets: [{
                 label: colName,
-                //data: [10, 2, 1, 5, 2, 3],
-                data: dataArray,
+                data: plotData,
                 borderColor: "#3cba9f",
                 backgroundColor: "#3cba9f",
                 borderWidth: borderWidth,
@@ -61,10 +50,14 @@ function plotChart(data, colName, plotType) {
             
             maintainAspectRatio: false,
             scales: {
+                xAxes: [{
+                    type: 'time',
+                    
+                    distribution: 'linear'
+                    
+                }],
                 yAxes: [{
-                    ticks: {
-                        //beginAtZero: true
-                    }
+
                 }],
             },
         }

@@ -13,7 +13,7 @@ using System.Reflection;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
-using MODS.Pages.Services.Graphing;
+using MODS.Pages.Services.Charting;
 using System.IO;
 
 namespace MODS.Tools

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using MODS.TestEngDbModels;
 using System.Data.Entity.Core.Objects;
 
-namespace MODS.Pages.Services.Graphing
+namespace MODS.Pages.Services.Charting
 {
     public class DashDemoController : Controller
     {
