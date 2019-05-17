@@ -9,7 +9,6 @@ using MODS.Tools;
 using MODS.TestEngDbModels;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
-using System.Globalization;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -217,104 +216,30 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//insert new records or update existing records based on comparison
 				if (formType == "new" || formType ==  "upd")
 				{
-					context.Eng.Add(newEng);
-					newOil.EngId = newEng.EngId;
-					context.Oil.Add(newOil);
-					newCoolant.EngId = newEng.EngId;
-					context.Coolant.Add(newCoolant);
-					newCamConfig.EngId = newEng.EngId;
-					context.CamConfig.Add(newCamConfig);
-					newHeadConfig.EngId = newEng.EngId;
-					context.HeadConfig.Add(newHeadConfig);
-					newInjConfig.EngId = newEng.EngId;
-					context.InjConfig.Add(newInjConfig);
-					newPistonConfig.EngId = newEng.EngId;
-					context.PistonConfig.Add(newPistonConfig);
-					if (newTurb.Count > 0)
-					{
-						newTurbConfig.EngId = newEng.EngId;
-						context.TurbConfig.Add(newTurbConfig);
-					}
-					context.SaveChanges();
+					ECFDbChange.Insert(formType, newEng, newOil, newCoolant, newTurbConfig, newTurb, newCamConfig, newHeadConfig, newInjConfig, 
+						newPistonConfig, context);
 				}
 				else //ie if formType == "edt"
 				{
-					//check all entries and update as required (replace wholesale)
-					//set date updated to current date
-					string now = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+					//check each engine part in turn and edit (sql update) as required
 					if (!engCheck)
-					{
-						newEng.EngId = engId;
-						newEng.EngEdited = now;
-						var editEng = context.Eng.Where(x => x.EngId == engId).Single();
-						context.Entry(editEng).CurrentValues.SetValues(newEng);
-						context.SaveChanges();
-						//individual properties --> function
-					}
-					//if (oilCheck)
-					//{
-					//	var editOil = context.Oil.Where(x => x.OilId == oilId).Single();
-					//	editOil = newOil;
-					//}
-					//else
-					//{
-					//	if (turbList.Count > 0)
-					//	{
-					//		newTurbConfig.TurbId1 = 31;
-					//		newTurbConfig.TurbLoc1 = "Null Placeholder"
-					//	}
-					//}
+						ECFDbChange.UpdateEng(engId, newEng, context);
+					if (!oilCheck)
+						ECFDbChange.UpdateOil(oilId, newOil, context);
+					if (!coolantCheck)
+						ECFDbChange.UpdateCoolant(coolantId, newCoolant, context);
+					if (!camCheck)
+						ECFDbChange.UpdateCam(camConfigId, newCamConfig, context);
+					if (!headCheck)
+						ECFDbChange.UpdateHead(headConfigId, newHeadConfig, context);
+					if (!injCheck)
+						ECFDbChange.UpdateInj(injConfigId, newInjConfig, context);
+					if (!pistonCheck)
+						ECFDbChange.UpdatePiston(pistonConfigId, newPistonConfig, context);
+					if (!turbCheck)
+						ECFDbChange.UpdateTurbo(turbConfigId, newTurbConfig, context, newTurb);
 				}
-				//functions after
 			}
-
-            /*
-            if (engDataChanged) //if engine data has changed
-            {
-                query = eng + oil + clt;
-            }
-            if (turbDataChanged)    //if turbo data has changed
-            {
-                if (turbRemoved)    //if turbos have been removed
-                {
-                    query += turbNull;
-                }
-                else
-                {
-                    if (turbListLoad.Count != 0)    //if engine previously had turbos
-                    {
-                        query += turb;  //insert new or update existing turbConfig based on form type
-                    }
-                    else
-                    {
-                        query += turbInsert;    //if it didn't --> need to insert new turbConfig irrespective of form type
-                    }
-                }
-            }
-            else
-            {
-                if (valueLists[1].Count != 0 && formType == "upd" && engDataChanged)
-                {
-                    query += turb;  //if "update" and turbos alraeady existed but haven't changed --> create a new turbConfig to match new engId (if new engId is created as engine data has changed) containing old data
-                }
-            }
-            if (camDataChanged || (formType == "upd" && engDataChanged))
-            {
-                query += cam;   //create new camConfig either if cam data has changed, or if updating engine (always have cam data --> new config to match engId)
-            }
-            if (headDataChanged || (formType == "upd" && engDataChanged))
-            {
-                query += head;
-            }
-            if (injDataChanged || (formType == "upd" && engDataChanged))
-            {
-                query += inj;
-            }
-            if (pistDataChanged || (formType == "upd" && engDataChanged))
-            {
-                query += pist;
-            }
-			*/
         }
         public string DropDownHTML(string target, int componentNo = 0)
         {
@@ -339,8 +264,9 @@ namespace MODS.Pages.Services.EngineConfiguration
                 SaveData();
                 //clear all session variables for this form
                 ClearSession.Form("engineConfig");
-                //add values to session storage for "FormSubmit" success message
-                HttpContext.Session.SetString("submit_service", "Eng. Config.");
+				HttpContext.Session.Remove("engineConfig_turbConfigId");
+				//add values to session storage for "FormSubmit" success message
+				HttpContext.Session.SetString("submit_service", "Eng. Config.");
                 HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
                 HttpContext.Session.SetString("submit_heading", "Engine Number/Project:");
                 HttpContext.Session.SetString("submit_title", newEng.EngNumb + "/" + newProjectCode);
