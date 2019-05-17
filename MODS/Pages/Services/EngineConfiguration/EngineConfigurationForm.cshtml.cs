@@ -111,10 +111,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 using (var context = new TestEngContext())
                 {
                     //engine data
-                    var eng = context.Eng.Where(x => x.EngId == formEngId)
-                        .Include(x => x.LocationType)
-                        .Include(x => x.Project)
-                        .Include(x => x.EngType)
+                    var eng = context.Eng.Where(x => x.EngId == formEngId).Include(x => x.LocationType).Include(x => x.Project).Include(x => x.EngType)
                         .Single();
                     ECFSession.Eng(eng);	//store values to display on form, and id for comparison later
                     //oil data
@@ -186,14 +183,11 @@ namespace MODS.Pages.Services.EngineConfiguration
 
 				//compare values
 				//eng
-				var eng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : new Eng();
-				(engCheck, newEng) = ECFCompare.CompareEng(eng, newEng, newProjectCode, newEngLocationType, newEngType, context);
+				(engCheck, newEng) = ECFCompare.CompareEng(engId, newEng, newProjectCode, newEngLocationType, newEngType, context);
 				//oil
-				var oil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Include(x => x.OilType).Single() : new Oil();
-				(oilCheck, newOil) = ECFCompare.CompareOil(oil, newOil, newOilType, context);
+				(oilCheck, newOil) = ECFCompare.CompareOil(oilId, newOil, newOilType, context);
 				//coolant
-				var coolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Include(x => x.CoolantType).Single() : new Coolant();
-				(coolantCheck, newCoolant) = ECFCompare.CompareCoolant(coolant, newCoolant, newCoolantType, context);
+				(coolantCheck, newCoolant) = ECFCompare.CompareCoolant(coolantId, newCoolant, newCoolantType, context);
 				//turbo
 				(turbList, turbConfig) = ECFGetComponents.GetTurbos(turbConfigId, context);
 				(turbCheck, newTurbConfig, newTurb) = ECFCompare.CompareTurbo(turbConfig, turbList, newTurb, newTurbType, newBoostingType, 
@@ -214,14 +208,32 @@ namespace MODS.Pages.Services.EngineConfiguration
 				(pistonCheck, newPistonConfig, newPiston) = ECFCompare.ComparePiston(pistonConfig, pistonList, newPiston, newPistonType,
 					newPistonManufacturer, newPistonLocation, context);
 				//insert new records or update existing records based on comparison
-				if (formType == "new" || formType ==  "upd")
+				if (formType == "new")
 				{
 					ECFDbChange.Insert(formType, newEng, newOil, newCoolant, newTurbConfig, newTurb, newCamConfig, newHeadConfig, newInjConfig, 
 						newPistonConfig, context);
 				}
+				else if (formType == "upd")
+				{
+					if (!engCheck)
+						engId = ECFDbChange.InsertEng(newEng, context); //change engId if required
+					if (!oilCheck)
+						ECFDbChange.InsertOil(engId, newOil, context);
+					if (!coolantCheck)
+						ECFDbChange.InsertCoolant(engId, newCoolant, context);
+					if (!camCheck)
+						ECFDbChange.InsertCam(engId, newCamConfig, context);
+					if (!headCheck)
+						ECFDbChange.InsertHead(engId, newHeadConfig, context);
+					if (!injCheck)
+						ECFDbChange.InsertInj(engId, newInjConfig, context);
+					if (!pistonCheck)
+						ECFDbChange.InsertPiston(engId, newPistonConfig, context);
+					if (!turbCheck)
+						ECFDbChange.InsertTurbo(engId, newTurbConfig, turbList, newTurb, formType, context);
+				}
 				else //ie if formType == "edt"
 				{
-					//check each engine part in turn and edit (sql update) as required
 					if (!engCheck)
 						ECFDbChange.UpdateEng(engId, newEng, context);
 					if (!oilCheck)

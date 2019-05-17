@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
 using MODS.TestEngDbModels;
 using MODS.Tools;
 using System.Collections.Generic;
@@ -11,9 +12,11 @@ namespace MODS.Pages.Services.EngineConfiguration
 		//
 		// eng
 		//
-		public static (bool, Eng) CompareEng(Eng oldEng, Eng newEng, string newProject, LocationType newLocation, 
+		public static (bool, Eng) CompareEng(int engId, Eng newEng, string newProject, LocationType newLocation, 
 			EngType newType, TestEngContext context)
 		{
+			//get old engine
+			var oldEng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : new Eng();
 			//add relevant parts to form (new) eng
 			string[] projectCode = newProject.Split(" ");
 			newEng.ProjectId = context.Project
@@ -33,8 +36,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 		//
 		// oil
 		//
-		public static (bool, Oil) CompareOil(Oil oldOil, Oil newOil, OilType newOilType, TestEngContext context)
+		public static (bool, Oil) CompareOil(int oilId, Oil newOil, OilType newOilType, TestEngContext context)
 		{
+			var oldOil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Include(x => x.OilType).Single() : new Oil();
 			newOil.OilTypeId = context.OilType.Where(x => x.OilManufacturer == newOilType.OilManufacturer &&
 				x.OilRange == newOilType.OilRange && x.OilGrade == newOilType.OilGrade).Select(x => x.OilTypeId).Single();
 			List<string> ignoreList = new List<string> { "OilId", "OilType", "EngId", "Eng", "OilMeas", "OilAdded" };
@@ -43,8 +47,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 		//
 		// coolant
 		//
-		public static (bool, Coolant) CompareCoolant(Coolant oldCoolant, Coolant newCoolant, CoolantType newCoolantType, TestEngContext context)
+		public static (bool, Coolant) CompareCoolant(int coolantId, Coolant newCoolant, CoolantType newCoolantType, TestEngContext context)
 		{
+			var oldCoolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Include(x => x.CoolantType).Single() : new Coolant();
 			newCoolant.CoolantTypeId = context.CoolantType.Where(x => x.CoolantType1 == newCoolantType.CoolantType1 &&
 				x.CoolantRatio == newCoolantType.CoolantRatio).Select(x => x.CoolantTypeId).Single();
 			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantAdded" };

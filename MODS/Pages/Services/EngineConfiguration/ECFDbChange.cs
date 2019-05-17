@@ -10,41 +10,83 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public static void Insert(string formType, Eng eng, Oil oil, Coolant coolant, TurbConfig turbConfig, List<Turbo> turbList, CamConfig camConfig, 
 			HeadConfig headConfig, InjConfig injConfig, PistonConfig pistonConfig, TestEngContext context)
 		{
+			int engId = InsertEng(eng, context);
+			InsertOil(engId, oil, context);
+			InsertCoolant(engId, coolant, context);
+			InsertTurbo(engId, turbConfig, new List<Turbo>(), turbList, formType, context);
+			InsertCam(engId, camConfig, context);
+			InsertHead(engId, headConfig, context);
+			InsertInj(engId, injConfig, context);
+			InsertPiston(engId, pistonConfig, context);
+		}
+		//
+		// insert queries
+		//
+		public static int InsertEng(Eng eng, TestEngContext context)
+		{
 			context.Eng.Add(eng);
-			oil.EngId = eng.EngId;
+			int id = eng.EngId;
+			context.SaveChanges();
+			return id;
+		}
+		public static void InsertOil(int engId, Oil oil, TestEngContext context)
+		{
+			oil.EngId = engId;
 			context.Oil.Add(oil);
-			coolant.EngId = eng.EngId;
+			context.SaveChanges();
+		}
+		public static void InsertCoolant(int engId, Coolant coolant, TestEngContext context)
+		{
+			coolant.EngId = engId;
 			context.Coolant.Add(coolant);
-			camConfig.EngId = eng.EngId;
-			context.CamConfig.Add(camConfig);
-			headConfig.EngId = eng.EngId;
-			context.HeadConfig.Add(headConfig);
-			injConfig.EngId = eng.EngId;
-			context.InjConfig.Add(injConfig);
-			pistonConfig.EngId = eng.EngId;
-			context.PistonConfig.Add(pistonConfig);
-			if (turbList.Count > 0)
+			context.SaveChanges();
+		}
+		public static void InsertTurbo(int engId, TurbConfig turbConfig, List<Turbo> oldTurbList, List<Turbo> newTurbList, 
+			string formType, TestEngContext context)
+		{
+			if (newTurbList.Count > 0)
 			{
-				turbConfig.EngId = eng.EngId;
+				turbConfig.EngId = engId;
 				context.TurbConfig.Add(turbConfig);
 			}
 			else
 			{
-				if (formType == "upd")
+				if (formType == "upd" && oldTurbList.Count > 0)
 				{
+					turbConfig.TurbId1 = 31;
+					turbConfig.TurbLoc1 = "Null Placeholder";
 
 				}
 			}
 			context.SaveChanges();
-			//else
-			//{
-			//	if (turbList.Count > 0)
-			//	{
-			//		newTurbConfig.TurbId1 = 31;
-			//		newTurbConfig.TurbLoc1 = "Null Placeholder"
-			//	}
-			//}
 		}
+		public static void InsertCam(int engId, CamConfig camConfig, TestEngContext context)
+		{
+			camConfig.EngId = engId;
+			context.CamConfig.Add(camConfig);
+			context.SaveChanges();
+		}
+		public static void InsertHead(int engId, HeadConfig headConfig, TestEngContext context)
+		{
+			headConfig.EngId = engId;
+			context.HeadConfig.Add(headConfig);
+			context.SaveChanges();
+		}
+		public static void InsertInj(int engId, InjConfig injConfig, TestEngContext context)
+		{
+			injConfig.EngId = engId;
+			context.InjConfig.Add(injConfig);
+			context.SaveChanges();
+		}
+		public static void InsertPiston(int engId, PistonConfig pistonConfig, TestEngContext context)
+		{
+			pistonConfig.EngId = engId;
+			context.PistonConfig.Add(pistonConfig);
+			context.SaveChanges();
+		}
+		//
+		// update queries
+		//
 		public static void UpdateEng(int engId, Eng newEng, TestEngContext context)
 		{
 			newEng.EngEdited = DateTime.Now.ToString("yyyy-dd-MM HH:mm:ss");
