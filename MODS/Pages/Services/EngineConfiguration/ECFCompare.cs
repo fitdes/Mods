@@ -18,7 +18,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			//get old engine
 			var oldEng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : new Eng();
 			//add relevant parts to form (new) eng
-			string[] projectCode = newProject.Split(" ");
+			string[] projectCode = newProject.Split(new[] { ' ' }, 2);
 			newEng.ProjectId = context.Project
 				.Where(x => x.ProjectCode == projectCode[0].Trim() && x.EngineType == projectCode[1].Trim())
 				.Select(x => x.ProjectId)

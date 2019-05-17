@@ -25,9 +25,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 		public static int InsertEng(Eng eng, TestEngContext context)
 		{
 			context.Eng.Add(eng);
-			int id = eng.EngId;
 			context.SaveChanges();
-			return id;
+			return eng.EngId;
 		}
 		public static void InsertOil(int engId, Oil oil, TestEngContext context)
 		{
@@ -51,11 +50,21 @@ namespace MODS.Pages.Services.EngineConfiguration
 			}
 			else
 			{
-				if (formType == "upd" && oldTurbList.Count > 0)
+				if (formType == "upd")
 				{
-					turbConfig.TurbId1 = 31;
-					turbConfig.TurbLoc1 = "Null Placeholder";
-
+					int oldCount = 0;
+					for (int i = 0; i < 4; i++)
+					{
+						if (oldTurbList[i].TurbId != 0)
+							oldCount++;
+					}
+					if (oldCount > 0)
+					{
+						turbConfig.TurbId1 = 31;
+						turbConfig.TurbLoc1 = "Null Placeholder";
+						turbConfig.EngId = engId;
+						context.TurbConfig.Add(turbConfig);
+					}
 				}
 			}
 			context.SaveChanges();
