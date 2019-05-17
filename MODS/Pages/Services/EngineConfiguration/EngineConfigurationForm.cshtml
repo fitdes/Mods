@@ -169,9 +169,9 @@
 
                         @for (int i = 1; i <= 4; i++)
 						{
-							Model.newHead.Add(new TestEngDbModels.Head());
-							Model.newHeadType.Add(new TestEngDbModels.HeadType());
-							Model.newHeadManufacturer.Add(new TestEngDbModels.Manufacturer());
+							Model.newHead.Add(new Utils.TestEngDb.Head());
+							Model.newHeadType.Add(new Utils.TestEngDb.HeadType());
+							Model.newHeadManufacturer.Add(new Utils.TestEngDb.Manufacturer());
 							Model.newHeadLocation.Add(new String(string.Empty));
 
 							string side = (i == 1 || i == 3) ? "left" : "right";
@@ -241,8 +241,8 @@
 
                         @for (int i = 1; i <= 4; i++)
 						{
-							Model.newCam.Add(new TestEngDbModels.Cam());
-							Model.newCamType.Add(new TestEngDbModels.CamType());
+							Model.newCam.Add(new Utils.TestEngDb.Cam());
+							Model.newCamType.Add(new Utils.TestEngDb.CamType());
 							Model.newCamLocation.Add(new String(string.Empty));
 							Model.newCamMop.Add(new Utils.EngineConfigurationUtils.MOP());
 
@@ -309,9 +309,9 @@
                             @for (int i = 1; i <= 12; i++)
 							{
 
-								Model.newPiston.Add(new TestEngDbModels.Piston());
-								Model.newPistonType.Add(new TestEngDbModels.PistonType());
-								Model.newPistonManufacturer.Add(new TestEngDbModels.Manufacturer());
+								Model.newPiston.Add(new Utils.TestEngDb.Piston());
+								Model.newPistonType.Add(new Utils.TestEngDb.PistonType());
+								Model.newPistonManufacturer.Add(new Utils.TestEngDb.Manufacturer());
 								Model.newPistonLocation.Add(new String(string.Empty));
 
 								string side = ((i % 2) != 0) ? "left" : "right";
@@ -385,9 +385,9 @@
                             @for (int i = 1; i <= 24; i++)
 							{
 
-								Model.newInj.Add(new TestEngDbModels.Inj());
-								Model.newInjType.Add(new TestEngDbModels.InjType());
-								Model.newInjManufacturer.Add(new TestEngDbModels.Manufacturer());
+								Model.newInj.Add(new Utils.TestEngDb.Inj());
+								Model.newInjType.Add(new Utils.TestEngDb.InjType());
+								Model.newInjManufacturer.Add(new Utils.TestEngDb.Manufacturer());
 								Model.newInjLocation.Add(new String(string.Empty));
 
 								string side = ((i % 2) != 0) ? "left" : "right";
@@ -450,10 +450,10 @@
                         @for (int i = 1; i <= 4; i++)
 						{
 
-							Model.newTurb.Add(new TestEngDbModels.Turbo());
-							Model.newTurbType.Add(new TestEngDbModels.TurbType());
-							Model.newBoostingType.Add(new TestEngDbModels.BoostingType());
-							Model.newTurbManufacturer.Add(new TestEngDbModels.Manufacturer());
+							Model.newTurb.Add(new Utils.TestEngDb.Turbo());
+							Model.newTurbType.Add(new Utils.TestEngDb.TurbType());
+							Model.newBoostingType.Add(new Utils.TestEngDb.BoostingType());
+							Model.newTurbManufacturer.Add(new Utils.TestEngDb.Manufacturer());
 							Model.newTurbLocation.Add(new String(string.Empty));
 
 							string side = (i == 1 || i == 3) ? "left" : "right";
