@@ -4,6 +4,9 @@
 }
 
 /* table */
+table {
+	table-layout: fixed;
+}
 .entermenu_tablecontainer {
 	position: relative;
 	width: 100%;

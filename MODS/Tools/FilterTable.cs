@@ -15,7 +15,7 @@ namespace MODS.Tools
 
 			//get current table filters from session storage
 			HttpContextAccessor access = new HttpContextAccessor();
-			switch (page)
+			switch (page)	//replace page and section with session name as param
 			{
 				case "enterMenu":
 					switch (table)
