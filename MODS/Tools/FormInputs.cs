@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MODS.TestEngDbModels;
+using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -11,7 +11,7 @@ namespace MODS.Tools
 		public static JsonResult FormInputsMain(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{
 			string result = "";
-			if (componentNo > maxComponentNo)	//check
+			if (componentNo > maxComponentNo)   //check
 			{
 				return new JsonResult("");
 			}
@@ -37,7 +37,7 @@ namespace MODS.Tools
 				{
 					//head
 					case "engineConfig_head_description":
-					case "newHead_description":	//double up cases on repeated dropdowns
+					case "newHead_description": //double up cases on repeated dropdowns
 						var engineConfig_headDescQuery = context.HeadType.Where(x => x.HeadPartNo == condition1).SingleOrDefault();
 						value = engineConfig_headDescQuery?.HeadTypeDesc;    //elvis operator!
 						break;
@@ -144,7 +144,7 @@ namespace MODS.Tools
 						goto case "newPiston_pn";
 					case "engineConfig_piston_serialNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_piston_serialNo" + componentNo);
-						query = context.Piston.Where(x => x.PistonType.Manufacturer.Manufacturer1 == condition1 
+						query = context.Piston.Where(x => x.PistonType.Manufacturer.Manufacturer1 == condition1
 							&& x.PistonType.PistonPartNo == condition2)
 							.Select(x => x.PistonSn).Distinct().ToList();
 						break;
@@ -180,7 +180,7 @@ namespace MODS.Tools
 						query = context.Turbo.Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
 							&& x.TurbType.Manufacturer.Manufacturer1 == condition2 && x.TurbType.CustomerPn == condition3)
 							.Select(x => x.TurbSn).ToList();
-						break;				
+						break;
 					//new boost form
 					case "newBoost_type":
 						query = context.BoostingType.Select(x => x.BoostingType1).ToList();
@@ -194,7 +194,7 @@ namespace MODS.Tools
 					case "newCam_pn":
 						query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();
 						break;
-						//new head form
+					//new head form
 					case "newHead_pn":
 						query = context.HeadType.Where(x => x.Manufacturer.Manufacturer1 == condition1)
 							.Select(x => x.HeadPartNo).ToList();
