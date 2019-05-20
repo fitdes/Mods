@@ -1,8 +1,6 @@
 ﻿using System;
 using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
-using MODS.Tools;
-using MODS.TestEngDbModels;
 
 namespace MODS.Tools
 {
@@ -22,6 +20,7 @@ namespace MODS.Tools
 		{
 			session.Set(key, BitConverter.GetBytes(value));
 		}
+
 		//functions to get and set complex objects (eg arrays) in session --> https://www.talkingdotnet.com/store-complex-objects-in-asp-net-core-session/
 		public static T GetObject<T>(this ISession session, string key)
 		{

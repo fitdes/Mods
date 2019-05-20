@@ -12,6 +12,9 @@
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
+	//clear data on back
+	ClearSession.Form("engineConfig");
+
 	//for table filtering --> filter is applied, filter form submitted, page reloads, run this code on reload
 	//instantiate lists of filters filters
 	List<SqlFilter> updatefilters = new List<SqlFilter>();

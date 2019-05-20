@@ -60,40 +60,48 @@ namespace MODS.Tools
                     access.HttpContext.Session.Remove("engineConfig_coolantRatio");
                     for (int i = 1; i <= 4; i++)
                     {
-                        access.HttpContext.Session.Remove("engineConfig_boostType" + i);
-                        access.HttpContext.Session.Remove("engineConfig_boostCust" + i);
-                        access.HttpContext.Session.Remove("engineConfig_boostSn" + i);
-                        access.HttpContext.Session.Remove("engineConfig_boostLoc" + i);
-                    }
-                    access.HttpContext.Session.Remove("engineConfig_boostNo");
-					access.HttpContext.Session.Remove("engineConfig_engList");
-					access.HttpContext.Session.Remove("engineConfig_turbList");
+                        access.HttpContext.Session.Remove("engineConfig_boost_type" + i);
+                        access.HttpContext.Session.Remove("engineConfig_boost_manufacturer" + i);
+                        access.HttpContext.Session.Remove("engineConfig_boost_customerPartNo" + i);
+                        access.HttpContext.Session.Remove("engineConfig_boost_serialNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_boost_location" + i);
+						access.HttpContext.Session.Remove("engineConfig_head_manufacturer" + i);
+						access.HttpContext.Session.Remove("engineConfig_head_partNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_head_serialNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_head_location" + i);
+						access.HttpContext.Session.Remove("engineConfig_cam_type" + i);
+						access.HttpContext.Session.Remove("engineConfig_cam_partNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_cam_serialNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_cam_mop" + i);
+						access.HttpContext.Session.Remove("engineConfig_cam_location" + i);
+					}
+					for (int i = 1; i <= 12; i++)
+					{
+						access.HttpContext.Session.Remove("engineConfig_piston_manufacturer" + i);
+						access.HttpContext.Session.Remove("engineConfig_piston_partNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_piston_serialNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_piston_location" + i);
+					}
+					access.HttpContext.Session.Remove("engineConfig_injector_type");
+					for (int i = 1; i <= 24; i++)
+					{
+						access.HttpContext.Session.Remove("engineConfig_injector_manufacturer" + i);
+						access.HttpContext.Session.Remove("engineConfig_injector_partNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_injector_serialNo" + i);
+						access.HttpContext.Session.Remove("engineConfig_injector_location" + i);
+					}
+					access.HttpContext.Session.Remove("engineConfig_engineId");
+					access.HttpContext.Session.Remove("engineConfig_oilId");
+					access.HttpContext.Session.Remove("engineConfig_coolantId");
+					access.HttpContext.Session.Remove("engineConfig_turbConfigId");
+					access.HttpContext.Session.Remove("engineConfig_camConfigId");
+					access.HttpContext.Session.Remove("engineConfig_headConfigId");
+					access.HttpContext.Session.Remove("engineConfig_injConfigId");
+					access.HttpContext.Session.Remove("engineConfig_pistonConfigId");
 					break;
                 default:
                     break;
             }
         }
-		public static void FormArea(string formType, string area)
-		{
-			HttpContextAccessor access = new HttpContextAccessor();
-			switch (formType)
-			{
-				case "engineConfig":
-					switch (area)
-					{
-						case "boost":
-							for (int i = 1; i <= 4; i++)
-							{
-								access.HttpContext.Session.Remove("engineConfig_boostType" + i);
-								access.HttpContext.Session.Remove("engineConfig_boostCust" + i);
-								access.HttpContext.Session.Remove("engineConfig_boostSn" + i);
-								access.HttpContext.Session.Remove("engineConfig_boostLoc" + i);
-							}
-							access.HttpContext.Session.Remove("engineConfig_boostNo");
-							break;
-					}
-					break;
-			}
-		}
     }
 }
