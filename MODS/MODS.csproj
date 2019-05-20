@@ -13,7 +13,6 @@
 
   <ItemGroup>
     <None Include="wwwroot\images\testpdf.pdf" />
-    <None Include="\\itc.global.mahle\nh-group\Build &amp; Test\10 Test Engineering\16. THE Database\2. Interface\SQL Website Matrix.xlsx" Link="README\SQL Website Matrix.xlsx" />
   </ItemGroup>
 
   <ItemGroup>
@@ -35,7 +34,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Utils\Session\" />
     <Folder Include="wwwroot\js\charting\" />
   </ItemGroup>
 
