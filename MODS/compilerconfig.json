@@ -2,5 +2,9 @@
   {
     "outputFile": "wwwroot/css/forms/charts/charting.css",
     "inputFile": "wwwroot/css/forms/charts/charting.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/datepicker.css",
+    "inputFile": "wwwroot/css/layouts/datepicker.scss"
   }
 ]

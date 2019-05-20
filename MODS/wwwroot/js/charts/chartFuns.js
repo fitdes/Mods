@@ -1,4 +1,9 @@
-﻿function plotChart(data, colName, plotType) {
+﻿function onLoad() {
+    $("#date-from").datepicker();
+    $("#date-to").datepicker();
+};
+
+function plotChart(data, colName, plotType) {
     // charting version 2: https://github.com/FVANCOP/ChartNew.js/
     var myArr = jQuery.parseJSON(data);
     // renew chart

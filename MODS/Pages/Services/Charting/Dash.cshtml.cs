@@ -69,6 +69,8 @@ namespace MODS.Pages.Services.Charting
             //string locID = "12";
             //List<ChartData> chartDatas = new List<ChartData>();
 
+
+
             using (TestEngContext context = new TestEngContext())
             {
                 //https://stackoverflow.com/questions/44574225/ajax-call-for-json-using-ef-core-is-failing-aborting
@@ -88,7 +90,7 @@ namespace MODS.Pages.Services.Charting
                         Value = Convert.ToString(e.GetType().GetProperty(column).GetValue(e, null)),
                         Label = Convert.ToString(e.LogNo)
                     })
-                    .Take(_points)
+                    .TakeTheLast(_points)
                     .ToList();
                 // https://forums.asp.net/t/1948070.aspx?Send+property+name+to+search+LINQ+query+with+AJAX
                 //var query = (from d in context.LiveData where d.LocationTypeId == Convert.ToInt16(locID) let property = d.GetType().GetProperty(column) select property.GetValue(d, null)).ToList();
@@ -99,16 +101,8 @@ namespace MODS.Pages.Services.Charting
                 return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
 
             }
-
-            //List<ResponseMessage> respmsg = new List<ResponseMessage>
-            //{
-            //    new ResponseMessage { ColorLongDesc = "BLUE", StyleNumber = "124578", DistroDesc = "MARIO BRACKEN", Status = "SUCCESS" }
-            //};
-
-            //var testSerialised = JsonConvert.SerializeObject(chartDatas, Formatting.None);
-
-            //return new JsonResult(testSerialised);
         }
+
 
         public class ResponseMessage
         {

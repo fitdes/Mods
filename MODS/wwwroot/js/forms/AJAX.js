@@ -177,7 +177,7 @@ function redirect(type) {
     });
 }
 
-function LoadChartData() {
+function PlotData() {
     var column_dd = $("#chart_channel_dropDown").val();
     var locID_dd = $("#chart_cell_dropDown").val();
     var points_dd = $("#chart_point_select").val();

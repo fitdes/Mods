@@ -22,12 +22,16 @@
     <!-- charting scripts -->
     <script src="~/js/importedLibs/ChartBundle.js" type="text/javascript"></script>
     <script src="~/js/importedLibs/moment/moment.js"></script>
-    <script src="~/js/charts/charting.js" type="text/javascript"></script>
-    <script src="~/js/charts/chartingFuns.js" type="text/javascript"></script>
+    <script src="~/js/charts/chartListeners.js" type="text/javascript"></script>
+    <script src="~/js/charts/chartFuns.js" type="text/javascript"></script>
+    <!-- jquery datepicker scripts -->
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/jquery/dist/jquery-ui.js"></script>
     @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
     <!-- css -->
-    <link href="~/css/forms/viewmenu.css" rel="stylesheet" />
+    @*<link href="~/css/forms/viewmenu.css" rel="stylesheet" />*@
     <link href="~/css/forms/charts/charting.css" rel="stylesheet" />
+    <link href="~/css/layouts/datepicker.css" rel="stylesheet" />
     <!--<link href="~/css/pages/chart_container.css" rel="stylesheet" />-->
     <title>Dash</title>
 </head>
@@ -46,7 +50,29 @@
                     @Html.Raw(Model.ChannelDropDownHTML())
                 </select>
                 <button class="chart_addSeries" id="chart_addSeries" type="button">Add New Series</button>
-                <br />
+                <div id="chart-period">
+                    <p>
+
+                        Last n points:
+                        <select class="input" id="chart_point_select">
+                            @Html.Raw(Model.PlotPoints())
+                        </select>
+                    </p>
+                    <p>
+
+                        @*<script>
+                                $(function () {
+                                    $("#date-from").datepicker();
+                                    $("#date-to").datepicker();
+                                });
+                            </script>*@
+                        @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                    <p>Date from: <input type="text" id="date-from"></p>
+                    <p>Date to: <input type="text" id="date-to"></p>
+                    <select id="date-from"></select>
+                    <select id="date-to"></select>
+                    </p>
+                </div>
                 <p>
                     Line
                     <label class="switch">
@@ -58,10 +84,7 @@
                 @*<select class="input" id="chart_type">
                         @Html.Raw(Model.PlotType())
                     </select>*@
-                Last n points:
-                <select class="input" id="chart_point_select">
-                    @Html.Raw(Model.PlotPoints())
-                </select>
+
 
                 @*<span asp-validation-for="Chart_Data.DateTime"></span>*@
             </div>
@@ -79,6 +102,7 @@
     </form>
     <script>
         @* chart demo here: https://codepen.io/chartjs/pen/YVWZbz*@
+        onLoad();
         chartListeners();
     </script>
 
