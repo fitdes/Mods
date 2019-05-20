@@ -10,6 +10,9 @@
 //};
 
 function chartListeners() {
+    $("#plot_data").on("click", function () {
+        LoadChartData()
+    });
     var x = 1;
   //  $("#addDataSet").on("click", function () ));
 };

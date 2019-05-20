@@ -1,4 +1,8 @@
-﻿$transition: 0.1s;
+﻿$transition: 0.05s;
+$mahle-blue: rgb(30, 42, 99);
+$mod-grey: rgb(211, 211, 211);
+$switch-height: 20px;
+$switch-width: ((2*$switch-height)+1);
 
 body {
 }
@@ -24,8 +28,8 @@ hr {
 .switch {
     position: relative;
     display: inline-block;
-    width: 60px;
-    height: 34px;
+    width: $switch-width;
+    height: $switch-height;
 }
 /* Hide default HTML checkbox */
 .switch input {
@@ -41,39 +45,35 @@ hr {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #ccc;
+    background-color: $mahle-blue;
     -webkit-transition: $transition;
     transition: $transition;
 }
-
 .slider:before {
     position: absolute;
     content: "";
-    height: 26px;
-    width: 26px;
-    left: 4px;
-    bottom: 4px;
+    height: $switch-height - 4;
+    width: $switch-height - 4;
+    left: 2px;
+    bottom: 2px;
     background-color: white;
     -webkit-transition: $transition;
     transition: $transition;
 }
-
 input:checked + .slider {
-    background-color: #2196F3;
+    background-color: $mahle-blue;
 }
-
 input:focus + .slider {
-    box-shadow: 0 0 1px #2196F3;
+    box-shadow: 0 0 0px $mahle-blue;
 }
-
 input:checked + .slider:before {
-    -webkit-transform: translateX(26px);
-    -ms-transform: translateX(26px);
-    transform: translateX(26px);
+    -webkit-transform: translateX($switch-height+1);
+    -ms-transform: translateX($switch-height+1);
+    transform: translateX($switch-height+1);
 }
 /* Rounded sliders */
 .slider.round {
-    border-radius: 34px;
+    border-radius: $switch-height;
 }
 
 .slider.round:before {

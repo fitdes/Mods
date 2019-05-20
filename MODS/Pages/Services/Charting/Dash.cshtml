@@ -45,38 +45,19 @@
                 <select class="input" id="chart_channel_dropDown">
                     @Html.Raw(Model.ChannelDropDownHTML())
                 </select>
-                <div id="addDataSet" style="display: inline">Add dataset</div>
+                <button class="chart_addSeries" id="chart_addSeries" type="button">Add New Series</button>
                 <br />
-                <hr />
-                <div id="plot1b" hidden="true">
-                    Cell [2]:
-                    <select class="input" id="chart_cell_dropDown">
-                        @Html.Raw(Model.CellDropDownHTML())
-                    </select>
-
-                    Channel [2]:
-                    <select class="input" id="chart_channel_dropDown">
-                        @Html.Raw(Model.ChannelDropDownHTML())
-                    </select>
-                    <br>
-                </div>
-                <br>
-
-                <label>
-                    <input name="plot-type" class="sort_radio" type="radio" checked="checked" value="line" />
+                <p>
                     Line
-                </label>
-                <label>
-                    <input name="plot-type" class="sort_radio" type="radio" value="bar" />
+                    <label class="switch">
+                        <input type="checkbox" id="chart_type">
+                        <span class="slider round"></span>
+                    </label>
                     Bar
-                </label>
-                <label class="switch">
-                    <input type="checkbox">
-                    <span class="slider round"></span>
-                </label>
-                <select class="input" id="chart_type">
-                    @Html.Raw(Model.PlotType())
-                </select>
+                </p>
+                @*<select class="input" id="chart_type">
+                        @Html.Raw(Model.PlotType())
+                    </select>*@
                 Last n points:
                 <select class="input" id="chart_point_select">
                     @Html.Raw(Model.PlotPoints())
@@ -84,22 +65,21 @@
 
                 @*<span asp-validation-for="Chart_Data.DateTime"></span>*@
             </div>
-            <button class="sort_enterbutton" type="button" onclick="LoadChartData()">Go</button>
+            <button id="plot_data" type="button">Go</button>
         </div>
         <hr />
         <div class="box-body">
             <div class="chart-container">
                 <canvas id="chart">
-                    <p>Your browser does not support this chart.</p>
+                    Your browser does not support this chart.
                 </canvas>
             </div>
         </div>
         <hr />
     </form>
     <script>
-        @* demo here: https://codepen.io/chartjs/pen/YVWZbz*@
+        @* chart demo here: https://codepen.io/chartjs/pen/YVWZbz*@
         chartListeners();
-        //updateChart();
     </script>
 
     @section scripts {

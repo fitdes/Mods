@@ -147,16 +147,6 @@ namespace MODS.Pages.Services.Charting
             return CommonDD(list);
         }
 
-        public string PlotType()
-        {
-            List<string> list = new List<string>
-            {
-                "line",
-                "bar"
-            };
-            return CommonDD(list);
-        }
-
         public string PlotPoints()
         {
             List<string> cells = new List<string>();
