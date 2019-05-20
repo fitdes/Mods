@@ -1,0 +1,38 @@
+﻿@page
+@model MODS.Pages.LoginLogout.BrowserWarningModel
+@{
+	Layout = "~/Pages/Shared/_LayoutLoginLogout.cshtml";
+	ViewData["Title"] = "Browser Warning";
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/pages/browserWarning.css" />
+</head>
+
+@if (Model.HttpContext.Session.GetString("loginData_browserType") != "Safari")
+{
+	<div>
+		The web browser you are using (@Model.HttpContext.Session.GetString("loginData_browserType")) is not supported.<br /><br />
+		The following browsers are fully supported. You are required to use one of them to access this website:
+		<ul>
+			<li>Microsoft Internet Explorer (Version 6+)</li>
+			<li>Google Chrome</li>
+			<li>Mozilla Firefox</li>
+		</ul>
+	</div>
+}
+else
+{
+	<div>
+		Safari is not fully supported by this website. Functionality cannot be guaranteed in all areas of the site.<br /><br />
+		It is recommended that you use one of the following fully supported browsers instead:
+		<ul>
+			<li>Microsoft Internet Explorer (Version 6+)</li>
+			<li>Google Chrome</li>
+			<li>Mozilla Firefox</li>
+		</ul>
+		<form method="post">
+			<button class="safariButton" type="submit" asp-page-handler="SafariContinue">Acknowledge</button>
+		</form>
+	</div>
+}
