@@ -181,6 +181,8 @@ function PlotData() {
     var column_dd = $("#chart_channel_dropDown").val();
     var locID_dd = $("#chart_cell_dropDown").val();
     var points_dd = $("#chart_point_select").val();
+    var date_from = $("#from").val();
+    var date_to = $("#to").val();
     if (document.getElementById("chart_type").checked) {
         var plot_type = "bar";
     } else {
@@ -201,7 +203,9 @@ function PlotData() {
             column: column_dd,
             locID: locID_dd,
             points: points_dd,
-            plotType: plot_type
+            plotType: plot_type,
+            from: date_from,
+            to: date_to
         },
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',

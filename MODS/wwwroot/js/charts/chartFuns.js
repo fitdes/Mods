@@ -68,6 +68,9 @@ function plotChart(data, colName, plotType) {
         var isFilled = true
     };
 
+    // Date format
+    var timeFormat = 'DD/MM/YYYY HH:mm';
+
     myLineChart = new Chart(ctx, {
         type: plotType,
         data: {
@@ -88,10 +91,23 @@ function plotChart(data, colName, plotType) {
                 xAxes: [{
                     type: 'time',
                     display: true,
+                    scaleLabel: {
+                        display: true,
+                        labelString: 'Date'
+                    },
                     time: {
+                        parser: timeFormat,
+                        unit: 'day',
+                        tooltipFormat: 'DD/MM/YYYY HH:mm',
+                        displayFormats: {
+                            millisecond: 'HH:mm:ss.SSS',
+                            second: 'HH:mm:ss',
+                            minute: 'HH:mm',
+                            hour: 'HH'
+                        },
                         min: datetimeArray[0],
-                        max: datetimeArray[myArr.length],
-                        distribution: 'linear'
+                        max: datetimeArray[datetimeArray.length]
+                        //distribution: 'linear'
                     }
                 }],
                 yAxes: [{

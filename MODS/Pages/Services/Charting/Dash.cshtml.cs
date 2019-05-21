@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
 using MODS.Tools;
+using MODS.FormsTablesLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,8 +13,7 @@ using System.Reflection;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
-using MoreLinq.Extensions;
-using System.Data.Entity;
+using UtilitiesExtensionsLib.Utilities;
 
 namespace MODS.Pages.Services.Charting
 {
@@ -61,53 +61,20 @@ namespace MODS.Pages.Services.Charting
 
         }
 
-        //public IActionResult OnPostBindChartData(string column = "EngTorqueObs", string locID = "2", int points = 10)
-        public IActionResult OnPostBindChartData(string column, string locID, string points = "10")
-        //public IActionResult OnPostBindChartData() //string column = "EngTorqueObs", string locID = "2")
+        public IActionResult OnPostBindChartData(string column, string locID, string points, string from, string to)
         {
             column = column.Replace("_", string.Empty);
             int _points = Convert.ToInt16(points);
-            //string column = "EngTorqueObs";
-            //string locID = "12";
-            //List<ChartData> chartDatas = new List<ChartData>();
 
-
+            List<ChartData> chartDatas = new List<ChartData>();
 
             using (TestEngContext context = new TestEngContext())
             {
-                //https://stackoverflow.com/questions/40428158/execute-non-query-procedure-not-working-asp-net-core
-                //var testing = context.Database.SqlQuery<string>("SELECT Name FROM dbo.Blogs").ToList();
-
-                //https://stackoverflow.com/questions/44574225/ajax-call-for-json-using-ef-core-is-failing-aborting
-                //chartDatas 
-                //var chartDatas = context.CamType
-                //    .Where(x => x.CamType1 == "Intake")
-                var chartDatas = context.LiveData
-                    //.Where(x => x.LocationTypeId == Convert.ToInt16(locID))
-                    //.Select(e => e)
-                    //.Where(x => x.TestNo == Convert.ToDecimal("3010"))
-                    .Where(x => x.LocationTypeId == Convert.ToInt16(locID))
-                    //.OrderBy(y => y.LiveDataId)
-                    //.Select(e => e)
-                    //.Skip(Math.Max(0, context.LiveData.Count() - _points))
-                    .Select(e => new ChartData
-                    {
-                        DateTime = Convert.ToString(e.Time),
-                        Value = Convert.ToString(e.GetType().GetProperty(column).GetValue(e, null)),
-                        Label = Convert.ToString(e.LogNo)
-                    })
-                    .TakeTheLastv3(_points)
-                    //.TakeTheLastv2(_points)
-                    .ToList();
-                // https://forums.asp.net/t/1948070.aspx?Send+property+name+to+search+LINQ+query+with+AJAX
-                //var query = (from d in context.LiveData where d.LocationTypeId == Convert.ToInt16(locID) let property = d.GetType().GetProperty(column) select property.GetValue(d, null)).ToList();
-
-                // var testSerialised = JsonConvert.SerializeObject(chartDatas, Formatting.None);
-                return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
-
+               // chartDatas = ChartLinqQueries.GetLastValues(context, column, locID, _points);
+                chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
             }
+            return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
         }
-
 
         public class ResponseMessage
         {
@@ -175,11 +142,5 @@ namespace MODS.Pages.Services.Charting
             public string Value { get; set; }
             public string Label { get; set; }
         }
-
-        public interface IChartData
-        {
-            List<ChartData> GetAll();
-        }
-
     }
 }
