@@ -28,14 +28,16 @@
   <ItemGroup>
     <PackageReference Include="BuildWebCompiler" Version="1.12.394" />
     <PackageReference Include="Chart.js" Version="2.8.0" />
+    <PackageReference Include="EntityFramework" Version="6.2.0" />
     <PackageReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="2.2.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.BrowserLink" Version="2.2.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.3" />
     <PackageReference Include="Moment.js" Version="2.24.0" />
+    <PackageReference Include="morelinq" Version="3.1.1" />
     <PackageReference Include="PDFsharp" Version="1.50.5147" />
-    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.0.13" />
+    <PackageReference Include="System.Linq.Dynamic.Core" Version="1.0.15" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,6 +47,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\css\layouts\datepicker\" />
     <Folder Include="wwwroot\js\importedLibs\moment\" />
   </ItemGroup>
 

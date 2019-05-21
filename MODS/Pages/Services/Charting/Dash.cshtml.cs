@@ -12,6 +12,8 @@ using System.Reflection;
 using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
+using MoreLinq.Extensions;
+using System.Data.Entity;
 
 namespace MODS.Pages.Services.Charting
 {
@@ -73,29 +75,32 @@ namespace MODS.Pages.Services.Charting
 
             using (TestEngContext context = new TestEngContext())
             {
+                //https://stackoverflow.com/questions/40428158/execute-non-query-procedure-not-working-asp-net-core
+                //var testing = context.Database.SqlQuery<string>("SELECT Name FROM dbo.Blogs").ToList();
+
                 //https://stackoverflow.com/questions/44574225/ajax-call-for-json-using-ef-core-is-failing-aborting
                 //chartDatas 
                 //var chartDatas = context.CamType
                 //    .Where(x => x.CamType1 == "Intake")
                 var chartDatas = context.LiveData
                     //.Where(x => x.LocationTypeId == Convert.ToInt16(locID))
-                    .Select(e => e)
+                    //.Select(e => e)
                     //.Where(x => x.TestNo == Convert.ToDecimal("3010"))
                     .Where(x => x.LocationTypeId == Convert.ToInt16(locID))
                     //.OrderBy(y => y.LiveDataId)
                     //.Select(e => e)
+                    //.Skip(Math.Max(0, context.LiveData.Count() - _points))
                     .Select(e => new ChartData
                     {
                         DateTime = Convert.ToString(e.Time),
                         Value = Convert.ToString(e.GetType().GetProperty(column).GetValue(e, null)),
                         Label = Convert.ToString(e.LogNo)
                     })
-                    .TakeTheLast(_points)
+                    .TakeTheLastv3(_points)
+                    //.TakeTheLastv2(_points)
                     .ToList();
                 // https://forums.asp.net/t/1948070.aspx?Send+property+name+to+search+LINQ+query+with+AJAX
                 //var query = (from d in context.LiveData where d.LocationTypeId == Convert.ToInt16(locID) let property = d.GetType().GetProperty(column) select property.GetValue(d, null)).ToList();
-
-                int i = 1;
 
                 // var testSerialised = JsonConvert.SerializeObject(chartDatas, Formatting.None);
                 return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
