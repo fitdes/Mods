@@ -1,7 +1,8 @@
 ﻿using System;
 using Microsoft.AspNetCore.Http;
+using UtilitiesExtensionsLib.Extensions;
 
-namespace MODS.Tools
+namespace MODS.Utils.SessionUtils
 {
 	//class to check user access level against permitted access levels listed in the pagemodel of each page using redirect system
 	public class Redirect

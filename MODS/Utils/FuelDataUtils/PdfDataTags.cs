@@ -1,17 +1,10 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.Internal;
-using MODS.Tools;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Reflection;
-using System.Threading.Tasks;
-using System.Text.RegularExpressions;
+using MODS.FormsTablesLib;
 
-namespace MODS.Tools
+namespace MODS.Utils.FuelDataUtils
 {
-    public class PdfDataTags
+	public class PdfDataTags
     {
         //public static TableData ExtractPdfData(string fullText, List<BookEnd> bookEnds)
         //{

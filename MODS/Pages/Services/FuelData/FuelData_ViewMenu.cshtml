@@ -1,9 +1,7 @@
 ﻿@page
 @model MODS.Pages.Services.FuelData.FuelData_ViewMenuModel
-@using MODS.Tools;
-@using System.Web;
 @using Microsoft.AspNetCore.Http;
-@using MODS.Pages.Services.FuelData;
+@using MODS.Utils.FuelDataUtils
 
 @{
     //page for viewing imported fuel data
@@ -12,7 +10,7 @@
 
     HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_ViewMenu");
 
-    PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+    PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
 
     byte[] pdfArray = dataandSourceDoc.SourceFileBytes;
 

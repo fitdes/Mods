@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Http;
+using MODS.Tools;
 using System.Collections.Generic;
+using System.ComponentModel;
+using UtilitiesExtensionsLib.Extensions;
 
-namespace MODS.Tools
+namespace MODS.Utils.FormTableUtils
 {
 	public class SortTable
 	{
@@ -21,7 +24,7 @@ namespace MODS.Tools
 			}
 			else
 			{
-				sortString = sc.EngineConfig(newSort.Type) + "/" + newSort.Order;
+				//sortString = sc.EngineConfig(newSort.Type) + "/" + newSort.Order;
 			}
 			//get session storage name	
 			string sessionName = null;

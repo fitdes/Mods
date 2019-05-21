@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace MODS.Tools
+namespace UtilitiesExtensionsLib.Utilities
 {
 	public class ListClassProperties
     {

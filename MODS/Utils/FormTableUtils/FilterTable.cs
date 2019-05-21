@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Http;
+using MODS.Tools;
 using System.Collections.Generic;
+using System.ComponentModel;
+using UtilitiesExtensionsLib.Extensions;
 
-namespace MODS.Tools
+namespace MODS.Utils.FormTableUtils
 {
 	public class FilterTable
 	{
@@ -73,11 +76,11 @@ namespace MODS.Tools
 					});
 					if (string.IsNullOrEmpty(filterString))
 					{
-						filterString = sc.EngineConfig(newFilterType) + "/" + lastName + ", " + firstName;
+						//filterString = sc.EngineConfig(newFilterType) + "/" + lastName + ", " + firstName;
 					}
 					else
 					{
-						filterString += "<br>" + sc.EngineConfig(newFilterType) + "/" + lastName + ", " + firstName;
+						//filterString += "<br>" + sc.EngineConfig(newFilterType) + "/" + lastName + ", " + firstName;
 					}
 					break;
 				case "projectCode":
@@ -91,22 +94,22 @@ namespace MODS.Tools
 					});
 					if (string.IsNullOrEmpty(filterString))
 					{
-						filterString = sc.EngineConfig(newFilterType) + "/" + code + " " + engType;
+						//filterString = sc.EngineConfig(newFilterType) + "/" + code + " " + engType;
 					}
 					else
 					{
-						filterString += "<br>" + sc.EngineConfig(newFilterType) + "/" + code + " " + engType;
+						//filterString += "<br>" + sc.EngineConfig(newFilterType) + "/" + code + " " + engType;
 					}
 					break;
 				default:
 					filters.Add(new SqlFilter { Type = newFilterType, Value = newFilterValue });
 					if (string.IsNullOrEmpty(filterString))
 					{
-						filterString = sc.EngineConfig(newFilterType) + "/" + newFilterValue;
+						//filterString = sc.EngineConfig(newFilterType) + "/" + newFilterValue;
 					}
 					else
 					{
-						filterString += "<br>" + sc.EngineConfig(newFilterType) + "/" + newFilterValue;
+						//filterString += "<br>" + sc.EngineConfig(newFilterType) + "/" + newFilterValue;
 					}
 					break;
 			}

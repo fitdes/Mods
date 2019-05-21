@@ -1,11 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-
-namespace MODS.Tools
+﻿namespace MODS.Utils.FuelDataUtils
 {
-    public class GlobalNames
+	public class FuelGlobalNames
     {
         //http session objects
         public static readonly string httpSessObj_FuelCert = "FuelData_NewCert";

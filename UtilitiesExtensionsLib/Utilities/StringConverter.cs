@@ -1,4 +1,4 @@
-﻿namespace MODS.Tools
+﻿namespace UtilitiesExtensionsLib.Utilities
 {
 	public class StringConverter
 	{

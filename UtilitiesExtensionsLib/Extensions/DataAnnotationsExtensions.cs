@@ -6,7 +6,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 
-namespace MODS.Tools
+namespace UtilitiesExtensionsLib.Extensions
 {
 	[AttributeUsage(AttributeTargets.Field | AttributeTargets.Property, AllowMultiple = false, Inherited = true)]
 	public class FileExtensionsAttribute : ValidationAttribute

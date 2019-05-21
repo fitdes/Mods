@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace MODS.Tools
+namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {

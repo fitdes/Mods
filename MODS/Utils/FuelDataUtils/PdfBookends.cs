@@ -3,22 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace MODS.Tools
+namespace MODS.Utils.FuelDataUtils
 {
     public class PdfBookends
     {
         public static List<PdfDataTags.BookEnd> GenerateBookends(string fuel)
         {
             List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>();
-            if (fuel == GlobalNames.gas_95)
+            if (fuel == FuelGlobalNames.gas_95)
             {
                 bookEnds.AddRange(Gas_95E10());
             }
-            else if (fuel == GlobalNames.gas_98)
+            else if (fuel == FuelGlobalNames.gas_98)
             {
                 bookEnds.AddRange(Gas_98E0());
             }
-            else if (fuel == GlobalNames.diesel)
+            else if (fuel == FuelGlobalNames.diesel)
             {
                 bookEnds.AddRange(Diesel());
             }

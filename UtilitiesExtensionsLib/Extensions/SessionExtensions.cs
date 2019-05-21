@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 
-namespace MODS.Tools
+namespace UtilitiesExtensionsLib.Extensions
 {
 	public static class SessionExtensions
 	{

@@ -4,8 +4,10 @@ using System.Net.Mime;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.FormsTablesLib;
 using MODS.Tools;
-
+using MODS.Utils.FuelDataUtils;
+using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -25,7 +27,7 @@ namespace MODS.Pages.Services.FuelData
 
             //if (Supplier == "Concawe")
             //{
-            PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+            PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
             for (int i = 1; i < fuel_certificate.TableRow.Count; i++)
             {
                 int j = i - 1;
@@ -48,7 +50,7 @@ namespace MODS.Pages.Services.FuelData
             if (ModelState.IsValid)
             {
                 //save data to sql db
-                SubmitSqlData.SaveFuelData();
+                //SubmitSqlData.SaveFuelData();
                 //now call sql function etc here
                 for (int i = 0; i < fuelTableData.Count; i++)
                 {
@@ -118,7 +120,7 @@ namespace MODS.Pages.Services.FuelData
             //https://viethoblog.wordpress.com/2016/08/30/loaddisplay-pdf-from-base64-string-bonus-ie-workaround/
 
             //get byte array out of session storage here
-            PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(GlobalNames.httpSessObj_FuelCert);
+            PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
             byte[] pdfBytes = dataandSourceDoc.SourceFileBytes;
 
             string s = System.Convert.ToBase64String(pdfBytes, 0, pdfBytes.Length);

@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using System.IO;
 
-namespace MODS.Tools
+namespace UtilitiesExtensionsLib.Utilities
 {
 	public static class FileToByteArray
 	{

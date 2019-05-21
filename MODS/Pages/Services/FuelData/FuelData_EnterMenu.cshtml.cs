@@ -10,6 +10,8 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 using System.IO;
 using Microsoft.AspNetCore.Http.Internal;
+using MODS.Utils.FuelDataUtils;
+using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -39,7 +41,7 @@ namespace MODS.Pages.Services.FuelData
                     dataAndSourceDoc = PdfImport.ImportPdf(memStream, ThisFile.FileName, pdfBytes);
                 }
                 
-                HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
+                HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
             }
             else

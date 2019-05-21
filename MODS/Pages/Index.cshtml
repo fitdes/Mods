@@ -1,4 +1,5 @@
 ﻿@page
+@using UtilitiesExtensionsLib.Utilities;
 @model IndexModel
 @{
 	//index is root of site --> used here as login page for all users
@@ -17,7 +18,7 @@
 	//check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
 	if (HttpContext.Session.GetBoolean("loginData_safariSkip") != true)
 	{
-		bool redirectBrowser = BrowserCheck.CheckBrowserType();
+		bool redirectBrowser = BrowserCheck.IEChromeFirefox("loginData_browserType");
 		if (redirectBrowser == true)
 		{
 			<script>window.location.replace("/LoginLogout/BrowserWarning")</script>

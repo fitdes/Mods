@@ -1,7 +1,7 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
 
-namespace MODS.Tools
+namespace UtilitiesExtensionsLib.Utilities
 {
 	//class to randomly generate variable length hash codes to be used in password reset emails and forms
 	public static class HashCreator

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace MODS.Tools
+namespace MODS.Utils.FuelDataUtils
 {
     public class PdfFuelType
     {
@@ -12,13 +12,13 @@ namespace MODS.Tools
             List<string> fuelInfo = new List<string>();
             if (s.Contains("R95") || s.Contains("95RON"))
             {
-                return GlobalNames.gas_95;
+                return FuelGlobalNames.gas_95;
             }
             else
             {
                 if (s.Contains("R98") || s.Contains("98RON") || s.Contains("98 RON"))
                 {
-                    return GlobalNames.gas_98;
+                    return FuelGlobalNames.gas_98;
                 }
                 else
                 {
@@ -36,7 +36,7 @@ namespace MODS.Tools
                     //    {
                     if (s.Contains("Diesel"))
                     {
-                        return GlobalNames.diesel;
+                        return FuelGlobalNames.diesel;
                     }
                     else
                     {

@@ -1,13 +1,13 @@
-﻿using System;
+﻿using MODS.FormsTablesLib;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
-namespace MODS.Tools
+namespace MODS.Utils.FuelDataUtils
 {
-    public class FuelCertStringToList
+	public class FuelCertStringToList
     {
         #region warning messages
         private static readonly string analysisWarning = "-Method mismatch-";

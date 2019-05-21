@@ -1,22 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using PdfSharp;
 using PdfSharp.Pdf;
 using PdfSharp.Pdf.IO;
 using PdfSharp.Pdf.Content;
 using PdfSharp.Pdf.Content.Objects;
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.AspNetCore.Http;
-using MODS.Pages.Services.FuelData;
 using System.IO;
-using System.Text;
+using MODS.FormsTablesLib;
 
-namespace MODS.Tools
+namespace MODS.Utils.FuelDataUtils
 {
- 
-    public static class PdfImport
+
+	public static class PdfImport
     {
         public static PdfDataTags.DataAndSourceDoc ImportPdf(MemoryStream ThisFile, string FileName, byte[] pdfBytes)
         {

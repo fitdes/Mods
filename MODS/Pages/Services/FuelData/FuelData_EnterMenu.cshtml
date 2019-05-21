@@ -1,6 +1,6 @@
 ﻿@page
 @model MODS.Pages.Services.FuelData.FuelData_EnterMenuModel
-@using MODS.Tools;
+@using MODS.Utils.FuelDataUtils;
 @{
 
     //// "\\ukmptnhc0101\Non Project Data\Fuel Sample Data"
@@ -15,9 +15,9 @@
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
     //global strings
-    string aspForButtonProfile = GlobalNames.aspModel_FuelPdfSupplier; // "Pdf_Data.Supplier";
-    string text_RequiredFieldNotice = GlobalNames.text_RequiredFieldNotice;
-    string text_ChosenFile = GlobalNames.text_ChosenFile;
+    string aspForButtonProfile = FuelGlobalNames.aspModel_FuelPdfSupplier; // "Pdf_Data.Supplier";
+    string text_RequiredFieldNotice = FuelGlobalNames.text_RequiredFieldNotice;
+    string text_ChosenFile = FuelGlobalNames.text_ChosenFile;
 }
 
 <!DOCTYPE html>
