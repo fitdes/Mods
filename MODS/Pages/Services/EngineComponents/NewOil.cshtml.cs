@@ -2,11 +2,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
-using MODS.Tools;
+using UtilitiesExtensionsLib.Extensions;
+using UtilitiesExtensionsLib.Utilities;
 
 namespace MODS.Pages.Services.EngineComponents
 {
-    public class NewOilModel : PageModel
+	public class NewOilModel : PageModel
     {
 		[BindProperty]
 		public OilType uOilType { get; set; }

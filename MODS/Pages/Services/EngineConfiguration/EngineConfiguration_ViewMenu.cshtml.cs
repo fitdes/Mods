@@ -1,9 +1,11 @@
 ﻿using System.Collections.Generic;
-using System.Data.SqlClient;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
+using MODS.Utils.FormTableUtils;
+using MODS.Utils.SessionUtils;
+using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -15,9 +17,9 @@ namespace MODS.Pages.Services.EngineConfiguration
         public FilterInput Filter_Inputs { get; set; }
 
         //generate table displaying all available submitted forms
-        public string ViewmenuGenerateTable(List<SqlFilter> filters, List<SqlSort> sorts)
+        public void ViewmenuGenerateTable(List<SqlFilter> filters, List<SqlSort> sorts)
         {
-            //list columns
+            /*//list columns
             List<SqlColumn> columns = new List<SqlColumn>
             {
                 new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
@@ -64,7 +66,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				List<TableRow> rows = sql.ExecuteTable(engineConfigViewMenuCon, query, columns, filters);
 				string engineconfig_tablehtml = HtmlBuilder.BuildTable(rows);
                 return engineconfig_tablehtml;
-            }
+            }*/
         }
         public IActionResult OnPostFilter()
         {

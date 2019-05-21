@@ -1,9 +1,11 @@
-﻿using System.Data.SqlClient;
-using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Tools;
 using System.Collections.Generic;
+using MODS.Utils.FormTableUtils;
+using UtilitiesExtensionsLib.Extensions;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -31,7 +33,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         //create table displaying previously saved forms ready to be updated
         public string EntermenuGenerateTable(string tableType, List<SqlFilter> filters)
         {
-			List<SqlColumn> columns = new List<SqlColumn> 
+			/*List<SqlColumn> columns = new List<SqlColumn> 
             {
                 new SqlColumn { Name = "engId", Alias = "Link" },
                 new SqlColumn { Name = "engNumb", Alias = "Engine Number" },
@@ -79,8 +81,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 				}
 				string engineconfig_tablehtml = HtmlBuilder.BuildTable(tableRows);
 
-                return engineconfig_tablehtml;
-            }
+                return engineconfig_tablehtml;*/
+			return "";
         }
         public IActionResult OnPostUpdateFilter()
         {
