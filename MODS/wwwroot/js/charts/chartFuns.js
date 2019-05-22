@@ -1,43 +1,29 @@
 ﻿function onLoad() {
-    DatePickers();
+    // datePickers
+    dateBetweenPicker("#from_a", "#to_a");
+    dateBetweenPicker("#from_b", "#to_b");
+    dateBetweenPicker("#from_c", "#to_c");
+    // listeners
+    chartListeners();
 };
 
-function DatePickers() {
-    var dateFormat = "dd/mm/yy",
-        from = $("#from-a, #from-b, #from-c")
-            .datepicker({
-                dateFormat: dateFormat,
-                defaultDate: "",
-                changeMonth: true,
-                changeYear: true,
-                numberOfMonths: 1,
-                minDate: new Date('2018-12-01'),
-                maxDate: 0
-            })
-            .on("change", function () {
-                to.datepicker("option", "minDate", getDate(this));
-            }),
-        to = $("#to-a, #to-b, #to-c")
-            .datepicker({
-                dateFormat: dateFormat,
-                defaultDate: "",
-                changeMonth: true,
-                changeYear: true,
-                numberOfMonths: 1,
-                maxDate: 0
-            })
-            .on("change", function () {
-                from.datepicker("option", "maxDate", getDate(this));
-            });
-
-    function getDate(element) {
-        var date;
-        try {
-            date = $.datepicker.parseDate(dateFormat, element.value);
-        } catch (error) {
-            date = null;
+function plotData_a() {
+// plot data
+    if ($("#from").val().length > 1 && $("#to").val().length > 1) {
+        if (valiDates($("#from").val()) === true) {
+            if (valiDates($("#to").val()) === true) {
+                AjaxPlotData()
+            }
+            else {
+                alert("Please enter valid end date")
+            }
         }
-        return date;
+        else {
+            alert("Please enter valid start date")
+        }
+    }
+    else {
+        alert("Please fill in date range");
     }
 };
 
@@ -73,10 +59,8 @@ function plotChart(data, colName, plotType) {
         var borderWidth = 2
         var isFilled = true
     };
-
     // Date format
     var timeFormat = 'DD/MM/YYYY HH:mm';
-
     myLineChart = new Chart(ctx, {
         type: plotType,
         data: {

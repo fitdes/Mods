@@ -44,44 +44,44 @@
                 <div class="split">
                     <div id="left">
                         <h4>Chart Series 1</h4>
-                        <div class="plot-config-a">
-                            <div class="channel-select">
+                        <div class="plot_config_a">
+                            <div class="channel_select">
                                 <p>
                                     Cell
-                                    <select class="input" id="chart_cell_dropDown-a">
+                                    <select class="input" id="chart_cell_dropDown_a">
                                         @Html.Raw(Model.CellDropDownHTML())
                                     </select>
                                     Channel
-                                    <select class="input" id="chart_channel_dropDown-a">
+                                    <select class="input" id="chart_channel_dropDown_a">
                                         @Html.Raw(Model.ChannelDropDownHTML())
                                     </select>
                                 </p>
                             </div>
-                            <div class="chart-period">
+                            <div class="chart_period">
                                 @*http://jqueryui.com/datepicker/#dropdown-month-year*@
                                 <p>
-                                    From <input type="text" id="from-a" size="8">
-                                    to <input type="text" id="to-a" size="8">
+                                    From <input type="text" id="from_a" size="8">
+                                    to <input type="text" id="to_a" size="8">
                                 </p>
                             </div>
-                            <div class="chart-type">
+                            <div class="chart_type">
                                 <p>
                                     Line
                                     <label class="switch">
-                                        <input type="checkbox" id="chart_type">
+                                        <input type="checkbox" id="chart_type_a">
                                         <span class="slider round"></span>
                                     </label>
                                     Bar
                                     &nbsp
-                                    <button id="plot_data" type="button">Plot</button>
+                                    <button id="plot_data_a" type="button">Plot</button>
                                 </p>
                             </div>
                         </div>
                     </div>
                     <div id="middle">
                         <h4>Chart Series 2</h4>
-                        <div class="plot-b-config">
-                            <div class="channel-select">
+                        <div class="plot_b_config">
+                            <div class="channel_select">
                                 <p>
                                     Cell
                                     <select class="input" id="chart_cell_dropDown">
@@ -93,31 +93,31 @@
                                     </select>
                                 </p>
                             </div>
-                            <div id="chart-period">
+                            <div id="chart_period">
                                 @*http://jqueryui.com/datepicker/#dropdown-month-year*@
                                 <p>
-                                    From <input type="text" id="from-b" size="8">
-                                    to <input type="text" id="to-b" size="8">
+                                    From <input type="text" id="from_b" size="8">
+                                    to <input type="text" id="to_b" size="8">
                                 </p>
                             </div>
                         </div>
-                        <div class="chart-type">
+                        <div class="chart_type">
                             <p>
                                 Line
                                 <label class="switch">
-                                    <input type="checkbox" id="chart_type">
+                                    <input type="checkbox" id="chart_type_b">
                                     <span class="slider round"></span>
                                 </label>
                                 Bar
                                 &nbsp
-                                <button id="plot_data" type="button">Plot</button>
+                                <button id="plot_data_b" type="button">Plot</button>
                             </p>
                         </div>
                     </div>
                     <div id="right">
                         <h4>Chart Series 3</h4>
-                        <div class="plot-c-config">
-                            <div class="channel-select">
+                        <div class="plot_c_config">
+                            <div class="channel_select">
                                 <p>
                                     Cell:
                                     <select class="input" id="chart_cell_dropDown">
@@ -130,23 +130,23 @@
                                     </select>
                                 </p>
                             </div>
-                            <div id="chart-period">
+                            <div id="chart_period">
                                 @*http://jqueryui.com/datepicker/#dropdown-month-year*@
                                 <p>
-                                    From <input type="text" id="from-c" size="8">
-                                    to <input type="text" id="to-c" size="8">
+                                    From <input type="text" id="from_c" size="8">
+                                    to <input type="text" id="to_c" size="8">
                                 </p>
                             </div>
-                            <div class="chart-type">
+                            <div class="chart_type">
                                 <p>
                                     Line
                                     <label class="switch">
-                                        <input type="checkbox" id="chart_type">
+                                        <input type="checkbox" id="chart_type_c">
                                         <span class="slider round"></span>
                                     </label>
                                     Bar
                                     &nbsp
-                                    <button id="plot_data" type="button">Plot</button>
+                                    <button id="plot_data_c" type="button">Plot</button>
                                 </p>
                             </div>
                         </div>
@@ -155,8 +155,8 @@
                 <button class="chart_addSeries" id="chart_addSeries" type="button">Add data series</button>
             </div>
             <hr />
-            <div class="box-body">
-                <div class="chart-container">
+            <div class="box_body">
+                <div class="chart_container">
                     <canvas id="chart">
                         Your browser does not support this chart.
                     </canvas>
@@ -168,7 +168,6 @@
     <script>
         @* chart demo here: https://codepen.io/chartjs/pen/YVWZbz*@
         onLoad();
-        chartListeners();
     </script>
 
     @section scripts {
