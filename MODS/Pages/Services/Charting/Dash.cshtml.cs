@@ -70,7 +70,7 @@ namespace MODS.Pages.Services.Charting
 
             using (TestEngContext context = new TestEngContext())
             {
-               // chartDatas = ChartLinqQueries.GetLastValues(context, column, locID, _points);
+                // chartDatas = ChartLinqQueries.GetLastValues(context, column, locID, _points);
                 chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
             }
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
@@ -111,16 +111,6 @@ namespace MODS.Pages.Services.Charting
                 list.Add(i.ToString());
             }
             return CommonDD(list);
-        }
-
-        public string PlotPoints()
-        {
-            List<string> cells = new List<string>();
-            for (int i = 1; i < 101; i++)
-            {
-                cells.Add((i * 10).ToString());
-            }
-            return CommonDD(cells);
         }
 
         private string CommonDD(List<string> items)

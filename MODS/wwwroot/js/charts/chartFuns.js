@@ -1,24 +1,31 @@
 ﻿function onLoad() {
-    // populate date pickers
-    //$("#from").datepicker();
-    //$("#to").datepicker();
+    DatePickers();
+};
+
+function DatePickers() {
     var dateFormat = "dd/mm/yy",
         from = $("#from")
             .datepicker({
                 dateFormat: dateFormat,
-                defaultDate: "+1w",
+                defaultDate: "",
                 changeMonth: true,
-                numberOfMonths: 2
+                changeYear: true,
+                numberOfMonths: 1,
+                minDate: new Date('2018-12-01'),
+                maxDate: 0
             })
             .on("change", function () {
                 to.datepicker("option", "minDate", getDate(this));
             }),
-        to = $("#to").datepicker({
-            dateFormat: dateFormat,
-            defaultDate: "+1w",
-            changeMonth: true,
-            numberOfMonths: 2
-        })
+        to = $("#to")
+            .datepicker({
+                dateFormat: dateFormat,
+                defaultDate: "",
+                changeMonth: true,
+                changeYear: true,
+                numberOfMonths: 1,
+                maxDate: 0
+            })
             .on("change", function () {
                 from.datepicker("option", "maxDate", getDate(this));
             });
@@ -32,8 +39,6 @@
         }
         return date;
     }
-    //$("#from").datepicker();
-    //$("#to").datepicker();
 };
 
 function plotChart(data, colName, plotType) {
@@ -62,9 +67,10 @@ function plotChart(data, colName, plotType) {
     if (plotType == "line") {
         var borderWidth = 2
         var isFilled = false
+        var pointRadius = 1
     }
     else {
-        var borderWidth = 1
+        var borderWidth = 2
         var isFilled = true
     };
 
@@ -82,6 +88,7 @@ function plotChart(data, colName, plotType) {
                 borderColor: "#3cba9f",
                 backgroundColor: "#3cba9f",
                 borderWidth: borderWidth,
+                pointRadius: pointRadius,
                 fill: isFilled
             }]
         },

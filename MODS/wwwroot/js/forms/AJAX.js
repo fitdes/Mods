@@ -177,7 +177,7 @@ function redirect(type) {
     });
 }
 
-function PlotData() {
+function AjaxPlotData() {
     var column_dd = $("#chart_channel_dropDown").val();
     var locID_dd = $("#chart_cell_dropDown").val();
     var points_dd = $("#chart_point_select").val();
@@ -187,13 +187,11 @@ function PlotData() {
         var plot_type = "bar";
     } else {
         var plot_type = "line";
-    }
+    } 
     //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
-    //testing
-    //    alert("preAjax");    
     //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
@@ -217,6 +215,11 @@ function PlotData() {
             alert("AJAX Request Failed, Contact Support");
         }
     })
+}
+
+function AjaxAddSeries() {
+    alert("hey");
+
 }
 
 
