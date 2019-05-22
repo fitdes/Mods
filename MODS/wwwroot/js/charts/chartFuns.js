@@ -4,7 +4,7 @@
 
 function DatePickers() {
     var dateFormat = "dd/mm/yy",
-        from = $("#from")
+        from = $("#from-a, #from-b, #from-c")
             .datepicker({
                 dateFormat: dateFormat,
                 defaultDate: "",
@@ -17,7 +17,7 @@ function DatePickers() {
             .on("change", function () {
                 to.datepicker("option", "minDate", getDate(this));
             }),
-        to = $("#to")
+        to = $("#to-a, #to-b, #to-c")
             .datepicker({
                 dateFormat: dateFormat,
                 defaultDate: "",

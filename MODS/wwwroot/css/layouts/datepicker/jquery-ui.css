@@ -134,13 +134,15 @@
 
     .ui-datepicker .ui-datepicker-prev {
         left: 3px;
-        background-image: url('images/left_arrow.png');
+        /*background-image: url('images/left_arrow.png');*/
+        background-image: url(../../../images/logos-icons_png/left_arrow.png);
         background-repeat: no-repeat;
     }
 
     .ui-datepicker .ui-datepicker-next {
         right: 3px;
-        background-image: url('images/right_arrow.png');
+        background-image: url(../../../images/logos-icons_png/right_arrow.png);
+            /*background-image: url('images/right_arrow.png');*/
         background-repeat: no-repeat;
     }
 

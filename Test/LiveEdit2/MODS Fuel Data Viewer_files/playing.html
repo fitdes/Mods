@@ -1,0 +1,174 @@
+@page
+@model MODS.Pages.Services.Charting.DashModel
+@using System.Data;
+@using System.Web;
+@using MODS.Tools;
+@using Microsoft.AspNetCore.Http;
+@{
+ViewData["Title"] = "Chart Demo";
+ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+HttpContext.Session.SetString("page", "/Services/Charting/Dash");
+
+int[] accessLevels = { 1, 2, 3, 4, 5 };
+HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
+//retrieve data
+}
+
+<head>
+    <!-- general JS -->
+    <script src="~/js/forms/AJAX.js"></script>
+    <!-- charting scripts -->
+    <script src="~/js/importedLibs/ChartBundle.js" type="text/javascript"></script>
+    <script src="~/js/importedLibs/moment/moment.js"></script>
+    <script src="~/js/charts/chartListeners.js" type="text/javascript"></script>
+    <script src="~/js/charts/chartFuns.js" type="text/javascript"></script>
+    <script src="~/js/forms/dateentry/DateFuns.js"></script>
+    <!-- jquery datepicker scripts -->
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/lib/jquery/dist/jquery-ui.js"></script>
+    @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
+    <!-- css -->
+    @*
+    <link href="~/css/forms/viewmenu.css" rel="stylesheet" />*@
+    <link href="~/css/forms/charts/charting.css" rel="stylesheet" />
+    <link href="~/css/layouts/datepicker/jquery-ui.css" rel="stylesheet" />
+    <!--<link href="~/css/pages/chart_container.css" rel="stylesheet" />-->
+    <title>Dash</title>
+</head>
+
+<body>
+    <form method="post">
+        <h3>Plot live data</h3>
+        <div class="accordian_text">
+            <div class="split">
+                <div id="left">
+                    <div class="plot-config-a">
+                        <div class="channel-select">
+                            <p>
+                                Cell
+                                <select class="input" id="chart_cell_dropDown-a">
+                                    @Html.Raw(Model.CellDropDownHTML())
+                                </select>
+                                Channel
+                                <select class="input" id="chart_channel_dropDown-a">
+                                    @Html.Raw(Model.ChannelDropDownHTML())
+                                </select>
+                            </p>
+                        </div>
+                        <div class="chart-period">
+                            @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                            <p>
+                                From <input type="text" id="from-a" size="8">
+                                to <input type="text" id="to-a" size="8">
+                            </p>
+                        </div>
+                        <div class="chart-type">
+                            <p>
+                                Line
+                                <label class="switch">
+                                    <input type="checkbox" id="chart_type">
+                                    <span class="slider round"></span>
+                                </label>
+                                Bar
+                                &nbsp
+                                <button id="plot_data" type="button">Plot</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div id="middle">
+                    <div class="plot-b-config">
+                        <div class="channel-select">
+                            <p>
+                                Cell
+                                <select class="input" id="chart_cell_dropDown">
+                                    @Html.Raw(Model.CellDropDownHTML())
+                                </select>
+                                Channel
+                                <select class="input" id="chart_channel_dropDown">
+                                    @Html.Raw(Model.ChannelDropDownHTML())
+                                </select>
+                            </p>
+                        </div>
+                        <div id="chart-period">
+                            @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                            <p>
+                                From <input type="text" id="from-b" size="8">
+                                to <input type="text" id="to-b" size="8">
+                            </p>
+                        </div>
+                    </div>
+                    <div class="chart-type">
+                        <p>
+                            Line
+                            <label class="switch">
+                                <input type="checkbox" id="chart_type">
+                                <span class="slider round"></span>
+                            </label>
+                            Bar
+                            &nbsp
+                            <button id="plot_data" type="button">Plot</button>
+                        </p>
+                    </div>
+                </div>
+                <div id="right">
+                    <div class="plot-c-config">
+                        Cell:
+                        <select class="input" id="chart_cell_dropDown">
+                            @Html.Raw(Model.CellDropDownHTML())
+                        </select>
+
+                        Channel:
+                        <select class="input" id="chart_channel_dropDown">
+                            @Html.Raw(Model.ChannelDropDownHTML())
+                        </select>
+
+                        <div id="chart-period">
+                            @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                            <p>
+                                From <input type="text" id="from-c" size="8">
+                                to <input type="text" id="to-c" size="8">
+                            </p>
+                        </div>
+                        <div class="chart-type">
+                            <p>
+                                Line
+                                <label class="switch">
+                                    <input type="checkbox" id="chart_type">
+                                    <span class="slider round"></span>
+                                </label>
+                                Bar
+                                &nbsp
+                                <button id="plot_data" type="button">Plot</button>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <button class="chart_addSeries" id="chart_addSeries" type="button">Add data series</button>
+        </div>
+
+        <hr />
+        <div class="box-body">
+            <div class="chart-container">
+                <canvas id="chart">
+                    Your browser does not support this chart.
+                </canvas>
+            </div>
+        </div>
+        <hr />
+    </form>
+    <script>
+        onLoad();
+        chartListeners();
+    </script>
+
+    @section scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial") @*security feature to tell server data are as expected*@
+    }
+
+</body>
