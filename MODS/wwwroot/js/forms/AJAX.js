@@ -176,3 +176,42 @@ function redirect(type) {
 		}
 	});
 }
+
+function tableFilterSort(method, table) {
+	//programatic
+	var col = null;
+	var value = null;
+	if (method == "filterRow") {
+		col = $("input[name='Filter_Inputs.Type']:checked").val();
+		value = $("#viewmenu_filter_value_select").val();
+	}
+	else if (method == "sort") {
+		col = $("input[name='Sort_Inputs.Type']:checked").val();
+		value = $("input[name='Sort_Inputs.Order']:checked").val();
+	}
+	else if (method == "filterColumn") {
+
+	}
+	var pathname = window.location.pathname;
+	var handler = "?handler=BuildTable";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			method: method,
+			col: col,
+			value: value
+		},
+		success: function (data) {
+			//programatic
+			$("#viewmenu_table").html(data);
+			//consider updating to close sort/filter boxes to make changes more obvious...
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+}

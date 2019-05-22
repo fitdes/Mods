@@ -35,7 +35,7 @@ namespace MODS.Pages.Services.FuelData
                 //set name attribute as name (as string) of object to bind to
                 fuel_certificate.TableRow[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
             }
-            html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
+            //html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
                                                                          //}
             return html;
         }

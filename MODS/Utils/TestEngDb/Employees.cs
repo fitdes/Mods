@@ -8,6 +8,7 @@ namespace MODS.Utils.TestEngDb
         public Employees()
         {
             EmployeePasswordResets = new HashSet<EmployeePasswordResets>();
+            Eng = new HashSet<Eng>();
         }
 
         public int EmployeeId { get; set; }
@@ -23,5 +24,6 @@ namespace MODS.Utils.TestEngDb
 
         public virtual Project Project { get; set; }
         public virtual ICollection<EmployeePasswordResets> EmployeePasswordResets { get; set; }
+        public virtual ICollection<Eng> Eng { get; set; }
     }
 }

@@ -29,7 +29,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 			string employeeUserName = http.HttpContext.Session.GetString("loginData_userName");
 			newEng.EmployeeId = context.Employees.Where(x => x.UserName == employeeUserName).Select(x => x.EmployeeId).Single();
 			//now compare and return result
-			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "EngUpdated", "Oil",
+			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "Employee", "EngUpdated", "Oil",
 				"Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };
 			return (TypeComparison.Compare(oldEng, newEng, ignoreList), newEng);
 		}

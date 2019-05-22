@@ -56,7 +56,7 @@ namespace MODS.FormsTablesLib
         #endregion
 
         //build html table
-        public static string BuildTable(List<TableRow> rows, int inputWidth = 10)   //call inside table tags --> id etc already applied
+        public static string BuildTable(List<List<string>> rows, int inputWidth = 10)   //call inside table tags --> id etc already applied
         {
             string tableHTML = null;
 
@@ -78,19 +78,19 @@ namespace MODS.FormsTablesLib
 
             return tableHTML;
         }
-        private static string BuildRow(TableRow row, string columnType, int inputWidth)
+        private static string BuildRow(List<string> row, string columnType, int inputWidth)
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
             rowHTML += _rowOpen;
-            foreach (TableColumn c in row.Columns)
+            foreach (string s in row)
             {
-                rowHTML += BuildColumn(c, columnType, inputWidth);
+                rowHTML += BuildColumn(s, columnType, inputWidth);
             }
             rowHTML += _rowClose;
             return rowHTML;
         }
-        private static string BuildColumn(TableColumn column, string columnType, int inputWidth)
+        private static string BuildColumn(string value, string columnType, int inputWidth)
         {
             string columnHTML = null;
             string startTag = null;
@@ -106,7 +106,8 @@ namespace MODS.FormsTablesLib
                 endTag = _bodyColClose;
             }
             columnHTML += startTag;
-            if (column.Link_Href != null)
+			columnHTML += value;
+            /*if (column.Link_Href != null)
             {
                 columnHTML += _linkOpen +
                     _classParam + _idParam +
@@ -130,10 +131,10 @@ namespace MODS.FormsTablesLib
             else                        //normal table value
             {
                 columnHTML += column.Value; //value should be converted as required beforehand
-            }
+            }*/
             columnHTML += endTag;
 
-            //add optional class and id as required --> applies to all cell types apart from normal value cell
+            /*//add optional class and id as required --> applies to all cell types apart from normal value cell
             string classParam = "";
             string idParam = "";
             if (column.Class != null)
@@ -144,7 +145,7 @@ namespace MODS.FormsTablesLib
             {
                 idParam = _id + column.Id + _close;
             }
-            columnHTML = string.Format(columnHTML, classParam, idParam);
+            columnHTML = string.Format(columnHTML, classParam, idParam);*/
 
             //return string
             return columnHTML;
