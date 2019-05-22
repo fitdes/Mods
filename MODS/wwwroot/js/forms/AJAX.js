@@ -177,13 +177,12 @@ function redirect(type) {
     });
 }
 
-function AjaxPlotData() {
-    var column_dd = $("#chart_channel_dropDown").val();
-    var locID_dd = $("#chart_cell_dropDown").val();
-    var points_dd = $("#chart_point_select").val();
-    var date_from = $("#from").val();
-    var date_to = $("#to").val();
-    if (document.getElementById("chart_type").checked) {
+function ajaxPlotLiveData(start, end, channel, location, style) {
+    var date_from = $(start).val();
+    var date_to = $(end).val();
+    var column_dd = $(channel).val();
+    var locID_dd = $(location).val();
+    if (document.getElementById(style).checked) {
         var plot_type = "bar";
     } else {
         var plot_type = "line";
@@ -200,7 +199,6 @@ function AjaxPlotData() {
         data: {
             column: column_dd,
             locID: locID_dd,
-            points: points_dd,
             plotType: plot_type,
             from: date_from,
             to: date_to

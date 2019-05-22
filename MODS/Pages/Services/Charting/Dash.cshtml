@@ -34,7 +34,7 @@
     <link href="~/css/forms/charts/charting.css" rel="stylesheet" />
     <link href="~/css/layouts/datepicker/jquery-ui.css" rel="stylesheet" />
     <!--<link href="~/css/pages/chart_container.css" rel="stylesheet" />-->
-    <title>Dash</title>
+    <title>Dashboard</title>
 </head>
 <body>
     <form method="post">
@@ -44,15 +44,15 @@
                 <div class="split">
                     <div id="left">
                         <h4>Chart Series 1</h4>
-                        <div class="plot_config_a">
+                        <div class="plot_config">
                             <div class="channel_select">
                                 <p>
-                                    Cell
-                                    <select class="input" id="chart_cell_dropDown_a">
+                                    <label for="cell_dropDown_1">Cell</label>
+                                    <select class="input" id="cell_dropDown_1">
                                         @Html.Raw(Model.CellDropDownHTML())
                                     </select>
-                                    Channel
-                                    <select class="input" id="chart_channel_dropDown_a">
+                                    <label for="channel_dropDown_1">Channel</label>
+                                    <select class="input" id="channel_dropDown_1">
                                         @Html.Raw(Model.ChannelDropDownHTML())
                                     </select>
                                 </p>
@@ -60,106 +60,109 @@
                             <div class="chart_period">
                                 @*http://jqueryui.com/datepicker/#dropdown-month-year*@
                                 <p>
-                                    From <input type="text" id="from_a" size="8">
-                                    to <input type="text" id="to_a" size="8">
+                                    <label for="from_1">From</label>
+                                    <input type="text" id="from_1" size="8">
+                                    <label for="to_1">to</label>
+                                    <input type="text" id="to_1" size="8">
                                 </p>
                             </div>
                             <div class="chart_type">
                                 <p>
-                                    Line
+                                    <label for="chart_type_1">Line</label>
                                     <label class="switch">
-                                        <input type="checkbox" id="chart_type_a">
+                                        <input type="checkbox" id="chart_type_1">
                                         <span class="slider round"></span>
                                     </label>
-                                    Bar
+                                    <label for="chart_type_1">Bar</label>
                                     &nbsp
-                                    <button id="plot_data_a" type="button">Plot</button>
+                                    <button id="plot_data_1" type="button">Plot</button>
                                 </p>
                             </div>
                         </div>
                     </div>
                     <div id="middle">
                         <h4>Chart Series 2</h4>
-                        <div class="plot_b_config">
+                        <div class="plot_config">
                             <div class="channel_select">
                                 <p>
-                                    Cell
-                                    <select class="input" id="chart_cell_dropDown">
+                                    <label for="cell_dropDown_2">Cell</label>
+                                    <select class="input" id="cell_dropDown_2">
                                         @Html.Raw(Model.CellDropDownHTML())
                                     </select>
-                                    Channel
-                                    <select class="input" id="chart_channel_dropDown">
+                                    <label for="channel_dropDown_2">Channel</label>
+                                    <select class="input" id="channel_dropDown_2">
                                         @Html.Raw(Model.ChannelDropDownHTML())
                                     </select>
                                 </p>
                             </div>
-                            <div id="chart_period">
-                                @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                            <div class="chart_period">
                                 <p>
-                                    From <input type="text" id="from_b" size="8">
-                                    to <input type="text" id="to_b" size="8">
-                                </p>
-                            </div>
-                        </div>
-                        <div class="chart_type">
-                            <p>
-                                Line
-                                <label class="switch">
-                                    <input type="checkbox" id="chart_type_b">
-                                    <span class="slider round"></span>
-                                </label>
-                                Bar
-                                &nbsp
-                                <button id="plot_data_b" type="button">Plot</button>
-                            </p>
-                        </div>
-                    </div>
-                    <div id="right">
-                        <h4>Chart Series 3</h4>
-                        <div class="plot_c_config">
-                            <div class="channel_select">
-                                <p>
-                                    Cell:
-                                    <select class="input" id="chart_cell_dropDown">
-                                        @Html.Raw(Model.CellDropDownHTML())
-                                    </select>
-
-                                    Channel:
-                                    <select class="input" id="chart_channel_dropDown">
-                                        @Html.Raw(Model.ChannelDropDownHTML())
-                                    </select>
-                                </p>
-                            </div>
-                            <div id="chart_period">
-                                @*http://jqueryui.com/datepicker/#dropdown-month-year*@
-                                <p>
-                                    From <input type="text" id="from_c" size="8">
-                                    to <input type="text" id="to_c" size="8">
+                                    <label for="from_2">From</label>
+                                    <input type="text" id="from_2" size="8">
+                                    <label for="to_2">to</label>
+                                    <input type="text" id="to_2" size="8">
                                 </p>
                             </div>
                             <div class="chart_type">
                                 <p>
-                                    Line
+                                    <label for="chart_type_2">Line</label>
                                     <label class="switch">
-                                        <input type="checkbox" id="chart_type_c">
+                                        <input type="checkbox" id="chart_type_2">
                                         <span class="slider round"></span>
                                     </label>
-                                    Bar
+                                    <label for="chart_type_2">Bar</label>
                                     &nbsp
-                                    <button id="plot_data_c" type="button">Plot</button>
+                                    <button id="plot_data_2" type="button">Plot</button>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="right">
+                        <h4>Chart Series 3</h4>
+                        <div class="plot_config">
+                            <div class="channel_select">
+                                <p>
+                                    <label for="cell_dropDown_3">Cell</label>
+                                    <select class="input" id="cell_dropDown_3">
+                                        @Html.Raw(Model.CellDropDownHTML())
+                                    </select>
+                                    <label for="channel_dropDown_3">Channel</label>
+                                    <select class="input" id="channel_dropDown_3">
+                                        @Html.Raw(Model.ChannelDropDownHTML())
+                                    </select>
+                                </p>
+                            </div>
+                            <div class="chart_period">
+                                <p>
+                                    <label for="from_3">From</label>
+                                    <input type="text" id="from_3" size="8">
+                                    <label for="to_3">to</label>
+                                    <input type="text" id="to_3" size="8">
+                                </p>
+                            </div>
+                            <div class="chart_type">
+                                <p>
+                                    <label for="chart_type_3">Line</label>
+                                    <label class="switch">
+                                        <input type="checkbox" id="chart_type_3">
+                                        <span class="slider round"></span>
+                                    </label>
+                                    <label for="chart_type_3">Bar</label>
+                                    &nbsp
+                                    <button id="plot_data_3" type="button">Plot</button>
                                 </p>
                             </div>
                         </div>
                     </div>
                 </div>
                 <button class="chart_addSeries" id="chart_addSeries" type="button">Add data series</button>
-            </div>
-            <hr />
-            <div class="box_body">
-                <div class="chart_container">
-                    <canvas id="chart">
-                        Your browser does not support this chart.
-                    </canvas>
+                <hr />
+                <div class="box_body">
+                    <div class="chart_container">
+                        <canvas id="chart">
+                            Your browser does not support this chart.
+                        </canvas>
+                    </div>
                 </div>
             </div>
             <hr />

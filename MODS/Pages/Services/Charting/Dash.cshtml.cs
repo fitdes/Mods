@@ -61,10 +61,9 @@ namespace MODS.Pages.Services.Charting
 
         }
 
-        public IActionResult OnPostBindChartData(string column, string locID, string points, string from, string to)
+        public IActionResult OnPostBindChartData(string column, string locID, string from, string to)
         {
             column = column.Replace("_", string.Empty);
-            int _points = Convert.ToInt16(points);
 
             List<ChartData> chartDatas = new List<ChartData>();
 
@@ -131,6 +130,7 @@ namespace MODS.Pages.Services.Charting
             public string DateTime { get; set; }
             public string Value { get; set; }
             public string Label { get; set; }
+            public string Location { get; set; }
         }
     }
 }

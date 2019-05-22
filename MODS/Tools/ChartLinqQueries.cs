@@ -30,18 +30,23 @@ namespace MODS.Tools
             DateTime _from = Convert.ToDateTime(from);
             DateTime _to = Convert.ToDateTime(to).AddDays(1);
             List<ChartData> chartDatas = context.LiveData
-                .Where(d => d.LocationTypeId == Convert.ToInt16(locID))
-                .Where(d => d.Time >= _from)
-                .Where(d => d.Time <= _to)
-                .OrderBy(d => d.Time)
                 .Select(d => new ChartData
                 {
                     DateTime = Convert.ToString(d.Time),
                     Value = Convert.ToString(d.GetType().GetProperty(column).GetValue(d, null)),
-                    Label = Convert.ToString(d.LogNo)
+                    Label = Convert.ToString(d.LogNo),
+                    Location = Convert.ToString(d.LocationTypeId)
                 })
 
+
                 .ToList();
+
+            .Where(chartDatas[1].Location = 7)
+                //.Where(d => d.LocationTypeId == Convert.ToInt16(locID))
+                .Where(d => d.Time >= _from)
+                .Where(d => d.Time <= _to)
+                .OrderBy(d => d.Time)
+
 
             return chartDatas;
         }
