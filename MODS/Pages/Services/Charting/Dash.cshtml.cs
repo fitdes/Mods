@@ -127,7 +127,7 @@ namespace MODS.Pages.Services.Charting
 
         public class ChartData
         {
-            public string DateTime { get; set; }
+            public DateTime? DateTime { get; set; }
             public string Value { get; set; }
             public string Label { get; set; }
             public string Location { get; set; }

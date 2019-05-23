@@ -1,7 +1,7 @@
-﻿.chart-container {
+﻿.chart_container {
   position: relative;
   margin: auto;
-  height: 60vh !important;
+  height: 60vh;
   width: 100%; }
 
 hr {

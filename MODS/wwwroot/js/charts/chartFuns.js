@@ -33,6 +33,7 @@ function plotData(series) {
     }
 };
 
+// called from AJAX
 function plotChart(data, colName, plotType) {
     // charting version 2: https://github.com/FVANCOP/ChartNew.js/
     var myArr = jQuery.parseJSON(data);
@@ -67,26 +68,27 @@ function plotChart(data, colName, plotType) {
         var isFilled = true
     };
     var data = {        
-        datasets: [{
-            lineTension: 0.1,
-            label: colName,
-            data: plotData,
-            borderColor: "#3cba9f",
-            backgroundColor: "#3cba9f",
-            borderWidth: borderWidth,
-            pointRadius: pointRadius,
-            fill: isFilled
-        },
-        {
-            lineTension: 0.1,
-            label: colName,
-            data: plotData,
-            borderColor: "#3c40ba",
-            backgroundColor: "#3c40ba",
-            borderWidth: borderWidth,
-            pointRadius: pointRadius,
-            fill: isFilled
-        },
+        datasets: [
+        //    {
+        //    lineTension: 0.1,
+        //    label: colName,
+        //    data: plotData,
+        //    borderColor: "#3cba9f",
+        //    backgroundColor: "#3cba9f",
+        //    borderWidth: borderWidth,
+        //    pointRadius: pointRadius,
+        //    fill: isFilled
+        //},
+        //{
+        //    lineTension: 0.1,
+        //    label: colName,
+        //    data: plotData,
+        //    borderColor: "#3c40ba",
+        //    backgroundColor: "#3c40ba",
+        //    borderWidth: borderWidth,
+        //    pointRadius: pointRadius,
+        //    fill: isFilled
+        //},
         {
             lineTension: 0.1,
             label: colName,
@@ -101,7 +103,8 @@ function plotChart(data, colName, plotType) {
     }
 
     // Date format
-    var timeFormat = 'DD/MM/YYYY HH:mm';
+//    var timeFormat = 'DD/MM/YYYY HH:mm'; 
+    var timeFormat = 'YYYY-MM-DDTHH:mm'; // "2019-05-14T10:07:00"
     myLineChart = new Chart(ctx, {
         labels: labelArray,
         type: plotType,
