@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.DataViewerUtils;
 using MODS.Utils.TestEngDb;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 
 namespace MODS.Pages.Services.DataViewer
@@ -10,9 +11,13 @@ namespace MODS.Pages.Services.DataViewer
 	{
 		public JsonResult OnPostBuildTable(string method, string col, string value)
 		{
-			return new JsonResult(BuildTableWrapper(method, col, value));
+			string html = null;
+			string display = null;
+			(html, display) = BuildTableWrapper(method, col, value);
+			List<string> returnList = new List<string> { html, display };
+			return new JsonResult(JsonConvert.SerializeObject(returnList));
 		}
-		public string BuildTableWrapper (string method, string col, string value)
+		public (string, string) BuildTableWrapper (string method, string col, string value)
 		{
 			//null values (initial load)
 			if (method == null)
@@ -22,6 +27,7 @@ namespace MODS.Pages.Services.DataViewer
 			//get type from url
 			string type = RouteData.Values["text"].ToString();
 			string html = null;
+			string display = null;
 			//call build table method
 			List<string> columns = new List<string>();
 			List<string> values = new List<string>();
@@ -36,12 +42,12 @@ namespace MODS.Pages.Services.DataViewer
 					headers = TableLists.engHeaders;
 					defaultSortCol = TableLists.engDefaultSortCol;
 					defaultSortValue = TableLists.engDefaultSortValue;
-					html = BuildTableLINQ.BuildVariableTable<Eng>(type, method, col, value, columns, values, headers, defaultSortCol, defaultSortValue);
+					(html, display) = BuildTableLINQ.BuildVariableTable<Eng>(type, method, col, value, columns, values, headers, defaultSortCol, defaultSortValue);
 					break;
 				default:
 					break;
 			}
-			return html;
+			return (html, display);
 		}
 	}
 }

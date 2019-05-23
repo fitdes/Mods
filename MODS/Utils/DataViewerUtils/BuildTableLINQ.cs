@@ -9,8 +9,8 @@ namespace MODS.Utils.DataViewerUtils
 {
 	public static class BuildTableLINQ
 	{
-		public static string BuildVariableTable<T>(string type, string method, string col, string value, List<string> columns, List<string> values,
-			List<string> headers, string defaultSortCol, string defaultSortValue) where T : class
+		public static (string, string) BuildVariableTable<T>(string type, string method, string col, string value, List<string> columns, 
+			List<string> values, List<string> headers, string defaultSortCol, string defaultSortValue) where T : class
 		{
 			//filter string
 			string rowFilterString = SortFilterStrings.BuildFilterRowString(type, method, col, value);
@@ -19,6 +19,8 @@ namespace MODS.Utils.DataViewerUtils
 			(columnFilterString, headers) = SortFilterStrings.BuildFilterColumnString(headers, columns, values);
 			//sort rows
 			string sortString = SortFilterStrings.BuildSortString(type, method, col, value, defaultSortCol, defaultSortValue);
+			//display string
+			string displayString = SortFilterStrings.BuildDisplayString(type, method, col, value);
 			//dynamically create linq query
 			using (TestEngContext context = new TestEngContext())
 			{
@@ -31,7 +33,7 @@ namespace MODS.Utils.DataViewerUtils
 				List<List<string>> rows = DynamicListToStringList.Convert(rowsDynamic, columns);
 				rows.Insert(0, headers);
 				//convert to html string and return
-				return HtmlBuilder.BuildTable(rows);
+				return (HtmlBuilder.BuildTable(rows), displayString);
 			}
 		}
 	}

@@ -207,8 +207,26 @@ function tableFilterSort(method, table) {
 		},
 		success: function (data) {
 			//programatic
-			$("#viewmenu_table").html(data);
-			//consider updating to close sort/filter boxes to make changes more obvious...
+			var dataArr = $.parseJSON(data);
+			//var dataArr = jQuery.ParseJSON(data);
+			$("#viewmenu_table").html(dataArr[0]);
+			if (method == "filterRow" || method == "resetFilterRow") {
+				$("#filterRowString").html(dataArr[1]);
+				if (method == "resetFilterRow") {
+					$("input[name='Filter_Inputs.Type']").val(["default"]);
+					filterInputHideAll('viewmenu_filter_value_container');
+				}
+			}
+			else if (method == "sort" || method == "resetSort") {
+				$("#sortString").html(dataArr[1]);
+				if (method == "resetSort") {
+					$("input[name='Sort_Inputs.Type']").val(["default"]);
+				}
+			}
+			else if (method == "filterColumn" || method == "resetFilterColumn") {
+				$("#filterColumnString").html(dataArr[1]);
+				//checked
+			}
 		},
 		error: function () {
 			alert("AJAX Request Failed");

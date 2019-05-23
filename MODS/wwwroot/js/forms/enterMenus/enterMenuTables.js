@@ -12,17 +12,12 @@ function filterInputDropDown(column, tabletype) {
 	
 	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
 	switch (tabletype) {
-		case "Viewmenu":
-			var container = document.getElementById('viewmenu_filter_value_container');
-			var dropdown = document.getElementById('viewmenu_filter_value_select');
-			var table = document.getElementById('viewmenu_table');
-			break;
-		case "Entermenu Update":
+		case "Update":
 			var container = document.getElementById('entermenu_updatefilter_value_container');
 			var dropdown = document.getElementById('entermenu_updatefilter_value_select');
 			var table = document.getElementById('entermenu_updatetable');
 			break;
-		case "Entermenu Edit":
+		case "Edit":
 			var container = document.getElementById('entermenu_editfilter_value_container');
 			var dropdown = document.getElementById('entermenu_editfilter_value_select');
 			var table = document.getElementById('entermenu_edittable');

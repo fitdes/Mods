@@ -12,8 +12,7 @@
 
 	//call login function in pagemodel file associated with this page (press F7) to display user info on page
 	(string userName, string name, string email, int accessLevel, string accessLevelString) = Model.Login();
-	StringConverter sc = new StringConverter();
-	accessLevelString = sc.AccessLevel(accessLevelString);
+	accessLevelString = StringConverter.AccessLevel(accessLevelString);
 
 	//check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
 	if (HttpContext.Session.GetBoolean("loginData_safariSkip") != true)
