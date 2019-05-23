@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Tools;
+﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace MODS.Pages.Menus
 {

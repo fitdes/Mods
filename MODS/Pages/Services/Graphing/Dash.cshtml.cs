@@ -1,20 +1,14 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
-using MODS.Tools;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Dynamic;
-using System.Threading.Tasks;
-using System.Reflection;
-using System.Linq.Expressions;
 using MODS.FormsTablesLib;
 
 namespace MODS.Pages.Services.Graphing
 {
-    public class DashModel : PageModel
+	public class DashModel : PageModel
     {
         #region Private Properties
 

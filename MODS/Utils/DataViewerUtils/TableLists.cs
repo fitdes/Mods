@@ -16,5 +16,8 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string engDefaultSortCol = "EngUpdated";
 		public static readonly string engDefaultSortValue = "DESC";
 		#endregion
+		#region engUpdate/Edit
+
+		#endregion
 	}
 }

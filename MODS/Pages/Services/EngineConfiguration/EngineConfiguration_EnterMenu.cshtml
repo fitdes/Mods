@@ -1,7 +1,5 @@
 ﻿@page
-@using MODS.Utils.FormTableUtils;
 @using MODS.Utils.SessionUtils;
-@using MODS.Tools;
 @model MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel
 @{
 	//menu for creating new forms and updating previously created (but not submitted) forms
@@ -18,47 +16,7 @@
 	//clear data on back
 	ClearSession.Form("engineConfig");
 
-	//for table filtering --> filter is applied, filter form submitted, page reloads, run this code on reload
-	//instantiate lists of filters filters
-	List<SqlFilter> updatefilters = new List<SqlFilter>();
-	List<SqlFilter> editfilters = new List<SqlFilter>();
-	//get boolean values from session storage --> determine whether a filter (or filter reset) has been applied by user
-	bool updateFilterApplied = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuUpdateFilter_applied"));
-	bool editFilterApplied = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuEditFilter_applied"));
-	//resets only affect table display, not table content --> handled by filters
-	bool updateFilterReset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuUpdateFilter_reset"));
-	bool editFilterReset = Convert.ToBoolean(HttpContext.Session.GetBoolean("engineConfig_enterMenuEditFilter_reset"));
-	//instantitate new table filtering class
-	FilterTable ft = new FilterTable();
-	//now get/set filters
-	if (updateFilterApplied)
-	{
-		updatefilters = ft.EngineConfig(Model.Update_Filter, "enterMenu", "update");
-	}
-	else
-	{
-		//otherwise filter string is just the same as last time
-		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuUpdateFilters") != null)
-		{
-			updatefilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuUpdateFilters");
-		}
-	}
-	if (editFilterApplied)
-	{
-		editfilters = ft.EngineConfig(Model.Edit_Filter, "enterMenu", "edit");
-	}
-	else
-	{
-		if (HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuEditFilters") != null)
-		{
-			editfilters = HttpContext.Session.GetObject<List<SqlFilter>>("engineconfig_enterMenuEditFilters");
-		}
-	}
-	//remove booleans to make sure they don't interfere next time
-	HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilter_applied");
-	HttpContext.Session.Remove("engineConfig_enterMenuEditFilter_applied");
-	HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilter_reset");
-	HttpContext.Session.Remove("engineConfig_enterMenuEditFilter_reset");
+	//table html
 }
 
 <head>
@@ -88,7 +46,7 @@
 		<div class="entermenu_text">Update Existing Engine Configuration:</div>
 		<button class="entermenu_updatebutton" onclick="showUpdate()">Update</button>
 		<!-- hide div by default, show from page load if user has applied a filter/just reset filters -->
-		<div id="entermenu_update" style="@(updateFilterApplied||updateFilterReset ? "display:block" : "display:none")">
+		<div id="entermenu_update">
 			<div class="entermenu_text">Choose Engine to Update:</div>
 			<!-- table filtering (accordion menu) -->
 			<form method="post">
@@ -98,19 +56,17 @@
 						<div class="accordion_datacontainer">
 							<div class="filter_variable_container">
 								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" onclick="filterInput_hideall('entermenu_updatefilter_value_container')" asp-for="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engDesc" />Description</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="projectCode" />Project</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="locationType" />Location</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="lastName" />Author</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Entermenu Update')" asp-for="Update_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
-								<span asp-validation-for="Update_Filter.Type"></span>
+								<label><input class="filter_radio" onclick="filterInput_hideall('entermenu_updatefilter_value_container')" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Update')" name="Update_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Update')" name="Update_Filter.Type" type="radio" value="engDesc" />Description</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Update')" name="Update_Filter.Type" type="radio" value="projectCode" />Project</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Update')" name="Update_Filter.Type" type="radio" value="locationType" />Location</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Update')" name="Update_Filter.Type" type="radio" value="lastName" />Author</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Entermenu Update')" name="Update_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
 							</div>
 							<div id="entermenu_updatefilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
-								<select id="entermenu_updatefilter_value_select" style="display: none" asp-for="Update_Filter.Value"></select>
-								<span asp-validation-for="Update_Filter.Value"></span>
+								<select id="entermenu_updatefilter_value_select" style="display: none" name="Update_Filter.Value"></select>
 							</div>
 							<div class="filter_current_container">
 								<div class="filter_titles">Current Filters:</div>
@@ -132,7 +88,7 @@
 				</div>
 			</form>
 			<div class="entermenu_tablecontainer">
-				<table id="entermenu_updatetable">@Html.Raw(Model.EntermenuGenerateTable("Update", updatefilters))</table>
+				@*<table id="entermenu_updatetable">@Html.Raw()</table>*@
 			</div>
 		</div>
 	</div>
@@ -140,7 +96,7 @@
 	<div class="entermenu_container">
 		<div class="entermenu_text" id="edit">Correct Errors in Existing Engine Configuration:</div>
 		<button class="entermenu_editbutton" onclick="showEdit()">Correct Errors</button>
-		<div id="entermenu_edit" style="@(editFilterApplied||editFilterReset ? "display:block" : "display:none")">
+		<div id="entermenu_edit">
 			<div class="entermenu_text">Choose Configuration to Edit:</div>
 			<form method="post">
 				<div class="accordion_single">
@@ -149,19 +105,17 @@
 						<div class="accordion_datacontainer">
 							<div class="filter_variable_container">
 								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" onclick="filterInput_hideall('entermenu_editfilter_value_container')" asp-for="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engDesc" />Description</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="projectCode" />Project</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="locationType" />Location</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="lastName" />Author</label><br />
-								<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Entermenu Edit')" asp-for="Edit_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
-								<span asp-validation-for="Edit_Filter.Type"></span>
+								<label><input class="filter_radio" onclick="filterInput_hideall('entermenu_editfilter_value_container')" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(1, 'Entermenu Edit')" name="Edit_Filter.Type" type="radio" value="engNumb" />Engine Number</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(2, 'Entermenu Edit')" name="Edit_Filter.Type" type="radio" value="engDesc" />Description</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(3, 'Entermenu Edit')" name="Edit_Filter.Type" type="radio" value="projectCode" />Project</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(4, 'Entermenu Edit')" name="Edit_Filter.Type" type="radio" value="locationType" />Location</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(5, 'Entermenu Edit')" name="Edit_Filter.Type" type="radio" value="lastName" />Author</label><br />
+								<label><input class="filter_radio" onclick="filterInput_dropdown(6, 'Entermenu Edit')" name="Edit_Filter.Type" type="radio" value="engUpdated" />Date Updated</label><br />
 							</div>
 							<div id="entermenu_editfilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
-								<select id="entermenu_editfilter_value_select" style="display: none" asp-for="Edit_Filter.Value"></select>
-								<span asp-validation-for="Edit_Filter.Value"></span>
+								<select id="entermenu_editfilter_value_select" style="display: none" name="Edit_Filter.Value"></select>
 							</div>
 							<div class="filter_current_container">
 								<div class="filter_titles">Current Filters:</div>
@@ -183,7 +137,7 @@
 				</div>
 			</form>
 			<div class="entermenu_tablecontainer">
-				<table id="entermenu_edittable">@Html.Raw(Model.EntermenuGenerateTable("Edit", editfilters))</table>
+				@*<table id="entermenu_edittable">@Html.Raw()</table>*@
 			</div>
 			<div class="entermenu_text">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>

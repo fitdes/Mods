@@ -1,18 +1,16 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Net.Mime;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.FormsTablesLib;
-using MODS.Tools;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.FuelData
 {
 
-    public class FuelData_ViewMenuModel : PageModel
+	public class FuelData_ViewMenuModel : PageModel
     {
         [BindProperty] //makes accessible on page and model
         public FuelPdfData Pdf_Data { get; set; }
