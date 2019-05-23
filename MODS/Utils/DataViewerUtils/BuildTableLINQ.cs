@@ -13,11 +13,10 @@ namespace MODS.Utils.DataViewerUtils
 			List<string> headers, string defaultSortCol, string defaultSortValue) where T : class
 		{
 			//filter string
-			string rowFilterString = SortFilterStrings.BuildFilterString(type, method, col, value);
+			string rowFilterString = SortFilterStrings.BuildFilterRowString(type, method, col, value);
 			//filter columns (edit columns and corresponding values and headers)
-			string select = "new(EngNumb, EngDesc, (Project.ProjectCode + \" \" + Project.EngineType) as Project, LocationType.LocationType1 as Location, " +
-						"(Employee.LastName + \", \" + Employee.FirstName) as Author, EngUpdated, EngType.EngType1 as EngType, CylNo, Capacity, Bore, " +
-						"Stroke, CrankOffset, CrankThrow, RodLength, Cr)";
+			string columnFilterString = null;
+			(columnFilterString, headers) = SortFilterStrings.BuildFilterColumnString(headers, columns, values);
 			//sort rows
 			string sortString = SortFilterStrings.BuildSortString(type, method, col, value, defaultSortCol, defaultSortValue);
 			//dynamically create linq query
@@ -26,7 +25,7 @@ namespace MODS.Utils.DataViewerUtils
 				var rowsDynamic = context.Set<T>()
 					.Where(rowFilterString)
 					.OrderBy(sortString)
-					.Select(select)
+					.Select(columnFilterString)
 					.ToDynamicList();
 				//convert to list of strings
 				List<List<string>> rows = DynamicListToStringList.Convert(rowsDynamic, columns);

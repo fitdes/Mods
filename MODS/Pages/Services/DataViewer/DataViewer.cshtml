@@ -66,8 +66,8 @@
 						}
 					</div>
 					<div class="sort_button_container">
-						<button class="sort_enterbutton" type="button" onclick="tableFilterSort('sort', null)">Sort</button>
-						<button class="sort_resetbutton" type="button">Reset</button>
+						<button class="sort_enterbutton" type="button" onclick="tableFilterSort('sort', null); accordionMenu(0)">Sort</button>
+						<button class="sort_resetbutton" type="button" onclick="tableFilterSort('resetSort', null); accordionMenu(0)">Reset</button>
 					</div>
 				</div>
 			</div>
@@ -107,8 +107,8 @@
 						}
 					</div>
 					<div class="filter_button_container">
-						<button class="filter_enterbutton" type="button" onclick="tableFilterSort('filterRow', null)">Filter</button>
-						<button class="filter_resetbutton" type="button">Reset</button>
+						<button class="filter_enterbutton" type="button" onclick="tableFilterSort('filterRow', null); accordionMenu(1)">Filter</button>
+						<button class="filter_resetbutton" type="button" onclick="tableFilterSort('resetFilterRow', null); accordionMenu(1)">Reset</button>
 					</div>
 				</div>
 			</div>

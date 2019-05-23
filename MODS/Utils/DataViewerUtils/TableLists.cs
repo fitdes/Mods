@@ -14,7 +14,7 @@ namespace MODS.Utils.DataViewerUtils
 			"LocationType.LocationType1", "(Employee.LastName + \", \" + Employee.FirstName)", "EngUpdated", "EngType.EngType1", "CylNo", "Capacity",
 			"Bore", "Stroke", "CrankOffset", "CrankThrow", "RodLength", "Cr" };
 		public static readonly string engDefaultSortCol = "EngUpdated";
-		public static readonly string engDefaultSortValue = "Desc";
+		public static readonly string engDefaultSortValue = "DESC";
 		#endregion
 	}
 }

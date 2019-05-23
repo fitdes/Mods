@@ -6,7 +6,7 @@ namespace MODS.Utils.DataViewerUtils
 {
 	public static class SortFilterStrings
 	{
-		public static string BuildFilterString(string type, string method, string col, string value)
+		public static string BuildFilterRowString(string type, string method, string col, string value)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			List<string> rowFilters = new List<string>();
@@ -49,9 +49,14 @@ namespace MODS.Utils.DataViewerUtils
 					http.HttpContext.Session.SetObject("dataViewer_" + type + "_filterValues", rowFilterValues);
 				}
 			}
-			if (defaultFilter || rowFilters == null || rowFilters.Count == 0)
+			if (defaultFilter || rowFilters == null || rowFilters.Count == 0 || method == "resetFilterRow")
 			{
 				rowFilterString = "1 = 1";
+				if (method == "resetFilterRow")
+				{
+					http.HttpContext.Session.Remove("dataViewer_" + type + "_filters");
+					http.HttpContext.Session.Remove("dataViewer_" + type + "_filterValues");
+				}
 			}
 			else
 			{
@@ -63,6 +68,21 @@ namespace MODS.Utils.DataViewerUtils
 				}
 			}
 			return rowFilterString;
+		}
+		public static (string, List<string>) BuildFilterColumnString(List<string> headers, List<string> columns, List<string> values)
+		{
+			string filterColumnString = null;
+			filterColumnString += "new(";
+			for (int i = 0; i < columns.Count; i++)
+			{
+				filterColumnString += values[i];
+				if (columns[i] != values[i]) //ie value is combination of 2 columns or from a joined table
+					filterColumnString += " as " + columns[i];
+				if (i < columns.Count - 1)
+					filterColumnString += ", ";
+			}
+			filterColumnString += ")";
+			return (filterColumnString, headers);
 		}
 		public static string BuildSortString(string type, string method, string col, string value, string defaultCol, string defaultValue)
 		{
@@ -101,10 +121,15 @@ namespace MODS.Utils.DataViewerUtils
 					http.HttpContext.Session.SetString("dataViewer_" + type + "_sortValue", sortValue);
 				}
 			}
-			if (sortCol == null)
+			if (sortCol == null || method == "resetSort")
 			{
 				sortCol = defaultCol;
 				sortValue = defaultValue;
+				if (method == "resetSort")
+				{
+					http.HttpContext.Session.Remove("dataViewer_" + type + "_sortCol");
+					http.HttpContext.Session.Remove("dataViewer_" + type + "_sortValue");
+				}
 			}
 			sortString = sortCol + " " + sortValue;
 			return sortString;
