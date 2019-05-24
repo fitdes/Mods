@@ -27,21 +27,6 @@ namespace MODS.FormsTablesLib
         private static readonly string _rowClose = "</tr>";
         #endregion
 
-        #region input html
-        private static readonly string _inputOpen = "<input ";
-        private static readonly string _inputType = "type=\"";
-        private static readonly string _inputName = "name=\"";
-        private static readonly string _inputValue = "value=\"";
-        private static readonly string _inputSize = "size=\"";
-        private static readonly string _inputClose = " />";
-        #endregion
-
-        #region link html
-        private static readonly string _linkOpen = "<a ";
-        private static readonly string _linkHref = "href =\"";
-        private static readonly string _linkClose = "</a>";
-        #endregion
-
         #region table body strings
         private static readonly string _bodyOpen = "<tbody>";
         private static readonly string _bodyClose = "</tbody>";
@@ -107,47 +92,7 @@ namespace MODS.FormsTablesLib
             }
             columnHTML += startTag;
 			columnHTML += value;
-            /*if (column.Link_Href != null)
-            {
-                columnHTML += _linkOpen +
-                    _classParam + _idParam +
-                    _linkHref + column.Link_Href +
-                    _close + _closeTag +
-                    column.Value +
-                    _linkClose;
-                //<a {0}{1} href="Link_Href">Value</a> --> {0} is optional class, {1} is optional id parameter
-            }
-            else if (column.Input != null)
-            {
-                columnHTML += _inputOpen +
-                    _classParam + _idParam +
-                    _inputType + column.Input.Type + _close +
-                    _inputName + column.Input.Name + _close +
-                    _inputValue + column.Value + _close +
-                    _inputSize + inputWidth + _close +
-                    _inputClose;
-                //<input {0}{1} type="" name="" value="" /> --> name attribute is used for model binding (see class below)
-            }
-            else                        //normal table value
-            {
-                columnHTML += column.Value; //value should be converted as required beforehand
-            }*/
             columnHTML += endTag;
-
-            /*//add optional class and id as required --> applies to all cell types apart from normal value cell
-            string classParam = "";
-            string idParam = "";
-            if (column.Class != null)
-            {
-                classParam = _class + column.Class + _close;
-            }
-            if (column.Id != null)
-            {
-                idParam = _id + column.Id + _close;
-            }
-            columnHTML = string.Format(columnHTML, classParam, idParam);*/
-
-            //return string
             return columnHTML;
         }
 
@@ -171,22 +116,22 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
     }
-    public class TableRow
-    {
-        public List<TableColumn> Columns;
-    }
-    public class TableColumn
-    {
-        public string Value;
-        public string Class = null;
-        public string Id = null;
-        public string Link_Href = null; //if link to page --> <a href="Link_HRef">Value</a>
-                                        //public bool Input = false;		//if text input --> <input value="Value" />
-        public TableColumn_Input Input = null;
-    }
-    public class TableColumn_Input
-    {
-        public string Type;
-        public string Name; //name = model binding variable	--> https://www.learnrazorpages.com/razor-pages/model-binding#binding-complex-collections
-    }
+	public class TableRow
+	{
+		public List<TableColumn> Columns;
+	}
+	public class TableColumn
+	{
+		public string Value;
+		public string Class = null;
+		public string Id = null;
+		public string Link_Href = null; //if link to page --> <a href="Link_HRef">Value</a>
+										//public bool Input = false;		//if text input --> <input value="Value" />
+		public TableColumn_Input Input = null;
+	}
+	public class TableColumn_Input
+	{
+		public string Type;
+		public string Name; //name = model binding variable	--> https://www.learnrazorpages.com/razor-pages/model-binding#binding-complex-collections
+	}
 }

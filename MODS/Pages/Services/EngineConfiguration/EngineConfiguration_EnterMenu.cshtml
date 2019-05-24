@@ -17,14 +17,18 @@
 	ClearSession.Form("engineConfig");
 
 	//table html
+	string htmlUpdate = null;
+	string htmlEdit = null;
+	(htmlUpdate, _) = Model.BuildTableWrapper("update", null, null, null);
+	(htmlEdit, _) = Model.BuildTableWrapper("edit", null, null, null);
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/entermenu.css" />
+	<link rel="stylesheet" href="~/css/forms/entermenus/entermenu.css" />
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
-	<script src="~/js/forms/enterViewMenu/enterMenu.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterViewMenu/enterViewMenuTables.js" type="text/javascript"></script>
+	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
+	<script src="~/js/forms/enterMenus/enterMenuTables.js" type="text/javascript"></script>
 
 	<!-- stylesheets for accordion menus -->
 	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
@@ -46,7 +50,7 @@
 		<div class="entermenu_text">Update Existing Engine Configuration:</div>
 		<button class="entermenu_updatebutton" onclick="showUpdate()">Update</button>
 		<!-- hide div by default, show from page load if user has applied a filter/just reset filters -->
-		<div id="entermenu_update">
+		<div id="entermenu_update" style="display: none">
 			<div class="entermenu_text">Choose Engine to Update:</div>
 			<!-- table filtering (accordion menu) -->
 			<form method="post">
@@ -70,14 +74,7 @@
 							</div>
 							<div class="filter_current_container">
 								<div class="filter_titles">Current Filters:</div>
-								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineConfig_enterMenuUpdateFilterString")))
-								{
-									<span>None</span>
-								}
-								else
-								{
-									<span>@Html.Raw(HttpContext.Session.GetString("engineConfig_enterMenuUpdateFilterString"))</span>
-								}
+								<div id="filterRowUpdateString">Default</div>
 							</div>
 							<div class="filter_button_container">
 								<button class="filter_enterbutton" type="submit" asp-page-handler="UpdateFilter">Filter</button>
@@ -88,7 +85,7 @@
 				</div>
 			</form>
 			<div class="entermenu_tablecontainer">
-				@*<table id="entermenu_updatetable">@Html.Raw()</table>*@
+				<table id="entermenu_updatetable">@Html.Raw(htmlUpdate)</table>
 			</div>
 		</div>
 	</div>
@@ -96,7 +93,7 @@
 	<div class="entermenu_container">
 		<div class="entermenu_text" id="edit">Correct Errors in Existing Engine Configuration:</div>
 		<button class="entermenu_editbutton" onclick="showEdit()">Correct Errors</button>
-		<div id="entermenu_edit">
+		<div id="entermenu_edit" style="display: none">
 			<div class="entermenu_text">Choose Configuration to Edit:</div>
 			<form method="post">
 				<div class="accordion_single">
@@ -119,14 +116,7 @@
 							</div>
 							<div class="filter_current_container">
 								<div class="filter_titles">Current Filters:</div>
-								@if (string.IsNullOrEmpty(HttpContext.Session.GetString("engineConfig_enterMenuEditFilterString")))
-								{
-									<span>None</span>
-								}
-								else
-								{
-									<span>@Html.Raw(HttpContext.Session.GetString("engineConfig_enterMenuEditFilterString"))</span>
-								}
+								<div id="filterRowEditString">Default</div>
 							</div>
 							<div class="filter_button_container">
 								<button class="filter_enterbutton" type="submit" asp-page-handler="EditFilter">Filter</button>
@@ -137,7 +127,7 @@
 				</div>
 			</form>
 			<div class="entermenu_tablecontainer">
-				@*<table id="entermenu_edittable">@Html.Raw()</table>*@
+				<table id="entermenu_edittable">@Html.Raw(htmlEdit)</table>
 			</div>
 			<div class="entermenu_text">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>

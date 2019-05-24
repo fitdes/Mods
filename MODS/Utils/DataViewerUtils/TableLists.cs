@@ -17,7 +17,22 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string engDefaultSortValue = "DESC";
 		#endregion
 		#region engUpdate/Edit
-
+		public static List<string> engUpdateEditHeaders = new List<string> { "Link", "Engine Number", "Description", "Project", "Location", "Author",
+			"Date Updated" };
+		public static List<string> engUpdateEditColumns = new List<string> { "EngId", "EngNumb", "EngDesc", "Project", "Location", "Author", "EngUpdated" };
+		public static List<string> engUpdateEditValues = new List<string> { "EngId", "EngNumb", "EngDesc",
+			"(Project.ProjectCode + \" \" + Project.EngineType)", "LocationType.LocationType1", "(Employee.LastName + \", \" + Employee.FirstName)",
+			"EngUpdated" };
+		public static readonly string engUpdateEditDefaultSortCol = "EngUpdated";
+		public static readonly string engUpdateEditDefaultSortValue = "DESC";
+		public static List<List<string>> engUpdateHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"EngineConfigurationForm/upd/###REPLACE###\">Update<a />" }
+		};
+		public static List<List<string>> engEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"EngineConfigurationForm/edt/###REPLACE###\">Edit<a />" }
+		};
 		#endregion
 	}
 }

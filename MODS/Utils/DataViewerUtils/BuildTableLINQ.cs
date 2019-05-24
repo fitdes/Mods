@@ -1,4 +1,5 @@
-﻿using MODS.FormsTablesLib;
+﻿using FormsTablesLib;
+using MODS.FormsTablesLib;
 using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,8 +10,9 @@ namespace MODS.Utils.DataViewerUtils
 {
 	public static class BuildTableLINQ
 	{
-		public static (string, string) BuildVariableTable<T>(string type, string method, string col, string value, List<string> columns, 
-			List<string> values, List<string> headers, string defaultSortCol, string defaultSortValue) where T : class
+		public static (string, string) BuildTable<T>(string type, string method, string col, string value, List<string> columns, 
+			List<string> values, List<string> headers, string defaultSortCol, string defaultSortValue, List<List<string>> htmlElements = null) 
+			where T : class
 		{
 			//filter string
 			string rowFilterString = SortFilterStrings.BuildFilterRowString(type, method, col, value);
@@ -31,6 +33,8 @@ namespace MODS.Utils.DataViewerUtils
 					.ToDynamicList();
 				//convert to list of strings
 				List<List<string>> rows = DynamicListToStringList.Convert(rowsDynamic, columns);
+				if (htmlElements != null)
+					rows = BuildHTMLTableElements.Build(rows, htmlElements);
 				rows.Insert(0, headers);
 				//convert to html string and return
 				return (HtmlBuilder.BuildTable(rows), displayString);

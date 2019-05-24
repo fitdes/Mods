@@ -28,12 +28,12 @@ namespace MODS.Pages.Services.DataViewer
 			string type = RouteData.Values["text"].ToString();
 			string html = null;
 			string display = null;
-			//call build table method
 			List<string> columns = new List<string>();
 			List<string> values = new List<string>();
 			List<string> headers = new List<string>();
 			string defaultSortCol = null;
 			string defaultSortValue = null;
+			//call build table method
 			switch (type)
 			{
 				case "eng":
@@ -42,7 +42,7 @@ namespace MODS.Pages.Services.DataViewer
 					headers = TableLists.engHeaders;
 					defaultSortCol = TableLists.engDefaultSortCol;
 					defaultSortValue = TableLists.engDefaultSortValue;
-					(html, display) = BuildTableLINQ.BuildVariableTable<Eng>(type, method, col, value, columns, values, headers, defaultSortCol, defaultSortValue);
+					(html, display) = BuildTableLINQ.BuildTable<Eng>(type, method, col, value, columns, values, headers, defaultSortCol, defaultSortValue);
 					break;
 				default:
 					break;
