@@ -1,21 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.Extensions.Caching.Memory;
-using MODS.Tools;
-using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 using System.IO;
-using Microsoft.AspNetCore.Http.Internal;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.FuelData
 {
-    public class FuelData_EnterMenuModel : PageModel
+	public class FuelData_EnterMenuModel : PageModel
     {
         //[BindProperty] //makes accessible on page and model
         //public FuelPdfData Pdf_Data { get; set; }

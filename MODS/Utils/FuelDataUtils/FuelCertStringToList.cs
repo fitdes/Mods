@@ -204,7 +204,6 @@ namespace MODS.Utils.FuelDataUtils
                 }
             };
         }
-
         private static string DataCharactersEnd(string s, PdfDataTags.BookEnd bookEnd, int corrFact = 1)
         {
             //returns end characters of string plus corrFact. Send 0 to remove one from front

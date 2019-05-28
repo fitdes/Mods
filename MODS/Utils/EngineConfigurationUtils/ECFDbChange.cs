@@ -99,7 +99,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 		public static void UpdateEng(int engId, Eng newEng, TestEngContext context)
 		{
 			newEng.EngEdited = DateTime.Now.ToString("yyyy-dd-MM HH:mm:ss");
-			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "EngUpdated", "Oil",
+			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "Employee", "EngUpdated", "Oil",
 				"Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };
 			ContextCompareSet.CompareAndSet(engId, newEng, ignoreList, context);
 		}

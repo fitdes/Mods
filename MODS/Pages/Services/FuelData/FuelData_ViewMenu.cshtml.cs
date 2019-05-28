@@ -1,18 +1,16 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Net.Mime;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.FormsTablesLib;
-using MODS.Tools;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.FuelData
 {
 
-    public class FuelData_ViewMenuModel : PageModel
+	public class FuelData_ViewMenuModel : PageModel
     {
         [BindProperty] //makes accessible on page and model
         public FuelPdfData Pdf_Data { get; set; }
@@ -35,7 +33,7 @@ namespace MODS.Pages.Services.FuelData
                 //set name attribute as name (as string) of object to bind to
                 fuel_certificate.TableRow[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
             }
-            html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
+            //html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
                                                                          //}
             return html;
         }

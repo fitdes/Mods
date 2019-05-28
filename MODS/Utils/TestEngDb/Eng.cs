@@ -36,6 +36,7 @@ namespace MODS.Utils.TestEngDb
         public decimal? PinOffset { get; set; }
         public string EngDesc { get; set; }
 
+        public virtual Employees Employee { get; set; }
         public virtual EngType EngType { get; set; }
         public virtual LocationType LocationType { get; set; }
         public virtual Project Project { get; set; }

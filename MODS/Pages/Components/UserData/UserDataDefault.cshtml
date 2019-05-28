@@ -10,8 +10,7 @@
 	//why isn't it just part of the layout itself? --> layout (partial) pages can't have server-side functions (so can't access session storage to get
 	//user data), but view components can, so use a vc instead
 
-	StringConverter sc = new StringConverter();
-	string accessLevel = sc.AccessLevel(Model.accessLevelString);
+	string accessLevel = StringConverter.AccessLevel(Model.accessLevelString);
 }
 
 @{ 

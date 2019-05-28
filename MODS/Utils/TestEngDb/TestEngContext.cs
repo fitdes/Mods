@@ -4545,7 +4545,6 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.EngDesc)
                     .HasColumnName("engDesc")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.EngEdited)
@@ -4555,7 +4554,6 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.EngNumb)
                     .IsRequired()
                     .HasColumnName("engNumb")
-                    .HasMaxLength(10)
                     .IsUnicode(false);
 
                 entity.Property(e => e.EngTypeId).HasColumnName("engTypeId");
@@ -4580,6 +4578,12 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.Stroke)
                     .HasColumnName("stroke")
                     .HasColumnType("decimal(6, 2)");
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.Eng)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__eng__employeeId__6EE2037B");
 
                 entity.HasOne(d => d.EngType)
                     .WithMany(p => p.Eng)

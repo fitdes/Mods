@@ -1,9 +1,9 @@
 ﻿namespace UtilitiesExtensionsLib.Utilities
 {
-	public class StringConverter
+	public static class StringConverter
 	{
 		//used to display access level in full (ie. not an abbreviation eg. admin --> administrator)
-		public string AccessLevel(string accessLevel)
+		public static string AccessLevel(string accessLevel)
 		{
 			switch (accessLevel)
 			{
@@ -25,50 +25,53 @@
 			}
 			return accessLevel;
 		}
-		public string EngineConfig(string dataType)
+		public static string Col(string dataType)
 		{
 			switch (dataType)
 			{
-				case "engNumb":
+				case "EngNumb":
 					dataType = "Engine Number";
 					break;
-				case "engDesc":
+				case "EngDesc":
 					dataType = "Description";
 					break;
-				case "projectCode":
+				case "Project.ProjectCode Project.EngineType":
 					dataType = "Project";
 					break;
-				case "locationType":
+				case "LocationType.LocationType1":
 					dataType = "Location";
 					break;
-				case "lastName":
+				case "Employee.LastName Employee.FirstName":
 					dataType = "Author";
 					break;
-				case "engUpdated":
+				case "EngUpdated":
 					dataType = "Date Updated";
 					break;
-				case "engType":
+				case "EngType.EngType1":
 					dataType = "Engine Type";
 					break;
-				case "capacity":
+				case "Capacity":
 					dataType = "Capacity (cm\xB3)";
 					break;
-				case "cylNo":
+				case "CylNo":
 					dataType = "Cylinders";
 					break;
-				case "bore":
+				case "Bore":
 					dataType = "Bore (mm)";
 					break;
-				case "stroke":
+				case "Stroke":
 					dataType = "Stroke (mm)";
 					break;
-				case "crankOffset":
+				case "CrankOffset":
 					dataType = "Crank Offset (\xB0)";
 					break;
-				case "rodLength":
+				case "CrankThrow":
+					dataType = "Crank Throw (mm)";
+					break;
+				case "RodLength":
 					dataType = "Rod Length (mm)";
 					break;
-				case "cr":
+				case "Cr":
 					dataType = "Compression Ratio";
 					break;
 				default:

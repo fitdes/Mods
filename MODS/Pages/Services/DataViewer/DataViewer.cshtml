@@ -1,0 +1,123 @@
+﻿@page "{text:length(3)}"
+@model MODS.Pages.Services.DataViewer.DataViewerModel
+@{
+	//menu for viewing previously submitted (read only) forms
+
+	ViewData["Title"] = "Data Viewer";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+	string type = RouteData.Values["text"].ToString();
+	HttpContext.Session.SetString("page", "/Services/DataViewer/DataViewer/" + type);
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
+	//html table
+	string html = null;
+	(html, _) = Model.BuildTableWrapper(null, null, null);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/forms/dataviewer/dataviewer.css"/>
+
+	<script src="~/js/forms/dataViewer/dataViewerTable.js" type="text/javascript"></script>
+	<script src="~/js/forms/dataViewer/dataViewerListeners.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
+
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
+	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/filtersort.css" />
+	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
+</head>
+
+<body>
+	<form method="post">
+		<div class="accordion_single">
+			<button class="accordion_button" type="button">Sort Data</button>
+			<div class="accordion_panel">
+				<div class="accordion_datacontainer">
+					<div class="sort_variable_container">
+						<div class="sort_titles">Sort By:</div>
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="default" checked="checked" />Default (Date Desc.)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="EngNumb" />Engine Number</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="EngDesc" />Description</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="Project.ProjectCode" />Project</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="(Employee.LastName" />Author (by surname)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="EngUpdated" />Date/Time Updated</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="EngType.EngType1" />Engine Type</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="CylNo" />Cylinders</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="Capacity" />Capacity (cm&#xB3)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="Bore" />Bore (mm)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="Stroke" />Stroke (mm)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="CrankOffset" />Crank Offset (deg&deg;)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="CrankThrow" />Crank Throw (mm)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="RodLength" />Rod Length (mm)</label><br />
+						<label><input class="sort_radio" name="Sort_Inputs.Type" type="radio" value="Cr" />Compression Ratio</label><br />
+					</div>
+					<div class="sort_order_container">
+						<div class="sort_titles">Order:</div>
+						<input class="sort_radio" name="Sort_Inputs.Order" type="radio" value="ASC" checked="checked" />Ascending<br />
+						<input class="sort_radio" name="Sort_Inputs.Order" type="radio" value="DESC" />Descending<br />
+					</div>
+					<div class="sort_current_container">
+						<div class="sort_titles">Current Sort:</div>
+						<div id="sortString">Default</div>
+					</div>
+					<div class="sort_button_container">
+						<button class="sort_enterbutton" id="sortSubmit" type="button">Sort</button>
+						<button class="sort_resetbutton" id="sortReset" type="button">Reset</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+	<form method="post">
+		<div class="accordion_single">
+			<button class="accordion_button" type="button">Filter Data</button>
+			<div class="accordion_panel">
+				<div class="accordion_datacontainer">
+					<div class="filter_variable_container">
+						<div class="filter_titles">Filter By:</div>
+						<!-- add labels around button and caption to make caption clickable -->
+						<label><input class="filter_radio" id="eng_default" name="Filter_Inputs.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+						<label><input class="filter_radio" id="eng_engNumb" name="Filter_Inputs.Type" type="radio" value="EngNumb" />Engine Number</label><br />
+						<label><input class="filter_radio" id="eng_engDesc" name="Filter_Inputs.Type" type="radio" value="EngDesc" />Description</label><br />
+						<label><input class="filter_radio" id="eng_project" name="Filter_Inputs.Type" type="radio" value="Project.ProjectCode Project.EngineType" />Project</label><br />
+						<label><input class="filter_radio" id="eng_location" name="Filter_Inputs.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
+						<label><input class="filter_radio" id="eng_user" name="Filter_Inputs.Type" type="radio" value="Employee.LastName Employee.FirstName" />Author</label><br />
+						<label><input class="filter_radio" id="eng_date" name="Filter_Inputs.Type" type="radio" value="EngUpdated" />Date/Time Updated</label><br />
+						<label><input class="filter_radio" id="eng_engType" name="Filter_Inputs.Type" type="radio" value="EngType.EngType1" />Engine Type</label><br />
+					</div>
+					<div id="viewmenu_filter_value_container" style="display: none">
+						<div class="filter_titles">Value:</div>
+						<!-- dropdown box (add options via js script) -->
+						<select id="viewmenu_filter_value_select" hidden="hidden" name="Filter_Inputs.Value"></select>
+					</div>
+					<div class="filter_current_container">
+						<div class="filter_titles">Current Filters:</div>
+						<div id="filterRowString">None</div>
+					</div>
+					<div class="filter_button_container">
+						<button class="filter_enterbutton" id="filterRowSubmit" type="button">Filter</button>
+						<button class="filter_resetbutton" id="filterRowReset" type="button">Reset</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+	<div class="viewmenu_container">
+		<div class="viewmenu_tablecontainer">
+			<table id="viewmenu_table">@Html.Raw(html)</table>
+		</div>
+		<div class="viewmenu_text">Use Arrow Keys to Scroll Left/Right:</div>
+	</div>
+
+	<script>
+		dataViewerListeners();
+	</script>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>
