@@ -1,5 +1,4 @@
-﻿using MODS.FormsTablesLib;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -19,7 +18,7 @@ namespace MODS.Utils.FuelDataUtils
 
         #endregion
 
-        public static TableRow ExtractString(string s, PdfDataTags.BookEnd bookEnd)
+        public static List<string> ExtractString(string s, PdfDataTags.BookEnd bookEnd)
         {
             //consant for N/A limit
             double nullEntry = -999.999;
@@ -184,25 +183,17 @@ namespace MODS.Utils.FuelDataUtils
                 comment += noWarning;
             }
 
-            //TableRow row = new TableRow
-            //{
-            //    Columns = new List<TableColumn>
-            //    {
-            //        new TableColumn {Value = bookEnd.Column},
-            //        new TableColumn {Value = line},
-            //        new TableColumn {Value = comment}
-            //    }
-            //};
+			//TableRow row = new TableRow
+			//{
+			//    Columns = new List<TableColumn>
+			//    {
+			//        new TableColumn {Value = bookEnd.Column},
+			//        new TableColumn {Value = line},
+			//        new TableColumn {Value = comment}
+			//    }
+			//};
 
-            return new TableRow
-            {
-                Columns = new List<TableColumn>
-                {
-                    new TableColumn{Value = bookEnd.Column},
-                    new TableColumn{Value = line },
-                    new TableColumn{Value = comment}
-                }
-            };
+			return new List<string> { bookEnd.Column, line, comment };
         }
         private static string DataCharactersEnd(string s, PdfDataTags.BookEnd bookEnd, int corrFact = 1)
         {
@@ -247,9 +238,9 @@ namespace MODS.Utils.FuelDataUtils
         public static string ExtractFuelBlend(string fullText)
         {
             PdfDataTags.BookEnd bookEnd = new PdfDataTags.BookEnd("Fuel Blend No", "Fuel Blend No:", "", "Contact:", 11);
-            TableRow blendRow = ExtractString(fullText, bookEnd);
+            List<string> blendRow = ExtractString(fullText, bookEnd);
 
-            return blendRow.Columns[1].Value;
+            return blendRow[1];
         }
 
         private static bool IsContained(string s, string match)

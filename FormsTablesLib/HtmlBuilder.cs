@@ -116,22 +116,4 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
     }
-	public class TableRow
-	{
-		public List<TableColumn> Columns;
-	}
-	public class TableColumn
-	{
-		public string Value;
-		public string Class = null;
-		public string Id = null;
-		public string Link_Href = null; //if link to page --> <a href="Link_HRef">Value</a>
-										//public bool Input = false;		//if text input --> <input value="Value" />
-		public TableColumn_Input Input = null;
-	}
-	public class TableColumn_Input
-	{
-		public string Type;
-		public string Name; //name = model binding variable	--> https://www.learnrazorpages.com/razor-pages/model-binding#binding-complex-collections
-	}
 }

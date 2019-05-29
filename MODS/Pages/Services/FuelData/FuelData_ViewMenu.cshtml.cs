@@ -26,14 +26,15 @@ namespace MODS.Pages.Services.FuelData
             //if (Supplier == "Concawe")
             //{
             PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-            for (int i = 1; i < fuel_certificate.TableRow.Count; i++)
+            for (int i = 1; i < fuel_certificate.TableRows.Count; i++)
             {
                 int j = i - 1;
                 //add input element to 2nd column (value column) of table --> allows user to edit values before submitting form
                 //set name attribute as name (as string) of object to bind to
-                fuel_certificate.TableRow[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
+                //fuel_certificate.TableRows[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
+				//here add in html element builder
             }
-            //html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
+            html = HtmlBuilder.BuildTable(fuel_certificate.TableRows, 7); //final arg = width of text box
                                                                          //}
             return html;
         }
