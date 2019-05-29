@@ -7,14 +7,14 @@ using MODS.Utils.TestEngDb;
 using UtilitiesExtensionsLib.Extensions;
 using UtilitiesExtensionsLib.Utilities;
 
-namespace MODS.Pages.Services.EngineComponents
+namespace MODS.Pages.Services.EngineComponents.Cam
 {
 	public class NewCamModel : PageModel
     {
 		[BindProperty]
 		public CamType uCamType { get; set; }
 		[BindProperty]
-		public Cam uCam { get; set; }
+		public Utils.TestEngDb.Cam uCam { get; set; }
 		[BindProperty]
 		[FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
 		public IFormFile Profile { get; set; }
