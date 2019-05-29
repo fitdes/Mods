@@ -22,15 +22,15 @@ namespace MODS.Pages.Services.EngineConfiguration
 				return Page();
 			}
 		}
-		public JsonResult OnPostBuildTable(string table, string method, string col, string value)
+		public JsonResult OnPostBuildTable(string method, string col, string value, string table)
 		{
 			string html = null;
 			string display = null;
-			(html, display) = BuildTableWrapper(table, method, col, value);
+			(html, display) = BuildTableWrapper(method, col, value, table);
 			List<string> returnList = new List<string> { html, display };
 			return new JsonResult(JsonConvert.SerializeObject(returnList));
 		}
-		public (string, string) BuildTableWrapper(string table, string method, string col, string value)
+		public (string, string) BuildTableWrapper(string method, string col, string value, string table)
 		{
 			//instantiate variables
 			if (method == null)
@@ -61,8 +61,8 @@ namespace MODS.Pages.Services.EngineConfiguration
 				default:
 					break;
 			}
-			(html, display) = BuildTableLINQ.BuildTable<Eng>(type, method, col, value, columns, values, headers, defaultSortCol,
-						defaultSortValue, htmlElements);
+			(html, display) = BuildTableLINQ.BuildTable<Eng>("engineConfig_enterMenu", type, method, col, value, columns, values, headers, 
+				defaultSortCol,	defaultSortValue, htmlElements);
 			return (html, display);
 		}
 	}

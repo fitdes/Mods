@@ -7,13 +7,13 @@ namespace MODS.Utils.DataViewerUtils
 {
 	public static class SortFilterStrings
 	{
-		public static string BuildFilterRowString(string type, string method, string col, string value)
+		public static string BuildFilterRowString(string area, string type, string method, string col, string value)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			List<string> rowFilters = new List<string>();
-			List<string> sessionRowFilters = http.HttpContext.Session.GetObject<List<string>>("dataViewer_" + type + "_filterRow");
+			List<string> sessionRowFilters = http.HttpContext.Session.GetObject<List<string>>(area + "_" + type + "_filterRow");
 			List<string> rowFilterValues = new List<string>();
-			List<string> sessionRowFilterValues = http.HttpContext.Session.GetObject<List<string>>("dataViewer_" + type + "_filterRowValues");
+			List<string> sessionRowFilterValues = http.HttpContext.Session.GetObject<List<string>>(area + "_" + type + "_filterRowValues");
 			if (sessionRowFilters != null)
 				rowFilters = sessionRowFilters;
 			if (sessionRowFilterValues != null)
@@ -25,29 +25,43 @@ namespace MODS.Utils.DataViewerUtils
 				if (col == "default")
 				{
 					defaultFilter = true;
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_filterRow");
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_filterRowValues");
+					http.HttpContext.Session.Remove(area + "_" + type + "_filterRow");
+					http.HttpContext.Session.Remove(area + "_" + type + "_filterRowValues");
 				}
 				else
 				{
 					if (col.Contains(' '))
 					{
 						string[] colSpace = col.Split(" ");
+						if (rowFilters.Contains(colSpace[0]))
+						{
+							int index = rowFilters.FindIndex(a => a == colSpace[0]);
+							rowFilters.RemoveAt(index);
+							rowFilters.RemoveAt(index);	//repeat to move second/split filter too
+							rowFilterValues.RemoveAt(index);
+							rowFilterValues.RemoveAt(index);
+						}
 						rowFilters.Add(colSpace[0].Trim());
 						rowFilters.Add(colSpace[1].Trim());
 						if (value.Contains(","))
 							value = value.Replace(",", "");
-						string[] valueSpace = value.Split(" ");
+						string[] valueSpace = value.Split(" ", 2);
 						rowFilterValues.Add(valueSpace[0].Trim());
 						rowFilterValues.Add(valueSpace[1].Trim());
 					}
 					else
 					{
+						if (rowFilters.Contains(col))
+						{
+							int index = rowFilters.FindIndex(a => a == col);
+							rowFilters.RemoveAt(index);
+							rowFilterValues.RemoveAt(index);
+						}
 						rowFilters.Add(col);
 						rowFilterValues.Add(value);
 					}
-					http.HttpContext.Session.SetObject("dataViewer_" + type + "_filterRow", rowFilters);
-					http.HttpContext.Session.SetObject("dataViewer_" + type + "_filterRowValues", rowFilterValues);
+					http.HttpContext.Session.SetObject(area + "_" + type + "_filterRow", rowFilters);
+					http.HttpContext.Session.SetObject(area + "_" + type + "_filterRowValues", rowFilterValues);
 				}
 			}
 			if (defaultFilter || rowFilters == null || rowFilters.Count == 0 || method == "resetFilterRow")
@@ -55,8 +69,8 @@ namespace MODS.Utils.DataViewerUtils
 				rowFilterString = "1 = 1";
 				if (method == "resetFilterRow")
 				{
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_filterRow");
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_filterRowValues");
+					http.HttpContext.Session.Remove(area + "_" + type + "_filterRow");
+					http.HttpContext.Session.Remove(area + "_" + type + "_filterRowValues");
 				}
 			}
 			else
@@ -85,13 +99,13 @@ namespace MODS.Utils.DataViewerUtils
 			filterColumnString += ")";
 			return (filterColumnString, headers);
 		}
-		public static string BuildSortString(string type, string method, string col, string value, string defaultCol, string defaultValue)
+		public static string BuildSortString(string area, string type, string method, string col, string value, string defaultCol, string defaultValue)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			string sortCol = null;
 			string sortValue = null;
-			string sessionSortCol = http.HttpContext.Session.GetString("dataViewer_" + type + "_sortCol");
-			string sessionSortValue = http.HttpContext.Session.GetString("dataViewer_" + type + "_sortValue");
+			string sessionSortCol = http.HttpContext.Session.GetString(area + "_" + type + "_sortCol");
+			string sessionSortValue = http.HttpContext.Session.GetString(area + "_" + type + "_sortValue");
 			if (sessionSortCol != null)
 				sortCol = sessionSortCol;
 			if (sessionSortValue != null)
@@ -113,13 +127,13 @@ namespace MODS.Utils.DataViewerUtils
 				}
 				if (sortCol == "default")
 				{
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_sortCol");
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_sortValue");
+					http.HttpContext.Session.Remove(area + "_" + type + "_sortCol");
+					http.HttpContext.Session.Remove(area + "_" + type + "_sortValue");
 				}
 				else
 				{
-					http.HttpContext.Session.SetString("dataViewer_" + type + "_sortCol", sortCol);
-					http.HttpContext.Session.SetString("dataViewer_" + type + "_sortValue", sortValue);
+					http.HttpContext.Session.SetString(area + "_" + type + "_sortCol", sortCol);
+					http.HttpContext.Session.SetString(area + "_" + type + "_sortValue", sortValue);
 				}
 			}
 			if (sortCol == null || method == "resetSort")
@@ -128,35 +142,69 @@ namespace MODS.Utils.DataViewerUtils
 				sortValue = defaultValue;
 				if (method == "resetSort")
 				{
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_sortCol");
-					http.HttpContext.Session.Remove("dataViewer_" + type + "_sortValue");
+					http.HttpContext.Session.Remove(area + "_" + type + "_sortCol");
+					http.HttpContext.Session.Remove(area + "_" + type + "_sortValue");
 				}
 			}
 			sortString = sortCol + " " + sortValue;
 			return sortString;
 		}
-		public static string BuildDisplayString(string type, string method, string col, string value)
+		public static string BuildDisplayString(string area, string type, string method, string col, string value)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			string display = null;
+			List<string> displayCols = new List<string>();
+			List<string> displayValues = new List<string>();
+			List<string> sessionCols = http.HttpContext.Session.GetObject<List<string>>(area + "_" + type + "_" + method + "displayCols");
+			List<string> sessionValues = http.HttpContext.Session.GetObject<List<string>>(area + "_" + type + "_" + method + "displayValues");
+			string displayString = null;
 			if (method != "none" && method != "resetSort" && method != "resetFilterRow" && method != "resetFilterColumn")
 			{
 				if (method == "filterRow" || method == "filterColumn")
 				{
-					display = http.HttpContext.Session.GetString("dataViewer_" + type + "_" + method + "String");
-					if (display != null)
-						display += "<br />";
+					if (sessionCols != null)
+					{
+						displayCols = sessionCols;
+						displayValues = sessionValues;
+					}
+					if (displayCols.Contains(col))
+					{
+						int index = displayCols.FindIndex(x => x == col);
+						displayCols.RemoveAt(index);
+						displayValues.RemoveAt(index);
+					}
 				}
-				display += StringConverter.Col(col) + "/" + value;
+				displayCols.Add(col);
+				displayValues.Add(value);
+				for (int i = 0; i < displayCols.Count; i++)
+				{
+					displayString += StringConverter.Col(displayCols[i]) + "/" + displayValues[i];
+					if (i < (displayCols.Count - 1))
+						displayString += "<br />";
+				}
 				if (method == "filterRow" || method == "filterColumn")
-					http.HttpContext.Session.SetString("dataViewer_" + type + "_" + method + "String", display);
+				{
+					http.HttpContext.Session.SetObject(area + "_" + type + "_" + method + "displayCols", displayCols);
+					http.HttpContext.Session.SetObject(area + "_" + type + "_" + method + "displayValues", displayValues);
+				}
 			}
 			else if (method == "resetSort" || method == "resetFilterRow" || method == "resetFilterColumn")
 			{
-				display = "None";
-				http.HttpContext.Session.Remove("dataViewer_" + type + "_" + method + "String");
+				switch (method)
+				{
+					case "resetFilterRow":
+						method = "filterRow";
+						break;
+					case "resetFilterColumn":
+						method = "filterColumn";
+						break;
+					default:
+						break;
+				}
+				http.HttpContext.Session.Remove(area + "_" + type + "_" + method + "displayCols");
+				http.HttpContext.Session.Remove(area + "_" + type + "_" + method + "displayValues");
+				displayString = "None";
 			}
-			return display;
+			return displayString;
 		}
 	}
 }

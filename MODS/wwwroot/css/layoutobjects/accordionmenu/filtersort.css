@@ -1,5 +1,5 @@
-﻿.sort_variable_container, .sort_order_container, .sort_current_container, .filter_variable_container, #viewmenu_filter_value_container,
-#entermenu_updatefilter_value_container, #entermenu_editfilter_value_container {
+﻿.sort_variable_container, .sort_order_container, .sort_current_container, .filter_variable_container, #filter_value_container,
+#updatefilter_value_container, #editfilter_value_container {
 	display: inline-block;
 	box-sizing: border-box;
 	width: 20%;
@@ -32,8 +32,8 @@
 	background-color: grey;
 	transition: background-color 0.1s ease-in;
 }
-#viewmenu_filter_value_text, #viewmenu_filter_value_select, #entermenu_updatefilter_value_text, #entermenu_updatefilter_value_select,
-#entermenu_editfilter_value_text, #entermenu_editfilter_value_select {
+#viewmenu_filter_value_text, #filter_value_select, #entermenu_updatefilter_value_text, #updatefilter_value_select,
+#entermenu_editfilter_value_text, #editfilter_value_select {
 	width: 80%;
 	height: 25px;
 	font-size: 20px;
@@ -47,8 +47,8 @@
 	padding-bottom: 0px;
 	margin-bottom: 0px;
 }
-#viewmenu_filter_value_text:focus, #viewmenu_filter_value_select:focus, #entermenu_updatefilter_value_text:focus,
-#entermenu_updatefilter_value_select:focus, #entermenu_editfilter_value_text:focus, #entermenu_editfilter_value_select:focus {
+#viewmenu_filter_value_text:focus, #filter_value_select:focus, #entermenu_updatefilter_value_text:focus,
+#updatefilter_value_select:focus, #entermenu_editfilter_value_text:focus, #editfilter_value_select:focus {
 	background-color: white;
 	border-width: 2px;
 	border-style: solid;

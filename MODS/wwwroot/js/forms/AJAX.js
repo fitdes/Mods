@@ -182,8 +182,20 @@ function tableFilterSort(method, table) {
 	var col = null;
 	var value = null;
 	if (method == "filterRow") {
-		col = $("input[name='Filter_Inputs.Type']:checked").val();
-		value = $("#viewmenu_filter_value_select").val();
+		switch (table) {
+			case "update":
+				col = $("input[name='Update_Filter.Type']:checked").val();
+				value = $("#updatefilter_value_select").val();
+				break;
+			case "edit":
+				col = $("input[name='Edit_Filter.Type']:checked").val();
+				value = $("#editfilter_value_select").val();
+				break;
+			default:
+				col = $("input[name='Filter_Inputs.Type']:checked").val();
+				value = $("#filter_value_select").val();
+				break;
+		}
 	}
 	else if (method == "sort") {
 		col = $("input[name='Sort_Inputs.Type']:checked").val();
@@ -203,29 +215,49 @@ function tableFilterSort(method, table) {
 		data: {
 			method: method,
 			col: col,
-			value: value
+			value: value,
+			table: table
 		},
 		success: function (data) {
-			//programatic
 			var dataArr = $.parseJSON(data);
-			//var dataArr = jQuery.ParseJSON(data);
-			$("#viewmenu_table").html(dataArr[0]);
-			if (method == "filterRow" || method == "resetFilterRow") {
-				$("#filterRowString").html(dataArr[1]);
-				if (method == "resetFilterRow") {
-					$("input[name='Filter_Inputs.Type']").val(["default"]);
-					filterInputHideAll('viewmenu_filter_value_container');
-				}
-			}
-			else if (method == "sort" || method == "resetSort") {
-				$("#sortString").html(dataArr[1]);
-				if (method == "resetSort") {
-					$("input[name='Sort_Inputs.Type']").val(["default"]);
-				}
-			}
-			else if (method == "filterColumn" || method == "resetFilterColumn") {
-				$("#filterColumnString").html(dataArr[1]);
-				//checked
+			switch (table) {
+				case "update":
+					$("#updatetable").html(dataArr[0]);
+					$("#filterRowUpdateString").html(dataArr[1]);
+					if (method == "resetFilterRow") {
+						$("input[name='Update_Filter.Type']").val(["default"]);
+						filterInputHideAll('updatefilter_value_container');
+					}
+					break;
+				case "edit":
+					$("#edittable").html(dataArr[0]);
+					$("#filterRowEditString").html(dataArr[1]);
+					if (method == "resetFilterRow") {
+						$("input[name='Edit_Filter.Type']").val(["default"]);
+						filterInputHideAll('editfilter_value_container');
+					}
+					break;
+					break;
+				default:
+					$("#viewmenu_table").html(dataArr[0]);
+					if (method == "filterRow" || method == "resetFilterRow") {
+						$("#filterRowString").html(dataArr[1]);
+						if (method == "resetFilterRow") {
+							$("input[name='Filter_Inputs.Type']").val(["default"]);
+							filterInputHideAll('filter_value_container');
+						}
+					}
+					else if (method == "sort" || method == "resetSort") {
+						$("#sortString").html(dataArr[1]);
+						if (method == "resetSort") {
+							$("input[name='Sort_Inputs.Type']").val(["default"]);
+						}
+					}
+					else if (method == "filterColumn" || method == "resetFilterColumn") {
+						$("#filterColumnString").html(dataArr[1]);
+						//checked
+					}
+					break;
 			}
 		},
 		error: function () {
