@@ -123,11 +123,6 @@ namespace MODS.Utils.FuelDataUtils
 
 			//find date in first page
 
-			tableData.TableRows.Add(new List<string>
-			{
-				"Test", "Result", "Info"
-            });
-
             foreach (PdfDataTags.BookEnd bookEnd in bookEnds)
             {
                 List<string> row = FuelCertStringToList.ExtractString(fullText, bookEnd);
