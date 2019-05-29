@@ -5,7 +5,7 @@ using MODS.Utils.TestEngDb;
 using System.Linq;
 using MODS.Utils.FormTableUtils;
 
-namespace MODS.Pages.Services.EngineComponents
+namespace MODS.Pages.Services.EngineComponents.Boost
 {
     public class NewBoostModel : PageModel
     {

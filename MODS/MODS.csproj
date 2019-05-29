@@ -33,6 +33,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Pages\Services\EngineComponents\Cam\" />
+    <Folder Include="Pages\Services\EngineComponents\Coolant\" />
+    <Folder Include="Pages\Services\EngineComponents\Head\" />
+    <Folder Include="Pages\Services\EngineComponents\Injector\" />
+    <Folder Include="Pages\Services\EngineComponents\Piston\" />
+    <Folder Include="Pages\Services\EngineComponents\Oil\" />
     <Folder Include="wwwroot\js\charting\" />
   </ItemGroup>
 

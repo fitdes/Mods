@@ -3,7 +3,6 @@
 @{
 	ViewData["Title"] = "##### PAGE TITLE GOES HERE #####"; //title displayed in bottom menu bar (layout)
 
-	//move to layout
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";   //link for main menu button (layout)
 
 	HttpContext.Session.SetString("page", "##### PAGE ADDRESS GOES HERE #####");   //page to redirect back to if logged out

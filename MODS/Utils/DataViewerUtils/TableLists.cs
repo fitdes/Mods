@@ -40,5 +40,31 @@ namespace MODS.Utils.DataViewerUtils
 			new List<string> { "1", "<input type=\"text\" name=\"fuelTableData[###INDEX###].Value\" value=\"###REPLACE###\" size=\"7\">" }
 		};
 		#endregion
+		#region newBoost
+		public static List<string> newBoostUpdateHeaders = new List<string> { "Link", "Boosting Type", "Manufacturer", "Customer PN",
+			"Manufacturer PN" };
+		public static List<string> newBoostUpdateColumns = new List<string> { "TurbTypeId", "BoostingType", "Manufacturer",	"CustomerPn",
+			"ManufacturerPn" };
+		public static List<string> newBoostUpdateValues = new List<string> { "TurbTypeId", "BoostingType.BoostingType1", "Manufacturer.Manufacturer1",
+			"CustomerPn", "ManufacturerPn" };
+		public static List<string> newBoostEditHeaders = new List<string> { "Link", "Boosting Type", "Manufacturer", "Customer PN",
+			"Manufacturer PN", "Serial No", "Date Added" };
+		public static List<string> newBoostEditColumns = new List<string> { "TurbId", "BoostingType", "Manufacturer", "CustomerPn",
+			"ManufacturerPn", "TurbSn", "TurbAdded" };
+		public static List<string> newBoostEditValues = new List<string> { "TurbId", "TurbType.BoostingType.BoostingType1",
+			"TurbType.Manufacturer.Manufacturer1", "TurbType.CustomerPn", "TurbType.ManufacturerPn", "TurbSn", "TurbAdded" };
+		public static readonly string newBoostUpdateDefaultSortCol = "TurbTypeId";
+		public static readonly string newBoostUpdateDefaultSortValue = "DESC";
+		public static readonly string newBoostEditDefaultSortCol = "TurbAdded";
+		public static readonly string newBoostEditDefaultSortValue = "DESC";
+		public static List<List<string>> newBoostUpdateHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/upd/###REPLACE###\">Update<a />" }
+		};
+		public static List<List<string>> newBoostEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/edt/###REPLACE###\">Edit<a />" }
+		};
+		#endregion
 	}
 }

@@ -74,6 +74,28 @@
 				case "Cr":
 					dataType = "Compression Ratio";
 					break;
+				case "BoostingType.BoostingType1":
+				case "TurbType.BoostingType.BoostingType1":
+					dataType = "Boosting Type";
+					break;
+				case "Manufacturer.Manufacturer1":
+				case "TurbType.Manufacturer.Manufacturer1":
+					dataType = "Manufacturer";
+					break;
+				case "CustomerPn":
+				case "TurbType.CustomerPn":
+					dataType = "Customer Part No";
+					break;
+				case "ManufacturerPn":
+				case "TurbType.ManufacturerPn":
+					dataType = "Manufacturer Part No";
+					break;
+				case "TurbSn":
+					dataType = "Serial No";
+					break;
+				case "TurbAdded":
+					dataType = "Date Added";
+					break;
 				default:
 					break;
 			}

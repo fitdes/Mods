@@ -36,6 +36,8 @@ namespace MODS.Utils.DataViewerUtils
 				if (htmlElements != null)
 					rows = BuildHTMLTableElements.Build(rows, htmlElements);
 				rows.Insert(0, headers);
+				//remove placeholders
+				rows = RemovePlaceholders.Remove(rows);
 				//convert to html string and return
 				return (HtmlBuilder.BuildTable(rows), displayString);
 			}
