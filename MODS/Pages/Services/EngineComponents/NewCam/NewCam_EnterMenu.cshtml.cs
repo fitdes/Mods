@@ -1,19 +1,19 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Collections.Generic;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.DataViewerUtils;
 using MODS.Utils.TestEngDb;
 using Newtonsoft.Json;
-using System.Collections.Generic;
 
-namespace MODS.Pages.Services.EngineComponents.Boost
+namespace MODS.Pages.Services.EngineComponents.NewCam
 {
-    public class NewBoost_EnterMenuModel : PageModel
+	public class NewCam_EnterMenuModel : PageModel
     {
 		public IActionResult OnPostCreate()
 		{
 			if (ModelState.IsValid)
 			{
-				return new RedirectResult("/Services/EngineComponents/Boost/NewBoost/new/0");
+				return new RedirectResult("/Services/EngineComponents/NewCam/NewCam/new/0");
 			}
 			else
 			{
@@ -49,26 +49,26 @@ namespace MODS.Pages.Services.EngineComponents.Boost
 			switch (table)
 			{
 				case "update":
-					type = "newBoostUpdate";
-					columns = TableLists.newBoostUpdateColumns;
-					values = TableLists.newBoostUpdateValues;
-					headers = TableLists.newBoostUpdateHeaders;
-					defaultSortCol = TableLists.newBoostUpdateDefaultSortCol;
-					defaultSortValue = TableLists.newBoostUpdateDefaultSortValue;
-					htmlElements = TableLists.newBoostUpdateHtmlElements;
-					(html, display) = BuildTableLINQ.BuildTable<TurbType>("newBoost_enterMenu", type, method, col, value, columns, values, headers,
+					type = "newCamUpdate";
+					columns = TableLists.newCamUpdateColumns;
+					values = TableLists.newCamUpdateValues;
+					headers = TableLists.newCamUpdateHeaders;
+					defaultSortCol = TableLists.newCamUpdateDefaultSortCol;
+					defaultSortValue = TableLists.newCamUpdateDefaultSortValue;
+					htmlElements = TableLists.newCamUpdateHtmlElements;
+					(html, display) = BuildTableLINQ.BuildTable<CamType>("newBoost_enterMenu", type, method, col, value, columns, values, headers,
 				defaultSortCol, defaultSortValue, htmlElements);
 					break;
 				case "edit":
-					type = "newBoostEdit";
-					columns = TableLists.newBoostEditColumns;
-					values = TableLists.newBoostEditValues;
-					headers = TableLists.newBoostEditHeaders;
-					defaultSortCol = TableLists.newBoostEditDefaultSortCol;
-					defaultSortValue = TableLists.newBoostEditDefaultSortValue;
-					htmlElements = TableLists.newBoostEditHtmlElements;
-					(html, display) = BuildTableLINQ.BuildTable<Turbo>("newBoost_enterMenu", type, method, col, value, columns, values, headers,
-				defaultSortCol, defaultSortValue, htmlElements);
+					type = "newCamEdit";
+					columns = TableLists.newCamEditColumns;
+					values = TableLists.newCamEditValues;
+					headers = TableLists.newCamEditHeaders;
+					defaultSortCol = TableLists.newCamEditDefaultSortCol;
+					defaultSortValue = TableLists.newCamEditDefaultSortValue;
+					htmlElements = TableLists.newCamEditHtmlElements;
+					(html, display) = BuildTableLINQ.BuildTable<Cam>("newBoost_enterMenu", type, method, col, value, columns, values, 
+						headers, defaultSortCol, defaultSortValue, htmlElements);
 					break;
 				default:
 					break;

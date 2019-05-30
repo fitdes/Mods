@@ -5,12 +5,12 @@ using MODS.Utils.TestEngDb;
 using System.Linq;
 using MODS.Utils.FormTableUtils;
 
-namespace MODS.Pages.Services.EngineComponents.Piston
+namespace MODS.Pages.Services.EngineComponents.NewPiston
 {
     public class NewPistonModel : PageModel
     {
         [BindProperty]
-        public Utils.TestEngDb.Piston uPiston { get; set; }
+        public Piston uPiston { get; set; }
         [BindProperty]
         public PistonType uPistonType { get; set; }
         [BindProperty]

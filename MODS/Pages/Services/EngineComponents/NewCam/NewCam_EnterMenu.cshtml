@@ -1,26 +1,24 @@
 ﻿@page
-@model MODS.Pages.Services.EngineComponents.Boost.NewBoost_EnterMenuModel
+@model MODS.Pages.Services.EngineComponents.NewCam.NewCam_EnterMenuModel
 @using MODS.Utils.SessionUtils;
 @{
-	ViewData["Title"] = "New Turbo (Data Entry Menu)";
+	ViewData["Title"] = "New Camshaft (Data Entry Menu)";
 
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/NewBoost_EnterMenu");
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/Cam/NewCam_EnterMenu");
 
-	//access levels for redirect view component --> included as part of layout
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
-	//table html
 	string htmlUpdate = null;
 	string htmlEdit = null;
 	(htmlUpdate, _) = Model.BuildTableWrapper(null, null, null, "update");
 	(htmlEdit, _) = Model.BuildTableWrapper(null, null, null, "edit");
 
-	//clear session
-	ClearSession.Form("newBoost");
+	ClearSession.Form("newCam");
 }
+
 
 <head>
 	<link rel="stylesheet" href="~/css/forms/entermenus/entermenu.css" />
@@ -28,7 +26,7 @@
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
 	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
 	<script src="~/js/forms/enterMenus/enterMenuTables.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/newBoostEnterMenuListeners.js" type="text/javascript"></script>
+	<script src="~/js/forms/enterMenus/newCamEnterMenuListeners.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js"></script>
 
 	<!-- stylesheets for accordion menus -->
@@ -40,7 +38,7 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Boost Unit (New Customer/Manufacturer Part No):</div>
+			<div class="entermenu_text">Create New Camshaft (New Customer Part No):</div>
 			<form method="post">
 				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create New</button>
 			</form>
@@ -48,7 +46,7 @@
 	</div>
 	<hr />
 	<div class="entermenu_container" id="update">
-		<div class="entermenu_text">Create New Boost Unit (Existing Customer/Manufacturer Part No, New Serial No):</div>
+		<div class="entermenu_text">Create New Camshaft (Existing Customer Part No, New Serial No):</div>
 		<button class="entermenu_updatebutton">Create Existing</button>
 		<div id="entermenu_update" style="display: none">
 			<div class="entermenu_text">Choose Customer/Manufacturer Part No to Use:</div>
@@ -60,10 +58,9 @@
 							<div class="filter_variable_container">
 								<div class="filter_titles">Filter By:</div>
 								<label><input class="filter_radio" id="update_reset" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="update_boostingType" name="Update_Filter.Type" type="radio" value="BoostingType.BoostingType1" />Boosting Type</label><br />
-								<label><input class="filter_radio" id="update_manufacturer" name="Update_Filter.Type" type="radio" value="Manufacturer.Manufacturer1" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="update_customerPn" name="Update_Filter.Type" type="radio" value="CustomerPn" />Customer Part No.</label><br />
-								<label><input class="filter_radio" id="update_manufacturerPn" name="Update_Filter.Type" type="radio" value="ManufacturerPn" />Manufacturer Part No.</label><br />
+								<label><input class="filter_radio" id="update_camType" name="Update_Filter.Type" type="radio" value="CamType1" />Cam Type</label><br />
+								<label><input class="filter_radio" id="update_description" name="Update_Filter.Type" type="radio" value="CamTypeDesc" />Description</label><br />
+								<label><input class="filter_radio" id="update_partNo" name="Update_Filter.Type" type="radio" value="CamPartNo" />Part No.</label><br />
 							</div>
 							<div id="updatefilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
@@ -88,7 +85,7 @@
 	</div>
 	<hr style="height: 1px" />
 	<div class="entermenu_container">
-		<div class="entermenu_text" id="edit">Correct Errors in Existing Boost Units:</div>
+		<div class="entermenu_text" id="edit">Correct Errors in Existing Camshafts:</div>
 		<button class="entermenu_editbutton">Correct Errors</button>
 		<div id="entermenu_edit" style="display: none">
 			<div class="entermenu_text">Choose Boost Unit to Edit:</div>
@@ -100,12 +97,11 @@
 							<div class="filter_variable_container">
 								<div class="filter_titles">Filter By:</div>
 								<label><input class="filter_radio" id="edit_reset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="edit_boostingType" name="Edit_Filter.Type" type="radio" value="TurbType.BoostingType.BoostingType1" />Boosting Type</label><br />
-								<label><input class="filter_radio" id="edit_manufacturer" name="Edit_Filter.Type" type="radio" value="TurbType.Manufacturer.Manufacturer1" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="edit_customerPn" name="Edit_Filter.Type" type="radio" value="TurbType.CustomerPn" />Customer Part No.</label><br />
-								<label><input class="filter_radio" id="edit_manufacturerPn" name="Edit_Filter.Type" type="radio" value="TurbType.ManufacturerPn" />Manufacturer Part No.</label><br />
-								<label><input class="filter_radio" id="edit_serialNo" name="Edit_Filter.Type" type="radio" value="TurbSn" />Serial No.</label><br />
-								<label><input class="filter_radio" id="edit_turbAdded" name="Edit_Filter.Type" type="radio" value="TurbAdded" />Date Added</label><br />
+								<label><input class="filter_radio" id="edit_camType" name="Edit_Filter.Type" type="radio" value="CamType.CamType1" />Cam Type</label><br />
+								<label><input class="filter_radio" id="edit_description" name="Edit_Filter.Type" type="radio" value="CamType.CamTypeDesc" />Description</label><br />
+								<label><input class="filter_radio" id="edit_partNo" name="Edit_Filter.Type" type="radio" value="CamType.CamPartNo" />Part No.</label><br />
+								<label><input class="filter_radio" id="edit_serialNo" name="Edit_Filter.Type" type="radio" value="CamSn" />Serial No.</label><br />
+								<label><input class="filter_radio" id="edit_camAdded" name="Edit_Filter.Type" type="radio" value="CamAdded" />Date Added</label><br />
 							</div>
 							<div id="editfilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
@@ -131,7 +127,7 @@
 	</div>
 
 	<script>
-		newBoostEnterMenuListeners();
+		newCamEnterMenuListeners();
 	</script>
 
 	@section scripts {

@@ -130,7 +130,7 @@ namespace MODS.Utils.FormTableUtils
 						break;
 					case "engineConfig_cam_partNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_cam_partNo" + componentNo);
-						goto case "newCam_pn";
+						goto case "cam_partNo_generic";
 					case "engineConfig_cam_serialNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_cam_serialNo" + componentNo);
 						query = context.Cam.Where(x => x.CamType.CamType1 == condition1 && x.CamType.CamPartNo == condition2)
@@ -197,8 +197,8 @@ namespace MODS.Utils.FormTableUtils
 						break;
 					//new cam form
 					case "newCam_pn":
-						query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();
-						break;
+						selectedValue = access.HttpContext.Session.GetString("newCam_partNo");
+						goto case "cam_partNo_generic";
 					//new head form
 					case "newHead_pn":
 						query = context.HeadType.Where(x => x.Manufacturer.Manufacturer1 == condition1)
@@ -223,6 +223,10 @@ namespace MODS.Utils.FormTableUtils
 					//generic boost type
 					case "boost_type_generic":
 						query = context.BoostingType.Select(x => x.BoostingType1).ToList();
+						break;
+					//generic cam type
+					case "cam_partNo_generic":
+						query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();
 						break;
 					//default
 					default:

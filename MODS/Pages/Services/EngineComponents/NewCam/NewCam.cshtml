@@ -1,0 +1,84 @@
+﻿@page "{text:length(3)}/{id:int}"
+@model MODS.Pages.Services.EngineComponents.NewCam.NewCamModel
+@{
+	//form allowing users to enter new cam data
+
+	ViewData["Title"] = "New Camshaft Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
+	string formType = Model.LoadCam();
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<script src="~/js/forms/engineComponents/newCam.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
+</head>
+
+<body>
+	<div class="newcomponent_heading">Create New Camshaft</div>
+	<hr style="width: 30%; margin-left: 35%" />
+	<div class="newcomponent_container">
+		<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
+
+			<div class="newcomponent_text">Camshaft Type<span style="color: red">*</span>:</div>
+			<select class="input" id="newCam_type_dropDown" asp-for="uCamType.CamType1">
+				<option value="Intake">Intake</option>
+				<option value="Exhaust">Exhaust</option>
+			</select>
+			<span asp-validation-for="uCamType.CamType1"></span>
+
+			<div class="newcomponent_text">Description:</div>
+			<input class="input" id="newCam_description_input" asp-for="uCamType.CamTypeDesc" value="@HttpContext.Session.GetString("newCam_description")" type="text" />
+			<span asp-validation-for="uCamType.CamTypeDesc"></span>
+
+			<div class="newcomponent_text">Part Number<span style="color: red">*</span>:</div>
+			@if (formType == "edt")
+			{
+				<select class="input" id="newCam_pn_dropDown" asp-for="uCamType.CamPartNo"></select>
+			}
+			else
+			{
+				<input class="input" id="newCam_pn_input" asp-for="uCamType.CamPartNo" value="@HttpContext.Session.GetString("newCam_partNo")" type="text" />
+			}
+			<span asp-validation-for="uCamType.CamPartNo"></span>
+
+			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
+			<input class="input" asp-for="uCam.CamSn" value="@HttpContext.Session.GetString("newCam_serialNo")" type="text" />
+			<span asp-validation-for="uCam.CamSn"></span>
+
+			@*<div class="newcomponent_text">Duration (&#xB0 / 1 d.p.):</div>
+			<input class="input" id="newCam_duration_input" asp-for="uCamType.CamDuration" value="@HttpContext.Session.GetString("newCam_duration")" type="text" />
+			<span asp-validation-for="uCamType.CamDuration"></span>
+
+			<div class="newcomponent_text">Max Lift (mm / 2 d.p.):</div>
+			<input class="input" id="newCam_maxLift_input" asp-for="uCamType.CamMaxLift" value="@HttpContext.Session.GetString("newCam_maxLift")" type="text" />
+			<span asp-validation-for="uCamType.CamMaxLift"></span>
+
+			<div class="newcomponent_text">Camshaft Profile (.pdf):</div>
+			<input class="inputFile" id="newCam_profile_input" type="file" accept=".pdf" asp-for="Profile" />
+			<span asp-validation-for="Profile"></span>*@
+
+			<hr style="width: 30%; margin-left: 35%" />
+			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+
+			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
+		</form>
+
+	</div>
+
+	<script>
+		camLoad('@formType', '@HttpContext.Session.GetString("newCam_camType")');
+		camListeners('@formType');
+	</script>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+</body>

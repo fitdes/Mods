@@ -106,7 +106,16 @@ namespace MODS.Utils.SessionUtils
 					access.HttpContext.Session.Remove("newBoost_manufacturerPn");
 					access.HttpContext.Session.Remove("newBoost_serialNo");
 					break;
-                default:
+				case "newCam":
+					access.HttpContext.Session.Remove("newCam_camType");
+					access.HttpContext.Session.Remove("newCam_description");
+					access.HttpContext.Session.Remove("newCam_partNo");
+					access.HttpContext.Session.Remove("newCam_serialNo");
+					access.HttpContext.Session.Remove("newCam_duration");
+					access.HttpContext.Session.Remove("newCam_maxLift");
+					access.HttpContext.Session.Remove("newCam_profile");
+					break;
+				default:
                     break;
             }
         }

@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
 using MODS.Utils.SessionUtils;
 
-namespace MODS.Pages.Services.EngineComponents.Boost
+namespace MODS.Pages.Services.EngineComponents.NewBoost
 {
     public class NewBoostModel : PageModel
     {

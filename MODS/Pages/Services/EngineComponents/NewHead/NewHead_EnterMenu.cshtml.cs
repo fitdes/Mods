@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace MODS.Pages.Services.EngineComponents.Piston
+namespace MODS.Pages.Services.EngineComponents.NewHead
 {
-    public class NewPiston_EnterMenuModel : PageModel
+    public class NewHead_EnterMenuModel : PageModel
     {
         public void OnGet()
         {

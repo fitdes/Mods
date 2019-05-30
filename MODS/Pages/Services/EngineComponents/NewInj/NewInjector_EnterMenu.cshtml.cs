@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace MODS.Pages.Services.EngineComponents.Cam
+namespace MODS.Pages.Services.EngineComponents.NewInj
 {
-    public class NewCam_EnterMenuModel : PageModel
+    public class NewInjector_EnterMenuModel : PageModel
     {
         public void OnGet()
         {

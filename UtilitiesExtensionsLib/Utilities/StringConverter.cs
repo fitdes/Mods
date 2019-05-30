@@ -96,6 +96,24 @@
 				case "TurbAdded":
 					dataType = "Date Added";
 					break;
+				case "CamType1":
+				case "CamType.CamType1":
+					dataType = "Cam Type";
+					break;
+				case "CamTypeDesc":
+				case "CamType.CamTypeDesc":
+					dataType = "Cam Type";
+					break;
+				case "CamPartNo":
+				case "CamType.CamPartNo":
+					dataType = "Part No";
+					break;
+				case "CamSn":
+					dataType = "Serial No";
+					break;
+				case "CamAdded":
+					dataType = "Date Added";
+					break;
 				default:
 					break;
 			}

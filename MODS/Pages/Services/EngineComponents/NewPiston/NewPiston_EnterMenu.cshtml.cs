@@ -5,9 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace MODS.Pages.Services.EngineComponents.Injector
+namespace MODS.Pages.Services.EngineComponents.NewPiston
 {
-    public class NewInjector_EnterMenuModel : PageModel
+    public class NewPiston_EnterMenuModel : PageModel
     {
         public void OnGet()
         {

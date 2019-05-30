@@ -5,7 +5,7 @@ using MODS.Utils.TestEngDb;
 using UtilitiesExtensionsLib.Extensions;
 using UtilitiesExtensionsLib.Utilities;
 
-namespace MODS.Pages.Services.EngineComponents.Oil
+namespace MODS.Pages.Services.EngineComponents.NewOil
 {
 	public class NewOilModel : PageModel
     {

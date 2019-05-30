@@ -66,5 +66,26 @@ namespace MODS.Utils.DataViewerUtils
 			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/edt/###REPLACE###\">Edit<a />" }
 		};
 		#endregion
+		#region newCam
+		public static List<string> newCamUpdateHeaders = new List<string> { "Link", "Cam Type", "Description", "Part No" };
+		public static List<string> newCamUpdateColumns = new List<string> { "CamTypeId", "CamType1", "CamTypeDesc", "CamPartNo" };
+		public static List<string> newCamUpdateValues = new List<string> { "CamTypeId", "CamType1", "CamTypeDesc", "CamPartNo" };
+		public static List<string> newCamEditHeaders = new List<string> { "Link", "Cam Type", "Description", "Part No", "Serial No", "Date Added" };
+		public static List<string> newCamEditColumns = new List<string> { "CamId", "CamType1", "CamTypeDesc", "CamPartNo", "CamSn", "CamAdded" };
+		public static List<string> newCamEditValues = new List<string> { "CamId", "CamType.CamType1", "CamType.CamTypeDesc", "CamType.CamPartNo",
+			"CamSn", "CamAdded" };
+		public static readonly string newCamUpdateDefaultSortCol = "CamTypeId";
+		public static readonly string newCamUpdateDefaultSortValue = "DESC";
+		public static readonly string newCamEditDefaultSortCol = "CamAdded";
+		public static readonly string newCamEditDefaultSortValue = "DESC";
+		public static List<List<string>> newCamUpdateHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCam/upd/###REPLACE###\">Create<a />" }
+		};
+		public static List<List<string>> newCamEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCam/edt/###REPLACE###\">Edit<a />" }
+		};
+		#endregion
 	}
 }
