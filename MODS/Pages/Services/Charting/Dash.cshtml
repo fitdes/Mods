@@ -21,9 +21,9 @@
     <!-- charting scripts -->
     @*<script src="~/js/importedLibs/ChartBundle.js" type="text/javascript"></script>*@
     @*<script src="~/js/importedLibs/chartingNew/ChartNew.js"></script>*@
-    @*<script src="~/js/importedLibs/moment/moment.js"></script>
-        <script src="~/js/charts/chartListeners.js" type="text/javascript"></script>
-        <script src="~/js/charts/chartFuns.js" type="text/javascript"></script>*@
+    <script src="~/js/importedLibs/moment/moment.js"></script>
+    <script src="~/js/charts/chartListeners.js" type="text/javascript"></script>
+    <script src="~/js/charts/chartFuns.js" type="text/javascript"></script>
     <script src="~/js/forms/dateentry/DateFuns.js"></script>
     <script src="~/js/importedLibs/echarts.min.js"></script>
 
@@ -165,7 +165,7 @@
         <hr />
         <div class="box_body">
             <div class="chart_container">
-                <div id="main_chart" style="width:600px; height:400px;"></div>
+                <div id="chart" style="width:inherit; height:inherit;"></div>
             </div>
         </div>
 
@@ -178,7 +178,7 @@
     <script src="~/js/forms/AJAX.js"></script>
     <script>
         @* chart demo here: https://codepen.io/chartjs/pen/YVWZbz*@
-        //onLoad();
+        onLoad();
     </script>
 
     @section scripts {
