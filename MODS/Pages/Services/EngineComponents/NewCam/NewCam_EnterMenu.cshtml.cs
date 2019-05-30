@@ -56,7 +56,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 					defaultSortCol = TableLists.newCamUpdateDefaultSortCol;
 					defaultSortValue = TableLists.newCamUpdateDefaultSortValue;
 					htmlElements = TableLists.newCamUpdateHtmlElements;
-					(html, display) = BuildTableLINQ.BuildTable<CamType>("newBoost_enterMenu", type, method, col, value, columns, values, headers,
+					(html, display) = BuildTableLINQ.BuildTable<CamType>("newCam_enterMenu", type, method, col, value, columns, values, headers,
 				defaultSortCol, defaultSortValue, htmlElements);
 					break;
 				case "edit":
@@ -67,7 +67,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 					defaultSortCol = TableLists.newCamEditDefaultSortCol;
 					defaultSortValue = TableLists.newCamEditDefaultSortValue;
 					htmlElements = TableLists.newCamEditHtmlElements;
-					(html, display) = BuildTableLINQ.BuildTable<Cam>("newBoost_enterMenu", type, method, col, value, columns, values, 
+					(html, display) = BuildTableLINQ.BuildTable<Cam>("newCam_enterMenu", type, method, col, value, columns, values, 
 						headers, defaultSortCol, defaultSortValue, htmlElements);
 					break;
 				default:

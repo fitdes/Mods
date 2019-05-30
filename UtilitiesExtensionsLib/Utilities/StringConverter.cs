@@ -25,99 +25,110 @@
 			}
 			return accessLevel;
 		}
-		public static string Col(string dataType)
+		public static string Col(string val)
 		{
-			switch (dataType)
+			switch (val)
 			{
 				case "EngNumb":
-					dataType = "Engine Number";
+					val = "Engine Number";
 					break;
 				case "EngDesc":
-					dataType = "Description";
+					val = "Description";
 					break;
 				case "Project.ProjectCode Project.EngineType":
-					dataType = "Project";
+					val = "Project";
 					break;
 				case "LocationType.LocationType1":
-					dataType = "Location";
+					val = "Location";
 					break;
 				case "Employee.LastName Employee.FirstName":
-					dataType = "Author";
+					val = "Author";
 					break;
 				case "EngUpdated":
-					dataType = "Date Updated";
+					val = "Date Updated";
 					break;
 				case "EngType.EngType1":
-					dataType = "Engine Type";
+					val = "Engine Type";
 					break;
 				case "Capacity":
-					dataType = "Capacity (cm\xB3)";
+					val = "Capacity (cm\xB3)";
 					break;
 				case "CylNo":
-					dataType = "Cylinders";
+					val = "Cylinders";
 					break;
 				case "Bore":
-					dataType = "Bore (mm)";
+					val = "Bore (mm)";
 					break;
 				case "Stroke":
-					dataType = "Stroke (mm)";
+					val = "Stroke (mm)";
 					break;
 				case "CrankOffset":
-					dataType = "Crank Offset (\xB0)";
+					val = "Crank Offset (\xB0)";
 					break;
 				case "CrankThrow":
-					dataType = "Crank Throw (mm)";
+					val = "Crank Throw (mm)";
 					break;
 				case "RodLength":
-					dataType = "Rod Length (mm)";
+					val = "Rod Length (mm)";
 					break;
 				case "Cr":
-					dataType = "Compression Ratio";
+					val = "Compression Ratio";
 					break;
 				case "BoostingType.BoostingType1":
 				case "TurbType.BoostingType.BoostingType1":
-					dataType = "Boosting Type";
+					val = "Boosting Type";
 					break;
 				case "Manufacturer.Manufacturer1":
 				case "TurbType.Manufacturer.Manufacturer1":
-					dataType = "Manufacturer";
+				case "HeadType.Manufacturer.Manufacturer1":
+					val = "Manufacturer";
 					break;
 				case "CustomerPn":
 				case "TurbType.CustomerPn":
-					dataType = "Customer Part No";
+					val = "Customer Part No";
 					break;
 				case "ManufacturerPn":
 				case "TurbType.ManufacturerPn":
-					dataType = "Manufacturer Part No";
+					val = "Manufacturer Part No";
 					break;
 				case "TurbSn":
-					dataType = "Serial No";
+					val = "Serial No";
 					break;
 				case "TurbAdded":
-					dataType = "Date Added";
+				case "CamAdded":
+				case "HeadAdded":
+					val = "Date Added";
 					break;
 				case "CamType1":
 				case "CamType.CamType1":
-					dataType = "Cam Type";
+					val = "Cam Type";
 					break;
 				case "CamTypeDesc":
 				case "CamType.CamTypeDesc":
-					dataType = "Cam Type";
+					val = "Description";
 					break;
 				case "CamPartNo":
 				case "CamType.CamPartNo":
-					dataType = "Part No";
+					val = "Part No";
 					break;
 				case "CamSn":
-					dataType = "Serial No";
+					val = "Serial No";
 					break;
-				case "CamAdded":
-					dataType = "Date Added";
+				case "HeadTypeDesc":
+				case "HeadType.HeadTypeDesc":
+					val = "Description";
+					break;
+				case "HeadPartNo":
+				case "HeadType.HeadPartNo":
+					val = "Part No";
+					break;
+				case "HeadSn":
+					val = "Serial No";
 					break;
 				default:
 					break;
 			}
-			return dataType;
+			return val;
 		}
 	}
 }

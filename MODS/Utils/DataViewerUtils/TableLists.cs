@@ -87,5 +87,27 @@ namespace MODS.Utils.DataViewerUtils
 			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCam/edt/###REPLACE###\">Edit<a />" }
 		};
 		#endregion
+		#region newHead
+		public static List<string> newHeadUpdateHeaders = new List<string> { "Link", "Manufacturer", "Description", "Part No" };
+		public static List<string> newHeadUpdateColumns = new List<string> { "HeadTypeId", "Manufacturer", "HeadTypeDesc", "HeadPartNo" };
+		public static List<string> newHeadUpdateValues = new List<string> { "HeadTypeId", "Manufacturer.Manufacturer1", "HeadTypeDesc", "HeadPartNo" };
+		public static List<string> newHeadEditHeaders = new List<string> { "Link", "Manufacturer", "Description", "Part No", "Serial No", "Date Added" };
+		public static List<string> newHeadEditColumns = new List<string> { "HeadId", "Manufacturer1", "HeadTypeDesc", "HeadPartNo", "HeadSn",
+			"HeadAdded" };
+		public static List<string> newHeadEditValues = new List<string> { "HeadId", "HeadType.Manufacturer.Manufacturer1", "HeadType.HeadTypeDesc",
+			"HeadType.HeadPartNo", "HeadSn", "HeadAdded" };
+		public static readonly string newHeadUpdateDefaultSortCol = "HeadTypeId";
+		public static readonly string newHeadUpdateDefaultSortValue = "DESC";
+		public static readonly string newHeadEditDefaultSortCol = "HeadAdded";
+		public static readonly string newHeadEditDefaultSortValue = "DESC";
+		public static List<List<string>> newHeadUpdateHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewHead/upd/###REPLACE###\">Create<a />" }
+		};
+		public static List<List<string>> newHeadEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewHead/edt/###REPLACE###\">Edit<a />" }
+		};
+		#endregion
 	}
 }

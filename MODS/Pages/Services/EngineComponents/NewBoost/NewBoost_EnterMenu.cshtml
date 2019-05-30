@@ -6,7 +6,7 @@
 
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/Boost/NewBoost_EnterMenu");
+	HttpContext.Session.SetString("page", "/Services/EngineComponents/NewBoost/NewBoost_EnterMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
@@ -59,8 +59,8 @@
 								<label><input class="filter_radio" id="update_reset" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
 								<label><input class="filter_radio" id="update_boostingType" name="Update_Filter.Type" type="radio" value="BoostingType.BoostingType1" />Boosting Type</label><br />
 								<label><input class="filter_radio" id="update_manufacturer" name="Update_Filter.Type" type="radio" value="Manufacturer.Manufacturer1" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="update_customerPn" name="Update_Filter.Type" type="radio" value="CustomerPn" />Customer Part No.</label><br />
-								<label><input class="filter_radio" id="update_manufacturerPn" name="Update_Filter.Type" type="radio" value="ManufacturerPn" />Manufacturer Part No.</label><br />
+								<label><input class="filter_radio" id="update_customerPn" name="Update_Filter.Type" type="radio" value="CustomerPn" />Customer Part No</label><br />
+								<label><input class="filter_radio" id="update_manufacturerPn" name="Update_Filter.Type" type="radio" value="ManufacturerPn" />Manufacturer Part No</label><br />
 							</div>
 							<div id="updatefilter_value_container" style="display: none">
 								<div class="filter_titles">Value:</div>
@@ -99,9 +99,9 @@
 								<label><input class="filter_radio" id="edit_reset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
 								<label><input class="filter_radio" id="edit_boostingType" name="Edit_Filter.Type" type="radio" value="TurbType.BoostingType.BoostingType1" />Boosting Type</label><br />
 								<label><input class="filter_radio" id="edit_manufacturer" name="Edit_Filter.Type" type="radio" value="TurbType.Manufacturer.Manufacturer1" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="edit_customerPn" name="Edit_Filter.Type" type="radio" value="TurbType.CustomerPn" />Customer Part No.</label><br />
-								<label><input class="filter_radio" id="edit_manufacturerPn" name="Edit_Filter.Type" type="radio" value="TurbType.ManufacturerPn" />Manufacturer Part No.</label><br />
-								<label><input class="filter_radio" id="edit_serialNo" name="Edit_Filter.Type" type="radio" value="TurbSn" />Serial No.</label><br />
+								<label><input class="filter_radio" id="edit_customerPn" name="Edit_Filter.Type" type="radio" value="TurbType.CustomerPn" />Customer Part No</label><br />
+								<label><input class="filter_radio" id="edit_manufacturerPn" name="Edit_Filter.Type" type="radio" value="TurbType.ManufacturerPn" />Manufacturer Part No</label><br />
+								<label><input class="filter_radio" id="edit_serialNo" name="Edit_Filter.Type" type="radio" value="TurbSn" />Serial No</label><br />
 								<label><input class="filter_radio" id="edit_turbAdded" name="Edit_Filter.Type" type="radio" value="TurbAdded" />Date Added</label><br />
 							</div>
 							<div id="editfilter_value_container" style="display: none">
