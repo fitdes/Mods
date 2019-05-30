@@ -34,5 +34,11 @@ namespace MODS.Utils.DataViewerUtils
 			new List<string> { "0", "<a class=\"tablelink\" href=\"EngineConfigurationForm/edt/###REPLACE###\">Edit<a />" }
 		};
 		#endregion
+		#region fuelData
+		public static List<List<string>> fuelDataHtmlElements = new List<List<string>>
+		{
+			new List<string> { "1", "<input type=\"text\" name=\"fuelTableData[###INDEX###].Value\" value=\"###REPLACE###\" size=\"7\">" }
+		};
+		#endregion
 	}
 }

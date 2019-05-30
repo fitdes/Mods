@@ -9,7 +9,7 @@ namespace MODS.Pages.Services.DataViewer
 {
 	public class DataViewerModel : PageModel
 	{
-		public JsonResult OnPostBuildTable(string method, string col, string value)
+		public JsonResult OnPostBuildTable(string method, string col, string value, string table = null)
 		{
 			string html = null;
 			string display = null;
@@ -42,7 +42,8 @@ namespace MODS.Pages.Services.DataViewer
 					headers = TableLists.engHeaders;
 					defaultSortCol = TableLists.engDefaultSortCol;
 					defaultSortValue = TableLists.engDefaultSortValue;
-					(html, display) = BuildTableLINQ.BuildTable<Eng>(type, method, col, value, columns, values, headers, defaultSortCol, defaultSortValue);
+					(html, display) = BuildTableLINQ.BuildTable<Eng>("dataViewer", type, method, col, value, columns, values, headers, 
+						defaultSortCol, defaultSortValue);
 					break;
 				default:
 					break;

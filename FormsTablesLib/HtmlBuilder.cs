@@ -41,7 +41,7 @@ namespace MODS.FormsTablesLib
         #endregion
 
         //build html table
-        public static string BuildTable(List<List<string>> rows, int inputWidth = 10)   //call inside table tags --> id etc already applied
+        public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied
         {
             string tableHTML = null;
 
@@ -50,32 +50,32 @@ namespace MODS.FormsTablesLib
                 if (i == 0)
                 {
                     tableHTML += _headerOpen;                   //<thead>
-                    tableHTML += BuildRow(rows[0], "header", inputWidth);   //<tr><th>...</th></tr>
+                    tableHTML += BuildRow(rows[0], "header");   //<tr><th>...</th></tr>
                     tableHTML += _headerClose;                  //</thead>
                     tableHTML += _bodyOpen;                     //<tbody>
                 }
                 else
                 {
-                    tableHTML += BuildRow(rows[i], "body", inputWidth);
+                    tableHTML += BuildRow(rows[i], "body");
                 }
             }
             tableHTML += _bodyClose;
 
             return tableHTML;
         }
-        private static string BuildRow(List<string> row, string columnType, int inputWidth)
+        private static string BuildRow(List<string> row, string columnType)
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
             rowHTML += _rowOpen;
             foreach (string s in row)
             {
-                rowHTML += BuildColumn(s, columnType, inputWidth);
+                rowHTML += BuildColumn(s, columnType);
             }
             rowHTML += _rowClose;
             return rowHTML;
         }
-        private static string BuildColumn(string value, string columnType, int inputWidth)
+        private static string BuildColumn(string value, string columnType)
         {
             string columnHTML = null;
             string startTag = null;
@@ -116,22 +116,4 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
     }
-	public class TableRow
-	{
-		public List<TableColumn> Columns;
-	}
-	public class TableColumn
-	{
-		public string Value;
-		public string Class = null;
-		public string Id = null;
-		public string Link_Href = null; //if link to page --> <a href="Link_HRef">Value</a>
-										//public bool Input = false;		//if text input --> <input value="Value" />
-		public TableColumn_Input Input = null;
-	}
-	public class TableColumn_Input
-	{
-		public string Type;
-		public string Name; //name = model binding variable	--> https://www.learnrazorpages.com/razor-pages/model-binding#binding-complex-collections
-	}
 }

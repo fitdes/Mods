@@ -57,7 +57,7 @@ namespace MODS.Utils.FuelDataUtils
             PdfDataTags.MetaData metaData = new PdfDataTags.MetaData(FileName, fuel, FuelCertStringToList.ExtractFuelBlend(fullText), FuelCertStringToList.ExtractDate(fullText));
 
             //pulls paginated rows into single structure
-            List<TableRow> tableRow = new List<TableRow>();
+            List<List<string>> tableRow = new List<List<string>>();
             for (int i = 0; i < tableData.Count; i++)
             {
                 for (int j = 0; j < tableData[i].TableRows.Count; j++)
@@ -104,40 +104,30 @@ namespace MODS.Utils.FuelDataUtils
         {
             PdfDataTags.TableData tableData = new PdfDataTags.TableData
             {
-                TableRows = new List<TableRow>()
+                TableRows = new List<List<string>>()
             };
 
-            //if (thisPage == 0)
-            //{
+			//if (thisPage == 0)
+			//{
 
-            //}
+			//}
 
-            //fuel 1 = 95 RON
-            //fuel 2 = 98 RON
-            //fuel 3 = 100 RON
-            //fuel 4 = 102 RON
-            //fuel 5 = diesel
+			//fuel 1 = 95 RON
+			//fuel 2 = 98 RON
+			//fuel 3 = 100 RON
+			//fuel 4 = 102 RON
+			//fuel 5 = diesel
 
-            //List<BookEnd> bookEnds = new List<BookEnd>();
-            //bookEnds = PdfBookends.GenerateBookends(fuel);
+			//List<BookEnd> bookEnds = new List<BookEnd>();
+			//bookEnds = PdfBookends.GenerateBookends(fuel);
 
-            //find date in first page
-
-            tableData.TableRows.Add(new TableRow
-            {
-                Columns = new List<TableColumn>
-                    {
-                        new TableColumn{Value = "Test"},
-                        new TableColumn{Value = "Result"},
-                        new TableColumn{Value = "Info"}
-                    }
-            });
+			//find date in first page
 
             foreach (PdfDataTags.BookEnd bookEnd in bookEnds)
             {
-                TableRow row = FuelCertStringToList.ExtractString(fullText, bookEnd);
+                List<string> row = FuelCertStringToList.ExtractString(fullText, bookEnd);
 
-                if (row.Columns[1].Value != string.Empty)
+                if (row[1] != string.Empty)
                 {
                     tableData.TableRows.Add(row);
                 }

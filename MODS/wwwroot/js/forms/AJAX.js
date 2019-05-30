@@ -283,18 +283,30 @@ if (typeof type !== 'undefined') {
 
 
 function tableFilterSort(method, table) {
-    //programatic
-    var col = null;
-    var value = null;
-    if (method == "filterRow") {
-        col = $("input[name='Filter_Inputs.Type']:checked").val();
-        value = $("#viewmenu_filter_value_select").val();
-    }
-    else if (method == "sort") {
-        col = $("input[name='Sort_Inputs.Type']:checked").val();
-        value = $("input[name='Sort_Inputs.Order']:checked").val();
-    }
-    else if (method == "filterColumn") {
+	//programatic
+	var col = null;
+	var value = null;
+	if (method == "filterRow") {
+		switch (table) {
+			case "update":
+				col = $("input[name='Update_Filter.Type']:checked").val();
+				value = $("#updatefilter_value_select").val();
+				break;
+			case "edit":
+				col = $("input[name='Edit_Filter.Type']:checked").val();
+				value = $("#editfilter_value_select").val();
+				break;
+			default:
+				col = $("input[name='Filter_Inputs.Type']:checked").val();
+				value = $("#filter_value_select").val();
+				break;
+		}
+	}
+	else if (method == "sort") {
+		col = $("input[name='Sort_Inputs.Type']:checked").val();
+		value = $("input[name='Sort_Inputs.Order']:checked").val();
+	}
+	else if (method == "filterColumn") {
 
     }
     var pathname = window.location.pathname;

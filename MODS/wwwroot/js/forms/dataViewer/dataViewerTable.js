@@ -11,8 +11,8 @@ function filterInputDropDown(column) {
 	//actually applying filters to sql tables when they load, and storing/stacking filters, is handled by server-side functions
 
 	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
-	var container = document.getElementById('viewmenu_filter_value_container');
-	var dropdown = document.getElementById('viewmenu_filter_value_select');
+	var container = document.getElementById('filter_value_container');
+	var dropdown = document.getElementById('filter_value_select');
 	var table = document.getElementById('viewmenu_table');
 	//if hidden, unhide div containing dropdowns
 	if (container.style.display == 'none') {

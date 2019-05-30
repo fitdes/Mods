@@ -10,19 +10,19 @@ namespace MODS.Utils.DataViewerUtils
 {
 	public static class BuildTableLINQ
 	{
-		public static (string, string) BuildTable<T>(string type, string method, string col, string value, List<string> columns, 
+		public static (string, string) BuildTable<T>(string area, string type, string method, string col, string value, List<string> columns, 
 			List<string> values, List<string> headers, string defaultSortCol, string defaultSortValue, List<List<string>> htmlElements = null) 
 			where T : class
 		{
 			//filter string
-			string rowFilterString = SortFilterStrings.BuildFilterRowString(type, method, col, value);
+			string rowFilterString = SortFilterStrings.BuildFilterRowString(area, type, method, col, value);
 			//filter columns (edit columns and corresponding values and headers)
 			string columnFilterString = null;
 			(columnFilterString, headers) = SortFilterStrings.BuildFilterColumnString(headers, columns, values);
 			//sort rows
-			string sortString = SortFilterStrings.BuildSortString(type, method, col, value, defaultSortCol, defaultSortValue);
+			string sortString = SortFilterStrings.BuildSortString(area, type, method, col, value, defaultSortCol, defaultSortValue);
 			//display string
-			string displayString = SortFilterStrings.BuildDisplayString(type, method, col, value);
+			string displayString = SortFilterStrings.BuildDisplayString(area, type, method, col, value);
 			//dynamically create linq query
 			using (TestEngContext context = new TestEngContext())
 			{

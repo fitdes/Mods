@@ -7,13 +7,15 @@ namespace FormsTablesLib
 	{
 		public static List<List<string>> Build(List<List<string>> rows, List<List<string>> htmlElements)
 		{
-			foreach (List<string> htmlElement in htmlElements)
+			for (int i = 0; i < htmlElements.Count; i++)
 			{
-				int index = Convert.ToInt32(htmlElement[0]);    //index is first element, value is second
-				string html = htmlElement[1];
-				foreach(List<string> row in rows)
+				int index = Convert.ToInt32(htmlElements[i][0]);    //index is first element, value is second
+				string html = htmlElements[i][1];
+				for (int j = 0; j < rows.Count; j++)
 				{
-					row[index] = html.Replace("###REPLACE###", row[index]);
+					if (html.Contains("###INDEX###"))
+						html = html.Replace("###INDEX###", j.ToString());
+					rows[j][index] = html.Replace("###REPLACE###", rows[j][index]);
 				}
 			}
 			return rows;

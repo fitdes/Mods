@@ -1,9 +1,11 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using FormsTablesLib;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.FormsTablesLib;
+using MODS.Utils.DataViewerUtils;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
 
@@ -16,25 +18,15 @@ namespace MODS.Pages.Services.FuelData
         public FuelPdfData Pdf_Data { get; set; }
 
         public string UploadPdf()
-        //public string UploadPdf(string Supplier)
         {
             string html = string.Empty;
-
-            //instantiate class to build html queries
-            //HtmlBuilder htmlBuilder = new HtmlBuilder();
-
-            //if (Supplier == "Concawe")
-            //{
             PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-            for (int i = 1; i < fuel_certificate.TableRow.Count; i++)
-            {
-                int j = i - 1;
-                //add input element to 2nd column (value column) of table --> allows user to edit values before submitting form
-                //set name attribute as name (as string) of object to bind to
-                fuel_certificate.TableRow[i].Columns[1].Input = new TableColumn_Input { Type = "text", Name = "fuelTableData[" + j + "].Value" };
-            }
-            //html = HtmlBuilder.BuildTable(fuel_certificate.TableRow, 7); //final arg = width of text box
-                                                                         //}
+			fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, TableLists.fuelDataHtmlElements);
+			fuel_certificate.TableRows.Insert(0, new List<string>	//add header row
+			{
+				"Test", "Result", "Info"
+			});
+			html = HtmlBuilder.BuildTable(fuel_certificate.TableRows);
             return html;
         }
 

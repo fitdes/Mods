@@ -101,7 +101,7 @@ namespace MODS.Utils.FuelDataUtils
 
         public class TableData
         {
-            public List<TableRow> TableRows;
+            public List<List<string>> TableRows;
         }
 
 
@@ -123,13 +123,13 @@ namespace MODS.Utils.FuelDataUtils
         public class DataAndSourceDoc
         {
             //holds fuel datas and source pdf as byte array
-            public List<TableRow> TableRow { get; set; }
+            public List<List<string>> TableRows { get; set; }
             public byte[] SourceFileBytes { get; set; }
             public MetaData MetaData { get; set; }
-            public DataAndSourceDoc(List<TableRow> tableRow, byte[] sourceFileBytes,
+            public DataAndSourceDoc(List<List<string>> tableRow, byte[] sourceFileBytes,
                 MetaData metaData)
             {
-                TableRow = tableRow;
+                TableRows = tableRow;
                 SourceFileBytes = sourceFileBytes;
                 MetaData = metaData;
             }
