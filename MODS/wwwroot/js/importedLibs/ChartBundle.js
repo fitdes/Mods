@@ -10,9 +10,7 @@
             (global.Chart = factory());
 }(this, (function () {
     'use strict';
-
-    /* MIT license */
-
+    
     var conversions = {
         rgb2hsl: rgb2hsl,
         rgb2hsv: rgb2hsv,

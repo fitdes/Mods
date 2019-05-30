@@ -7,7 +7,6 @@ using MODS.FormsTablesLib;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Dynamic;
 using System.Threading.Tasks;
 using System.Reflection;
 using System.Linq.Expressions;
@@ -73,6 +72,7 @@ namespace MODS.Pages.Services.Charting
                 chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
             }
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
+
         }
 
         public class ResponseMessage

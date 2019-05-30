@@ -140,7 +140,6 @@ function maxComponentNoFn(formArea) {
 }
 
 function redirect(type) {
-<<<<<<< HEAD
     //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
     var component;
     switch (type) {
@@ -178,7 +177,7 @@ function redirect(type) {
     });
 }
 
-function ajaxPlotLiveData(start, end, channel, location, style) {
+function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
@@ -187,7 +186,7 @@ function ajaxPlotLiveData(start, end, channel, location, style) {
         var plot_type = "bar";
     } else {
         var plot_type = "line";
-    } 
+    }
     //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
@@ -207,7 +206,7 @@ function ajaxPlotLiveData(start, end, channel, location, style) {
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotChart(retData, column_dd, plot_type);
+            plotChart(retData, column_dd, plot_type, seriesNo);
         },
         error: function () {
             plotChart();
@@ -216,11 +215,9 @@ function ajaxPlotLiveData(start, end, channel, location, style) {
     })
 }
 
-function AjaxAddSeries() {
+function AjaxDownload() {
     alert("hey");
-
 }
-
 
 //Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/
 function SendAjax(urlMethod, jsonData, returnFunction) {
@@ -246,98 +243,98 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
     });
 }
 
-=======
-	//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-	var component;
-	switch (type) {
-		case "engineConfig_head":
-			component = "Head";
-			break;
-		case "engineConfig_cam":
-			component = "Cam";
-			break;
-		case "engineConfig_piston":
-			component = "Piston";
-			break;
-		case "engineConfig_injector":
-			component = "Injector";
-			break;
-		case "engineConfig_boost":
-			component = "Boost";
-			break;
-	}
-	window.open("/Services/EngineComponents/New" + component, "_blank");
-	var pathname = window.location.pathname;
-	var handler = "?handler=AJAXRedirect";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			type: type
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
+var component;
+if (typeof type !== 'undefined') {
+    switch (type) {
+        case "engineConfig_head":
+            component = "Head";
+            break;
+        case "engineConfig_cam":
+            component = "Cam";
+            break;
+        case "engineConfig_piston":
+            component = "Piston";
+            break;
+        case "engineConfig_injector":
+            component = "Injector";
+            break;
+        case "engineConfig_boost":
+            component = "Boost";
+            break;
+    }
+    window.open("/Services/EngineComponents/New" + component, "_blank");
+    var pathname = window.location.pathname;
+    var handler = "?handler=AJAXRedirect";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            type: type
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 }
+
 
 function tableFilterSort(method, table) {
-	//programatic
-	var col = null;
-	var value = null;
-	if (method == "filterRow") {
-		col = $("input[name='Filter_Inputs.Type']:checked").val();
-		value = $("#viewmenu_filter_value_select").val();
-	}
-	else if (method == "sort") {
-		col = $("input[name='Sort_Inputs.Type']:checked").val();
-		value = $("input[name='Sort_Inputs.Order']:checked").val();
-	}
-	else if (method == "filterColumn") {
+    //programatic
+    var col = null;
+    var value = null;
+    if (method == "filterRow") {
+        col = $("input[name='Filter_Inputs.Type']:checked").val();
+        value = $("#viewmenu_filter_value_select").val();
+    }
+    else if (method == "sort") {
+        col = $("input[name='Sort_Inputs.Type']:checked").val();
+        value = $("input[name='Sort_Inputs.Order']:checked").val();
+    }
+    else if (method == "filterColumn") {
 
-	}
-	var pathname = window.location.pathname;
-	var handler = "?handler=BuildTable";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			method: method,
-			col: col,
-			value: value
-		},
-		success: function (data) {
-			//programatic
-			var dataArr = $.parseJSON(data);
-			//var dataArr = jQuery.ParseJSON(data);
-			$("#viewmenu_table").html(dataArr[0]);
-			if (method == "filterRow" || method == "resetFilterRow") {
-				$("#filterRowString").html(dataArr[1]);
-				if (method == "resetFilterRow") {
-					$("input[name='Filter_Inputs.Type']").val(["default"]);
-					filterInputHideAll('viewmenu_filter_value_container');
-				}
-			}
-			else if (method == "sort" || method == "resetSort") {
-				$("#sortString").html(dataArr[1]);
-				if (method == "resetSort") {
-					$("input[name='Sort_Inputs.Type']").val(["default"]);
-				}
-			}
-			else if (method == "filterColumn" || method == "resetFilterColumn") {
-				$("#filterColumnString").html(dataArr[1]);
-				//checked
-			}
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+    }
+    var pathname = window.location.pathname;
+    var handler = "?handler=BuildTable";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            method: method,
+            col: col,
+            value: value
+        },
+        success: function (data) {
+            //programatic
+            var dataArr = $.parseJSON(data);
+            //var dataArr = jQuery.ParseJSON(data);
+            $("#viewmenu_table").html(dataArr[0]);
+            if (method == "filterRow" || method == "resetFilterRow") {
+                $("#filterRowString").html(dataArr[1]);
+                if (method == "resetFilterRow") {
+                    $("input[name='Filter_Inputs.Type']").val(["default"]);
+                    filterInputHideAll('viewmenu_filter_value_container');
+                }
+            }
+            else if (method == "sort" || method == "resetSort") {
+                $("#sortString").html(dataArr[1]);
+                if (method == "resetSort") {
+                    $("input[name='Sort_Inputs.Type']").val(["default"]);
+                }
+            }
+            else if (method == "filterColumn" || method == "resetFilterColumn") {
+                $("#filterColumnString").html(dataArr[1]);
+                //checked
+            }
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 }
->>>>>>> origin/Ben's_Branch
