@@ -11,6 +11,8 @@
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
+	string formType = Model.LoadTurbo();
 }
 
 <head>
@@ -36,18 +38,22 @@
 			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
 
 			<div class="newcomponent_text">Customer Part Number<span style="color: red">*</span>:</div>
-			<div class="newComponent_addNewButton" id="newBoost_customerPn_newButton">Enter New</div>
-			<div class="newComponent_selectExistingButton" id="newBoost_customerPn_existingButton" hidden="hidden">Existing</div>
-			<select class="input" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
-			<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="" type="text" hidden="hidden" />
+			@if (formType == "edt")
+			{
+				<select class="input" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
+			}
+			else
+			{
+				<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString("newBoost_customerPn")" type="text" />
+			}
 			<span asp-validation-for="uTurbType.CustomerPn"></span>
 
 			<div class="newcomponent_text">Manufacturer Part Number (if applicable):</div>
-			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="" type="text" />
+			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString("newBoost_manufacturerPn")" type="text" />
 			<span asp-validation-for="uTurbType.ManufacturerPn"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uTurbo.TurbSn" value="" type="text" />
+			<input class="input" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString("newBoost_serialNo")" type="text" />
 			<span asp-validation-for="uTurbo.TurbSn"></span>
 
 			<hr style="width: 30%; margin-left: 35%" />
@@ -59,7 +65,8 @@
 	</div>
 
 	<script>
-		boostListeners();	//call event listeners to run js functions
+		boostLoad('@formType')
+		boostListeners('@formType');	//call event listeners to run js functions
 	</script>
 
 	@section scripts {

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 
-namespace MODS.Pages.Services.EngineComponents
+namespace MODS.Pages.Services.EngineComponents.Coolant
 {
 	public class NewCoolantModel : PageModel
     {

@@ -59,7 +59,7 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string newBoostEditDefaultSortValue = "DESC";
 		public static List<List<string>> newBoostUpdateHtmlElements = new List<List<string>>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/upd/###REPLACE###\">Update<a />" }
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/upd/###REPLACE###\">Create<a />" }
 		};
 		public static List<List<string>> newBoostEditHtmlElements = new List<List<string>>
 		{

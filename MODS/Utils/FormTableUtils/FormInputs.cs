@@ -113,7 +113,7 @@ namespace MODS.Utils.FormTableUtils
 					//engine config (head)
 					case "engineConfig_head_manufacturer":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_manufacturer" + componentNo);
-						goto case "manufacturer";
+						goto case "manufacturer_generic";
 					case "engineConfig_head_partNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_partNo" + componentNo);
 						goto case "newHead_pn";
@@ -139,7 +139,7 @@ namespace MODS.Utils.FormTableUtils
 					//engine config (piston)
 					case "engineConfig_piston_manufacturer":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_piston_manufacturer" + componentNo);
-						goto case "manufacturer";
+						goto case "manufacturer_generic";
 					case "engineConfig_piston_partNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_piston_partNo" + componentNo);
 						goto case "newPiston_pn";
@@ -156,7 +156,7 @@ namespace MODS.Utils.FormTableUtils
 						break;
 					case "engineConfig_injector_manufacturer":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_injector_manufacturer" + componentNo);
-						goto case "manufacturer";
+						goto case "manufacturer_generic";
 					case "engineConfig_injector_partNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_injector_partNo" + componentNo);
 						goto case "newInj_pn";
@@ -169,10 +169,10 @@ namespace MODS.Utils.FormTableUtils
 					//engine config (boost)
 					case "engineConfig_boost_type":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_type" + componentNo);
-						goto case "newBoost_type";
+						goto case "boost_type_generic";
 					case "engineConfig_boost_manufacturer":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_manufacturer" + componentNo);
-						goto case "manufacturer";
+						goto case "manufacturer_generic";
 					case "engineConfig_boost_customerPartNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_customerPartNo" + componentNo);
 						goto case "newBoost_customerPn";
@@ -184,9 +184,13 @@ namespace MODS.Utils.FormTableUtils
 						break;
 					//new boost form
 					case "newBoost_type":
-						query = context.BoostingType.Select(x => x.BoostingType1).ToList();
-						break;
+						selectedValue = access.HttpContext.Session.GetString("newBoost_boostingType");
+						goto case "boost_type_generic";
+					case "newBoost_manufacturer":
+						selectedValue = access.HttpContext.Session.GetString("newBoost_manufacturer");
+						goto case "manufacturer_generic";
 					case "newBoost_customerPn":
+						selectedValue = access.HttpContext.Session.GetString("newBoost_customerPn");
 						query = context.TurbType.Where(x => x.BoostingType.BoostingType1 == condition1
 							&& x.Manufacturer.Manufacturer1 == condition2)
 							.Select(x => x.CustomerPn).ToList();
@@ -210,13 +214,17 @@ namespace MODS.Utils.FormTableUtils
 						query = context.PistonType.Where(x => x.Manufacturer.Manufacturer1 == condition1).Select(x => x.PistonPartNo).ToList();
 						break;
 					//generic manufacturer
-					case "manufacturer":
-					case "newBoost_manufacturer":
 					case "newHead_manufacturer":
 					case "newInj_manufacturer":
 					case "newPiston_manufacturer":
+					case "manufacturer_generic":
 						query = context.Manufacturer.Select(x => x.Manufacturer1).ToList();
 						break;
+					//generic boost type
+					case "boost_type_generic":
+						query = context.BoostingType.Select(x => x.BoostingType1).ToList();
+						break;
+					//default
 					default:
 						return "";
 				}

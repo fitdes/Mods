@@ -99,6 +99,13 @@ namespace MODS.Utils.SessionUtils
 					access.HttpContext.Session.Remove("engineConfig_injConfigId");
 					access.HttpContext.Session.Remove("engineConfig_pistonConfigId");
 					break;
+				case "newBoost":
+					access.HttpContext.Session.Remove("newBoost_boostingType");
+					access.HttpContext.Session.Remove("newBoost_manufacturer");
+					access.HttpContext.Session.Remove("newBoost_customerPn");
+					access.HttpContext.Session.Remove("newBoost_manufacturerPn");
+					access.HttpContext.Session.Remove("newBoost_serialNo");
+					break;
                 default:
                     break;
             }

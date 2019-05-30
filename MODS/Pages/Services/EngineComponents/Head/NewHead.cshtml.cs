@@ -7,12 +7,12 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using MODS.Utils.FormTableUtils;
 
-namespace MODS.Pages.Services.EngineComponents
+namespace MODS.Pages.Services.EngineComponents.Head
 {
 	public class NewHeadModel : PageModel
     {
 		[BindProperty]
-		public Head uHead { get; set; }
+		public Utils.TestEngDb.Head uHead { get; set; }
 		[BindProperty]
 		public HeadType uHeadType { get; set; }
 		[BindProperty]

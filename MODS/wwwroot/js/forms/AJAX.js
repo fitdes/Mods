@@ -159,7 +159,7 @@ function redirect(type) {
 			component = "Boost";
 			break;
 	}
-	window.open("/Services/EngineComponents/New" + component, "_blank");
+	window.open("/Services/EngineComponents/" + component + "/New" + component + "_EnterMenu", "_blank");
 	var pathname = window.location.pathname;
 	var handler = "?handler=AJAXRedirect";
 	var actionpath = pathname + handler;

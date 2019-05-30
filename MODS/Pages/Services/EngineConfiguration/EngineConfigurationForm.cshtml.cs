@@ -293,12 +293,5 @@ namespace MODS.Pages.Services.EngineConfiguration
                 return Page();
             }
         }
-        public IActionResult OnPostBack()
-        {
-            //clear session variables
-            ClearSession.Form("engineConfig");
-            //redirect back to menu
-            return new RedirectToPageResult("/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
-        }
     }
 }

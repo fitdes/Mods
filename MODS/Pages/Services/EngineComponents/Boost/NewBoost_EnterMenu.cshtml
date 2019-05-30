@@ -1,5 +1,6 @@
 ﻿@page
 @model MODS.Pages.Services.EngineComponents.Boost.NewBoost_EnterMenuModel
+@using MODS.Utils.SessionUtils;
 @{
 	ViewData["Title"] = "New Turbo (Data Entry Menu)";
 
@@ -16,6 +17,9 @@
 	string htmlEdit = null;
 	(htmlUpdate, _) = Model.BuildTableWrapper(null, null, null, "update");
 	(htmlEdit, _) = Model.BuildTableWrapper(null, null, null, "edit");
+
+	//clear session
+	ClearSession.Form("newBoost");
 }
 
 <head>
@@ -36,7 +40,7 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Boost Unit:</div>
+			<div class="entermenu_text">Create New Boost Unit (New Customer/Manufacturer Part No):</div>
 			<form method="post">
 				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create New</button>
 			</form>
@@ -44,10 +48,10 @@
 	</div>
 	<hr />
 	<div class="entermenu_container" id="update">
-		<div class="entermenu_text">Create New Boost Unit with Existing Part Number (New Serial Number):</div>
+		<div class="entermenu_text">Create New Boost Unit (Existing Customer/Manufacturer Part No, New Serial No):</div>
 		<button class="entermenu_updatebutton">Create Existing</button>
 		<div id="entermenu_update" style="display: none">
-			<div class="entermenu_text">Choose Part Number to Use:</div>
+			<div class="entermenu_text">Choose Customer/Manufacturer Part No to Use:</div>
 			<form method="post">
 				<div class="accordion_single">
 					<button class="accordion_button" type="button">Filter Data</button>
