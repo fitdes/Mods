@@ -34,10 +34,6 @@
 			</select>
 			<span asp-validation-for="uCamType.CamType1"></span>
 
-			<div class="newcomponent_text">Description:</div>
-			<input class="input" id="newCam_description_input" asp-for="uCamType.CamTypeDesc" value="@HttpContext.Session.GetString("newCam_description")" type="text" />
-			<span asp-validation-for="uCamType.CamTypeDesc"></span>
-
 			<div class="newcomponent_text">Part Number<span style="color: red">*</span>:</div>
 			@if (formType == "edt")
 			{
@@ -48,6 +44,10 @@
 				<input class="input" id="newCam_pn_input" asp-for="uCamType.CamPartNo" value="@HttpContext.Session.GetString("newCam_partNo")" type="text" />
 			}
 			<span asp-validation-for="uCamType.CamPartNo"></span>
+
+			<div class="newcomponent_text">Description:</div>
+			<input class="input" id="newCam_description_input" asp-for="uCamType.CamTypeDesc" value="@HttpContext.Session.GetString("newCam_description")" type="text" />
+			<span asp-validation-for="uCamType.CamTypeDesc"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="uCam.CamSn" value="@HttpContext.Session.GetString("newCam_serialNo")" type="text" />

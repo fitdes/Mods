@@ -33,10 +33,6 @@
 			<select class="input" id="newHead_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.HeadDropDown("newHead_manufacturer"))</select>
 			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
 
-			<div class="newcomponent_text">Description:</div>
-			<input class="input" id="newHead_description_input" asp-for="uHeadType.HeadTypeDesc" value="@HttpContext.Session.GetString("newHead_description")" type="text" spellcheck="false" />
-			<span asp-validation-for="uHeadType.HeadTypeDesc"></span>
-
 			<div class="newcomponent_text">Part Number<span style="color: red">*</span>:</div>
 			@if (formType == "edt")
 			{
@@ -47,6 +43,10 @@
 				<input class="input" id="newHead_pn_input" asp-for="uHeadType.HeadPartNo" value="@HttpContext.Session.GetString("newHead_partNo")" type="text" spellcheck="false" />
 			}
 			<span asp-validation-for="uHeadType.HeadPartNo"></span>
+
+			<div class="newcomponent_text">Description:</div>
+			<input class="input" id="newHead_description_input" asp-for="uHeadType.HeadTypeDesc" value="@HttpContext.Session.GetString("newHead_description")" type="text" spellcheck="false" />
+			<span asp-validation-for="uHeadType.HeadTypeDesc"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="uHead.HeadSn" value="@HttpContext.Session.GetString("newHead_serialNo")" type="text" spellcheck="false" />

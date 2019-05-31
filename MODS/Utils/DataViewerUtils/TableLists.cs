@@ -109,5 +109,33 @@ namespace MODS.Utils.DataViewerUtils
 			new List<string> { "0", "<a class=\"tablelink\" href=\"NewHead/edt/###REPLACE###\">Edit<a />" }
 		};
 		#endregion
+		#region newPiston
+		public static List<string> newPistonUpdatePistoners = new List<string> { "Link", "Manufacturer", "Description", "Part No" };
+		public static List<string> newPistonUpdateColumns = new List<string> { "PistonTypeId", "Manufacturer", "PistonTypeDesc", "PistonPartNo" };
+		public static List<string> newPistonUpdateValues = new List<string> { "PistonTypeId", "Manufacturer.Manufacturer1", "PistonTypeDesc", "PistonPartNo" };
+		public static List<string> newPistonEditPistoners = new List<string> { "Link", "Manufacturer", "Description", "Part No", "Serial No", "Date Added" };
+		public static List<string> newPistonEditColumns = new List<string> { "PistonId", "Manufacturer1", "PistonTypeDesc", "PistonPartNo", "PistonSn",
+			"PistonAdded" };
+		public static List<string> newPistonEditValues = new List<string> { "PistonId", "PistonType.Manufacturer.Manufacturer1", "PistonType.PistonTypeDesc",
+			"PistonType.PistonPartNo", "PistonSn", "PistonAdded" };
+		public static readonly string newPistonUpdateDefaultSortCol = "PistonTypeId";
+		public static readonly string newPistonUpdateDefaultSortValue = "DESC";
+		public static readonly string newPistonEditDefaultSortCol = "PistonAdded";
+		public static readonly string newPistonEditDefaultSortValue = "DESC";
+		public static List<List<string>> newPistonUpdateHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewPiston/upd/###REPLACE###\">Create<a />" }
+		};
+		public static List<List<string>> newPistonEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewPiston/edt/###REPLACE###\">Edit<a />" }
+		};
+		#endregion
+		#region newInj
+		#endregion
+		#region newCoolant
+		#endregion
+		#region newOil
+		#endregion
 	}
 }

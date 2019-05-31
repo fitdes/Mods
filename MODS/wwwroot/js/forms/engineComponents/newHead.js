@@ -93,7 +93,7 @@ function headListeners(formType) {
 	//##### autofills #####
 	$("#newHead_pn_dropDown").on("click", function () {
 		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
+		if (dropDownClicks && formType == "edt") {
 			conditionalAutoFill('newHead', 'description', 'pn', 0);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);

@@ -67,7 +67,7 @@ namespace MODS.Utils.FormTableUtils
 		}
 		public static string DropDowns(string target, string condition1 = null, string condition2 = null, string condition3 = null, int componentNo = 0)
 		{
-			HttpContextAccessor access = new HttpContextAccessor();
+			HttpContextAccessor http = new HttpContextAccessor();
 			string selectedValue = null;
 			List<string> query = new List<string>();
 			using (var context = new TestEngContext())
@@ -76,135 +76,135 @@ namespace MODS.Utils.FormTableUtils
 				{
 					//engine config (general)
 					case "engineConfig_location":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_location");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_location");
 						query = context.LocationType.Select(x => x.LocationType1).ToList();
 						break;
 					case "engineConfig_project":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_project");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_project");
 						query = context.Project.Select(x => (x.ProjectCode + " " + x.EngineType)).ToList();
 						break;
 					case "engineConfig_engineType":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_engineType");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_engineType");
 						query = context.EngType.Select(x => x.EngType1).ToList();
 						break;
 					//engine config (oil)
 					case "engineConfig_oil_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_oil_manufacturer");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_oil_manufacturer");
 						query = context.OilType.Select(x => x.OilManufacturer).Distinct().ToList();
 						break;
 					case "engineConfig_oil_range":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_oil_range");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_oil_range");
 						query = context.OilType.Where(x => x.OilManufacturer == condition1).Select(x => x.OilRange).ToList();
 						break;
 					case "engineConfig_oil_grade":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_oil_grade");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_oil_grade");
 						query = context.OilType.Where(x => x.OilManufacturer == condition1 && x.OilRange == condition2)
 							.Select(x => x.OilGrade).ToList();
 						break;
 					//engine config (coolant)
 					case "engineConfig_coolant_type":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_coolant_type");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_coolant_type");
 						query = context.CoolantType.Select(x => x.CoolantType1).Distinct().ToList();
 						break;
 					case "engineConfig_coolant_ratio":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_coolant_ratio");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_coolant_ratio");
 						query = context.CoolantType.Where(x => x.CoolantType1 == condition1).Select(x => x.CoolantRatio).ToList();
 						break;
 					//engine config (head)
 					case "engineConfig_head_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_manufacturer" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_head_manufacturer" + componentNo);
 						goto case "manufacturer_generic";
 					case "engineConfig_head_partNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_partNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_head_partNo" + componentNo);
 						goto case "head_partNo_generic";
 					case "engineConfig_head_serialNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_serialNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_head_serialNo" + componentNo);
 						query = context.Head.Where(x => x.HeadType.Manufacturer.Manufacturer1 == condition1
 							&& x.HeadType.HeadPartNo == condition2)
 							.Select(x => x.HeadSn).ToList();
 						break;
 					//engine config (cam)
 					case "engineConfig_cam_type":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_cam_type" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_cam_type" + componentNo);
 						query = context.CamType.Select(x => x.CamType1).Distinct().ToList();
 						break;
 					case "engineConfig_cam_partNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_cam_partNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_cam_partNo" + componentNo);
 						goto case "cam_partNo_generic";
 					case "engineConfig_cam_serialNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_cam_serialNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_cam_serialNo" + componentNo);
 						query = context.Cam.Where(x => x.CamType.CamType1 == condition1 && x.CamType.CamPartNo == condition2)
 							.Select(x => x.CamSn).ToList();
 						break;
 					//engine config (piston)
 					case "engineConfig_piston_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_piston_manufacturer" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_piston_manufacturer" + componentNo);
 						goto case "manufacturer_generic";
 					case "engineConfig_piston_partNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_piston_partNo" + componentNo);
-						goto case "newPiston_pn";
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_piston_partNo" + componentNo);
+						goto case "piston_partNo_generic";
 					case "engineConfig_piston_serialNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_piston_serialNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_piston_serialNo" + componentNo);
 						query = context.Piston.Where(x => x.PistonType.Manufacturer.Manufacturer1 == condition1
 							&& x.PistonType.PistonPartNo == condition2)
 							.Select(x => x.PistonSn).Distinct().ToList();
 						break;
 					//engine config (injector)
 					case "engineConfig_injector_type":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_injector_type");
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_injector_type");
 						query = context.InjType.Select(x => x.InjType1).Distinct().ToList();
 						break;
 					case "engineConfig_injector_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_injector_manufacturer" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_injector_manufacturer" + componentNo);
 						goto case "manufacturer_generic";
 					case "engineConfig_injector_partNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_injector_partNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_injector_partNo" + componentNo);
 						goto case "newInj_pn";
 					case "engineConfig_injector_serialNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_injector_serialNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_injector_serialNo" + componentNo);
 						query = context.Inj.Where(x => x.InjType.InjType1 == condition1 && x.InjType.Manufacturer.Manufacturer1 == condition2
 							&& x.InjType.InjPartNo == condition3)
 							.Select(x => x.InjSn).Distinct().ToList();
 						break;
 					//engine config (boost)
 					case "engineConfig_boost_type":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_type" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_boost_type" + componentNo);
 						goto case "boost_type_generic";
 					case "engineConfig_boost_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_manufacturer" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_boost_manufacturer" + componentNo);
 						goto case "manufacturer_generic";
 					case "engineConfig_boost_customerPartNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_customerPartNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_boost_customerPartNo" + componentNo);
 						goto case "newBoost_customerPn";
 					case "engineConfig_boost_serialNo":
-						selectedValue = access.HttpContext.Session.GetString("engineConfig_boost_serialNo" + componentNo);
+						selectedValue = http.HttpContext.Session.GetString("engineConfig_boost_serialNo" + componentNo);
 						query = context.Turbo.Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
 							&& x.TurbType.Manufacturer.Manufacturer1 == condition2 && x.TurbType.CustomerPn == condition3)
 							.Select(x => x.TurbSn).ToList();
 						break;
 					//new boost form
 					case "newBoost_type":
-						selectedValue = access.HttpContext.Session.GetString("newBoost_boostingType");
+						selectedValue = http.HttpContext.Session.GetString("newBoost_boostingType");
 						goto case "boost_type_generic";
 					case "newBoost_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("newBoost_manufacturer");
+						selectedValue = http.HttpContext.Session.GetString("newBoost_manufacturer");
 						goto case "manufacturer_generic";
 					case "newBoost_customerPn":
-						selectedValue = access.HttpContext.Session.GetString("newBoost_customerPn");
+						selectedValue = http.HttpContext.Session.GetString("newBoost_customerPn");
 						query = context.TurbType.Where(x => x.BoostingType.BoostingType1 == condition1
 							&& x.Manufacturer.Manufacturer1 == condition2)
 							.Select(x => x.CustomerPn).ToList();
 						break;
 					//new cam form
 					case "newCam_pn":
-						selectedValue = access.HttpContext.Session.GetString("newCam_partNo");
+						selectedValue = http.HttpContext.Session.GetString("newCam_partNo");
 						goto case "cam_partNo_generic";
 					//new head form
 					case "newHead_manufacturer":
-						selectedValue = access.HttpContext.Session.GetString("newHead_manufacturer");
+						selectedValue = http.HttpContext.Session.GetString("newHead_manufacturer");
 						goto case "manufacturer_generic";
 					case "newHead_pn":
-						selectedValue = access.HttpContext.Session.GetString("newHead_partNo");
+						selectedValue = http.HttpContext.Session.GetString("newHead_partNo");
 						goto case "head_partNo_generic";
 					//new inj form
 					case "newInj_pn":
@@ -212,12 +212,14 @@ namespace MODS.Utils.FormTableUtils
 							.Select(x => x.InjPartNo).Distinct().ToList();
 						break;
 					//new piston form
+					case "newPiston_manufacturer":
+						selectedValue = http.HttpContext.Session.GetString("newPiston_manufacturer");
+						goto case "manufacturer_generic";
 					case "newPiston_pn":
-						query = context.PistonType.Where(x => x.Manufacturer.Manufacturer1 == condition1).Select(x => x.PistonPartNo).ToList();
-						break;
+						selectedValue = http.HttpContext.Session.GetString("newPiston_partNo");
+						goto case "piston_partNo_generic";
 					//generic manufacturer
 					case "newInj_manufacturer":
-					case "newPiston_manufacturer":
 					case "manufacturer_generic":
 						query = context.Manufacturer.Select(x => x.Manufacturer1).ToList();
 						break;
@@ -225,7 +227,7 @@ namespace MODS.Utils.FormTableUtils
 					case "boost_type_generic":
 						query = context.BoostingType.Select(x => x.BoostingType1).ToList();
 						break;
-					//generic cam type
+					//generic cam part no
 					case "cam_partNo_generic":
 						query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();
 						break;
@@ -233,6 +235,10 @@ namespace MODS.Utils.FormTableUtils
 					case "head_partNo_generic":
 						query = context.HeadType.Where(x => x.Manufacturer.Manufacturer1 == condition1)
 							.Select(x => x.HeadPartNo).ToList();
+						break;
+					//generic piston part no
+					case "piston_partNo_generic":
+						query = context.PistonType.Where(x => x.Manufacturer.Manufacturer1 == condition1).Select(x => x.PistonPartNo).ToList();
 						break;
 					//default
 					default:

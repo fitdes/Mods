@@ -80,5 +80,31 @@ namespace MODS.Utils.EngineComponentsUtils
 			}
 			return cylNo;
 		}
+		public static void PistonType (PistonType pistonType)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newPiston_manufacturer", pistonType.Manufacturer.Manufacturer1);
+			if (pistonType.PistonTypeDesc != null)
+				http.HttpContext.Session.SetString("newPiston_description", pistonType.PistonTypeDesc);
+			http.HttpContext.Session.SetString("newPiston_partNo", pistonType.PistonPartNo);
+		}
+		public static void Piston (Piston piston)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newPiston_manufacturer", piston.PistonType.Manufacturer.Manufacturer1);
+			if (piston.PistonType.PistonTypeDesc != null)
+				http.HttpContext.Session.SetString("newPiston_description", piston.PistonType.PistonTypeDesc);
+			http.HttpContext.Session.SetString("newPiston_partNo", piston.PistonType.PistonPartNo);
+			http.HttpContext.Session.SetString("newPiston_serialNo", piston.PistonSn);
+		}
+		public static void PistonMeas (PistonMeas pistonMeas)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newPiston_creviceVol", pistonMeas.CreviceVol.ToString());
+			http.HttpContext.Session.SetString("newPiston_buttGap", pistonMeas.ButtGap.ToString());
+			http.HttpContext.Session.SetString("newPiston_cylVol", pistonMeas.CylVol.ToString());
+			http.HttpContext.Session.SetString("newPiston_ringGap", pistonMeas.RingGap.ToString());
+			http.HttpContext.Session.SetString("newPiston_cylNum", pistonMeas.CylNum.ToString());
+		}
 	}
 }

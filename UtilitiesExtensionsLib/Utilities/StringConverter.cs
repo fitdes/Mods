@@ -81,6 +81,7 @@
 				case "Manufacturer.Manufacturer1":
 				case "TurbType.Manufacturer.Manufacturer1":
 				case "HeadType.Manufacturer.Manufacturer1":
+				case "PistonType.Manufacturer.Manufacturer1":
 					val = "Manufacturer";
 					break;
 				case "CustomerPn":
@@ -97,6 +98,7 @@
 				case "TurbAdded":
 				case "CamAdded":
 				case "HeadAdded":
+				case "PistonAdded":
 					val = "Date Added";
 					break;
 				case "CamType1":
@@ -123,6 +125,17 @@
 					val = "Part No";
 					break;
 				case "HeadSn":
+					val = "Serial No";
+					break;
+				case "PistonTypeDesc":
+				case "PistonType.PistonTypeDesc":
+					val = "Description";
+					break;
+				case "PistonPartNo":
+				case "PistonType.PistonPartNo":
+					val = "Part No";
+					break;
+				case "PistonSn":
 					val = "Serial No";
 					break;
 				default:
