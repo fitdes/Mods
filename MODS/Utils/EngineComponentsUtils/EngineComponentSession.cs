@@ -44,9 +44,41 @@ namespace MODS.Utils.EngineComponentsUtils
 				http.HttpContext.Session.SetString("newCam_description", cam.CamType.CamTypeDesc);
 			http.HttpContext.Session.SetString("newCam_partNo", cam.CamType.CamPartNo);
 			http.HttpContext.Session.SetString("newCam_serialNo", cam.CamSn);
-			http.HttpContext.Session.SetString("newCam_duration", cam.CamType.CamDuration.ToString());
+			/*http.HttpContext.Session.SetString("newCam_duration", cam.CamType.CamDuration.ToString());
 			http.HttpContext.Session.SetString("newCam_maxLift", cam.CamType.CamMaxLift.ToString());
-			http.HttpContext.Session.SetObject("newCam_profile", cam.CamType.CamProfile);
+			http.HttpContext.Session.SetObject("newCam_profile", cam.CamType.CamProfile);*/
+		}
+		public static void HeadType (HeadType headType)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newHead_manufacturer", headType.Manufacturer.Manufacturer1);
+			if (headType.HeadTypeDesc != null)
+				http.HttpContext.Session.SetString("newHead_description", headType.HeadTypeDesc);
+			http.HttpContext.Session.SetString("newHead_partNo", headType.HeadPartNo);
+		}
+		public static void Head (Head head)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newHead_manufacturer", head.HeadType.Manufacturer.Manufacturer1);
+			if (head.HeadType.HeadTypeDesc != null)
+				http.HttpContext.Session.SetString("newHead_description", head.HeadType.HeadTypeDesc);
+			http.HttpContext.Session.SetString("newHead_partNo", head.HeadType.HeadPartNo);
+			http.HttpContext.Session.SetString("newHead_serialNo", head.HeadSn);
+		}
+		public static int HeadMeas (HeadMeas headMeas)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			int cylNo = 0;
+			for (int i = 1; i <= 12; i++)
+			{
+				var chamberVol = headMeas.GetType().GetProperty("ChamberVol" + i).GetValue(headMeas, null);
+				if (chamberVol != null)
+				{
+					http.HttpContext.Session.SetString("newHead_chamberVol" + i, chamberVol.ToString());
+					cylNo++;
+				}
+			}
+			return cylNo;
 		}
 	}
 }

@@ -116,7 +116,7 @@ namespace MODS.Utils.FormTableUtils
 						goto case "manufacturer_generic";
 					case "engineConfig_head_partNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_partNo" + componentNo);
-						goto case "newHead_pn";
+						goto case "head_partNo_generic";
 					case "engineConfig_head_serialNo":
 						selectedValue = access.HttpContext.Session.GetString("engineConfig_head_serialNo" + componentNo);
 						query = context.Head.Where(x => x.HeadType.Manufacturer.Manufacturer1 == condition1
@@ -200,10 +200,12 @@ namespace MODS.Utils.FormTableUtils
 						selectedValue = access.HttpContext.Session.GetString("newCam_partNo");
 						goto case "cam_partNo_generic";
 					//new head form
+					case "newHead_manufacturer":
+						selectedValue = access.HttpContext.Session.GetString("newHead_manufacturer");
+						goto case "manufacturer_generic";
 					case "newHead_pn":
-						query = context.HeadType.Where(x => x.Manufacturer.Manufacturer1 == condition1)
-							.Select(x => x.HeadPartNo).ToList();
-						break;
+						selectedValue = access.HttpContext.Session.GetString("newHead_partNo");
+						goto case "head_partNo_generic";
 					//new inj form
 					case "newInj_pn":
 						query = context.InjType.Where(x => x.InjType1 == condition1 && x.Manufacturer.Manufacturer1 == condition2)
@@ -214,7 +216,6 @@ namespace MODS.Utils.FormTableUtils
 						query = context.PistonType.Where(x => x.Manufacturer.Manufacturer1 == condition1).Select(x => x.PistonPartNo).ToList();
 						break;
 					//generic manufacturer
-					case "newHead_manufacturer":
 					case "newInj_manufacturer":
 					case "newPiston_manufacturer":
 					case "manufacturer_generic":
@@ -227,6 +228,11 @@ namespace MODS.Utils.FormTableUtils
 					//generic cam type
 					case "cam_partNo_generic":
 						query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();
+						break;
+					//generic head part no
+					case "head_partNo_generic":
+						query = context.HeadType.Where(x => x.Manufacturer.Manufacturer1 == condition1)
+							.Select(x => x.HeadPartNo).ToList();
 						break;
 					//default
 					default:

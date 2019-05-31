@@ -115,6 +115,16 @@ namespace MODS.Utils.SessionUtils
 					access.HttpContext.Session.Remove("newCam_maxLift");
 					access.HttpContext.Session.Remove("newCam_profile");
 					break;
+				case "newHead":
+					access.HttpContext.Session.Remove("newHead_manufacturer");
+					access.HttpContext.Session.Remove("newHead_description");
+					access.HttpContext.Session.Remove("newHead_partNo");
+					access.HttpContext.Session.Remove("newHead_serialNo");
+					for (int i = 1; i <= 12; i++)
+					{
+						access.HttpContext.Session.Remove("newHead_chamberVol" + i);
+					}
+					break;
 				default:
                     break;
             }
