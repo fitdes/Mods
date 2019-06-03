@@ -13,7 +13,7 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 		{
 			if (ModelState.IsValid)
 			{
-				return new RedirectResult("/Services/EngineComponents/NewHead/NewHead/new/0");
+				return new RedirectResult("/Services/EngineComponents/NewPiston/NewPiston/new/0");
 			}
 			else
 			{
@@ -52,7 +52,7 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 					type = "newPistonUpdate";
 					columns = TableLists.newPistonUpdateColumns;
 					values = TableLists.newPistonUpdateValues;
-					headers = TableLists.newPistonUpdatePistoners;
+					headers = TableLists.newPistonUpdateHeaders;
 					defaultSortCol = TableLists.newPistonUpdateDefaultSortCol;
 					defaultSortValue = TableLists.newPistonUpdateDefaultSortValue;
 					htmlElements = TableLists.newPistonUpdateHtmlElements;
@@ -63,7 +63,7 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 					type = "newPistonEdit";
 					columns = TableLists.newPistonEditColumns;
 					values = TableLists.newPistonEditValues;
-					headers = TableLists.newPistonEditPistoners;
+					headers = TableLists.newPistonEditHeaders;
 					defaultSortCol = TableLists.newPistonEditDefaultSortCol;
 					defaultSortValue = TableLists.newPistonEditDefaultSortValue;
 					htmlElements = TableLists.newPistonEditHtmlElements;

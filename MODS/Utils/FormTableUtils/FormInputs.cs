@@ -207,10 +207,12 @@ namespace MODS.Utils.FormTableUtils
 						selectedValue = http.HttpContext.Session.GetString("newHead_partNo");
 						goto case "head_partNo_generic";
 					//new inj form
+					case "newInj_manufacturer":
+						selectedValue = http.HttpContext.Session.GetString("newInj_manufacturer");
+						goto case "manufacturer_generic";
 					case "newInj_pn":
-						query = context.InjType.Where(x => x.InjType1 == condition1 && x.Manufacturer.Manufacturer1 == condition2)
-							.Select(x => x.InjPartNo).Distinct().ToList();
-						break;
+						selectedValue = http.HttpContext.Session.GetString("newInj_partNo");
+						goto case "inj_partNo_generic";
 					//new piston form
 					case "newPiston_manufacturer":
 						selectedValue = http.HttpContext.Session.GetString("newPiston_manufacturer");
@@ -219,7 +221,6 @@ namespace MODS.Utils.FormTableUtils
 						selectedValue = http.HttpContext.Session.GetString("newPiston_partNo");
 						goto case "piston_partNo_generic";
 					//generic manufacturer
-					case "newInj_manufacturer":
 					case "manufacturer_generic":
 						query = context.Manufacturer.Select(x => x.Manufacturer1).ToList();
 						break;
@@ -239,6 +240,11 @@ namespace MODS.Utils.FormTableUtils
 					//generic piston part no
 					case "piston_partNo_generic":
 						query = context.PistonType.Where(x => x.Manufacturer.Manufacturer1 == condition1).Select(x => x.PistonPartNo).ToList();
+						break;
+					//generic inj part no
+					case "inj_partNo_generic":
+						query = context.InjType.Where(x => x.InjType1 == condition1 && x.Manufacturer.Manufacturer1 == condition2)
+							.Select(x => x.InjPartNo).Distinct().ToList();
 						break;
 					//default
 					default:

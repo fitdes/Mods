@@ -106,5 +106,32 @@ namespace MODS.Utils.EngineComponentsUtils
 			http.HttpContext.Session.SetString("newPiston_ringGap", pistonMeas.RingGap.ToString());
 			http.HttpContext.Session.SetString("newPiston_cylNum", pistonMeas.CylNum.ToString());
 		}
+		public static void InjType (InjType injType)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newInj_injType", injType.InjType1);
+			http.HttpContext.Session.SetString("newInj_manufacturer", injType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString("newInj_partNo", injType.InjPartNo);
+			if (injType.NozzelCnt != null)
+				http.HttpContext.Session.SetString("newInj_nozzelCnt", injType.NozzelCnt.ToString());
+			if (injType.QStatRefPress != null)
+				http.HttpContext.Session.SetString("newInj_qStatRefPress", injType.QStatRefPress.ToString());
+			if (injType.MaxPress != null)
+				http.HttpContext.Session.SetString("newInj_maxPress", injType.MaxPress.ToString());
+		}
+		public static void Inj (Inj inj)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newInj_injType", inj.InjType.InjType1);
+			http.HttpContext.Session.SetString("newInj_manufacturer", inj.InjType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString("newInj_partNo", inj.InjType.InjPartNo);
+			http.HttpContext.Session.SetString("newInj_serialNo", inj.InjSn);
+			if (inj.InjType.NozzelCnt != null)
+				http.HttpContext.Session.SetString("newInj_nozzelCnt", inj.InjType.NozzelCnt.ToString());
+			if (inj.InjType.QStatRefPress != null)
+				http.HttpContext.Session.SetString("newInj_qStatRefPress", inj.InjType.QStatRefPress.ToString());
+			if (inj.InjType.MaxPress != null)
+				http.HttpContext.Session.SetString("newInj_maxPress", inj.InjType.MaxPress.ToString());
+		}
 	}
 }

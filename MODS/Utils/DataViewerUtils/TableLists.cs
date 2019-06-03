@@ -110,10 +110,10 @@ namespace MODS.Utils.DataViewerUtils
 		};
 		#endregion
 		#region newPiston
-		public static List<string> newPistonUpdatePistoners = new List<string> { "Link", "Manufacturer", "Description", "Part No" };
+		public static List<string> newPistonUpdateHeaders = new List<string> { "Link", "Manufacturer", "Description", "Part No" };
 		public static List<string> newPistonUpdateColumns = new List<string> { "PistonTypeId", "Manufacturer", "PistonTypeDesc", "PistonPartNo" };
 		public static List<string> newPistonUpdateValues = new List<string> { "PistonTypeId", "Manufacturer.Manufacturer1", "PistonTypeDesc", "PistonPartNo" };
-		public static List<string> newPistonEditPistoners = new List<string> { "Link", "Manufacturer", "Description", "Part No", "Serial No", "Date Added" };
+		public static List<string> newPistonEditHeaders = new List<string> { "Link", "Manufacturer", "Description", "Part No", "Serial No", "Date Added" };
 		public static List<string> newPistonEditColumns = new List<string> { "PistonId", "Manufacturer1", "PistonTypeDesc", "PistonPartNo", "PistonSn",
 			"PistonAdded" };
 		public static List<string> newPistonEditValues = new List<string> { "PistonId", "PistonType.Manufacturer.Manufacturer1", "PistonType.PistonTypeDesc",
@@ -132,10 +132,39 @@ namespace MODS.Utils.DataViewerUtils
 		};
 		#endregion
 		#region newInj
+		public static List<string> newInjUpdateHeaders = new List<string> { "Link", "Inj Type", "Manufacturer", "Part No" };
+		public static List<string> newInjUpdateColumns = new List<string> { "InjTypeId", "InjType", "Manufacturer", "InjPartNo" };
+		public static List<string> newInjUpdateValues = new List<string> { "InjTypeId", "InjType1", "Manufacturer.Manufacturer1", "InjPartNo" };
+		public static List<string> newInjEditHeaders = new List<string> { "Link", "Inj Type", "Manufacturer", "Part No", "Serial No", "Date Added" };
+		public static List<string> newInjEditColumns = new List<string> { "InjId", "InjType", "Manufacturer1", "InjPartNo", "InjSn",
+			"InjAdded" };
+		public static List<string> newInjEditValues = new List<string> { "InjId", "InjType.InjType1", "InjType.Manufacturer.Manufacturer1",
+			"InjType.InjPartNo", "InjSn", "InjAdded" };
+		public static readonly string newInjUpdateDefaultSortCol = "InjTypeId";
+		public static readonly string newInjUpdateDefaultSortValue = "DESC";
+		public static readonly string newInjEditDefaultSortCol = "InjAdded";
+		public static readonly string newInjEditDefaultSortValue = "DESC";
+		public static List<List<string>> newInjUpdateHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewInjector/upd/###REPLACE###\">Create<a />" }
+		};
+		public static List<List<string>> newInjEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewInjector/edt/###REPLACE###\">Edit<a />" }
+		};
 		#endregion
 		#region newCoolant
 		#endregion
 		#region newOil
+		public static List<string> newOilEditHeaders = new List<string> { "Link", "Manufacturer", "Range", "Grade" };
+		public static List<string> newOilEditColumns = new List<string> { "OilTypeId", "OilManufacturer", "OilRange", "OilGrade" };
+		public static List<string> newOilEditValues = new List<string> { "OilTypeId", "OilManufacturer", "OilRange", "OilGrade" };
+		public static readonly string newOilEditDefaultSortCol = "OilManufacturer";
+		public static readonly string newOilEditDefaultSortValue = "DESC";
+		public static List<List<string>> newOilEditHtmlElements = new List<List<string>>
+		{
+			new List<string> { "0", "<a class=\"tablelink\" href=\"NewOil/edt/###REPLACE###\">Edit<a />" }
+		};
 		#endregion
 	}
 }

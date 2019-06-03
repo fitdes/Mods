@@ -143,6 +143,15 @@ namespace MODS.Utils.SessionUtils
 					http.HttpContext.Session.Remove("newPiston_ringGap");
 					http.HttpContext.Session.Remove("newPiston_cylNum");
 					break;
+				case "newInj":
+					http.HttpContext.Session.Remove("newInj_injType");
+					http.HttpContext.Session.Remove("newInj_manufacturer");
+					http.HttpContext.Session.Remove("newInj_partNo");
+					http.HttpContext.Session.Remove("newInj_serialNo");
+					http.HttpContext.Session.Remove("newInj_nozzelCnt");
+					http.HttpContext.Session.Remove("newInj_qStatRefPress");
+					http.HttpContext.Session.Remove("newInj_maxPress");
+					break;
 				default:
                     break;
             }

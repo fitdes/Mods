@@ -4,6 +4,10 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
 using System.Linq;
 using MODS.Utils.FormTableUtils;
+using MODS.Utils.SessionUtils;
+using System;
+using Microsoft.EntityFrameworkCore;
+using MODS.Utils.EngineComponentsUtils;
 
 namespace MODS.Pages.Services.EngineComponents.NewInj
 {
@@ -16,26 +20,69 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 		[BindProperty]
 		public Manufacturer uManufacturer { get; set; }
 
+		public (string, string) LoadInjector()
+		{
+			ClearSession.Form("newInj");
+			string formType = RouteData.Values["text"].ToString();
+			int formId = Convert.ToInt32(RouteData.Values["id"]);
+			string injTypeString = null;
+			if (formType != "new")
+			{
+				using (TestEngContext context = new TestEngContext())
+				{
+					if (formType == "upd")
+					{
+						var injType = context.InjType.Where(x => x.InjTypeId == formId).Include(x => x.Manufacturer).Single();
+						EngineComponentSession.InjType(injType);
+						injTypeString = injType.InjType1;
+					}
+					else if (formType == "edt")
+					{
+						var inj = context.Inj.Where(x => x.InjId == formId).Include(x => x.InjType).Include(x => x.InjType.Manufacturer)
+							.Single();
+						EngineComponentSession.Inj(inj);
+						injTypeString = inj.InjType.InjType1;
+					}
+				}
+			}
+			return (formType, injTypeString);
+		}
 		public void SaveInjector()
 		{
+			string formType = RouteData.Values["text"].ToString();
+			int formId = Convert.ToInt32(RouteData.Values["id"]);
+
 			using (var context = new TestEngContext())
 			{
-				var InjTypeQuery = context.InjType
+				if (formType == "new" || formType == "upd")
+				{
+					var InjTypeQuery = context.InjType
 					.Where(x => x.InjType1 == uInjType.InjType1)
 					.Where(x => x.InjPartNo == uInjType.InjPartNo)
 					.Where(x => x.Manufacturer.Manufacturer1 == uManufacturer.Manufacturer1)
 					.SingleOrDefault();
-				if (InjTypeQuery != null)
-				{
-					uInj.InjTypeId = InjTypeQuery.InjTypeId;
+					if (InjTypeQuery != null)
+					{
+						uInj.InjTypeId = InjTypeQuery.InjTypeId;
+					}
+					else
+					{
+						uInjType.ManufacturerId =
+							context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
+						uInj.InjType = uInjType;
+					}
+					context.Inj.Add(uInj);
 				}
-				else
+				else if (formType == "edt")
 				{
-					uInjType.ManufacturerId =
-						context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-					uInj.InjType = uInjType;
+					var existingInj = context.Inj.Where(x => x.InjId == formId).Single();
+					int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
+					existingInj.InjTypeId = context.InjType.Where(x => x.ManufacturerId == manufacturerId)
+						.Where(x => x.InjType1 == uInjType.InjType1)
+						.Where(x => x.InjPartNo == uInjType.InjPartNo)
+						.Single().InjTypeId;
+					existingInj.InjSn = uInj.InjSn;
 				}
-				context.Inj.Add(uInj);
 				context.SaveChanges();
 			}
 		}
@@ -53,6 +100,8 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 			{
 				//save data
 				SaveInjector();
+				//clear session
+				ClearSession.Form("newInj");
 				//session
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "New Injector Form");

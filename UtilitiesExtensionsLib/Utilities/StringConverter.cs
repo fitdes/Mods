@@ -82,6 +82,7 @@
 				case "TurbType.Manufacturer.Manufacturer1":
 				case "HeadType.Manufacturer.Manufacturer1":
 				case "PistonType.Manufacturer.Manufacturer1":
+				case "InjType.Manufacturer.Manufacturer1":
 					val = "Manufacturer";
 					break;
 				case "CustomerPn":
@@ -137,6 +138,26 @@
 					break;
 				case "PistonSn":
 					val = "Serial No";
+					break;
+				case "InjType1":
+				case "InjType.InjType1":
+					val = "Inj Type";
+					break;
+				case "InjPartNo":
+				case "InjType.InjPartNo":
+					val = "Part No";
+					break;
+				case "InjSn":
+					val = "Serial No";
+					break;
+				case "OilManufacturer":
+					val = "Manufacturer";
+					break;
+				case "OilRange":
+					val = "Range";
+					break;
+				case "OilGrade":
+					val = "Grade";
 					break;
 				default:
 					break;

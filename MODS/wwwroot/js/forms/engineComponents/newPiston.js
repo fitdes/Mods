@@ -2,7 +2,7 @@
 	if (formType == "edt") {
 		conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
 		setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0); }, 100);
-		if (pistonMeasCheck) {
+		if (pistonMeasCheck == "True") {
 			$("input:radio[name='PistonMeasCheck'][value='yes']").prop("checked", true);
 			$("#newPiston_crevvol").prop("disabled", false);
 			$("#newPiston_crevvol").prop("hidden", false);

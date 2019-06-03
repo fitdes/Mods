@@ -39,3 +39,13 @@ function showEdit() {
 		setTimeout(function () { edit.style.display = "none"; }, 500);
 	}
 }
+function showEditOnly() {
+	var edit = document.getElementById("entermenu_edit");
+	if (edit.style.display === "none") {
+		$(edit).slideToggle(500);
+		edit.style.display = "block";
+	} else {
+		$(edit).slideToggle(500);
+		setTimeout(function () { edit.style.display = "none"; }, 500);
+	}
+}

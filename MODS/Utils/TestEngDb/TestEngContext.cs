@@ -5267,11 +5267,13 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.InjTypeId).HasColumnName("injTypeId");
 
                 entity.Property(e => e.InjPartNo)
+                    .IsRequired()
                     .HasColumnName("injPartNo")
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.InjType1)
+                    .IsRequired()
                     .HasColumnName("injType")
                     .HasMaxLength(50)
                     .IsUnicode(false);
@@ -5291,6 +5293,7 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.Manufacturer)
                     .WithMany(p => p.InjType)
                     .HasForeignKey(d => d.ManufacturerId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_injType_manufacturer");
             });
 
@@ -6021,7 +6024,6 @@ namespace MODS.Utils.TestEngDb
                     .IsUnicode(false);
 
                 entity.Property(e => e.PistonTypeDesc)
-                    .IsRequired()
                     .HasColumnName("pistonTypeDesc")
                     .HasMaxLength(50)
                     .IsUnicode(false);
