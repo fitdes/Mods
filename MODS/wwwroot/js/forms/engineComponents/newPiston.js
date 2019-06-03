@@ -22,6 +22,15 @@
 			$("#newPiston_hrmeas").prop("hidden", false);
 		}
 	}
+	if (formType == "upd") {
+		$("#newPiston_manufacturer_dropDown").prop("disabled", true);
+		$("#newPiston_partNo_input").prop("readonly", true);
+		$("#newPiston_partNo_input").removeClass("input");
+		$("#newPiston_partNo_input").addClass("readonlyInput");
+		$("#newPiston_description_input").prop("readonly", true);
+		$("#newPiston_description_input").removeClass("input");
+		$("#newPiston_description_input").addClass("readonlyInput");
+	}
 }
 function pistonListeners(formType) {
 	//##### pistonmeas inputs #####
@@ -83,5 +92,5 @@ function pistonListeners(formType) {
 	});
 
 	//##### form submission #####
-	$("#engineComponentSubmit").on("click", function () { formSubmit() });
+	$("#engineComponentSubmit").on("click", function () { $("#newPiston_manufacturer_dropDown").prop("disabled", false); });
 }

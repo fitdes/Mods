@@ -15,7 +15,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 		[BindProperty]
 		public CoolantType uCoolantType { get; set; }
 
-		public void LoadCoolant()
+		public string LoadCoolant()
 		{
 			ClearSession.Form("newCoolant");
 			string formType = RouteData.Values["text"].ToString();
@@ -28,6 +28,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 					EngineComponentSession.CoolantType(coolantType);
 				}
 			}
+			return formType;
 		}
 		public void SaveCoolant()
 		{

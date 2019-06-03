@@ -12,7 +12,7 @@
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
 
-	Model.LoadOil();
+	string formType = Model.LoadOil();
 }
 
 <head>
@@ -21,7 +21,14 @@
 </head>
 
 <body>
-	<div class="newcomponent_heading">Create New Oil Data</div>
+	@if (formType == "new" || formType == "upd")
+	{
+		<div class="newcomponent_heading">Create New Oil Type</div>
+	}
+	else if (formType == "edt")
+	{
+		<div class="newcomponent_heading">Correct Oil Type Errors</div>
+	}
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
@@ -39,8 +46,8 @@
 			<span asp-validation-for="uOilType.OilGrade"></span>
 
 			@*<div class="newcomponent_text">Oil DataSheet (.pdf):</div>
-			<input class="inputFile"type="file" accept=".pdf" asp-for="Datasheet" />
-			<span asp-validation-for="Datasheet"></span>*@
+				<input class="inputFile"type="file" accept=".pdf" asp-for="Datasheet" />
+				<span asp-validation-for="Datasheet"></span>*@
 
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
@@ -48,10 +55,6 @@
 			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
 		</form>
 	</div>
-
-	<script>
-		oilListeners();
-	</script>
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")

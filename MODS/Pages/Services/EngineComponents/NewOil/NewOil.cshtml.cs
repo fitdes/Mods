@@ -17,7 +17,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 		//[FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
 		//public IFormFile Datasheet { get; set; }
 
-		public void LoadOil()
+		public string LoadOil()
 		{
 			ClearSession.Form("newOil");
 			string formType = RouteData.Values["text"].ToString();
@@ -30,6 +30,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 					EngineComponentSession.OilType(oilType);
 				}
 			}
+			return formType;
 		}
 		public void SaveOil()
 		{

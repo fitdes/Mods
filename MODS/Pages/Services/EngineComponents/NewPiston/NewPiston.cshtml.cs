@@ -90,8 +90,8 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 				{
 					var existingPiston = context.Piston.Where(x => x.PistonId == formId).Single();
 					int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-					existingPiston.PistonTypeId = context.PistonType.Where(x => x.ManufacturerId == manufacturerId)
-						.Where(x => x.PistonTypeDesc == uPistonType.PistonTypeDesc)
+					existingPiston.PistonTypeId = context.PistonType
+						.Where(x => x.ManufacturerId == manufacturerId)
 						.Where(x => x.PistonPartNo == uPistonType.PistonPartNo)
 						.Single().PistonTypeId;
 					existingPiston.PistonSn = uPiston.PistonSn;

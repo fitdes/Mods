@@ -1,6 +1,13 @@
 ﻿function injLoad(formType, injType) {
 	if (formType == "upd") {
 		$("#newInj_type_dropDown").val(injType);
+		$("#newInj_type_dropDown").prop("disabled", true);
+		$("#newInj_partNo_input").prop("readonly", true);
+		$("#newInj_partNo_input").removeClass("input");
+		$("#newInj_partNo_input").addClass("readonlyInput");
+		$("#newInj_description_input").prop("readonly", true);
+		$("#newInj_description_input").removeClass("input");
+		$("#newInj_description_input").addClass("readonlyInput");
 	}
 	else if (formType == "edt") {
 		$("#newInj_type_dropDown").val(injType);
@@ -27,5 +34,5 @@ function injListeners(formType) {
 	});
 
 	//##### form submission #####
-	$("#engineComponentSubmit").on("click", function () { formSubmit() });
+	$("#engineComponentSubmit").on("click", function () { $("#newInj_type_dropDown").prop("disabled", false); });
 }

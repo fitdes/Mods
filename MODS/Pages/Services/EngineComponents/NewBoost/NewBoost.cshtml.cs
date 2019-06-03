@@ -64,7 +64,6 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
 					var turbTypeQuery = context.TurbType
 						.Where(x => x.BoostingType.BoostingType1 == uBoostingType.BoostingType1)
 						.Where(x => x.Manufacturer.Manufacturer1 == uManufacturer.Manufacturer1)
-						.Where(x => x.ManufacturerPn == uTurbType.ManufacturerPn)
 						.Where(x => x.CustomerPn == uTurbType.CustomerPn)
 						.SingleOrDefault();
 					if (turbTypeQuery != null)
@@ -88,10 +87,11 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
 					var existingTurbo = context.Turbo.Where(x => x.TurbId == formId).Single();
 					int boostingTypeId = context.BoostingType.Where(x => x.BoostingType1 == uBoostingType.BoostingType1).Single().BoostingTypeId;
 					int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-					existingTurbo.TurbTypeId = context.TurbType.Where(x => x.BoostingTypeId == boostingTypeId)
+					existingTurbo.TurbTypeId = context.TurbType
+						.Where(x => x.BoostingTypeId == boostingTypeId)
 						.Where(x => x.ManufacturerId == manufacturerId)
 						.Where(x => x.CustomerPn == uTurbType.CustomerPn)
-						.Where(x => x.ManufacturerPn == uTurbType.ManufacturerPn).Single().TurbTypeId;
+						.Single().TurbTypeId;
 					existingTurbo.TurbSn = uTurbo.TurbSn;
 				}
                 context.SaveChanges();

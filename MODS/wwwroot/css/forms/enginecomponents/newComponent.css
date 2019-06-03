@@ -1,7 +1,7 @@
 ﻿.newcomponent_container {
 	width: 100%;
 }
-.input {
+.input, .readonlyInput {
 	width: 30%;
 	height: 30px;
 	font-size: 20px;
@@ -20,6 +20,9 @@
 	border-style: solid;
 	border-color: rgb(30, 42, 99);
 	transition: border 0.1s ease-in
+}
+.readonlyInput {
+	color: grey;
 }
 
 button {

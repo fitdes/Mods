@@ -20,12 +20,13 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 		[BindProperty]
 		public Manufacturer uManufacturer { get; set; }
 
-		public (string, string) LoadInjector()
+		public (string, string, bool) LoadInjector()
 		{
 			ClearSession.Form("newInj");
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
 			string injTypeString = null;
+			bool injMeasCheck = false;
 			if (formType != "new")
 			{
 				using (TestEngContext context = new TestEngContext())
@@ -35,6 +36,8 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 						var injType = context.InjType.Where(x => x.InjTypeId == formId).Include(x => x.Manufacturer).Single();
 						EngineComponentSession.InjType(injType);
 						injTypeString = injType.InjType1;
+						if (injType.NozzelCnt != null)
+							injMeasCheck = true;
 					}
 					else if (formType == "edt")
 					{
@@ -42,10 +45,12 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 							.Single();
 						EngineComponentSession.Inj(inj);
 						injTypeString = inj.InjType.InjType1;
+						if (inj.InjType.NozzelCnt != null)
+							injMeasCheck = true;
 					}
 				}
 			}
-			return (formType, injTypeString);
+			return (formType, injTypeString, injMeasCheck);
 		}
 		public void SaveInjector()
 		{
@@ -77,7 +82,8 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 				{
 					var existingInj = context.Inj.Where(x => x.InjId == formId).Single();
 					int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-					existingInj.InjTypeId = context.InjType.Where(x => x.ManufacturerId == manufacturerId)
+					existingInj.InjTypeId = context.InjType
+						.Where(x => x.ManufacturerId == manufacturerId)
 						.Where(x => x.InjType1 == uInjType.InjType1)
 						.Where(x => x.InjPartNo == uInjType.InjPartNo)
 						.Single().InjTypeId;

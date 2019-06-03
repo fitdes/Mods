@@ -24,6 +24,15 @@
 				}
 			}
 		}
+		else if (formType == "upd") {
+			$("#newHead_manufacturer_dropDown").prop("disabled", true);
+			$("#newHead_partNo_input").prop("readonly", true);
+			$("#newHead_partNo_input").removeClass("input");
+			$("#newHead_partNo_input").addClass("readonlyInput");
+			$("#newHead_description_input").prop("readonly", true);
+			$("#newHead_description_input").removeClass("input");
+			$("#newHead_description_input").addClass("readonlyInput");
+		}
 	}
 }
 function headListeners(formType) {
@@ -100,5 +109,5 @@ function headListeners(formType) {
 	});
 
 	//##### form submission #####
-	$("#engineComponentSubmit").on("click", function () { formSubmit() });
+	$("#engineComponentSubmit").on("click", function () { $("#newHead_manufacturer_dropDown").prop("disabled", false); });
 }

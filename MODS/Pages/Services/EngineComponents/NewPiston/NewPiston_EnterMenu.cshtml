@@ -37,16 +37,16 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Piston (New Part No):</div>
+			<div class="entermenu_text">Create New Piston (New Part No and New Serial No):</div>
 			<form method="post">
-				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create New</button>
+				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">New PN/SN</button>
 			</form>
 		</div>
 	</div>
 	<hr />
 	<div class="entermenu_container" id="update">
 		<div class="entermenu_text">Create New Piston (Existing Part No, New Serial No):</div>
-		<button class="entermenu_updatebutton">Create Existing</button>
+		<button class="entermenu_updatebutton">Existing PN/New SN</button>
 		<div id="entermenu_update" style="display: none">
 			<div class="entermenu_text">Choose Part No to Use:</div>
 			<form method="post">
@@ -87,7 +87,7 @@
 		<div class="entermenu_text" id="edit">Correct Errors in Existing Pistons:</div>
 		<button class="entermenu_editbutton">Correct Errors</button>
 		<div id="entermenu_edit" style="display: none">
-			<div class="entermenu_text">Choose Boost Unit to Edit:</div>
+			<div class="entermenu_text">Choose Piston to Edit:</div>
 			<form method="post">
 				<div class="accordion_single">
 					<button class="accordion_button" type="button">Filter Data</button>
@@ -121,7 +121,6 @@
 			<div class="entermenu_tablecontainer">
 				<table id="edittable">@Html.Raw(htmlEdit)</table>
 			</div>
-			<div class="entermenu_text">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>
 	</div>
 

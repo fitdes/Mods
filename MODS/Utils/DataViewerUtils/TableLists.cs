@@ -154,11 +154,7 @@ namespace MODS.Utils.DataViewerUtils
 		};
 		#endregion
 		#region newCoolant
-		public static List<string> newCoolantEditHeaders = new List<string> { "Link", "Coolant Type", "Coolant Ratio", "Product Code" };
-		public static List<string> newCoolantEditColumns = new List<string> { "CoolantTypeId", "CoolantType1", "CoolantRatio", "ProductCode" };
-		public static List<string> newCoolantEditValues = new List<string> { "CoolantTypeId", "CoolantType1", "CoolantRatio", "ProductCode" };
-		public static readonly string newCoolantEditDefaultSortCol = "CoolantType1";
-		public static readonly string newCoolantEditDefaultSortValue = "DESC";
+		public static List<string> newCoolantEditHeaders = new List<string> { "Link", "Coolant Type", "Product Code" };
 		public static List<List<string>> newCoolantEditHtmlElements = new List<List<string>>
 		{
 			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCoolant/edt/###REPLACE###\">Edit<a />" }

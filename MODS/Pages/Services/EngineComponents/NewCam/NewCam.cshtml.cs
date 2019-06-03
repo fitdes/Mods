@@ -56,7 +56,6 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 				{
 					var camTypeQuery = context.CamType
 					.Where(x => x.CamType1 == uCamType.CamType1)
-					.Where(x => x.CamTypeDesc == uCamType.CamTypeDesc)
 					.Where(x => x.CamPartNo == uCamType.CamPartNo)
 					.SingleOrDefault();
 					if (camTypeQuery != null)
@@ -76,8 +75,8 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 				else if (formType == "edt")
 				{
 					var existingCam = context.Cam.Where(x => x.CamId == formId).Single();
-					existingCam.CamTypeId = context.CamType.Where(x => x.CamType1 == uCamType.CamType1)
-						.Where(x => x.CamTypeDesc == uCamType.CamTypeDesc)
+					existingCam.CamTypeId = context.CamType
+						.Where(x => x.CamType1 == uCamType.CamType1)
 						.Where(x => x.CamPartNo == uCamType.CamPartNo)
 						.Single().CamTypeId;
 					existingCam.CamSn = uCam.CamSn;

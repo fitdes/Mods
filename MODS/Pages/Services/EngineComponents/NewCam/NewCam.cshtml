@@ -22,7 +22,14 @@
 </head>
 
 <body>
-	<div class="newcomponent_heading">Create New Camshaft</div>
+	@if (formType == "new" || formType == "upd")
+	{
+		<div class="newcomponent_heading">Create New Camshaft</div>
+	}
+	else if (formType == "edt")
+	{
+		<div class="newcomponent_heading">Correct Camshaft Errors</div>
+	}
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
@@ -54,16 +61,16 @@
 			<span asp-validation-for="uCam.CamSn"></span>
 
 			@*<div class="newcomponent_text">Duration (&#xB0 / 1 d.p.):</div>
-			<input class="input" id="newCam_duration_input" asp-for="uCamType.CamDuration" value="@HttpContext.Session.GetString("newCam_duration")" type="text" />
-			<span asp-validation-for="uCamType.CamDuration"></span>
+				<input class="input" id="newCam_duration_input" asp-for="uCamType.CamDuration" value="@HttpContext.Session.GetString("newCam_duration")" type="text" />
+				<span asp-validation-for="uCamType.CamDuration"></span>
 
-			<div class="newcomponent_text">Max Lift (mm / 2 d.p.):</div>
-			<input class="input" id="newCam_maxLift_input" asp-for="uCamType.CamMaxLift" value="@HttpContext.Session.GetString("newCam_maxLift")" type="text" />
-			<span asp-validation-for="uCamType.CamMaxLift"></span>
+				<div class="newcomponent_text">Max Lift (mm / 2 d.p.):</div>
+				<input class="input" id="newCam_maxLift_input" asp-for="uCamType.CamMaxLift" value="@HttpContext.Session.GetString("newCam_maxLift")" type="text" />
+				<span asp-validation-for="uCamType.CamMaxLift"></span>
 
-			<div class="newcomponent_text">Camshaft Profile (.pdf):</div>
-			<input class="inputFile" id="newCam_profile_input" type="file" accept=".pdf" asp-for="Profile" />
-			<span asp-validation-for="Profile"></span>*@
+				<div class="newcomponent_text">Camshaft Profile (.pdf):</div>
+				<input class="inputFile" id="newCam_profile_input" type="file" accept=".pdf" asp-for="Profile" />
+				<span asp-validation-for="Profile"></span>*@
 
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />

@@ -24,7 +24,14 @@
 </head>
 
 <body>
-	<div class="newcomponent_heading">Create New Piston</div>
+	@if (formType == "new" || formType == "upd")
+	{
+		<div class="newcomponent_heading">Create New Piston</div>
+	}
+	else if (formType == "edt")
+	{
+		<div class="newcomponent_heading">Correct Piston Errors</div>
+	}
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off" spellcheck="false">
@@ -51,7 +58,7 @@
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
 			<input class="input" asp-for="uPiston.PistonSn" value="@HttpContext.Session.GetString("newPiston_serialNo")" type="text" />
 			<span asp-validation-for="uPiston.PistonSn"></span>
-			
+
 			<div class="newcomponent_text" id="newhead_radiotitle">Enter Piston Measurement Data Now?</div>
 			<div>
 				<label><input class="newcomponent_radio" asp-for="PistonMeasCheck" type="radio" value="yes" /><span class="newcomponent_radiotext">Yes</span></label>

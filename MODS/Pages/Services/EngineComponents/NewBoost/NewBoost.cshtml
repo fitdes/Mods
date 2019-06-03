@@ -22,7 +22,14 @@
 </head>
 
 <body>
-	<div class="newcomponent_heading">Create New Boost Unit</div>
+	@if (formType == "new" || formType == "upd")
+	{
+		<div class="newcomponent_heading">Create New Boost Unit</div>
+	}
+	else if (formType == "edt")
+	{
+		<div class="newcomponent_heading">Correct Boost Unit Errors</div>
+	}
 	<hr style="width: 30%; margin-left: 35%" />
 
 	<div class="newcomponent_container">

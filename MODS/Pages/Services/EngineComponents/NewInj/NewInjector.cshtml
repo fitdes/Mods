@@ -14,7 +14,8 @@
 
 	string formType = null;
 	string injType = null;
-	(formType, injType) = Model.LoadInjector();
+	bool injMeasCheck = false;
+	(formType, injType, injMeasCheck) = Model.LoadInjector();
 }
 
 <head>
@@ -24,7 +25,14 @@
 </head>
 
 <body>
-	<div class="newcomponent_heading">Create New Fuel Injector</div>
+	@if (formType == "new" || formType == "upd")
+	{
+		<div class="newcomponent_heading">Create New Fuel Injector</div>
+	}
+	else if (formType == "edt")
+	{
+		<div class="newcomponent_heading">Correct Fuel Injector Errors</div>
+	}
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off" spellcheck="false">
@@ -55,17 +63,20 @@
 			<input class="input" asp-for="uInj.InjSn" value="@HttpContext.Session.GetString("newInj_serialNo")" type="text" />
 			<span asp-validation-for="uInj.InjSn"></span>
 
-			<div class="newcomponent_text" id="newInj_nozcnttitle">Nozzle Count:</div>
-			<input class="input" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="@HttpContext.Session.GetString("newInj_nozzelCnt")" type="number" />
-			<span asp-validation-for="uInjType.NozzelCnt"></span>
+			@if (!((formType == "upd" && injMeasCheck == false) || (formType == "edt" && injMeasCheck == false)))
+			{
+				<div class="newcomponent_text" id="newInj_nozcnttitle">Nozzle Count:</div>
+				<input class="input" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="@HttpContext.Session.GetString("newInj_nozzelCnt")" type="number" />
+				<span asp-validation-for="uInjType.NozzelCnt"></span>
 
-			<div class="newcomponent_text" id="newInj_qstattitle">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-			<input class="input" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="@HttpContext.Session.GetString("newInj_qStatRefPress")" type="text" />
-			<span asp-validation-for="uInjType.QStatRefPress"></span>
+				<div class="newcomponent_text" id="newInj_qstattitle">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
+				<input class="input" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="@HttpContext.Session.GetString("newInj_qStatRefPress")" type="text" />
+				<span asp-validation-for="uInjType.QStatRefPress"></span>
 
-			<div class="newcomponent_text" id="newInj_maxpresstitle">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-			<input class="input" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="@HttpContext.Session.GetString("newInj_maxPress")" type="text" />
-			<span asp-validation-for="uInjType.MaxPress"></span>
+				<div class="newcomponent_text" id="newInj_maxpresstitle">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
+				<input class="input" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="@HttpContext.Session.GetString("newInj_maxPress")" type="text" />
+				<span asp-validation-for="uInjType.MaxPress"></span>
+			}
 
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />

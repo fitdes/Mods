@@ -105,8 +105,8 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 				{
 					var existingHead = context.Head.Where(x => x.HeadId == formId).Single();
 					int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-					existingHead.HeadTypeId = context.HeadType.Where(x => x.ManufacturerId == manufacturerId)
-						.Where(x => x.HeadTypeDesc == uHeadType.HeadTypeDesc)
+					existingHead.HeadTypeId = context.HeadType
+						.Where(x => x.ManufacturerId == manufacturerId)
 						.Where(x => x.HeadPartNo == uHeadType.HeadPartNo)
 						.Single().HeadTypeId;
 					existingHead.HeadSn = uHead.HeadSn;

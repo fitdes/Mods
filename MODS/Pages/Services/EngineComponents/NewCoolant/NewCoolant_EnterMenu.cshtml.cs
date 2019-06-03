@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.DataViewerUtils;
-using MODS.Utils.TestEngDb;
 using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.EngineComponents.NewCoolant
@@ -38,14 +37,9 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 			string html = null;
 			string display = null;
 			string type = "newCoolantEdit";
-			List<string> columns = TableLists.newCoolantEditColumns;
-			List<string> values = TableLists.newCoolantEditValues;
 			List<string> headers = TableLists.newCoolantEditHeaders;
-			string defaultSortCol = TableLists.newCoolantEditDefaultSortCol;
-			string defaultSortValue = TableLists.newCoolantEditDefaultSortValue;
 			List<List<string>> htmlElements = TableLists.newCoolantEditHtmlElements;
-			(html, display) = BuildTableLINQ.BuildTable<CoolantType>("newCoolant_enterMenu", type, method, col, value, columns, values, headers,
-				defaultSortCol, defaultSortValue, htmlElements);
+			(html, display) = BuildTableLINQ.BuildCoolantTypeTable("newCoolant_enterMenu", type, method, col, value, headers, htmlElements);
 			return (html, display);
 		}
 	}
