@@ -152,6 +152,11 @@ namespace MODS.Utils.SessionUtils
 					http.HttpContext.Session.Remove("newInj_qStatRefPress");
 					http.HttpContext.Session.Remove("newInj_maxPress");
 					break;
+				case "newOil":
+					http.HttpContext.Session.Remove("newOil_manufacturer");
+					http.HttpContext.Session.Remove("newOil_range");
+					http.HttpContext.Session.Remove("newOil_grade");
+					break;
 				default:
                     break;
             }

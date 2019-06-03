@@ -11,11 +11,12 @@
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+
+	Model.LoadOil();
 }
 
 <head>
 	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
-	<script src="~/js/forms/engineComponents/engineComponentsformScripts.js" type="text/javascript"></script>
 	<script src="~/js/forms/engineComponents/newOil.js" type="text/javascript"></script>
 </head>
 
@@ -26,20 +27,20 @@
 		<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
 
 			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilManufacturer" value="" type="text" />
+			<input class="input" asp-for="uOilType.OilManufacturer" value="@HttpContext.Session.GetString("newOil_manufacturer")" type="text" />
 			<span asp-validation-for="uOilType.OilManufacturer"></span>
 
 			<div class="newcomponent_text">Oil Range<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilRange" value="" type="text" />
+			<input class="input" asp-for="uOilType.OilRange" value="@HttpContext.Session.GetString("newOil_range")" type="text" />
 			<span asp-validation-for="uOilType.OilRange"></span>
 
 			<div class="newcomponent_text">Oil Grade<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilGrade" value="" type="text" />
+			<input class="input" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString("newOil_grade")" type="text" />
 			<span asp-validation-for="uOilType.OilGrade"></span>
 
-			<div class="newcomponent_text">Oil DataSheet (.pdf):</div>
+			@*<div class="newcomponent_text">Oil DataSheet (.pdf):</div>
 			<input class="inputFile"type="file" accept=".pdf" asp-for="Datasheet" />
-			<span asp-validation-for="Datasheet"></span>
+			<span asp-validation-for="Datasheet"></span>*@
 
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />

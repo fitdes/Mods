@@ -133,5 +133,12 @@ namespace MODS.Utils.EngineComponentsUtils
 			if (inj.InjType.MaxPress != null)
 				http.HttpContext.Session.SetString("newInj_maxPress", inj.InjType.MaxPress.ToString());
 		}
+		public static void OilType (OilType oilType)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newOil_manufacturer", oilType.OilManufacturer);
+			http.HttpContext.Session.SetString("newOil_range", oilType.OilRange);
+			http.HttpContext.Session.SetString("newOil_grade", oilType.OilGrade);
+		}
 	}
 }

@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
-using UtilitiesExtensionsLib.Extensions;
-using UtilitiesExtensionsLib.Utilities;
+using System;
+using System.Linq;
 
 namespace MODS.Pages.Services.EngineComponents.NewOil
 {
@@ -11,20 +13,46 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
     {
 		[BindProperty]
 		public OilType uOilType { get; set; }
-		[BindProperty]
-		[FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
-		public IFormFile Datasheet { get; set; }
+		//[BindProperty]
+		//[FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
+		//public IFormFile Datasheet { get; set; }
 
+		public void LoadOil()
+		{
+			ClearSession.Form("newOil");
+			string formType = RouteData.Values["text"].ToString();
+			int formId = Convert.ToInt32(RouteData.Values["id"]);
+			if (formType != "new")
+			{
+				using (TestEngContext context = new TestEngContext())
+				{
+					var oilType = context.OilType.Where(x => x.OilTypeId == formId).Single();
+					EngineComponentSession.OilType(oilType);
+				}
+			}
+		}
 		public void SaveOil()
 		{
+			string formType = RouteData.Values["text"].ToString();
+			int formId = Convert.ToInt32(RouteData.Values["id"]);
 			//convert pdf to byte array
-			if(Datasheet != null)
+			//if (Datasheet != null)
+			//{
+			//	uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
+			//}
+			using (TestEngContext context = new TestEngContext())
 			{
-				uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
-			}
-			using (var context = new TestEngContext())
-			{
-				context.Add(uOilType);
+				if (formType == "new")
+				{
+					context.Add(uOilType);
+				}
+				else if (formType == "edt")
+				{
+					var existingOilType = context.OilType.Where(x => x.OilTypeId == formId).Single();
+					existingOilType.OilManufacturer = uOilType.OilManufacturer;
+					existingOilType.OilRange = uOilType.OilRange;
+					existingOilType.OilGrade = uOilType.OilGrade;
+				}
 				context.SaveChanges();
 			}
 		}
@@ -35,6 +63,8 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 			{
 				//save data to sql db
 				SaveOil();
+				//clear session
+				ClearSession.Form("newOil");
 				//session
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "New Oil Form");
