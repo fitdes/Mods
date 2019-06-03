@@ -159,6 +159,15 @@
 				case "OilGrade":
 					val = "Grade";
 					break;
+				case "CoolantType1":
+					val = "Coolant Type";
+					break;
+				case "CoolantRatio":
+					val = "Coolant Ratio";
+					break;
+				case "ProductCode":
+					val = "Product Code";
+					break;
 				default:
 					break;
 			}

@@ -140,5 +140,11 @@ namespace MODS.Utils.EngineComponentsUtils
 			http.HttpContext.Session.SetString("newOil_range", oilType.OilRange);
 			http.HttpContext.Session.SetString("newOil_grade", oilType.OilGrade);
 		}
+		public static void CoolantType (CoolantType coolantType)
+		{
+			HttpContextAccessor http = new HttpContextAccessor();
+			http.HttpContext.Session.SetString("newCoolant_type", coolantType.CoolantType1);
+			http.HttpContext.Session.SetString("newCoolant_productCode", coolantType.ProductCode);
+		}
 	}
 }

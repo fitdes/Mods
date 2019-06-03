@@ -157,6 +157,10 @@ namespace MODS.Utils.SessionUtils
 					http.HttpContext.Session.Remove("newOil_range");
 					http.HttpContext.Session.Remove("newOil_grade");
 					break;
+				case "newCoolant":
+					http.HttpContext.Session.Remove("newCoolant_type");
+					http.HttpContext.Session.Remove("newCoolant_productCode");
+					break;
 				default:
                     break;
             }

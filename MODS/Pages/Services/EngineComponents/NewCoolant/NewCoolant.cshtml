@@ -23,11 +23,12 @@
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off" spellcheck="false">
 			<div class="newcomponent_text">Coolant Type<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uCoolantType.CoolantType1" value="" type="text" />
+			<input class="input" asp-for="uCoolantType.CoolantType1" value="@HttpContext.Session.GetString("newCoolant_type")" type="text" />
 			<span asp-validation-for="uCoolantType.CoolantType1"></span>
 			<div class="newcomponent_text">Product Code:</div>
-			<input class="input" asp-for="uCoolantType.ProductCode" value="" type="text" />
-			<span asp-validation-for="uCoolantType.ProductCode"></span>
+			<input class="input" asp-for="uCoolantType.ProductCode" value="@HttpContext.Session.GetString("newCoolant_productCode")" type="text" />
+			<span asp-validation-for="uCoolantType.ProductCode"></span><br /><br />
+			<div class="newcomponent_text"><span style="color: red">Note:</span><br />All coolant ratios (50:50, 60:40, 30:70, 20:80)<br />are created/corrected automatically.</div>
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
 			<button type="submit" asp-page-handler="Submit">Submit</button>

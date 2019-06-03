@@ -1,8 +1,12 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace MODS.Pages.Services.EngineComponents.NewCoolant
 {
@@ -11,8 +15,25 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 		[BindProperty]
 		public CoolantType uCoolantType { get; set; }
 
+		public void LoadCoolant()
+		{
+			ClearSession.Form("newCoolant");
+			string formType = RouteData.Values["text"].ToString();
+			int formId = Convert.ToInt32(RouteData.Values["id"]);
+			if (formType != "new")
+			{
+				using (TestEngContext context = new TestEngContext())
+				{
+					var coolantType = context.CoolantType.Where(x => x.CoolantTypeId == formId).Single();
+					EngineComponentSession.CoolantType(coolantType);
+				}
+			}
+		}
 		public void SaveCoolant()
 		{
+			string formType = RouteData.Values["text"].ToString();
+			int formId = Convert.ToInt32(RouteData.Values["id"]);
+
 			List<CoolantType> NewCoolantTypes = new List<CoolantType>();
 			for (int i = 0; i <= 3; i++)
 			{
@@ -21,9 +42,22 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 				NewCoolantTypes[i].ProductCode = uCoolantType.ProductCode;
 				NewCoolantTypes[i].CoolantRatio = (50 - (i * 10)) + ":" + (50 + (i * 10));
 			}
-			using (var context = new TestEngContext())
+			using (TestEngContext context = new TestEngContext())
 			{
-				context.CoolantType.AddRange(NewCoolantTypes);
+				if (formType == "new")
+				{
+					context.CoolantType.AddRange(NewCoolantTypes);
+				}
+				else if (formType == "edt")
+				{
+					var existingCoolantType1 = context.CoolantType.Where(x => x.CoolantTypeId == formId).Single().CoolantType1;
+					var existingCoolantTypes = context.CoolantType.Where(x => x.CoolantType1 == existingCoolantType1).ToList();
+					foreach (CoolantType c in existingCoolantTypes)
+					{
+						c.CoolantType1 = uCoolantType.CoolantType1;
+						c.ProductCode = uCoolantType.ProductCode;
+					}
+				}
 				context.SaveChanges();
 			}
 		}
@@ -33,6 +67,8 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 			{
 				//save data to sql db
 				SaveCoolant();
+				//clear session
+				ClearSession.Form("newCoolant");
 				//session
 				HttpContext.Session.SetString("submit_service", "Eng. Config.");
 				HttpContext.Session.SetString("submit_name", "New Coolant Form");
