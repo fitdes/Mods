@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
 using UtilitiesExtensionsLib.Extensions;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -13,7 +14,7 @@ namespace MODS.Pages.LoginLogout
 			string reason = null;
 			int reasoncode = 0;
 			//check session storage to see if user is logged in
-			bool log = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginData_loggedIn"));
+			bool log = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loggedIn));
 			if (!log == true) //if they aren't
 			{
 				reason = "User is Not Logged In!" + "<br>" + "(Connection Timeout - 120 Minutes)";
@@ -28,12 +29,12 @@ namespace MODS.Pages.LoginLogout
 		}
 		public IActionResult OnPost()
 		{
-			HttpContext.Session.SetBoolean("loginRedirectToken", true);
+			HttpContext.Session.SetBoolean(LoginSessionNames.loginRedirectToken, true);
 			return new RedirectToPageResult("/Index");
 		}
 		public IActionResult OnPostReturn()
 		{
-			string url = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+			string url = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 			return new RedirectToPageResult(url);
 		}
     }

@@ -3,9 +3,9 @@
 @{
 	ViewData["Title"] = "Sitemap";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Sitemap");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Sitemap");
 	ViewData["Page"] = "/Sitemap";
 }
 

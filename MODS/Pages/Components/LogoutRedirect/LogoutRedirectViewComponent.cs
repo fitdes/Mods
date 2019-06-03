@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using UtilitiesExtensionsLib.Extensions;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.Components.LogoutRedirect
 {
@@ -9,7 +10,7 @@ namespace MODS.Pages.Components.LogoutRedirect
 		public LogoutRedirectViewComponent() { }
 		public IViewComponentResult Invoke()
 		{
-			int[] accessLevels = HttpContext.Session.GetObject<int[]>("loginData_accessLevels");
+			int[] accessLevels = HttpContext.Session.GetObject<int[]>(LoginSessionNames.accessLevels);
 			return View("LogoutRedirectDefault", accessLevels);
 		}
 	}
