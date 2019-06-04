@@ -3,9 +3,9 @@
 @{
 	ViewData["Title"] = "Main Menu (TestCell)";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Menus/Cell_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Menus/Cell_MainMenu");
 
 	int[] accessLevels = { 3 };
 	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
