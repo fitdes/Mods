@@ -124,10 +124,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         offset: axisOffset,
         nameRotate: 10,
         splitLine: {
-            lineStyle:
-            {
-                opacity: '0'
-            }
+            lineStyle: { opacity: '0' }
         },
         axisLine: { onZero: 0 }
     };

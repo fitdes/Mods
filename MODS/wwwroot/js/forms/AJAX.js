@@ -140,7 +140,6 @@ function maxComponentNoFn(formArea) {
 }
 
 function redirect(type) {
-<<<<<<< HEAD
     //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
     var component;
     switch (type) {
@@ -242,7 +241,6 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
             alert(err.Message);
         }
     });
-=======
 	//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
 	var component;
 	switch (type) {
@@ -278,7 +276,6 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
 			alert("AJAX Request Failed");
 		}
 	});
->>>>>>> origin/Ben's_Branch
 }
 
 //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
