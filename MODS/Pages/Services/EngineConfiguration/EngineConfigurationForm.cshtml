@@ -57,7 +57,7 @@
 
                             <div class="accordion_text">Number of Cylinders<span>*</span>:</div>
                             <input class="input" id="engineConfig_cylinders" asp-for="newEng.CylNo"
-                                   value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCylNo)" type="number" />
+                                   value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCylNum)" type="number" />
                             <span asp-validation-for="newEng.CylNo"></span>
 
                             <div class="accordion_text">Engine Type<span>*</span>:</div>

@@ -41,13 +41,13 @@
 		public static readonly string coolantRatio = baseString + coolantPartString + "ratio";
 		#endregion
 		#region turbo
-		private static readonly string turboPartString = "turbo_";
-		public static readonly string turboLoc = baseString + turboPartString + "location";
-		public static readonly string turboType = baseString + turboPartString + "type";
-		public static readonly string turboManufacturer = baseString + turboPartString + "manufacturer";
-		public static readonly string turboCustomerPn = baseString + turboPartString + "customerPn";
-		public static readonly string turboManufacturerPn = baseString + turboPartString + "manufacturerPn";
-		public static readonly string turboSerialNo = baseString + turboPartString + "serialNo";
+		private static readonly string boostPartString = "boost_";
+		public static readonly string boostLoc = baseString + boostPartString + "location";
+		public static readonly string boostType = baseString + boostPartString + "type";
+		public static readonly string boostManufacturer = baseString + boostPartString + "manufacturer";
+		public static readonly string boostCustomerPn = baseString + boostPartString + "customerPn";
+		public static readonly string boostManufacturerPn = baseString + boostPartString + "manufacturerPn";
+		public static readonly string boostSerialNo = baseString + boostPartString + "serialNo";
 		#endregion
 		#region cam
 		private static readonly string camPartString = "cam_";
@@ -66,6 +66,7 @@
 		#endregion
 		#region inj
 		private static readonly string injPartString = "inj_";
+		public static readonly string injType = baseString + injPartString + "type";
 		public static readonly string injLoc = baseString + injPartString + "location";
 		public static readonly string injManufacturer = baseString + injPartString + "manufacturer";
 		public static readonly string injPartNo = baseString + injPartString + "partNo";

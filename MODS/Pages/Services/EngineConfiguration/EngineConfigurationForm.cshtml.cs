@@ -258,7 +258,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public string DropDownHTML(string target, int componentNo = 0)
         {
-            return FormInputs.DropDowns(target, componentNo: componentNo);
+            return FormInputs.DropDowns(target, i: componentNo);
         }
         //function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)

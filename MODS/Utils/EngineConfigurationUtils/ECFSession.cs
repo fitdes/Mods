@@ -69,15 +69,15 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Single();
 						list.Add(turbo);
 						//boosting type
-						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.turboType + i, turbo.TurbType.BoostingType.BoostingType1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostType + i, turbo.TurbType.BoostingType.BoostingType1);
 						//manufacturer
-						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.turboManufacturer + i, turbo.TurbType.Manufacturer.Manufacturer1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostManufacturer + i, turbo.TurbType.Manufacturer.Manufacturer1);
 						//customer pn
-						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.turboCustomerPn + i, turbo.TurbType.CustomerPn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostCustomerPn + i, turbo.TurbType.CustomerPn);
 						//serial no
-						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.turboSerialNo + i, turbo.TurbSn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostSerialNo + i, turbo.TurbSn);
 						//location
-						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.turboLoc + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostLoc + i,
 							config.GetType().GetProperty("TurbLoc" + i).GetValue(config, null).ToString());
 					}
 				}
@@ -171,6 +171,9 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Include(x => x.InjType.Manufacturer)
 							.Single();
 						list.Add(inj);
+						//type
+						if (i == 1)
+							httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injType, inj.InjType.InjType1);
 						//manufacturer
 						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injManufacturer + i, inj.InjType.Manufacturer.Manufacturer1);
 						//part no
