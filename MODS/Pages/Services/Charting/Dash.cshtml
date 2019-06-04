@@ -46,7 +46,6 @@
 
     <form method="post">
         <h3>Plot Live Data</h3>
-
         <div class="split">
             <div id="left">
                 <p class="chart_config_header" id="chart_config_header_1">Chart Series 1</p>
@@ -63,7 +62,7 @@
                             </select>
                         </p>
                     </div>
-                    <div class="chart_period">
+                    <div id="chart_period_1">
                         @*http://jqueryui.com/datepicker/#dropdown-month-year*@
                         <p>
                             <label for="from_1">From</label>
@@ -72,7 +71,7 @@
                             <input type="text" id="to_1" size="8">
                         </p>
                     </div>
-                    <div class="chart_type">
+                    <div class="chart_options">
                         <p>
                             <label for="chart_type_1">Line</label>
                             <label class="switch">
@@ -86,7 +85,7 @@
                     </div>
                 </div>
             </div>
-            <div id="middle">
+            <div id="middle" style="visibility:hidden">
                 <p class="chart_config_header" id="chart_config_header_2">Chart Series 2</p>
                 <div class="plot_config">
                     <div class="channel_select">
@@ -101,7 +100,10 @@
                             </select>
                         </p>
                     </div>
-                    <div class="chart_period">
+                    <div id="add_date_2">
+                        <button id="add_date_2" type="button">Change dates</button>
+                    </div>
+                    <div id="chart_period_2" style="display:none">
                         <p>
                             <label for="from_2">From</label>
                             <input type="text" id="from_2" size="8">
@@ -109,7 +111,7 @@
                             <input type="text" id="to_2" size="8">
                         </p>
                     </div>
-                    <div class="chart_type">
+                    <div class="chart_options">
                         <p>
                             <label for="chart_type_2">Line</label>
                             <label class="switch">
@@ -123,7 +125,7 @@
                     </div>
                 </div>
             </div>
-            <div id="right">
+            <div id="right" style="visibility:hidden">
                 <p class="chart_config_header" id="chart_config_header_3">Chart Series 3</p>
                 <div class="plot_config">
                     <div class="channel_select">
@@ -138,7 +140,10 @@
                             </select>
                         </p>
                     </div>
-                    <div class="chart_period">
+                    <div id="add_date_3">
+                        <button id="add_date_3" type="button">Change dates</button>
+                    </div>
+                    <div id="chart_period_3" style="display:none">
                         <p>
                             <label for="from_3">From</label>
                             <input type="text" id="from_3" size="8">
@@ -146,7 +151,7 @@
                             <input type="text" id="to_3" size="8">
                         </p>
                     </div>
-                    <div class="chart_type">
+                    <div class="chart_options">
                         <p>
                             <label for="chart_type_3">Line</label>
                             <label class="switch">
@@ -179,6 +184,7 @@
     <script>
         @* chart demo here: https://codepen.io/chartjs/pen/YVWZbz*@
         onLoad();
+        chartListeners();
     </script>
 
     @section scripts {

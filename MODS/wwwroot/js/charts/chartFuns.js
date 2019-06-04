@@ -1,21 +1,29 @@
 ﻿function onLoad() {
     // datePickers
-    dateBetweenPicker("#from_1", "#to_1");
-    dateBetweenPicker("#from_2", "#to_2");
-    dateBetweenPicker("#from_3", "#to_3");
+    for (var i = 1; i < 4; i++) {
+        dateBetweenPicker("#from_" + i, "#to_" + i);
+    }
+    //dateBetweenPicker("#from_1", "#to_1");
+    //dateBetweenPicker("#from_2", "#to_2");
+    //dateBetweenPicker("#from_3", "#to_3");
     // listeners
-    chartListeners();
+    //chartListeners();
 };
 
 function plotData(seriesNo) {
     // +1 for model variables
     var _tempSeries = parseInt(seriesNo, 10) + 1;
-    // plot data
-    var start = "#from_" + _tempSeries;
-    var end = "#to_" + _tempSeries;
     var channel = "#channel_dropDown_" + _tempSeries;
     var location = "#cell_dropDown_" + _tempSeries;
     var style = "chart_type_" + _tempSeries;
+    // Check whether default dates are being used
+    if (document.getElementById('chart_period_' + _tempSeries).style.display === "none") {
+        _tempSeries = 1;
+    }
+    // plot data
+    var start = "#from_" + _tempSeries;
+    var end = "#to_" + _tempSeries;
+
 
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
@@ -39,16 +47,35 @@ function plotData(seriesNo) {
 function plotChart(dataFeed, colName, plotType, seriesNo) {
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart'));
+
+    if (seriesNo === 0) {
+        document.getElementById('middle').style.visibility = "visible";
+    }
+    else {
+        document.getElementById('right').style.visibility = "visible";
+    }
     // Initialise arrays
-    window.datetimeArray = [[]];
-    window.dataArray = [[]];
-    window.labelArray = [[]];
-    window.seriesData = [[]];
-    window.seriesName = [];
-    window.plotSyle = [];
-    window.borderWidth = [];
-    window.isFilled = [];
-    window.pointRadius = [];
+    if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
+        window.datetimeArray = [[]];
+        window.dataArray = [[]];
+        window.labelArray = [[]];
+        window.seriesData = [[]];
+        window.seriesList = [[]];
+        window.yAxisList = [[]];
+        window.seriesName = [];
+        window.plotStyle = [];
+        window.borderWidth = [];
+        window.isFilled = [];
+        window.pointRadius = [];
+    }
+    else {
+        window.datetimeArray[seriesNo] = [];
+        window.dataArray[seriesNo] = [];
+        window.labelArray[seriesNo] = [];
+        window.seriesData[seriesNo] = [];
+        window.seriesList[seriesNo] = [];
+        window.yAxisList[seriesNo] = [];
+    };
     // Process data
     var myArr = jQuery.parseJSON(dataFeed);
     for (var i = 0; i < myArr.length; i++) {
@@ -56,15 +83,53 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         dataArray[seriesNo].push(myArr[i].Value);
         labelArray[seriesNo].push(myArr[i].Label);
         // generate x-y data
-        seriesData[seriesNo].push([ myArr[i].DateTime, myArr[i].Value ])
+        seriesData[seriesNo].push([myArr[i].DateTime, myArr[i].Value])
     } // push and pop http://book.mixu.net/node/ch5.html
     // Series name
     window.seriesName[seriesNo] = colName;
+    // Series type
     if (plotType == "line") {
-        plotSyle[seriesNo] = 'line'
+        plotStyle[seriesNo] = 'line'
     }
     else {
-        plotSyle[seriesNo] = 'bar'
+        plotStyle[seriesNo] = 'bar'
+    };
+    // Add series
+    window.seriesList[seriesNo] = {
+        name: seriesName[seriesNo],
+        type: plotStyle[seriesNo],
+        animation: false,
+        yAxisIndex: seriesNo,
+        data: seriesData[seriesNo],
+        sampling: 'average'
+    };
+    // Axis config
+    if (seriesNo === 1) {
+        axisPosition = 'right'
+    }
+    else {
+        axisPosition = 'left'
+    };
+    if (seriesNo === 2) {
+        axisOffset = 60
+    }
+    else {
+        axisOffset = 0
+    };
+    // Add yAxis
+    window.yAxisList[seriesNo] = {
+        type: 'value',
+        name: seriesName[seriesNo],
+        position: axisPosition,
+        offset: axisOffset,
+        nameRotate: 10,
+        splitLine: {
+            lineStyle:
+            {
+                opacity: '0'
+            }
+        },
+        axisLine: { onZero: 0 }
     };
 
     // specify chart configuration item and data
@@ -73,43 +138,54 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
             text: 'Live Data Plots'
         },
         tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'cross',
+                animation: false,
+                label: {
+                    backgroundColor: '#505765'
+                }
+            }
         },
         legend: {
-            data: seriesName[0]
+            //data: seriesName[0]
+        },
+        grid: {
+            show: false
         },
         dataZoom: {
             show: true,
-            realtime: false,
+            realtime: true,
             start: 0,
             end: 100
         },
         xAxis: {
             type: 'time',
+            axisLine: {
+                lineStyle: {
+                    opacity: '0'
+                }
+            },
             axisLabel: {
                 formatter: (function (value) {
                     return moment(value).format('DD/MM/YY HH:mm');
                 })
             }
-            //data: datetimeArray[seriesNo]
         },
-        yAxis: {},
-        series: [{
-            name: seriesName[seriesNo],
-            type: plotSyle[seriesNo],
-            data: seriesData[seriesNo]
-        }]
+        yAxis: window.yAxisList,
+        series: window.seriesList
     };
     // use configuration item and data specified to show chart
     myChart.setOption(option);
 }
 
 //function plotChartOld(data, colName, plotType, seriesNo) {
-    
+
 //    var myArr = jQuery.parseJSON(data);
 //    // renew chart
 //    if (window.myLineChart) {
 //        //window.myLineChart.destroy(); //https://github.com/FVANCOP/ChartNew.js/wiki/180_Update_Chart
-        
+
 //        window.datetimeArray[seriesNo] = [];
 //        window.dataArray[seriesNo] = [];
 //        window.labelArray[seriesNo] = [];
