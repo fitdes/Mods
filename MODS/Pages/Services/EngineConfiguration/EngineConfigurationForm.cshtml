@@ -486,7 +486,7 @@
                                 <span asp-validation-for="@Model.newTurb[i - 1].TurbSn"></span>
 
                                 <div class="accordion_text">Location<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
-                                <input class="input" id="engineConfig_boost_location@(i)_input" asp-for="@Model.newTurbLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.turboLoc + i)" />
+                                <input class="input" id="engineConfig_boost_location@(i)_input" asp-for="@Model.newTurbLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.boostLoc + i)" />
                                 <span asp-validation-for="@Model.newTurbLocation[i - 1]"></span>
                             </div>
 

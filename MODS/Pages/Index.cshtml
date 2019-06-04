@@ -17,7 +17,7 @@
 	//check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
 	if (HttpContext.Session.GetBoolean(LoginSessionNames.safari) != true)
 	{
-		bool redirectBrowser = BrowserCheck.IEChromeFirefox("loginData_browserType");
+		bool redirectBrowser = BrowserCheck.IEChromeFirefox(LoginSessionNames.browserType);
 		if (redirectBrowser == true)
 		{
 			<script>window.location.replace("/LoginLogout/BrowserWarning")</script>
