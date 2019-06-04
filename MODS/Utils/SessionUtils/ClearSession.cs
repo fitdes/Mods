@@ -4,132 +4,126 @@ namespace MODS.Utils.SessionUtils
 {
     public static class ClearSession
     {
-		private static HttpContextAccessor NewMethod()
-		{
-			return new HttpContextAccessor();
-			//need to define an accessor for session when not in pagemodel
-		}
-
 		public static void Form(string formtype)  //clear variables --> no data loads into forms
         {
             HttpContextAccessor http = new HttpContextAccessor();
             switch (formtype)
             {
                 case "engineConfig":
-                    http.HttpContext.Session.Remove("engineConfig_engineNumber");
-                    http.HttpContext.Session.Remove("engineConfig_description");
-                    http.HttpContext.Session.Remove("engineConfig_project");
-                    http.HttpContext.Session.Remove("engineConfig_location");
-                    http.HttpContext.Session.Remove("engineConfig_engineType");
-                    http.HttpContext.Session.Remove("engineConfig_cylinders");
-                    http.HttpContext.Session.Remove("engineConfig_capacity");
-                    http.HttpContext.Session.Remove("engineConfig_bore");
-                    http.HttpContext.Session.Remove("engineConfig_stroke");
-                    http.HttpContext.Session.Remove("engineConfig_crankOffset");
-                    http.HttpContext.Session.Remove("engineConfig_rodLength");
-                    http.HttpContext.Session.Remove("engineConfig_compressionRatio");
-                    http.HttpContext.Session.Remove("engineConfig_crankThrow");
-                    http.HttpContext.Session.Remove("engineConfig_pinOffset");
-                    http.HttpContext.Session.Remove("engineConfig_oilManufacturer");
-                    http.HttpContext.Session.Remove("engineConfig_oilType");
-                    http.HttpContext.Session.Remove("engineConfig_oilGrade");
-                    http.HttpContext.Session.Remove("engineConfig_coolantType");
-                    http.HttpContext.Session.Remove("engineConfig_coolantRatio");
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engNumber);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engDescription);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engProject);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engLocation);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engType);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engCylNum);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engCapacity);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engBore);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engStroke);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engCrankOffset);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engRodLength);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engCR);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engCrankThrow);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.engPinOffset);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.oilManufacturer);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.oilRange);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.oilGrade);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.coolantType);
+                    http.HttpContext.Session.Remove(EngineConfigSessionNames.coolantRatio);
                     for (int i = 1; i <= 4; i++)
                     {
-                        http.HttpContext.Session.Remove("engineConfig_boost_type" + i);
-                        http.HttpContext.Session.Remove("engineConfig_boost_manufacturer" + i);
-                        http.HttpContext.Session.Remove("engineConfig_boost_customerPartNo" + i);
-                        http.HttpContext.Session.Remove("engineConfig_boost_serialNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_boost_location" + i);
-						http.HttpContext.Session.Remove("engineConfig_head_manufacturer" + i);
-						http.HttpContext.Session.Remove("engineConfig_head_partNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_head_serialNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_head_location" + i);
-						http.HttpContext.Session.Remove("engineConfig_cam_type" + i);
-						http.HttpContext.Session.Remove("engineConfig_cam_partNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_cam_serialNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_cam_mop" + i);
-						http.HttpContext.Session.Remove("engineConfig_cam_location" + i);
+                        http.HttpContext.Session.Remove(EngineConfigSessionNames.boostType + i);
+                        http.HttpContext.Session.Remove(EngineConfigSessionNames.boostManufacturer + i);
+                        http.HttpContext.Session.Remove(EngineConfigSessionNames.boostCustomerPn + i);
+                        http.HttpContext.Session.Remove(EngineConfigSessionNames.boostSerialNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.boostLoc + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.headManufacturer + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.headPartNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.headSerialNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.headLoc + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.camType + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.camPartNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.camSerialNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.camMop + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.camLoc + i);
 					}
 					for (int i = 1; i <= 12; i++)
 					{
-						http.HttpContext.Session.Remove("engineConfig_piston_manufacturer" + i);
-						http.HttpContext.Session.Remove("engineConfig_piston_partNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_piston_serialNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_piston_location" + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.pistonManufacturer + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.pistonPartNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.pistonSerialNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.pistonLoc + i);
 					}
-					http.HttpContext.Session.Remove("engineConfig_injector_type");
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.injType);
 					for (int i = 1; i <= 24; i++)
 					{
-						http.HttpContext.Session.Remove("engineConfig_injector_manufacturer" + i);
-						http.HttpContext.Session.Remove("engineConfig_injector_partNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_injector_serialNo" + i);
-						http.HttpContext.Session.Remove("engineConfig_injector_location" + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.injManufacturer + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.injPartNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.injSerialNo + i);
+						http.HttpContext.Session.Remove(EngineConfigSessionNames.injLoc + i);
 					}
-					http.HttpContext.Session.Remove("engineConfig_engineId");
-					http.HttpContext.Session.Remove("engineConfig_oilId");
-					http.HttpContext.Session.Remove("engineConfig_coolantId");
-					http.HttpContext.Session.Remove("engineConfig_turbConfigId");
-					http.HttpContext.Session.Remove("engineConfig_camConfigId");
-					http.HttpContext.Session.Remove("engineConfig_headConfigId");
-					http.HttpContext.Session.Remove("engineConfig_injConfigId");
-					http.HttpContext.Session.Remove("engineConfig_pistonConfigId");
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.engId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.oilId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.coolantId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.turbConfigId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.camConfigId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.headConfigId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.injConfigId);
+					http.HttpContext.Session.Remove(EngineConfigSessionNames.pistonConfigId);
 					break;
 				case "newBoost":
-					http.HttpContext.Session.Remove("newBoost_boostingType");
-					http.HttpContext.Session.Remove("newBoost_manufacturer");
-					http.HttpContext.Session.Remove("newBoost_customerPn");
-					http.HttpContext.Session.Remove("newBoost_manufacturerPn");
-					http.HttpContext.Session.Remove("newBoost_serialNo");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.boostType);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.boostManufacturer);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.boostCustomerPn);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.boostManufacturerPn);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.boostSerialNo);
 					break;
 				case "newCam":
-					http.HttpContext.Session.Remove("newCam_camType");
-					http.HttpContext.Session.Remove("newCam_description");
-					http.HttpContext.Session.Remove("newCam_partNo");
-					http.HttpContext.Session.Remove("newCam_serialNo");
-					http.HttpContext.Session.Remove("newCam_duration");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camType);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camDescription);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camPartNo);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camSerialNo);
+					/*http.HttpContext.Session.Remove("newCam_duration");
 					http.HttpContext.Session.Remove("newCam_maxLift");
-					http.HttpContext.Session.Remove("newCam_profile");
+					http.HttpContext.Session.Remove("newCam_profile");*/
 					break;
 				case "newHead":
-					http.HttpContext.Session.Remove("newHead_manufacturer");
-					http.HttpContext.Session.Remove("newHead_description");
-					http.HttpContext.Session.Remove("newHead_partNo");
-					http.HttpContext.Session.Remove("newHead_serialNo");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.headManufacturer);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.headDescription);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.headPartNo);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.headSerialNo);
 					for (int i = 1; i <= 12; i++)
 					{
-						http.HttpContext.Session.Remove("newHead_chamberVol" + i);
+						http.HttpContext.Session.Remove(EngineComponentsSessionNames.headChamberVol + i);
 					}
 					break;
 				case "newPiston":
-					http.HttpContext.Session.Remove("newPiston_manufacturer");
-					http.HttpContext.Session.Remove("newPiston_description");
-					http.HttpContext.Session.Remove("newPiston_partNo");
-					http.HttpContext.Session.Remove("newPiston_serialNo");
-					http.HttpContext.Session.Remove("newPiston_creviceVol");
-					http.HttpContext.Session.Remove("newPiston_buttGap");
-					http.HttpContext.Session.Remove("newPiston_cylVol");
-					http.HttpContext.Session.Remove("newPiston_ringGap");
-					http.HttpContext.Session.Remove("newPiston_cylNum");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonManufacturer);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonDescription);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonPartNo);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonSerialNo);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonCreviceVol);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonButtGap);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonCylVol);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonRingGap);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.pistonCylNum);
 					break;
 				case "newInj":
-					http.HttpContext.Session.Remove("newInj_injType");
-					http.HttpContext.Session.Remove("newInj_manufacturer");
-					http.HttpContext.Session.Remove("newInj_partNo");
-					http.HttpContext.Session.Remove("newInj_serialNo");
-					http.HttpContext.Session.Remove("newInj_nozzelCnt");
-					http.HttpContext.Session.Remove("newInj_qStatRefPress");
-					http.HttpContext.Session.Remove("newInj_maxPress");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injType);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injManufacturer);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injPartNo);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injSerialNo);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injNozzelCnt);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injQStatRefPress);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.injMaxPress);
 					break;
 				case "newOil":
-					http.HttpContext.Session.Remove("newOil_manufacturer");
-					http.HttpContext.Session.Remove("newOil_range");
-					http.HttpContext.Session.Remove("newOil_grade");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilManufacturer);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilRange);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilRange);
 					break;
 				case "newCoolant":
-					http.HttpContext.Session.Remove("newCoolant_type");
-					http.HttpContext.Session.Remove("newCoolant_productCode");
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.coolantType);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.coolantProductCode);
 					break;
 				default:
                     break;
