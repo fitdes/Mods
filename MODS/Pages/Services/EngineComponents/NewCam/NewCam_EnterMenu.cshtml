@@ -4,12 +4,12 @@
 @{
 	ViewData["Title"] = "New Camshaft (Data Entry Menu)";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/NewCam/NewCam_EnterMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/NewCam/NewCam_EnterMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	string htmlUpdate = null;
 	string htmlEdit = null;

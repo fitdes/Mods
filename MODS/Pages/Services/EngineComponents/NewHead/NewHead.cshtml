@@ -5,12 +5,12 @@
 
 	ViewData["Title"] = "New Cylinder Head Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	string formType = null;
 	int cylNo = 0;
@@ -47,16 +47,16 @@
 			}
 			else
 			{
-				<input class="input" id="newHead_pn_input" asp-for="uHeadType.HeadPartNo" value="@HttpContext.Session.GetString("newHead_partNo")" type="text" spellcheck="false" />
+				<input class="input" id="newHead_pn_input" asp-for="uHeadType.HeadPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headPartNo)" type="text" spellcheck="false" />
 			}
 			<span asp-validation-for="uHeadType.HeadPartNo"></span>
 
 			<div class="newcomponent_text">Description:</div>
-			<input class="input" id="newHead_description_input" asp-for="uHeadType.HeadTypeDesc" value="@HttpContext.Session.GetString("newHead_description")" type="text" spellcheck="false" />
+			<input class="input" id="newHead_description_input" asp-for="uHeadType.HeadTypeDesc" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headDescription)" type="text" spellcheck="false" />
 			<span asp-validation-for="uHeadType.HeadTypeDesc"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uHead.HeadSn" value="@HttpContext.Session.GetString("newHead_serialNo")" type="text" spellcheck="false" />
+			<input class="input" asp-for="uHead.HeadSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headSerialNo)" type="text" spellcheck="false" />
 			<span asp-validation-for="uHead.HeadSn"></span>
 
 			<div class="newcomponent_text" id="newhead_radiotitle">Enter Cylinder Head Measurement Data Now?</div>
@@ -79,7 +79,7 @@
 				Model.CylVols.Add(new NewHeadModel.CylVol());
 
 				<div class="newcomponent_text" id="newhead_cylvoltitle@(i)" hidden="hidden">Cylinder @i Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
-				<input class="input" id="newhead_cylvol@(i)" asp-for="@Model.CylVols[i - 1].Vol" value="@HttpContext.Session.GetString("newHead_chamberVol" + i)" type="text" hidden="hidden" disabled="disabled" />
+				<input class="input" id="newhead_cylvol@(i)" asp-for="@Model.CylVols[i - 1].Vol" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headChamberVol + i)" type="text" hidden="hidden" disabled="disabled" />
 				<span asp-validation-for="@Model.CylVols[i - 1].Vol"></span>
 			}
 

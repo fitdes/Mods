@@ -5,13 +5,13 @@
 
 	ViewData["Title"] = "Data Viewer";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
 	string type = RouteData.Values["text"].ToString();
-	HttpContext.Session.SetString("page", "/Services/DataViewer/DataViewer/" + type);
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + type);
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	//html table
 	string html = null;

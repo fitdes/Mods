@@ -5,12 +5,12 @@
 
 	ViewData["Title"] = "New Fuel Injector Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	string formType = null;
 	string injType = null;
@@ -55,26 +55,26 @@
 			}
 			else
 			{
-				<input class="input" id="newInj_pn_input" asp-for="uInjType.InjPartNo" value="@HttpContext.Session.GetString("newInj_partNo")" type="text" spellcheck="false" />
+				<input class="input" id="newInj_pn_input" asp-for="uInjType.InjPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injPartNo)" type="text" spellcheck="false" />
 			}
 			<span asp-validation-for="uInjType.InjPartNo"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uInj.InjSn" value="@HttpContext.Session.GetString("newInj_serialNo")" type="text" />
+			<input class="input" asp-for="uInj.InjSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injSerialNo)" type="text" />
 			<span asp-validation-for="uInj.InjSn"></span>
 
 			@if (!((formType == "upd" && injMeasCheck == false) || (formType == "edt" && injMeasCheck == false)))
 			{
 				<div class="newcomponent_text" id="newInj_nozcnttitle">Nozzle Count:</div>
-				<input class="input" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="@HttpContext.Session.GetString("newInj_nozzelCnt")" type="number" />
+				<input class="input" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injNozzelCnt)" type="number" />
 				<span asp-validation-for="uInjType.NozzelCnt"></span>
 
 				<div class="newcomponent_text" id="newInj_qstattitle">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-				<input class="input" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="@HttpContext.Session.GetString("newInj_qStatRefPress")" type="text" />
+				<input class="input" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injQStatRefPress)" type="text" />
 				<span asp-validation-for="uInjType.QStatRefPress"></span>
 
 				<div class="newcomponent_text" id="newInj_maxpresstitle">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-				<input class="input" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="@HttpContext.Session.GetString("newInj_maxPress")" type="text" />
+				<input class="input" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injMaxPress)" type="text" />
 				<span asp-validation-for="uInjType.MaxPress"></span>
 			}
 

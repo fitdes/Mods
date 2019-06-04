@@ -133,11 +133,11 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 				//clear session
 				ClearSession.Form("newPiston");
 				//session
-				HttpContext.Session.SetString("submit_service", "Eng. Config.");
-                HttpContext.Session.SetString("submit_name", "New Piston Form");
-                HttpContext.Session.SetString("submit_heading", "Piston Serial No:");
-                HttpContext.Session.SetString("submit_title", uPiston.PistonSn);
-                HttpContext.Session.SetString("submit_menu", "/Services/EngineComponents/EngineComponents_MainMenu");
+				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
+                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Piston Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Piston Serial No:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value, uPiston.PistonSn);
+                HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");
                 //redirect
                 return new RedirectResult("/Services/FormSubmit");
             }

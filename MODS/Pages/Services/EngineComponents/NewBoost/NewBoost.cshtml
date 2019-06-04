@@ -5,12 +5,12 @@
 
 	ViewData["Title"] = "New Boost Unit Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	string formType = Model.LoadTurbo();
 }
@@ -50,16 +50,16 @@
 			}
 			else
 			{
-				<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString("newBoost_customerPn")" type="text" />
+				<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn)" type="text" />
 			}
 			<span asp-validation-for="uTurbType.CustomerPn"></span>
 
 			<div class="newcomponent_text">Manufacturer Part Number (if applicable):</div>
-			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString("newBoost_manufacturerPn")" type="text" />
+			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostManufacturerPn)" type="text" />
 			<span asp-validation-for="uTurbType.ManufacturerPn"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString("newBoost_serialNo")" type="text" />
+			<input class="input" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostSerialNo)" type="text" />
 			<span asp-validation-for="uTurbo.TurbSn"></span>
 
 			<hr style="width: 30%; margin-left: 35%" />

@@ -5,12 +5,12 @@
 
 	ViewData["Title"] = "New Camshaft Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	string formType = Model.LoadCam();
 }
@@ -48,16 +48,16 @@
 			}
 			else
 			{
-				<input class="input" id="newCam_pn_input" asp-for="uCamType.CamPartNo" value="@HttpContext.Session.GetString("newCam_partNo")" type="text" />
+				<input class="input" id="newCam_pn_input" asp-for="uCamType.CamPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camPartNo)" type="text" />
 			}
 			<span asp-validation-for="uCamType.CamPartNo"></span>
 
 			<div class="newcomponent_text">Description:</div>
-			<input class="input" id="newCam_description_input" asp-for="uCamType.CamTypeDesc" value="@HttpContext.Session.GetString("newCam_description")" type="text" />
+			<input class="input" id="newCam_description_input" asp-for="uCamType.CamTypeDesc" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camDescription)" type="text" />
 			<span asp-validation-for="uCamType.CamTypeDesc"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uCam.CamSn" value="@HttpContext.Session.GetString("newCam_serialNo")" type="text" />
+			<input class="input" asp-for="uCam.CamSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camSerialNo)" type="text" />
 			<span asp-validation-for="uCam.CamSn"></span>
 
 			@*<div class="newcomponent_text">Duration (&#xB0 / 1 d.p.):</div>
@@ -81,7 +81,7 @@
 	</div>
 
 	<script>
-		camLoad('@formType', '@HttpContext.Session.GetString("newCam_camType")');
+		camLoad('@formType', '@HttpContext.Session.GetString(EngineComponentsSessionNames.camType)');
 		camListeners('@formType');
 	</script>
 

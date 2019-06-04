@@ -12,7 +12,7 @@
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Menus/Admin_MainMenu");
 	//access levels --> redirect view component included as part of layout
 	int[] accessLevels = { 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 }
 
 <head>

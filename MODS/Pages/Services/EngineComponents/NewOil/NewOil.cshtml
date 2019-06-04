@@ -5,12 +5,12 @@
 
 	ViewData["Title"] = "New Oil Data Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	string formType = Model.LoadOil();
 }
@@ -34,15 +34,15 @@
 		<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
 
 			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilManufacturer" value="@HttpContext.Session.GetString("newOil_manufacturer")" type="text" />
+			<input class="input" asp-for="uOilType.OilManufacturer" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilManufacturer)" type="text" />
 			<span asp-validation-for="uOilType.OilManufacturer"></span>
 
 			<div class="newcomponent_text">Oil Range<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilRange" value="@HttpContext.Session.GetString("newOil_range")" type="text" />
+			<input class="input" asp-for="uOilType.OilRange" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilRange)" type="text" />
 			<span asp-validation-for="uOilType.OilRange"></span>
 
 			<div class="newcomponent_text">Oil Grade<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString("newOil_grade")" type="text" />
+			<input class="input" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
 			<span asp-validation-for="uOilType.OilGrade"></span>
 
 			@*<div class="newcomponent_text">Oil DataSheet (.pdf):</div>

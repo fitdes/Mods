@@ -8,7 +8,7 @@
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Menus/Cell_MainMenu");
 
 	int[] accessLevels = { 3 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 }
 
 <head>
