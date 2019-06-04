@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
+using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
-using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Utils.EngineComponentsUtils
 {
@@ -9,41 +9,41 @@ namespace MODS.Utils.EngineComponentsUtils
 		public static void TurbType (TurbType turbType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newBoost_boostingType", turbType.BoostingType.BoostingType1);
-			http.HttpContext.Session.SetString("newBoost_manufacturer", turbType.Manufacturer.Manufacturer1);
-			http.HttpContext.Session.SetString("newBoost_customerPn", turbType.CustomerPn);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostType, turbType.BoostingType.BoostingType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostManufacturer, turbType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostCustomerPn, turbType.CustomerPn);
 			if (turbType.ManufacturerPn != null)
-				http.HttpContext.Session.SetString("newBoost_manufacturerPn", turbType.ManufacturerPn);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostManufacturerPn, turbType.ManufacturerPn);
 		}
 		public static void Turbo (Turbo turbo)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newBoost_boostingType", turbo.TurbType.BoostingType.BoostingType1);
-			http.HttpContext.Session.SetString("newBoost_manufacturer", turbo.TurbType.Manufacturer.Manufacturer1);
-			http.HttpContext.Session.SetString("newBoost_customerPn", turbo.TurbType.CustomerPn);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostType, turbo.TurbType.BoostingType.BoostingType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostManufacturer, turbo.TurbType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostCustomerPn, turbo.TurbType.CustomerPn);
 			if (turbo.TurbType.ManufacturerPn != null)
-				http.HttpContext.Session.SetString("newBoost_manufacturerPn", turbo.TurbType.ManufacturerPn);
-			http.HttpContext.Session.SetString("newBoost_serialNo", turbo.TurbSn);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostManufacturerPn, turbo.TurbType.ManufacturerPn);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostSerialNo, turbo.TurbSn);
 		}
 		public static void CamType (CamType camType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newCam_camType", camType.CamType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camType, camType.CamType1);
 			if (camType.CamTypeDesc != null)
-				http.HttpContext.Session.SetString("newCam_description", camType.CamTypeDesc);
-			http.HttpContext.Session.SetString("newCam_partNo", camType.CamPartNo);
-			http.HttpContext.Session.SetString("newCam_duration", camType.CamDuration.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDescription, camType.CamTypeDesc);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camPartNo, camType.CamPartNo);
+			/*http.HttpContext.Session.SetString("newCam_duration", camType.CamDuration.ToString());
 			http.HttpContext.Session.SetString("newCam_maxLift", camType.CamMaxLift.ToString());
-			http.HttpContext.Session.SetObject("newCam_profile", camType.CamProfile);
+			http.HttpContext.Session.SetObject("newCam_profile", camType.CamProfile);*/
 		}
 		public static void Cam (Cam cam)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newCam_camType", cam.CamType.CamType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camType, cam.CamType.CamType1);
 			if (cam.CamType.CamTypeDesc != null)
-				http.HttpContext.Session.SetString("newCam_description", cam.CamType.CamTypeDesc);
-			http.HttpContext.Session.SetString("newCam_partNo", cam.CamType.CamPartNo);
-			http.HttpContext.Session.SetString("newCam_serialNo", cam.CamSn);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDescription, cam.CamType.CamTypeDesc);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camPartNo, cam.CamType.CamPartNo);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camSerialNo, cam.CamSn);
 			/*http.HttpContext.Session.SetString("newCam_duration", cam.CamType.CamDuration.ToString());
 			http.HttpContext.Session.SetString("newCam_maxLift", cam.CamType.CamMaxLift.ToString());
 			http.HttpContext.Session.SetObject("newCam_profile", cam.CamType.CamProfile);*/
@@ -51,19 +51,19 @@ namespace MODS.Utils.EngineComponentsUtils
 		public static void HeadType (HeadType headType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newHead_manufacturer", headType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headManufacturer, headType.Manufacturer.Manufacturer1);
 			if (headType.HeadTypeDesc != null)
-				http.HttpContext.Session.SetString("newHead_description", headType.HeadTypeDesc);
-			http.HttpContext.Session.SetString("newHead_partNo", headType.HeadPartNo);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.headDescription, headType.HeadTypeDesc);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headPartNo, headType.HeadPartNo);
 		}
 		public static void Head (Head head)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newHead_manufacturer", head.HeadType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headManufacturer, head.HeadType.Manufacturer.Manufacturer1);
 			if (head.HeadType.HeadTypeDesc != null)
-				http.HttpContext.Session.SetString("newHead_description", head.HeadType.HeadTypeDesc);
-			http.HttpContext.Session.SetString("newHead_partNo", head.HeadType.HeadPartNo);
-			http.HttpContext.Session.SetString("newHead_serialNo", head.HeadSn);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.headDescription, head.HeadType.HeadTypeDesc);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headPartNo, head.HeadType.HeadPartNo);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headSerialNo, head.HeadSn);
 		}
 		public static int HeadMeas (HeadMeas headMeas)
 		{
@@ -74,7 +74,7 @@ namespace MODS.Utils.EngineComponentsUtils
 				var chamberVol = headMeas.GetType().GetProperty("ChamberVol" + i).GetValue(headMeas, null);
 				if (chamberVol != null)
 				{
-					http.HttpContext.Session.SetString("newHead_chamberVol" + i, chamberVol.ToString());
+					http.HttpContext.Session.SetString(EngineComponentsSessionNames.headChamberVol + i, chamberVol.ToString());
 					cylNo++;
 				}
 			}
@@ -83,68 +83,68 @@ namespace MODS.Utils.EngineComponentsUtils
 		public static void PistonType (PistonType pistonType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newPiston_manufacturer", pistonType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonManufacturer, pistonType.Manufacturer.Manufacturer1);
 			if (pistonType.PistonTypeDesc != null)
-				http.HttpContext.Session.SetString("newPiston_description", pistonType.PistonTypeDesc);
-			http.HttpContext.Session.SetString("newPiston_partNo", pistonType.PistonPartNo);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonDescription, pistonType.PistonTypeDesc);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonPartNo, pistonType.PistonPartNo);
 		}
 		public static void Piston (Piston piston)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newPiston_manufacturer", piston.PistonType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonManufacturer, piston.PistonType.Manufacturer.Manufacturer1);
 			if (piston.PistonType.PistonTypeDesc != null)
-				http.HttpContext.Session.SetString("newPiston_description", piston.PistonType.PistonTypeDesc);
-			http.HttpContext.Session.SetString("newPiston_partNo", piston.PistonType.PistonPartNo);
-			http.HttpContext.Session.SetString("newPiston_serialNo", piston.PistonSn);
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonDescription, piston.PistonType.PistonTypeDesc);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonPartNo, piston.PistonType.PistonPartNo);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonSerialNo, piston.PistonSn);
 		}
 		public static void PistonMeas (PistonMeas pistonMeas)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newPiston_creviceVol", pistonMeas.CreviceVol.ToString());
-			http.HttpContext.Session.SetString("newPiston_buttGap", pistonMeas.ButtGap.ToString());
-			http.HttpContext.Session.SetString("newPiston_cylVol", pistonMeas.CylVol.ToString());
-			http.HttpContext.Session.SetString("newPiston_ringGap", pistonMeas.RingGap.ToString());
-			http.HttpContext.Session.SetString("newPiston_cylNum", pistonMeas.CylNum.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonCreviceVol, pistonMeas.CreviceVol.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonButtGap, pistonMeas.ButtGap.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonCylVol, pistonMeas.CylVol.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonRingGap, pistonMeas.RingGap.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonCylNum, pistonMeas.CylNum.ToString());
 		}
 		public static void InjType (InjType injType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newInj_injType", injType.InjType1);
-			http.HttpContext.Session.SetString("newInj_manufacturer", injType.Manufacturer.Manufacturer1);
-			http.HttpContext.Session.SetString("newInj_partNo", injType.InjPartNo);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injType, injType.InjType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injManufacturer, injType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injPartNo, injType.InjPartNo);
 			if (injType.NozzelCnt != null)
-				http.HttpContext.Session.SetString("newInj_nozzelCnt", injType.NozzelCnt.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injNozzelCnt, injType.NozzelCnt.ToString());
 			if (injType.QStatRefPress != null)
-				http.HttpContext.Session.SetString("newInj_qStatRefPress", injType.QStatRefPress.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injQStatRefPress, injType.QStatRefPress.ToString());
 			if (injType.MaxPress != null)
-				http.HttpContext.Session.SetString("newInj_maxPress", injType.MaxPress.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injMaxPress, injType.MaxPress.ToString());
 		}
 		public static void Inj (Inj inj)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newInj_injType", inj.InjType.InjType1);
-			http.HttpContext.Session.SetString("newInj_manufacturer", inj.InjType.Manufacturer.Manufacturer1);
-			http.HttpContext.Session.SetString("newInj_partNo", inj.InjType.InjPartNo);
-			http.HttpContext.Session.SetString("newInj_serialNo", inj.InjSn);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injType, inj.InjType.InjType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injManufacturer, inj.InjType.Manufacturer.Manufacturer1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injPartNo, inj.InjType.InjPartNo);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injSerialNo, inj.InjSn);
 			if (inj.InjType.NozzelCnt != null)
-				http.HttpContext.Session.SetString("newInj_nozzelCnt", inj.InjType.NozzelCnt.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injNozzelCnt, inj.InjType.NozzelCnt.ToString());
 			if (inj.InjType.QStatRefPress != null)
-				http.HttpContext.Session.SetString("newInj_qStatRefPress", inj.InjType.QStatRefPress.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injQStatRefPress, inj.InjType.QStatRefPress.ToString());
 			if (inj.InjType.MaxPress != null)
-				http.HttpContext.Session.SetString("newInj_maxPress", inj.InjType.MaxPress.ToString());
+				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injMaxPress, inj.InjType.MaxPress.ToString());
 		}
 		public static void OilType (OilType oilType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newOil_manufacturer", oilType.OilManufacturer);
-			http.HttpContext.Session.SetString("newOil_range", oilType.OilRange);
-			http.HttpContext.Session.SetString("newOil_grade", oilType.OilGrade);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.oilManufacturer, oilType.OilManufacturer);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.oilRange, oilType.OilRange);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.oilGrade, oilType.OilGrade);
 		}
 		public static void CoolantType (CoolantType coolantType)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
-			http.HttpContext.Session.SetString("newCoolant_type", coolantType.CoolantType1);
-			http.HttpContext.Session.SetString("newCoolant_productCode", coolantType.ProductCode);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.coolantType, coolantType.CoolantType1);
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.coolantProductCode, coolantType.ProductCode);
 		}
 	}
 }

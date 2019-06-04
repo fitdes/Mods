@@ -4,6 +4,8 @@
 	{
 		#region boost
 		private static readonly string boostBaseString = "newBoost_";
+		public static readonly string boostType = boostBaseString + "boostingType";
+		public static readonly string boostManufacturer = boostBaseString + "manufacturer";
 		public static readonly string boostCustomerPn = boostBaseString + "customerPn";
 		public static readonly string boostManufacturerPn = boostBaseString + "manufacturerPn";
 		public static readonly string boostSerialNo = boostBaseString + "serialNo";
@@ -17,6 +19,7 @@
 		#endregion
 		#region head
 		private static readonly string headBaseString = "newHead_";
+		public static readonly string headManufacturer = headBaseString + "manufacturer";
 		public static readonly string headPartNo = headBaseString + "partNo";
 		public static readonly string headDescription = headBaseString + "description";
 		public static readonly string headSerialNo = headBaseString + "serialNo";
@@ -24,6 +27,8 @@
 		#endregion
 		#region inj
 		private static readonly string injBaseString = "newInj_";
+		public static readonly string injType = injBaseString + "type";
+		public static readonly string injManufacturer = injBaseString + "manufacturer";
 		public static readonly string injPartNo = injBaseString + "partNo";
 		public static readonly string injSerialNo = injBaseString + "serialNo";
 		public static readonly string injNozzelCnt = injBaseString + "nozzelCnt";
@@ -32,6 +37,7 @@
 		#endregion
 		#region piston
 		private static readonly string pistonBaseString = "newPiston_";
+		public static readonly string pistonManufacturer = pistonBaseString + "manufacturer";
 		public static readonly string pistonPartNo = pistonBaseString + "partNo";
 		public static readonly string pistonDescription = pistonBaseString + "description";
 		public static readonly string pistonSerialNo = pistonBaseString + "serialNo";
