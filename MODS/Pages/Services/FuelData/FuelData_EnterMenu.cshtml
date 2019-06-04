@@ -7,12 +7,12 @@
 
     //menu for entering and viewing fuel data
     ViewData["Title"] = "Fuel Sample Data Entry";
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-    HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_EnterMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_EnterMenu");
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
-    HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
     //global strings
     string aspForButtonProfile = FuelGlobalNames.aspModel_FuelPdfSupplier; // "Pdf_Data.Supplier";
@@ -20,39 +20,37 @@
     string text_ChosenFile = FuelGlobalNames.text_ChosenFile;
 }
 
-<!DOCTYPE html>
-
-<html>
 <head>
     <link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
     <script src="~/js/forms/pdfButton.js" type="text/javascript"></script>
 </head>
 
 <body onload="pdfButton(document, window, 0)">
-    <div class="entermenu_container">
-        <div class="entermenu_create">
-            <div class="newcomponent_heading">Upload Fuel Sample Report</div>
-            <hr style="width: 30%; margin-left: 35%" />
-            <div class="newcomponent_container">
-                <form method="post" enctype="multipart/form-data" autocomplete="off">
-                    <div class="newcomponent_text">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
-                    <input class="inputFile" type="file" accept=".pdf" asp-for="ThisFile" />
-                    <div class="inputFileIntroDiv" hidden="hidden" style="margin-left: 35%">
-                        @text_ChosenFile
-                    </div>
-                    <div class="inputFileDiv" hidden="hidden">
+	<div class="entermenu_container">
+		<div class="entermenu_create">
+			<div class="newcomponent_heading">Upload Fuel Sample Report</div>
+			<hr style="width: 30%; margin-left: 35%" />
+			<div class="newcomponent_container">
+				<form method="post" enctype="multipart/form-data" autocomplete="off">
+					<div class="newcomponent_text">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
+					<input class="inputFile" type="file" accept=".pdf" asp-for="ThisFile" />
+					<div class="inputFileIntroDiv" hidden="hidden" style="margin-left: 35%">
+						@text_ChosenFile
+					</div>
+					<div class="inputFileDiv" hidden="hidden">
 
-                    </div>
-                    <hr style="width: 30%; margin-left: 35%" />
-                    <div class="newcomponent_text"><span style="color: red">*</span>@text_RequiredFieldNotice</div><br />
-                    <button class="entermenu_createbutton" type="submit" asp-page-handler="Submit">Submit</button>
-                
-</form>
-            </div>
-        </div>
-    </div>
+					</div>
+					<hr style="width: 30%; margin-left: 35%" />
+					<div class="newcomponent_text"><span style="color: red">*</span>@text_RequiredFieldNotice</div><br />
+					<button class="entermenu_createbutton" type="submit" asp-page-handler="Submit">Submit</button>
+
+				</form>
+			</div>
+		</div>
+	</div>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
 </body>
-@section scripts {
-    @await Html.PartialAsync("_ValidationScriptsPartial")
-}
-</html>

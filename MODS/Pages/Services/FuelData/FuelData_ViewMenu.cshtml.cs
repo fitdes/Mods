@@ -123,15 +123,14 @@ namespace MODS.Pages.Services.FuelData
         [Required]
         public string Value { get; set; }
     }
-    public class FuelPdfData
-    {
-        [Required(ErrorMessage = "Please select supplier")]
-        public string Supplier { get; set; }
-        [Required(ErrorMessage = "Please select fuel type")]
-        public string FuelType { get; set; }
-        [Required(ErrorMessage = "Please select RON")]
-        public int RON { get; set; }
-        public string FileName { get; set; }
-    }
-
+	public class FuelPdfData
+	{
+		[Required(ErrorMessage = "Please select supplier")]
+		public string Supplier { get; set; }
+		[Required(ErrorMessage = "Please select fuel type")]
+		public string FuelType { get; set; }
+		[Required(ErrorMessage = "Please select RON")]
+		public int RON { get; set; }
+		public string FileName { get; set; }
+	}
 }
