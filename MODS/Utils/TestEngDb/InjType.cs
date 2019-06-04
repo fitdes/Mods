@@ -12,7 +12,7 @@ namespace MODS.Utils.TestEngDb
 
         public int InjTypeId { get; set; }
         public string InjType1 { get; set; }
-        public int? ManufacturerId { get; set; }
+        public int ManufacturerId { get; set; }
         public string InjPartNo { get; set; }
         public int? NozzelCnt { get; set; }
         public decimal? QStatRefPress { get; set; }

@@ -7,12 +7,12 @@
 	//page title
 	ViewData["Title"] = "Engine Components (Main Menu)";
 	//user homepage to redirect to (main menu button) --> based on access level
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 }
 
 <head>
@@ -23,11 +23,11 @@
 <body>
 	<div class="threetilemenu_container">
 		<div class="threetilemenu_links">
-			<a class="threetilemenu_link_left01" href="/Services/EngineComponents/NewBoost">Boost Units</a>
-			<a class="threetilemenu_link_centre01" href="/Services/EngineComponents/NewCam">Camshafts</a>
-			<a class="threetilemenu_link_right01" href="/Services/EngineComponents/NewHead">Cylinder Heads</a>
-			<a class="threetilemenu_link_left02" href="/Services/EngineComponents/NewPiston">Pistons</a>
-			<a class="threetilemenu_link_centre02" href="/Services/EngineComponents/NewInjector">Fuel Injectors</a>
+			<a class="threetilemenu_link_left01" href="/Services/EngineComponents/NewBoost/NewBoost_EnterMenu">Boost Units</a>
+			<a class="threetilemenu_link_centre01" href="/Services/EngineComponents/NewCam/NewCam_EnterMenu">Camshafts</a>
+			<a class="threetilemenu_link_right01" href="/Services/EngineComponents/NewHead/NewHead_EnterMenu">Cylinder Heads</a>
+			<a class="threetilemenu_link_left02" href="/Services/EngineComponents//NewPiston/NewPiston_EnterMenu">Pistons</a>
+			<a class="threetilemenu_link_centre02" href="/Services/EngineComponents//NewInj/NewInjector_EnterMenu">Fuel Injectors</a>
 			<a class="threetilemenu_link_right02" href="/Services/EngineComponents/OilCoolantMenu">Oil/Coolant</a><!--redirect to extra menu-->
 		</div>
 		<div class="threetilemenu_images">

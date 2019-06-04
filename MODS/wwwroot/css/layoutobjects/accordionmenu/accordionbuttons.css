@@ -1,4 +1,4 @@
-﻿.accordionbutton_threebutton_save, .accordionbutton_threebutton_submit, .accordionbutton_twobutton_submit {
+﻿.accordionbutton_threebutton_save, .accordionbutton_threebutton_submit, .accordionbutton_twobutton_submit, .accordionbutton_onebutton {
 	position: relative;
 	width: 19.6%;
 	height: 50px;
@@ -42,7 +42,11 @@
 .accordionbutton_twobutton_back {
 	margin-left: 50.1%;
 }
-.accordionbutton_threebutton_save:hover, .accordionbutton_threebutton_submit:hover, .accordionbutton_threebutton_back:hover, .accordionbutton_twobutton_submit:hover, .accordionbutton_twobutton_back:hover {
+.accordionbutton_onebutton {
+	margin-left: 40.2%;
+}
+
+.accordionbutton_threebutton_save:hover, .accordionbutton_threebutton_submit:hover, .accordionbutton_threebutton_back:hover, .accordionbutton_twobutton_submit:hover, .accordionbutton_twobutton_back:hover, .accordionbutton_onebutton:hover {
 	background-color: grey;
 	transition: background-color 0.1s ease-in;
 }

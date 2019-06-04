@@ -140,6 +140,7 @@ function maxComponentNoFn(formArea) {
 }
 
 function redirect(type) {
+<<<<<<< HEAD
     //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
     var component;
     switch (type) {
@@ -241,6 +242,43 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
             alert(err.Message);
         }
     });
+=======
+	//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
+	var component;
+	switch (type) {
+		case "engineConfig_head":
+			component = "Head";
+			break;
+		case "engineConfig_cam":
+			component = "Cam";
+			break;
+		case "engineConfig_piston":
+			component = "Piston";
+			break;
+		case "engineConfig_injector":
+			component = "Inj";
+			break;
+		case "engineConfig_boost":
+			component = "Boost";
+			break;
+	}
+	window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
+	var pathname = window.location.pathname;
+	var handler = "?handler=AJAXRedirect";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			type: type
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+>>>>>>> origin/Ben's_Branch
 }
 
 //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time

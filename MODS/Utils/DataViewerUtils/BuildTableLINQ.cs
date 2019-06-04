@@ -36,7 +36,28 @@ namespace MODS.Utils.DataViewerUtils
 				if (htmlElements != null)
 					rows = BuildHTMLTableElements.Build(rows, htmlElements);
 				rows.Insert(0, headers);
+				//remove placeholders
+				rows = RemovePlaceholders.Remove(rows);
 				//convert to html string and return
+				return (HtmlBuilder.BuildTable(rows), displayString);
+			}
+		}
+		public static (string, string) BuildCoolantTypeTable(string area, string type, string method, string col, string value, 
+			List<string> headers, List<List<string>> htmlElements = null)
+		{
+			using (TestEngContext context = new TestEngContext())
+			{
+				string displayString = SortFilterStrings.BuildDisplayString(area, type, method, col, value);
+				var rowsDynamic = context.CoolantType
+					.Where(x => x.CoolantRatio == "50:50")
+					.Select(x => new { x.CoolantTypeId, x.CoolantType1, x.ProductCode })
+					.ToDynamicList();
+				List<string> columns = new List<string> { "CoolantTypeId", "CoolantType1", "ProductCode" };
+				List<List<string>> rows = DynamicListToStringList.Convert(rowsDynamic, columns);
+				if (htmlElements != null)
+					rows = BuildHTMLTableElements.Build(rows, htmlElements);
+				rows.Insert(0, headers);
+				rows = RemovePlaceholders.Remove(rows);
 				return (HtmlBuilder.BuildTable(rows), displayString);
 			}
 		}

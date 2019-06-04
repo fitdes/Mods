@@ -7,6 +7,7 @@ using MODS.Utils.TestEngDb;
 using System.Linq;
 using UtilitiesExtensionsLib.Extensions;
 using UtilitiesExtensionsLib.Utilities;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -49,12 +50,12 @@ namespace MODS.Pages.LoginLogout
 
 		public void StoreCustomUserData(string userName, string name, string email, int accessLevel, string accessLevelString)
 		{
-			HttpContext.Session.SetString("loginData_userName", userName);
-			HttpContext.Session.SetString("loginData_name", name);
-			HttpContext.Session.SetString("loginData_email", email);
-			HttpContext.Session.SetInt32("loginData_accessLevel", accessLevel);
-			HttpContext.Session.SetString("loginData_accessLevelString", accessLevelString);
-			HttpContext.Session.SetBoolean("loginData_loggedIn", true);
+			HttpContext.Session.SetString(LoginSessionNames.userName, userName);
+			HttpContext.Session.SetString(LoginSessionNames.name, name);
+			HttpContext.Session.SetString(LoginSessionNames.email, email);
+			HttpContext.Session.SetInt32(LoginSessionNames.accessLevelInt, accessLevel);
+			HttpContext.Session.SetString(LoginSessionNames.accessLevelString, accessLevelString);
+			HttpContext.Session.SetBoolean(LoginSessionNames.loggedIn, true);
 		}
 
 		public IActionResult OnPost()
@@ -72,7 +73,7 @@ namespace MODS.Pages.LoginLogout
 					{
 						//save user data in session storage
 						StoreCustomUserData(LoginData.UserName, name, email, accessLevel, accessLevelString);
-						bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginRedirectToken"));
+						bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken));
 						//redirect
 						if (!token)
 						{

@@ -9,10 +9,10 @@
 	<link rel="stylesheet" href="~/css/pages/browserWarning.css" />
 </head>
 
-@if (Model.HttpContext.Session.GetString("loginData_browserType") != "Safari")
+@if (Model.HttpContext.Session.GetString(LoginSessionNames.browserType) != "Safari")
 {
 	<div>
-		The web browser you are using (@Model.HttpContext.Session.GetString("loginData_browserType")) is not supported.<br /><br />
+		The web browser you are using (@Model.HttpContext.Session.GetString(LoginSessionNames.browserType)) is not supported.<br /><br />
 		The following browsers are fully supported. You are required to use one of them to access this website:
 		<ul>
 			<li>Microsoft Internet Explorer (Version 6+)</li>

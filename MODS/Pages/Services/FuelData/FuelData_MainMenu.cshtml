@@ -5,20 +5,17 @@
 
     ViewData["Title"] = "Fuel Data (Main Menu)";
 
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-    HttpContext.Session.SetString("page", "/Services/FuelData/FuelData_MainMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_MainMenu");
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
-    HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
     //reset form session storage variables
     //Model.ClearFormSession();
 }
 
-<!DOCTYPE html>
-
-<html>
 <head>
     <link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
 </head>
@@ -38,4 +35,3 @@
         </div>
     </div>
 </body>
-</html>

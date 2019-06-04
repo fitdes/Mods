@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -26,7 +27,7 @@ namespace MODS.Pages.LoginLogout
 		{
 			if (ModelState.IsValid)
 			{
-				string previouspage = HttpContext.Session.GetString("page");
+				string previouspage = HttpContext.Session.GetString(GlobalSessionNames.page);
 				if (string.IsNullOrEmpty(previouspage))
 				{
 					return Page();

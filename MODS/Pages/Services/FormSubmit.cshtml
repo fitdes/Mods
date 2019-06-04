@@ -4,9 +4,9 @@
 	Layout = "_LayoutLoginlogout";
 	ViewData["Title"] = "Submission Successful";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/zzz_TEST/zzz_TEST_EnterMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/zzz_TEST/zzz_TEST_EnterMenu");
 	ViewData["Page"] = "/Services/zzz_TEST/zzz_TEST_EnterMenu";
 
 	(string service, string name, string heading, string title, string menu) = Model.SubmitData();
@@ -15,8 +15,8 @@
 	//...come back to submit and get redirected and lose all their data
 
 	//new component forms --> no redirect buttons, instructions to close + return to form instead
-	bool newComponent = Convert.ToBoolean(HttpContext.Session.GetBoolean("newComponent_subForm"));
-	HttpContext.Session.Remove("newComponent_subForm");
+	bool newComponent = Convert.ToBoolean(HttpContext.Session.GetBoolean(FormSubmitSessionNames.subForm));
+	HttpContext.Session.Remove(FormSubmitSessionNames.subForm);
 }
 
 <head>

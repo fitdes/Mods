@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
 using UtilitiesExtensionsLib.Extensions;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.Components.UserData
 {
@@ -12,10 +13,10 @@ namespace MODS.Pages.Components.UserData
 		public IViewComponentResult Invoke()
 		{
 			//get user data from session storage
-			string userName = HttpContext.Session.GetString("loginData_userName");
-			string name = HttpContext.Session.GetString("loginData_name");
-			string accessLevelString = HttpContext.Session.GetString("loginData_accessLevelString");
-			bool loggedIn = Convert.ToBoolean(HttpContext.Session.GetBoolean("loginData_loggedIn"));
+			string userName = HttpContext.Session.GetString(LoginSessionNames.userName);
+			string name = HttpContext.Session.GetString(LoginSessionNames.name);
+			string accessLevelString = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
+			bool loggedIn = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loggedIn));
 
 			return View("UserDataDefault", (userName, name, accessLevelString, loggedIn));	//return data to view ("view name", model type)
 		}

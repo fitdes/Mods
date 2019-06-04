@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Http;
 using MODS.Utils.TestEngDb;
 using Microsoft.EntityFrameworkCore;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Utils.EngineConfigurationUtils
 {
@@ -12,37 +13,37 @@ namespace MODS.Utils.EngineConfigurationUtils
 		public static void Eng(Eng eng)
 		{
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
-			httpAccess.HttpContext.Session.SetString("engineConfig_project", eng.Project.ProjectCode + " " + eng.Project.EngineType);
-			httpAccess.HttpContext.Session.SetString("engineConfig_engineNumber", eng.EngNumb);
-			httpAccess.HttpContext.Session.SetString("engineConfig_description", eng.EngDesc);
-			httpAccess.HttpContext.Session.SetString("engineConfig_cylinders", eng.CylNo.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_engineType", eng.EngType.EngType1);
-			httpAccess.HttpContext.Session.SetString("engineConfig_location", eng.LocationType.LocationType1);
-			httpAccess.HttpContext.Session.SetString("engineConfig_bore", eng.Bore.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_stroke", eng.Stroke.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_rodLength", eng.RodLength.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_crankThrow", eng.CrankThrow.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_compressionRatio", eng.Cr.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_crankOffset", eng.CrankOffset.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_pinOffset", eng.PinOffset.ToString());
-			httpAccess.HttpContext.Session.SetString("engineConfig_capacity", eng.Capacity.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engProject, eng.Project.ProjectCode + " " + eng.Project.EngineType);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engNumber, eng.EngNumb);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engDescription, eng.EngDesc);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engCylNum, eng.CylNo.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engType, eng.EngType.EngType1);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engLocation, eng.LocationType.LocationType1);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engBore, eng.Bore.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engStroke, eng.Stroke.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engRodLength, eng.RodLength.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engCrankThrow, eng.CrankThrow.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engCR, eng.Cr.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engCrankOffset, eng.CrankOffset.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engPinOffset, eng.PinOffset.ToString());
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engCapacity, eng.Capacity.ToString());
 			//id for comparison
-			httpAccess.HttpContext.Session.SetInt32("engineConfig_engineId", eng.EngId);
+			httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.engId, eng.EngId);
 		}
 		public static void Oil(Oil oil)
 		{
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
-			httpAccess.HttpContext.Session.SetString("engineConfig_oil_manufacturer", oil.OilType.OilManufacturer);
-			httpAccess.HttpContext.Session.SetString("engineConfig_oil_range", oil.OilType.OilRange);
-			httpAccess.HttpContext.Session.SetString("engineConfig_oil_grade", oil.OilType.OilGrade);
-			httpAccess.HttpContext.Session.SetInt32("engineConfig_oilId", oil.OilId);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.oilManufacturer, oil.OilType.OilManufacturer);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.oilRange, oil.OilType.OilRange);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.oilGrade, oil.OilType.OilGrade);
+			httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.oilId, oil.OilId);
 		}
 		public static void Coolant(Coolant coolant)
 		{
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
-			httpAccess.HttpContext.Session.SetString("engineConfig_coolant_type", coolant.CoolantType.CoolantType1);
-			httpAccess.HttpContext.Session.SetString("engineConfig_coolant_ratio", coolant.CoolantType.CoolantRatio);
-			httpAccess.HttpContext.Session.SetInt32("engineConfig_coolantId", coolant.CoolantId);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.coolantType, coolant.CoolantType.CoolantType1);
+			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.coolantRatio, coolant.CoolantType.CoolantRatio);
+			httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.coolantId, coolant.CoolantId);
 		}
 		public static (int, List<Turbo>) Turbo(TurbConfig config)
 		{
@@ -68,19 +69,19 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Single();
 						list.Add(turbo);
 						//boosting type
-						httpAccess.HttpContext.Session.SetString("engineConfig_boost_type" + i, turbo.TurbType.BoostingType.BoostingType1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostType + i, turbo.TurbType.BoostingType.BoostingType1);
 						//manufacturer
-						httpAccess.HttpContext.Session.SetString("engineConfig_boost_manufacturer" + i, turbo.TurbType.Manufacturer.Manufacturer1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostManufacturer + i, turbo.TurbType.Manufacturer.Manufacturer1);
 						//customer pn
-						httpAccess.HttpContext.Session.SetString("engineConfig_boost_customerPartNo" + i, turbo.TurbType.CustomerPn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostCustomerPn + i, turbo.TurbType.CustomerPn);
 						//serial no
-						httpAccess.HttpContext.Session.SetString("engineConfig_boost_serialNo" + i, turbo.TurbSn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostSerialNo + i, turbo.TurbSn);
 						//location
-						httpAccess.HttpContext.Session.SetString("engineConfig_boost_location" + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostLoc + i,
 							config.GetType().GetProperty("TurbLoc" + i).GetValue(config, null).ToString());
 					}
 				}
-				httpAccess.HttpContext.Session.SetInt32("engineConfig_turbConfigId", config.TurbConfigId);
+				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.turbConfigId, config.TurbConfigId);
 			}
 			return (count, list);
 		}
@@ -102,20 +103,20 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Single();
 						list.Add(cam);
 						//cam type
-						httpAccess.HttpContext.Session.SetString("engineConfig_cam_type" + i, cam.CamType.CamType1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.camType + i, cam.CamType.CamType1);
 						//part no
-						httpAccess.HttpContext.Session.SetString("engineConfig_cam_partNo" + i, cam.CamType.CamPartNo);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.camPartNo + i, cam.CamType.CamPartNo);
 						//serial no
-						httpAccess.HttpContext.Session.SetString("engineConfig_cam_serialNo" + i, cam.CamSn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.camSerialNo + i, cam.CamSn);
 						//mop
-						httpAccess.HttpContext.Session.SetString("engineConfig_cam_mop" + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.camMop + i,
 							config.GetType().GetProperty("Mop" + i).GetValue(config, null).ToString());
 						//location
-						httpAccess.HttpContext.Session.SetString("engineConfig_cam_location" + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.camLoc + i,
 							config.GetType().GetProperty("CamLoc" + i).GetValue(config, null).ToString());
 					}
 				}
-				httpAccess.HttpContext.Session.SetInt32("engineConfig_camConfigId", config.CamConfigId);
+				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.camConfigId, config.CamConfigId);
 			}
 			return (count, list);
 		}
@@ -138,17 +139,17 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Single();
 						list.Add(head);
 						//manufacturer
-						httpAccess.HttpContext.Session.SetString("engineConfig_head_manufacturer" + i, head.HeadType.Manufacturer.Manufacturer1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.headManufacturer + i, head.HeadType.Manufacturer.Manufacturer1);
 						//part no
-						httpAccess.HttpContext.Session.SetString("engineConfig_head_partNo" + i, head.HeadType.HeadPartNo);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.headPartNo + i, head.HeadType.HeadPartNo);
 						//serial no
-						httpAccess.HttpContext.Session.SetString("engineConfig_head_serialNo" + i, head.HeadSn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.headSerialNo + i, head.HeadSn);
 						//location
-						httpAccess.HttpContext.Session.SetString("engineConfig_head_location" + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.headLoc + i,
 							config.GetType().GetProperty("HeadLoc" + i).GetValue(config, null).ToString());
 					}
 				}
-				httpAccess.HttpContext.Session.SetInt32("engineConfig_headConfigId", config.HeadConfigId);
+				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.headConfigId, config.HeadConfigId);
 			}
 			return (count, list);
 		}
@@ -170,18 +171,21 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Include(x => x.InjType.Manufacturer)
 							.Single();
 						list.Add(inj);
+						//type
+						if (i == 1)
+							httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injType, inj.InjType.InjType1);
 						//manufacturer
-						httpAccess.HttpContext.Session.SetString("engineConfig_injector_manufacturer" + i, inj.InjType.Manufacturer.Manufacturer1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injManufacturer + i, inj.InjType.Manufacturer.Manufacturer1);
 						//part no
-						httpAccess.HttpContext.Session.SetString("engineConfig_injector_partNo" + i, inj.InjType.InjPartNo);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injPartNo + i, inj.InjType.InjPartNo);
 						//serial no
-						httpAccess.HttpContext.Session.SetString("engineConfig_injector_serialNo" + i, inj.InjSn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injSerialNo + i, inj.InjSn);
 						//location
-						httpAccess.HttpContext.Session.SetString("engineConfig_injector_location" + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injLoc + i,
 							config.GetType().GetProperty("InjLoc" + i).GetValue(config, null).ToString());
 					}
 				}
-				httpAccess.HttpContext.Session.SetInt32("engineConfig_injConfigId", config.InjConfigId);
+				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.injConfigId, config.InjConfigId);
 			}
 			return (count, list);
 		}
@@ -204,17 +208,17 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Single();
 						list.Add(piston);
 						//manufacturer
-						httpAccess.HttpContext.Session.SetString("engineConfig_piston_manufacturer" + i, piston.PistonType.Manufacturer.Manufacturer1);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.pistonManufacturer + i, piston.PistonType.Manufacturer.Manufacturer1);
 						//part no
-						httpAccess.HttpContext.Session.SetString("engineConfig_piston_partNo" + i, piston.PistonType.PistonPartNo);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.pistonPartNo + i, piston.PistonType.PistonPartNo);
 						//serial no
-						httpAccess.HttpContext.Session.SetString("engineConfig_piston_serialNo" + i, piston.PistonSn);
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.pistonSerialNo + i, piston.PistonSn);
 						//location
-						httpAccess.HttpContext.Session.SetString("engineConfig_piston_location" + i,
+						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.pistonLoc + i,
 							config.GetType().GetProperty("PistonLoc" + i).GetValue(config, null).ToString());
 					}
 				}
-				httpAccess.HttpContext.Session.SetInt32("engineConfig_pistonConfigId", config.PistonConfigId);
+				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.pistonConfigId, config.PistonConfigId);
 			}
 			return (count, list);
 		}

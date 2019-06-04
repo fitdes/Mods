@@ -3,6 +3,7 @@
 @{
     //main landing page for admin users (each access level has own page --> functionally identical but access level required is different)
 
+<<<<<<< HEAD
     //add page metadata --> used for session storage and redirects
     //page title
     ViewData["Title"] = "Main Menu (Administrator)";
@@ -13,6 +14,18 @@
     //access levels --> redirect view component included as part of layout
     int[] accessLevels = { 5 };
     HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+=======
+	//add page metadata --> used for session storage and redirects
+	//page title
+	ViewData["Title"] = "Main Menu (Administrator)";
+	//user homepage to redirect to (main menu button) --> based on access level
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+	//page address (for redirects)
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Menus/Admin_MainMenu");
+	//access levels --> redirect view component included as part of layout
+	int[] accessLevels = { 5 };
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+>>>>>>> origin/Ben's_Branch
 }
 
 <head>

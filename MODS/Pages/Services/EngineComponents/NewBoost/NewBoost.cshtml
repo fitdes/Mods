@@ -1,27 +1,35 @@
-﻿@page
-@model MODS.Pages.Services.EngineComponents.NewBoostModel
+﻿@page "{text:length(3)}/{id:int}"
+@model MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel
 @{
 	//form allowing users to enter new boost unit data
 
 	ViewData["Title"] = "New Boost Unit Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+
+	string formType = Model.LoadTurbo();
 }
 
 <head>
 	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
-	<script src="~/js/forms/engineComponents/engineComponentsFormScripts.js" type="text/javascript"></script>
 	<script src="~/js/forms/engineComponents/newBoost.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
 </head>
 
 <body>
-	<div class="newcomponent_heading">Create New Boost Unit</div>
+	@if (formType == "new" || formType == "upd")
+	{
+		<div class="newcomponent_heading">Create New Boost Unit</div>
+	}
+	else if (formType == "edt")
+	{
+		<div class="newcomponent_heading">Correct Boost Unit Errors</div>
+	}
 	<hr style="width: 30%; margin-left: 35%" />
 
 	<div class="newcomponent_container">
@@ -36,18 +44,22 @@
 			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
 
 			<div class="newcomponent_text">Customer Part Number<span style="color: red">*</span>:</div>
-			<div class="newComponent_addNewButton" id="newBoost_customerPn_newButton">Enter New</div>
-			<div class="newComponent_selectExistingButton" id="newBoost_customerPn_existingButton" hidden="hidden">Existing</div>
-			<select class="input" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
-			<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="" type="text" hidden="hidden" />
+			@if (formType == "edt")
+			{
+				<select class="input" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
+			}
+			else
+			{
+				<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn)" type="text" />
+			}
 			<span asp-validation-for="uTurbType.CustomerPn"></span>
 
 			<div class="newcomponent_text">Manufacturer Part Number (if applicable):</div>
-			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="" type="text" />
+			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostManufacturerPn)" type="text" />
 			<span asp-validation-for="uTurbType.ManufacturerPn"></span>
 
 			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uTurbo.TurbSn" value="" type="text" />
+			<input class="input" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostSerialNo)" type="text" />
 			<span asp-validation-for="uTurbo.TurbSn"></span>
 
 			<hr style="width: 30%; margin-left: 35%" />
@@ -59,7 +71,8 @@
 	</div>
 
 	<script>
-		boostListeners();	//call event listeners to run js functions
+		boostLoad('@formType')
+		boostListeners('@formType');	//call event listeners to run js functions
 	</script>
 
 	@section scripts {

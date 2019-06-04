@@ -3,12 +3,12 @@
 @{
 	ViewData["Title"] = "Engine Components (Oil/Coolant Menu)";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineComponents/OilCoolantMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/OilCoolantMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 }
 
 <head>
@@ -19,8 +19,8 @@
 	<div class="twotilemenu_container">
 		<div class="twotilemenu_buttons">
 			<div class="twotilemenu_links">
-				<a class="twotilemenu_link_left" href="/Services/EngineComponents/NewOil">Oil</a>
-				<a class="twotilemenu_link_right" href="/Services/EngineComponents/NewCoolant">Coolant</a>
+				<a class="twotilemenu_link_left" href="/Services/EngineComponents/NewOil/NewOil_EnterMenu">Oil</a>
+				<a class="twotilemenu_link_right" href="/Services/EngineComponents/NewCoolant/NewCoolant_EnterMenu">Coolant</a>
 			</div>
 		</div>
 		<div class="twotilemenu_images">

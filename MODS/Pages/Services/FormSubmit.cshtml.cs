@@ -1,19 +1,20 @@
 ﻿using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
+using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages
 {
     public class FormSubmitModel : PageModel
     {
-		public (string service, string name, string heading, string title, string menu) SubmitData()
+		public (string, string, string, string, string) SubmitData()
 		{
-			string service = HttpContext.Session.GetString("submit_service");
-			string name = HttpContext.Session.GetString("submit_name");
-			string heading = HttpContext.Session.GetString("submit_heading");
-			string title = HttpContext.Session.GetString("submit_title");
-			string menu = HttpContext.Session.GetString("submit_menu");
+			string service = HttpContext.Session.GetString(FormSubmitSessionNames.serviceType);
+			string name = HttpContext.Session.GetString(FormSubmitSessionNames.formName);
+			string valueType = HttpContext.Session.GetString(FormSubmitSessionNames.valueType);
+			string value = HttpContext.Session.GetString(FormSubmitSessionNames.value);
+			string menu = HttpContext.Session.GetString(FormSubmitSessionNames.menuButton);
 
-			return (service, name, heading, title, menu);
+			return (service, name, valueType, value, menu);
 		}
 	}
 }

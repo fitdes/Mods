@@ -5,9 +5,9 @@
 
 	ViewData["Title"] = "Site Information";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Information");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Information");
 	ViewData["Page"] = "/Information";
 }
 
