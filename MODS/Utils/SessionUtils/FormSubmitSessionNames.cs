@@ -8,5 +8,6 @@
 		public static readonly string valueType = baseString + "valueType";
 		public static readonly string value = baseString + "value";
 		public static readonly string menuButton = baseString + "menuButton";
+		public static readonly string subForm = baseString + "subForm";
 	}
 }

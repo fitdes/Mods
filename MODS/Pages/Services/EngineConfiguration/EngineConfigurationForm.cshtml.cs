@@ -160,14 +160,14 @@ namespace MODS.Pages.Services.EngineConfiguration
 			int engineId = Convert.ToInt32(RouteData.Values["id"]);
 
 			//get id's from session then get data from db
-			int engId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_engineId"));
-			int oilId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_oilId"));
-			int coolantId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_coolantId"));
-			int turbConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_turbConfigId"));
-			int camConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_camConfigId"));
-			int headConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_headConfigId"));
-			int injConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_injConfigId"));
-			int pistonConfigId = Convert.ToInt32(HttpContext.Session.GetInt32("engineConfig_pistonConfigId"));
+			int engId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.engId));
+			int oilId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.oilId));
+			int coolantId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.coolantId));
+			int turbConfigId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.turbConfigId));
+			int camConfigId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.camConfigId));
+			int headConfigId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.headConfigId));
+			int injConfigId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.injConfigId));
+			int pistonConfigId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.pistonConfigId));
 
 			using (TestEngContext context = new TestEngContext())
 			{
@@ -267,7 +267,7 @@ namespace MODS.Pages.Services.EngineConfiguration
         }
         public JsonResult OnPostAJAXRedirect(string type)
         {
-            HttpContext.Session.SetBoolean("newComponent_subForm", true);
+            HttpContext.Session.SetBoolean(FormSubmitSessionNames.subForm, true);
             return new JsonResult("Success!");
         }
         public IActionResult OnPostSubmit()
@@ -280,11 +280,11 @@ namespace MODS.Pages.Services.EngineConfiguration
                 //clear all session variables for this form
                 ClearSession.Form("engineConfig");
 				//add values to session storage for "FormSubmit" success message
-				HttpContext.Session.SetString("submit_service", "Eng. Config.");
-                HttpContext.Session.SetString("submit_name", "Engine Configuration Form");
-                HttpContext.Session.SetString("submit_heading", "Engine Number/Project:");
-                HttpContext.Session.SetString("submit_title", newEng.EngNumb + "/" + newProjectCode);
-				HttpContext.Session.SetString("submit_menu", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
+				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
+                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "Engine Configuration Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Engine Number/Project:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value, newEng.EngNumb + "/" + newProjectCode);
+				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
                 //redirect
                 return new RedirectResult("/Services/FormSubmit");
             }

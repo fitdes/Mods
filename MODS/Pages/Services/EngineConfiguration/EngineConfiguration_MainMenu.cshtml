@@ -5,15 +5,15 @@
 
 	ViewData["Title"] = "Engine Configuration (Main Menu)";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
-	HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	//reset form session storage variables
-	Model.ClearFormSession();
+	ClearSession.Form("engineConfig");
 }
 
 <head>

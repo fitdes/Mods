@@ -4,36 +4,6 @@ namespace MODS.Utils.SessionUtils
 {
     public static class ClearSession
     {
-        public static void Table(string tabletype) //method to clear session variables used to sort/filter tables
-		{
-			HttpContextAccessor http = new HttpContextAccessor();
-			switch (tabletype)
-			{
-				case "engineconfig_updatefilter":
-					http.HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilter_applied");
-					http.HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilters");
-					http.HttpContext.Session.Remove("engineConfig_enterMenuUpdateFilterString");
-					break;
-				case "engineconfig_editfilter":
-					http.HttpContext.Session.Remove("engineConfig_enterMenuEditFilter_applied");
-					http.HttpContext.Session.Remove("engineConfig_enterMenuEditFilters");
-					http.HttpContext.Session.Remove("engineConfig_enterMenuEditFilterString");
-					break;
-				case "engineconfig_viewsort":
-					http.HttpContext.Session.Remove("engineConfig_viewMenuSort_applied");
-					http.HttpContext.Session.Remove("engineConfig_viewMenuSorts");
-					http.HttpContext.Session.Remove("engineConfig_viewMenuSortString");
-					break;
-				case "engineconfig_viewfilter":
-					http.HttpContext.Session.Remove("engineConfig_viewMenuFilter_applied");
-					http.HttpContext.Session.Remove("engineConfig_viewMenuFilters");
-					http.HttpContext.Session.Remove("engineConfig_viewMenuFilterString");
-					break;
-				default:
-					break;
-			}
-		}
-
 		private static HttpContextAccessor NewMethod()
 		{
 			return new HttpContextAccessor();

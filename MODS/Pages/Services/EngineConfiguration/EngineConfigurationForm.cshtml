@@ -5,13 +5,13 @@
 
     ViewData["Title"] = "Engine Configuration (Data Entry Form)";
 
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
     //redirect to previous menu on login --> form page id messes up redirects
-    HttpContext.Session.SetString("page", "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
-    HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
     //load previously saved data on page load
     (int boostNo, int camNo, int headNo, int injNo, int pistonNo) = Model.LoadData();
@@ -48,16 +48,16 @@
                             <span asp-validation-for="newProjectCode"></span>
 
                             <div class="accordion_text">Engine Number<span>*</span>:</div>
-                            <input class="input" asp-for="newEng.EngNumb" value="@HttpContext.Session.GetString("engineConfig_engineNumber")" />
+                            <input class="input" asp-for="newEng.EngNumb" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engNumber)" />
                             <span asp-validation-for="newEng.EngNumb"></span>
 
                             <div class="accordion_text">Description<span>*</span>:</div>
-                            <input class="input" asp-for="newEng.EngDesc" value="@HttpContext.Session.GetString("engineConfig_description")" />
+                            <input class="input" asp-for="newEng.EngDesc" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engDescription)" />
                             <span asp-validation-for="newEng.EngDesc"></span>
 
                             <div class="accordion_text">Number of Cylinders<span>*</span>:</div>
                             <input class="input" id="engineConfig_cylinders" asp-for="newEng.CylNo"
-                                   value="@HttpContext.Session.GetString("engineConfig_cylinders")" type="number" />
+                                   value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCylNo)" type="number" />
                             <span asp-validation-for="newEng.CylNo"></span>
 
                             <div class="accordion_text">Engine Type<span>*</span>:</div>
@@ -108,38 +108,38 @@
                         <div class="accordion_dc_left">
 
                             <div class="accordion_text">Bore (mm / 2 decimal places)<span>*</span>:</div>
-                            <input class="input" id="engineConfig_bore" asp-for="newEng.Bore" value="@HttpContext.Session.GetString("engineConfig_bore")" />
+                            <input class="input" id="engineConfig_bore" asp-for="newEng.Bore" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engBore)" />
                             <span asp-validation-for="newEng.Bore"></span>
 
                             <div class="accordion_text">Stroke (mm / 2 d.p.)<span>*</span>:</div>
-                            <input class="input" id="engineConfig_stroke" asp-for="newEng.Stroke" value="@HttpContext.Session.GetString("engineConfig_stroke")" />
+                            <input class="input" id="engineConfig_stroke" asp-for="newEng.Stroke" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engStroke)" />
                             <span asp-validation-for="newEng.Stroke"></span>
 
                             <div class="accordion_text">Rod Length (mm / 2 d.p.)<span>*</span>:</div>
-                            <input class="input" asp-for="newEng.RodLength" value="@HttpContext.Session.GetString("engineConfig_rodLength")" />
+                            <input class="input" asp-for="newEng.RodLength" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engRodLength)" />
                             <span asp-validation-for="newEng.RodLength"></span>
 
                             <div class="accordion_text">Crank Throw (mm / 2 d.p.):</div>
-                            <input class="input" asp-for="newEng.CrankThrow" value="@HttpContext.Session.GetString("engineConfig_crankThrow")" />
+                            <input class="input" asp-for="newEng.CrankThrow" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCrankThrow)" />
                             <span asp-validation-for="newEng.CrankThrow"></span>
 
                             <div class="accordion_text">Compression Ratio (Nominal) (2 d.p.):</div>
-                            <input class="input" asp-for="newEng.Cr" value="@HttpContext.Session.GetString("engineConfig_compressionRatio")" />
+                            <input class="input" asp-for="newEng.Cr" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCR)" />
                             <span asp-validation-for="newEng.Cr"></span>
 
                         </div>
                         <div class="accordion_dc_right">
 
                             <div class="accordion_text">Crank Offset (&#xB0 / 2 d.p.)<span>*</span>:</div>
-                            <input class="input" asp-for="newEng.CrankOffset" value="@HttpContext.Session.GetString("engineConfig_crankOffset")" />
+                            <input class="input" asp-for="newEng.CrankOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCrankOffset)" />
                             <span asp-validation-for="newEng.CrankOffset"></span>
 
                             <div class="accordion_text">Pin Offset (&#xB0 / 2 d.p.):</div>
-                            <input class="input" asp-for="newEng.PinOffset" value="@HttpContext.Session.GetString("engineConfig_pinOffset")" />
+                            <input class="input" asp-for="newEng.PinOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engPinOffset)" />
                             <span asp-validation-for="newEng.PinOffset"></span>
 
                             <div class="accordion_text">Capacity (cm&#xB3 / 1 d.p.)<span>*</span>:<br /></div>
-                            <input class="input" id="engineConfig_capacityCalculated" asp-for="newEng.Capacity" value="@HttpContext.Session.GetString("engineConfig_capacity")" />
+                            <input class="input" id="engineConfig_capacityCalculated" asp-for="newEng.Capacity" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCapacity)" />
                             <span asp-validation-for="newEng.Capacity"></span>
                             <div class="accordion_text">
                                 <span style="color: red">Calculated Automatically - Enter Nominal Value if Applicable</span>
@@ -198,7 +198,7 @@
                                 <span asp-validation-for="@Model.newHead[i - 1].HeadSn"></span>
 
                                 <div class="accordion_text">Location<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
-                                <input class="input" id="engineConfig_head_location@(i)_input" asp-for="@Model.newHeadLocation[i - 1]" value="@HttpContext.Session.GetString("engineConfig_head_location" + i)" />
+                                <input class="input" id="engineConfig_head_location@(i)_input" asp-for="@Model.newHeadLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.headLoc + i)" />
                                 <span asp-validation-for="@Model.newHeadLocation[i - 1]"></span>
                                 <span asp-validation-for="@Model.newHeadLocation[i - 1]"></span>
 
@@ -270,11 +270,11 @@
                                 <span asp-validation-for="@Model.newCam[i - 1].CamSn"></span>
 
                                 <div class="accordion_text">Maximum Opening Point (MOP / 1 d.p.) (&#xB0)<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
-                                <input class="input" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.newCamMop[i - 1].Value" value="@HttpContext.Session.GetString("engineConfig_cam_mop" + i)" />
+                                <input class="input" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.newCamMop[i - 1].Value" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camMop + i)" />
                                 <span asp-validation-for="@Model.newCamMop[i - 1].Value"></span>
 
                                 <div class="accordion_text">Location<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
-                                <input class="input" id="engineConfig_cam_location@(i)_input" asp-for="@Model.newCamLocation[i - 1]" value="@HttpContext.Session.GetString("engineConfig_cam_location" + i)" />
+                                <input class="input" id="engineConfig_cam_location@(i)_input" asp-for="@Model.newCamLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camLoc + i)" />
                                 <span asp-validation-for="@Model.newCamLocation[i - 1]"></span>
                             </div>
 
@@ -338,7 +338,7 @@
                                     <span asp-validation-for="@Model.newPiston[i - 1].PistonSn"></span>
 
                                     <div class="accordion_text">Location<span class="engineConfig_piston_asterisk@(i)">*</span>:</div>
-                                    <input class="input" id="engineConfig_piston_location@(i)_input" asp-for="@Model.newPistonLocation[i - 1]" value="@HttpContext.Session.GetString("engineConfig_piston_location" + i)" />
+                                    <input class="input" id="engineConfig_piston_location@(i)_input" asp-for="@Model.newPistonLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.pistonLoc + i)" />
                                     <span asp-validation-for="@Model.newPistonLocation[i - 1]"></span>
 
                                     <hr class="hr_half" />
@@ -411,7 +411,7 @@
                                     <span asp-validation-for="@Model.newInj[i - 1].InjSn"></span>
 
                                     <div class="accordion_text">Location<span class="engineConfig_injector_asterisk@(i)">*</span>:</div>
-                                    <input class="input" id="engineConfig_injector_location@(i)_input" asp-for="@Model.newInjLocation[i - 1]" value="@HttpContext.Session.GetString("engineConfig_injector_location" + i)" />
+                                    <input class="input" id="engineConfig_injector_location@(i)_input" asp-for="@Model.newInjLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.injLoc + i)" />
                                     <span asp-validation-for="@Model.newInjLocation[i - 1]"></span>
 
                                     <hr class="hr_half" />
@@ -486,7 +486,7 @@
                                 <span asp-validation-for="@Model.newTurb[i - 1].TurbSn"></span>
 
                                 <div class="accordion_text">Location<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
-                                <input class="input" id="engineConfig_boost_location@(i)_input" asp-for="@Model.newTurbLocation[i - 1]" value="@HttpContext.Session.GetString("engineConfig_boost_location" + i)" />
+                                <input class="input" id="engineConfig_boost_location@(i)_input" asp-for="@Model.newTurbLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.turboLoc + i)" />
                                 <span asp-validation-for="@Model.newTurbLocation[i - 1]"></span>
                             </div>
 
