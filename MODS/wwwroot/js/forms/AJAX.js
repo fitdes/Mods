@@ -209,14 +209,18 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
             plotChart(retData, column_dd, plot_type, seriesNo);
         },
         error: function () {
-            plotChart();
             alert("AJAX Request Failed, Contact Support");
         }
     })
 }
 
 function AjaxDownload() {
-    alert("hey");
+    if (typeof window.dataArray === 'undefined' || window.dataArray === null) {
+        alert('Please plot some data')
+    }
+    else {
+        downloadData();
+    }
 }
 
 //Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/
@@ -241,41 +245,41 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
             alert(err.Message);
         }
     });
-	//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-	var component;
-	switch (type) {
-		case "engineConfig_head":
-			component = "Head";
-			break;
-		case "engineConfig_cam":
-			component = "Cam";
-			break;
-		case "engineConfig_piston":
-			component = "Piston";
-			break;
-		case "engineConfig_injector":
-			component = "Inj";
-			break;
-		case "engineConfig_boost":
-			component = "Boost";
-			break;
-	}
-	window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
-	var pathname = window.location.pathname;
-	var handler = "?handler=AJAXRedirect";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			type: type
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+    //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
+    var component;
+    switch (type) {
+        case "engineConfig_head":
+            component = "Head";
+            break;
+        case "engineConfig_cam":
+            component = "Cam";
+            break;
+        case "engineConfig_piston":
+            component = "Piston";
+            break;
+        case "engineConfig_injector":
+            component = "Inj";
+            break;
+        case "engineConfig_boost":
+            component = "Boost";
+            break;
+    }
+    window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
+    var pathname = window.location.pathname;
+    var handler = "?handler=AJAXRedirect";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            type: type
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 }
 
 //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
@@ -318,30 +322,30 @@ if (typeof type !== 'undefined') {
 
 
 function tableFilterSort(method, table) {
-	//programatic
-	var col = null;
-	var value = null;
-	if (method == "filterRow") {
-		switch (table) {
-			case "update":
-				col = $("input[name='Update_Filter.Type']:checked").val();
-				value = $("#updatefilter_value_select").val();
-				break;
-			case "edit":
-				col = $("input[name='Edit_Filter.Type']:checked").val();
-				value = $("#editfilter_value_select").val();
-				break;
-			default:
-				col = $("input[name='Filter_Inputs.Type']:checked").val();
-				value = $("#filter_value_select").val();
-				break;
-		}
-	}
-	else if (method == "sort") {
-		col = $("input[name='Sort_Inputs.Type']:checked").val();
-		value = $("input[name='Sort_Inputs.Order']:checked").val();
-	}
-	else if (method == "filterColumn") {
+    //programatic
+    var col = null;
+    var value = null;
+    if (method == "filterRow") {
+        switch (table) {
+            case "update":
+                col = $("input[name='Update_Filter.Type']:checked").val();
+                value = $("#updatefilter_value_select").val();
+                break;
+            case "edit":
+                col = $("input[name='Edit_Filter.Type']:checked").val();
+                value = $("#editfilter_value_select").val();
+                break;
+            default:
+                col = $("input[name='Filter_Inputs.Type']:checked").val();
+                value = $("#filter_value_select").val();
+                break;
+        }
+    }
+    else if (method == "sort") {
+        col = $("input[name='Sort_Inputs.Type']:checked").val();
+        value = $("input[name='Sort_Inputs.Order']:checked").val();
+    }
+    else if (method == "filterColumn") {
 
     }
     var pathname = window.location.pathname;
