@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.Utils.PDFUtils;
 
 namespace MODS.Pages.PDFStorage
 {
@@ -19,7 +20,7 @@ namespace MODS.Pages.PDFStorage
 
 		public IActionResult OnPostSubmit()
         {
-			PDF.Save(PDFFile, _env);
+			SavePDF.SaveFromFile(PDFFile, _env);
 			return new RedirectResult("/PDFStorage/TestDisplay/");
         }
     }
