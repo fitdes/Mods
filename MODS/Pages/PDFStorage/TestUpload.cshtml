@@ -1,0 +1,17 @@
+﻿@page
+@model MODS.Pages.PDFStorage.TestUploadModel
+@{
+    
+}
+
+<head>
+    
+</head>
+
+<body>
+	<form method="post" enctype="multipart/form-data">
+		<input type="file" accept=".pdf" asp-for="PDFFile"/>
+		<span asp-validation-for="PDFFile"></span>
+		<button type="submit" asp-page-handler="Submit">Save</button>
+	</form>
+</body>

@@ -31,6 +31,7 @@
     <PackageReference Include="PDFsharp" Version="1.50.5147" />
     <PackageReference Include="React.AspNet" Version="4.1.1" />
     <PackageReference Include="React.Core" Version="4.1.1" />
+    Include="System.IO.FileSystem"
     <PackageReference Include="System.Linq.Dynamic.Core" Version="1.0.15" />
   </ItemGroup>
 
@@ -38,6 +39,11 @@
     <Reference Include="System.Web">
       <HintPath>..\..\..\..\..\..\Windows\Microsoft.NET\Framework\v4.0.30319\System.Web.dll</HintPath>
     </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\js\charting\" />
+    <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 
   <ItemGroup>
