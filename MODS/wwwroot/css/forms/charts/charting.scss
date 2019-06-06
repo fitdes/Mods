@@ -1,8 +1,23 @@
-﻿$transition: 0.05s;
+﻿/*generic*/
+$input-field-font: 20px;
+$input-field-border-width: 2px;
+$input-field-height: 30px;
+$input-field-width: 180px;
+/*animations*/
+$transition: 0.1s;
+/*colours*/
 $mahle-blue: rgb(30, 42, 99);
 $mod-grey: rgb(211, 211, 211);
+$background-grey: rgba(30, 42, 99, 0.05);
+/*switches*/
 $switch-height: 20px;
 $switch-width: ((2*$switch-height)+1);
+/*buttons*/
+$button-height: 50px;
+$button-width-small: 80px;
+$button-width-large: (2*$button-width-small);
+$button-radius: 4px;
+/*dropdowns*/
 
 body {
 }
@@ -49,6 +64,7 @@ hr {
     -webkit-transition: $transition;
     transition: $transition;
 }
+
 .slider:before {
     position: absolute;
     content: "";
@@ -60,12 +76,15 @@ hr {
     -webkit-transition: $transition;
     transition: $transition;
 }
+
 input:checked + .slider {
     background-color: $mahle-blue;
 }
+
 input:focus + .slider {
     box-shadow: 0 0 0px $mahle-blue;
 }
+
 input:checked + .slider:before {
     -webkit-transform: translateX($switch-height+1);
     -ms-transform: translateX($switch-height+1);
@@ -87,13 +106,92 @@ input:checked + .slider:before {
     box-sizing: border-box;
 }
 
-.split{
+.split {
+    margin: auto;
     width: 100%;
     display: inline-block;
 }
+
 #left, #middle, #right {
     float: left;
     display: block;
     width: 30%;
-    
+}
+
+.button_small {
+    width: $button-width-small;
+}
+
+.button_large {
+    width: $button-width-large;
+}
+
+
+.button_small, .button_large {
+    height: $button-height;
+    font-size: $input-field-font;
+    text-align: center;
+    color: white;
+    background-color: $mahle-blue;
+    transition: background-color $transition ease-in;
+    border: none;
+    border-radius: $button-radius;
+    outline: none;
+    cursor: pointer;
+}
+
+.button_small:hover {
+    background-color: grey;
+}
+
+.dropdown_small, .dropdown_large {
+    height: $input-field-height;
+    font-size: $input-field-font;
+    box-sizing: border-box;
+    background-color: $background-grey;
+    border-width: $input-field-border-width;
+    border-color: transparent;
+    transition: border $transition ease-in;
+    outline: none;
+}
+
+.dropdown_small:focus, .dropdown_large:focus {
+    background-color: white;
+    border-width: $input-field-border-width;
+    border-style: solid;
+    border-color: $mahle-blue;
+    transition: border $transition ease-in
+}
+
+.input, .date_input {
+    width: $input-field-width;
+    height: $input-field-height;
+    font-size: $input-field-font;
+    box-sizing: border-box;
+}
+
+.date_input {
+    width: (0.6*$input-field-width);
+}
+
+.input:focus {
+    background-color: white;
+    border-width: $input-field-border-width;
+    border-style: solid;
+    border-color: $mahle-blue;
+    transition: border $transition ease-in
+}
+
+
+.label {
+    color: grey;
+}
+
+.heading {
+    color: red;
+    font-size: $input-field-font;
+}
+
+.inline{
+    float: left;
 }

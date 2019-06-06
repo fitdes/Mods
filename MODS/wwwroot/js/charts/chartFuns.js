@@ -21,7 +21,6 @@ function plotData(seriesNo) {
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
 
-
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
@@ -96,6 +95,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         name: seriesName[seriesNo],
         type: plotStyle[seriesNo],
         animation: false,
+        symbol: 'none',
         yAxisIndex: seriesNo,
         data: seriesData[seriesNo]
     };
@@ -119,10 +119,10 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         position: axisPosition,
         offset: axisOffset,
         nameRotate: 10,
+
         splitLine: {
             lineStyle: { opacity: '0' }
-        },
-        axisLine: { onZero: 0 }
+        }
     };
     // specify chart configuration item and data
     var option = {

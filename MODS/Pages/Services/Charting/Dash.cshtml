@@ -43,45 +43,41 @@
     <title>Dashboard</title>
 </head>
 <body>
-
     <form method="post">
-        <h3>Plot Live Data</h3>
         <div class="split">
+            <div class="heading" id="chart_config_header_1">Chart Series 1</div>
             <div id="left">
-                <p class="chart_config_header" id="chart_config_header_1">Chart Series 1</p>
                 <div class="plot_config">
                     <div class="channel_select">
-                        <p>
-                            <label for="cell_dropDown_1">Cell</label>
-                            <select class="input" id="cell_dropDown_1">
-                                @Html.Raw(Model.CellDropDownHTML())
-                            </select>
-                            <label for="channel_dropDown_1">Channel</label>
-                            <select class="input" id="channel_dropDown_1">
-                                @Html.Raw(Model.ChannelDropDownHTML())
-                            </select>
-                        </p>
+                        <div class="label">Test Cell</div>
+                        <select class="dropdown_small" id="cell_dropDown_1">
+                            @Html.Raw(Model.CellDropDownHTML())
+                        </select>
                     </div>
+                    <div class="label">Channel Name</div>
+                    <select class="dropdown_large" id="channel_dropDown_1">
+                        @Html.Raw(Model.ChannelDropDownHTML())
+                    </select>
+                </div>
+                <div class="middle">
                     <div id="chart_period_1">
                         @*http://jqueryui.com/datepicker/#dropdown-month-year*@
-                        <p>
-                            <label for="from_1">From</label>
-                            <input type="text" id="from_1" size="8">
-                            <label for="to_1">to</label>
-                            <input type="text" id="to_1" size="8">
-                        </p>
+                        <div class="label">From<span style="color: red;">*</span></div>
+                        <input class="date_input" type="text" id="from_1" size="8">
+                        <div class="label">To<span style="color: red;">*</span></div>
+                        <input class="date_input" type="text" id="to_1" size="8">
                     </div>
+                </div>
+                <div class="right">
                     <div class="chart_options">
-                        <p>
-                            <label for="chart_type_1">Line</label>
-                            <label class="switch">
-                                <input type="checkbox" id="chart_type_1">
-                                <span class="slider round"></span>
-                            </label>
-                            <label for="chart_type_1">Bar</label>
-                            &nbsp
-                            <button id="plot_data_1" type="button">Plot</button>
-                        </p>
+                        <label for="chart_type_1">Line</label>
+                        <label class="switch">
+                            <input type="checkbox" id="chart_type_1">
+                            <span class="slider round"></span>
+                        </label>
+                        <label for="chart_type_1">Bar</label>
+                        &nbsp
+                        <button class="button_small" id="plot_data_1" type="button">Plot</button>
                     </div>
                 </div>
             </div>
@@ -91,11 +87,11 @@
                     <div class="channel_select">
                         <p>
                             <label for="cell_dropDown_2">Cell</label>
-                            <select class="input" id="cell_dropDown_2">
+                            <select class="dropdown_small" id="cell_dropDown_2">
                                 @Html.Raw(Model.CellDropDownHTML())
                             </select>
                             <label for="channel_dropDown_2">Channel</label>
-                            <select class="input" id="channel_dropDown_2">
+                            <select class="dropdown_large" id="channel_dropDown_2">
                                 @Html.Raw(Model.ChannelDropDownHTML())
                             </select>
                         </p>
@@ -131,11 +127,11 @@
                     <div class="channel_select">
                         <p>
                             <label for="cell_dropDown_3">Cell</label>
-                            <select class="input" id="cell_dropDown_3">
+                            <select class="dropdown_small" id="cell_dropDown_3">
                                 @Html.Raw(Model.CellDropDownHTML())
                             </select>
                             <label for="channel_dropDown_3">Channel</label>
-                            <select class="input" id="channel_dropDown_3">
+                            <select class="dropdown_large" id="channel_dropDown_3">
                                 @Html.Raw(Model.ChannelDropDownHTML())
                             </select>
                         </p>
@@ -166,17 +162,15 @@
                 </div>
             </div>
         </div>
-        <button class="chart_download" id="chart_download" type="button">Download data</button>
+
         <hr />
         <div class="box_body">
             <div class="chart_container">
                 <div id="chart" style="width:inherit; height:inherit;"></div>
             </div>
         </div>
-
-
         <hr />
-
+        <button class="button_large" id="chart_download" type="button">Save to .csv</button>
     </form>
 
     <!-- general JS -->

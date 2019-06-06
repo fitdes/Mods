@@ -1,5 +1,8 @@
 ﻿function chartListeners() {
     // plot data
+    $("#plot_data").on("click", function () {
+        plotData();
+    });
     $("#plot_data_1").on("click", function () {
         plotData(0);
     });
