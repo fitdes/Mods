@@ -82,9 +82,9 @@ namespace MODS.Utils.SessionUtils
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camDescription);
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camPartNo);
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camSerialNo);
-					/*http.HttpContext.Session.Remove("newCam_duration");
-					http.HttpContext.Session.Remove("newCam_maxLift");
-					http.HttpContext.Session.Remove("newCam_profile");*/
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camDuration);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camMaxLift);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.camProfileName);
 					break;
 				case "newHead":
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.headManufacturer);

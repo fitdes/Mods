@@ -16,6 +16,9 @@
 		public static readonly string camPartNo = camBaseString + "partNo";
 		public static readonly string camDescription = camBaseString + "description";
 		public static readonly string camSerialNo = camBaseString + "serialNo";
+		public static readonly string camDuration = camBaseString + "duration";
+		public static readonly string camMaxLift = camBaseString + "maxLift";
+		public static readonly string camProfileName = camBaseString + "profileName";
 		#endregion
 		#region head
 		private static readonly string headBaseString = "newHead_";

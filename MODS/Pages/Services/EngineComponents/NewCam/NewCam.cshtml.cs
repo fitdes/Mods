@@ -1,13 +1,16 @@
 ﻿using System;
 using System.Linq;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
 using MODS.Utils.FormTableUtils;
+using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using UtilitiesExtensionsLib.Utilities;
 
 namespace MODS.Pages.Services.EngineComponents.NewCam
 {
@@ -17,9 +20,15 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 		public CamType uCamType { get; set; }
 		[BindProperty]
 		public Cam uCam { get; set; }
-		/*[BindProperty]
-		[FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
-		public IFormFile Profile { get; set; }*/
+		[BindProperty]
+		public IFormFile Profile { get; set; }
+
+		//hosting environment for pdfs
+		private IHostingEnvironment env;
+		public NewCamModel (IHostingEnvironment _env)
+		{
+			env = _env;
+		}
 
 		public string LoadCam()
 		{
@@ -35,11 +44,23 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 					{
 						var camType = context.CamType.Where(x => x.CamTypeId == formId).Single();
 						EngineComponentSession.CamType(camType);
+						//datasheet
+						if (camType.CamProfile != null)
+						{
+							SavePDF.SaveFromByteArray(camType.CamProfile, camType.CamProfileName, env);
+							HttpContext.Session.SetString(EngineComponentsSessionNames.camProfileName, camType.CamProfileName);
+						}
 					}
 					else if (formType == "edt")
 					{
 						var cam = context.Cam.Where(x => x.CamId == formId).Include(x => x.CamType).Single();
 						EngineComponentSession.Cam(cam);
+						//datasheet
+						if (cam.CamType.CamProfile != null)
+						{
+							SavePDF.SaveFromByteArray(cam.CamType.CamProfile, cam.CamType.CamProfileName, env);
+							HttpContext.Session.SetString(EngineComponentsSessionNames.camProfileName, cam.CamType.CamProfileName);
+						}
 					}
 				}
 			}
@@ -49,6 +70,14 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 		{
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
+
+			//saving pdf
+			if (Profile != null && Profile.ContentType.ToLower() == "application/pdf")
+			{
+				SavePDF.SaveFromFile(Profile, env);
+				uCamType.CamProfile = FileToByteArray.Convert(Profile);
+				uCamType.CamProfileName = Profile.FileName;
+			}
 
 			using (var context = new TestEngContext())
 			{
@@ -64,10 +93,6 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 					}
 					else
 					{
-						/*if (uCamType.CamProfile != null)
-						{
-							uCamType.CamProfile = FileToByteArray.Convert(Profile);
-						}*/
 						uCam.CamType = uCamType;
 					}
 					context.Cam.Add(uCam);
@@ -80,6 +105,11 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 						.Where(x => x.CamPartNo == uCamType.CamPartNo)
 						.Single().CamTypeId;
 					existingCam.CamSn = uCam.CamSn;
+					if (uCamType.CamProfile != null)
+					{
+						existingCam.CamType.CamProfile = uCamType.CamProfile;
+						existingCam.CamType.CamProfileName = uCamType.CamProfileName;
+					}
 				}
 				context.SaveChanges();
 			}

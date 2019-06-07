@@ -45,12 +45,12 @@
 			<input class="input" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
 			<span asp-validation-for="uOilType.OilGrade"></span>
 
-			@if (formType == "edt" && HttpContext.Session.GetString("newOil_dataSheetName") != null)
+			@if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
 			{
 				<hr style="width: 30%; margin-left: 35%" />
 				<div class="newcomponent_text">Existing DataSheet:</div>
 				<hr style="width: 60%; margin-left: 20%" />
-				<iframe class="newcomponent_pdf" src="~/pdf/@HttpContext.Session.GetString("newOil_dataSheetName")"></iframe>
+				<iframe class="newcomponent_pdf" src="~/pdf/@HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName)"></iframe>
 				<hr style="width: 60%; margin-left: 20%" />
 				<div class="newcomponent_text">Overwrite DataSheet (.pdf):</div>
 			}

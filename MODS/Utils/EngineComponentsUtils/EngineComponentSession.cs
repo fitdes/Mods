@@ -32,9 +32,8 @@ namespace MODS.Utils.EngineComponentsUtils
 			if (camType.CamTypeDesc != null)
 				http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDescription, camType.CamTypeDesc);
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camPartNo, camType.CamPartNo);
-			/*http.HttpContext.Session.SetString("newCam_duration", camType.CamDuration.ToString());
-			http.HttpContext.Session.SetString("newCam_maxLift", camType.CamMaxLift.ToString());
-			http.HttpContext.Session.SetObject("newCam_profile", camType.CamProfile);*/
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDuration, camType.CamDuration.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camMaxLift, camType.CamMaxLift.ToString());
 		}
 		public static void Cam (Cam cam)
 		{
@@ -44,9 +43,8 @@ namespace MODS.Utils.EngineComponentsUtils
 				http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDescription, cam.CamType.CamTypeDesc);
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camPartNo, cam.CamType.CamPartNo);
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camSerialNo, cam.CamSn);
-			/*http.HttpContext.Session.SetString("newCam_duration", cam.CamType.CamDuration.ToString());
-			http.HttpContext.Session.SetString("newCam_maxLift", cam.CamType.CamMaxLift.ToString());
-			http.HttpContext.Session.SetObject("newCam_profile", cam.CamType.CamProfile);*/
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDuration, cam.CamType.CamDuration.ToString());
+			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camMaxLift, cam.CamType.CamMaxLift.ToString());
 		}
 		public static void HeadType (HeadType headType)
 		{

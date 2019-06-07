@@ -43,7 +43,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 					if (oilType.DataSheet != null)
 					{
 						SavePDF.SaveFromByteArray(oilType.DataSheet, oilType.DataSheetName, env);
-						HttpContext.Session.SetString("newOil_dataSheetName", oilType.DataSheetName);
+						HttpContext.Session.SetString(EngineComponentsSessionNames.oilDataSheetName, oilType.DataSheetName);
 					}
 				}
 			}
