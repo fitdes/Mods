@@ -119,7 +119,8 @@ namespace MODS.Utils.SessionUtils
 				case "newOil":
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilManufacturer);
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilRange);
-					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilRange);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilGrade);
+					http.HttpContext.Session.Remove(EngineComponentsSessionNames.oilDataSheetName);
 					break;
 				case "newCoolant":
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.coolantType);

@@ -104,3 +104,9 @@ hr {
 .newcomponent_radio {
 	margin-left: 35%;
 }
+
+.newcomponent_pdf {
+	margin-left: 20%;
+	width: 60%;
+	height: 500px;
+}

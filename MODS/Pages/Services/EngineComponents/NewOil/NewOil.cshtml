@@ -45,9 +45,21 @@
 			<input class="input" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
 			<span asp-validation-for="uOilType.OilGrade"></span>
 
-			@*<div class="newcomponent_text">Oil DataSheet (.pdf):</div>
-				<input class="inputFile"type="file" accept=".pdf" asp-for="Datasheet" />
-				<span asp-validation-for="Datasheet"></span>*@
+			@if (formType == "edt" && HttpContext.Session.GetString("newOil_dataSheetName") != null)
+			{
+				<hr style="width: 30%; margin-left: 35%" />
+				<div class="newcomponent_text">Existing DataSheet:</div>
+				<hr style="width: 60%; margin-left: 20%" />
+				<iframe class="newcomponent_pdf" src="~/pdf/@HttpContext.Session.GetString("newOil_dataSheetName")"></iframe>
+				<hr style="width: 60%; margin-left: 20%" />
+				<div class="newcomponent_text">Overwrite DataSheet (.pdf):</div>
+			}
+			else
+			{
+				<div class="newcomponent_text">DataSheet (.pdf):</div>
+			}
+			<input class="inputFile" type="file" accept=".pdf" asp-for="Datasheet" />
+			<span asp-validation-for="Datasheet"></span>
 
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />

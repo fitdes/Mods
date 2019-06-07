@@ -4284,6 +4284,10 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CamProfile).HasColumnName("camProfile");
 
+                entity.Property(e => e.CamProfileName)
+                    .HasColumnName("camProfileName")
+                    .IsUnicode(false);
+
                 entity.Property(e => e.CamType1)
                     .IsRequired()
                     .HasColumnName("camType")
@@ -5766,6 +5770,10 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.OilTypeId).HasColumnName("oilTypeId");
 
                 entity.Property(e => e.DataSheet).HasColumnName("dataSheet");
+
+                entity.Property(e => e.DataSheetName)
+                    .HasColumnName("dataSheetName")
+                    .IsUnicode(false);
 
                 entity.Property(e => e.OilGrade)
                     .HasColumnName("oilGrade")

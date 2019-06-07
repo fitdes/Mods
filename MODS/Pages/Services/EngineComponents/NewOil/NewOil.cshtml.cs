@@ -1,11 +1,15 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using UtilitiesExtensionsLib.Utilities;
 
 namespace MODS.Pages.Services.EngineComponents.NewOil
 {
@@ -13,9 +17,16 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
     {
 		[BindProperty]
 		public OilType uOilType { get; set; }
-		//[BindProperty]
-		//[FileExtensions(Extensions = ".pdf,.PDF", ErrorMessage = "Incorrect File Type! (.pdf/.PDF)")]
-		//public IFormFile Datasheet { get; set; }
+		[BindProperty]
+		//[FileExtensions(Extensions = ".pdf", ErrorMessage = "Incorrect File Type! (.pdf)")]
+		public IFormFile Datasheet { get; set; }
+
+		//hosting environment for pdfs
+		private IHostingEnvironment env;
+		public NewOilModel (IHostingEnvironment _env)
+		{
+			env = _env;
+		}
 
 		public string LoadOil()
 		{
@@ -28,6 +39,12 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 				{
 					var oilType = context.OilType.Where(x => x.OilTypeId == formId).Single();
 					EngineComponentSession.OilType(oilType);
+					//datasheet
+					if (oilType.DataSheet != null)
+					{
+						SavePDF.SaveFromByteArray(oilType.DataSheet, oilType.DataSheetName, env);
+						HttpContext.Session.SetString("newOil_dataSheetName", oilType.DataSheetName);
+					}
 				}
 			}
 			return formType;
@@ -36,11 +53,13 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 		{
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
-			//convert pdf to byte array
-			//if (Datasheet != null)
-			//{
-			//	uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
-			//}
+			//saving pdf
+			if (Datasheet != null && Datasheet.ContentType.ToLower() == "application/pdf")
+			{
+				SavePDF.SaveFromFile(Datasheet, env);
+				uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
+				uOilType.DataSheetName = Datasheet.FileName;
+			}
 			using (TestEngContext context = new TestEngContext())
 			{
 				if (formType == "new")
@@ -53,6 +72,11 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 					existingOilType.OilManufacturer = uOilType.OilManufacturer;
 					existingOilType.OilRange = uOilType.OilRange;
 					existingOilType.OilGrade = uOilType.OilGrade;
+					if (uOilType.DataSheet != null)
+					{
+						existingOilType.DataSheet = uOilType.DataSheet;
+						existingOilType.DataSheetName = uOilType.DataSheetName;
+					}
 				}
 				context.SaveChanges();
 			}

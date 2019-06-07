@@ -52,6 +52,7 @@
 		public static readonly string oilManufacturer = oilBaseString + "manufacturer";
 		public static readonly string oilRange = oilBaseString + "range";
 		public static readonly string oilGrade = oilBaseString + "grade";
+		public static readonly string oilDataSheetName = oilBaseString + "datSheetName";
 		#endregion
 		#region coolant
 		private static readonly string coolantBaseString = "newCoolant_";
