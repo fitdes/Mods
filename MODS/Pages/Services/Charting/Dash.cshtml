@@ -44,6 +44,15 @@
 </head>
 <body>
     <form method="post">
+        <div class="box_body">
+            <button class="button_large" id="chart_download" type="button">Save to .csv</button>
+            <div class="chart_container">
+                <div id="chart" style="width:inherit; height:inherit;"></div>
+                <div id="chart_placeholder"></div>
+
+            </div>
+        </div>
+        <hr />
         <div class="split">
             <div class="heading" id="chart_config_header_1">Chart Series 1</div>
             <div id="left">
@@ -59,26 +68,23 @@
                         @Html.Raw(Model.ChannelDropDownHTML())
                     </select>
                 </div>
-                <div class="middle">
-                    <div id="chart_period_1">
-                        @*http://jqueryui.com/datepicker/#dropdown-month-year*@
-                        <div class="label">From<span style="color: red;">*</span></div>
-                        <input class="date_input" type="text" id="from_1" size="8">
-                        <div class="label">To<span style="color: red;">*</span></div>
-                        <input class="date_input" type="text" id="to_1" size="8">
-                    </div>
+                <div id="chart_period_1">
+                    @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                    <div class="label">From<span style="color: red;">*</span></div>
+                    <input class="date_input" type="text" id="from_1" size="8">
+                    <div class="label">To<span style="color: red;">*</span></div>
+                    <input class="date_input" type="text" id="to_1" size="8">
                 </div>
-                <div class="right">
-                    <div class="chart_options">
-                        <label for="chart_type_1">Line</label>
-                        <label class="switch">
-                            <input type="checkbox" id="chart_type_1">
-                            <span class="slider round"></span>
-                        </label>
-                        <label for="chart_type_1">Bar</label>
-                        &nbsp
-                        <button class="button_small" id="plot_data_1" type="button">Plot</button>
-                    </div>
+
+                <div class="chart_options">
+                    <label for="chart_type_1">Line</label>
+                    <label class="switch">
+                        <input type="checkbox" id="chart_type_1">
+                        <span class="slider round"></span>
+                    </label>
+                    <label for="chart_type_1">Bar</label>
+                    &nbsp
+                    <button class="button_small" id="plot_data_1" type="button">Plot</button>
                 </div>
             </div>
             <div id="middle" style="visibility:hidden">
@@ -164,13 +170,8 @@
         </div>
 
         <hr />
-        <div class="box_body">
-            <div class="chart_container">
-                <div id="chart" style="width:inherit; height:inherit;"></div>
-            </div>
-        </div>
-        <hr />
-        <button class="button_large" id="chart_download" type="button">Save to .csv</button>
+
+
     </form>
 
     <!-- general JS -->
