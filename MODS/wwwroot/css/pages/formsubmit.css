@@ -9,6 +9,9 @@
 .formsubmit_text {
 	color: grey;
 }
+.formsubmit_data {
+	font-size: 20px;
+}
 
 .formsubmit_buttons {
 	position: relative;
@@ -36,9 +39,17 @@
 }
 .formsubmit_servicemenu {
 	top: 0;
-	left: 0;
+	left: 51%;
 }
 .formsubmit_mainmenu {
 	top: 0;
-	left: 51%;
+	left: 0;
+}
+hr {
+	height: 1px;
+	background-color: lightgrey;
+	border: 0;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	text-align: left;
 }

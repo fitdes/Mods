@@ -49,13 +49,8 @@ namespace MODS.Pages.Services.FuelData
 				//save in db
 				using (TestEngContext context = new TestEngContext())
 				{
-					//check fuel has not already been entered, if not, save to db
-					var fuelCheck = context.FuelType.Where(x => x == fuel).SingleOrDefault();
-					if (fuelCheck == null)
-					{
-						context.FuelType.Add(fuel);
-						context.SaveChanges();
-					}
+					context.FuelType.Add(fuel);
+					context.SaveChanges();
 				}
 				//clear all session variables for this form
 				ClearSession.Form("fuelData");	//TO DO
