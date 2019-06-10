@@ -74,7 +74,6 @@
                 <div id="chart_period">
                     <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left" />
                     <div id="chart_period_1">
-
                         @*http://jqueryui.com/datepicker/#dropdown-month-year*@
                         <input class="date_input global_text" type="text" id="from_1" size="8">
                         <text class="global_text">–</text>
@@ -82,12 +81,12 @@
                     </div>
                 </div>
                 <div class="chart_options">
-                    <label class="label" for="chart_type_1">Line</label>
+                    <img id="imageCalendar" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
                     <label class="switch">
                         <input type="checkbox" id="chart_type_1">
                         <span class="slider round"></span>
                     </label>
-                    <label class="label" for="chart_type_1">Bar</label>
+                    <img id="imageCalendar" src="~/images/logos-icons_png/bar.png" alt="Bar" />
                     <button class="button_large" id="plot_data_1" type="button">Plot Series 1</button>
                 </div>
             </div>
@@ -102,22 +101,23 @@
                         @Html.Raw(Model.ChannelDropDownHTML())
                     </select>
                 </div>
-                <div id="add_date_2">
-                    <button class="button_large" id="add_date_2" type="button">Edit</button>
+                <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left" />
+                <div id="editDate2">
+
+                    <button class="button_small" id="add_date_2" type="button">Edit</button>
                 </div>
                 <div id="chart_period_2" style="display:none">
-                    <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" />
                     <input class="date_input global_text" type="text" id="from_2" size="8">
                     <text class="global_text">–</text>
                     <input class="date_input global_text" type="text" id="to_2" size="8" value="End">
                 </div>
                 <div class="chart_options">
-                    <label class="label" for="chart_type_2">Line</label>
+                    <img id="imageCalendar" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
                     <label class="switch">
                         <input type="checkbox" id="chart_type_2">
                         <span class="slider round"></span>
                     </label>
-                    <label class="label" for="chart_type_2">Bar</label>
+                    <img id="imageCalendar" src="~/images/logos-icons_png/bar.png" alt="Bar" />
                     <button class="button_large" id="plot_data_2" type="button">Plot Series 2</button>
                 </div>
             </div>
@@ -132,22 +132,22 @@
                         @Html.Raw(Model.ChannelDropDownHTML())
                     </select>
                 </div>
-                <div id="add_date_3">
+                <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left" />
+                <div id="editDate3">
                     <button class="button_small" id="add_date_3" type="button">Edit</button>
                 </div>
                 <div id="chart_period_3" style="display:none">
-                    <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" />
                     <input class="date_input global_text" type="text" id="from_3" size="8">
                     <text class="global_text">–</text>
                     <input class="date_input global_text" type="text" id="to_3" size="8" value="End">
                 </div>
                 <div class="chart_options">
-                    <label class="label" for="chart_type_3">Line</label>
+                    <img id="imageCalendar" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
                     <label class="switch">
                         <input type="checkbox" id="chart_type_3">
                         <span class="slider round"></span>
                     </label>
-                    <label class="label" for="chart_type_3">Bar</label>
+                    <img id="imageCalendar" src="~/images/logos-icons_png/bar.png" alt="Bar" />
                     <button class="button_large" id="plot_data_3" type="button">Plot Series 3</button>
                 </div>
             </div>
