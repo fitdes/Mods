@@ -137,7 +137,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     // specify chart configuration item and data
     var option = {
         title: {
-            text: 'Live Data Charts',
+            text: 'Live Data Chart',
             x: 'center',
             align: 'right'
         },

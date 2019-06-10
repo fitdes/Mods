@@ -4,7 +4,7 @@ $input-field-border-width: 2px;
 $input-field-height: 30px;
 $input-field-width: 180px;
 $input-field-margin: 10px;
-$input-field-bottom: 15px;
+$input-field-bottom: 20px;
 /*animations*/
 $transition: 0.1s;
 /*colours*/
@@ -13,7 +13,7 @@ $mods-grey: rgb(211, 211, 211);
 $font-grey: grey;
 $background-grey: rgba(30, 42, 99, 0.05);
 /*switches*/
-$switch-height: 20px;
+$switch-height: 25px;
 $switch-width: ((2*$switch-height)+1);
 /*buttons*/
 $button-height: 50px;
@@ -27,7 +27,7 @@ body {
 
 }
 
-#imageCalendar {
+.imageIcon {
     height: $input-field-font + $input-field-border-width;
     border-width: $input-field-border-width;
     padding-top: $input-field-border-width;
@@ -118,19 +118,13 @@ input:checked + .slider:before {
 #content {
     margin-left: 10px;
     width: 100%;
-    box-sizing: border-box;
+    //box-sizing: border-box;
 }
 
 .split {
     margin: auto;
     width: 100%;
-    display: inline-block;
-}
-
-#left, #middle, #right {
-    float: left;
-    display: block;
-    width: 33%;
+    //display: inline-block;
 }
 
 .button_small {
@@ -183,7 +177,7 @@ input:checked + .slider:before {
     width: $input-field-width;
     height: $input-field-height;
     font-size: $input-field-font;
-    box-sizing: border-box;
+    /*box-sizing: border-box;*/
 }
 
 .date_input {
@@ -233,9 +227,51 @@ input:checked + .slider:before {
     float: left;
 }
 
-#third {
-    margin-left: 30px;
+
+ul {
+    border: 0px;
+    padding-left: 0px;
+    text-align: justify;
 }
+    
+ul:after{
+    content: '';
+    display: inline-block;
+    width: 100%;
+}
+ul:before {
+    content: '';
+    display: block;
+}
+li {
+    display: inline-block;
+    margin-right: -.25em;
+    position: relative;
+}
+
+
+/*ul:after {
+    content: '';
+    display: inline-block;
+    width: 100%;
+}
+
+ul:before {
+    content: '';
+    display: block;
+    margin-top: -1.25em;
+}
+
+li {
+    background-color: hotPink;
+    color: #fff;
+    display: inline-block;
+    font: 1em/1.5 sans-serif;
+    margin-right: -.25em;
+    padding: .75em 1.5em;
+    position: relative;
+    top: 1.25em;
+}*/
 
 /*.overlay {
     position: fixed;

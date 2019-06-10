@@ -216,7 +216,7 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
 
 function AjaxDownload() {
     if (typeof window.dataArray === 'undefined' || window.dataArray === null) {
-        alert('Please plot some data')
+        alert('Plot some data first')
     }
     else {
         downloadData();
