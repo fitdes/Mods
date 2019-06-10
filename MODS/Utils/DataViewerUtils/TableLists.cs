@@ -16,6 +16,7 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string engDefaultSortCol = "EngUpdated";
 		public static readonly string engDefaultSortValue = "DESC";
 		#endregion
+
 		#region engUpdate/Edit
 		public static List<string> engUpdateEditHeaders = new List<string> { "Link", "Engine Number", "Description", "Project", "Location", "Author",
 			"Date Updated" };
@@ -25,21 +26,23 @@ namespace MODS.Utils.DataViewerUtils
 			"EngUpdated" };
 		public static readonly string engUpdateEditDefaultSortCol = "EngUpdated";
 		public static readonly string engUpdateEditDefaultSortValue = "DESC";
-		public static List<List<string>> engUpdateHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> engUpdateHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"EngineConfigurationForm/upd/###REPLACE###\">Update<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"EngineConfigurationForm/upd/###REPLACE###\">Update<a />")
 		};
-		public static List<List<string>> engEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> engEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"EngineConfigurationForm/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"EngineConfigurationForm/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region fuelData
-		public static List<List<string>> fuelDataHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> fuelDataHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "1", "<input type=\"text\" name=\"fuelTableData[###INDEX###].Value\" value=\"###REPLACE###\" size=\"7\">" }
+			(1, true, null, "<input type=\"text\" value=\"###REPLACE###\" size=\"7\" name=\"pdfData[###INDEX###]\" />")
 		};
 		#endregion
+
 		#region newBoost
 		public static List<string> newBoostUpdateHeaders = new List<string> { "Link", "Boosting Type", "Manufacturer", "Customer PN",
 			"Manufacturer PN" };
@@ -57,15 +60,16 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string newBoostUpdateDefaultSortValue = "DESC";
 		public static readonly string newBoostEditDefaultSortCol = "TurbAdded";
 		public static readonly string newBoostEditDefaultSortValue = "DESC";
-		public static List<List<string>> newBoostUpdateHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newBoostUpdateHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/upd/###REPLACE###\">Create<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewBoost/upd/###REPLACE###\">Create<a />")
 		};
-		public static List<List<string>> newBoostEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newBoostEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewBoost/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewBoost/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region newCam
 		public static List<string> newCamUpdateHeaders = new List<string> { "Link", "Cam Type", "Description", "Part No" };
 		public static List<string> newCamUpdateColumns = new List<string> { "CamTypeId", "CamType1", "CamTypeDesc", "CamPartNo" };
@@ -78,15 +82,16 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string newCamUpdateDefaultSortValue = "DESC";
 		public static readonly string newCamEditDefaultSortCol = "CamAdded";
 		public static readonly string newCamEditDefaultSortValue = "DESC";
-		public static List<List<string>> newCamUpdateHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newCamUpdateHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCam/upd/###REPLACE###\">Create<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewCam/upd/###REPLACE###\">Create<a />")
 		};
-		public static List<List<string>> newCamEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newCamEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCam/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewCam/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region newHead
 		public static List<string> newHeadUpdateHeaders = new List<string> { "Link", "Manufacturer", "Description", "Part No" };
 		public static List<string> newHeadUpdateColumns = new List<string> { "HeadTypeId", "Manufacturer", "HeadTypeDesc", "HeadPartNo" };
@@ -100,15 +105,16 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string newHeadUpdateDefaultSortValue = "DESC";
 		public static readonly string newHeadEditDefaultSortCol = "HeadAdded";
 		public static readonly string newHeadEditDefaultSortValue = "DESC";
-		public static List<List<string>> newHeadUpdateHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newHeadUpdateHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewHead/upd/###REPLACE###\">Create<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewHead/upd/###REPLACE###\">Create<a />")
 		};
-		public static List<List<string>> newHeadEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newHeadEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewHead/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewHead/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region newPiston
 		public static List<string> newPistonUpdateHeaders = new List<string> { "Link", "Manufacturer", "Description", "Part No" };
 		public static List<string> newPistonUpdateColumns = new List<string> { "PistonTypeId", "Manufacturer", "PistonTypeDesc", "PistonPartNo" };
@@ -122,15 +128,16 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string newPistonUpdateDefaultSortValue = "DESC";
 		public static readonly string newPistonEditDefaultSortCol = "PistonAdded";
 		public static readonly string newPistonEditDefaultSortValue = "DESC";
-		public static List<List<string>> newPistonUpdateHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newPistonUpdateHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewPiston/upd/###REPLACE###\">Create<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewPiston/upd/###REPLACE###\">Create<a />")
 		};
-		public static List<List<string>> newPistonEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newPistonEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewPiston/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewPiston/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region newInj
 		public static List<string> newInjUpdateHeaders = new List<string> { "Link", "Inj Type", "Manufacturer", "Part No" };
 		public static List<string> newInjUpdateColumns = new List<string> { "InjTypeId", "InjType", "Manufacturer", "InjPartNo" };
@@ -144,31 +151,33 @@ namespace MODS.Utils.DataViewerUtils
 		public static readonly string newInjUpdateDefaultSortValue = "DESC";
 		public static readonly string newInjEditDefaultSortCol = "InjAdded";
 		public static readonly string newInjEditDefaultSortValue = "DESC";
-		public static List<List<string>> newInjUpdateHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newInjUpdateHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewInjector/upd/###REPLACE###\">Create<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewInjector/upd/###REPLACE###\">Create<a />")
 		};
-		public static List<List<string>> newInjEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newInjEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewInjector/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewInjector/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region newCoolant
 		public static List<string> newCoolantEditHeaders = new List<string> { "Link", "Coolant Type", "Product Code" };
-		public static List<List<string>> newCoolantEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newCoolantEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewCoolant/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewCoolant/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
+
 		#region newOil
 		public static List<string> newOilEditHeaders = new List<string> { "Link", "Manufacturer", "Range", "Grade" };
 		public static List<string> newOilEditColumns = new List<string> { "OilTypeId", "OilManufacturer", "OilRange", "OilGrade" };
 		public static List<string> newOilEditValues = new List<string> { "OilTypeId", "OilManufacturer", "OilRange", "OilGrade" };
 		public static readonly string newOilEditDefaultSortCol = "OilManufacturer";
 		public static readonly string newOilEditDefaultSortValue = "DESC";
-		public static List<List<string>> newOilEditHtmlElements = new List<List<string>>
+		public static List<(int, bool, List<int>, string)> newOilEditHtmlElements = new List<(int, bool, List<int>, string)>
 		{
-			new List<string> { "0", "<a class=\"tablelink\" href=\"NewOil/edt/###REPLACE###\">Edit<a />" }
+			(0, true, null, "<a class=\"tablelink\" href=\"NewOil/edt/###REPLACE###\">Edit<a />")
 		};
 		#endregion
 	}

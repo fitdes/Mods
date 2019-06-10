@@ -21,12 +21,10 @@
 	string fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
 	string date = dataandSourceDoc.MetaData.Date;
 
-	Microsoft.AspNetCore.Html.IHtmlContent table = Html.Raw(Model.BuildHtmlTable());
+	Microsoft.AspNetCore.Html.IHtmlContent tableHtml = Html.Raw(Model.BuildHtmlTable());
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
-
-	//string browserName = Request.Headers["User-Agent"].ToString();
 }
 
 <head>
@@ -42,13 +40,6 @@
 	<div id="container">
 		<form method="post" autocomplete="off" spellcheck="false">
 			<div id="top">
-				@*@if (!(browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox")))
-				{
-					<div class="top-content-prompt">
-						Please click <span style="font-weight: bold">Show all content </span>if prompted at bottom of page.
-					</div>
-				}
-				<hr />*@
 				<div class="top-text">
 					<div id="date"><span style="font-weight: bold">Date: </span>@date</div>
 					<div id="fuelType"><span style="font-weight: bold">Fuel Type: </span>@fuelType</div>
@@ -61,28 +52,15 @@
 				<div class="split">
 					<!--results from the import-->
 					<div id="left">
-						@*<table id="fuel-view-table" style="overflow: visible; float: left;" border="0" cellspacing="0" cellpadding="5">*@
 						<div class="table-container">
 							<table id="fuel-view-table" border="0" cellspacing="0" cellpadding="5">
-								@table
+								@tableHtml
 							</table>
 						</div>
 					</div>
-					<!--pdf displayed on screen-->
-					@*<div id="right">
-
-						@if (browserName.Contains("Chrome") || browserName.Contains("Safari") || browserName.Contains("Firefox"))
-							{
-								<embed src="data:application/pdf;base64, @base64PDF" type="application/pdf" style="width: 100%; height: 1000px" />
-							}
-							else
-							{
-								<iframe src="@fileName#toolbar=0" style="width: 100%; height: 1000px"></iframe>
-							}
-					</div>*@
 					<div id="right">
 						<iframe src="~/pdf/@HttpContext.Session.GetString(FuelGlobalNames.pdfName)#toolbar=0" 
-								style="width: 100%; height: 800px"></iframe>
+								style="width: 100%; height: 850px"></iframe>
 					</div>
 				</div>
 			</div>
@@ -93,7 +71,6 @@
 			<button class="accordionbutton_twobutton_back" type="submit" asp-page-handler="Back">Back</button>
 		</form>
 	</div>
-	@*PDFObject.embed("file:/ukmptnhc0101/Non Project Data/temp.pdf", "#fuelpdf");*@
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")

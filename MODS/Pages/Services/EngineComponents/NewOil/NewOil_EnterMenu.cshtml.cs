@@ -43,7 +43,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 			List<string> headers = TableLists.newOilEditHeaders;
 			string defaultSortCol = TableLists.newOilEditDefaultSortCol;
 			string defaultSortValue = TableLists.newOilEditDefaultSortValue;
-			List<List<string>> htmlElements = TableLists.newOilEditHtmlElements;
+			List<(int, bool, List<int>, string)> htmlElements = TableLists.newOilEditHtmlElements;
 			(html, display) = BuildTableLINQ.BuildTable<OilType>("newOil_enterMenu", type, method, col, value, columns, values, headers,
 				defaultSortCol, defaultSortValue, htmlElements);
 			return (html, display);

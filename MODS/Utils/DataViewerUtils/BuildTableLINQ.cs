@@ -11,7 +11,8 @@ namespace MODS.Utils.DataViewerUtils
 	public static class BuildTableLINQ
 	{
 		public static (string, string) BuildTable<T>(string area, string type, string method, string col, string value, List<string> columns, 
-			List<string> values, List<string> headers, string defaultSortCol, string defaultSortValue, List<List<string>> htmlElements = null) 
+			List<string> values, List<string> headers, string defaultSortCol, string defaultSortValue, 
+			List<(int, bool, List<int>, string)> htmlElements = null) 
 			where T : class
 		{
 			//filter string
@@ -43,7 +44,7 @@ namespace MODS.Utils.DataViewerUtils
 			}
 		}
 		public static (string, string) BuildCoolantTypeTable(string area, string type, string method, string col, string value, 
-			List<string> headers, List<List<string>> htmlElements = null)
+			List<string> headers, List<(int, bool, List<int>, string)> htmlElements = null)
 		{
 			using (TestEngContext context = new TestEngContext())
 			{

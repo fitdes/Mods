@@ -4,15 +4,6 @@ namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {
-        #region generic html strings
-        private static readonly string _closeTag = ">";
-        private static readonly string _close = "\" ";
-        private static readonly string _class = "class=\"";
-        private static readonly string _classParam = "{0}";
-        private static readonly string _id = "id=\"";
-        private static readonly string _idParam = "{1}";
-        #endregion
-
         #region table header html
         private static readonly string _headerOpen = "<thead>";
         private static readonly string _headerColOpen = "<th>";

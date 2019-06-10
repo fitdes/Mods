@@ -46,7 +46,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 			List<string> headers = TableLists.engUpdateEditHeaders;
 			string defaultSortCol = TableLists.engUpdateEditDefaultSortCol;
 			string defaultSortValue = TableLists.engUpdateEditDefaultSortValue;
-			List<List<string>> htmlElements = null;
+			List<(int, bool, List<int>, string)> htmlElements = null;
 			//get correct lists from tablelists class in switch statement and pass to buildtable fn
 			switch (table)
 			{

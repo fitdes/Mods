@@ -31,6 +31,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Eng> Eng { get; set; }
         public virtual DbSet<EngHealth> EngHealth { get; set; }
         public virtual DbSet<EngType> EngType { get; set; }
+        public virtual DbSet<FuelType> FuelType { get; set; }
         public virtual DbSet<Head> Head { get; set; }
         public virtual DbSet<HeadConfig> HeadConfig { get; set; }
         public virtual DbSet<HeadMeas> HeadMeas { get; set; }
@@ -4800,6 +4801,143 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("engType")
                     .HasMaxLength(20)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<FuelType>(entity =>
+            {
+                entity.ToTable("fuelType");
+
+                entity.Property(e => e.FuelTypeId).HasColumnName("fuelTypeId");
+
+                entity.Property(e => e.Carbon)
+                    .HasColumnName("carbon")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.CetaneNo)
+                    .HasColumnName("cetaneNo")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Cfpp)
+                    .HasColumnName("cfpp")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Date)
+                    .HasColumnName("date")
+                    .HasColumnType("smalldatetime");
+
+                entity.Property(e => e.Density)
+                    .HasColumnName("density")
+                    .HasColumnType("decimal(1, 1)");
+
+                entity.Property(e => e.E100)
+                    .HasColumnName("e100")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.E150)
+                    .HasColumnName("e150")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.E180)
+                    .HasColumnName("e180")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.E70)
+                    .HasColumnName("e70")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Ethanol)
+                    .HasColumnName("ethanol")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.FameContent)
+                    .HasColumnName("fameContent")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Fbp)
+                    .HasColumnName("fbp")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.FuelBlendNo)
+                    .IsRequired()
+                    .HasColumnName("fuelBlendNo")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.FuelType1)
+                    .IsRequired()
+                    .HasColumnName("fuelType")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.GrossCalVal)
+                    .HasColumnName("grossCalVal")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Hydrogen)
+                    .HasColumnName("hydrogen")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Ibp)
+                    .HasColumnName("ibp")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Mon)
+                    .HasColumnName("mon")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.NetCalVal)
+                    .HasColumnName("netCalVal")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Oxygen)
+                    .HasColumnName("oxygen")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Residue)
+                    .HasColumnName("residue")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Ron)
+                    .HasColumnName("ron")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Sulfur)
+                    .HasColumnName("sulfur")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap10)
+                    .HasColumnName("volEvap10")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap20)
+                    .HasColumnName("volEvap20")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap30)
+                    .HasColumnName("volEvap30")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap40)
+                    .HasColumnName("volEvap40")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap50)
+                    .HasColumnName("volEvap50")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap60)
+                    .HasColumnName("volEvap60")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap70)
+                    .HasColumnName("volEvap70")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap80)
+                    .HasColumnName("volEvap80")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap90)
+                    .HasColumnName("volEvap90")
+                    .HasColumnType("decimal(4, 1)");
             });
 
             modelBuilder.Entity<Head>(entity =>
