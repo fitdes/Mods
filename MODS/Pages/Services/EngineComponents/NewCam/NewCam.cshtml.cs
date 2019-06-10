@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -76,7 +77,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 			{
 				SavePDF.SaveFromFile(Profile, env);
 				uCamType.CamProfile = FileToByteArray.Convert(Profile);
-				uCamType.CamProfileName = Profile.FileName;
+				uCamType.CamProfileName = Path.GetFileName(Profile.FileName);
 			}
 
 			using (var context = new TestEngContext())

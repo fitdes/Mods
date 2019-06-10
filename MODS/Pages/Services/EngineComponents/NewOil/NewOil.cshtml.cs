@@ -8,6 +8,7 @@ using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
 using System;
 using System.ComponentModel.DataAnnotations;
+using System.IO;
 using System.Linq;
 using UtilitiesExtensionsLib.Utilities;
 
@@ -58,7 +59,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 			{
 				SavePDF.SaveFromFile(Datasheet, env);
 				uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
-				uOilType.DataSheetName = Datasheet.FileName;
+				uOilType.DataSheetName = Path.GetFileName(Datasheet.FileName);
 			}
 			using (TestEngContext context = new TestEngContext())
 			{
