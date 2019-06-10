@@ -73,7 +73,7 @@
 				<hr style="width: 30%; margin-left: 35%" />
 				<div class="newcomponent_text">Existing Camshaft Profile:</div>
 				<hr style="width: 60%; margin-left: 20%" />
-				<iframe class="newcomponent_pdf" src="~/pdf/@HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName)"></iframe>
+				<iframe class="newcomponent_pdf" src="~/pdf/@HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName)#toolbar=0"></iframe>
 				<hr style="width: 60%; margin-left: 20%" />
 				@if (formType == "edt")
 				{

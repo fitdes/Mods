@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Http;
 using System.IO;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
+using Microsoft.AspNetCore.Hosting;
+using MODS.Utils.PDFUtils;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -16,11 +18,18 @@ namespace MODS.Pages.Services.FuelData
         [BindProperty] //makes accessible on page and model
         public string FileName { get; set; }
 
-        //[BindProperty] //makes accessible on page and model
-        //public PdfDataTags.DataAndSourceDoc Pdf_Data { get; set; }
+		//[BindProperty] //makes accessible on page and model
+		//public PdfDataTags.DataAndSourceDoc Pdf_Data { get; set; }
 
-        //on pressing "New Fuel Record" button
-        public IActionResult OnPostSubmit()
+		//hosting environment for pdfs
+		private IHostingEnvironment env;
+		public FuelData_EnterMenuModel(IHostingEnvironment _env)
+		{
+			env = _env;
+		}
+
+		//on pressing "New Fuel Record" button
+		public IActionResult OnPostSubmit()
         {
             if (ModelState.IsValid) //&& Pdf_Data.FileName.ContentType == "application/pdf")
             {
@@ -32,6 +41,9 @@ namespace MODS.Pages.Services.FuelData
                     byte[] pdfBytes = memStream.ToArray();
                     dataAndSourceDoc = PdfImport.ImportPdf(memStream, ThisFile.FileName, pdfBytes);
                 }
+				//save pdf to directory (Ben) --> display on next page
+				SavePDF.SaveFromFile(ThisFile, env);
+				HttpContext.Session.SetString(FuelGlobalNames.pdfName, Path.GetFileName(ThisFile.FileName));
                 
                 HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");

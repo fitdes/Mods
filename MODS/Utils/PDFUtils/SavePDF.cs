@@ -11,7 +11,7 @@ namespace MODS.Utils.PDFUtils
 		{
 			byte[] pdfBytes = FileToByteArray.Convert(file);
 			var webRoot = env.WebRootPath + "\\pdf\\";
-			string pdfName = file.FileName;
+			string pdfName = Path.GetFileName(file.FileName);	//use this not just file.FileName to avoid taking path as part of name (in IE)
 			var fullPath = Path.Combine(webRoot, pdfName);
 			File.WriteAllBytes(fullPath, pdfBytes);
 		}

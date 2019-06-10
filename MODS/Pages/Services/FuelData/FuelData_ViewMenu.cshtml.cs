@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using FormsTablesLib;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -17,7 +18,7 @@ namespace MODS.Pages.Services.FuelData
         [BindProperty] //makes accessible on page and model
         public FuelPdfData Pdf_Data { get; set; }
 
-        public string UploadPdf()
+		public string BuildHtmlTable()
         {
             string html = string.Empty;
             PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
@@ -30,10 +31,6 @@ namespace MODS.Pages.Services.FuelData
             return html;
         }
 
-        public string GetPdf()
-        {
-            return string.Empty;
-        }
         //add form data classes/lists to parameters of function called on submission to access form data
         public void OnPostSubmit(List<FuelTableData> fuelTableData)
         {
