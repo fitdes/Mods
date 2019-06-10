@@ -24,9 +24,9 @@
 	}
 	if (formType == "upd") {
 		$("#newPiston_manufacturer_dropDown").prop("disabled", true);
-		$("#newPiston_partNo_input").prop("readonly", true);
-		$("#newPiston_partNo_input").removeClass("input");
-		$("#newPiston_partNo_input").addClass("readonlyInput");
+		$("#newPiston_pn_input").prop("readonly", true);
+		$("#newPiston_pn_input").removeClass("input");
+		$("#newPiston_pn_input").addClass("readonlyInput");
 		$("#newPiston_description_input").prop("readonly", true);
 		$("#newPiston_description_input").removeClass("input");
 		$("#newPiston_description_input").addClass("readonlyInput");

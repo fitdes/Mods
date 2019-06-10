@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace FormsTablesLib
 {
@@ -20,7 +19,13 @@ namespace FormsTablesLib
 					{
 						string rowHtml = null;
 						if (html.Contains("###INDEX###"))
+						{
 							rowHtml = html.Replace("###INDEX###", j.ToString());
+						}
+						else
+						{
+							rowHtml = html;
+						}							
 						rows[j][columnIndex] = rowHtml.Replace("###REPLACE###", rows[j][columnIndex]);
 					}
 				}
