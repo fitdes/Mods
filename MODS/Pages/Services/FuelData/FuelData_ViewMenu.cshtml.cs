@@ -60,11 +60,11 @@ namespace MODS.Pages.Services.FuelData
 				//clear all session variables for this form
 				ClearSession.Form("fuelData");	//TO DO
 				//add values to session storage for "FormSubmit" success message
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Fuel Data");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "Fuel Data Entry Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Fuel Type/Blend No:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, fuel.FuelType1 + "/" + fuel.FuelBlendNo);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/FuelData/FuelData_MainMenu");
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Fuel Data Entry Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Fuel Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Blend No:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, fuel.FuelType1);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, fuel.FuelBlendNo);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

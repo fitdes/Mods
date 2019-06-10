@@ -6,10 +6,7 @@
 
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/zzz_TEST/zzz_TEST_EnterMenu");
-	ViewData["Page"] = "/Services/zzz_TEST/zzz_TEST_EnterMenu";
-
-	(string service, string name, string heading, string title, string menu) = Model.SubmitData();
+	(string formType, string heading1, string heading2, string value1, string value2, string redirectUrl) = Model.SubmitData();
 
 	//no redirect on this page --> to avoid having someone start a form, leave to go and get some info to fill it in...
 	//...come back to submit and get redirected and lose all their data
@@ -29,26 +26,36 @@
 			<div class="formsubmit_headertext">Form Submitted Successfully!</div>
 		</div>
 		<div class="formsubmit_datacontainer">
-			<div class="formsubmit_text">Form Type:</div><div class="formsubmit_data">@name</div>
+			<div class="formsubmit_text">Form Type:</div>
+			<div class="formsubmit_data">@formType</div>
 		</div>
 		<div class="formsubmit_datacontainer">
-			<div class="formsubmit_text">@heading</div>
-			<div class="formsubmit_data">@title</div>
+			<div class="formsubmit_text">@heading1</div>
+			<div class="formsubmit_data">@value1</div>
 		</div>
+		@if (heading2 != null)
+		{
+			<div class="formsubmit_datacontainer">
+				<div class="formsubmit_text">@heading2</div>
+				<div class="formsubmit_data">@value2</div>
+			</div>
+		}
 		<div class="formsubmit_buttons">
 			@{
 				if (newComponent)
 				{
-					<div class="formsubmit_text"><span style="color: red">New Component Data Submitted!</span><br />
+					<div class="formsubmit_text">
+						<span style="color: red">New Component Data Submitted!</span><br />
 						Close this tab/window and return to parent form.<br />
-						New component will be selectable using dropdown boxes.</div>
+						New component will be selectable using dropdown boxes.
+					</div>
 				}
 				else
 				{
-					<a class="formsubmit_servicemenu" href="@menu">@service Main Menu</a>
-					<a class="formsubmit_mainmenu" href="@ViewData["HomePage"]">MODS Main Menu</a>
+					<a class="formsubmit_mainmenu" href="@ViewData["HomePage"]">Home Page</a>
+					<a class="formsubmit_servicemenu" href="@redirectUrl">Previous Page/Menu</a>
 				}
 			}
 		</div>
-		</div>
+	</div>
 </body>

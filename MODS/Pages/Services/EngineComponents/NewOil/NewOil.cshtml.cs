@@ -92,11 +92,9 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 				//clear session
 				ClearSession.Form("newOil");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Oil Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Oil Type:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, uOilType.OilManufacturer + "/" + uOilType.OilRange + "/" + uOilType.OilGrade);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Oil Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Oil Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uOilType.OilManufacturer + "/" + uOilType.OilRange + "/" + uOilType.OilGrade);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

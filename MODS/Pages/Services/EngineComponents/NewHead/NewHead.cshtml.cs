@@ -151,11 +151,9 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 				//clear session
 				ClearSession.Form("newHead");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Comp.");
-                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Head Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Head Serial No:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value, uHead.HeadSn);
-                HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");                
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Head Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Part No/Serial No:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, uHeadType.HeadPartNo + "/" + uHead.HeadSn);               
 				//redirect
                 return new RedirectResult("/Services/FormSubmit");
             }

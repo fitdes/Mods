@@ -280,13 +280,13 @@ namespace MODS.Pages.Services.EngineConfiguration
                 //clear all session variables for this form
                 ClearSession.Form("engineConfig");
 				//add values to session storage for "FormSubmit" success message
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "Engine Configuration Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Engine Number/Project:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value, newEng.EngNumb + "/" + newProjectCode);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
-                //redirect
-                return new RedirectResult("/Services/FormSubmit");
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Engine Configuration Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Engine Number");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Project Code:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, newEng.EngNumb);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, newProjectCode);
+				//redirect
+				return new RedirectResult("/Services/FormSubmit");
             }
             else
             {

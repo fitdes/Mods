@@ -8,7 +8,7 @@
 	ViewData["Title"] = "Fuel Data Viewer";
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_ViewMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_EnterMenu");
 
 	PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
 

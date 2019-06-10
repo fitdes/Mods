@@ -128,11 +128,11 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 				//clear session
 				ClearSession.Form("newCam");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Camshaft Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Cam Type/Serial No:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, uCamType.CamType1 + "/" + uCam.CamSn);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");				
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Camshaft Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Cam Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Part No/Serial No:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uCamType.CamType1);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, uCamType.CamPartNo + "/" + uCam.CamSn);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
