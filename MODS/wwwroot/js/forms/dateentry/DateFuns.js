@@ -13,7 +13,7 @@
             })
             .on("change", function () {
                 to.datepicker("option", "minDate", getDate(this));
-            }),
+            }),        
         to = $(end)
             .datepicker({
                 dateFormat: dateFormat,
@@ -36,6 +36,8 @@
         }
         return date;
     }
+    $(from).datepicker().datepicker('setDate', new Date());
+    $(to).datepicker().datepicker('setDate', new Date());
 };
 
 function valiDates(inputText) {

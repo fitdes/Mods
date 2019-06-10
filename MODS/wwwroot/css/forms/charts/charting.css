@@ -3,7 +3,17 @@
 /*colours*/
 /*switches*/
 /*buttons*/
-/*dropdowns*/
+/*icons*/
+#imageCalendar {
+  height: 22px;
+  border-width: 2px;
+  padding-top: 2px;
+  padding-right: 5px;
+  padding-left: 5px; }
+
+/*#chart {
+    display: none;
+}*/
 .chart_container {
   position: relative;
   margin: auto;
@@ -87,7 +97,7 @@ input:checked + .slider:before {
 #left, #middle, #right {
   float: left;
   display: block;
-  width: 30%; }
+  width: 33%; }
 
 .button_small {
   width: 80px; }
@@ -107,10 +117,10 @@ input:checked + .slider:before {
   outline: none;
   cursor: pointer; }
 
-.button_small:hover {
+.button_small:hover, .button_large:hover {
   background-color: grey; }
 
-.dropdown_small, .dropdown_large {
+.dropdown_small, .dropdown_large, .date_input {
   height: 30px;
   font-size: 20px;
   box-sizing: border-box;
@@ -118,7 +128,8 @@ input:checked + .slider:before {
   border-width: 2px;
   border-color: transparent;
   transition: border 0.1s ease-in;
-  outline: none; }
+  outline: none;
+  margin-bottom: 15px; }
 
 .dropdown_small:focus, .dropdown_large:focus {
   background-color: white;
@@ -138,10 +149,25 @@ input:checked + .slider:before {
 
 .input:focus {
   background-color: white;
-  border-width: 2px;
+  border-width: 10px;
   border-style: solid;
   border-color: #1e2a63;
   transition: border 0.1s ease-in; }
+
+#placeholder_text {
+  font-size: 20px;
+  position: absolute;
+  display: flex;
+  left: 50%;
+  top: 50%;
+  margin-right: -50%;
+  transform: translate(-50%, -100%); }
+
+.red {
+  color: red; }
+
+.bold {
+  font-weight: bold; }
 
 .label {
   color: grey; }
@@ -150,5 +176,15 @@ input:checked + .slider:before {
   color: red;
   font-size: 20px; }
 
+.global_text {
+  color: grey !important; }
+
 .inline {
   float: left; }
+
+#third {
+  margin-left: 30px; }
+
+/*.overlay {
+    position: fixed;
+}*/

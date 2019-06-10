@@ -107,7 +107,7 @@ namespace MODS.Pages.Services.Charting
             List<string> list = new List<string>();
             for (int i = 1; i < 13; i++)
             {
-                list.Add(i.ToString());
+                list.Add(($"Test Cell " + i.ToString()));
             }
             return CommonDD(list);
         }

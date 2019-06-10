@@ -1,17 +1,20 @@
 ﻿function onLoad() {
     // datePickers
     for (var i = 1; i < 4; i++) {
+        var from = "#from_" + i;
+        var to = "#to_" + i;
         dateBetweenPicker("#from_" + i, "#to_" + i);
     }
-    // listeners
+    // font colour
+
     chartListeners();
 };
 
-function plotData(seriesNo) {
+function plotData(seriesNo, cellNo) {
     // +1 for model variables
     var _tempSeries = parseInt(seriesNo, 10) + 1;
     var channel = "#channel_dropDown_" + _tempSeries;
-    var location = "#cell_dropDown_" + _tempSeries;
+    var location = cellNo;
     var style = "chart_type_" + _tempSeries;
     // Check whether default dates are being used
     if (document.getElementById('chart_period_' + _tempSeries).style.display === "none") {
@@ -44,6 +47,10 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
 
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart'));
+   // document.getElementById('placeholder_text').style.display = "none";
+    ////document.getElementById('chart').style.display = "normal";
+    //var chartHtml = '<div id="chart" style="width:inherit; height:inherit; display:none"></div>';
+    //document.getElementById('chartContainer').innerHTML = chartHtml;
     if (seriesNo === 0) {
         document.getElementById('middle').style.visibility = "visible";
     }
@@ -52,6 +59,9 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     }
     // Initialise arrays
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
+        //document.getElementById('chart_placeholder').style.display = "none";
+        document.getElementById('placeholder_text').style.display = "none";
+        //document.getElementById('chart').style.display = "inline-block";
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];
@@ -127,7 +137,9 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     // specify chart configuration item and data
     var option = {
         title: {
-            text: 'Live Data Plots'
+            text: 'Live Data Charts',
+            x: 'center',
+            align: 'right'
         },
         tooltip: {
             trigger: 'axis',
@@ -140,6 +152,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
             }
         },
         legend: {
+            x: 'right'
         },
         grid: {
             bottom: 60
@@ -179,7 +192,7 @@ function downloadData() {
             lineArray.push(line);
         });
     }
-    var csvContent = lineArray.join('\n');    
+    var csvContent = lineArray.join('\n');
     var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     var fileName = "ChartData.csv";
     if (navigator.msSaveBlob) { // IE 10+

@@ -44,127 +44,111 @@
 </head>
 <body>
     <form method="post">
-        <div class="box_body">
+        <div class="download_button">
             <button class="button_large" id="chart_download" type="button">Save to .csv</button>
-            <div class="chart_container">
-                <div id="chart" style="width:inherit; height:inherit;"></div>
-                <div id="chart_placeholder"></div>
-
-            </div>
         </div>
+
+        <div class="chart_container" id="overlay">
+            @*<div class="chart_placeholder" style="background-image: url('~/images/previews/chart_blur.jpg')"><img /></div>*@
+            <div id="chart" style="width:inherit; height:inherit;"></div>
+            @*<img id="chart_placeholder" class="chart_placeholder" style="width:inherit; height:inherit; z-index:3; display: none;" src="~/images/previews/chart_blur.jpg" />*@
+            <div class="red bold" id="placeholder_text" img="">Choose data below</div>
+
+
+        </div>
+
         <hr />
         <div class="split">
-            <div class="heading" id="chart_config_header_1">Chart Series 1</div>
-            <div id="left">
+
+            <div class="third" id="left">
                 <div class="plot_config">
-                    <div class="channel_select">
-                        <div class="label">Test Cell</div>
-                        <select class="dropdown_small" id="cell_dropDown_1">
+                    <div class="channel_select global_text">
+                        <select class="dropdown_small global_text" id="cell_dropDown_1">
                             @Html.Raw(Model.CellDropDownHTML())
                         </select>
                     </div>
-                    <div class="label">Channel Name</div>
-                    <select class="dropdown_large" id="channel_dropDown_1">
+                    <select class="dropdown_large global_text" id="channel_dropDown_1">
                         @Html.Raw(Model.ChannelDropDownHTML())
                     </select>
                 </div>
-                <div id="chart_period_1">
-                    @*http://jqueryui.com/datepicker/#dropdown-month-year*@
-                    <div class="label">From<span style="color: red;">*</span></div>
-                    <input class="date_input" type="text" id="from_1" size="8">
-                    <div class="label">To<span style="color: red;">*</span></div>
-                    <input class="date_input" type="text" id="to_1" size="8">
-                </div>
+                <div id="chart_period">
+                    <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left" />
+                    <div id="chart_period_1">
 
+                        @*http://jqueryui.com/datepicker/#dropdown-month-year*@
+                        <input class="date_input global_text" type="text" id="from_1" size="8">
+                        <text class="global_text">–</text>
+                        <input class="date_input global_text" type="text" id="to_1" size="8" value="End">
+                    </div>
+                </div>
                 <div class="chart_options">
-                    <label for="chart_type_1">Line</label>
+                    <label class="label" for="chart_type_1">Line</label>
                     <label class="switch">
                         <input type="checkbox" id="chart_type_1">
                         <span class="slider round"></span>
                     </label>
-                    <label for="chart_type_1">Bar</label>
-                    &nbsp
-                    <button class="button_small" id="plot_data_1" type="button">Plot</button>
+                    <label class="label" for="chart_type_1">Bar</label>
+                    <button class="button_large" id="plot_data_1" type="button">Plot Series 1</button>
                 </div>
             </div>
-            <div id="middle" style="visibility:hidden">
-                <p class="chart_config_header" id="chart_config_header_2">Chart Series 2</p>
+            <div class="third" id="middle" style="visibility:hidden">
                 <div class="plot_config">
-                    <div class="channel_select">
-                        <p>
-                            <label for="cell_dropDown_2">Cell</label>
-                            <select class="dropdown_small" id="cell_dropDown_2">
-                                @Html.Raw(Model.CellDropDownHTML())
-                            </select>
-                            <label for="channel_dropDown_2">Channel</label>
-                            <select class="dropdown_large" id="channel_dropDown_2">
-                                @Html.Raw(Model.ChannelDropDownHTML())
-                            </select>
-                        </p>
+                    <div class="channel_select global_text">
+                        <select class="dropdown_small global_text" id="cell_dropDown_2">
+                            @Html.Raw(Model.CellDropDownHTML())
+                        </select>
                     </div>
-                    <div id="add_date_2">
-                        <button id="add_date_2" type="button">Change dates</button>
-                    </div>
-                    <div id="chart_period_2" style="display:none">
-                        <p>
-                            <label for="from_2">From</label>
-                            <input type="text" id="from_2" size="8">
-                            <label for="to_2">to</label>
-                            <input type="text" id="to_2" size="8">
-                        </p>
-                    </div>
-                    <div class="chart_options">
-                        <p>
-                            <label for="chart_type_2">Line</label>
-                            <label class="switch">
-                                <input type="checkbox" id="chart_type_2">
-                                <span class="slider round"></span>
-                            </label>
-                            <label for="chart_type_2">Bar</label>
-                            &nbsp
-                            <button id="plot_data_2" type="button">Plot</button>
-                        </p>
-                    </div>
+                    <select class="dropdown_large global_text" id="channel_dropDown_2">
+                        @Html.Raw(Model.ChannelDropDownHTML())
+                    </select>
+                </div>
+                <div id="add_date_2">
+                    <button class="button_large" id="add_date_2" type="button">Edit</button>
+                </div>
+                <div id="chart_period_2" style="display:none">
+                    <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" />
+                    <input class="date_input global_text" type="text" id="from_2" size="8">
+                    <text class="global_text">–</text>
+                    <input class="date_input global_text" type="text" id="to_2" size="8" value="End">
+                </div>
+                <div class="chart_options">
+                    <label class="label" for="chart_type_2">Line</label>
+                    <label class="switch">
+                        <input type="checkbox" id="chart_type_2">
+                        <span class="slider round"></span>
+                    </label>
+                    <label class="label" for="chart_type_2">Bar</label>
+                    <button class="button_large" id="plot_data_2" type="button">Plot Series 2</button>
                 </div>
             </div>
-            <div id="right" style="visibility:hidden">
-                <p class="chart_config_header" id="chart_config_header_3">Chart Series 3</p>
+            <div class="third" id="right" style="visibility:hidden">
                 <div class="plot_config">
-                    <div class="channel_select">
-                        <p>
-                            <label for="cell_dropDown_3">Cell</label>
-                            <select class="dropdown_small" id="cell_dropDown_3">
-                                @Html.Raw(Model.CellDropDownHTML())
-                            </select>
-                            <label for="channel_dropDown_3">Channel</label>
-                            <select class="dropdown_large" id="channel_dropDown_3">
-                                @Html.Raw(Model.ChannelDropDownHTML())
-                            </select>
-                        </p>
+                    <div class="channel_select global_text">
+                        <select class="dropdown_small global_text" id="cell_dropDown_3">
+                            @Html.Raw(Model.CellDropDownHTML())
+                        </select>
                     </div>
-                    <div id="add_date_3">
-                        <button id="add_date_3" type="button">Change dates</button>
-                    </div>
-                    <div id="chart_period_3" style="display:none">
-                        <p>
-                            <label for="from_3">From</label>
-                            <input type="text" id="from_3" size="8">
-                            <label for="to_3">to</label>
-                            <input type="text" id="to_3" size="8">
-                        </p>
-                    </div>
-                    <div class="chart_options">
-                        <p>
-                            <label for="chart_type_3">Line</label>
-                            <label class="switch">
-                                <input type="checkbox" id="chart_type_3">
-                                <span class="slider round"></span>
-                            </label>
-                            <label for="chart_type_3">Bar</label>
-                            &nbsp
-                            <button id="plot_data_3" type="button">Plot</button>
-                        </p>
-                    </div>
+                    <select class="dropdown_large global_text" id="channel_dropDown_3">
+                        @Html.Raw(Model.ChannelDropDownHTML())
+                    </select>
+                </div>
+                <div id="add_date_3">
+                    <button class="button_small" id="add_date_3" type="button">Edit</button>
+                </div>
+                <div id="chart_period_3" style="display:none">
+                    <img id="imageCalendar" src="~/images/logos-icons_png/calendar.png" alt="Date" />
+                    <input class="date_input global_text" type="text" id="from_3" size="8">
+                    <text class="global_text">–</text>
+                    <input class="date_input global_text" type="text" id="to_3" size="8" value="End">
+                </div>
+                <div class="chart_options">
+                    <label class="label" for="chart_type_3">Line</label>
+                    <label class="switch">
+                        <input type="checkbox" id="chart_type_3">
+                        <span class="slider round"></span>
+                    </label>
+                    <label class="label" for="chart_type_3">Bar</label>
+                    <button class="button_large" id="plot_data_3" type="button">Plot Series 3</button>
                 </div>
             </div>
         </div>

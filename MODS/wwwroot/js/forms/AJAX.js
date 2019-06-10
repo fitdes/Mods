@@ -181,7 +181,7 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
-    var locID_dd = $(location).val();
+    var locID_dd = location;
     if (document.getElementById(style).checked) {
         var plot_type = "bar";
     } else {
