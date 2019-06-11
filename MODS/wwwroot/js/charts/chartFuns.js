@@ -59,9 +59,10 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     }
     // Initialise arrays
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
+        //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
         document.getElementById('placeholder_text').style.display = "none";
-        //document.getElementById('chart').style.display = "inline-block";
+        
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];

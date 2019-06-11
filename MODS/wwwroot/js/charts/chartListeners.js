@@ -40,5 +40,6 @@ function _plotData(series) {
 
 function changeDates(i) {
     document.getElementById("add_date_" + i).style.display = 'none';
-    document.getElementById("chart_period_" + i).style.display = 'inherit';
+    document.getElementById("dateIcon" + i).style.display = 'inherit';
+    document.getElementById("chart_period_" + i).style.visibility = 'visible';
 };

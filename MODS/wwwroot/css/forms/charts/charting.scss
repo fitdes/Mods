@@ -4,7 +4,7 @@ $input-field-border-width: 2px;
 $input-field-height: 30px;
 $input-field-width: 180px;
 $input-field-margin: 10px;
-$input-field-bottom: 20px;
+$input-field-bottom: 15px;
 /*animations*/
 $transition: 0.1s;
 /*colours*/
@@ -42,6 +42,10 @@ body {
     margin: auto;
     height: 60vh;
     width: 100%;
+}
+
+#chart_placeholder {
+    pointer-events: none;
 }
 
 hr {
@@ -227,7 +231,6 @@ input:checked + .slider:before {
     float: left;
 }
 
-
 ul {
     border: 0px;
     padding-left: 0px;
@@ -248,31 +251,3 @@ li {
     margin-right: -.25em;
     position: relative;
 }
-
-
-/*ul:after {
-    content: '';
-    display: inline-block;
-    width: 100%;
-}
-
-ul:before {
-    content: '';
-    display: block;
-    margin-top: -1.25em;
-}
-
-li {
-    background-color: hotPink;
-    color: #fff;
-    display: inline-block;
-    font: 1em/1.5 sans-serif;
-    margin-right: -.25em;
-    padding: .75em 1.5em;
-    position: relative;
-    top: 1.25em;
-}*/
-
-/*.overlay {
-    position: fixed;
-}*/

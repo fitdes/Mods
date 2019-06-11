@@ -48,8 +48,8 @@
 
         <div class="chart_container" id="overlay">
             @*<div class="chart_placeholder" style="background-image: url('~/images/previews/chart_blur.jpg')"><img /></div>*@
+            @*<img id="chart_placeholder" class="chart_placeholder" style="width:inherit; height:inherit; position: inherit;" src="~/images/previews/chart_blur.jpg" />*@
             <div id="chart" style="width:inherit; height:inherit;"></div>
-            @*<img id="chart_placeholder" class="chart_placeholder" style="width:inherit; height:inherit; z-index:3; display: none;" src="~/images/previews/chart_blur.jpg" />*@
             <div class="red bold" id="placeholder_text" img="">Select data below</div>
         </div>
         <hr />
@@ -98,12 +98,13 @@
                             @Html.Raw(Model.ChannelDropDownHTML())
                         </select>
                     </div>
-                    <img class="imageIcon" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left" />
-                    <div id="editDate2">
 
-                        <button class="button_small" id="add_date_2" type="button">Edit</button>
+                    <div id="editDate2">
+                        <img class="imageIcon" id="add_date_2" src="~/images/logos-icons_png/calendar_add.png" alt="Date" style="float:left" />
+                        <img class="imageIcon" id="dateIcon2" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left; display:none" />
+                        @*<button class="button_small" id="add_date_2" type="button">Edit</button>*@
                     </div>
-                    <div id="chart_period_2" style="display:none">
+                    <div id="chart_period_2" style="visibility: hidden;">
                         <input class="date_input global_text" type="text" id="from_2" size="8">
                         <text class="global_text">–</text>
                         <input class="date_input global_text" type="text" id="to_2" size="8" value="End">
@@ -131,11 +132,11 @@
                             @Html.Raw(Model.ChannelDropDownHTML())
                         </select>
                     </div>
-                    <img class="imageIcon" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left" />
                     <div id="editDate3">
-                        <button class="button_small" id="add_date_3" type="button">Edit</button>
+                        <img class="imageIcon" id="add_date_3" src="~/images/logos-icons_png/calendar_add.png" alt="Date" style="float:left" />
+                        <img class="imageIcon" id="dateIcon3" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left; display:none" />
                     </div>
-                    <div id="chart_period_3" style="display:none">
+                    <div id="chart_period_3" style="visibility: hidden;">
                         <input class="date_input global_text" type="text" id="from_3" size="8">
                         <text class="global_text">–</text>
                         <input class="date_input global_text" type="text" id="to_3" size="8" value="End">
