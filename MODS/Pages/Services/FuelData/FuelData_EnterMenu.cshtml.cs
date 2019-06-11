@@ -4,10 +4,12 @@ using Microsoft.AspNetCore.Http;
 using System.IO;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
+using Microsoft.AspNetCore.Hosting;
+using MODS.Pages.PDFStorage;
 
 namespace MODS.Pages.Services.FuelData
 {
-	public class FuelData_EnterMenuModel : PageModel
+    public class FuelData_EnterMenuModel : PageModel
     {
         //[BindProperty] //makes accessible on page and model
         //public FuelPdfData Pdf_Data { get; set; }
@@ -16,8 +18,14 @@ namespace MODS.Pages.Services.FuelData
         [BindProperty] //makes accessible on page and model
         public string FileName { get; set; }
 
+        private readonly IHostingEnvironment _env;
         //[BindProperty] //makes accessible on page and model
         //public PdfDataTags.DataAndSourceDoc Pdf_Data { get; set; }
+
+        public FuelData_EnterMenuModel(IHostingEnvironment env)
+        {
+            _env = env;
+        }
 
         //on pressing "New Fuel Record" button
         public IActionResult OnPostSubmit()
@@ -28,11 +36,12 @@ namespace MODS.Pages.Services.FuelData
                 PdfDataTags.DataAndSourceDoc dataAndSourceDoc;
                 using (MemoryStream memStream = new MemoryStream())
                 {
+                    PDF.Save(ThisFile, _env);
                     ThisFile.CopyTo(memStream);
                     byte[] pdfBytes = memStream.ToArray();
                     dataAndSourceDoc = PdfImport.ImportPdf(memStream, ThisFile.FileName, pdfBytes);
                 }
-                
+
                 HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
             }

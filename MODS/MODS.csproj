@@ -6,9 +6,13 @@
 
   <ItemGroup>
     <Compile Remove="wwwroot\css\forms\fuelcertificate\**" />
+    <Compile Remove="wwwroot\js\charting\**" />
     <Content Remove="wwwroot\css\forms\fuelcertificate\**" />
+    <Content Remove="wwwroot\js\charting\**" />
     <EmbeddedResource Remove="wwwroot\css\forms\fuelcertificate\**" />
+    <EmbeddedResource Remove="wwwroot\js\charting\**" />
     <None Remove="wwwroot\css\forms\fuelcertificate\**" />
+    <None Remove="wwwroot\js\charting\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -22,7 +26,11 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="2.2.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.BrowserLink" Version="2.2.0" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.3" />
+    <PackageReference Include="Moment.Timezone.js" Version="0.5.13" />
+    <PackageReference Include="Npm" Version="3.5.2" />
     <PackageReference Include="PDFsharp" Version="1.50.5147" />
+    <PackageReference Include="React.AspNet" Version="4.1.1" />
+    <PackageReference Include="React.Core" Version="4.1.1" />
     <PackageReference Include="System.IO.FileSystem" Version="4.3.0" />
     <PackageReference Include="System.Linq.Dynamic.Core" Version="1.0.15" />
   </ItemGroup>
@@ -34,7 +42,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\js\charting\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 
