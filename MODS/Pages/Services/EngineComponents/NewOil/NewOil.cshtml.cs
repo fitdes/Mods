@@ -18,7 +18,6 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 		[BindProperty]
 		public OilType uOilType { get; set; }
 		[BindProperty]
-		//[FileExtensions(Extensions = ".pdf", ErrorMessage = "Incorrect File Type! (.pdf)")]
 		public IFormFile Datasheet { get; set; }
 
 		//hosting environment for pdfs
