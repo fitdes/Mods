@@ -72,12 +72,16 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
 
-			//saving pdf
+			//saving pdf to db
 			if (Profile != null && Profile.ContentType.ToLower() == "application/pdf")
 			{
-				SavePDF.SaveFromFile(Profile, env);
 				uCamType.CamProfile = FileToByteArray.Convert(Profile);
 				uCamType.CamProfileName = Path.GetFileName(Profile.FileName);
+			}
+			//delete existing pdf from static storage --> stored in db instead
+			if ((formType == "upd" || formType == "edt") && HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName) != null)
+			{
+				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName), env);
 			}
 
 			using (var context = new TestEngContext())

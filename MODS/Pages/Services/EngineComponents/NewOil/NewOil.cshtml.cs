@@ -56,9 +56,13 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 			//saving pdf
 			if (Datasheet != null && Datasheet.ContentType.ToLower() == "application/pdf")
 			{
-				SavePDF.SaveFromFile(Datasheet, env);
 				uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
 				uOilType.DataSheetName = Path.GetFileName(Datasheet.FileName);
+			}
+			//delete existing pdf as stored in db
+			if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
+			{
+				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName), env);
 			}
 			using (TestEngContext context = new TestEngContext())
 			{
