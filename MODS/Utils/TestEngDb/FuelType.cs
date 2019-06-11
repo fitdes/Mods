@@ -9,6 +9,8 @@ namespace MODS.Utils.TestEngDb
         public string FuelType1 { get; set; }
         public string FuelBlendNo { get; set; }
         public DateTime? Date { get; set; }
+        public string PdfName { get; set; }
+        public byte[] PdfBytes { get; set; }
         public decimal? Ron { get; set; }
         public decimal? Mon { get; set; }
         public decimal? Density { get; set; }

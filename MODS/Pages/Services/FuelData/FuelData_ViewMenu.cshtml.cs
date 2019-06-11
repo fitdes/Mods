@@ -1,12 +1,13 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using FormsTablesLib;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.FormsTablesLib;
 using MODS.Utils.DataViewerUtils;
 using MODS.Utils.FuelDataUtils;
+using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
 using UtilitiesExtensionsLib.Extensions;
@@ -18,6 +19,13 @@ namespace MODS.Pages.Services.FuelData
 	{
 		[BindProperty]
 		public List<decimal> pdfData { get; set; } = new List<decimal>();
+
+		//hosting environment for pdfs
+		private IHostingEnvironment env;
+		public FuelData_ViewMenuModel(IHostingEnvironment _env)
+		{
+			env = _env;
+		}
 
 		public string BuildHtmlTable()
 		{
@@ -44,6 +52,9 @@ namespace MODS.Pages.Services.FuelData
 				fuel.FuelType1 = fuel_certificate.MetaData.FuelType;
 				fuel.FuelBlendNo = fuel_certificate.MetaData.FuelBlend;
 				//fuel.Date = fuel_certificate.MetaData.Date;
+				//pdf
+				fuel.PdfBytes = fuel_certificate.SourceFileBytes;
+				fuel.PdfName = fuel_certificate.MetaData.FileName;
 				//assign values from form to parameters
 				fuel = FuelPDFToParameters.Assign(fuel, pdfData);
 				//save in db
@@ -52,6 +63,8 @@ namespace MODS.Pages.Services.FuelData
 					context.FuelType.Add(fuel);
 					context.SaveChanges();
 				}
+				//delete pdf from storage as it is now stored in the db
+				SavePDF.DeleteByName(fuel_certificate.MetaData.FileName, env);
 				//clear all session variables for this form
 				ClearSession.Form("fuelData");	//TO DO
 				//add values to session storage for "FormSubmit" success message

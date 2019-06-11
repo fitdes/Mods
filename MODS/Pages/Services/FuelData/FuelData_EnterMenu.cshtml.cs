@@ -11,15 +11,8 @@ namespace MODS.Pages.Services.FuelData
 {
 	public class FuelData_EnterMenuModel : PageModel
     {
-        //[BindProperty] //makes accessible on page and model
-        //public FuelPdfData Pdf_Data { get; set; }
         [BindProperty] //makes accessible on page and model
         public IFormFile ThisFile { get; set; }
-        [BindProperty] //makes accessible on page and model
-        public string FileName { get; set; }
-
-		//[BindProperty] //makes accessible on page and model
-		//public PdfDataTags.DataAndSourceDoc Pdf_Data { get; set; }
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;
@@ -31,21 +24,20 @@ namespace MODS.Pages.Services.FuelData
 		//on pressing "New Fuel Record" button
 		public IActionResult OnPostSubmit()
         {
-            if (ModelState.IsValid) //&& Pdf_Data.FileName.ContentType == "application/pdf")
+            if (ModelState.IsValid)
             {
-                //HttpContext.Session.SetObject(GlobalNames.httpSessObj_FuelCert, FuelCertificateImport.ImportPdf(Pdf_Data.Document));
                 PdfDataTags.DataAndSourceDoc dataAndSourceDoc;
                 using (MemoryStream memStream = new MemoryStream())
                 {
                     ThisFile.CopyTo(memStream);
                     byte[] pdfBytes = memStream.ToArray();
-                    dataAndSourceDoc = PdfImport.ImportPdf(memStream, ThisFile.FileName, pdfBytes);
+                    dataAndSourceDoc = PdfImport.ImportPdf(memStream, Path.GetFileName(ThisFile.FileName), pdfBytes);
                 }
 				//save pdf to directory (Ben) --> display on next page
-				SavePDF.SaveFromFile(ThisFile, env);
-				HttpContext.Session.SetString(FuelGlobalNames.pdfName, Path.GetFileName(ThisFile.FileName));
-                
+				_ = SavePDF.SaveFromFile(ThisFile, env); //ignore returned byte array --> same as above
+                //store pdf (name/byte array) and data in session
                 HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
+				//redirect to viewer page
                 return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
             }
             else

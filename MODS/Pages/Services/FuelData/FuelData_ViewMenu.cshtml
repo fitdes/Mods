@@ -25,6 +25,10 @@
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+
+	//pdf name
+	PdfDataTags.DataAndSourceDoc pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+	string pdfName = pdf.MetaData.FileName;
 }
 
 <head>
@@ -59,7 +63,7 @@
 						</div>
 					</div>
 					<div id="right">
-						<iframe src="~/pdf/@HttpContext.Session.GetString(FuelGlobalNames.pdfName)#toolbar=0" 
+						<iframe src="~/pdf/@pdfName#toolbar=0" 
 								style="width: 100%; height: 850px"></iframe>
 					</div>
 				</div>

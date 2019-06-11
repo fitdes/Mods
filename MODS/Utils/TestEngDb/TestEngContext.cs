@@ -4891,6 +4891,15 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("oxygen")
                     .HasColumnType("decimal(4, 2)");
 
+                entity.Property(e => e.PdfBytes)
+                    .IsRequired()
+                    .HasColumnName("pdfBytes");
+
+                entity.Property(e => e.PdfName)
+                    .IsRequired()
+                    .HasColumnName("pdfName")
+                    .IsUnicode(false);
+
                 entity.Property(e => e.Residue)
                     .HasColumnName("residue")
                     .HasColumnType("decimal(4, 1)");
