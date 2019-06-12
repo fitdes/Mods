@@ -1,0 +1,26 @@
+﻿@import 'menuBar.scss';
+
+.userDataPanelDiv {
+	position: absolute;
+	top: 0;
+	right: $menuBarComponentWidth;
+	width: $menuBarComponentWidth;
+	height: $menuBarHeight;
+	font-size: 15px;
+	line-height: 20px;
+	color: white;
+	text-align: right;
+	padding-top: 6px;
+	padding-right: 5px;
+	box-sizing: border-box;
+}
+#userDataPanelLoginLink {
+	color: white;
+	position: relative;
+	text-decoration-line: underline;
+}
+#userDataPanelLoginLink:hover {
+	color: red;
+	text-decoration-line: underline;
+	background-color: transparent;
+}

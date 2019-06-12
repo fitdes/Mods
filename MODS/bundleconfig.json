@@ -1,1 +1,30 @@
-﻿
+﻿[
+    //css
+    {
+        "outputFileName": "wwwroot/css/site.min.css",
+		"inputFiles": [
+			"wwwroot/css/site.css",
+			"wwwroot/css/objects/validationMessages/validationMessages.css",
+			"wwwroot/css/scssGlobals.min.css",
+			//general layout
+			"wwwroot/css/layouts/general/menuBar.min.css",
+			"wwwroot/css/layouts/general/menuBarImages.min.css",
+			"wwwroot/css/layouts/general/menuBarLinks.min.css",
+			"wwwroot/css/layouts/general/menuBarSpans.min.css",
+			"wwwroot/css/layouts/general/bodyContent.min.css",
+			"wwwroot/css/layouts/general/userDataPanel.min.css"
+		]
+    },
+    //js
+    {
+        "outputFileName": "wwwroot/js/site.min.js",
+        "inputFiles": [
+
+        ],
+        "minify": {
+            "enabled": true,
+            "renameLocals": true
+        },
+        "sourceMap": false
+    }
+]
