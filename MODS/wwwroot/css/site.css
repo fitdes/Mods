@@ -23,6 +23,8 @@ body {
 }
 button {
 	font-family: Bahnschrift, Courier, monospace;
+	cursor: pointer;
+	outline: none;
 }
 button:focus {
 	outline: none;

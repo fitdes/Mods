@@ -4,43 +4,55 @@
     "inputFile": "wwwroot/css/forms/charts/charting.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/datepicker.css",
-    "inputFile": "wwwroot/css/layouts/datepicker.scss"
+    "outputFile": "wwwroot/css/objects/datePicker/datePicker.css",
+    "inputFile": "wwwroot/css/objects/datePicker/datePicker.scss"
   },
   {
     "outputFile": "wwwroot/css/_scssGlobals.css",
     "inputFile": "wwwroot/css/_scssGlobals.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/menuBars.css",
-    "inputFile": "wwwroot/css/layouts/general/menuBars.scss"
+    "outputFile": "wwwroot/css/layouts/main/menuBars.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBars.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/menuBar.css",
-    "inputFile": "wwwroot/css/layouts/general/menuBar.scss"
+    "outputFile": "wwwroot/css/layouts/main/menuBar.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBar.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general_layout.css",
-    "inputFile": "wwwroot/css/layouts/general_layout.scss"
+    "outputFile": "wwwroot/css/layouts/main_layout.css",
+    "inputFile": "wwwroot/css/layouts/main_layout.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/menuBarImages.css",
-    "inputFile": "wwwroot/css/layouts/general/menuBarImages.scss"
+    "outputFile": "wwwroot/css/layouts/main/menuBarImages.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBarImages.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/menuBarLinks.css",
-    "inputFile": "wwwroot/css/layouts/general/menuBarLinks.scss"
+    "outputFile": "wwwroot/css/layouts/main/menuBarLinks.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBarLinks.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/menuBarSpans.css",
-    "inputFile": "wwwroot/css/layouts/general/menuBarSpans.scss"
+    "outputFile": "wwwroot/css/layouts/main/menuBarSpans.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBarSpans.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/bodyContent.css",
-    "inputFile": "wwwroot/css/layouts/general/bodyContent.scss"
+    "outputFile": "wwwroot/css/layouts/main/bodyContent.css",
+    "inputFile": "wwwroot/css/layouts/main/bodyContent.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/general/userDataPanel.css",
-    "inputFile": "wwwroot/css/layouts/general/userDataPanel.scss"
+    "outputFile": "wwwroot/css/layouts/main/userDataPanel.css",
+    "inputFile": "wwwroot/css/layouts/main/userDataPanel.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/loginLogout/menuBar.css",
+    "inputFile": "wwwroot/css/layouts/loginLogout/menuBar.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/loginLogout/bodyContent.css",
+    "inputFile": "wwwroot/css/layouts/loginLogout/bodyContent.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.css",
+    "inputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.scss"
   }
 ]
