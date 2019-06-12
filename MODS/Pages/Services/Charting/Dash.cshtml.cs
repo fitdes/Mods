@@ -68,11 +68,16 @@ namespace MODS.Pages.Services.Charting
 
             using (TestEngContext context = new TestEngContext())
             {
-                // chartDatas = ChartLinqQueries.GetLastValues(context, column, locID, _points);
-                chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
+                if (column != null)
+                {
+                    chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
+                }
+                else
+                {
+
+                }
             }
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
-
         }
 
         public class ResponseMessage
@@ -125,10 +130,18 @@ namespace MODS.Pages.Services.Charting
             return chartDatas;
         }
 
-        public class ChartData
+        public class ChartData_
         {
             public DateTime? DateTime { get; set; }
             public string Value { get; set; }
+            public string Label { get; set; }
+            public string Location { get; set; }
+        }
+
+        public class ChartData
+        {
+            public DateTime? DateTime { get; set; }
+            public List<string> Value { get; set; }
             public string Label { get; set; }
             public string Location { get; set; }
         }

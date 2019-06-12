@@ -226,8 +226,6 @@ function downloadData(section) {
         });
     }
 
-
-
     var csvContent = lineArray.join('\n');
     var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     var fileName = "ChartData.csv";
