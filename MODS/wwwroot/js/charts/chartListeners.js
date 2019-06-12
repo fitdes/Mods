@@ -12,9 +12,22 @@
     $("#plot_data_3").on("click", function () {
         _plotData(2);
     });
-    // add series
-    $("#chart_download").on("click", function () {
-        AjaxDownload();
+    $("#chart").on('datazoom', function (evt) {
+        var axis = myChart.getModel().option.xAxis[0];
+        var starttime = axis.data[axis.rangeStart];
+        var endtime = axis.data[axis.rangeEnd];
+        console.log(starttime, endtime);
+    });
+
+    // download series
+    $("#chartDownloadChart").on("click", function () {
+        AjaxDownload(0);
+    });
+    $("#chartDownloadScreen").on("click", function () {
+        AjaxDownload(1);
+    });
+    $("#chartDownloadGlobal").on("click", function () {
+        AjaxDownload(2);
     });
     // change dates
     $("#add_date_2").on("click", function () {
@@ -27,8 +40,6 @@
     window.onresize = function () {
         myChart = echarts.init(document.getElementById('chart'));
         myChart.resize();
-        //myChart = echarts.init(document.getElementById('chart_preview'));
-        //myChart.resize();
     };
 };
 

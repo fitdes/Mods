@@ -214,12 +214,12 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
     })
 }
 
-function AjaxDownload() {
+function AjaxDownload(section) {
     if (typeof window.dataArray === 'undefined' || window.dataArray === null) {
         alert('Plot some data first')
     }
     else {
-        downloadData();
+        downloadData(section);
     }
 }
 

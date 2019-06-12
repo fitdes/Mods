@@ -4,6 +4,24 @@
 /*switches*/
 /*buttons*/
 /*icons*/
+/*global settings - must be included*/
+div#nav {
+  width: 100%;
+  overflow: hidden; }
+
+/*page layout*/
+hr {
+  height: 1px;
+  background-color: lightgrey;
+  border: 0;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-align: left; }
+
+.download {
+  float: left !important; }
+
+/*icons*/
 .imageIcon {
   height: 22px;
   border-width: 2px;
@@ -11,9 +29,7 @@
   padding-right: 5px;
   padding-left: 5px; }
 
-/*#chart {
-    display: none;
-}*/
+/*chart*/
 .chart_container {
   position: relative;
   margin: auto;
@@ -23,21 +39,14 @@
 #chart_placeholder {
   pointer-events: none; }
 
-hr {
-  height: 1px;
-  background-color: lightgrey;
-  border: 0;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  text-align: left; }
-
 /*slider css https://www.w3schools.com/howto/howto_css_switch.asp*/
 /* The switch - the box around the slider */
 .switch {
   position: relative;
   display: inline-block;
   width: 51px;
-  height: 25px; }
+  height: 25px;
+  top: -8px; }
 
 /* Hide default HTML checkbox */
 .switch input {
@@ -95,12 +104,7 @@ input:checked + .slider:before {
   margin: auto;
   width: 100%; }
 
-.button_small {
-  width: 80px; }
-
-.button_large {
-  width: 160px; }
-
+/*buttons*/
 .button_small, .button_large {
   height: 50px;
   font-size: 20px;
@@ -109,6 +113,7 @@ input:checked + .slider:before {
   background-color: #1e2a63;
   transition: background-color 0.1s ease-in;
   border: none;
+  margin-right: 4px;
   border-radius: 4px;
   outline: none;
   cursor: pointer; }
@@ -116,6 +121,13 @@ input:checked + .slider:before {
 .button_small:hover, .button_large:hover {
   background-color: grey; }
 
+.button_small {
+  width: 80px; }
+
+.button_large {
+  width: 160px; }
+
+/*input fields*/
 .dropdown_small, .dropdown_large, .date_input {
   height: 30px;
   font-size: 20px;
@@ -159,6 +171,7 @@ input:checked + .slider:before {
   margin-right: -50%;
   transform: translate(-50%, -100%); }
 
+/*fonts*/
 .red {
   color: red; }
 
@@ -178,10 +191,13 @@ input:checked + .slider:before {
 .inline {
   float: left; }
 
+/*list*/
 ul {
   border: 0px;
   padding-left: 0px;
-  text-align: justify; }
+  text-align: justify;
+  margin-top: 0px;
+  margin-bottom: 0px; }
 
 ul:after {
   content: '';
