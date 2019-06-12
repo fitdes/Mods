@@ -1,7 +1,7 @@
 ﻿[
-    //css
-    {
-        "outputFileName": "wwwroot/css/site.min.css",
+	//css
+	{
+		"outputFileName": "wwwroot/css/site.min.css",
 		"inputFiles": [
 			"wwwroot/css/site.css",
 			"wwwroot/css/objects/validationMessages/validationMessages.css",
@@ -18,17 +18,26 @@
 			"wwwroot/css/layouts/loginLogout/menuBarSpans.min.css",
 			"wwwroot/css/layouts/loginLogout/bodyContent.min.css"
 		]
-    },
-    //js
-    {
-        "outputFileName": "wwwroot/js/site.min.js",
-        "inputFiles": [
+	},
+	{
+		"outputFileName": "wwwroot/css/threeTileMenu.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/threeTileMenu/threeTileMenu.min.css",
+			"wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.min.css",
+			"wwwroot/css/objects/threeTileMenu/threeTileMenuImages.min.css",
+			"wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.min.css"
+		]
+	},
+	//js
+	{
+		"outputFileName": "wwwroot/js/site.min.js",
+		"inputFiles": [
 
-        ],
-        "minify": {
-            "enabled": true,
-            "renameLocals": true
-        },
-        "sourceMap": false
-    }
+		],
+		"minify": {
+			"enabled": true,
+			"renameLocals": true
+		},
+		"sourceMap": false
+	}
 ]

@@ -16,6 +16,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="wwwroot\css\objects\threeTileMenu\threeTileMenuMinimised.min.css" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="BuildBundlerMinifier" Version="2.9.406" />
     <PackageReference Include="Chart.js" Version="2.8.0" />
     <PackageReference Include="Microsoft.AspNetCore.App" />
@@ -39,6 +43,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\css\objects\accordion\" />
+    <Folder Include="wwwroot\css\objects\twoTileMenu\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

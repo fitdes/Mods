@@ -16,30 +16,26 @@
 }
 
 <head>
-    <!-- three-tile menu formatting in css file (shared by multiple pages) -->
-    <link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/threetilemenu.css" />
-    <link rel="stylesheet" href="~/css/layoutobjects/threetilemenu/threetilemenu_2rows.css" />
+	<link rel="stylesheet" href="~/css/threeTileMenu.min.css" />
 </head>
 
 <body>
-    <div class="threetilemenu_container">
-        <div class="threetilemenu_links">
-            <!-- if link text is > 1 line, add style="padding-top: 75px" (2 lines) or style="padding-top: 50px" (3 lines) etc. to inline css for link -->
-            <!-- maximum 5 lines of text on link -->
-            <a class="threetilemenu_link_left01" style="padding-top: 75px" href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine<br>Configuration</a>
-            <a class="threetilemenu_link_centre01" style="padding-top: 75px" href="/Services/EngineComponents/EngineComponents_MainMenu">Engine<br>Components</a>
-            <a class="threetilemenu_link_right01" href="/Services/FuelData/FuelData_MainMenu">Fuel Reports</a>
-            <a class="threetilemenu_link_left02" href="/Services/Charting/Dash">Data Charts</a>
-            <a class="threetilemenu_link_centre02" href="/Services/Placeholder">Placeholder</a>
-            <a class="threetilemenu_link_right02" href="/Services/Placeholder">Placeholder</a>
+    <div class="threeTileMenuDiv twoRow">
+        <div class="threeTileMenuLinks">
+            <a class="threeTileMenuLinkDiv left01 topLeft" style="padding-top: 75px" href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine<br>Configuration</a>
+            <a class="threeTileMenuLinkDiv centre01" style="padding-top: 75px" href="/Services/EngineComponents/EngineComponents_MainMenu">Engine<br>Components</a>
+            <a class="threeTileMenuLinkDiv right01 topRight" href="/Services/FuelData/FuelData_MainMenu">Fuel Reports</a>
+            <a class="threeTileMenuLinkDiv left02 bottomLeft" href="/Services/Charting/Dash">Data Charts</a>
+            <a class="threeTileMenuLinkDiv centre02" href="/Services/Placeholder">Placeholder</a>
+            <a class="threeTileMenuLinkDiv right02 bottomRight" href="/Services/Placeholder">Placeholder</a>
         </div>
-        <div class="threetilemenu_images">
-            <div class="threetilemenu_image_left01" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/enginecover_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
-            <div class="threetilemenu_image_centre01" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/pistonrod_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
-            <div class="threetilemenu_image_right01" id="admin"><img src="~/images/web_sources/fuel_cropped_640x360.jpg" /></div>
-            <div class="threetilemenu_image_left02" id="admin"><img src="~/images/web_sources/pistons_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
-            <div class="threetilemenu_image_centre02" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/meet5_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
-            <div class="threetilemenu_image_right02" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/rdec_cropped_640x360_2.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+        <div class="threeTileMenuImages">
+            <div class="threeTileMenuImageDiv left01 topLeft" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/enginecover_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+            <div class="threeTileMenuImageDiv centre01" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/pistonrod_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+            <div class="threeTileMenuImageDiv right01 topRight" id="admin"><img src="~/images/web_sources/fuel_cropped_640x360.jpg" /></div>
+            <div class="threeTileMenuImageDiv left02 bottomLeft" id="admin"><img src="~/images/web_sources/pistons_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+            <div class="threeTileMenuImageDiv centre02" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/meet5_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+            <div class="threeTileMenuImageDiv right02 bottomRight" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/rdec_cropped_640x360_2.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
         </div>
     </div>
 </body>

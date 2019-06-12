@@ -1,0 +1,25 @@
+﻿@import '../../_scssGlobals.scss';
+
+$threeTileMenuSingleRowHeight: 250px;
+$threeTileMenuPanelWidth: 33.33%;
+
+.bodyContent {
+	padding: 0;
+}
+.threeTileMenuDiv {
+	position: relative;
+	width: 100%;
+	margin: auto;
+	background-color: rgb(60, 60, 60);
+	border-radius: $commonBorderRadius;
+	font-size: 40px;
+}
+.oneRow {
+	height: $threeTileMenuSingleRowHeight;
+}
+.twoRow {
+	height: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
+}
+.threeRow {
+	height: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
+}

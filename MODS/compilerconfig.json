@@ -54,5 +54,21 @@
   {
     "outputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.css",
     "inputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenu.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenu.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuImages.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuImages.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.scss"
   }
 ]
