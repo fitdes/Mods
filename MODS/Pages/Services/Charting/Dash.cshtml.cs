@@ -68,16 +68,22 @@ namespace MODS.Pages.Services.Charting
 
             using (TestEngContext context = new TestEngContext())
             {
-                if (column != null)
-                {
-                    chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
-                }
-                else
-                {
-
-                }
+                chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
             }
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
+        }
+
+        public IActionResult OnPostExportAllData(string column, string locID, string from, string to)
+        {
+            column = column.Replace("_", string.Empty);
+
+            List<ChartDataGlobal> chartDataGlobal = new List<ChartDataGlobal>();
+
+            using (TestEngContext context = new TestEngContext())
+            {
+                chartDataGlobal = ChartLinqQueries.GetDataBetweenGlobal(context, locID, from, to);
+            }
+            return new JsonResult(JsonConvert.SerializeObject(chartDataGlobal, Formatting.None));
         }
 
         public class ResponseMessage
@@ -130,7 +136,7 @@ namespace MODS.Pages.Services.Charting
             return chartDatas;
         }
 
-        public class ChartData_
+        public class ChartData
         {
             public DateTime? DateTime { get; set; }
             public string Value { get; set; }
@@ -138,7 +144,7 @@ namespace MODS.Pages.Services.Charting
             public string Location { get; set; }
         }
 
-        public class ChartData
+        public class ChartDataGlobal
         {
             public DateTime? DateTime { get; set; }
             public List<string> Value { get; set; }

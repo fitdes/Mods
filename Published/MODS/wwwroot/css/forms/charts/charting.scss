@@ -1,0 +1,257 @@
+﻿/*generic*/
+$input-field-font: 20px;
+$input-field-border-width: 2px;
+$input-field-height: 30px;
+$input-field-width: 180px;
+$input-field-margin: 10px;
+$input-field-bottom: 15px;
+/*animations*/
+$transition: 0.1s;
+/*colours*/
+$mahle-blue: rgb(30, 42, 99);
+$mods-grey: rgb(211, 211, 211);
+$font-grey: grey;
+$background-grey: rgba(30, 42, 99, 0.05);
+/*switches*/
+$switch-height: 25px;
+$switch-width: ((2*$switch-height)+1);
+/*buttons*/
+$button-height: 50px;
+$button-width-small: 80px;
+$button-width-large: (2*$button-width-small);
+$button-radius: 4px;
+/*icons*/
+$icon-padding: 5px;
+
+/*global settings - must be included*/
+body {
+
+}
+
+div#nav { //prevents overflow of div
+    width: 100%;
+    overflow: hidden;
+}
+
+/*page layout*/
+hr {
+    height: 1px;
+    background-color: lightgrey;
+    border: 0;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+.download {
+    float: left !important;
+}
+
+/*icons*/
+.imageIcon {
+    height: $input-field-font + $input-field-border-width;
+    border-width: $input-field-border-width;
+    padding-top: $input-field-border-width;
+    padding-right: $icon-padding;
+    padding-left: $icon-padding;
+}
+/*chart*/
+.chart_container {
+    position: relative;
+    margin: auto;
+    height: 60vh;
+    width: 100%;
+}
+#chart_placeholder {
+    pointer-events: none;
+}
+
+
+/*slider css https://www.w3schools.com/howto/howto_css_switch.asp*/
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: $switch-width;
+    height: $switch-height;
+    top: 2-(($input-field-font)/2);
+}
+/* Hide default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: $mahle-blue;
+    -webkit-transition: $transition;
+    transition: $transition;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: $switch-height - 4;
+    width: $switch-height - 4;
+    left: 2px;
+    bottom: 2px;
+    background-color: white;
+    -webkit-transition: $transition;
+    transition: $transition;
+}
+
+input:checked + .slider {
+    background-color: $mahle-blue;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 0px $mahle-blue;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX($switch-height+1);
+    -ms-transform: translateX($switch-height+1);
+    transform: translateX($switch-height+1);
+}
+/* Rounded sliders */
+.slider.round {
+    border-radius: $switch-height;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+/*slider css*/
+
+#content {
+    margin-left: 10px;
+    width: 100%;
+    //box-sizing: border-box;
+}
+
+.split {
+    margin: auto;
+    width: 100%;
+    //display: inline-block;
+}
+
+
+
+/*buttons*/
+.button_small, .button_large {
+    height: $button-height;
+    font-size: $input-field-font;
+    text-align: center;
+    color: white;
+    background-color: $mahle-blue;
+    transition: background-color $transition ease-in;
+    border: none;
+    margin-right: $button-radius;
+    border-radius: $button-radius;
+    outline: none;
+    cursor: pointer;
+}
+.button_small:hover, .button_large:hover {
+    background-color: grey;
+}
+.button_small {
+    width: $button-width-small;
+}
+.button_large {
+    width: $button-width-large;
+}
+/*input fields*/
+.dropdown_small, .dropdown_large, .date_input {
+    height: $input-field-height;
+    font-size: $input-field-font;
+    box-sizing: border-box;
+    background-color: $background-grey;
+    border-width: $input-field-border-width;
+    border-color: transparent;
+    transition: border $transition ease-in;
+    outline: none;
+    margin-bottom: $input-field-bottom;
+}
+.dropdown_small:focus, .dropdown_large:focus {
+    background-color: white;
+    border-width: $input-field-border-width;
+    border-style: solid;
+    border-color: $mahle-blue;
+    transition: border $transition ease-in
+}
+.input, .date_input {
+    width: $input-field-width;
+    height: $input-field-height;
+    font-size: $input-field-font;
+    /*box-sizing: border-box;*/
+}
+.date_input {
+    width: (0.6*$input-field-width);
+}
+.input:focus {
+    background-color: white;
+    border-width: $input-field-margin;
+    border-style: solid;
+    border-color: $mahle-blue;
+    transition: border $transition ease-in
+}
+#placeholder_text {
+    font-size: $input-field-font;
+    position: absolute;
+    display: flex;
+    left: 50%;
+    top: 50%;
+    margin-right: -50%;
+    transform: translate(-50%, -100%);
+}
+
+/*fonts*/
+.red{
+    color: red;
+}
+.bold{
+    font-weight: bold;
+}
+.label {
+    color: grey;
+}
+.heading {
+    color: red;
+    font-size: $input-field-font;
+}
+.global_text {
+    color: $font-grey !important;
+}
+
+.inline{
+    float: left;
+}
+/*list*/
+ul {
+    border: 0px;
+    padding-left: 0px;
+    text-align: justify;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}    
+ul:after{
+    content: '';
+    display: inline-block;
+    width: 100%;
+}
+ul:before {
+    content: '';
+    display: block;
+}
+li {
+    display: inline-block;
+    margin-right: -.25em;
+    position: relative;
+}

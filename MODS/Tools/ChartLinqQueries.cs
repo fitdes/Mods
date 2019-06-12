@@ -28,9 +28,9 @@ namespace MODS.Tools
             return chartDatas;
         }
 
-        public static List<List<ChartData>> GetDataBetweenGlobal(TestEngContext context, string locID, string from, string to)
+        public static List<ChartDataGlobal> GetDataBetweenGlobal(TestEngContext context, string locID, string from, string to)
         {
-            List<List<ChartData>> chartDataGlobal = new List<List<ChartData>>();
+            List<ChartDataGlobal> chartDataGlobal = new List<ChartDataGlobal>();
             DateTime _from = Convert.ToDateTime(from);
             DateTime _to = Convert.ToDateTime(to).AddDays(1);
             int _locId = Convert.ToInt16(locID);
@@ -53,7 +53,7 @@ namespace MODS.Tools
             //    .Select(d => new ChartData
             //    {
             //        DateTime = d.Time,
-            //        Value = Convert.ToString(d.GetType().GetProperty(column).GetValue(d, null)),
+            //        Value = new List<string> { Convert.ToString(d.GetType().GetProperty(column).GetValue(d, null)) },
             //        Label = Convert.ToString(d.LogNo),
             //        Location = Convert.ToString(d.LocationTypeId)
             //    })

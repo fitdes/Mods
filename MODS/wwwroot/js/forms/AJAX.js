@@ -209,7 +209,7 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
             plotChart(retData, column_dd, plot_type, seriesNo);
         },
         error: function () {
-            alert("AJAX Request Failed, Contact Support");
+            alert("AJAX request failed. Contact support");
         }
     })
 }
@@ -219,7 +219,29 @@ function AjaxDownload(section) {
         alert('Plot some data first')
     }
     else {
-        downloadData(section);
+        if (section < 3) {
+            downloadData(section);
+        }
+        else {
+            //ajax call vars
+            var pathname = window.location.pathname;
+            var handler = "?handler=ExportAllData";
+            var actionpath = pathname + handler;
+            $.ajax({
+                headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+                type: 'POST',
+                url: actionpath,
+                ContentType: "application/Json;Charset=utf-8",
+                dataType: 'json',
+                success: function (retData) {
+
+                    plotChart(retData, column_dd, plot_type, seriesNo);
+                },
+                error: function () {
+                    alert("AJAX request failed. Contact support");
+                }
+            })
+        }
     }
 }
 

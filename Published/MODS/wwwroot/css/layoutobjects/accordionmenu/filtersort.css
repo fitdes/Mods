@@ -1,0 +1,57 @@
+﻿.sort_variable_container, .sort_order_container, .sort_current_container, .filter_variable_container, #filter_value_container,
+#updatefilter_value_container, #editfilter_value_container {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 20%;
+	margin-bottom: 10px;
+}
+.filter_current_container {
+	display: inline-block;
+	box-sizing: border-box;
+	width: 40%;
+	margin-bottom: 10px;
+}
+.sort_titles, .filter_titles {
+	color: red;
+}
+.sort_enterbutton, .sort_resetbutton, .filter_enterbutton, .filter_resetbutton {
+	position: relative;
+	width: 10%;
+	height: 50px;
+	font-size: 20px;
+	text-align: center;
+	color: white;
+	background-color: rgb(30, 42, 99);
+	transition: background-color 0.1s ease-in;
+	border: none;
+	border-radius: 4px;
+	outline: none;
+	cursor: pointer;
+}
+.sort_enterbutton:hover, .sort_resetbutton:hover, .filter_enterbutton:hover, .filter_resetbutton:hover {
+	background-color: grey;
+	transition: background-color 0.1s ease-in;
+}
+#viewmenu_filter_value_text, #filter_value_select, #entermenu_updatefilter_value_text, #updatefilter_value_select,
+#entermenu_editfilter_value_text, #editfilter_value_select {
+	width: 80%;
+	height: 25px;
+	font-size: 20px;
+	box-sizing: border-box;
+	background-color: rgba(30, 42, 99, 0.1);
+	border-width: 2px;
+	border-style: solid;
+	border-color: transparent;
+	transition: border 0.1s ease-in;
+	outline: none;
+	padding-bottom: 0px;
+	margin-bottom: 0px;
+}
+#viewmenu_filter_value_text:focus, #filter_value_select:focus, #entermenu_updatefilter_value_text:focus,
+#updatefilter_value_select:focus, #entermenu_editfilter_value_text:focus, #editfilter_value_select:focus {
+	background-color: white;
+	border-width: 2px;
+	border-style: solid;
+	border-color: rgb(30, 42, 99);
+	transition: border 0.1s ease-in
+}

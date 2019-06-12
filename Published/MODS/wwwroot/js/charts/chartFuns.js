@@ -1,0 +1,247 @@
+﻿function onLoad() {
+    // datePickers
+    for (var i = 1; i < 4; i++) {
+        var from = "#from_" + i;
+        var to = "#to_" + i;
+        dateBetweenPicker("#from_" + i, "#to_" + i);
+    }
+    // font colour
+
+    chartListeners();
+};
+
+function plotData(seriesNo, cellNo) {
+    // +1 for model variables
+    var _tempSeries = parseInt(seriesNo, 10) + 1;
+    var channel = "#channel_dropDown_" + _tempSeries;
+    var location = cellNo;
+    var style = "chart_type_" + _tempSeries;
+    // Check whether default dates are being used
+    if (document.getElementById('chart_period_' + _tempSeries).style.display === "none") {
+        _tempSeries = 1;
+    }
+    // plot data
+    var start = "#from_" + _tempSeries;
+    var end = "#to_" + _tempSeries;
+
+    if ($(start).val().length > 1 && $(end).val().length > 1) {
+        if (valiDates($(start).val()) === true) {
+            if (valiDates($(end).val()) === true) {
+                ajaxPlotLiveData(start, end, channel, location, style, seriesNo)
+            }
+            else {
+                alert("Please enter valid end date")
+            }
+        }
+        else {
+            alert("Please enter valid start date")
+        }
+    }
+    else {
+        alert("Please fill in date range");
+    }
+};
+
+// called from AJAX
+function plotChart(dataFeed, colName, plotType, seriesNo) {
+
+    // based on prepared DOM, initialize echarts instance
+    var myChart = echarts.init(document.getElementById('chart'));
+   // document.getElementById('placeholder_text').style.display = "none";
+    ////document.getElementById('chart').style.display = "normal";
+    //var chartHtml = '<div id="chart" style="width:inherit; height:inherit; display:none"></div>';
+    //document.getElementById('chartContainer').innerHTML = chartHtml;
+    if (seriesNo === 0) {
+        document.getElementById('middle').style.visibility = "visible";
+    }
+    else {
+        document.getElementById('right').style.visibility = "visible";
+    }
+    // Initialise arrays
+    if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
+        //document.getElementById('chart').style.display = "inline";
+        //document.getElementById('chart_placeholder').style.display = "none";
+        document.getElementById('placeholder_text').style.display = "none";
+        
+        window.datetimeArray = [[]];
+        window.dataArray = [[]];
+        window.labelArray = [[]];
+        window.seriesData = [[]];
+        window.seriesList = [[]];
+        window.yAxisList = [[]];
+        window.seriesName = [];
+        window.plotStyle = [];
+        window.borderWidth = [];
+        window.isFilled = [];
+        window.pointRadius = [];
+    }
+    else {
+        window.datetimeArray[seriesNo] = [];
+        window.dataArray[seriesNo] = [];
+        window.labelArray[seriesNo] = [];
+        window.seriesData[seriesNo] = [];
+        window.seriesList[seriesNo] = [];
+        window.yAxisList[seriesNo] = [];
+    };
+    // Process data
+    var myArr = jQuery.parseJSON(dataFeed);
+    for (var i = 0; i < myArr.length; i++) {
+        datetimeArray[seriesNo].push(moment(myArr[i].DateTime).format('DD/MM/YYYY HH:mm'));
+        dataArray[seriesNo].push(myArr[i].Value);
+        labelArray[seriesNo].push(myArr[i].Label);
+        // generate x-y data
+        seriesData[seriesNo].push([myArr[i].DateTime, myArr[i].Value])
+    } // push and pop http://book.mixu.net/node/ch5.html
+    // Series name
+    window.seriesName[seriesNo] = colName;
+    // Series type
+    if (plotType == "line") {
+        plotStyle[seriesNo] = 'line'
+    }
+    else {
+        plotStyle[seriesNo] = 'bar'
+    };
+    // Add series
+    window.seriesList[seriesNo] = {
+        name: seriesName[seriesNo],
+        type: plotStyle[seriesNo],
+        animation: false,
+        symbol: 'none',
+        yAxisIndex: seriesNo,
+        data: seriesData[seriesNo]
+    };
+    // Axis config
+    if (seriesNo === 1) {
+        axisPosition = 'right'
+    }
+    else {
+        axisPosition = 'left'
+    };
+    if (seriesNo === 2) {
+        axisOffset = 60
+    }
+    else {
+        axisOffset = 0
+    };
+    // Add yAxis
+    window.yAxisList[seriesNo] = {
+        type: 'value',
+        name: seriesName[seriesNo],
+        position: axisPosition,
+        offset: axisOffset,
+        nameRotate: 10,
+
+        splitLine: {
+            lineStyle: { opacity: '0' }
+        }
+    };
+    // specify chart configuration item and data
+    var option = {
+        title: {
+            text: 'Live Data Chart',
+            x: 'center',
+            align: 'right'
+        },
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'cross',
+                animation: false,
+                label: {
+                    backgroundColor: '#505765'
+                }
+            }
+        },
+        legend: {
+            x: 'right'
+        },
+        grid: {
+            bottom: 60
+        },
+        dataZoom: {
+            show: true,
+            realtime: true,
+            showDetail: false,
+            start: 0,
+            handleIcon: 'M10.7,11.9H9.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z',
+            end: 100
+        },
+        xAxis: {
+            type: 'time',
+            boundaryGap: false,
+            axisLine: {
+                axisLine: { onZero: false }
+            },
+            axisLabel: {
+                formatter: (function (value) {
+                    return moment(value).format('DD/MM/YY HH:mm');
+                })
+            }
+        },
+        yAxis: window.yAxisList,
+        series: window.seriesList
+    };
+    // use configuration item and data specified to show chart
+    myChart.setOption(option);
+};
+
+function downloadData(section) {
+    var lineArray = [];
+
+    if (section === 0) {
+        // export all
+
+    }
+    else if (section === 1) {
+        // export visible
+        var myChart = echarts.init(document.getElementById('chart'));
+        var axis = myChart.getModel().option.xAxis[0];
+        if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
+            // take start and end points as plotted
+            section = 0;
+        }
+        else {
+            //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
+            var startTime = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
+            var endTime = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
+            console.log(startTime, endTime);
+            
+            var x = 1;
+        }
+    }
+
+    for (var i = 0; i < window.dataArray.length; i++) {
+        lineArray.push("DateTime (DD/MM/YYYY HH:mm)," + window.seriesName[i]);
+        window.dataArray[i].forEach(function (infoArray, index) {
+            if (section === 0) {
+                var line = datetimeArray[i][index] + ',' + infoArray;
+                lineArray.push(line);
+            }
+            else if (section === 1) {
+                if (datetimeArray[i][index] > startTime && datetimeArray[i][index] <= endTime) {
+                    var line = datetimeArray[i][index] + ',' + infoArray;
+                    lineArray.push(line);
+                }                
+            }
+        });
+    }
+
+    var csvContent = lineArray.join('\n');
+    var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    var fileName = "ChartData.csv";
+    if (navigator.msSaveBlob) { // IE 10+
+        navigator.msSaveBlob(blob, fileName)
+    } else {
+        var link = document.createElement("a");
+        if (link.download !== undefined) { // feature detection
+            // Browsers that support HTML5 download attribute
+            var url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", fileName);
+            link.style = "visibility:hidden";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    }
+};
