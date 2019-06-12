@@ -189,34 +189,45 @@ function downloadData(section) {
     var lineArray = [];
 
     if (section === 0) {
+        // export all
 
     }
     else if (section === 1) {
-
+        // export visible
         var myChart = echarts.init(document.getElementById('chart'));
         var axis = myChart.getModel().option.xAxis[0];
         if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
             // take start and end points as plotted
+            section = 0;
         }
         else {
             //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
-            var starttime = axis.rangeStart;
-            var endtime = axis.rangeEnd;
-            console.log(starttime, endtime);
-            var _time = moment(endtime).format('DD/MM/YYYY HH:mm');
+            var startTime = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
+            var endTime = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
+            console.log(startTime, endTime);
+            
+            var x = 1;
         }
     }
 
     for (var i = 0; i < window.dataArray.length; i++) {
         lineArray.push("DateTime (DD/MM/YYYY HH:mm)," + window.seriesName[i]);
-
         window.dataArray[i].forEach(function (infoArray, index) {
-
-            var line = datetimeArray[i][index] + ',' + infoArray;
-            lineArray.push(line);
+            if (section === 0) {
+                var line = datetimeArray[i][index] + ',' + infoArray;
+                lineArray.push(line);
+            }
+            else if (section === 1) {
+                if (datetimeArray[i][index] > startTime && datetimeArray[i][index] <= endTime) {
+                    var line = datetimeArray[i][index] + ',' + infoArray;
+                    lineArray.push(line);
+                }                
+            }
         });
-
     }
+
+
+
     var csvContent = lineArray.join('\n');
     var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     var fileName = "ChartData.csv";
