@@ -58,7 +58,7 @@
 	});
 		//edit
 	$("#fS_editReset").on("click", function () {
-		filterInput_hideall('fS_edit');
+		filterInputHideAll('fS_edit');
 	});
 	$("#fS_editEngNumb").on("click", function () {
 		filterInputDropDown(1, "Edit");

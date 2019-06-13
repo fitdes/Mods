@@ -51,10 +51,10 @@
 			"wwwroot/css/objects/accordion/accordionPanelDivs.min.css",
 			"wwwroot/css/objects/accordion/accordionPanels.min.css",
 			"wwwroot/css/objects/accordion/accordionTextDivs.min.css",
-			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionButtons.min.css",
-			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionDivs.min.css",
-			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionSelects.min.css",
-			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionTextDivs.min.css"
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionButtons.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionDivs.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionSelects.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionTextDivs.min.css"
 		]
 	},
 	//form buttons

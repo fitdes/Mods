@@ -367,32 +367,32 @@ function tableFilterSort(method, table) {
 			switch (table) {
 				case "update":
 					$("#updatetable").html(dataArr[0]);
-					$("#filterRowUpdateString").html(dataArr[1]);
+					$("#fS_updateCurrentDiv").html(dataArr[1]);
 					if (method == "resetFilterRow") {
 						$("input[name='Update_Filter.Type']").val(["default"]);
-						filterInputHideAll('updatefilter_value_container');
+						filterInputHideAll('fS_update');
 					}
 					break;
 				case "edit":
 					$("#edittable").html(dataArr[0]);
-					$("#filterRowEditString").html(dataArr[1]);
+					$("#fS_editCurrentDiv").html(dataArr[1]);
 					if (method == "resetFilterRow") {
 						$("input[name='Edit_Filter.Type']").val(["default"]);
-						filterInputHideAll('editfilter_value_container');
+						filterInputHideAll('fS_edit');
 					}
 					break;
 					break;
 				default:
 					$("#viewmenu_table").html(dataArr[0]);
 					if (method == "filterRow" || method == "resetFilterRow") {
-						$("#filterRowString").html(dataArr[1]);
+						$("#fS_filterCurrentDiv").html(dataArr[1]);
 						if (method == "resetFilterRow") {
 							$("input[name='Filter_Inputs.Type']").val(["default"]);
-							filterInputHideAll('filter_value_container');
+							filterInputHideAll('fS_filter');
 						}
 					}
 					else if (method == "sort" || method == "resetSort") {
-						$("#sortString").html(dataArr[1]);
+						$("#fS_sortCurrentDiv").html(dataArr[1]);
 						if (method == "resetSort") {
 							$("input[name='Sort_Inputs.Type']").val(["default"]);
 						}

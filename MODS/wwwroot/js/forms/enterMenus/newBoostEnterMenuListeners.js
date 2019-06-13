@@ -36,7 +36,7 @@
 	//##### filter radio buttons #####
 	//update
 	$("#fS_updateReset").on("click", function () {
-		filterInput_hideall('entermenu_updatefilter_value_container');
+		filterInputHideAll('fS_update');
 	});
 	$("#fS_updateBoostingType").on("click", function () {
 		filterInputDropDown(1, "Update");
@@ -52,7 +52,7 @@
 	});
 	//edit
 	$("#fS_editReset").on("click", function () {
-		filterInput_hideall('entermenu_editfilter_value_container');
+		filterInputHideAll('fS_edit');
 	});
 	$("#fS_editBoostingType").on("click", function () {
 		filterInputDropDown(1, "Edit");

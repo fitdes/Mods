@@ -23,7 +23,7 @@
 	//##### filter radio buttons #####
 	//edit
 	$("#fS_editReset").on("click", function () {
-		filterInput_hideall('entermenu_editfilter_value_container');
+		filterInputHideAll('fS_edit');
 	});
 	$("#fS_editManufacturer").on("click", function () {
 		filterInputDropDown(1, "Edit");
