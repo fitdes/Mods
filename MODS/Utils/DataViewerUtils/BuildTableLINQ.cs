@@ -21,7 +21,7 @@ namespace MODS.Utils.DataViewerUtils
 			string columnFilterString = null;
 			(columnFilterString, headers) = SortFilterStrings.BuildFilterColumnString(headers, columns, values);
 			//sort rows
-			string sortString = SortFilterStrings.BuildSortString(area, type, method, col, value, defaultSortCol, defaultSortValue);
+			string fS_sortCurrentDiv = SortFilterStrings.BuildSortString(area, type, method, col, value, defaultSortCol, defaultSortValue);
 			//display string
 			string displayString = SortFilterStrings.BuildDisplayString(area, type, method, col, value);
 			//dynamically create linq query
@@ -29,7 +29,7 @@ namespace MODS.Utils.DataViewerUtils
 			{
 				var rowsDynamic = context.Set<T>()
 					.Where(rowFilterString)
-					.OrderBy(sortString)
+					.OrderBy(fS_sortCurrentDiv)
 					.Select(columnFilterString)
 					.ToDynamicList();
 				//convert to list of strings

@@ -5,6 +5,9 @@
 /* border radius */
 /* bottom margin */
 /* shadow */
+.accordionDiv {
+  margin-bottom: 10px; }
+
 .accordionButton {
   position: relative;
   width: 100%;
@@ -20,11 +23,11 @@
   line-height: 50px;
   border: none; }
 
-.accordionButton:hover, .active {
+.accordionButton:hover, .aB_active {
   background-color: grey;
   transition: background-color 0.1s ease-in; }
 
-.active {
+.aB_active {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0; }
 
@@ -36,5 +39,5 @@
   border: 0;
   float: right; }
 
-.active:after {
+.aB_active:after {
   content: "−"; }

@@ -329,15 +329,15 @@ function tableFilterSort(method, table) {
         switch (table) {
             case "update":
                 col = $("input[name='Update_Filter.Type']:checked").val();
-                value = $("#updatefilter_value_select").val();
+                value = $("#fS_updateSelect").val();
                 break;
             case "edit":
                 col = $("input[name='Edit_Filter.Type']:checked").val();
-                value = $("#editfilter_value_select").val();
+                value = $("#fS_editSelect").val();
                 break;
             default:
                 col = $("input[name='Filter_Inputs.Type']:checked").val();
-                value = $("#filter_value_select").val();
+                value = $("#fS_filterSelect").val();
                 break;
         }
     }
@@ -347,45 +347,65 @@ function tableFilterSort(method, table) {
     }
     else if (method == "filterColumn") {
 
-    }
-    var pathname = window.location.pathname;
-    var handler = "?handler=BuildTable";
-    var actionpath = pathname + handler;
-    $.ajax({
-        dataType: 'json',
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        data: {
-            method: method,
-            col: col,
-            value: value
-        },
-        success: function (data) {
-            //programatic
-            var dataArr = $.parseJSON(data);
-            //var dataArr = jQuery.ParseJSON(data);
-            $("#viewmenu_table").html(dataArr[0]);
-            if (method == "filterRow" || method == "resetFilterRow") {
-                $("#filterRowString").html(dataArr[1]);
-                if (method == "resetFilterRow") {
-                    $("input[name='Filter_Inputs.Type']").val(["default"]);
-                    filterInputHideAll('viewmenu_filter_value_container');
-                }
-            }
-            else if (method == "sort" || method == "resetSort") {
-                $("#sortString").html(dataArr[1]);
-                if (method == "resetSort") {
-                    $("input[name='Sort_Inputs.Type']").val(["default"]);
-                }
-            }
-            else if (method == "filterColumn" || method == "resetFilterColumn") {
-                $("#filterColumnString").html(dataArr[1]);
-                //checked
-            }
-        },
-        error: function () {
-            alert("AJAX Request Failed");
-        }
-    });
+	}
+	var pathname = window.location.pathname;
+	var handler = "?handler=BuildTable";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			method: method,
+			col: col,
+			value: value,
+			table: table
+		},
+		success: function (data) {
+			var dataArr = $.parseJSON(data);
+			switch (table) {
+				case "update":
+					$("#updatetable").html(dataArr[0]);
+					$("#filterRowUpdateString").html(dataArr[1]);
+					if (method == "resetFilterRow") {
+						$("input[name='Update_Filter.Type']").val(["default"]);
+						filterInputHideAll('updatefilter_value_container');
+					}
+					break;
+				case "edit":
+					$("#edittable").html(dataArr[0]);
+					$("#filterRowEditString").html(dataArr[1]);
+					if (method == "resetFilterRow") {
+						$("input[name='Edit_Filter.Type']").val(["default"]);
+						filterInputHideAll('editfilter_value_container');
+					}
+					break;
+					break;
+				default:
+					$("#viewmenu_table").html(dataArr[0]);
+					if (method == "filterRow" || method == "resetFilterRow") {
+						$("#filterRowString").html(dataArr[1]);
+						if (method == "resetFilterRow") {
+							$("input[name='Filter_Inputs.Type']").val(["default"]);
+							filterInputHideAll('filter_value_container');
+						}
+					}
+					else if (method == "sort" || method == "resetSort") {
+						$("#sortString").html(dataArr[1]);
+						if (method == "resetSort") {
+							$("input[name='Sort_Inputs.Type']").val(["default"]);
+						}
+					}
+					else if (method == "filterColumn" || method == "resetFilterColumn") {
+						$("#filterColumnString").html(dataArr[1]);
+						//checked
+					}
+					break;
+			}
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
 }

@@ -16,60 +16,60 @@
 	}
 	//##### submit/reset buttons #####
 	//update
-	$("#updateSubmit").on("click", function () {
+	$("#fS_updateSubmit").on("click", function () {
 		tableFilterSort('filterRow', 'update');
 		accordionMenu(0);
 	});
-	$("#updateReset").on("click", function () {
+	$("#fS_updateReset").on("click", function () {
 		tableFilterSort('resetFilterRow', 'update');
 		accordionMenu(0);
 	});
 	//edit
-	$("#editSubmit").on("click", function () {
+	$("#fS_editSubmit").on("click", function () {
 		tableFilterSort('filterRow', 'edit');
 		accordionMenu(1);
 	});
-	$("#editReset").on("click", function () {
+	$("#fS_editReset").on("click", function () {
 		tableFilterSort('resetFilterRow', 'edit');
 		accordionMenu(1);
 	});
 	//##### filter radio buttons #####
 	//update
-	$("#update_reset").on("click", function () {
+	$("#fS_updateReset").on("click", function () {
 		filterInput_hideall('entermenu_updatefilter_value_container');
 	});
-	$("#update_boostingType").on("click", function () {
+	$("#fS_updateBoostingType").on("click", function () {
 		filterInputDropDown(1, "Update");
 	});
-	$("#update_manufacturer").on("click", function () {
+	$("#fS_updateManufacturer").on("click", function () {
 		filterInputDropDown(2, "Update");
 	});
-	$("#update_customerPn").on("click", function () {
+	$("#fS_updateCustomerPn").on("click", function () {
 		filterInputDropDown(3, "Update");
 	});
-	$("#update_manufacturerPn").on("click", function () {
+	$("#fS_updateManufacturerPn").on("click", function () {
 		filterInputDropDown(4, "Update");
 	});
 	//edit
-	$("#edit_reset").on("click", function () {
+	$("#fS_editReset").on("click", function () {
 		filterInput_hideall('entermenu_editfilter_value_container');
 	});
-	$("#edit_boostingType").on("click", function () {
+	$("#fS_editBoostingType").on("click", function () {
 		filterInputDropDown(1, "Edit");
 	});
-	$("#edit_manufacturer").on("click", function () {
+	$("#fS_editManufacturer").on("click", function () {
 		filterInputDropDown(2, "Edit");
 	});
-	$("#edit_customerPn").on("click", function () {
+	$("#fS_editCustomerPn").on("click", function () {
 		filterInputDropDown(3, "Edit");
 	});
-	$("#edit_manufacturerPn").on("click", function () {
+	$("#fS_editManufacturerPn").on("click", function () {
 		filterInputDropDown(4, "Edit");
 	});
-	$("#edit_serialNo").on("click", function () {
+	$("#fS_editSerialNo").on("click", function () {
 		filterInputDropDown(5, "Edit");
 	});
-	$("#edit_date").on("click", function () {
+	$("#fS_editDate").on("click", function () {
 		filterInputDropDown(6, "Edit");
 	});
 }

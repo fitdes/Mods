@@ -104,17 +104,17 @@ namespace MODS.Utils.TestEngDb
                     .HasDefaultValueSql("((0))");
 
                 entity.Property(e => e.AfsMairpercyl)
-                    .HasColumnName("afs_mairpercyl")
+                    .HasColumnName("afS_mairpercyl")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
                 entity.Property(e => e.AfsMfmeasb1)
-                    .HasColumnName("afs_mfmeasb1")
+                    .HasColumnName("afS_mfmeasb1")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
                 entity.Property(e => e.AfsMfmeasb2)
-                    .HasColumnName("afs_mfmeasb2")
+                    .HasColumnName("afS_mfmeasb2")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 

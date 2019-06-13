@@ -27,8 +27,7 @@
 	<script src="~/js/forms/AJAX.js"></script>
 
 	<!-- stylesheets for accordion menus -->
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/filtersort.css" />
+	<link rel="stylesheet" href="~/css/accordion.min.css" />
 	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
 </head>
 
@@ -48,29 +47,27 @@
 		<div id="entermenu_edit" style="display: none">
 			<div class="entermenu_text">Choose Oil Type to Edit:</div>
 			<form method="post">
-				<div class="accordion_single">
+				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-							<div class="filter_variable_container">
-								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" id="edit_reset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="edit_manufacturer" name="Edit_Filter.Type" type="radio" value="OilManufacturer" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="edit_range" name="Edit_Filter.Type" type="radio" value="OilRange" />Range</label><br />
-								<label><input class="filter_radio" id="edit_grade" name="Edit_Filter.Type" type="radio" value="OilGrade" />Grade</label><br />
-							</div>
-							<div id="editfilter_value_container" style="display: none">
-								<div class="filter_titles">Value:</div>
-								<select id="editfilter_value_select" style="display: none" name="Edit_Filter.Value"></select>
-							</div>
-							<div class="filter_current_container">
-								<div class="filter_titles">Current Filters:</div>
-								<div id="filterRowEditString">Default</div>
-							</div>
-							<div class="filter_button_container">
-								<button class="filter_enterbutton" id="editSubmit" type="button">Filter</button>
-								<button class="filter_resetbutton" id="editReset" type="button">Reset</button>
-							</div>
+					<div class="accordionPanelDiv">
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Filter By:</div>
+							<label><input class="filterSortRadio" id="fS_editReset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+							<label><input class="filterSortRadio" id="fS_editManufacturer" name="Edit_Filter.Type" type="radio" value="OilManufacturer" />Manufacturer</label><br />
+							<label><input class="filterSortRadio" id="fS_editRange" name="Edit_Filter.Type" type="radio" value="OilRange" />Range</label><br />
+							<label><input class="filterSortRadio" id="fS_editGrade" name="Edit_Filter.Type" type="radio" value="OilGrade" />Grade</label><br />
+						</div>
+						<div class="filterSortDiv fS_filterValues" id="fS_edit" style="display: none">
+							<div class="filterSortTextDiv">Value:</div>
+							<select class="filterSortSelect" id="fS_editSelect" style="display: none" name="Edit_Filter.Value"></select>
+						</div>
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Current Filters:</div>
+							<div id="fS_editCurrentDiv">Default</div>
+						</div>
+						<div class="filterSortDiv fS_buttons">
+							<button class="filterSortButton" id="fS_editSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_editReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>

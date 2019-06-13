@@ -102,5 +102,25 @@
   {
     "outputFile": "wwwroot/css/objects/accordion/accordionText.css",
     "inputFile": "wwwroot/css/objects/accordion/accordionText.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordion.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordion.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionsTextDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionsTextDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionSelects.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionSelects.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.scss"
   }
 ]

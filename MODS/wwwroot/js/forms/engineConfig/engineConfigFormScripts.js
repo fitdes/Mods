@@ -356,12 +356,12 @@ function capacityCalculated() {
 //function to enable all inputs on form submit so that validation can be applied to them
 function enableInputs() {
 	//open accordion menus if not already open --> make sure 
-	var accordion_panels = document.querySelectorAll(".accordion_panel:not(.accordion_panel_active)")
-	var accordion_buttons = document.querySelectorAll(".accordionButton:not(.active)")
+	var accordion_panels = document.querySelectorAll(".accordionPanelDiv:not(.aP_active)")
+	var accordion_buttons = document.querySelectorAll(".accordionButton:not(.aB_active)")
 	for (var i = 0; i < accordion_panels.length; i++) {
-		accordion_panels[i].classList.toggle("accordion_panel_active");
+		accordion_panels[i].classList.toggle("aP_active");
 		accordion_panels[i].style.maxHeight = accordion_panels[i].scrollHeight + 20 + "px";
-		accordion_buttons[i].classList.toggle("active");
+		accordion_buttons[i].classList.toggle("aB_active");
 	}
 	//oil and coolant
 	$("#engineConfig_oil_range").prop("disabled", false);

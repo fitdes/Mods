@@ -6,25 +6,25 @@
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}
 	//##### submit/reset buttons #####
-	$("#sortSubmit").on("click", function () {
+	$("#fS_sortSubmit").on("click", function () {
 		tableFilterSort('sort', null);
 		accordionMenu(0);
 	});
-	$("#sortReset").on("click", function () {
+	$("#fS_sortReset").on("click", function () {
 		tableFilterSort('resetSort', null);
 		accordionMenu(0);
 	});
-	$("#filterRowSubmit").on("click", function () {
+	$("#fS_filterRowSubmit").on("click", function () {
 		tableFilterSort('filterRow', null);
 		accordionMenu(1);
 	});
-	$("#filterRowReset").on("click", function () {
+	$("#fS_filterRowReset").on("click", function () {
 		tableFilterSort('resetFilterRow', null);
 		accordionMenu(1);
 	});
 	//##### filter radio buttons #####
 	$("#eng_default").on("click", function () {
-		filterInputHideAll('viewmenu_filter_value_container');
+		filterInputHideAll('fS_filter');
 	});
 	$("#eng_engNumb").on("click", function () {
 		filterInputDropDown(0);

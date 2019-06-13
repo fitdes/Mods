@@ -1,4 +1,4 @@
-﻿@import '../../_scssGlobals.scss';
+﻿@import 'accordion.scss';
 
 .accordionButton {
 	position: relative;
@@ -15,11 +15,11 @@
 	line-height: 50px;
 	border: none;
 }
-.accordionButton:hover, .active {
+.accordionButton:hover, .aB_active {
 	background-color: grey;
 	transition: $backgroundFade;
 }
-.active {
+.aB_active {
 	border-bottom-left-radius: 0;
 	border-bottom-right-radius: 0;
 }
@@ -31,6 +31,6 @@
 	border: 0;
 	float: right;
 }
-.active:after {
+.aB_active:after {
 	content: $minus;
 }

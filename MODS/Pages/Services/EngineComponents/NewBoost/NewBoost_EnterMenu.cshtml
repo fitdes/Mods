@@ -28,9 +28,8 @@
 	<script src="~/js/forms/enterMenus/newBoostEnterMenuListeners.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js"></script>
 
-	<!-- stylesheets for accordion menus -->
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/filtersort.css" />
+	<!-- accordion menus -->
+	<link rel="stylesheet" href="~/css/accordion.min.css" />
 	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
 </head>
 
@@ -50,30 +49,28 @@
 		<div id="entermenu_update" style="display: none">
 			<div class="entermenu_text">Choose Customer/Manufacturer Part No to Use:</div>
 			<form method="post">
-				<div class="accordion_single">
+				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-							<div class="filter_variable_container">
-								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" id="update_reset" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="update_boostingType" name="Update_Filter.Type" type="radio" value="BoostingType.BoostingType1" />Boosting Type</label><br />
-								<label><input class="filter_radio" id="update_manufacturer" name="Update_Filter.Type" type="radio" value="Manufacturer.Manufacturer1" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="update_customerPn" name="Update_Filter.Type" type="radio" value="CustomerPn" />Customer Part No</label><br />
-								<label><input class="filter_radio" id="update_manufacturerPn" name="Update_Filter.Type" type="radio" value="ManufacturerPn" />Manufacturer Part No</label><br />
-							</div>
-							<div id="updatefilter_value_container" style="display: none">
-								<div class="filter_titles">Value:</div>
-								<select id="updatefilter_value_select" style="display: none" name="Update_Filter.Value"></select>
-							</div>
-							<div class="filter_current_container">
-								<div class="filter_titles">Current Filters:</div>
-								<div id="filterRowUpdateString">Default</div>
-							</div>
-							<div class="filter_button_container">
-								<button class="filter_enterbutton" id="updateSubmit" type="button">Filter</button>
-								<button class="filter_resetbutton" id="updateReset" type="button">Reset</button>
-							</div>
+					<div class="accordionPanelDiv">
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Filter By:</div>
+							<label><input class="filterSortRadio" id="fS_updateReset" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+							<label><input class="filterSortRadio" id="fS_updateBoostingType" name="Update_Filter.Type" type="radio" value="BoostingType.BoostingType1" />Boosting Type</label><br />
+							<label><input class="filterSortRadio" id="fS_updateManufacturer" name="Update_Filter.Type" type="radio" value="Manufacturer.Manufacturer1" />Manufacturer</label><br />
+							<label><input class="filterSortRadio" id="fS_updateCustomerPn" name="Update_Filter.Type" type="radio" value="CustomerPn" />Customer Part No</label><br />
+							<label><input class="filterSortRadio" id="fS_updateManufacturerPn" name="Update_Filter.Type" type="radio" value="ManufacturerPn" />Manufacturer Part No</label><br />
+						</div>
+						<div class="filterSortDiv fS_filterValues" class="filterSortDiv fS_filterValues" id="fS_Update" style="display: none">
+							<div class="filterSortTextDiv">Value:</div>
+							<select class="filterSortSelect" id="fS_updateSelect" style="display: none" name="Update_Filter.Value"></select>
+						</div>
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Current Filters:</div>
+							<div id="fS_updateCurrentDiv">Default</div>
+						</div>
+						<div class="filterSortDiv fS_buttons">
+							<button class="filterSortButton" id="fS_updateSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_updateReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>
@@ -90,32 +87,30 @@
 		<div id="entermenu_edit" style="display: none">
 			<div class="entermenu_text">Choose Boost Unit to Edit:</div>
 			<form method="post">
-				<div class="accordion_single">
+				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-							<div class="filter_variable_container">
-								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" id="edit_reset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="edit_boostingType" name="Edit_Filter.Type" type="radio" value="TurbType.BoostingType.BoostingType1" />Boosting Type</label><br />
-								<label><input class="filter_radio" id="edit_manufacturer" name="Edit_Filter.Type" type="radio" value="TurbType.Manufacturer.Manufacturer1" />Manufacturer</label><br />
-								<label><input class="filter_radio" id="edit_customerPn" name="Edit_Filter.Type" type="radio" value="TurbType.CustomerPn" />Customer Part No</label><br />
-								<label><input class="filter_radio" id="edit_manufacturerPn" name="Edit_Filter.Type" type="radio" value="TurbType.ManufacturerPn" />Manufacturer Part No</label><br />
-								<label><input class="filter_radio" id="edit_serialNo" name="Edit_Filter.Type" type="radio" value="TurbSn" />Serial No</label><br />
-								<label><input class="filter_radio" id="edit_turbAdded" name="Edit_Filter.Type" type="radio" value="TurbAdded" />Date Added</label><br />
-							</div>
-							<div id="editfilter_value_container" style="display: none">
-								<div class="filter_titles">Value:</div>
-								<select id="editfilter_value_select" style="display: none" name="Edit_Filter.Value"></select>
-							</div>
-							<div class="filter_current_container">
-								<div class="filter_titles">Current Filters:</div>
-								<div id="filterRowEditString">Default</div>
-							</div>
-							<div class="filter_button_container">
-								<button class="filter_enterbutton" id="editSubmit" type="button">Filter</button>
-								<button class="filter_resetbutton" id="editReset" type="button">Reset</button>
-							</div>
+					<div class="accordionPanelDiv">
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Filter By:</div>
+							<label><input class="filterSortRadio" id="fS_editReset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+							<label><input class="filterSortRadio" id="fS_editBoostingType" name="Edit_Filter.Type" type="radio" value="TurbType.BoostingType.BoostingType1" />Boosting Type</label><br />
+							<label><input class="filterSortRadio" id="fS_editManufacturer" name="Edit_Filter.Type" type="radio" value="TurbType.Manufacturer.Manufacturer1" />Manufacturer</label><br />
+							<label><input class="filterSortRadio" id="fS_editCustomerPn" name="Edit_Filter.Type" type="radio" value="TurbType.CustomerPn" />Customer Part No</label><br />
+							<label><input class="filterSortRadio" id="fS_editManufacturerPn" name="Edit_Filter.Type" type="radio" value="TurbType.ManufacturerPn" />Manufacturer Part No</label><br />
+							<label><input class="filterSortRadio" id="fS_editSerialNo" name="Edit_Filter.Type" type="radio" value="TurbSn" />Serial No</label><br />
+							<label><input class="filterSortRadio" id="fS_editTurbAdded" name="Edit_Filter.Type" type="radio" value="TurbAdded" />Date Added</label><br />
+						</div>
+						<div class="filterSortDiv fS_filterValues" class="filterSortDiv fS_filterValues" id="fS_edit" style="display: none">
+							<div class="filterSortTextDiv">Value:</div>
+							<select class="filterSortSelect" id="fS_editSelect" style="display: none" name="Edit_Filter.Value"></select>
+						</div>
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Current Filters:</div>
+							<div id="fS_editCurrentDiv">Default</div>
+						</div>
+						<div class="filterSortDiv fS_buttons">
+							<button class="filterSortButton" id="fS_editSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_editReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>

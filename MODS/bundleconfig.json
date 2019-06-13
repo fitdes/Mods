@@ -42,7 +42,22 @@
 			"wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.min.css"
 		]
 	},
-	//accordions
+	//accordions & table filtering/sorting (always used together)
+	{
+		"outputFileName": "wwwroot/css/accordion.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/accordion/accordion.min.css",
+			"wwwroot/css/objects/accordion/accordionButtons.min.css",
+			"wwwroot/css/objects/accordion/accordionPanelDivs.min.css",
+			"wwwroot/css/objects/accordion/accordionPanels.min.css",
+			"wwwroot/css/objects/accordion/accordionTextDivs.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionButtons.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionDivs.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionSelects.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordionaccordion/filterSortAccordionTextDivs.min.css"
+		]
+	},
+	//form buttons
 	//
 	//#####js#####
 	//

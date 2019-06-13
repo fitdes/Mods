@@ -43,7 +43,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\css\objects\accordion\filterSortAccordions\" />
     <Folder Include="wwwroot\css\objects\formButtons\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>

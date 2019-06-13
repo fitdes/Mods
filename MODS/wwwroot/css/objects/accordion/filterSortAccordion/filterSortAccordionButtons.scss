@@ -1,0 +1,18 @@
+﻿@import '../../../_scssGlobals.scss';
+
+.filterSortButton {
+	position: relative;
+	width: 10%;
+	height: 50px;
+	font-size: 20px;
+	text-align: center;
+	color: white;
+	background-color: $mahleBlue;
+	transition: $backgroundFade;
+	border: none;
+	border-radius: $commonBorderRadius;
+}
+.filterSortButton:hover {
+	background-color: grey;
+	transition: $backgroundFade;
+}

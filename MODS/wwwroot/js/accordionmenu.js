@@ -2,9 +2,9 @@
 
 function accordionMenu(n) {
 	var accordion_buttons = document.getElementsByClassName("accordionButton");
-	var accordion_panels = document.getElementsByClassName("accordion_panel");
-	accordion_buttons[n].classList.toggle("active");	//for button colour
-	accordion_panels[n].classList.toggle("accordion_panel_active");		//for panel outline
+	var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
+	accordion_buttons[n].classList.toggle("aB_active");	//for button colour
+	accordion_panels[n].classList.toggle("aP_active");		//for panel outline
 	if (accordion_panels[n].style.maxHeight) {	//if max height != 0
 		accordion_panels[n].style.maxHeight = null;
 	} else {

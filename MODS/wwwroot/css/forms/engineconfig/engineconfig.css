@@ -17,7 +17,7 @@
 	border-color: rgb(30, 42, 99);
 	transition: border 0.1s ease-in
 }
-.accordion_dc_fullwidth > .input {
+.aP_full > .input {
 	width: 30%;
 }
 hr {

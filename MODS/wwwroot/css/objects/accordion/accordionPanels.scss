@@ -1,6 +1,6 @@
-﻿@import '../../_scssGlobals.scss';
+﻿@import 'accordion.scss';
 
-.accordion_panel {
+.accordionPanelDiv {
 	width: 100%;
 	max-height: 0;
 	transition: max-height 0.4s ease-out, padding 0.4s ease-out, border 0.4s ease-out;
@@ -13,11 +13,11 @@
 	overflow: hidden;
 	content: none;
 }
-.accordion_panel_active {
+.aP_active {
 	width: 100%;
 	padding: 10px;
 	border: 2px solid grey;
 	border-top: 0;
-	border-bottom-left-radius: 4px;
-	border-bottom-right-radius: 4px;
+	border-bottom-left-radius: $commonBorderRadius;
+	border-bottom-right-radius: $commonBorderRadius;
 }

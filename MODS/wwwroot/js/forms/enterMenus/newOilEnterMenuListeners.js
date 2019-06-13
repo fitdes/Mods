@@ -12,26 +12,26 @@
 	}
 	//##### submit/reset buttons #####
 	//edit
-	$("#editSubmit").on("click", function () {
+	$("#fS_editSubmit").on("click", function () {
 		tableFilterSort('filterRow', 'edit');
 		accordionMenu(1);
 	});
-	$("#editReset").on("click", function () {
+	$("#fS_editReset").on("click", function () {
 		tableFilterSort('resetFilterRow', 'edit');
 		accordionMenu(1);
 	});
 	//##### filter radio buttons #####
 	//edit
-	$("#edit_reset").on("click", function () {
+	$("#fS_editReset").on("click", function () {
 		filterInput_hideall('entermenu_editfilter_value_container');
 	});
-	$("#edit_manufacturer").on("click", function () {
+	$("#fS_editManufacturer").on("click", function () {
 		filterInputDropDown(1, "Edit");
 	});
-	$("#edit_range").on("click", function () {
+	$("#fS_editRange").on("click", function () {
 		filterInputDropDown(2, "Edit");
 	});
-	$("#edit_grade").on("click", function () {
+	$("#fS_editGrade").on("click", function () {
 		filterInputDropDown(3, "Edit");
 	});
 }
