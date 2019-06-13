@@ -20,7 +20,7 @@
 		tableFilterSort('filterRow', 'update');
 		accordionMenu(0);
 	});
-	$("#fS_updateReset").on("click", function () {
+	$("#fS_updateResetButton").on("click", function () {
 		tableFilterSort('resetFilterRow', 'update');
 		accordionMenu(0);
 	});
@@ -29,7 +29,7 @@
 		tableFilterSort('filterRow', 'edit');
 		accordionMenu(1);
 	});
-	$("#fS_editReset").on("click", function () {
+	$("#fS_editResetButton").on("click", function () {
 		tableFilterSort('resetFilterRow', 'edit');
 		accordionMenu(1);
 	});

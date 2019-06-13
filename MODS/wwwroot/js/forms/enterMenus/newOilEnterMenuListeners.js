@@ -16,7 +16,7 @@
 		tableFilterSort('filterRow', 'edit');
 		accordionMenu(1);
 	});
-	$("#fS_editReset").on("click", function () {
+	$("#fS_editResetButton").on("click", function () {
 		tableFilterSort('resetFilterRow', 'edit');
 		accordionMenu(1);
 	});
