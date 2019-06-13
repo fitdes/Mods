@@ -14,12 +14,12 @@ $threeTileMenuPanelWidth: 33.33%;
 	border-radius: $commonBorderRadius;
 	font-size: 40px;
 }
-.oneRow {
+.TM3_oneRow {
 	height: $threeTileMenuSingleRowHeight;
 }
-.twoRow {
+.TM3_twoRow {
 	height: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
 }
-.threeRow {
+.TM3_threeRow {
 	height: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
 }

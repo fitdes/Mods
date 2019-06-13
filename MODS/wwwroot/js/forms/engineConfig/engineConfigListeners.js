@@ -176,7 +176,7 @@ function engineConfigListeners() {
 
 	//##### accordion menus #####
 	for (var i = 0; i <= 6; i++) {
-		var accordion = $(".accordion_button").eq(i);
+		var accordion = $(".accordionButton").eq(i);
 		let j = i;
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}

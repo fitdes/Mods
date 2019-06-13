@@ -1,12 +1,12 @@
 ﻿@import 'twoTileMenu.scss';
 
-.Left {
+.TM2_Left {
 	top: 0;
 	left: 0;
 	border-top-left-radius: $commonBorderRadius;
 	border-bottom-left-radius: $commonBorderRadius;
 }
-.Right {
+.TM2_Right {
 	top: 0;
 	left: 50%;
 	border-top-right-radius: $commonBorderRadius;

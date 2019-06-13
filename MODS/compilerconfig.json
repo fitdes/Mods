@@ -86,5 +86,21 @@
   {
     "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.css",
     "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionButtons.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionPanelDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionPanelDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionPanels.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionPanels.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionText.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionText.scss"
   }
 ]

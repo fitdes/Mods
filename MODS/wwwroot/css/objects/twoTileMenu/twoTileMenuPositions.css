@@ -18,13 +18,13 @@
   border-radius: 4px;
   font-size: 40px; }
 
-.Left {
+.TM2_Left {
   top: 0;
   left: 0;
   border-top-left-radius: 4px;
   border-bottom-left-radius: 4px; }
 
-.Right {
+.TM2_Right {
   top: 0;
   left: 50%;
   border-top-right-radius: 4px;

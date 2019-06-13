@@ -1,0 +1,36 @@
+﻿@import '../../_scssGlobals.scss';
+
+.accordionButton {
+	position: relative;
+	width: 100%;
+	height: 50px;
+	background-color: $mahleBlue;
+	transition: $backgroundFade;
+	border-radius: $commonBorderRadius;
+	padding-left: 10px;
+	padding-right: 10px;
+	color: white;
+	text-align: left;
+	font-size: 20px;
+	line-height: 50px;
+	border: none;
+}
+.accordionButton:hover, .active {
+	background-color: grey;
+	transition: $backgroundFade;
+}
+.active {
+	border-bottom-left-radius: 0;
+	border-bottom-right-radius: 0;
+}
+.accordionButton:after {
+	content: $plus;
+	font-size: 20px;
+	color: white;
+	outline: none;
+	border: 0;
+	float: right;
+}
+.active:after {
+	content: $minus;
+}

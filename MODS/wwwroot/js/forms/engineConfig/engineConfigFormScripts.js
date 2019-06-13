@@ -357,11 +357,11 @@ function capacityCalculated() {
 function enableInputs() {
 	//open accordion menus if not already open --> make sure 
 	var accordion_panels = document.querySelectorAll(".accordion_panel:not(.accordion_panel_active)")
-	var accordion_buttons = document.querySelectorAll(".accordion_button:not(.accordion_button_active)")
+	var accordion_buttons = document.querySelectorAll(".accordionButton:not(.active)")
 	for (var i = 0; i < accordion_panels.length; i++) {
 		accordion_panels[i].classList.toggle("accordion_panel_active");
 		accordion_panels[i].style.maxHeight = accordion_panels[i].scrollHeight + 20 + "px";
-		accordion_buttons[i].classList.toggle("accordion_button_active");
+		accordion_buttons[i].classList.toggle("active");
 	}
 	//oil and coolant
 	$("#engineConfig_oil_range").prop("disabled", false);
