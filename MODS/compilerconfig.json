@@ -70,5 +70,21 @@
   {
     "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.css",
     "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenu.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenu.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuImages.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuImages.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.scss"
   }
 ]

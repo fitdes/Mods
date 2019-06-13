@@ -3,7 +3,7 @@
 $menuBarHeight: 50px;
 $menuBarComponentWidth: 150px;
 
-.menuBarDiv {
+.mainMenuBarDiv {
 	position: relative;
 	width: $contentWidth;
 	min-width: $contentMinWidth;
@@ -18,7 +18,7 @@ $menuBarComponentWidth: 150px;
 	line-height: $menuBarHeight;
 	color: white;
 }
-.menuBarDiv:before {
+.mainMenuBarDiv:before {
 	box-shadow: $boxShadow;
 	content: "";
 	position: absolute;

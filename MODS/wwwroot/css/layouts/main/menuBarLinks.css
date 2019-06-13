@@ -4,7 +4,7 @@
 /* border radius */
 /* bottom margin */
 /* shadow */
-.menuBarDiv {
+.mainMenuBarDiv {
   position: relative;
   width: 75%;
   min-width: 900px;
@@ -19,7 +19,7 @@
   line-height: 50px;
   color: white; }
 
-.menuBarDiv:before {
+.mainMenuBarDiv:before {
   box-shadow: 0px 0px 25px 1px dimgrey;
   content: "";
   position: absolute;
@@ -30,7 +30,7 @@
   z-index: -1;
   border-radius: 4px; }
 
-.menuBarDiv a {
+.mainMenuBarDiv a {
   position: absolute;
   width: 150px;
   height: 50px;
@@ -38,7 +38,7 @@
   text-decoration: none;
   top: 0; }
 
-.menuBarDiv a:hover, .menuBarDiv a:active {
+.mainMenuBarDiv a:hover, .mainMenuBarDiv a:active {
   background-color: grey;
   transition: background-color 0.1s ease-in; }
 

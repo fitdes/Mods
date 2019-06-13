@@ -10,7 +10,7 @@ $threeTileMenuPanelWidth: 33.33%;
 	position: relative;
 	width: 100%;
 	margin: auto;
-	background-color: rgb(60, 60, 60);
+	background-color: $backgroundGrey;
 	border-radius: $commonBorderRadius;
 	font-size: 40px;
 }

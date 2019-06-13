@@ -1,5 +1,8 @@
 ﻿[
-	//css
+	//
+	//#####css#####
+	//
+	//site css and layouts
 	{
 		"outputFileName": "wwwroot/css/site.min.css",
 		"inputFiles": [
@@ -19,6 +22,7 @@
 			"wwwroot/css/layouts/loginLogout/bodyContent.min.css"
 		]
 	},
+	//three tile menus
 	{
 		"outputFileName": "wwwroot/css/threeTileMenu.min.css",
 		"inputFiles": [
@@ -28,7 +32,20 @@
 			"wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.min.css"
 		]
 	},
-	//js
+	//two tile menus
+	{
+		"outputFileName": "wwwroot/css/twoTileMenu.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/twoTileMenu/twoTileMenu.min.css",
+			"wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.min.css",
+			"wwwroot/css/objects/twoTileMenu/twoTileMenuImages.min.css",
+			"wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.min.css"
+		]
+	},
+	//accordions
+	//
+	//#####js#####
+	//
 	{
 		"outputFileName": "wwwroot/js/site.min.js",
 		"inputFiles": [

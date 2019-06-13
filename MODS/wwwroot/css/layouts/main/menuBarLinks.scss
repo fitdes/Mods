@@ -1,6 +1,6 @@
 ﻿@import 'menuBar.scss';
 
-.menuBarDiv a {
+.mainMenuBarDiv a {
 	position: absolute;
 	width: $menuBarComponentWidth;
 	height: $menuBarHeight;
@@ -8,7 +8,7 @@
 	text-decoration: none;
 	top: 0;
 }
-.menuBarDiv a:hover, .menuBarDiv a:active {
+.mainMenuBarDiv a:hover, .mainMenuBarDiv a:active {
 	background-color: $hoverGrey;
 	transition: $backgroundFade;
 }

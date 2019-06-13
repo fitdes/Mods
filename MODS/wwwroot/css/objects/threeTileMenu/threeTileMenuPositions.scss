@@ -1,41 +1,25 @@
 ﻿@import 'threeTileMenu.scss';
 
-.left01 {
-	top: 0;
+.left {
 	left: 0;
 }
-.centre01 {
+.centre {
+	left: $threeTileMenuPanelWidth;
+}
+.right {
+	left: ($threeTileMenuPanelWidth*2);
+}
+
+.row01 {
 	top: 0;
-	left: $threeTileMenuPanelWidth;
 }
-.right01 {
-	top: 0;
-	left: $threeTileMenuPanelWidth + $threeTileMenuPanelWidth;
-}
-.left02 {
+.row02 {
 	top: $threeTileMenuSingleRowHeight;
-	left: 0;
 }
-.centre02 {
-	top: $threeTileMenuSingleRowHeight;
-	left: $threeTileMenuPanelWidth;
+.row03 {
+	top: ($threeTileMenuSingleRowHeight*2);
 }
-.right02 {
-	top: $threeTileMenuSingleRowHeight;
-	left: $threeTileMenuPanelWidth + $threeTileMenuPanelWidth;
-}
-.left03 {
-	top: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
-	left: 0;
-}
-.centre03 {
-	top: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
-	left: $threeTileMenuPanelWidth;
-}
-.right03 {
-	top: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
-	left: $threeTileMenuPanelWidth + $threeTileMenuPanelWidth;
-}
+
 .topLeft {
 	border-top-left-radius: $commonBorderRadius;
 }

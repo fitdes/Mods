@@ -44,7 +44,6 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\css\objects\accordion\" />
-    <Folder Include="wwwroot\css\objects\twoTileMenu\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

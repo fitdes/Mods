@@ -24,41 +24,23 @@
 .threeRow {
   height: 750px; }
 
-.left01 {
-  top: 0;
+.left {
   left: 0; }
 
-.centre01 {
-  top: 0;
+.centre {
   left: 33.33%; }
 
-.right01 {
-  top: 0;
+.right {
   left: 66.66%; }
 
-.left02 {
-  top: 250px;
-  left: 0; }
+.row01 {
+  top: 0; }
 
-.centre02 {
-  top: 250px;
-  left: 33.33%; }
+.row02 {
+  top: 250px; }
 
-.right02 {
-  top: 250px;
-  left: 66.66%; }
-
-.left03 {
-  top: 500px;
-  left: 0; }
-
-.centre03 {
-  top: 500px;
-  left: 33.33%; }
-
-.right03 {
-  top: 500px;
-  left: 66.66%; }
+.row03 {
+  top: 500px; }
 
 .topLeft {
   border-top-left-radius: 4px; }
