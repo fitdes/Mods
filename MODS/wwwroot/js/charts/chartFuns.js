@@ -44,7 +44,6 @@ function plotData(seriesNo, cellNo) {
 
 // called from AJAX
 function plotChart(dataFeed, colName, plotType, seriesNo) {
-
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart'));
    // document.getElementById('placeholder_text').style.display = "none";
@@ -84,13 +83,13 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         window.yAxisList[seriesNo] = [];
     };
     // Process data
-    var myArr = jQuery.parseJSON(dataFeed);
-    for (var i = 0; i < myArr.length; i++) {
-        datetimeArray[seriesNo].push(moment(myArr[i].DateTime).format('DD/MM/YYYY HH:mm'));
-        dataArray[seriesNo].push(myArr[i].Value);
-        labelArray[seriesNo].push(myArr[i].Label);
+    var myArray = jQuery.parseJSON(dataFeed);
+    for (var i = 0; i < myArray.length; i++) {
+        datetimeArray[seriesNo].push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
+        dataArray[seriesNo].push(myArray[i].Value);
+        labelArray[seriesNo].push(myArray[i].Label);
         // generate x-y data
-        seriesData[seriesNo].push([myArr[i].DateTime, myArr[i].Value])
+        seriesData[seriesNo].push([myArray[i].DateTime, myArray[i].Value])
     } // push and pop http://book.mixu.net/node/ch5.html
     // Series name
     window.seriesName[seriesNo] = colName;
@@ -185,12 +184,23 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     myChart.setOption(option);
 };
 
+function downloadDataset(dataFeed) {
+    // Process data
+    var myArray = jQuery.parseJSON(dataFeed);
+    
+    var lineArray = [];
+    var headers = "";
+    for (var i = 0; i < myArray.length; i++) {
+        headers = headers + ',' + myArray[i].name
+    }
+    var lineArray = [];
+}
+
 function downloadData(section) {
     var lineArray = [];
 
     if (section === 0) {
         // export all
-
     }
     else if (section === 1) {
         // export visible
@@ -204,9 +214,6 @@ function downloadData(section) {
             //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
             var startTime = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
             var endTime = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
-            console.log(startTime, endTime);
-            
-            var x = 1;
         }
     }
 
@@ -227,6 +234,10 @@ function downloadData(section) {
     }
 
     var csvContent = lineArray.join('\n');
+    downloadCsv(csvContent);
+};
+
+function downloadCsv(csvContent) {
     var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     var fileName = "ChartData.csv";
     if (navigator.msSaveBlob) { // IE 10+
@@ -244,4 +255,4 @@ function downloadData(section) {
             document.body.removeChild(link);
         }
     }
-};
+}

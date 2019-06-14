@@ -28,39 +28,77 @@ namespace MODS.Tools
             return chartDatas;
         }
 
-        public static List<ChartDataGlobal> GetDataBetweenGlobal(TestEngContext context, string locID, string from, string to)
+        public static List<LiveData> GetDataBetweenGlobal(TestEngContext context, string locID, string from, string to)
         {
-            List<ChartDataGlobal> chartDataGlobal = new List<ChartDataGlobal>();
+
+            List<string> _props = new List<string>();
+
             DateTime _from = Convert.ToDateTime(from);
             DateTime _to = Convert.ToDateTime(to).AddDays(1);
             int _locId = Convert.ToInt16(locID);
-            List<string> props = new List<string>();
 
-            props = context.LiveData.GetType().GetProperties()
-                .Where(d => d.Name != "Tom")
-                .Select(d => d.Name)
-                .ToList();
+            List<LiveData> _SqlResult = context.LiveData
+                             .Where(d => d.Time >= _from && d.Time <= _to && d.LocationTypeId == _locId)
+                             .Select(d => d)
+                             .ToList();
+
+            //chartDataGlobal = _SqlResult
+            //    .Select(d=> new ChartDataGlobal
+            //    {
+            //        DateTime = d.Time,
+            //        Value = _SqlResult.
+            //    })
 
             // Get field properties
-            foreach (var prop in context.LiveData.GetType().GetProperties())
-            {
+            //_props = context.LiveData.GetType().GetProperties()
+            //    .Where(d => d.Name != "Tom")
+            //    .Select(d => d.Name)
+            //    .ToList();
 
-                props.Add(prop.Name);
-            }
+            //foreach (var prop in context.LiveData.GetType().GetProperties())
+            //{
+            //    props.Add(prop.Name);
+            //}
 
-            //List<ChartData> chartDatas = context.LiveData
+            //List<ChartDataGlobal> chartDataGlobal = context.LiveData
+            //    .Where(d => d.Time >= _from && d.Time <= _to && d.LocationTypeId == _locId)
+            //    .Select(d => new List<string>
+            //    {
+
+            //    })
+            //    .OrderBy(d => d.DateTime)
+            //List<List<string>> _valueArray = new List<List<string>>();
+
+            //foreach (string channel in _props)
+            //{
+            //    List<string> _values = context.LiveData
+            //        .Where(d => d.Time >= _from && d.Time <= _to && d.LocationTypeId == _locId)
+            //        .Select(d => Convert.ToString(d.GetType().GetProperty(channel).GetValue(d, null)))
+            //        .ToList();
+            //    _valueArray.Add(_values);
+            //}
+
+            //List<ChartDataGlobal> chartDataGlobal = context.LiveData
             //    .Where(d => d.Time >= _from && d.Time <= _to && d.LocationTypeId == _locId)
             //    .Select(d => new ChartData
             //    {
             //        DateTime = d.Time,
-            //        Value = new List<string> { Convert.ToString(d.GetType().GetProperty(column).GetValue(d, null)) },
+            //        Value = new List<string>
+            //        { (
+            //            foreach (string channel in _props)
+            //{
+            //    Convert.ToString(d.GetType().GetProperty(channel).GetValue(d, null));
+            //}
+
+
+            //        )},
             //        Label = Convert.ToString(d.LogNo),
             //        Location = Convert.ToString(d.LocationTypeId)
             //    })
             //    .OrderBy(d => d.DateTime)
             //    .ToList<>;
 
-            return chartDataGlobal;
+            return _SqlResult;
         }
     }
 }

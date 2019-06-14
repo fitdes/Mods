@@ -73,11 +73,9 @@ namespace MODS.Pages.Services.Charting
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
         }
 
-        public IActionResult OnPostExportAllData(string column, string locID, string from, string to)
+        public IActionResult OnPostExportAllData(string locID, string from, string to)
         {
-            column = column.Replace("_", string.Empty);
-
-            List<ChartDataGlobal> chartDataGlobal = new List<ChartDataGlobal>();
+            List<LiveData> chartDataGlobal = new List<LiveData>();
 
             using (TestEngContext context = new TestEngContext())
             {
@@ -150,6 +148,12 @@ namespace MODS.Pages.Services.Charting
             public List<string> Value { get; set; }
             public string Label { get; set; }
             public string Location { get; set; }
+        }
+
+        public class ChartDataGeneric
+        {
+            public string Name { get; set; }
+            public string Value { get; set; }
         }
     }
 }
