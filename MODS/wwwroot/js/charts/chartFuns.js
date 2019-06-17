@@ -16,16 +16,16 @@ function plotData(seriesNo, cellNo) {
     var channel = "#channel_dropDown_" + _tempSeries;
     var location = cellNo;
     var style = "chart_type_" + _tempSeries;
-    // Check whether default dates are being used
-    if (document.getElementById('chart_period_' + _tempSeries).style.display === "none") {
-        _tempSeries = 1;
-    }
-    // plot data
-    var start = "#from_" + _tempSeries;
-    var end = "#to_" + _tempSeries;
     var yMin = "#yMin_" + _tempSeries;
     var yMax = "#yMax_" + _tempSeries;
 
+    // Check whether default dates are being used
+    if (document.getElementById('dateIcon' + _tempSeries).style.display === 'none') {
+        _tempSeries = 1;
+    }
+    var start = "#from_" + _tempSeries;
+    var end = "#to_" + _tempSeries;
+    
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
@@ -59,7 +59,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
         //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
         document.getElementById('placeholder_text').style.display = "none";
-        
+
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];
@@ -120,7 +120,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     else {
         axisOffset = 0
     };
-    if (yMin.length>0) {
+    if (yMin.length > 0) {
         var ymin = yMin;
     }
     else {
@@ -132,7 +132,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     else {
         var ymax = null;
     }
-    
+
     // Add yAxis
     window.yAxisList[seriesNo] = {
         type: 'value',
@@ -220,7 +220,7 @@ function downloadDataset(dataFeed) {
             }
             else {
                 row += '"' + myArray[i][index] + '",';
-            }            
+            }
         }
         row.slice(0, row.length - 1);
         csvContent += row + '\r\n';
@@ -228,8 +228,8 @@ function downloadDataset(dataFeed) {
     if (csvContent == '') {
         alert("Invalid data");
         return;
-    }   
-    downloadCsv(csvContent);  
+    }
+    downloadCsv(csvContent);
 }
 
 function downloadData(section) {
@@ -264,7 +264,7 @@ function downloadData(section) {
                 if (datetimeArray[i][index] > startTime && datetimeArray[i][index] <= endTime) {
                     var line = datetimeArray[i][index] + ',' + infoArray;
                     lineArray.push(line);
-                }                
+                }
             }
         });
     }
