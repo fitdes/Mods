@@ -185,22 +185,27 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
 };
 
 function downloadDataset(dataFeed) {
+    var headers = "";
+    var lineArray = [];
+
     // Process data
     var myArray = jQuery.parseJSON(dataFeed);
-    
-    var lineArray = [];
-    var headers = "";
+
+    var _headers = Object.keys(myArray[0]);
+            
     for (var i = 0; i < myArray.length; i++) {
+        for (var i = 0; i < _headers.length; i++) {
+
+        }
         headers = headers + ',' + myArray[i][0];
         myArray[0]
     }
     
-    var it2 = Object.keys(myArray);
-    var it3 = Object.keys(myArray[0]);
+    //var it2 = Object.keys(myArray);    
 
-    for (let key of it3) {
+    //for (let key of it3) {
 
-    }
+    //}
 
     var lineArray = [];
     

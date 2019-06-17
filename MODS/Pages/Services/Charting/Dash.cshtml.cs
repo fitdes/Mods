@@ -13,6 +13,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
 using UtilitiesExtensionsLib.Utilities;
+using System.Data;
 
 namespace MODS.Pages.Services.Charting
 {
@@ -75,7 +76,8 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostExportAllData(string locID, string from, string to)
         {
-            List<LiveData> chartDataGlobal = new List<LiveData>();
+            //List<LiveData> chartDataGlobal = new List<LiveData>();
+            DataTable chartDataGlobal = new DataTable();
 
             using (TestEngContext context = new TestEngContext())
             {
