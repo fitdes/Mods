@@ -185,30 +185,39 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
 };
 
 function downloadDataset(dataFeed) {
-    var headers = "";
-    var lineArray = [];
-
     // Process data
     var myArray = jQuery.parseJSON(dataFeed);
 
-    var _headers = Object.keys(myArray[0]);
-            
-    for (var i = 0; i < myArray.length; i++) {
-        for (var i = 0; i < _headers.length; i++) {
+    var csvContent = '';
+    var row = "";
 
-        }
-        headers = headers + ',' + myArray[i][0];
-        myArray[0]
+    for (var index in myArray[0]) {
+        row += index + ',';
     }
-    
-    //var it2 = Object.keys(myArray);    
 
-    //for (let key of it3) {
+    row = row.slice(0, -1);
+    csvContent += row + '\r\n';
 
-    //}
+    for (var i = 0; i < myArray.length; i++) {
+        var row = "";
 
-    var lineArray = [];
-    
+        for (var index in myArray[i]) {
+            if (index === "Time") {
+                var _time = moment(myArray[i][index]).format('DD/MM/YY HH:mm');
+                row += '"' + _time + '",';
+            }
+            else {
+                row += '"' + myArray[i][index] + '",';
+            }            
+        }
+        row.slice(0, row.length - 1);
+        csvContent += row + '\r\n';
+    }
+    if (csvContent == '') {
+        alert("Invalid data");
+        return;
+    }   
+    downloadCsv(csvContent);  
 }
 
 function downloadData(section) {

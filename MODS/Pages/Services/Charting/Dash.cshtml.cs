@@ -76,8 +76,7 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostExportAllData(string locID, string from, string to)
         {
-            //List<LiveData> chartDataGlobal = new List<LiveData>();
-            DataTable chartDataGlobal = new DataTable();
+            List<LiveData> chartDataGlobal = new List<LiveData>();
 
             using (TestEngContext context = new TestEngContext())
             {
