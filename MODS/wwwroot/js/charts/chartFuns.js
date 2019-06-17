@@ -191,9 +191,19 @@ function downloadDataset(dataFeed) {
     var lineArray = [];
     var headers = "";
     for (var i = 0; i < myArray.length; i++) {
-        headers = headers + ',' + myArray[i].name
+        headers = headers + ',' + myArray[i][0];
+        myArray[0]
     }
+    
+    var it2 = Object.keys(myArray);
+    var it3 = Object.keys(myArray[0]);
+
+    for (let key of it3) {
+
+    }
+
     var lineArray = [];
+    
 }
 
 function downloadData(section) {
