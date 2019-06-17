@@ -23,11 +23,13 @@ function plotData(seriesNo, cellNo) {
     // plot data
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
+    var yMin = "#yMin_" + _tempSeries;
+    var yMax = "#yMax_" + _tempSeries;
 
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
-                ajaxPlotLiveData(start, end, channel, location, style, seriesNo)
+                ajaxPlotLiveData(start, end, channel, location, style, seriesNo, yMin, yMax)
             }
             else {
                 alert("Please enter valid end date")
@@ -43,13 +45,9 @@ function plotData(seriesNo, cellNo) {
 };
 
 // called from AJAX
-function plotChart(dataFeed, colName, plotType, seriesNo) {
+function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart'));
-   // document.getElementById('placeholder_text').style.display = "none";
-    ////document.getElementById('chart').style.display = "normal";
-    //var chartHtml = '<div id="chart" style="width:inherit; height:inherit; display:none"></div>';
-    //document.getElementById('chartContainer').innerHTML = chartHtml;
     if (seriesNo === 0) {
         document.getElementById('middle').style.visibility = "visible";
     }
@@ -122,6 +120,19 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     else {
         axisOffset = 0
     };
+    if (yMin.length>0) {
+        var ymin = yMin;
+    }
+    else {
+        var ymin = null;
+    }
+    if (yMax.length > 0) {
+        var ymax = yMax;
+    }
+    else {
+        var ymax = null;
+    }
+    
     // Add yAxis
     window.yAxisList[seriesNo] = {
         type: 'value',
@@ -129,7 +140,8 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         position: axisPosition,
         offset: axisOffset,
         nameRotate: 10,
-
+        min: ymin,
+        max: ymax,
         splitLine: {
             lineStyle: { opacity: '0' }
         }

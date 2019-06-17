@@ -12,12 +12,6 @@
     $("#plot_data_3").on("click", function () {
         _plotData(2);
     });
-    $("#chart").on('datazoom', function (evt) {
-        var axis = myChart.getModel().option.xAxis[0];
-        var starttime = axis.data[axis.rangeStart];
-        var endtime = axis.data[axis.rangeEnd];
-        console.log(starttime, endtime);
-    });
 
     // download series
     $("#chartDownloadChart").on("click", function () {

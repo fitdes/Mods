@@ -168,7 +168,7 @@ input:checked + .slider:before {
     width: $button-width-large;
 }
 /*input fields*/
-.dropdown_small, .dropdown_large, .date_input {
+.dropdown_small, .dropdown_large, .date_input, .input, .axis_input {
     height: $input-field-height;
     font-size: $input-field-font;
     box-sizing: border-box;
@@ -176,7 +176,7 @@ input:checked + .slider:before {
     border-width: $input-field-border-width;
     border-color: transparent;
     transition: border $transition ease-in;
-    outline: none;
+    outline: none;    
     margin-bottom: $input-field-bottom;
 }
 .dropdown_small:focus, .dropdown_large:focus {
@@ -186,7 +186,7 @@ input:checked + .slider:before {
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
-.input, .date_input {
+.input, .date_input, .axis_input {
     width: $input-field-width;
     height: $input-field-height;
     font-size: $input-field-font;
@@ -194,6 +194,9 @@ input:checked + .slider:before {
 }
 .date_input {
     width: (0.6*$input-field-width);
+}
+.axis_input {
+    width: (0.4*$input-field-width);
 }
 .input:focus {
     background-color: white;
