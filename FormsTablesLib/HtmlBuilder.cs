@@ -11,6 +11,8 @@ namespace MODS.FormsTablesLib
         private static readonly string _classParam = "{0}";
         private static readonly string _id = "id=\"";
         private static readonly string _idParam = "{1}";
+        private static readonly string _divOpen = "<div";
+        private static readonly string _divClose = "</div>";
         #endregion
 
         #region table header html
@@ -38,6 +40,13 @@ namespace MODS.FormsTablesLib
         private static readonly string _dropdownValue = "value=\"";
         private static readonly string _dropdownClose = "\">";
         private static readonly string _dropdownCloseTag = "</option>";
+        #endregion
+
+        #region list
+        private static readonly string _listUnorderedOpen = "<ul>";
+        private static readonly string _listItemOpen = "<li>";
+        private static readonly string _listUnorderedClose = "</ul>";
+        private static readonly string _listItemClose = "</li>";
         #endregion
 
         //build html table
@@ -120,10 +129,24 @@ namespace MODS.FormsTablesLib
         public static string BuildList(List<string> options, string selected = null)
         {
             string listHTML = null;
-
-
-
+            for (int i = 0; i < options.Count; i++)
+            {
+                //listHTML +=
+            }
             return listHTML;
+        }
+
+        public static string BuildChartConfig(int location = 1, int chart = 1)
+        {
+            // location = 1 (left), 2 (middle) or 3 (right)
+            // chart = 1, 2, 3... n
+            string html = null;
+
+            //Config section
+            html += _divOpen + "id=chartConfig_" + location + "_" + chart + _closeTag;
+
+
+            return html;
         }
     }
 }

@@ -6,7 +6,7 @@
         dateBetweenPicker("#from_" + i, "#to_" + i);
     }
     // expand config section
-    accordionMenu(1);
+    accordionMenu(0);
     chartListeners();
 };
 
@@ -20,7 +20,7 @@ function plotData(seriesNo, cellNo) {
     var yMax = "#yMax_" + _tempSeries;
 
     // Check whether default dates are being used
-    if (document.getElementById('dateIcon' + _tempSeries).style.display === 'none') {
+    if (document.getElementById('shareDate' + _tempSeries).style.display === 'none') {
         _tempSeries = 1;
     }
     var start = "#from_" + _tempSeries;
@@ -49,8 +49,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart'));
     if (seriesNo === 0) {
-        document.getElementById('middle').style.visibility = "visible";
-        accordionMenu(0);
+        document.getElementById('middle').style.visibility = "visible";        
     }
     else {
         document.getElementById('right').style.visibility = "visible";
@@ -60,7 +59,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
         //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
         document.getElementById('placeholder_text').style.display = "none";
-
+        accordionMenu(1);
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];

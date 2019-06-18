@@ -1,9 +1,10 @@
 ﻿function chartListeners() {
+
     // plot data
     $("#plot_data").on("click", function () {
         plotData();
     });
-    $("#plot_data_1").on("click", function () {        
+    $("#plot_data_1").on("click", function () {
         _plotData(0);
     });
     $("#plot_data_2").on("click", function () {
@@ -23,19 +24,17 @@
     $("#chartDownloadGlobal").on("click", function () {
         AjaxDownload(2);
     });
+
     // change dates
-    $("#addDate2").on("click", function () {
-        changeDates(2);
+    $(".date").on("click", function () {
+        changeDates(this);
     });
-    $("#dateIcon2").on("click", function () {
-        changeDates(2);
+
+    // change plot
+    $(".graphType").on("click", function () {
+        changePlot(this);
     });
-    $("#addDate3").on("click", function () {
-        changeDates(3);
-    });
-    $("#dateIcon3").on("click", function () {
-        changeDates(3);
-    });
+
     // resize
     window.onresize = function () {
         myChart = echarts.init(document.getElementById('chart'));
@@ -43,21 +42,37 @@
     };
 };
 
+function changePlot(image) {
+    var x = image.id;
+    alert(x);
+}
+
 function _plotData(series) {
     var dropDown = "cell_dropDown_" + (parseInt(series) + 1);
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
     plotData(series, cellNo + 1);
 }
 
-function changeDates(i) {
-    if (document.getElementById("dateIcon" + i).style.display === 'none') {
-        document.getElementById("addDate" + i).style.display = 'none';
-        document.getElementById("dateIcon" + i).style.display = 'inherit';
+function changeDates(iconID) {
+    switch (iconID.id) {
+        case "changeDate2":
+            i = 2;
+            break;
+        case "shareDate2":
+            i = 2;
+            break;
+        default:
+            i = 3;
+            break;
+    }
+    if (document.getElementById("shareDate" + i).style.display === 'none') {
+        document.getElementById("changeDate" + i).style.display = 'none';
+        document.getElementById("shareDate" + i).style.display = 'inherit';
         document.getElementById("chart_period_" + i).style.visibility = 'visible';
     }
     else {
-        document.getElementById("addDate" + i).style.display = 'inherit';
-        document.getElementById("dateIcon" + i).style.display = 'none';
+        document.getElementById("changeDate" + i).style.display = 'inherit';
+        document.getElementById("shareDate" + i).style.display = 'none';
         document.getElementById("chart_period_" + i).style.visibility = 'hidden';
-    }    
+    }
 };
