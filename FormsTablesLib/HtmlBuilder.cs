@@ -91,7 +91,7 @@ namespace MODS.FormsTablesLib
                 endTag = _bodyColClose;
             }
             columnHTML += startTag;
-			columnHTML += value;
+            columnHTML += value;
             columnHTML += endTag;
             return columnHTML;
         }
@@ -102,10 +102,10 @@ namespace MODS.FormsTablesLib
             string dropdownHTML = null;
             for (int i = 0; i < options.Count; i++)
             {
-				if (options[i] == "N/A" || options[i] == "Null Placeholder")
-				{
-					continue;
-				}
+                if (options[i] == "N/A" || options[i] == "Null Placeholder")
+                {
+                    continue;
+                }
                 dropdownHTML += _dropdownOpen;
                 if (options[i] == selected)
                 {
@@ -114,6 +114,16 @@ namespace MODS.FormsTablesLib
                 dropdownHTML += _dropdownValue + options[i] + _dropdownClose + options[i] + _dropdownCloseTag;
             }
             return dropdownHTML;
+        }
+
+        //build html list
+        public static string BuildList(List<string> options, string selected = null)
+        {
+            string listHTML = null;
+
+
+
+            return listHTML;
         }
     }
 }

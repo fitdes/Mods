@@ -156,7 +156,7 @@ input:checked + .slider:before {
   width: 108px; }
 
 .axis_input {
-  width: 72px; }
+  width: 90px; }
 
 .input:focus {
   background-color: white;
