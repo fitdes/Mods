@@ -4,22 +4,12 @@
 /*switches*/
 /*buttons*/
 /*icons*/
-.imageIcon {
-  height: 22px;
-  border-width: 2px;
-  padding-top: 2px;
-  padding-right: 5px;
-  padding-left: 5px; }
+/*global settings - must be included*/
+div#nav {
+  width: 100%;
+  overflow: hidden; }
 
-/*#chart {
-    display: none;
-}*/
-.chart_container {
-  position: relative;
-  margin: auto;
-  height: 60vh;
-  width: 100%; }
-
+/*page layout*/
 hr {
   height: 1px;
   background-color: lightgrey;
@@ -28,13 +18,35 @@ hr {
   margin-bottom: 10px;
   text-align: left; }
 
+.download {
+  float: left !important; }
+
+/*icons*/
+.imageIcon {
+  height: 22px;
+  border-width: 2px;
+  padding-top: 2px;
+  padding-right: 5px;
+  padding-left: 5px; }
+
+/*chart*/
+.chart_container {
+  position: relative;
+  margin: auto;
+  height: 60vh;
+  width: 100%; }
+
+#chart_placeholder {
+  pointer-events: none; }
+
 /*slider css https://www.w3schools.com/howto/howto_css_switch.asp*/
 /* The switch - the box around the slider */
 .switch {
   position: relative;
   display: inline-block;
   width: 51px;
-  height: 25px; }
+  height: 25px;
+  top: -8px; }
 
 /* Hide default HTML checkbox */
 .switch input {
@@ -92,12 +104,7 @@ input:checked + .slider:before {
   margin: auto;
   width: 100%; }
 
-.button_small {
-  width: 80px; }
-
-.button_large {
-  width: 160px; }
-
+/*buttons*/
 .button_small, .button_large {
   height: 50px;
   font-size: 20px;
@@ -106,6 +113,7 @@ input:checked + .slider:before {
   background-color: #1e2a63;
   transition: background-color 0.1s ease-in;
   border: none;
+  margin-right: 4px;
   border-radius: 4px;
   outline: none;
   cursor: pointer; }
@@ -113,7 +121,14 @@ input:checked + .slider:before {
 .button_small:hover, .button_large:hover {
   background-color: grey; }
 
-.dropdown_small, .dropdown_large, .date_input {
+.button_small {
+  width: 80px; }
+
+.button_large {
+  width: 160px; }
+
+/*input fields*/
+.dropdown_small, .dropdown_large, .date_input, .input, .axis_input {
   height: 30px;
   font-size: 20px;
   box-sizing: border-box;
@@ -122,7 +137,7 @@ input:checked + .slider:before {
   border-color: transparent;
   transition: border 0.1s ease-in;
   outline: none;
-  margin-bottom: 20px; }
+  margin-bottom: 15px; }
 
 .dropdown_small:focus, .dropdown_large:focus {
   background-color: white;
@@ -131,7 +146,7 @@ input:checked + .slider:before {
   border-color: #1e2a63;
   transition: border 0.1s ease-in; }
 
-.input, .date_input {
+.input, .date_input, .axis_input {
   width: 180px;
   height: 30px;
   font-size: 20px;
@@ -139,6 +154,9 @@ input:checked + .slider:before {
 
 .date_input {
   width: 108px; }
+
+.axis_input {
+  width: 90px; }
 
 .input:focus {
   background-color: white;
@@ -156,6 +174,7 @@ input:checked + .slider:before {
   margin-right: -50%;
   transform: translate(-50%, -100%); }
 
+/*fonts*/
 .red {
   color: red; }
 
@@ -175,10 +194,13 @@ input:checked + .slider:before {
 .inline {
   float: left; }
 
+/*list*/
 ul {
   border: 0px;
   padding-left: 0px;
-  text-align: justify; }
+  text-align: justify;
+  margin-top: 0px;
+  margin-bottom: 0px; }
 
 ul:after {
   content: '';
@@ -193,29 +215,3 @@ li {
   display: inline-block;
   margin-right: -.25em;
   position: relative; }
-
-/*ul:after {
-    content: '';
-    display: inline-block;
-    width: 100%;
-}
-
-ul:before {
-    content: '';
-    display: block;
-    margin-top: -1.25em;
-}
-
-li {
-    background-color: hotPink;
-    color: #fff;
-    display: inline-block;
-    font: 1em/1.5 sans-serif;
-    margin-right: -.25em;
-    padding: .75em 1.5em;
-    position: relative;
-    top: 1.25em;
-}*/
-/*.overlay {
-    position: fixed;
-}*/

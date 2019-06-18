@@ -16,18 +16,20 @@ function plotData(seriesNo, cellNo) {
     var channel = "#channel_dropDown_" + _tempSeries;
     var location = cellNo;
     var style = "chart_type_" + _tempSeries;
+    var yMin = "#yMin_" + _tempSeries;
+    var yMax = "#yMax_" + _tempSeries;
+
     // Check whether default dates are being used
-    if (document.getElementById('chart_period_' + _tempSeries).style.display === "none") {
+    if (document.getElementById('dateIcon' + _tempSeries).style.display === 'none') {
         _tempSeries = 1;
     }
-    // plot data
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
-
+    
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
-                ajaxPlotLiveData(start, end, channel, location, style, seriesNo)
+                ajaxPlotLiveData(start, end, channel, location, style, seriesNo, yMin, yMax)
             }
             else {
                 alert("Please enter valid end date")
@@ -43,14 +45,9 @@ function plotData(seriesNo, cellNo) {
 };
 
 // called from AJAX
-function plotChart(dataFeed, colName, plotType, seriesNo) {
-
+function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart'));
-   // document.getElementById('placeholder_text').style.display = "none";
-    ////document.getElementById('chart').style.display = "normal";
-    //var chartHtml = '<div id="chart" style="width:inherit; height:inherit; display:none"></div>';
-    //document.getElementById('chartContainer').innerHTML = chartHtml;
     if (seriesNo === 0) {
         document.getElementById('middle').style.visibility = "visible";
     }
@@ -59,9 +56,10 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     }
     // Initialise arrays
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
+        //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
         document.getElementById('placeholder_text').style.display = "none";
-        //document.getElementById('chart').style.display = "inline-block";
+
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];
@@ -83,13 +81,13 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         window.yAxisList[seriesNo] = [];
     };
     // Process data
-    var myArr = jQuery.parseJSON(dataFeed);
-    for (var i = 0; i < myArr.length; i++) {
-        datetimeArray[seriesNo].push(moment(myArr[i].DateTime).format('DD/MM/YYYY HH:mm'));
-        dataArray[seriesNo].push(myArr[i].Value);
-        labelArray[seriesNo].push(myArr[i].Label);
+    var myArray = jQuery.parseJSON(dataFeed);
+    for (var i = 0; i < myArray.length; i++) {
+        datetimeArray[seriesNo].push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
+        dataArray[seriesNo].push(myArray[i].Value);
+        labelArray[seriesNo].push(myArray[i].Label);
         // generate x-y data
-        seriesData[seriesNo].push([myArr[i].DateTime, myArr[i].Value])
+        seriesData[seriesNo].push([myArray[i].DateTime, myArray[i].Value])
     } // push and pop http://book.mixu.net/node/ch5.html
     // Series name
     window.seriesName[seriesNo] = colName;
@@ -122,6 +120,19 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     else {
         axisOffset = 0
     };
+    if (yMin.length > 0) {
+        var ymin = yMin;
+    }
+    else {
+        var ymin = null;
+    }
+    if (yMax.length > 0) {
+        var ymax = yMax;
+    }
+    else {
+        var ymax = null;
+    }
+
     // Add yAxis
     window.yAxisList[seriesNo] = {
         type: 'value',
@@ -129,7 +140,8 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
         position: axisPosition,
         offset: axisOffset,
         nameRotate: 10,
-
+        min: ymin,
+        max: ymax,
         splitLine: {
             lineStyle: { opacity: '0' }
         }
@@ -162,6 +174,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
             realtime: true,
             showDetail: false,
             start: 0,
+            handleIcon: 'M10.7,11.9H9.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z',
             end: 100
         },
         xAxis: {
@@ -183,16 +196,84 @@ function plotChart(dataFeed, colName, plotType, seriesNo) {
     myChart.setOption(option);
 };
 
-function downloadData() {
+function downloadDataset(dataFeed) {
+    // Process data
+    var myArray = jQuery.parseJSON(dataFeed);
+
+    var csvContent = '';
+    var row = "";
+
+    for (var index in myArray[0]) {
+        row += index + ',';
+    }
+
+    row = row.slice(0, -1);
+    csvContent += row + '\r\n';
+
+    for (var i = 0; i < myArray.length; i++) {
+        var row = "";
+
+        for (var index in myArray[i]) {
+            if (index === "Time") {
+                var _time = moment(myArray[i][index]).format('DD/MM/YY HH:mm');
+                row += '"' + _time + '",';
+            }
+            else {
+                row += '"' + myArray[i][index] + '",';
+            }
+        }
+        row.slice(0, row.length - 1);
+        csvContent += row + '\r\n';
+    }
+    if (csvContent == '') {
+        alert("Invalid data");
+        return;
+    }
+    downloadCsv(csvContent);
+}
+
+function downloadData(section) {
     var lineArray = [];
+
+    if (section === 0) {
+        // export all
+    }
+    else if (section === 1) {
+        // export visible
+        var myChart = echarts.init(document.getElementById('chart'));
+        var axis = myChart.getModel().option.xAxis[0];
+        if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
+            // take start and end points as plotted
+            section = 0;
+        }
+        else {
+            //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
+            var startTime = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
+            var endTime = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
+        }
+    }
+
     for (var i = 0; i < window.dataArray.length; i++) {
         lineArray.push("DateTime (DD/MM/YYYY HH:mm)," + window.seriesName[i]);
         window.dataArray[i].forEach(function (infoArray, index) {
-            var line = datetimeArray[i][index] + ',' + infoArray;
-            lineArray.push(line);
+            if (section === 0) {
+                var line = datetimeArray[i][index] + ',' + infoArray;
+                lineArray.push(line);
+            }
+            else if (section === 1) {
+                if (datetimeArray[i][index] > startTime && datetimeArray[i][index] <= endTime) {
+                    var line = datetimeArray[i][index] + ',' + infoArray;
+                    lineArray.push(line);
+                }
+            }
         });
     }
+
     var csvContent = lineArray.join('\n');
+    downloadCsv(csvContent);
+};
+
+function downloadCsv(csvContent) {
     var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
     var fileName = "ChartData.csv";
     if (navigator.msSaveBlob) { // IE 10+
@@ -210,4 +291,4 @@ function downloadData() {
             document.body.removeChild(link);
         }
     }
-};
+}

@@ -13,6 +13,7 @@ using System.Linq.Expressions;
 using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
 using UtilitiesExtensionsLib.Utilities;
+using System.Data;
 
 namespace MODS.Pages.Services.Charting
 {
@@ -68,11 +69,20 @@ namespace MODS.Pages.Services.Charting
 
             using (TestEngContext context = new TestEngContext())
             {
-                // chartDatas = ChartLinqQueries.GetLastValues(context, column, locID, _points);
                 chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
             }
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
+        }
 
+        public IActionResult OnPostExportAllData(string locID, string from, string to)
+        {
+            List<LiveData> chartDataGlobal = new List<LiveData>();
+
+            using (TestEngContext context = new TestEngContext())
+            {
+                chartDataGlobal = ChartLinqQueries.GetDataBetweenGlobal(context, locID, from, to);
+            }
+            return new JsonResult(JsonConvert.SerializeObject(chartDataGlobal, Formatting.None));
         }
 
         public class ResponseMessage
@@ -87,19 +97,12 @@ namespace MODS.Pages.Services.Charting
         public string ChannelDropDownHTML()
         {
             //pulls list of channels from NormNames table
-            //TestEngContext context = new TestEngContext();
-
             ////https://docs.microsoft.com/en-us/aspnet/core/data/ef-rp/update-related-data?view=aspnetcore-2.2
-
-            //List<string> channels = ListClassProperties.PropertiesFromType(context.LiveData).ToList();
-            //return CommonDD(channels);
             LiveData _liveData = new LiveData();
             List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
                 .OrderBy(x => x)
                 .ToList();
-            //string dropdown = HtmlBuilder.BuildDropdown(channels);
             return CommonDD(channels);
-
         }
 
         public string CellDropDownHTML()
@@ -131,6 +134,33 @@ namespace MODS.Pages.Services.Charting
             public string Value { get; set; }
             public string Label { get; set; }
             public string Location { get; set; }
+        }
+
+        public class ChartDataGlobal
+        {
+            public DateTime? DateTime { get; set; }
+            public List<string> Value { get; set; }
+            public string Label { get; set; }
+            public string Location { get; set; }
+        }
+
+        public class ChartDataGeneric
+        {
+            public string Name { get; set; }
+            public string Value { get; set; }
+        }
+
+        public string GeneratePage()
+        {
+            string html = string.Empty;
+            // Create plot area
+
+            // Create channel config area
+
+            // Create buttons
+
+
+            return html;
         }
     }
 }

@@ -177,11 +177,13 @@ function redirect(type) {
     });
 }
 
-function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
+function ajaxPlotLiveData(start, end, channel, location, style, seriesNo, yMin, yMax) {
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
     var locID_dd = location;
+    var yMin = $(yMin).val();
+    var yMax = $(yMax).val();
     if (document.getElementById(style).checked) {
         var plot_type = "bar";
     } else {
@@ -206,20 +208,63 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotChart(retData, column_dd, plot_type, seriesNo);
+            plotChart(retData, column_dd, plot_type, seriesNo, yMin, yMax);
         },
         error: function () {
-            alert("AJAX Request Failed, Contact Support");
+            alert("AJAX request failed. Contact support");
         }
     })
 }
 
-function AjaxDownload() {
+function AjaxDownload(section) {
     if (typeof window.dataArray === 'undefined' || window.dataArray === null) {
         alert('Plot some data first')
     }
     else {
-        downloadData();
+        if (section < 2) {
+            downloadData(section);
+        }
+        else {
+            // download all data
+
+            //ajax call vars
+            var pathname = window.location.pathname;
+            var handler = "?handler=ExportAllData";
+            var actionpath = pathname + handler;
+            // export visible
+            var myChart = echarts.init(document.getElementById('chart'));
+            var axis = myChart.getModel().option.xAxis[0];
+            if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
+                // Find min and max start time from input boxes
+                var date_from = $("#from_1").val();
+                var date_to = $("#to_1").val();
+            }
+            else {
+                //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
+                var date_from = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
+                var date_to = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
+            }
+            var dropDown = "cell_dropDown_1";
+            var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10)+1;
+            $.ajax({
+                headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+                type: 'POST',
+                url: actionpath,
+                data: {
+                    locID: locID_dd,
+                    from: date_from,
+                    to: date_to
+                },
+                ContentType: "application/Json;Charset=utf-8",
+                dataType: 'json',
+                success: function (retData) {
+                    downloadDataset(retData);
+                },
+                error: function () {
+                    alert("AJAX request failed. Contact support");
+                }
+            })
+        }
     }
 }
 
