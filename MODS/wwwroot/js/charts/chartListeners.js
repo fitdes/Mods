@@ -24,13 +24,13 @@
         AjaxDownload(2);
     });
     // change dates
-    $("#add_date_2").on("click", function () {
+    $("#addDate2").on("click", function () {
         changeDates(2);
     });
     $("#dateIcon2").on("click", function () {
         changeDates(2);
     });
-    $("#add_date_3").on("click", function () {
+    $("#addDate3").on("click", function () {
         changeDates(3);
     });
     $("#dateIcon3").on("click", function () {
@@ -51,12 +51,12 @@ function _plotData(series) {
 
 function changeDates(i) {
     if (document.getElementById("dateIcon" + i).style.display === 'none') {
-        document.getElementById("add_date_" + i).style.display = 'none';
+        document.getElementById("addDate" + i).style.display = 'none';
         document.getElementById("dateIcon" + i).style.display = 'inherit';
         document.getElementById("chart_period_" + i).style.visibility = 'visible';
     }
     else {
-        document.getElementById("add_date_" + i).style.display = 'inherit';
+        document.getElementById("addDate" + i).style.display = 'inherit';
         document.getElementById("dateIcon" + i).style.display = 'none';
         document.getElementById("chart_period_" + i).style.visibility = 'hidden';
     }    

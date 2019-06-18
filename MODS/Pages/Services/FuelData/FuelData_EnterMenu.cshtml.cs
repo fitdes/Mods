@@ -5,7 +5,7 @@ using System.IO;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
 using Microsoft.AspNetCore.Hosting;
-using MODS.Pages.PDFStorage;
+using MODS.Utils.PDFUtils;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -36,7 +36,6 @@ namespace MODS.Pages.Services.FuelData
                 PdfDataTags.DataAndSourceDoc dataAndSourceDoc;
                 using (MemoryStream memStream = new MemoryStream())
                 {
-                    PDF.Save(ThisFile, _env);
                     ThisFile.CopyTo(memStream);
                     byte[] pdfBytes = memStream.ToArray();
                     dataAndSourceDoc = PdfImport.ImportPdf(memStream, ThisFile.FileName, pdfBytes);

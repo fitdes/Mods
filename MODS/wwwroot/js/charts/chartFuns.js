@@ -5,8 +5,8 @@
         var to = "#to_" + i;
         dateBetweenPicker("#from_" + i, "#to_" + i);
     }
-    // font colour
-
+    // expand config section
+    accordionMenu(1);
     chartListeners();
 };
 
@@ -50,6 +50,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     var myChart = echarts.init(document.getElementById('chart'));
     if (seriesNo === 0) {
         document.getElementById('middle').style.visibility = "visible";
+        accordionMenu(0);
     }
     else {
         document.getElementById('right').style.visibility = "visible";
