@@ -1,4 +1,5 @@
-﻿.accordionbutton_threebutton_save, .accordionbutton_threebutton_submit, .accordionbutton_twobutton_submit, .accordionbutton_onebutton {
+﻿//accordionButton threeButton/twoButton/oneButtn left/right/centre
+.accordionbutton_threebutton_save, .accordionbutton_threebutton_submit, .accordionbutton_twobutton_submit, .accordionbutton_onebutton {
 	position: relative;
 	width: 19.6%;
 	height: 50px;
@@ -12,7 +13,8 @@
 	outline: none;
 	cursor: pointer;
 }
-.accordionbutton_threebutton_back, .accordionbutton_twobutton_back {	/*left, centre and right (fBx_left etc.)*/
+
+.accordionbutton_threebutton_back, .accordionbutton_twobutton_back { /*left, centre and right (fBx_left etc.)*/
 	position: absolute;
 	bottom: 10px;
 	width: 19.6%;
@@ -27,21 +29,27 @@
 	outline: none;
 	cursor: pointer;
 }
+
 .accordionbutton_threebutton_save {
 	margin-left: 19.5%
 }
+
 .accordionbutton_threebutton_submit {
 	margin-left: 0.6%;
 }
+
 .accordionbutton_threebutton_back {
 	margin-left: 59.3%;
 }
+
 .accordionbutton_twobutton_submit {
 	margin-left: 30.3%;
 }
+
 .accordionbutton_twobutton_back {
 	margin-left: 50.1%;
 }
+
 .accordionbutton_onebutton {
 	margin-left: 40.2%;
 }
