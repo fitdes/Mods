@@ -20,11 +20,13 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/entermenus/entermenu.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
 	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
 	<script src="~/js/forms/enterMenus/enterMenuTables.js" type="text/javascript"></script>
+	<script src="~/js/forms/enterMenus/enterMenuListeners.js" type="text/javascript"></script>
 	<script src="~/js/forms/enterMenus/newHeadEnterMenuListeners.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js"></script>
 
@@ -34,18 +36,20 @@
 </head>
 
 <body>
-	<div class="entermenu_container">
-		<div class="entermenu_create">
-			<div class="formTextDiv">Create New Cylinder Head (New Part No and New Serial No):</div>
-			<form method="post">
+	<div>
+		<div class="formTextDiv">Create New Cylinder Head (New Part No and New Serial No):</div>
+		<form method="post">
+			<div class="formSubmitButtonDiv">
 				<button class="formSubmitButton fB1" type="submit" asp-page-handler="Create">New PN/SN</button>
-			</form>
-		</div>
+			</div>
+		</form>
 	</div>
 	<hr />
-	<div class="entermenu_container" id="update">
+	<div>
 		<div class="formTextDiv">Create New Cylinder Head (Existing Part No, New Serial No):</div>
-		<button class="formSubmitButton fB1">Existing PN/New SN</button>
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="updateButton">Existing PN/New SN</button>
+		</div>
 		<div id="enterMenuUpdateDiv" style="display: none">
 			<div class="formTextDiv">Choose Part No to Use:</div>
 			<form method="post">
@@ -79,10 +83,12 @@
 			</div>
 		</div>
 	</div>
-	<hr style="height: 1px" />
-	<div class="entermenu_container">
-		<div class="formTextDiv" id="edit">Correct Errors in Existing Cylinder Heads:</div>
-		<button class="formSubmitButton fB1">Correct Errors</button>
+	<hr />
+	<div>
+		<div class="formTextDiv">Correct Errors in Existing Cylinder Heads:</div>
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="editButton">Correct Errors</button>
+		</div>
 		<div id="enterMenuEditDiv" style="display: none">
 			<div class="formTextDiv">Choose Cylinder Head to Edit:</div>
 			<form method="post">
@@ -120,6 +126,7 @@
 	</div>
 
 	<script>
+		enterMenuListeners();
 		newHeadEnterMenuListeners();
 	</script>
 

@@ -26,7 +26,6 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 		[BindProperty]
 		public string HeadMeasCheck { get; set; }
 		[BindProperty]
-		[Range(1, 12, ErrorMessage = "1 \u2264 Cylinder Number \u2264 12")]
 		public int CylNo { get; set; }
 		[BindProperty]
 		public List<CylVol> CylVols { get; set; } = new List<CylVol>();
