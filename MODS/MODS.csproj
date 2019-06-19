@@ -51,6 +51,7 @@
   <ItemGroup>
     <Folder Include="wwwroot\css\pages\loginLogout\" />
     <Folder Include="wwwroot\css\pages\dataViewer\" />
+    <Folder Include="wwwroot\css\pages\information\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

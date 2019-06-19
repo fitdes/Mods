@@ -1,0 +1,13 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.loginLogoutDiv {
+  margin-bottom: 10px; }
+
+.loginLogoutButtonDiv {
+  position: relative;
+  width: 100%;
+  height: 50px; }

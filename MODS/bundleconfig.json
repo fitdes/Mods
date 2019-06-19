@@ -67,6 +67,15 @@
 			"wwwroot/css/objects/formElements/formTables.min.css"
 		]
 	},
+	//login/logout form elements
+	{
+		"outputFileName": "wwwroot/css/loginLogoutFormElements.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.min.css",
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.min.css",
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.min.css"
+		]
+	},
 	//
 	//#####js#####
 	//

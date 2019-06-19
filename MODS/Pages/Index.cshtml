@@ -26,37 +26,33 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/pages/login_page.css" />
+	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
 </head>
 
 <body>
 	<div id="loginmenu_container">
-		<div class="loginmenu_datacontainer">
-			<div class="loginmenu_text">Username:</div>
-			<div class="loginmenu_data">@userName</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutHeaderDiv">Username:</div>
+			<div class="loginLogoutTextDiv">@userName</div>
 		</div>
-		<div class="loginmenu_datacontainer">
-			<div class="loginmenu_text">Name:</div>
-			<div class="loginmenu_data">@name</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutHeaderDiv">Name:</div>
+			<div class="loginLogoutTextDiv">@name</div>
 		</div>
-		<div class="loginmenu_datacontainer">
-			<div class="loginmenu_text">Email:</div>
-			<div class="loginmenu_data">@email</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutHeaderDiv">Email:</div>
+			<div class="loginLogoutTextDiv">@email</div>
 		</div>
-		<div class="loginmenu_datacontainer">
-			<div class="loginmenu_text">Account Type:</div>
-			<div class="loginmenu_data">@accessLevelString (Clearance @accessLevel)</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutHeaderDiv">Account Type:</div>
+			<div class="loginLogoutTextDiv">@accessLevelString (Clearance @accessLevel)</div>
 		</div>
-		<div class="loginmenu_buttons">
-			<!-- associate buttons with specific handler methods in the associated pagemodel (ie. call a specific C# function when you
-				press a button) using "form" and "asp-page-handler" elements -->
+		<div class="loginLogoutButtonDiv">
 			<form asp-page-handler="Submit" method="post">
-				<!-- call OnPostSubmit function -->
-				<button id="loginmenu_submit" type="submit">Login</button>
+				<button class="loginLogoutButton lLB2_left" type="submit">Login</button>
 			</form>
 			<form asp-page-handler="DifferentUser" method="post">
-				<!-- call OnPostDifferentUser function -->
-				<button id="loginmenu_differentuser" type="submit">Login (Different User)</button>
+				<button class="loginLogoutButton lLB2_right" type="submit">Login (Different User)</button>
 			</form>
 		</div>
 	</div>

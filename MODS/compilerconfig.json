@@ -150,5 +150,17 @@
   {
     "outputFile": "wwwroot/css/pages/engineConfigurationForm/engineConfigForm.css",
     "inputFile": "wwwroot/css/pages/engineConfigurationForm/engineConfigForm.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.scss"
   }
 ]
