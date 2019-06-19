@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using MODS;
 
 namespace MODS.FormsTablesLib
 {
@@ -13,6 +14,9 @@ namespace MODS.FormsTablesLib
         private static readonly string _idParam = "{1}";
         private static readonly string _divOpen = "<div";
         private static readonly string _divClose = "</div>";
+        private static readonly string _selectOpen = "<select";
+        private static readonly string _selectClose = "</select>";
+        private static readonly string _style = "style=\"";
         #endregion
 
         #region table header html
@@ -136,17 +140,84 @@ namespace MODS.FormsTablesLib
             return listHTML;
         }
 
-        public static string BuildChartConfig(int location = 1, int chart = 1)
+        public static string BuildChartConfig(List<string> dbChannels, int section = 1, int series = 1)
         {
             // location = 1 (left), 2 (middle) or 3 (right)
             // chart = 1, 2, 3... n
             string html = null;
+            List<string> classItems = new List<string>();
+            //Config section within <div class="accordion_datacontainer">
+            classItems.Add("chartConfig");
+            html += BuildOpeningSection(_divOpen, classItems, $"chartConfig_{section}_{series}", null);
+            html += _listUnorderedOpen;
+            html += _listItemOpen;
 
-            //Config section
-            html += _divOpen + "id=chartConfig_" + location + "_" + chart + _closeTag;
-
+            //** plotConfig **
+            classItems.Clear();
+            classItems.Add("plotConfig");
+            html += BuildOpeningSection(_divOpen, classItems, null, null);
+            //cell selector dropdown div
+            classItems.Clear();
+            classItems.Add("channel_select");
+            classItems.Add("global_text");
+            html += BuildOpeningSection(_divOpen, classItems, null, "display:flex");
+            classItems.Clear();
+            classItems.Add("dropdown_small");
+            classItems.Add("global_text");
+            html += BuildOpeningSection(_selectOpen, classItems, $"cell_dropDown_{section}_{series}", null);
+            html += BuildDropdown(CellDropDownHTML());
+            html += _selectClose;
+            html += _divClose;
+            //channel selector dropdown div
+            classItems.Clear();
+            classItems.Add("channel_select");
+            classItems.Add("global_text");
+            html += BuildOpeningSection(_divOpen, classItems, null, null);
+            classItems.Clear();
+            classItems.Add("dropdown_large");
+            classItems.Add("global_text");
+            html += BuildOpeningSection(_selectOpen, classItems, $"channel_dropDown_{section}_{series}", null);
+            html += BuildDropdown(dbChannels);
+            html += _selectClose;
+            html += _divClose;
+            html += _divClose;
 
             return html;
+        }
+
+        private static string BuildOpeningSection(string sectionType, List<string> classItems, string id, string CSS)
+        {
+            string html = sectionType;
+            if (classItems.Count > 0)
+            {
+                html += " " + _class;
+                foreach (string _classItem in classItems)
+                {
+                    html += _classItem + " ";
+                }
+                html += _close;
+            }
+            if (id != null)
+            {
+                html += _id + id + _close;
+            }
+            if (CSS != null)
+            {
+                html += "style=\"" + CSS + _close;
+            }
+            html += _closeTag;
+            return html;
+        }
+
+        private static List<string> CellDropDownHTML(int cellCount = 12)
+        {
+            // creates drop-down Test Cell list for input into BuildDropdown function
+            List<string> list = new List<string>();
+            for (int i = 1; i < cellCount + 1; i++)
+            {
+                list.Add(($"Test Cell " + i.ToString()));
+            }
+            return list;
         }
     }
 }

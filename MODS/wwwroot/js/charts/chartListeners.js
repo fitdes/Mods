@@ -1,17 +1,17 @@
 ﻿function chartListeners() {
 
     // plot data
-    $("#plot_data").on("click", function () {
-        plotData();
+    $(".plot_data").on("click", function () {
+        __plotData(this);
     });
     $("#plot_data_1").on("click", function () {
-        _plotData(0);
+        _plotData(0, 1);
     });
     $("#plot_data_2").on("click", function () {
-        _plotData(1);
+        _plotData(1, 1);
     });
     $("#plot_data_3").on("click", function () {
-        _plotData(2);
+        _plotData(2, 1);
     });
 
     // download series
@@ -47,10 +47,26 @@ function changePlot(image) {
     alert(x);
 }
 
-function _plotData(series) {
-    var dropDown = "cell_dropDown_" + (parseInt(series) + 1);
+function _plotData(series, section) {
+    var dropDown = "cell_dropDown_" + (parseInt(series) + 1 + "_" + section);
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
-    plotData(series, cellNo + 1);
+    plotData(series, section, cellNo + 1);
+}
+
+function __plotData(buttonId) {
+    switch (buttonId.id) {
+        case "plot_1_1":
+            var series = 1;
+            var section = 1;
+            break;
+        default:
+            var series = 1;
+            var section = 1;
+            break;
+    }
+    var dropDown = "cell_dropDown_" + series + "_" + section;
+    var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
+    plotData(series, section, cellNo + 1);
 }
 
 function changeDates(iconID) {

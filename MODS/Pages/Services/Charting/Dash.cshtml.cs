@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
 using UtilitiesExtensionsLib.Utilities;
 using System.Data;
+using FormsTablesLib;
 
 namespace MODS.Pages.Services.Charting
 {
@@ -153,6 +154,16 @@ namespace MODS.Pages.Services.Charting
         public string GeneratePage()
         {
             string html = string.Empty;
+
+            // inaccessible from library
+            LiveData _liveData = new LiveData();
+            List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
+                .OrderBy(x => x)
+                .ToList();
+
+            html = HtmlBuilder.BuildChartConfig(channels);
+
+
             // Create plot area
 
             // Create channel config area

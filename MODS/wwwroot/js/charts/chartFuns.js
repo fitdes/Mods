@@ -3,16 +3,16 @@
     for (var i = 1; i < 4; i++) {
         var from = "#from_" + i;
         var to = "#to_" + i;
-        dateBetweenPicker("#from_" + i, "#to_" + i);
+        dateBetweenPicker("#from_1_" + i, "#to_1_" + i);
     }
     // expand config section
     accordionMenu(0);
     chartListeners();
 };
 
-function plotData(seriesNo, cellNo) {
+function plotData(seriesNo, section, cellNo) {
     // +1 for model variables
-    var _tempSeries = parseInt(seriesNo, 10) + 1;
+    var _tempSeries = section + "_" + parseInt(seriesNo, 10);
     var channel = "#channel_dropDown_" + _tempSeries;
     var location = cellNo;
     var style = "chart_type_" + _tempSeries;
@@ -20,8 +20,8 @@ function plotData(seriesNo, cellNo) {
     var yMax = "#yMax_" + _tempSeries;
 
     // Check whether default dates are being used
-    if (document.getElementById('shareDate' + _tempSeries).style.display === 'none') {
-        _tempSeries = 1;
+    if (document.getElementById('shareDate_' + _tempSeries).style.display === 'none') {
+        _tempSeries = section + "_1";
     }
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
@@ -47,7 +47,7 @@ function plotData(seriesNo, cellNo) {
 // called from AJAX
 function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
-    var myChart = echarts.init(document.getElementById('chart'));
+    var myChart = echarts.init(document.getElementById('chart_1_1'));
     if (seriesNo === 0) {
         document.getElementById('middle').style.visibility = "visible";        
     }
