@@ -42,10 +42,17 @@
     };
 };
 
-function changePlot(image) {
-    var x = image.id;
-    alert(x);
-}
+function changePlot(icon) {
+    // Get chosen chart type
+    var el;
+    var prefix = 'graphType_1_1_';
+    for (var i = 1; el = document.getElementById(prefix + i); i++) {
+        if ($(el).hasClass("active")) {
+            el.classList.remove("active");
+            }
+        }    
+    document.getElementById(icon.id).classList.add("active");
+};
 
 function _plotData(series, section) {
     var dropDown = "cell_dropDown_" + section + "_" + (parseInt(series) + 1);
