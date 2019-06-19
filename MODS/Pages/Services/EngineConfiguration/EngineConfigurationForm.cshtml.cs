@@ -213,6 +213,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//insert new records or update existing records based on comparison
 				if (formType == "new")
 				{
+					//check if engine number exists --> if yes, switch formtype to edit
 					ECFDbChange.Insert(formType, newEng, newOil, newCoolant, newTurbConfig, newTurb, newCamConfig, newHeadConfig, newInjConfig, 
 						newPistonConfig, context);
 				}
