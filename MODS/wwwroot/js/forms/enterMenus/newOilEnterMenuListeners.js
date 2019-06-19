@@ -1,7 +1,7 @@
 ﻿function newOilEnterMenuListeners() {
 	//##### buttons #####
 	//edit
-	$(".formSubmitButton fB1").on("click", function () {
+	$("#editButton").on("click", function () {
 		showEditOnly();
 	});
 	//##### accordion buttons (filter menus) #####

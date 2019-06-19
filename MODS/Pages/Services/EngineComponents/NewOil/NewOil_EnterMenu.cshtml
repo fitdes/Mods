@@ -18,7 +18,8 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/entermenus/entermenu.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
 	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
@@ -32,18 +33,20 @@
 </head>
 
 <body>
-	<div class="entermenu_container">
-		<div class="entermenu_create">
-			<div class="formTextDiv">Create New Oil Type:</div>
-			<form method="post">
+	<div>
+		<div class="formTextDiv">Create New Oil Type:</div>
+		<form method="post">
+			<div class="formSubmitButtonDiv">
 				<button class="formSubmitButton fB1" type="submit" asp-page-handler="Create">Create New</button>
-			</form>
-		</div>
+			</div>
+		</form>
 	</div>
 	<hr />
-	<div class="entermenu_container">
-		<div class="formTextDiv" id="edit">Correct Errors in Existing Oil Types:</div>
-		<button class="formSubmitButton fB1">Correct Errors</button>
+	<div>
+		<div class="formTextDiv">Correct Errors in Existing Oil Types:</div>
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="editButton">Correct Errors</button>
+		</div>
 		<div id="enterMenuEditDiv" style="display: none">
 			<div class="formTextDiv">Choose Oil Type to Edit:</div>
 			<form method="post">
