@@ -117,11 +117,11 @@ function maxComponentNoFn(formArea) {
             break;
         case "engineConfig_piston":
             //same as cylinderNo
-            maxComponentNo = $("#engineConfig_cylinders").val();
+            maxComponentNo = $("#engineConfigCylNumInput").val();
             break;
         case "engineConfig_injector":
             //cylinderNo * injectors per cylinder
-            var cylNo = $("#engineConfig_cylinders").val();
+            var cylNo = $("#engineConfigCylNumInput").val();
             var perCyl = $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
             if (!cylNo) {
                 maxComponentNo = perCyl;
