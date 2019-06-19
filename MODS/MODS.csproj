@@ -50,6 +50,7 @@
   <ItemGroup>
     <Folder Include="wwwroot\css\pages\engineConfigurationForm\" />
     <Folder Include="wwwroot\css\pages\loginLogout\" />
+    <Folder Include="wwwroot\css\pages\dataViewer\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

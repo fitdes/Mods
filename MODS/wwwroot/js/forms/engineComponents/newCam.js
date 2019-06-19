@@ -8,17 +8,14 @@
 	}
 	if (formType == "upd") {
 		$("#newCam_type_dropDown").prop("disabled", true);
+		$("#newCam_type_dropDown").addClass("fI_readOnly");
 		$("#newCam_pn_input").prop("readonly", true);
-		$("#newCam_pn_input").removeClass("formInput");
 		$("#newCam_pn_input").addClass("fI_readOnly");
 		$("#newCam_description_input").prop("readonly", true);
-		$("#newCam_description_input").removeClass("formInput");
 		$("#newCam_description_input").addClass("fI_readOnly");
 		$("#newCam_duration_input").prop("readonly", true);
-		$("#newCam_duration_input").removeClass("formInput");
 		$("#newCam_duration_input").addClass("fI_readOnly");
 		$("#newCam_maxLift_input").prop("readonly", true);
-		$("#newCam_maxLift_input").removeClass("formInput");
 		$("#newCam_maxLift_input").addClass("fI_readOnly");
 	}
 }
