@@ -66,7 +66,7 @@ function __plotData(buttonId) {
                 case 2:
                     var chartType = "bar";
                     break;
-                case 3:                
+                case 3:
                     var chartType = "contour";
                     break;
                 default:
@@ -74,8 +74,6 @@ function __plotData(buttonId) {
             }
         }
     }
-
-
     switch (buttonId.id) {
         case "plot_1_1":
             var section = 1;
