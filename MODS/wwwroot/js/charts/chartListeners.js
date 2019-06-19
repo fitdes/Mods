@@ -37,7 +37,7 @@
 
     // resize
     window.onresize = function () {
-        myChart = echarts.init(document.getElementById('chart'));
+        myChart = echarts.init(document.getElementById('chart_1_1'));
         myChart.resize();
     };
 };
@@ -48,47 +48,79 @@ function changePlot(image) {
 }
 
 function _plotData(series, section) {
-    var dropDown = "cell_dropDown_" + (parseInt(series) + 1 + "_" + section);
-    var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
-    plotData(series, section, cellNo + 1);
+    var dropDown = "cell_dropDown_" + section + "_" + (parseInt(series) + 1);
+    var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
+    plotData(series, section, cellNo);
 }
 
 function __plotData(buttonId) {
+    // Get chosen chart type
+    var el;
+    var prefix = 'graphType_1_1_';
+    for (var i = 1; el = document.getElementById(prefix + i); i++) {
+        if ($(el).hasClass("active")) {
+            switch (i) {
+                case 1:
+                    var chartType = "line";
+                    break;
+                case 2:
+                    var chartType = "bar";
+                    break;
+                case 3:                
+                    var chartType = "contour";
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+
     switch (buttonId.id) {
         case "plot_1_1":
-            var series = 1;
             var section = 1;
+            var series = 1;
+            break;
+        case "plot_1_2":
+            var section = 1;
+            var series = 2;
             break;
         default:
-            var series = 1;
             var section = 1;
+            var series = 3;
             break;
     }
-    var dropDown = "cell_dropDown_" + series + "_" + section;
+    var dropDown = "cell_dropDown_" + section + "_" + series;
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
-    plotData(series, section, cellNo + 1);
-}
+    plotData(series, section, cellNo + 1, chartType);
+};
 
 function changeDates(iconID) {
     switch (iconID.id) {
-        case "changeDate2":
-            i = 2;
+        case "changeDate_1_2":
+            i = "_1_2";
             break;
-        case "shareDate2":
-            i = 2;
+        case "shareDate_1_2":
+            i = "_1_2";
+            break;
+        case "changeDate_1_3":
+            i = "_1_3";
+            break;
+        case "shareDate_1_3":
+            i = "_1_3";
             break;
         default:
-            i = 3;
+            i = "_1_3";
             break;
     }
     if (document.getElementById("shareDate" + i).style.display === 'none') {
         document.getElementById("changeDate" + i).style.display = 'none';
         document.getElementById("shareDate" + i).style.display = 'inherit';
-        document.getElementById("chart_period_" + i).style.visibility = 'visible';
+        document.getElementById("chartPeriod" + i).style.visibility = 'visible';
     }
     else {
         document.getElementById("changeDate" + i).style.display = 'inherit';
         document.getElementById("shareDate" + i).style.display = 'none';
-        document.getElementById("chart_period_" + i).style.visibility = 'hidden';
+        document.getElementById("chartPeriod" + i).style.visibility = 'hidden';
     }
 };

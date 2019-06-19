@@ -53,7 +53,7 @@
                 <div class="accordion_panel">
                     <div class="accordion_datacontainer">
 
-                        @Html.Raw(Model.GeneratePage())
+                        @Html.Raw(Model.BuildCellChannel(1, 1))
                         @*<div class="chartConfig" id="chartConfig_1_1">
                             <ul>
                             <li>
@@ -70,32 +70,33 @@
                             </div>
                             </div>*@
 
-                        <div id="chart_period_1_1" style="display:flex">
-                            <img class="imageIcon" id="shareDate_1_1" src="~/images/logos-icons_png/calendar.png" alt="Date" />
-                            <div>
-                                @*http://jqueryui.com/datepicker/#dropdown-month-year*@
-                                <input class="date_input global_text" type="text" id="from_1_1" size="8">
-                                <text class="global_text bold">–</text>
-                                <input class="date_input global_text" type="text" id="to_1_1" size="8">
-                            </div>
-                        </div>
-                        <div class="yAxis" style="display:flex">
+                        @Html.Raw(Model.BuildDateFields(1, 1))
+                        @*<div id="chartPeriod_1_1" style="display:flex">
+                                <img class="imageIcon" id="shareDate_1_1" src="~/images/logos-icons_png/calendar.png" alt="Date" />
+                                <div>
+                                    <input class="date_input global_text" type="text" id="from_1_1" size="8">
+                                    <text class="global_text bold">–</text>
+                                    <input class="date_input global_text" type="text" id="to_1_1" size="8">
+                                </div>
+                            </div>*@
 
-                            <div class="label bold">Y<span style="vertical-align:sub">min</span></div>
-                            <input class="axis_input global_text" type="text" id="yMin_1_1">
 
-                            <div class="label bold">Y<span style="vertical-align:sub">max</span></div>
-                            <input class="axis_input global_text" type="text" id="yMax_1_1">
+                        @Html.Raw(Model.BuildYAxisConfig(1, 1))
+                        @*<div class="yAxis" style="display:flex">
+                                <div class="label bold">Y<span style="vertical-align:sub">min</span></div>
+                                <input class="axis_input global_text" type="text" id="yMin_1_1">
+                                <div class="label bold">Y<span style="vertical-align:sub">max</span></div>
+                                <input class="axis_input global_text" type="text" id="yMax_1_1">
+                            </div>*@
 
-                        </div>
                         <div class="chartOptions">
-                            <img class="imageIcon graphType active" id="line_1_1" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
+                            <img class="imageIcon graphType active" id="graphType_1_1_1" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
                             <label class="switch">
                                 <input type="checkbox" style="vertical-align: baseline" id="chart_type_1_1">
                                 <span class="slider round"></span>
                             </label>
-                            <img class="imageIcon graphType" id="bar_1_1" src="~/images/logos-icons_png/bar.png" alt="Bar" />
-                            <img class="imageIcon graphType" id="contour_1_1" src="~/images/logos-icons_png/contour.png" alt="Contour" />
+                            <img class="imageIcon graphType" id="graphType_1_1_2" src="~/images/logos-icons_png/bar.png" alt="Bar" />
+                            <img class="imageIcon graphType" id="graphType_1_1_3" src="~/images/logos-icons_png/contour.png" alt="Contour" />
                         </div>
                         <div class="plot">
                             <button class="button_large plot_data" id="plot_1_1" type="button" style="float: right;">Plot Series 1</button>
@@ -106,38 +107,38 @@
                             <div id="middle" style="visibility:hidden">
                                 <div class="plotConfig">
                                     <div class="channel_select global_text">
-                                        <select class="dropdown_small global_text" id="cell_dropDown_2">
+                                        <select class="dropdown_small global_text" id="cell_dropDown_1_2">
                                             @Html.Raw(Model.CellDropDownHTML())
                                         </select>
                                     </div>
-                                    <select class="dropdown_large global_text" id="channel_dropDown_2">
+                                    <select class="dropdown_large global_text" id="channel_dropDown_1_2">
                                         @Html.Raw(Model.ChannelDropDownHTML())
                                     </select>
                                 </div>
                                 <div id="editDate2">
-                                    <img class="imageIcon date" id="changeDate2" src="~/images/logos-icons_png/calendar_add.png" alt="Date" style="float:left" />
+                                    <img class="imageIcon date" id="changeDate_1_2" src="~/images/logos-icons_png/calendar_add.png" alt="Date" style="float:left" />
                                     <img class="imageIcon date" id="shareDate_1_2" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left; display:none" />
                                     @*<button class="button_small" id="changeDate2" type="button">Edit</button>*@
                                 </div>
-                                <div id="chart_period_2" style="visibility: hidden;">
-                                    <input class="date_input global_text" type="text" id="from_2" size="8">
+                                <div id="chartPeriod_1_2" style="visibility: hidden;">
+                                    <input class="date_input global_text" type="text" id="from_1_2" size="8">
                                     <text class="global_text">–</text>
-                                    <input class="date_input global_text" type="text" id="to_2" size="8">
+                                    <input class="date_input global_text" type="text" id="to_1_2" size="8">
                                 </div>
                                 <div class="yAxis" style="display:flex">
                                     <img class="imageIcon" src="~/images/logos-icons_png/yMin.png" alt="yMin" />
-                                    <input class="axis_input global_text" type="text" id="yMin_2">
+                                    <input class="axis_input global_text" type="text" id="yMin_1_2">
                                     <img class="imageIcon" src="~/images/logos-icons_png/yMax.png" alt="yMax" />
-                                    <input class="axis_input global_text" type="text" id="yMax_2">
+                                    <input class="axis_input global_text" type="text" id="yMax_1_2">
                                 </div>
                                 <div class="chart_options">
                                     <img class="imageIcon" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
                                     <label class="switch">
-                                        <input type="checkbox" id="chart_type_2">
+                                        <input type="checkbox" id="chart_type_1_2">
                                         <span class="slider round"></span>
                                     </label>
                                     <img class="imageIcon" src="~/images/logos-icons_png/bar.png" alt="Bar" />
-                                    <button class="button_large" id="plot_data_2" type="button">Plot Series 2</button>
+                                    <button class="button_large plot_data" id="plot_1_2" type="button">Plot Series 2</button>
                                 </div>
                             </div>
                         </li>
@@ -145,38 +146,38 @@
                             <div id="right" style="visibility:hidden">
                                 <div class="plotConfig">
                                     <div class="channel_select global_text">
-                                        <select class="dropdown_small global_text" id="cell_dropDown_3">
+                                        <select class="dropdown_small global_text" id="cell_dropDown_1_3">
                                             @Html.Raw(Model.CellDropDownHTML())
                                         </select>
                                     </div>
-                                    <select class="dropdown_large global_text" id="channel_dropDown_3">
+                                    <select class="dropdown_large global_text" id="channel_dropDown_1_3">
                                         @Html.Raw(Model.ChannelDropDownHTML())
                                     </select>
                                 </div>
                                 <div id="editDate3">
-                                    <img class="imageIcon date" id="changeDate3" src="~/images/logos-icons_png/calendar_add.png" alt="Date" style="float:left" />
+                                    <img class="imageIcon date" id="changeDate_1_3" src="~/images/logos-icons_png/calendar_add.png" alt="Date" style="float:left" />
                                     <img class="imageIcon date" id="shareDate_1_3" src="~/images/logos-icons_png/calendar.png" alt="Date" style="float:left; display:none" />
                                 </div>
-                                <div id="chart_period_3" style="visibility: hidden;">
-                                    <input class="date_input global_text" type="text" id="from_3" size="8">
+                                <div id="chartPeriod_1_3" style="visibility: hidden;">
+                                    <input class="date_input global_text" type="text" id="from_1_3" size="8">
                                     <text class="global_text">–</text>
-                                    <input class="date_input global_text" type="text" id="to_3" size="8">
+                                    <input class="date_input global_text" type="text" id="to_1_3" size="8">
                                 </div>
                                 <div class="yAxis" style="vertical-align: middle">
                                     <img class="imageIcon" src="~/images/logos-icons_png/yMin.png" alt="yMin" />
-                                    <input class="axis_input global_text" type="text" id="yMin_3">
+                                    <input class="axis_input global_text" type="text" id="yMin_1_3">
                                     <img class="imageIcon" src="~/images/logos-icons_png/yMax.png" alt="yMax" />
-                                    <input class="axis_input global_text" type="text" id="yMax_3">
+                                    <input class="axis_input global_text" type="text" id="yMax_1_3">
                                 </div>
                                 <div class="chart_options">
                                     <img class="imageIcon" src="~/images/logos-icons_png/line_graph.png" alt="Line" />
                                     <label class="switch">
-                                        <input type="checkbox" id="chart_type_3">
+                                        <input type="checkbox" id="chart_type_1_3">
                                         <span class="slider round"></span>
                                     </label>
                                     <img class="imageIcon" src="~/images/logos-icons_png/bar.png" alt="Bar" />
 
-                                    <button class="button_large" id="plot_data_3" type="button">Plot Series 3</button>
+                                    <button class="button_large plot_data" id="plot_1_3" type="button">Plot Series 3</button>
                                 </div>
                             </div>
                         </li>

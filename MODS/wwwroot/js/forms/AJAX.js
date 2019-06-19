@@ -177,18 +177,14 @@ function redirect(type) {
     });
 }
 
-function ajaxPlotLiveData(start, end, channel, location, style, seriesNo, yMin, yMax) {
+function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yMin, yMax) {
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
     var locID_dd = location;
     var yMin = $(yMin).val();
     var yMax = $(yMax).val();
-    if (document.getElementById(style).checked) {
-        var plot_type = "bar";
-    } else {
-        var plot_type = "line";
-    }
+    
     //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
@@ -201,14 +197,14 @@ function ajaxPlotLiveData(start, end, channel, location, style, seriesNo, yMin, 
         data: {
             column: column_dd,
             locID: locID_dd,
-            plotType: plot_type,
+            plotType: chartType,
             from: date_from,
             to: date_to
         },
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotChart(retData, column_dd, plot_type, seriesNo, yMin, yMax);
+            plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax);
         },
         error: function () {
             alert("AJAX request failed. Contact support");

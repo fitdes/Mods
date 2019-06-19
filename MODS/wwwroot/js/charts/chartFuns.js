@@ -10,12 +10,11 @@
     chartListeners();
 };
 
-function plotData(seriesNo, section, cellNo) {
+function plotData(seriesNo, section, cellNo, chartType) {
     // +1 for model variables
     var _tempSeries = section + "_" + parseInt(seriesNo, 10);
     var channel = "#channel_dropDown_" + _tempSeries;
     var location = cellNo;
-    var style = "chart_type_" + _tempSeries;
     var yMin = "#yMin_" + _tempSeries;
     var yMax = "#yMax_" + _tempSeries;
 
@@ -29,7 +28,7 @@ function plotData(seriesNo, section, cellNo) {
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
-                ajaxPlotLiveData(start, end, channel, location, style, seriesNo, yMin, yMax)
+                ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yMin, yMax)
             }
             else {
                 alert("Please enter valid end date")
@@ -48,6 +47,8 @@ function plotData(seriesNo, section, cellNo) {
 function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart_1_1'));
+    // zero-based array
+    seriesNo = parseInt(seriesNo) - 1;
     if (seriesNo === 0) {
         document.getElementById('middle').style.visibility = "visible";        
     }
@@ -58,7 +59,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
         //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
-        document.getElementById('placeholder_text').style.display = "none";
+       // document.getElementById('placeholder_text').style.display = "none";
         accordionMenu(1);
         window.datetimeArray = [[]];
         window.dataArray = [[]];

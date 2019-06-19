@@ -142,6 +142,8 @@ namespace MODS.FormsTablesLib
 
         public static string BuildChartConfig(List<string> dbChannels, int section = 1, int series = 1)
         {
+            // Tried - not used as is veeeerrryyyy clunky. Alternative method with clearer content used below - "BuildCellChannelFields"
+
             // location = 1 (left), 2 (middle) or 3 (right)
             // chart = 1, 2, 3... n
             string html = null;
@@ -182,6 +184,55 @@ namespace MODS.FormsTablesLib
             html += _divClose;
             html += _divClose;
 
+            return html;
+        }
+
+        public static string BuildCellChannelFields(List<string> dbChannels, int section, int series)
+        {
+            string html = null;
+            html += $"<div class=\"chartConfig\" id=\"chartConfig_{section}_{series}\">";
+            html += $"<ul>";
+            html += $"<li>";
+            html += $"<div class=\"plotConfig\">";
+            html += $"<div class=\"channel_select global_text\" style=\"display:flex\">";
+            html += $"<select class=\"dropdown_small global_text\" id=\"cell_dropDown_{section}_{series}\">";
+            html += BuildDropdown(CellDropDownHTML());
+            html += $"</select>";
+            html += $"</div>";
+            html += $"<div class=\"channel_select global_text\">";
+            html += $"<select class=\"dropdown_large global_text\" id=\"channel_dropDown_{section}_{series}\">";
+            html += BuildDropdown(dbChannels);
+            html += $"</select>";
+            html += $"</div>";
+            html += $"</div>";
+
+            return html;
+        }
+
+        public static string BuildDateFields(int section, int series)
+        {
+            string html = null;
+            html += $"<div id =\"chartPeriod_{section}_{series}\" style=\"display:flex\"> ";
+            html += $"<img class=\"imageIcon\" id=\"shareDate_{section}_{series}\" src=\"/images/logos-icons_png/calendar.png\" alt=\"Date\" />";
+            // <img class="imageIcon" id="shareDate_1_1" src="~/images/logos-icons_png/calendar.png" alt="Date" />
+            html += $"<div>";
+            html += $"<input class=\"date_input global_text\" type=\"text\" id=\"from_{section}_{series}\" size=\"8\">";
+            html += $"<text class=\"global_text bold\">–</text>";
+            html += $"<input class=\"date_input global_text\" type=\"text\" id=\"to_{section}_{series}\" size=\"8\">";
+            html += $"</div>";
+            html += $"</div>";
+            return html;
+        }
+
+        public static string BuildYAxisConfig(int section, int series)
+        {
+            string html = null;
+            html += $"<div class=\"yAxis\" style=\"display:flex\">";
+            html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">min</span></div>";
+            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMin_{section}_{series}\">";
+            html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">max</span></div>";
+            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMax_{section}_{series}\">";
+            html += $"</div>";
             return html;
         }
 

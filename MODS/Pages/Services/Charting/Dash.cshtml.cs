@@ -151,24 +151,38 @@ namespace MODS.Pages.Services.Charting
             public string Value { get; set; }
         }
 
-        public string GeneratePage()
-        {
-            string html = string.Empty;
 
+        public string BuildCellChannel(int section, int series)
+        {
             // inaccessible from library
             LiveData _liveData = new LiveData();
             List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
                 .OrderBy(x => x)
                 .ToList();
 
-            html = HtmlBuilder.BuildChartConfig(channels);
+            string html = HtmlBuilder.BuildCellChannelFields(channels, section, series);
 
+            return html;
+        }
+
+
+        public string BuildDateFields(int section, int series)
+        {
+            string html = HtmlBuilder.BuildDateFields(section, series);
 
             // Create plot area
 
             // Create channel config area
 
             // Create buttons
+
+            return html;
+        }
+
+
+        public string BuildYAxisConfig(int section, int series)
+        {
+            string html = HtmlBuilder.BuildYAxisConfig(section, series);
 
 
             return html;
