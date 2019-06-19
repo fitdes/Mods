@@ -16,7 +16,8 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/newComponentForms/newComponentForms.min.css" />
 </head>
 
 <body>
@@ -28,22 +29,29 @@
 	{
 		<div class="formHeadingDiv">Correct Coolant Type Errors</div>
 	}
-	<hr style="width: 30%; margin-left: 35%" />
-	<div class="newcomponent_container">
-		<form method="post" autocomplete="off" spellcheck="false">
-			<div class="formTextDiv">Coolant Type<span style="color: red">*</span>:</div>
-			<input class="formInput" asp-for="uCoolantType.CoolantType1" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantType)" type="text" />
-			<span asp-validation-for="uCoolantType.CoolantType1"></span>
-			<div class="formTextDiv">Product Code:</div>
-			<input class="formInput" asp-for="uCoolantType.ProductCode" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantProductCode)" type="text" />
-			<span asp-validation-for="uCoolantType.ProductCode"></span><br />
-			<hr style="width: 30%; margin-left: 35%" />
-			<div class="formTextDiv"><span style="color: red">Note:</span><br />All coolant ratios (50:50, 60:40, 30:70, 20:80)<br />are created/corrected automatically.</div>
-			<hr style="width: 30%; margin-left: 35%" />
-			<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div><br />
-			<button type="submit" asp-page-handler="Submit">Submit</button>
-		</form>
-	</div>
+	<hr />
+	<form method="post" autocomplete="off" spellcheck="false">
+
+		<div class="formTextDiv">Coolant Type<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="uCoolantType.CoolantType1" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantType)" type="text" />
+		<span asp-validation-for="uCoolantType.CoolantType1"></span>
+
+		<div class="formTextDiv">Product Code:</div>
+		<input class="formInput" asp-for="uCoolantType.ProductCode" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantProductCode)" type="text" />
+		<span asp-validation-for="uCoolantType.ProductCode"></span><br />
+
+		<hr />
+		<div class="formTextDiv"><span style="color: red">Note:</span><br />All coolant ratios (50:50, 60:40, 30:70, 20:80)<br />are created/corrected automatically.</div>
+		
+		<hr />
+		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
+		
+		<hr />
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" type="submit" asp-page-handler="Submit">Submit</button>
+		</div>
+
+	</form>
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")
