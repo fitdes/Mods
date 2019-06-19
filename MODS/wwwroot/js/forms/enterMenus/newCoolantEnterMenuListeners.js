@@ -1,7 +1,7 @@
 ﻿function newCoolantEnterMenuListeners() {
 	//##### buttons #####
 	//edit
-	$(".entermenu_editbutton").on("click", function () {
+	$(".formSubmitButton fB1").on("click", function () {
 		showEditOnly();
 	});
 	//##### accordion buttons (filter menus) #####

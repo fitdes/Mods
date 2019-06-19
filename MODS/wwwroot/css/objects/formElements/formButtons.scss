@@ -1,60 +1,60 @@
-﻿//accordionButton threeButton/twoButton/oneButtn left/right/centre
-.accordionbutton_threebutton_save, .accordionbutton_threebutton_submit, .accordionbutton_twobutton_submit, .accordionbutton_onebutton {
+﻿@import '../../_scssGlobals.scss';
+
+$formSubmitButtonMarginLeft: 0.6%;
+
+/* button styling */
+.formSubmitButtonDiv {
+	width: 100%;
+	height: 50px;
+}
+.formSubmitButton {
 	position: relative;
-	width: 19.6%;
-	height: 50px;
+	width: 20%;
+	height: 100%;
 	font-size: 20px;
 	text-align: center;
 	color: white;
-	background-color: rgb(30, 42, 99);
-	transition: background-color 0.1s ease-in;
-	border: none;
-	border-radius: 4px;
-	outline: none;
-	cursor: pointer;
+	background-color: $mahleBlue;
+	transition: $backgroundFade;
+	border-radius: $commonBorderRadius;
+	float: left;
 }
-
-.accordionbutton_threebutton_back, .accordionbutton_twobutton_back { /*left, centre and right (fBx_left etc.)*/
-	position: absolute;
-	bottom: 10px;
-	width: 19.6%;
-	height: 50px;
-	font-size: 20px;
-	text-align: center;
-	color: white;
-	background-color: rgb(30, 42, 99);
-	transition: background-color 0.1s ease-in;
-	border: none;
-	border-radius: 4px;
-	outline: none;
-	cursor: pointer;
-}
-
-.accordionbutton_threebutton_save {
-	margin-left: 19.5%
-}
-
-.accordionbutton_threebutton_submit {
-	margin-left: 0.6%;
-}
-
-.accordionbutton_threebutton_back {
-	margin-left: 59.3%;
-}
-
-.accordionbutton_twobutton_submit {
-	margin-left: 30.3%;
-}
-
-.accordionbutton_twobutton_back {
-	margin-left: 50.1%;
-}
-
-.accordionbutton_onebutton {
-	margin-left: 40.2%;
-}
-
-.accordionbutton_threebutton_save:hover, .accordionbutton_threebutton_submit:hover, .accordionbutton_threebutton_back:hover, .accordionbutton_twobutton_submit:hover, .accordionbutton_twobutton_back:hover, .accordionbutton_onebutton:hover {
+.formSubmitButton:hover, .formLinkButton:hover {
 	background-color: grey;
-	transition: background-color 0.1s ease-in;
+	transition: $backgroundFade;
+}
+/* positions */
+.fB3_left {
+	margin-left: 19.4%
+}
+.fB3_centre {
+	margin-left: $formSubmitButtonMarginLeft;
+}
+.fB3_right {
+	margin-left: $formSubmitButtonMarginLeft;
+}
+.fB2_left {
+	margin-left: 30%;
+}
+.fB2_right {
+	margin-left: $formSubmitButtonMarginLeft;
+}
+.fB1 {
+	margin-left: 40%;
+}
+/* form link buttons */
+.formLinkButton {
+	position: relative;
+	width: 25%;
+	height: 28px;
+	padding-top: 2px;
+	margin-left: 10px;
+	font-size: 20px;
+	margin-top: 1px;
+	box-sizing: border-box;
+	text-align: center;
+	color: white;
+	background-color: $mahleBlue;
+	transition: $backgroundFade;
+	border-radius: $commonBorderRadius;
 }

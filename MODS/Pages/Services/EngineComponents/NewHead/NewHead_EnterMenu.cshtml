@@ -36,18 +36,18 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Cylinder Head (New Part No and New Serial No):</div>
+			<div class="formTextDiv">Create New Cylinder Head (New Part No and New Serial No):</div>
 			<form method="post">
-				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">New PN/SN</button>
+				<button class="formSubmitButton fB1" type="submit" asp-page-handler="Create">New PN/SN</button>
 			</form>
 		</div>
 	</div>
 	<hr />
 	<div class="entermenu_container" id="update">
-		<div class="entermenu_text">Create New Cylinder Head (Existing Part No, New Serial No):</div>
-		<button class="entermenu_updatebutton">Existing PN/New SN</button>
-		<div id="entermenu_update" style="display: none">
-			<div class="entermenu_text">Choose Part No to Use:</div>
+		<div class="formTextDiv">Create New Cylinder Head (Existing Part No, New Serial No):</div>
+		<button class="formSubmitButton fB1">Existing PN/New SN</button>
+		<div id="enterMenuUpdateDiv" style="display: none">
+			<div class="formTextDiv">Choose Part No to Use:</div>
 			<form method="post">
 				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
@@ -74,17 +74,17 @@
 					</div>
 				</div>
 			</form>
-			<div class="entermenu_tablecontainer">
-				<table id="updatetable">@Html.Raw(htmlUpdate)</table>
+			<div class="enterMenuTableDiv">
+				<table id="enterMenuUpdateTable">@Html.Raw(htmlUpdate)</table>
 			</div>
 		</div>
 	</div>
 	<hr style="height: 1px" />
 	<div class="entermenu_container">
-		<div class="entermenu_text" id="edit">Correct Errors in Existing Cylinder Heads:</div>
-		<button class="entermenu_editbutton">Correct Errors</button>
-		<div id="entermenu_edit" style="display: none">
-			<div class="entermenu_text">Choose Cylinder Head to Edit:</div>
+		<div class="formTextDiv" id="edit">Correct Errors in Existing Cylinder Heads:</div>
+		<button class="formSubmitButton fB1">Correct Errors</button>
+		<div id="enterMenuEditDiv" style="display: none">
+			<div class="formTextDiv">Choose Cylinder Head to Edit:</div>
 			<form method="post">
 				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
@@ -113,8 +113,8 @@
 					</div>
 				</div>
 			</form>
-			<div class="entermenu_tablecontainer">
-				<table id="edittable">@Html.Raw(htmlEdit)</table>
+			<div class="enterMenuTableDiv">
+				<table id="enterMenuEditTable">@Html.Raw(htmlEdit)</table>
 			</div>
 		</div>
 	</div>

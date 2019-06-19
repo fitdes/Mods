@@ -28,11 +28,11 @@
 	else if (formType == "upd") {
 		$("#newHead_manufacturer_dropDown").prop("disabled", true);
 		$("#newHead_pn_input").prop("readonly", true);
-		$("#newHead_pn_input").removeClass("input");
-		$("#newHead_pn_input").addClass("readonlyInput");
+		$("#newHead_pn_input").removeClass("formInput");
+		$("#newHead_pn_input").addClass("fI_readOnly");
 		$("#newHead_description_input").prop("readonly", true);
-		$("#newHead_description_input").removeClass("input");
-		$("#newHead_description_input").addClass("readonlyInput");
+		$("#newHead_description_input").removeClass("formInput");
+		$("#newHead_description_input").addClass("fI_readOnly");
 	}
 }
 function headListeners(formType) {

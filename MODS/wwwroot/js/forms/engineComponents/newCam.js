@@ -9,17 +9,17 @@
 	if (formType == "upd") {
 		$("#newCam_type_dropDown").prop("disabled", true);
 		$("#newCam_pn_input").prop("readonly", true);
-		$("#newCam_pn_input").removeClass("input");
-		$("#newCam_pn_input").addClass("readonlyInput");
+		$("#newCam_pn_input").removeClass("formInput");
+		$("#newCam_pn_input").addClass("fI_readOnly");
 		$("#newCam_description_input").prop("readonly", true);
-		$("#newCam_description_input").removeClass("input");
-		$("#newCam_description_input").addClass("readonlyInput");
+		$("#newCam_description_input").removeClass("formInput");
+		$("#newCam_description_input").addClass("fI_readOnly");
 		$("#newCam_duration_input").prop("readonly", true);
-		$("#newCam_duration_input").removeClass("input");
-		$("#newCam_duration_input").addClass("readonlyInput");
+		$("#newCam_duration_input").removeClass("formInput");
+		$("#newCam_duration_input").addClass("fI_readOnly");
 		$("#newCam_maxLift_input").prop("readonly", true);
-		$("#newCam_maxLift_input").removeClass("input");
-		$("#newCam_maxLift_input").addClass("readonlyInput");
+		$("#newCam_maxLift_input").removeClass("formInput");
+		$("#newCam_maxLift_input").addClass("fI_readOnly");
 	}
 }
 function camListeners(formType) {

@@ -27,21 +27,21 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="newcomponent_heading">Upload Fuel Sample Report</div>
+			<div class="formHeadingDiv">Upload Fuel Sample Report</div>
 			<hr style="width: 30%; margin-left: 35%" />
 			<div class="newcomponent_container">
 				<form method="post" enctype="multipart/form-data" autocomplete="off">
-					<div class="newcomponent_text">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
-					<input class="inputFile" type="file" accept=".pdf" asp-for="ThisFile" />
-					<div class="inputFileIntroDiv" hidden="hidden" style="margin-left: 35%">
+					<div class="formTextDiv">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
+					<input class="formFileInput" type="file" accept=".pdf" asp-for="ThisFile" />
+					<div class="formFileInputIntroDiv" hidden="hidden" style="margin-left: 35%">
 						@text_ChosenFile
 					</div>
-					<div class="inputFileDiv" hidden="hidden">
+					<div class="formFileInputDiv" hidden="hidden">
 
 					</div>
 					<hr style="width: 30%; margin-left: 35%" />
-					<div class="newcomponent_text"><span style="color: red">*</span>@text_RequiredFieldNotice</div><br />
-					<button class="entermenu_createbutton" type="submit" asp-page-handler="Submit">Submit</button>
+					<div class="formTextDiv"><span style="color: red">*</span>@text_RequiredFieldNotice</div><br />
+					<button class="formSubmitButton fB1" type="submit" asp-page-handler="Submit">Submit</button>
 
 				</form>
 			</div>

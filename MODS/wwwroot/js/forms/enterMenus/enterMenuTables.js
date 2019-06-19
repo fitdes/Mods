@@ -15,12 +15,12 @@ function filterInputDropDown(column, tabletype) {
 		case "Update":
 			var container = document.getElementById('fS_update');
 			var dropdown = document.getElementById('fS_updateSelect');
-			var table = document.getElementById('updatetable');
+			var table = document.getElementById('enterMenuUpdateTable');
 			break;
 		case "Edit":
 			var container = document.getElementById('fS_edit');
 			var dropdown = document.getElementById('fS_editSelect');
-			var table = document.getElementById('edittable');
+			var table = document.getElementById('enterMenuEditTable');
 			break;
 	}
 	//if hidden, unhide div containing dropdowns

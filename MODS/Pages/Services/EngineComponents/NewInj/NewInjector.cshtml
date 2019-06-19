@@ -27,59 +27,59 @@
 <body>
 	@if (formType == "new" || formType == "upd")
 	{
-		<div class="newcomponent_heading">Create New Fuel Injector</div>
+		<div class="formHeadingDiv">Create New Fuel Injector</div>
 	}
 	else if (formType == "edt")
 	{
-		<div class="newcomponent_heading">Correct Fuel Injector Errors</div>
+		<div class="formHeadingDiv">Correct Fuel Injector Errors</div>
 	}
 	<hr style="width: 30%; margin-left: 35%" />
 	<div class="newcomponent_container">
 		<form method="post" autocomplete="off" spellcheck="false">
 
-			<div class="newcomponent_text">Injector Type <span style="color: red">*</span>:</div>
-			<select class="input" id="newInj_type_dropDown" asp-for="uInjType.InjType1">
+			<div class="formTextDiv">Injector Type <span style="color: red">*</span>:</div>
+			<select class="formInput" id="newInj_type_dropDown" asp-for="uInjType.InjType1">
 				<option value="PFI">PFI</option>
 				<option value="GDI">GDI</option>
 			</select>
 			<span asp-validation-for="uInjType.InjType1"></span>
 
-			<div class="newcomponent_text">Manufacturer <span style="color: red">*</span>:</div>
-			<select class="input" id="newInj_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.InjectorDropDown("newInj_manufacturer"))</select>
+			<div class="formTextDiv">Manufacturer <span style="color: red">*</span>:</div>
+			<select class="formInput" id="newInj_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.InjectorDropDown("newInj_manufacturer"))</select>
 			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
 
-			<div class="newcomponent_text">Part Number<span style="color: red">*</span>:</div>
+			<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>
 			@if (formType == "edt")
 			{
-				<select class="input" id="newInj_pn_dropDown" asp-for="uInjType.InjPartNo"></select>
+				<select class="formInput" id="newInj_pn_dropDown" asp-for="uInjType.InjPartNo"></select>
 			}
 			else
 			{
-				<input class="input" id="newInj_pn_input" asp-for="uInjType.InjPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injPartNo)" type="text" spellcheck="false" />
+				<input class="formInput" id="newInj_pn_input" asp-for="uInjType.InjPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injPartNo)" type="text" spellcheck="false" />
 			}
 			<span asp-validation-for="uInjType.InjPartNo"></span>
 
-			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uInj.InjSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injSerialNo)" type="text" />
+			<div class="formTextDiv">Serial Number<span style="color: red">*</span>:</div>
+			<input class="formInput" asp-for="uInj.InjSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injSerialNo)" type="text" />
 			<span asp-validation-for="uInj.InjSn"></span>
 
 			@if (!((formType == "upd" && injMeasCheck == false) || (formType == "edt" && injMeasCheck == false)))
 			{
-				<div class="newcomponent_text" id="newInj_nozcnttitle">Nozzle Count:</div>
-				<input class="input" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injNozzelCnt)" type="number" />
+				<div class="formTextDiv" id="newInj_nozcnttitle">Nozzle Count:</div>
+				<input class="formInput" id="newInj_nozcnt" asp-for="uInjType.NozzelCnt" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injNozzelCnt)" type="number" />
 				<span asp-validation-for="uInjType.NozzelCnt"></span>
 
-				<div class="newcomponent_text" id="newInj_qstattitle">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-				<input class="input" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injQStatRefPress)" type="text" />
+				<div class="formTextDiv" id="newInj_qstattitle">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
+				<input class="formInput" id="newInj_qstat" asp-for="uInjType.QStatRefPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injQStatRefPress)" type="text" />
 				<span asp-validation-for="uInjType.QStatRefPress"></span>
 
-				<div class="newcomponent_text" id="newInj_maxpresstitle">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-				<input class="input" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injMaxPress)" type="text" />
+				<div class="formTextDiv" id="newInj_maxpresstitle">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
+				<input class="formInput" id="newInj_maxpress" asp-for="uInjType.MaxPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injMaxPress)" type="text" />
 				<span asp-validation-for="uInjType.MaxPress"></span>
 			}
 
 			<hr style="width: 30%; margin-left: 35%" />
-			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+			<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div><br />
 
 			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
 		</form>

@@ -58,6 +58,15 @@
 		]
 	},
 	//form elements
+	{
+		"outputFileName": "wwwroot/css/formElements.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/formElements/formButtons.min.css",
+			"wwwroot/css/objects/formElements/formInputs.min.css",
+			"wwwroot/css/objects/formElements/formTextDivs.min.css",
+			"wwwroot/css/objects/formElements/formTables.min.css"
+		]
+	},
 	//
 	//#####js#####
 	//

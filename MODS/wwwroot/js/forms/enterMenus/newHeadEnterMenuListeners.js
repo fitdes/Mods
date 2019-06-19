@@ -1,11 +1,11 @@
 ﻿function newHeadEnterMenuListeners() {
 	//##### buttons #####
 	//update
-	$(".entermenu_updatebutton").on("click", function () {
+	$(".formSubmitButton fB1").on("click", function () {
 		showUpdate();
 	});
 	//edit
-	$(".entermenu_editbutton").on("click", function () {
+	$(".formSubmitButton fB1").on("click", function () {
 		showEdit();
 	});
 	//##### accordion buttons (filter menus) #####

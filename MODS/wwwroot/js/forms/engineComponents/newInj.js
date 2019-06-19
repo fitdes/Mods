@@ -4,11 +4,11 @@
 		$("#newInj_type_dropDown").prop("disabled", true);
 		$("#newInj_manufacturer_dropDown").prop("disabled", true);
 		$("#newInj_pn_input").prop("readonly", true);
-		$("#newInj_pn_input").removeClass("input");
-		$("#newInj_pn_input").addClass("readonlyInput");
+		$("#newInj_pn_input").removeClass("formInput");
+		$("#newInj_pn_input").addClass("fI_readOnly");
 		$("#newInj_description_input").prop("readonly", true);
-		$("#newInj_description_input").removeClass("input");
-		$("#newInj_description_input").addClass("readonlyInput");
+		$("#newInj_description_input").removeClass("formInput");
+		$("#newInj_description_input").addClass("fI_readOnly");
 	}
 	else if (formType == "edt") {
 		$("#newInj_type_dropDown").val(injType);

@@ -34,18 +34,18 @@
 <body>
 	<div class="entermenu_container">
 		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Oil Type:</div>
+			<div class="formTextDiv">Create New Oil Type:</div>
 			<form method="post">
-				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create New</button>
+				<button class="formSubmitButton fB1" type="submit" asp-page-handler="Create">Create New</button>
 			</form>
 		</div>
 	</div>
 	<hr />
 	<div class="entermenu_container">
-		<div class="entermenu_text" id="edit">Correct Errors in Existing Oil Types:</div>
-		<button class="entermenu_editbutton">Correct Errors</button>
-		<div id="entermenu_edit" style="display: none">
-			<div class="entermenu_text">Choose Oil Type to Edit:</div>
+		<div class="formTextDiv" id="edit">Correct Errors in Existing Oil Types:</div>
+		<button class="formSubmitButton fB1">Correct Errors</button>
+		<div id="enterMenuEditDiv" style="display: none">
+			<div class="formTextDiv">Choose Oil Type to Edit:</div>
 			<form method="post">
 				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
@@ -72,8 +72,8 @@
 					</div>
 				</div>
 			</form>
-			<div class="entermenu_tablecontainer">
-				<table id="edittable">@Html.Raw(htmlEdit)</table>
+			<div class="enterMenuTableDiv">
+				<table id="enterMenuEditTable">@Html.Raw(htmlEdit)</table>
 			</div>
 		</div>
 	</div>

@@ -122,5 +122,29 @@
   {
     "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.css",
     "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formSubmitButtons.css",
+    "inputFile": "wwwroot/css/objects/formElements/formSubmitButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formInputs.css",
+    "inputFile": "wwwroot/css/objects/formElements/formInputs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formTextDivs.css",
+    "inputFile": "wwwroot/css/objects/formElements/formTextDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/newComponentForms/newComponentForms.css",
+    "inputFile": "wwwroot/css/pages/newComponentForms/newComponentForms.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formTables.css",
+    "inputFile": "wwwroot/css/objects/formElements/formTables.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/enterMenus/enterMenus.css",
+    "inputFile": "wwwroot/css/pages/enterMenus/enterMenus.scss"
   }
 ]

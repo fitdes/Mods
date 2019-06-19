@@ -16,7 +16,9 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/newComponentForms/newComponentForms.min.css" />
+
 	<script src="~/js/forms/engineComponents/newBoost.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
 </head>
@@ -24,51 +26,52 @@
 <body>
 	@if (formType == "new" || formType == "upd")
 	{
-		<div class="newcomponent_heading">Create New Boost Unit</div>
+		<div class="formHeadingDiv">Create New Boost Unit</div>
 	}
 	else if (formType == "edt")
 	{
-		<div class="newcomponent_heading">Correct Boost Unit Errors</div>
+		<div class="formHeadingDiv">Correct Boost Unit Errors</div>
 	}
-	<hr style="width: 30%; margin-left: 35%" />
+	<hr />
 
-	<div class="newcomponent_container">
-		<form method="post" autocomplete="off" spellcheck="false">
+	<form method="post" autocomplete="off" spellcheck="false">
 
-			<div class="newcomponent_text">Boost Unit Type <span style="color: red">*</span>:</div>
-			<select class="input" id="newBoost_type_dropDown" asp-for="uBoostingType.BoostingType1">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
-			<span asp-validation-for="uBoostingType.BoostingType1"></span>
+		<div class="formTextDiv">Boost Unit Type <span style="color: red">*</span>:</div>
+		<select class="formInput" id="newBoost_type_dropDown" asp-for="uBoostingType.BoostingType1">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
+		<span asp-validation-for="uBoostingType.BoostingType1"></span>
 
-			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
-			<select class="input" id="newBoost_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
-			<span asp-validation-for="uManufacturer.Manufacturer1"></span>
+		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
+		<select class="formInput" id="newBoost_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
+		<span asp-validation-for="uManufacturer.Manufacturer1"></span>
 
-			<div class="newcomponent_text">Customer Part Number<span style="color: red">*</span>:</div>
-			@if (formType == "edt")
-			{
-				<select class="input" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
-			}
-			else
-			{
-				<input class="input" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn)" type="text" />
-			}
-			<span asp-validation-for="uTurbType.CustomerPn"></span>
+		<div class="formTextDiv">Customer Part Number<span style="color: red">*</span>:</div>
+		@if (formType == "edt")
+		{
+			<select class="formInput" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
+		}
+		else
+		{
+			<input class="formInput" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn)" type="text" />
+		}
+		<span asp-validation-for="uTurbType.CustomerPn"></span>
 
-			<div class="newcomponent_text">Manufacturer Part Number (if applicable):</div>
-			<input class="input" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostManufacturerPn)" type="text" />
-			<span asp-validation-for="uTurbType.ManufacturerPn"></span>
+		<div class="formTextDiv">Manufacturer Part Number (if applicable):</div>
+		<input class="formInput" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostManufacturerPn)" type="text" />
+		<span asp-validation-for="uTurbType.ManufacturerPn"></span>
 
-			<div class="newcomponent_text">Serial Number<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostSerialNo)" type="text" />
-			<span asp-validation-for="uTurbo.TurbSn"></span>
+		<div class="formTextDiv">Serial Number<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostSerialNo)" type="text" />
+		<span asp-validation-for="uTurbo.TurbSn"></span>
 
-			<hr style="width: 30%; margin-left: 35%" />
-			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+		<hr />
+		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
 
-			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
+		<hr />
+		<div class="formSubmitButtonDiv">
+			<button type="submit" asp-page-handler="Submit" class="formSubmitButton fB1" id="engineComponentSubmit">Submit</button>
+		</div>
 
-		</form>
-	</div>
+	</form>
 
 	<script>
 		boostLoad('@formType')

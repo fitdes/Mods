@@ -1,0 +1,17 @@
+﻿/* modifiers to form elements specific to this type of form */
+.formInput, .formTextDiv, .formHeadingDiv, hr, .formRadioInput, .formFileInput {
+	margin-left: 35%;
+}
+.formPdfInput {
+	margin-left: 20%;
+}
+hr {
+	width: 30%;
+}
+
+/*
+	#newhead_accordion_button, #newhead_accordion_panel {
+		width: 30%;
+		margin-left: 35%;
+	}
+*/

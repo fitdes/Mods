@@ -33,6 +33,7 @@
 
 <head>
 	<!--TO DO insert style css here-->
+	<link rel="stylesheet" href="~/css/objects/formElements/formSubmitButtons.min.css" />
 	<link href="~/css/forms/viewmenu_fuel.css" rel="stylesheet" />
 	<!--TO DO insert style css here-->
 	<meta name="viewport" content="width=device-width" />
@@ -63,16 +64,14 @@
 						</div>
 					</div>
 					<div id="right">
-						<iframe src="~/pdf/@pdfName#toolbar=0" 
+						<iframe src="~/pdf/@pdfName#toolbar=0"
 								style="width: 100%; height: 850px"></iframe>
 					</div>
 				</div>
 			</div>
-			<button class="accordionbutton_twobutton_submit" id="fueldata_submit" type="submit" asp-page-handler="Submit">Submit</button>
-		</form>
-		<!-- back button in separate form to circumvent model binding when going back to menu -->
-		<form method="post">
-			<button class="accordionbutton_twobutton_back" type="submit" asp-page-handler="Back">Back</button>
+			<div class="formSubmitButtonDiv">
+				<button class="formSubmitButton fB1" id="fueldata_submit" type="submit" asp-page-handler="Submit">Submit</button>
+			</div>
 		</form>
 	</div>
 

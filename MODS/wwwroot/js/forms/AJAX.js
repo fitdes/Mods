@@ -366,7 +366,7 @@ function tableFilterSort(method, table) {
 			var dataArr = $.parseJSON(data);
 			switch (table) {
 				case "update":
-					$("#updatetable").html(dataArr[0]);
+					$("#enterMenuUpdateTable").html(dataArr[0]);
 					$("#fS_updateCurrentDiv").html(dataArr[1]);
 					if (method == "resetFilterRow") {
 						$("input[name='Update_Filter.Type']").val(["default"]);
@@ -374,7 +374,7 @@ function tableFilterSort(method, table) {
 					}
 					break;
 				case "edit":
-					$("#edittable").html(dataArr[0]);
+					$("#enterMenuEditTable").html(dataArr[0]);
 					$("#fS_editCurrentDiv").html(dataArr[1]);
 					if (method == "resetFilterRow") {
 						$("input[name='Edit_Filter.Type']").val(["default"]);
