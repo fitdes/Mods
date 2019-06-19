@@ -1,38 +1,4 @@
 ﻿function engineConfigEnterMenuListeners() {
-	//##### buttons #####
-		//update
-	$(".formSubmitButton fB1").on("click", function () {
-		showUpdate();
-	});
-		//edit
-	$(".formSubmitButton fB1").on("click", function () {
-		showEdit();
-	});
-	//##### accordion buttons (filter menus) #####
-	for (var i = 0; i <= 1; i++) {
-		var accordion = $(".accordionButton").eq(i);
-		let j = i;
-		$(accordion).on("click", function () { accordionMenu(j) });
-	}
-	//##### submit/reset buttons #####
-		//update
-	$("#fS_updateSubmit").on("click", function () {
-		tableFilterSort('filterRow', 'update');
-		accordionMenu(0);
-	});
-	$("#fS_updateResetButton").on("click", function () {
-		tableFilterSort('resetFilterRow', 'update');
-		accordionMenu(0);
-	});
-		//edit
-	$("#fS_editSubmit").on("click", function () {
-		tableFilterSort('filterRow', 'edit');
-		accordionMenu(1);
-	});
-	$("#fS_editResetButton").on("click", function () {
-		tableFilterSort('resetFilterRow', 'edit');
-		accordionMenu(1);
-	});
 	//##### filter radio buttons #####
 		//update
 	$("#fS_updateReset").on("click", function () {

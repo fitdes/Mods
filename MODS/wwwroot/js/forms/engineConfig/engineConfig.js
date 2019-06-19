@@ -8,7 +8,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 		//capacity
 		//
 		capacityCalculated();
-		var cylinderNo = $("#engineConfig_cylinders").val();
+		var cylinderNo = $("#engineConfigCylNumInput").val();
 		//
 		//oil
 		//
@@ -196,7 +196,7 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 			}
 			break;
 		case "engineConfig_piston":
-			var cylNo = $("#engineConfig_cylinders").val();
+			var cylNo = $("#engineConfigCylNumInput").val();
 			if (!cylNo) {
 				$("#engineConfig_piston_cylinderNoMessage").show();
 				$("#engineConfig_piston_dataContainer").hide();
@@ -243,7 +243,7 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 			}
 			break;
 		case "engineConfig_injector":
-			var cylNo = $("#engineConfig_cylinders").val();
+			var cylNo = $("#engineConfigCylNumInput").val();
 			var perCyl = $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
 			var injNo;
 			if (!cylNo) {
@@ -345,7 +345,7 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 function capacityCalculated() {
 	var bore = $("#engineConfig_bore").val();
 	var stroke = $("#engineConfig_stroke").val();
-	var cylinders = $("#engineConfig_cylinders").val();
+	var cylinders = $("#engineConfigCylNumInput").val();
 	if (bore > 0 && stroke > 0 && cylinders > 0) {
 		var capacity = (Math.PI * Math.pow((bore / 2), 2) * stroke * cylinders) * 0.001;
 		capacity = capacity.toFixed(1);
@@ -393,7 +393,7 @@ function enableInputs() {
 		$("#engineConfig_piston_location" + i + "_input").prop("disabled", false);
 	}
 	//injectors
-	var injNo = $("#engineConfig_cylinders").val() * $("input:radio[name='Inj_ConfigData.PerCylinder']:checked").val();
+	var injNo = $("#engineConfigCylNumInput").val() * $("input:radio[name='Inj_ConfigData.PerCylinder']:checked").val();
 	for (var i = 1; i <= injNo; i++) {
 		$("#engineConfig_injector_partNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_injector_serialNo" + i + "_dropDown").prop("disabled", false);

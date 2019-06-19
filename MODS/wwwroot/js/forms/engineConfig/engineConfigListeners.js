@@ -2,7 +2,7 @@
 function engineConfigListeners() {
 	//##### capacity #####
 	//cylinder no --> capacity and number of injectors/pistons
-	$("#engineConfig_cylinders").on("change", function () {
+	$("#engineConfigCylNumInput").on("change", function () {
 		capacityCalculated();
 		componentNo('engineConfig_piston', 0, false);
 		componentNo('engineConfig_injector', 0, false);

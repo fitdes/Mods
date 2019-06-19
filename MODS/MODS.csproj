@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\css\objects\formElements\formButtons.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineConfigurationForm\engineConfigForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\newComponentForms\newComponentForms.css" />
   </ItemGroup>
 
@@ -48,7 +49,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\css\pages\engineConfigurationForm\" />
     <Folder Include="wwwroot\css\pages\loginLogout\" />
     <Folder Include="wwwroot\css\pages\dataViewer\" />
     <Folder Include="wwwroot\pdf\" />

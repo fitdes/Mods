@@ -146,5 +146,9 @@
   {
     "outputFile": "wwwroot/css/pages/enterMenus/enterMenus.css",
     "inputFile": "wwwroot/css/pages/enterMenus/enterMenus.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/engineConfigurationForm/engineConfigForm.css",
+    "inputFile": "wwwroot/css/pages/engineConfigurationForm/engineConfigForm.scss"
   }
 ]
