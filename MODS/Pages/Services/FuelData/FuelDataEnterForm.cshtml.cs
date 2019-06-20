@@ -6,17 +6,19 @@ using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
 using Microsoft.AspNetCore.Hosting;
 using MODS.Utils.PDFUtils;
+using System.ComponentModel.DataAnnotations;
 
 namespace MODS.Pages.Services.FuelData
 {
-	public class FuelData_EnterMenuModel : PageModel
+	public class FuelDataEnterFormModel : PageModel
     {
         [BindProperty] //makes accessible on page and model
+		[Required]
         public IFormFile ThisFile { get; set; }
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;
-		public FuelData_EnterMenuModel(IHostingEnvironment _env)
+		public FuelDataEnterFormModel(IHostingEnvironment _env)
 		{
 			env = _env;
 		}
@@ -38,7 +40,7 @@ namespace MODS.Pages.Services.FuelData
                 //store pdf (name/byte array) and data in session
                 HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
 				//redirect to viewer page
-                return new RedirectResult("/Services/FuelData/FuelData_ViewMenu");
+                return new RedirectResult("/Services/FuelData/FuelDataViewDataForm");
             }
             else
             {

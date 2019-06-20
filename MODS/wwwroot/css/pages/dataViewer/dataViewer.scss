@@ -8,3 +8,7 @@
 	background-color: white;
 	box-sizing: border-box;
 }
+tr td:first-child, tr th:first-child {
+	min-width: 160px;
+	max-width: 160px;
+}

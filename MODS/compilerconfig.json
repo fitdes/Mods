@@ -182,5 +182,13 @@
   {
     "outputFile": "wwwroot/css/pages/dataViewer/dataViewer.css",
     "inputFile": "wwwroot/css/pages/dataViewer/dataViewer.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/fuelData/fuelData.css",
+    "inputFile": "wwwroot/css/pages/fuelData/fuelData.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/fuelData/fuelDataViewer.css",
+    "inputFile": "wwwroot/css/pages/fuelData/fuelDataViewer.scss"
   }
 ]

@@ -15,14 +15,14 @@ using UtilitiesExtensionsLib.Extensions;
 namespace MODS.Pages.Services.FuelData
 {
 
-	public class FuelData_ViewMenuModel : PageModel
+	public class FuelDataViewDataFormModel : PageModel
 	{
 		[BindProperty]
 		public List<decimal> pdfData { get; set; } = new List<decimal>();
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;
-		public FuelData_ViewMenuModel(IHostingEnvironment _env)
+		public FuelDataViewDataFormModel(IHostingEnvironment _env)
 		{
 			env = _env;
 		}
@@ -80,11 +80,6 @@ namespace MODS.Pages.Services.FuelData
 			{
 				return Page();
 			}
-		}
-		public IActionResult OnPostBack()
-		{
-			//redirect back to menu
-			return new RedirectToPageResult("/Services/FuelData/FuelData_MainMenu");
 		}
 	}
 }
