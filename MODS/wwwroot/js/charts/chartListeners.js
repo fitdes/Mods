@@ -43,6 +43,13 @@
     window.onresize = function () {
         myChart = echarts.init(document.getElementById('chart_1_1'));
         myChart.resize();
+
+        //var n = ((2 * parseInt(chartId[0])) - 1);
+        //var accordion_panels = document.getElementsByClassName("accordion_panel");
+        //if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
+        //    accordionMenu(n);
+        //}
+        //accordion_panels[n].style.maxHeight = accordion_panels[n].scrollHeight + 20 + "px";
     };
 };
 

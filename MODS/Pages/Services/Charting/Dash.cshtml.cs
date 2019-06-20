@@ -153,8 +153,17 @@ namespace MODS.Pages.Services.Charting
 
         public string BuildChartConfigOpener(int section, int series)
         {
-            string html = HtmlBuilder.BuildChartConfigOpener(section, series);
+            return HtmlBuilder.BuildChartConfigOpener(section, series);
+        }
 
+        public string BuildSeriesConfigLoop(int section)
+        {
+            string html = string.Empty;
+
+            for (int series = 1; series < 4; series++)
+            {
+                html += BuildSeriesConfig(section, series);
+            }
             return html;
         }
 
@@ -165,11 +174,19 @@ namespace MODS.Pages.Services.Charting
             List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
                 .OrderBy(x => x)
                 .ToList();
-            string html = HtmlBuilder.BuildSeriesConfig(channels, section, series);
 
-            return html;
+            return HtmlBuilder.BuildSeriesConfig(channels, section, series);
         }
 
+        public string BuildSeriesConfigCloser(int section, int series)
+        {
+            return HtmlBuilder.BuildChartConfigCloser(section, series);
+        }
+
+        public string BuildChartAccordion(int section)
+        {
+            return HtmlBuilder.BuildChartAccordion(section);
+        }
 
         //public string BuildCellChannel(int section, int series)
         //{

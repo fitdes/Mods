@@ -56,6 +56,9 @@ namespace MODS.FormsTablesLib
         #region html section variables
         static string divVisibility;
         static string iconDisplay;
+        //static int section;
+        //static int series;
+        //static List<string> channels;
         #endregion
 
         //build html table
@@ -196,11 +199,11 @@ namespace MODS.FormsTablesLib
         {
             int accordionMenuNum = (2 * (section - 1));
             string html = null;
-            html += $"<div id=\"nav\"> ";
-            html += $"<div class=\"accordion_single\"> ";
-            html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} Config</button> ";
-            html += $"<div class=\"accordion_panel\"> ";
-            html += $"<div class=\"accordion_datacontainer\"> ";
+            html += $"<div id=\"nav\">";
+            html += $"<div class=\"accordion_single\">";
+            html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} Config</button>";
+            html += $"<div class=\"accordion_panel\">";
+            html += $"<div class=\"accordion_datacontainer\">";
             html += $"<div class=\"chartConfig\" id=\"chartConfig_{section}_{series}\">";
             html += $"<ul>";
             return html;
@@ -243,7 +246,7 @@ namespace MODS.FormsTablesLib
         private static string BuildDateFields(int section, int series)
         {
             string html = null;
-            html += $"<div id=\"editDate_{section}_{series}\"> ";
+            html += $"<div id=\"editDate_{section}_{series}\">";
             if (series == 1)
             {
                 html += $"<img class=\"imageIcon date\" id=\"shareDate_{section}_{series}\" src=\"/images/logos-icons_png/calendar.png\" alt=\"Date\" style=\"float:left;\"/>";
@@ -277,7 +280,7 @@ namespace MODS.FormsTablesLib
         private static string BuildPlotOptions(int section, int series)
         {
             string html = null;
-            html += $"<div class=\"chartOptions\"> ";
+            html += $"<div class=\"chartOptions\">";
             html += $"<img class=\"imageIcon graphType active\" id=\"graphType_{section}_{series}_1\" src=\"/images/logos-icons_png/line_graph.png\" alt=\"Line\" title=\"Line\"/>";
             html += $"<img class=\"imageIcon graphType\" id=\"graphType_{section}_{series}_2\" src=\"/images/logos-icons_png/bar.png\" alt=\"Bar\" title=\"Bar\"/>";
             html += $"<img class=\"imageIcon graphType\" id=\"graphType_{section}_{series}_3\" src=\"/images/logos-icons_png/contour.png\" alt=\"Contour\" title=\"Contour [N/A]\"/>";
@@ -285,6 +288,48 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"</div>";
             html += $"</li>";
+            return html;
+        }
+
+        public static string BuildChartConfigCloser(int section, int series)
+        {
+            string html = null;
+            html += $"</ul>";
+            html += $"</div>";
+            html += $"<div class=\"label bold\">Performance will decrease with large datasets. Data are logged and displayed at 1 point / minute.</div>";
+            html += $"<hr />";
+            html += $"<div class=\"download_button\">";
+            html += $"<button class=\"button_large download\" id=\"chartDownloadChart\" type=\"button\">Export Plotted Data</button>";
+            html += $"<button class=\"button_large download\" id=\"chartDownloadScreen\" type=\"button\">Export Zoomed Data</button>";
+            html += $"<button class=\"button_large download\" id=\"chartDownloadGlobal\" type=\"button\">Export Series 1 Dataset</button>";
+            html += $"</div>";
+            html += $"<div class=\"add_section\">";
+            html += $"<button class=\"button_large download\" id=\"chartReset_1\" type=\"button\">Reset chart</button>";
+            html += $"<button class=\"button_large download\" id=\"chartAddChart_1\" type=\"button\">Add chart</button>";
+            html += $"<button class=\"button_large download\" id=\"chartSave_1\" type=\"button\">Save layout</button>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            return html;
+        }
+
+        public static string BuildChartAccordion(int section)
+        {
+            int accordionMenuNum = (2 * section) - 1;
+            string html = null;
+            html += $"<div class=\"accordion_single\">";
+            html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} View</button>";
+            html += $"<div class=\"accordion_panel\">";
+            html += $"<div class=\"accordion_datacontainer\">";
+            html += $"<div class=\"chart_container\" id=\"chart_{section}\">";
+            html += $"<div id=\"chart_{section}\" style=\"width:inherit; height:inherit;\"></div>";
+            html += $"<div class=\"red bold\" id=\"placeholder_text\" img=\"\">Select data above</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
             return html;
         }
 

@@ -46,7 +46,7 @@ function plotData(seriesNo, section, cellNo, chartType) {
 // called from AJAX
 function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
-    var myChart = echarts.init(document.getElementById('chart_1_1'));
+    var myChart = echarts.init(document.getElementById('chart_1'));
     // zero-based array
     seriesNo = parseInt(seriesNo) - 1;
     if (seriesNo === 0) {
