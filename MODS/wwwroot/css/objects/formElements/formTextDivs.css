@@ -10,3 +10,11 @@
 .formHeadingDiv {
   color: red;
   font-size: 20px; }
+
+a {
+  color: blue;
+  transition: color 0.1s ease-out; }
+
+a:hover {
+  color: red;
+  transition: color 0.1s ease-out; }

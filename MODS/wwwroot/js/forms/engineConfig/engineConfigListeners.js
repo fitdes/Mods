@@ -208,15 +208,15 @@ function engineConfigListeners() {
 
 	//##### new component buttons ####
 	//head
-	$("#engineConfig_head_addNewButton").on("click", function () { redirect("engineConfig_head") });
+	$("#engineConfig_head_addNewButton").on("click", function () { redirectComponents("engineConfig_head") });
 	//cam
-	$("#engineConfig_cam_addNewButton").on("click", function () { redirect("engineConfig_cam") });
+	$("#engineConfig_cam_addNewButton").on("click", function () { redirectComponents("engineConfig_cam") });
 	//piston
-	$("#engineConfig_piston_addNewButton").on("click", function () { redirect("engineConfig_piston") });
+	$("#engineConfig_piston_addNewButton").on("click", function () { redirectComponents("engineConfig_piston") });
 	//injector
-	$("#engineConfig_injector_addNewButton").on("click", function () { redirect("engineConfig_injector") });
+	$("#engineConfig_injector_addNewButton").on("click", function () { redirectComponents("engineConfig_injector") });
 	//boost
-	$("#engineConfig_boost_addNewButton").on("click", function () { redirect("engineConfig_boost") });
+	$("#engineConfig_boost_addNewButton").on("click", function () { redirectComponents("engineConfig_boost") });
 
 	//##### submit button #####
 	$("#engineConfig_submit").on("click", function () { enableInputs() });

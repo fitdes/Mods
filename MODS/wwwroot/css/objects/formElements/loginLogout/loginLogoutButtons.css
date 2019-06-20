@@ -14,20 +14,18 @@
   background-color: #1e2a63;
   transition: background-color 0.1s ease-in;
   border-radius: 4px;
-  border: none; }
+  border: none;
+  float: left; }
 
 .loginLogoutButton:hover {
   background-color: grey;
   transition: background-color 0.1s ease-in; }
 
 .lLB1 {
-  top: 0;
-  left: 25.5%; }
+  margin-left: 25.5%; }
 
 .lLB2_left {
-  top: 0;
-  left: 0%; }
+  margin-left: 0%; }
 
 .lLB2_right {
-  top: 0;
-  left: 51%; }
+  margin-left: 51%; }

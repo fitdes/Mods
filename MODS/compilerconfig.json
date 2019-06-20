@@ -162,5 +162,21 @@
   {
     "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.css",
     "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/loginLogout/accessDenied.css",
+    "inputFile": "wwwroot/css/pages/loginLogout/accessDenied.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutInputs.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutInputs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/information/information.css",
+    "inputFile": "wwwroot/css/pages/information/information.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/information/siteMap.css",
+    "inputFile": "wwwroot/css/pages/information/siteMap.scss"
   }
 ]

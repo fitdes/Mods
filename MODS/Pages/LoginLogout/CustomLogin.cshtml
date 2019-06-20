@@ -6,31 +6,37 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/pages/customlogin_page.css" />
+	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
 </head>
 
 <body>
-	<div class="customlogin_container">
-		<form class="customlogin_form" method="post" autocomplete="off" spellcheck="false">
-			<div class="customlogin_datacontainer">
-				<div class="customlogin_text">Username:</div>
-				<!-- use "asp-for" attribute to bind property to given variable on server side -->
-				<input class="customlogin_username" asp-for="LoginData.UserName" />
-				<!-- include client-side input validation to help protect against sql injection attacks ("asp-validation-for") -->
-				<span asp-validation-for="LoginData.UserName"></span>
-			</div>
-			<div class="customlogin_datacontainer">
-				<div class="customlogin_text">Password:</div>
-				<input class="customlogin_password" type="password" asp-for="LoginData.Password" />
-				<span asp-validation-for="LoginData.Password"></span>
-				<div class="customlogin_text"><a href="/LoginLogout/Password/Reset">Forgot Password?</a></div>
-			</div>
-			<div class="customlogin_error">@ViewData["Error"]</div>
-			<button class="customlogin_submit" type="submit">Login</button>
-		</form>
-	</div>
+	<form method="post" autocomplete="off" spellcheck="false">
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Username:</div>
+			<!-- use "asp-for" attribute to bind property to given variable on server side -->
+			<input class="loginLogoutTextInput" asp-for="LoginData.UserName" />
+			<!-- include client-side input validation to help protect against sql injection attacks ("asp-validation-for") -->
+			<span asp-validation-for="LoginData.UserName"></span>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Password:</div>
+			<input class="loginLogoutTextInput" type="password" asp-for="LoginData.Password" />
+			<span asp-validation-for="LoginData.Password"></span>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey"><a href="/LoginLogout/Password/Reset">Forgot Password?</a></div>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv red">@ViewData["Error"]</div>
+		</div>
+		<div class="loginLogoutButtonDiv">
+			<button class="loginLogoutButton lLB1" type="submit">Login</button>
+		</div>
+	</form>
+
 	@section scripts {
 		<!-- include ValidationScriptsPartial for client-side validation -->
 		@await Html.PartialAsync("_ValidationScriptsPartial")
 	}
+
 </body>

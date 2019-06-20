@@ -31,29 +31,27 @@
 
 <body>
 	<div class="loginLogoutDiv">
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutHeaderDiv">Username:</div>
-			<div class="loginLogoutTextDiv">@userName</div>
-		</div>
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutHeaderDiv">Name:</div>
-			<div class="loginLogoutTextDiv">@name</div>
-		</div>
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutHeaderDiv">Email:</div>
-			<div class="loginLogoutTextDiv">@email</div>
-		</div>
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutHeaderDiv">Account Type:</div>
-			<div class="loginLogoutTextDiv">@accessLevelString (Clearance @accessLevel)</div>
-		</div>
-		<div class="loginLogoutButtonDiv">
-			<form asp-page-handler="Submit" method="post">
-				<button class="loginLogoutButton lLB2_left" type="submit">Login</button>
-			</form>
-			<form asp-page-handler="DifferentUser" method="post">
-				<button class="loginLogoutButton lLB2_right" type="submit">Login (Different User)</button>
-			</form>
-		</div>
+		<div class="loginLogoutTextDiv grey">Username:</div>
+		<div class="loginLogoutTextDiv largeText">@userName</div>
+	</div>
+	<div class="loginLogoutDiv">
+		<div class="loginLogoutTextDiv grey">Name:</div>
+		<div class="loginLogoutTextDiv largeText">@name</div>
+	</div>
+	<div class="loginLogoutDiv">
+		<div class="loginLogoutTextDiv grey">Email:</div>
+		<div class="loginLogoutTextDiv largeText">@email</div>
+	</div>
+	<div class="loginLogoutDiv">
+		<div class="loginLogoutTextDiv grey">Account Type:</div>
+		<div class="loginLogoutTextDiv largeText">@accessLevelString (Clearance @accessLevel)</div>
+	</div>
+	<div class="loginLogoutButtonDiv">
+		<form asp-page-handler="Submit" method="post">
+			<button class="loginLogoutButton lLB2_left" type="submit">Login</button>
+		</form>
+		<form asp-page-handler="DifferentUser" method="post">
+			<button class="loginLogoutButton lLB2_right" type="submit">Login (Different User)</button>
+		</form>
 	</div>
 </body>

@@ -266,9 +266,9 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
-        public JsonResult OnPostAJAXRedirect(string type)
-        {
-            HttpContext.Session.SetBoolean(FormSubmitSessionNames.subForm, true);
+		public JsonResult OnPostAJAXRedirect(string type)
+		{
+			Response.Cookies.Append("subFormCookie", "true");
             return new JsonResult("Success!");
         }
         public IActionResult OnPostSubmit()

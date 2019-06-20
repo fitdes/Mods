@@ -73,7 +73,8 @@
 		"inputFiles": [
 			"wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.min.css",
 			"wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.min.css",
-			"wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.min.css"
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.min.css",
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutInputs.min.css"
 		]
 	},
 	//

@@ -1,0 +1,21 @@
+﻿@import '../../../_scssGlobals.scss';
+
+$borderTransition: border 0.1s ease-in;
+
+.loginLogoutTextInput {
+	width: 100%;
+	background-color: $mahleBlueTransparent1;
+	border-width: 2px;
+	border-style: solid;
+	border-color: transparent;
+	transition: $borderTransition;
+	outline: none;
+	font-size: 20px;
+}
+.loginLogoutTextInput:focus {
+	background-color: white;
+	border-width: 2px;
+	border-style: solid;
+	border-color: $mahleBlue;
+	transition: $borderTransition;
+}

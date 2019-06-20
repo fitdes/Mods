@@ -1,0 +1,10 @@
+﻿/* change header colour */
+.loginLogoutMenuBarDiv {
+  background-color: red; }
+
+.loginLogoutButton {
+  background-color: red; }
+
+#dennis {
+  display: block;
+  margin: auto; }

@@ -1,5 +1,19 @@
-﻿.loginLogoutHeaderDiv {
+﻿.largeText {
+  font-size: 20px; }
+
+.red {
+  color: red; }
+
+.grey {
   color: grey; }
 
-.loginLogoutTextDiv {
-  font-size: 20px; }
+.center {
+  text-align: center; }
+
+a {
+  color: blue;
+  transition: color 0.1s ease-out; }
+
+a:hover {
+  color: red;
+  transition: color 0.1s ease-out; }

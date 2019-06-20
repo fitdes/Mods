@@ -139,7 +139,7 @@ function maxComponentNoFn(formArea) {
     return maxComponentNo;
 }
 
-function redirect(type) {
+function redirectComponents(type) {
     //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
     var component;
     switch (type) {
@@ -147,19 +147,19 @@ function redirect(type) {
             component = "Head";
             break;
         case "engineConfig_cam":
-            component = "Cam";
+			component = "Cam";
             break;
         case "engineConfig_piston":
-            component = "Piston";
+			component = "Piston";
             break;
         case "engineConfig_injector":
-            component = "Injector";
+			component = "Injector";
             break;
         case "engineConfig_boost":
-            component = "Boost";
+			component = "Boost";
             break;
-    }
-    window.open("/Services/EngineComponents/New" + component, "_blank");
+	}
+	window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
     var pathname = window.location.pathname;
     var handler = "?handler=AJAXRedirect";
     var actionpath = pathname + handler;

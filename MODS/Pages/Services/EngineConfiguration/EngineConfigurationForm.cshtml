@@ -135,13 +135,9 @@
 						<input class="formInput" asp-for="newEng.PinOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engPinOffset)" />
 						<span asp-validation-for="newEng.PinOffset"></span>
 
-						<div class="accordionTextDiv">Capacity (cm&#xB3 / 1 d.p.)<span style="color: red">*</span>:<br /></div>
+						<div class="accordionTextDiv">Capacity <span style="color: red">(Calculated Automatically)</span> (cm&#xB3 / 1 d.p.)<span style="color: red">*</span>:<br /></div>
 						<input class="formInput" id="engineConfig_capacityCalculated" asp-for="newEng.Capacity" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCapacity)" />
 						<span asp-validation-for="newEng.Capacity"></span>
-						<hr />
-						<div class="accordionTextDiv">
-							<span style="color: red">Calculated Automatically - Enter Nominal Value if Applicable</span>
-						</div>
 
 					</div>
 				</div>
