@@ -68,14 +68,29 @@ hr {
 
 /*slider css https://www.w3schools.com/howto/howto_css_switch.asp*/
 .chartOptions img {
-    padding: 2px;
-    border: (0.5* $icon-padding) solid transparent;
+    padding: $icon-padding;
+    border: ($icon-padding) solid transparent;
 }
 .chartOptions img:hover {
-    border: (0.5* $icon-padding) solid $mods-grey;
+    border: ($icon-padding) solid $font-grey;
 }
 .chartOptions img.active {
-    border: (0.5* $icon-padding) solid $mahle-blue;
+    border: ($icon-padding) solid $mahle-blue;
+}
+.toolTip {
+    visibility: hidden;
+    width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    /* Position the tooltip */
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 50%;
+    margin-left: -60px;
 }
 /* The switch - the box around the slider */
 .switch {
@@ -205,7 +220,8 @@ input:checked + .slider:before {
     width: (0.6*$input-field-width);
 }
 .axis_input {
-    width: (0.5*$input-field-width);
+    width: (0.4*$input-field-width);
+    margin-left: $icon-padding;
 }
 .input:focus {
     background-color: white;
@@ -233,6 +249,8 @@ input:checked + .slider:before {
 }
 .label {
     color: grey;
+    margin-top: $icon-padding;
+    margin-left: $icon-padding;
 }
 .heading {
     color: red;

@@ -50,17 +50,17 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // zero-based array
     seriesNo = parseInt(seriesNo) - 1;
     if (seriesNo === 0) {
-        document.getElementById('middle').style.visibility = "visible";        
+        document.getElementById('1_2').style.visibility = "visible";        
     }
     else {
-        document.getElementById('right').style.visibility = "visible";
+        document.getElementById('1_3').style.visibility = "visible";
     }
     // Initialise arrays
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
         //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
        // document.getElementById('placeholder_text').style.display = "none";
-        accordionMenu(1);
+        
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];

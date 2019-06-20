@@ -53,6 +53,11 @@ namespace MODS.FormsTablesLib
         private static readonly string _listItemClose = "</li>";
         #endregion
 
+        #region html section variables
+        static string divVisibility;
+        static string iconDisplay;
+        #endregion
+
         //build html table
         public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied
         {
@@ -140,59 +145,85 @@ namespace MODS.FormsTablesLib
             return listHTML;
         }
 
-        public static string BuildChartConfig(List<string> dbChannels, int section = 1, int series = 1)
+        //public static string BuildChartConfig(List<string> dbChannels, int section = 1, int series = 1)
+        //{
+        //    // Tried - not used as is veeeerrryyyy clunky. Alternative method with clearer content used below - "BuildCellChannelFields"
+
+        //    // location = 1 (left), 2 (middle) or 3 (right)
+        //    // chart = 1, 2, 3... n
+        //    string html = null;
+        //    List<string> classItems = new List<string>();
+        //    //Config section within <div class="accordion_datacontainer">
+        //    classItems.Add("chartConfig");
+        //    html += BuildOpeningSection(_divOpen, classItems, $"chartConfig_{section}_{series}", null);
+        //    html += _listUnorderedOpen;
+        //    html += _listItemOpen;
+
+        //    //** plotConfig **
+        //    classItems.Clear();
+        //    classItems.Add("plotConfig");
+        //    html += BuildOpeningSection(_divOpen, classItems, null, null);
+        //    //cell selector dropdown div
+        //    classItems.Clear();
+        //    classItems.Add("channel_select");
+        //    classItems.Add("global_text");
+        //    html += BuildOpeningSection(_divOpen, classItems, null, "display:flex");
+        //    classItems.Clear();
+        //    classItems.Add("dropdown_small");
+        //    classItems.Add("global_text");
+        //    html += BuildOpeningSection(_selectOpen, classItems, $"cell_dropDown_{section}_{series}", null);
+        //    html += BuildDropdown(CellDropDownHTML());
+        //    html += _selectClose;
+        //    html += _divClose;
+        //    //channel selector dropdown div
+        //    classItems.Clear();
+        //    classItems.Add("channel_select");
+        //    classItems.Add("global_text");
+        //    html += BuildOpeningSection(_divOpen, classItems, null, null);
+        //    classItems.Clear();
+        //    classItems.Add("dropdown_large");
+        //    classItems.Add("global_text");
+        //    html += BuildOpeningSection(_selectOpen, classItems, $"channel_dropDown_{section}_{series}", null);
+        //    html += BuildDropdown(dbChannels);
+        //    html += _selectClose;
+        //    html += _divClose;
+        //    html += _divClose;
+
+        //    return html;
+        //}
+
+        public static string BuildChartConfigOpener(int section, int series)
         {
-            // Tried - not used as is veeeerrryyyy clunky. Alternative method with clearer content used below - "BuildCellChannelFields"
-
-            // location = 1 (left), 2 (middle) or 3 (right)
-            // chart = 1, 2, 3... n
+            int accordionMenuNum = (2 * (section - 1));
             string html = null;
-            List<string> classItems = new List<string>();
-            //Config section within <div class="accordion_datacontainer">
-            classItems.Add("chartConfig");
-            html += BuildOpeningSection(_divOpen, classItems, $"chartConfig_{section}_{series}", null);
-            html += _listUnorderedOpen;
-            html += _listItemOpen;
-
-            //** plotConfig **
-            classItems.Clear();
-            classItems.Add("plotConfig");
-            html += BuildOpeningSection(_divOpen, classItems, null, null);
-            //cell selector dropdown div
-            classItems.Clear();
-            classItems.Add("channel_select");
-            classItems.Add("global_text");
-            html += BuildOpeningSection(_divOpen, classItems, null, "display:flex");
-            classItems.Clear();
-            classItems.Add("dropdown_small");
-            classItems.Add("global_text");
-            html += BuildOpeningSection(_selectOpen, classItems, $"cell_dropDown_{section}_{series}", null);
-            html += BuildDropdown(CellDropDownHTML());
-            html += _selectClose;
-            html += _divClose;
-            //channel selector dropdown div
-            classItems.Clear();
-            classItems.Add("channel_select");
-            classItems.Add("global_text");
-            html += BuildOpeningSection(_divOpen, classItems, null, null);
-            classItems.Clear();
-            classItems.Add("dropdown_large");
-            classItems.Add("global_text");
-            html += BuildOpeningSection(_selectOpen, classItems, $"channel_dropDown_{section}_{series}", null);
-            html += BuildDropdown(dbChannels);
-            html += _selectClose;
-            html += _divClose;
-            html += _divClose;
-
+            html += $"<div id=\"nav\"> ";
+            html += $"<div class=\"accordion_single\"> ";
+            html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} Config</button> ";
+            html += $"<div class=\"accordion_panel\"> ";
+            html += $"<div class=\"accordion_datacontainer\"> ";
+            html += $"<div class=\"chartConfig\" id=\"chartConfig_{section}_{series}\">";
+            html += $"<ul>";
             return html;
         }
 
-        public static string BuildCellChannelFields(List<string> dbChannels, int section, int series)
+        public static string BuildSeriesConfig(List<string> dbChannels, int section, int series)
+        {
+            divVisibility = series > 1 ? "hidden" : "visible";
+            iconDisplay = series > 1 ? "none" : "inherit";
+
+            string html = null;
+            html += BuildCellChannelFields(dbChannels, section, series);
+            html += BuildDateFields(section, series);
+            html += BuildYAxisConfig(section, series);
+            html += BuildPlotOptions(section, series);
+            return html;
+        }
+
+        private static string BuildCellChannelFields(List<string> dbChannels, int section, int series)
         {
             string html = null;
-            html += $"<div class=\"chartConfig\" id=\"chartConfig_{section}_{series}\">";
-            html += $"<ul>";
             html += $"<li>";
+            html += $"<div id=\"{section}_{series}\" style=\"visibility: {divVisibility}\">";
             html += $"<div class=\"plotConfig\">";
             html += $"<div class=\"channel_select global_text\" style=\"display:flex\">";
             html += $"<select class=\"dropdown_small global_text\" id=\"cell_dropDown_{section}_{series}\">";
@@ -209,30 +240,51 @@ namespace MODS.FormsTablesLib
             return html;
         }
 
-        public static string BuildDateFields(int section, int series)
+        private static string BuildDateFields(int section, int series)
         {
             string html = null;
-            html += $"<div id =\"chartPeriod_{section}_{series}\" style=\"display:flex\"> ";
-            html += $"<img class=\"imageIcon\" id=\"shareDate_{section}_{series}\" src=\"/images/logos-icons_png/calendar.png\" alt=\"Date\" />";
-            // <img class="imageIcon" id="shareDate_1_1" src="~/images/logos-icons_png/calendar.png" alt="Date" />
-            html += $"<div>";
+            html += $"<div id=\"editDate_{section}_{series}\"> ";
+            if (series == 1)
+            {
+                html += $"<img class=\"imageIcon date\" id=\"shareDate_{section}_{series}\" src=\"/images/logos-icons_png/calendar.png\" alt=\"Date\" style=\"float:left;\"/>";
+            }
+            else
+            {
+                html += $"<img class=\"imageIcon date\" id=\"changeDate_{section}_{series}\" src=\"/images/logos-icons_png/calendar_add.png\" alt=\"Date\" style=\"float:left;\"/>";
+                html += $"<img class=\"imageIcon date\" id=\"shareDate_{section}_{series}\" src=\"/images/logos-icons_png/calendar.png\" alt=\"Date\" style=\"float:left; display:{iconDisplay};\"/>";
+            }
+            html += $"</div>";
+            html += $"<div id =\"chartPeriod_{section}_{series}\" style=\"visibility:{divVisibility};\">";
             html += $"<input class=\"date_input global_text\" type=\"text\" id=\"from_{section}_{series}\" size=\"8\">";
             html += $"<text class=\"global_text bold\">–</text>";
             html += $"<input class=\"date_input global_text\" type=\"text\" id=\"to_{section}_{series}\" size=\"8\">";
             html += $"</div>";
+            return html;
+        }
+
+        private static string BuildYAxisConfig(int section, int series)
+        {
+            string html = null;
+            html += $"<div class=\"yAxis\" style=\"display:flex;\">";
+            html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">min</span>:</div>";
+            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMin_{section}_{series}\">";
+            html += $"<div class=\"label bold ylabel\">Y<span style=\"vertical-align:sub\">max</span>:</div>";
+            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMax_{section}_{series}\">";
             html += $"</div>";
             return html;
         }
 
-        public static string BuildYAxisConfig(int section, int series)
+        private static string BuildPlotOptions(int section, int series)
         {
             string html = null;
-            html += $"<div class=\"yAxis\" style=\"display:flex\">";
-            html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">min</span></div>";
-            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMin_{section}_{series}\">";
-            html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">max</span></div>";
-            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMax_{section}_{series}\">";
+            html += $"<div class=\"chartOptions\"> ";
+            html += $"<img class=\"imageIcon graphType active\" id=\"graphType_{section}_{series}_1\" src=\"/images/logos-icons_png/line_graph.png\" alt=\"Line\" title=\"Line\"/>";
+            html += $"<img class=\"imageIcon graphType\" id=\"graphType_{section}_{series}_2\" src=\"/images/logos-icons_png/bar.png\" alt=\"Bar\" title=\"Bar\"/>";
+            html += $"<img class=\"imageIcon graphType\" id=\"graphType_{section}_{series}_3\" src=\"/images/logos-icons_png/contour.png\" alt=\"Contour\" title=\"Contour [N/A]\"/>";
+            html += $"<button class=\"button_small plot_data\" id=\"plot_{section}_{series}\" type=\"button\" style=\"float: right;\">Plot {series}/3</button>";
             html += $"</div>";
+            html += $"</div>";
+            html += $"</li>";
             return html;
         }
 

@@ -3,16 +3,17 @@
     // plot data
     $(".plot_data").on("click", function () {
         __plotData(this);
+
     });
-    $("#plot_data_1").on("click", function () {
-        _plotData(0, 1);
-    });
-    $("#plot_data_2").on("click", function () {
-        _plotData(1, 1);
-    });
-    $("#plot_data_3").on("click", function () {
-        _plotData(2, 1);
-    });
+    //$("#plot_data_1").on("click", function () {
+    //    _plotData(0, 1);
+    //});
+    //$("#plot_data_2").on("click", function () {
+    //    _plotData(1, 1);
+    //});
+    //$("#plot_data_3").on("click", function () {
+    //    _plotData(2, 1);
+    //});
 
     // download series
     $("#chartDownloadChart").on("click", function () {
@@ -35,6 +36,9 @@
         changePlot(this);
     });
 
+    // plot type tool tip
+    //$("#graphType_1_1_1").tooltip({ content: 'Line', show: { duration: 0, delay: 0 } });
+
     // resize
     window.onresize = function () {
         myChart = echarts.init(document.getElementById('chart_1_1'));
@@ -43,16 +47,24 @@
 };
 
 function changePlot(icon) {
-    // Get chosen chart type
-    var el;
-    var prefix = 'graphType_1_1_';
-    for (var i = 1; el = document.getElementById(prefix + i); i++) {
+    // Get button
+    var iconId = findID(icon);
+    // Get chosen chart type    
+    for (var i = 1; i < 4; i++) {
+        var elID = 'graphType_' + iconId[0] + '_' + iconId[1] + '_' + i;
+        var el = document.getElementById(elID);
         if ($(el).hasClass("active")) {
             el.classList.remove("active");
-            }
-        }    
+        }
+    }
     document.getElementById(icon.id).classList.add("active");
 };
+
+function findID(element) {
+    var patt = /[0-9]/g;
+    var results = element.id.match(patt);
+    return results;
+}
 
 function _plotData(series, section) {
     var dropDown = "cell_dropDown_" + section + "_" + (parseInt(series) + 1);
@@ -60,39 +72,37 @@ function _plotData(series, section) {
     plotData(series, section, cellNo);
 }
 
-function __plotData(buttonId) {
-    // Get chosen chart type
-    var el;
-    var prefix = 'graphType_1_1_';
-    for (var i = 1; el = document.getElementById(prefix + i); i++) {
+function __plotData(button) {
+    // find which plot
+    var chartId = findID(button);
+    var section = chartId[0];
+    var series = chartId[1];
+    // Only call accordion opener if not already open
+    var n = ((2 * parseInt(chartId[0])) - 1);
+    var accordion_panels = document.getElementsByClassName("accordion_panel");
+    if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
+        accordionMenu(n);
+    }
+    // Get chosen chart type    
+    for (var i = 1; i < 4; i++) {
+        var elID = 'graphType_' + section + '_' + series + '_' + i;
+        var el = document.getElementById(elID);
         if ($(el).hasClass("active")) {
-            switch (i) {
-                case 1:
-                    var chartType = "line";
-                    break;
-                case 2:
-                    var chartType = "bar";
-                    break;
-                case 3:
-                    var chartType = "contour";
-                    break;
-                default:
-                    break;
-            }
+            var chartType = i;
+            break;
         }
     }
-    switch (buttonId.id) {
-        case "plot_1_1":
-            var section = 1;
-            var series = 1;
+    switch (chartType) {
+        case 1:
+            chartType = "line";
             break;
-        case "plot_1_2":
-            var section = 1;
-            var series = 2;
+        case 2:
+            chartType = "bar";
+            break;
+        case 3:
+            chartType = "contour";
             break;
         default:
-            var section = 1;
-            var series = 3;
             break;
     }
     var dropDown = "cell_dropDown_" + section + "_" + series;
@@ -101,31 +111,18 @@ function __plotData(buttonId) {
 };
 
 function changeDates(iconID) {
-    switch (iconID.id) {
-        case "changeDate_1_2":
-            i = "_1_2";
-            break;
-        case "shareDate_1_2":
-            i = "_1_2";
-            break;
-        case "changeDate_1_3":
-            i = "_1_3";
-            break;
-        case "shareDate_1_3":
-            i = "_1_3";
-            break;
-        default:
-            i = "_1_3";
-            break;
-    }
-    if (document.getElementById("shareDate" + i).style.display === 'none') {
-        document.getElementById("changeDate" + i).style.display = 'none';
-        document.getElementById("shareDate" + i).style.display = 'inherit';
-        document.getElementById("chartPeriod" + i).style.visibility = 'visible';
-    }
-    else {
-        document.getElementById("changeDate" + i).style.display = 'inherit';
-        document.getElementById("shareDate" + i).style.display = 'none';
-        document.getElementById("chartPeriod" + i).style.visibility = 'hidden';
+    var dateId = findID(iconID);
+    var i = "_" + dateId[0] + "_" + dateId[1];
+    if (dateId[1] != "1") {
+        if (document.getElementById("shareDate" + i).style.display === 'none') {
+            document.getElementById("changeDate" + i).style.display = 'none';
+            document.getElementById("shareDate" + i).style.display = 'inherit';
+            document.getElementById("chartPeriod" + i).style.visibility = 'visible';
+        }
+        else {
+            document.getElementById("changeDate" + i).style.display = 'inherit';
+            document.getElementById("shareDate" + i).style.display = 'none';
+            document.getElementById("chartPeriod" + i).style.visibility = 'hidden';
+        }
     }
 };

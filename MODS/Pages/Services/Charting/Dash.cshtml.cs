@@ -151,41 +151,57 @@ namespace MODS.Pages.Services.Charting
             public string Value { get; set; }
         }
 
+        public string BuildChartConfigOpener(int section, int series)
+        {
+            string html = HtmlBuilder.BuildChartConfigOpener(section, series);
 
-        public string BuildCellChannel(int section, int series)
+            return html;
+        }
+
+        public string BuildSeriesConfig(int section, int series)
         {
             // inaccessible from library
             LiveData _liveData = new LiveData();
             List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
                 .OrderBy(x => x)
                 .ToList();
-
-            string html = HtmlBuilder.BuildCellChannelFields(channels, section, series);
-
-            return html;
-        }
-
-
-        public string BuildDateFields(int section, int series)
-        {
-            string html = HtmlBuilder.BuildDateFields(section, series);
-
-            // Create plot area
-
-            // Create channel config area
-
-            // Create buttons
+            string html = HtmlBuilder.BuildSeriesConfig(channels, section, series);
 
             return html;
         }
 
 
-        public string BuildYAxisConfig(int section, int series)
-        {
-            string html = HtmlBuilder.BuildYAxisConfig(section, series);
+        //public string BuildCellChannel(int section, int series)
+        //{
+        //    // inaccessible from library
+        //    LiveData _liveData = new LiveData();
+        //    List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
+        //        .OrderBy(x => x)
+        //        .ToList();
+
+        //    string html = HtmlBuilder.BuildCellChannelFields(channels, section, series);
+
+        //    return html;
+        //}
 
 
-            return html;
-        }
+        //public string BuildDateFields(int section, int series)
+        //{
+        //    string html = HtmlBuilder.BuildDateFields(section, series);
+
+        //    return html;
+        //}
+
+        //public string BuildYAxisConfig(int section, int series)
+        //{
+        //    string html = HtmlBuilder.BuildYAxisConfig(section, series);
+        //    return html;
+        //}
+
+        //public string BuildPlotOptions(int section, int series)
+        //{
+        //    string html = HtmlBuilder.BuildPlotOptions(section, series);
+        //    return html;
+        //}
     }
 }
