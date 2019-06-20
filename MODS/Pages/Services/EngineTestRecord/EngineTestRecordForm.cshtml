@@ -1,0 +1,86 @@
+﻿@page
+@model MODS.Pages.Services.EngineTestRecord.EngineTestRecordFormModel
+@{
+	ViewData["Title"] = "Engine Test Record Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineTestRecord/EngineTestRecordForm");
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+
+}
+
+<head>
+
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+
+	<link rel="stylesheet" href="~/css/accordion.min.css" />
+	<script src="~/js/accordionMenu.js" type="text/javascript"></script><!--add listeners to make work-->
+
+</head>
+
+<body>
+
+	<form method="post" autocomplete="off" spellcheck="false">
+
+		<div class="accordionDiv"> <!--open on load-->
+			<button class="accordionButton" type="button">Project/Engine Selection</button>
+			<div class="accordionPanelDiv">
+				<div class="aP_left">
+
+					<!--project and engine dropdowns - engine conditional on project-->
+
+				</div>
+				<div class="aP_right">
+
+					<!--autofill/readonly engine type and cylno conditional on engine-->
+
+				</div>
+				<div class="aP_full">
+
+					<!--tick boxes to select areas of form, unhide on engine selection, tick boxes unhide other accordions-->
+
+				</div>
+			</div>
+		</div>
+
+		<div class="accordionDiv">
+			<button class="accordionButton" type="button">Test Record</button>
+			<div class="accordionPanelDiv">
+			</div>
+		</div>
+
+		<div class="accordionDiv">
+			<button class="accordionButton" type="button">Oil Sample</button>
+			<div class="accordionPanelDiv">
+			</div>
+		</div>
+
+		<div class="accordionDiv">
+			<button class="accordionButton" type="button">Oil Service</button>
+			<div class="accordionPanelDiv">
+			</div>
+		</div>
+
+		<div class="accordionDiv">
+			<button class="accordionButton" type="button">Health Checks</button>
+			<div class="accordionPanelDiv">
+			</div>
+		</div>
+
+		<div class="accordionDiv">
+			<button class="accordionButton" type="button">Test Record History</button>
+			<div class="accordionPanelDiv">
+			</div>
+		</div>
+
+		<div class="accordionTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
+		<hr />
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="engineConfig_submit" type="submit" asp-page-handler="Submit">Submit</button>
+		</div>
+
+	</form>
+</body>
