@@ -178,5 +178,9 @@
   {
     "outputFile": "wwwroot/css/pages/information/siteMap.css",
     "inputFile": "wwwroot/css/pages/information/siteMap.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/dataViewer/dataViewer.css",
+    "inputFile": "wwwroot/css/pages/dataViewer/dataViewer.scss"
   }
 ]

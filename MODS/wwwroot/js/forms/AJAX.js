@@ -383,7 +383,7 @@ function tableFilterSort(method, table) {
 					break;
 					break;
 				default:
-					$("#viewmenu_table").html(dataArr[0]);
+					$("#dataViewerTable").html(dataArr[0]);
 					if (method == "filterRow" || method == "resetFilterRow") {
 						$("#fS_filterCurrentDiv").html(dataArr[1]);
 						if (method == "resetFilterRow") {

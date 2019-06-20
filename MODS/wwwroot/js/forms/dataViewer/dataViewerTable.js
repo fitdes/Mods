@@ -13,7 +13,7 @@ function filterInputDropDown(column) {
 	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
 	var container = document.getElementById('fS_filter');
 	var dropdown = document.getElementById('fS_filterSelect');
-	var table = document.getElementById('viewmenu_table');
+	var table = document.getElementById('dataViewerTable');
 	//if hidden, unhide div containing dropdowns
 	if (container.style.display == 'none') {
 		container.style.display = 'inline-block';
