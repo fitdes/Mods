@@ -75,6 +75,9 @@ namespace MODS.Utils.FormTableUtils
 			{
 				switch (target)
 				{
+					//engine test record
+					case "engineTestRecord_project":
+						goto case "engineConfig_project";
 					//engine config (general)
 					case "engineConfig_location":
 						selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engLocation);

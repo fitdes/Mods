@@ -281,7 +281,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                 ClearSession.Form("engineConfig");
 				//add values to session storage for "FormSubmit" success message
                 HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Engine Configuration Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Engine Number");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Engine Number:");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Project Code:");
                 HttpContext.Session.SetString(FormSubmitSessionNames.value1, newEng.EngNumb);
 				HttpContext.Session.SetString(FormSubmitSessionNames.value2, newProjectCode);

@@ -22,6 +22,7 @@
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\css\objects\formElements\formButtons.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineConfigurationForm\engineConfigForm.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineTestRecord\engineTestRecordForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\newComponentForms\newComponentForms.css" />
   </ItemGroup>
 

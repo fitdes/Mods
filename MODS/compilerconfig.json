@@ -190,5 +190,9 @@
   {
     "outputFile": "wwwroot/css/pages/fuelData/fuelDataViewer.css",
     "inputFile": "wwwroot/css/pages/fuelData/fuelDataViewer.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/engineTestRecord/engineTestRecordForm.css",
+    "inputFile": "wwwroot/css/pages/engineTestRecord/engineTestRecordForm.scss"
   }
 ]
