@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.FormTableUtils;
 using MODS.Utils.SessionUtils;
+using MODS.Utils.TestEngDb;
 
 namespace MODS.Pages.Services.EngineTestRecord
 {
@@ -27,13 +28,18 @@ namespace MODS.Pages.Services.EngineTestRecord
 		[BindProperty]
 		public bool healthChecksCheck { get; set; }
 		//test record
+		[BindProperty]
+		public TestRecord testRecord { get; set; }
+		[BindProperty]
+		public string engineerName { get; set; }
 		//oil sample
 		//oil service
 		//health checks
+		public EngHealth healthCheck { get; set; }
 
 		public void SaveData()
 		{
-
+			//set project etc. from strings
 		}
 		public string DropDownHTML(string target, int componentNo = 0)
 		{
@@ -47,6 +53,13 @@ namespace MODS.Pages.Services.EngineTestRecord
 		{
 			Response.Cookies.Append("subFormCookie", "true");
 			return new JsonResult("Success!");
+		}
+		public JsonResult OnPostEngineConfigurationForm()
+		{
+			//use engine type, engine no (linq) to get engine id for form
+
+			//return so that form can be opened with correct engine in new tab
+			return new JsonResult("5");
 		}
 		public IActionResult OnPostSubmit()
 		{

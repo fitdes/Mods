@@ -39,4 +39,10 @@
 			$("#healthChecksDiv").prop("hidden", true);
 		}
 	});
+	//##### engine config form #####
+	$("input[name='hardwareChangeCheck']:radio").on("change", function () {
+		if ($(this).val() == "yes") {
+			redirectEngineConfig();
+		}
+	});
 }

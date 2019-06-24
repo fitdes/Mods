@@ -21,10 +21,11 @@
 	<!--javascript-->
 	<script src="~/js/forms/engineTestRecord/engineTestRecordListeners.js" type="text/javascript"></script>
 	<script src="~/js/forms/engineTestRecord/engineTestRecord.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js"></script>
 
 	<!--accordion menus-->
 	<link rel="stylesheet" href="~/css/accordion.min.css" />
-	<script src="~/js/accordionMenu.js" type="text/javascript"></script><!--add listeners to make work-->
+	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
 
 </head>
 
@@ -44,7 +45,7 @@
 
 					<!--conditional-->
 					<div class="accordionTextDiv">Engine Number<span style="color: red">*</span>:</div>
-					<select class="formInput fI_readOnly" asp-for="engNumb" disabled="disabled">@*@Html.Raw(Model.DropDownHTML("engineTestRecord_project"))*@</select>
+					<select class="formInput fI_readOnly" asp-for="engNumb" disabled="disabled">@*@Html.Raw(Model.DropDownHTML("engineTestRecord_engNumb"))*@</select>
 					<span asp-validation-for="engNumb"></span>
 
 				</div>
@@ -68,11 +69,10 @@
 
 					<!--tick boxes to select areas of form, unhide on engine selection, tick boxes unhide other accordions-->
 					<div class="accordionTextDiv">Select Data to Enter:</div>
-					<input type="checkbox" asp-for="testRecordCheck" />Test Record<br />
-					<input type="checkbox" asp-for="oilSampleCheck" />Oil Sample<br />
-					<input type="checkbox" asp-for="oilServiceCheck" />Oil Service<br />
-					<input type="checkbox" asp-for="healthChecksCheck" />Health Checks
-
+					<label><input type="checkbox" asp-for="testRecordCheck" />Test Record</label><br />
+					<label><input type="checkbox" asp-for="oilSampleCheck" />Oil Sample</label><br />
+					<label><input type="checkbox" asp-for="oilServiceCheck" />Oil Service</label><br />
+					<label><input type="checkbox" asp-for="healthChecksCheck" />Health Checks</label>
 					</div>
 				</div>
 		</div>
@@ -82,17 +82,67 @@
 			<div class="accordionPanelDiv">
 				<div class="aP_left">
 
-					<!--cell clock, test no, wis no, engineer (dropdown), cell (dropdown)-->
+					<!--test title-->
+					<div class="accordionTextDiv">Test Title<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--test no-->
+					<div class="accordionTextDiv">Test Number<span style="color: red">*</span>:</div>
+					<input class="formInput" asp-for="testRecord.TestNo" readonly="readonly" />
+					<span asp-validation-for="testRecord.TestNo"></span>
+
+					<!--wis no-->
+					<div class="accordionTextDiv">WIS Number<span style="color: red">*</span>:</div>
+					<input class="formInput" asp-for="testRecord.WisNo" readonly="readonly" />
+					<span asp-validation-for="testRecord.WisNo"></span>
+
+					<!--engineer-->
+					<div class="accordionTextDiv">Engineer<span style="color: red">*</span>:</div>
+					<select class="formInput" asp-for="engineerName" disabled="disabled"></select>
+					<span asp-validation-for="engineerName"></span>
+
+					<hr />
+
+					<!--cell-->
+					<div class="accordionTextDiv">Test Cell/Location<span style="color: red">*</span>:</div>
+					@*<select class="formInput" asp-for="" disabled="disabled"></select>
+					<span asp-validation-for=""></span>*@
+
+					<!--cell clock-->
+					<div class="accordionTextDiv">Cell Clock<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
 
 				</div>
 				<div class="aP_right">
 
-					<!--fuel tank no (dropdown), hardware changed (open link to engine config form w. engine no), ems cal (autofill last), title-->
+					<!--fuel tank-->
+					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div>
+					@*<select class="formInput" asp-for="" disabled="disabled"></select>
+					<span asp-validation-for=""></span>*@
+
+					<hr />
+
+					<!--hardware changed (opens engine config form)-->
+					<div class="accordionTextDiv">Hardware Changed? (Start of Test)<span style="color: red">*</span>:</div>
+					<label><input class="filterSortRadio" name="hardwareChangeCheck" type="radio" value="yes">Yes</label><br />
+					<label><input class="filterSortRadio" name="hardwareChangeCheck" type="radio" value="no" checked="checked">No</label>
+
+					<div class="accordionTextDiv">EMS Calibration<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
 
 				</div>
+
 				<div class="aP_full">
 
-					<!--comments textarea box-->
+					<hr />
+
+					<!--test record description-->
+					<div class="accordionTextDiv">Test Details/Comments<span style="color: red">*</span>:</div>
+					<textarea class="formInput" asp-for="testRecord.TestRecordDesc"></textarea>
+					<span asp-validation-for="testRecord.TestRecordDesc"></span>
 
 				</div>
 			</div>
@@ -103,12 +153,38 @@
 			<div class="accordionPanelDiv">
 				<div class="aP_left">
 
-					<!--sample type (dropdown), preceding test no, clock hours-->
+					<!--oil sample name-->
+					<div class="accordionTextDiv">Oil Sample Name<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--sample type-->
+					<div class="accordionTextDiv">Oil Sample Type<span style="color: red">*</span>:</div>
+					@*<select class="formInput" asp-for="" disabled="disabled"></select>
+					<span asp-validation-for=""></span>*@
+
+					<!--technician-->
+					<div class="accordionTextDiv">Technician<span style="color: red">*</span>:</div>
+					@*<select class="formInput" asp-for="" disabled="disabled"></select>
+					<span asp-validation-for=""></span>*@
 
 				</div>
 				<div class="aP_right">
 
-					<!--oil sample no, time taken, technician (dropdown)-->
+					<!--test record no-->
+					<div class="accordionTextDiv">(Preceding) Test Record Number<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--clock hours-->
+					<div class="accordionTextDiv">Clock Hours<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--time taken-->
+					<div class="accordionTextDiv">Time Taken<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
 
 				</div>
 			</div>
@@ -119,12 +195,38 @@
 			<div class="accordionPanelDiv">
 				<div class="aP_left">
 
-					<!--full oil change (yes/no), preceding test no, clock hours-->
+					<!--full oil change-->
+					<div class="accordionTextDiv">Full Oil Change?<span style="color: red">*</span>:</div>
+					<label><input class="filterSortRadio" name="fullOilChangeCheck" type="radio" value="yes" checked="checked">Yes</label><br />
+					<label><input class="filterSortRadio" name="fullOilChangeCheck" type="radio" value="no">No</label>
+
+					<!--technician-->
+					<div class="accordionTextDiv">Technician<span style="color: red">*</span>:</div>
+					@*<select class="formInput" asp-for="" disabled="disabled"></select>
+					<span asp-validation-for=""></span>*@
+
+					<!--test record no-->
+					<div class="accordionTextDiv">(Preceding) Test Record Number<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
 
 				</div>
 				<div class="aP_right">
 
-					<!--quantity removed/added, technician (dropdown)-->
+					<!--clock hours-->
+					<div class="accordionTextDiv">Clock Hours<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--oil quantity removed-->
+					<div class="accordionTextDiv">Quantity Removed (g)<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--oil quantity added-->
+					<div class="accordionTextDiv">Quantity Added (g)<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
 
 				</div>
 			</div>
@@ -133,16 +235,68 @@
 		<div class="accordionDiv" id="healthChecksDiv" hidden="hidden">
 			<button class="accordionButton" type="button">Health Checks</button>
 			<div class="accordionPanelDiv">
-				<div class="aP_full">
 
-					<!--preceding test no, columns, spark plug health image-->
+				<div class="aP_full">Number of Cylinders selected automatically based on cylinder number (above).</div>
+				<hr />
+
+				<div class="aP_full" id="engineTestRecord_cylinderNoMessage" style="color: red" hidden="hidden">Enter cylinder number first!</div>
+				<div class="aP_full" id="engineTestRecord_healthChecksDataDiv">
+
+					<!--spark plug condition image-->
+
+					<!--test record no-->
+					<div class="accordionTextDiv">(Preceding) Test Record Number<span style="color: red">*</span>:</div>
+					@*<input class="formInput" asp-for="" readonly="readonly" />
+					<span asp-validation-for=""></span>*@
+
+					<!--comments-->
+					<div class="accordionTextDiv">Test Details/Comments<span style="color: red">*</span>:</div>
+					@*<textarea class="formInput" asp-for=""></textarea>
+					<span asp-validation-for=""></span>*@
 
 				</div>
-				<!--for i = 1 to cylNo (above)-->
-				<div class="aP_left">
 
-					<!--compression pressure, cylinder leakage, spark plug gap, spark plug condition (see image), spark plug fitting torque-->
+				<hr />
 
+				<div class="aP_full" id="engineTestRecord_cylinderDiv">
+					@for (int i = 1; i <= 12; i++)
+					{
+						//model binding
+						string side = ((i % 2) != 0) ? "left" : "right";
+
+						<div class="aP_@side" id="engineTestRecord_cylinderDiv@(i)">
+
+							<div class="accordionHeadingDiv" id="engineConfig_piston_heading@(i)">CYLINDER @i</div>
+							<hr />
+
+							<!--compression pressure-->
+							<div class="accordionTextDiv">Compression Pressure (psi)<span style="color: red">*</span>:</div>
+							@*<input class="formInput" asp-for="" readonly="readonly" />
+							<span asp-validation-for=""></span>*@
+
+							<!--cylinder leakage-->
+							<div class="accordionTextDiv">Cylinder Leakage (%)<span style="color: red">*</span>:</div>
+							@*<input class="formInput" asp-for="" readonly="readonly" />
+							<span asp-validation-for=""></span>*@
+
+							<!--spark plug condition-->
+							<div class="accordionTextDiv">Spark Plug Condition (See Image)<span style="color: red">*</span>:</div>
+							@*<select class="formInput" asp-for="" disabled="disabled"></select>
+							<span asp-validation-for=""></span>*@
+
+							<!--spark plug fitting torque-->
+							<div class="accordionTextDiv">Spark Plug Fitting Torque (Nm)<span style="color: red">*</span>:</div>
+							@*<input class="formInput" asp-for="" readonly="readonly" />
+							<span asp-validation-for=""></span>*@
+
+							<!--spark plug gap-->
+							<div class="accordionTextDiv">Spark Plug Gap (mm):</div>
+							@*<input class="formInput" asp-for="" readonly="readonly" />
+							<span asp-validation-for=""></span>*@
+
+							<hr />
+						</div>
+					}
 				</div>
 			</div>
 		</div>

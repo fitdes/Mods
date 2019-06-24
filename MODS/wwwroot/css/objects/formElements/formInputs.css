@@ -23,6 +23,11 @@
   border-color: #1e2a63;
   transition: border 0.1s ease-in, background-color 0.1s ease-in; }
 
+/* textarea */
+textarea.formInput {
+  resize: none;
+  height: 200px; }
+
 /* readonly inputs */
 .fI_readOnly {
   color: grey;

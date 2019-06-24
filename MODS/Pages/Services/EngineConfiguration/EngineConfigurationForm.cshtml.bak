@@ -176,7 +176,7 @@
 
 							<div class="accordion_dc_@side">
 								<div class="accordionHeadingDiv" id="engineConfig_head_heading@(i)">CYLINDER HEAD @i</div>
-								<hr class="hr_half" />
+								<hr  />
 
 								<div class="accordionTextDiv">Manufacturer<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
 								<select class="formInput" id="engineConfig_head_manufacturer@(i)_dropDown" asp-for="@Model.Head_Data[i - 1].Manufacturer">
@@ -246,7 +246,7 @@
 
 							<div class="accordion_dc_@side">
 								<div class="accordionHeadingDiv" id="engineConfig_cam_heading@(i)">CAMSHAFT @i</div>
-								<hr class="hr_half" />
+								<hr  />
 
 								<div class="accordionTextDiv">Camshaft Type<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
 								<select class="formInput" id="engineConfig_cam_type@(i)_dropDown" asp-for="@Model.Cam_Data[i - 1].Type">
@@ -311,7 +311,7 @@
 
 								<div class="accordion_dc_@side" id="engineConfig_piston_container@(i)">
 									<div class="accordionHeadingDiv" id="engineConfig_piston_heading@(i)">PISTON @i</div>
-									<hr class="hr_half" />
+									<hr  />
 
 									<div class="accordionTextDiv">Manufacturer<span class="engineConfig_piston_asterisk@(i)">*</span>:</div>
 									<select class="formInput" id="engineConfig_piston_manufacturer@(i)_dropDown" asp-for="@Model.Piston_Data[i - 1].Manufacturer">
@@ -334,7 +334,7 @@
 									<input class="formInput" id="engineConfig_piston_location@(i)_input" asp-for="@Model.Piston_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_piston_location" + i)" />
 									<span asp-validation-for="@Model.Piston_Data[i - 1].Location"></span>
 
-									<hr class="hr_half" />
+									<hr  />
 								</div>
 
 							}
@@ -385,7 +385,7 @@
 
 								<div class="accordion_dc_@side" id="engineConfig_injector_container@(i)">
 									<div class="accordionHeadingDiv" id="engineConfig_injector_heading@(i)">INJECTOR @i</div>
-									<hr class="hr_half" />
+									<hr  />
 
 									<div class="accordionTextDiv">Manufacturer<span class="engineConfig_injector_asterisk@(i)">*</span>:</div>
 									<select class="formInput" id="engineConfig_injector_manufacturer@(i)_dropDown" asp-for="@Model.Injector_Data[i - 1].Manufacturer">
@@ -405,7 +405,7 @@
 									<input class="formInput" id="engineConfig_injector_location@(i)_input" asp-for="@Model.Injector_Data[i - 1].Location" value="@HttpContext.Session.GetString("engineConfig_injector_location" + i)" />
 									<span asp-validation-for="@Model.Injector_Data[i - 1].Location"></span>
 
-									<hr class="hr_half" />
+									<hr  />
 								</div>
 							}
 
@@ -448,7 +448,7 @@
 
 							<div class="accordion_dc_@side">
 								<div class="accordionHeadingDiv" id="engineConfig_boost_heading@(i)">BOOST UNIT @i</div>
-								<hr class="hr_half" />
+								<hr  />
 
 								<div class="accordionTextDiv">Boost Unit Type<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
 								<select class="formInput" id="engineConfig_boost_type@(i)_dropDown" asp-for="@Model.Boost_Data[i - 1].Type">

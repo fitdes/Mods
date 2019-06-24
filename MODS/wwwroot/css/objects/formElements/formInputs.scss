@@ -22,6 +22,11 @@ $borderWidth: 2px;
 	border-color: $mahleBlue;
 	transition: $borderFade, $backgroundFade;
 }
+/* textarea */
+textarea.formInput {
+	resize: none;
+	height: 200px;
+}
 /* readonly inputs */
 .fI_readOnly {
 	color: grey;

@@ -177,6 +177,24 @@ function redirectComponents(type) {
     });
 }
 
+function redirectEngineConfig() {
+	var pathname = window.location.pathname;
+	var handler = "?handler=EngineConfigurationForm";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		success: function (data) {
+			window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+}
+
 function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
     var date_from = $(start).val();
     var date_to = $(end).val();

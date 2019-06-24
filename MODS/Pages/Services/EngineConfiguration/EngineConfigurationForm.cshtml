@@ -169,7 +169,7 @@
 
 					<div class="aP_@side">
 						<div class="accordionHeadingDiv" id="engineConfig_head_heading@(i)">CYLINDER HEAD @i</div>
-						<hr class="hr_half" />
+						<hr />
 
 						<div class="accordionTextDiv">Manufacturer<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_head_manufacturer@(i)_dropDown" asp-for="@Model.newHeadManufacturer[i - 1].Manufacturer1">
@@ -239,7 +239,7 @@
 
 					<div class="aP_@side">
 						<div class="accordionHeadingDiv" id="engineConfig_cam_heading@(i)">CAMSHAFT @i</div>
-						<hr class="hr_half" />
+						<hr />
 
 						<div class="accordionTextDiv">Camshaft Type<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_cam_type@(i)_dropDown" asp-for="@Model.newCamType[i - 1].CamType1">
@@ -305,7 +305,7 @@
 
 						<div class="aP_@side" id="engineConfig_piston_container@(i)">
 							<div class="accordionHeadingDiv" id="engineConfig_piston_heading@(i)">PISTON @i</div>
-							<hr class="hr_half" />
+							<hr />
 
 							<div class="accordionTextDiv">Manufacturer<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>:</div>
 							<select class="formInput" id="engineConfig_piston_manufacturer@(i)_dropDown" asp-for="@Model.newPistonManufacturer[i - 1].Manufacturer1">
@@ -328,7 +328,7 @@
 							<input class="formInput" id="engineConfig_piston_location@(i)_input" asp-for="@Model.newPistonLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.pistonLoc + i)" />
 							<span asp-validation-for="@Model.newPistonLocation[i - 1]"></span>
 
-							<hr class="hr_half" />
+							<hr />
 						</div>
 
 					}
@@ -379,7 +379,7 @@
 
 						<div class="aP_@side" id="engineConfig_injector_container@(i)">
 							<div class="accordionHeadingDiv" id="engineConfig_injector_heading@(i)">INJECTOR @i</div>
-							<hr class="hr_half" />
+							<hr />
 
 							<div class="accordionTextDiv">Manufacturer<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>:</div>
 							<select class="formInput" id="engineConfig_injector_manufacturer@(i)_dropDown" asp-for="@Model.newInjManufacturer[i - 1].Manufacturer1">
@@ -399,7 +399,7 @@
 							<input class="formInput" id="engineConfig_injector_location@(i)_input" asp-for="@Model.newInjLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.injLoc + i)" />
 							<span asp-validation-for="@Model.newInjLocation[i - 1]"></span>
 
-							<hr class="hr_half" />
+							<hr />
 						</div>
 					}
 
@@ -443,7 +443,7 @@
 
 					<div class="aP_@side">
 						<div class="accordionHeadingDiv" id="engineConfig_boost_heading@(i)">BOOST UNIT @i</div>
-						<hr class="hr_half" />
+						<hr />
 
 						<div class="accordionTextDiv">Boost Unit Type<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_boost_type@(i)_dropDown" asp-for="@Model.newBoostingType[i - 1].BoostingType1">
