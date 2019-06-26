@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.FormTableUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using System.Linq;
 
 namespace MODS.Pages.Services.EngineTestRecord
 {
@@ -54,12 +55,15 @@ namespace MODS.Pages.Services.EngineTestRecord
 			Response.Cookies.Append("subFormCookie", "true");
 			return new JsonResult("Success!");
 		}
-		public JsonResult OnPostEngineConfigurationForm()
+		public JsonResult OnPostEngineConfigurationForm(string formEngNum)
 		{
-			//use engine type, engine no (linq) to get engine id for form
-
-			//return so that form can be opened with correct engine in new tab
-			return new JsonResult("5");
+			//use engine no to get engine id for form
+			using (TestEngContext context = new TestEngContext())
+			{
+				var engId = context.Eng.Where(x => x.EngNumb == formEngNum).Single().EngId;
+				//return to browser for redirect
+				return new JsonResult(engId);
+			}
 		}
 		public IActionResult OnPostSubmit()
 		{

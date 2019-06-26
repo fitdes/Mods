@@ -39,10 +39,28 @@
 			$("#healthChecksDiv").prop("hidden", true);
 		}
 	});
-	//##### engine config form #####
+	// ##### engine config form #####
 	$("input[name='hardwareChangeCheck']:radio").on("change", function () {
 		if ($(this).val() == "yes") {
 			redirectEngineConfig();
 		}
 	});
+	// ##### dropdowns and autofills #####
+	$("#engineTestRecord_project_dropDown").on("click", function () {
+		var dropDownClicks = $(this).data("dropDownClicks");
+		if (dropDownClicks) {
+			conditionalDropDown('engineTestRecord', 'engNum', 'project', null, null, 0)
+		}
+		$(this).data("dropDownClicks", !dropDownClicks);
+	});
+	$("#engineTestRecord_engNum_dropDown").on("click", function () {
+		var dropDownClicks = $(this).data("dropDownClicks");
+		if (dropDownClicks) {
+			conditionalAutoFill('engineTestRecord', 'engNum', 'engType', j);
+			conditionalAutoFill('engineTestRecord', 'engNum', 'cylNum', j);
+			//set cylinder number as value for cylinders
+		}
+		$(this).data("dropDownClicks", !dropDownClicks);
+	});
+	// ##### cylinder no #####
 }

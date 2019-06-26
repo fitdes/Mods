@@ -178,6 +178,8 @@ function redirectComponents(type) {
 }
 
 function redirectEngineConfig() {
+	//var engNum = $("#engineTestRecord_engNum_dropDown").val();
+	var engNum = "AE31/52936";
 	var pathname = window.location.pathname;
 	var handler = "?handler=EngineConfigurationForm";
 	var actionpath = pathname + handler;
@@ -186,6 +188,9 @@ function redirectEngineConfig() {
 		url: actionpath,
 		type: 'POST',
 		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			formEngNum: engNum
+		},
 		success: function (data) {
 			window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
 		},
