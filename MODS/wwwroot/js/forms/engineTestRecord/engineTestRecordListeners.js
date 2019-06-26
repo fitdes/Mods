@@ -6,37 +6,28 @@
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}
 	//##### checkboxes #####
-	$("input[name='testRecordCheck']:checkbox").on("click", function () {
-		if ($(this).prop("checked")) {
-			$("#testRecordDiv").prop("hidden", false);
-			//also enable/disable inputs --> function in engineTestRecord.js
-		}
-		else {
-			$("#testRecordDiv").prop("hidden", true);
-		}
-	});
 	$("input[name='oilSampleCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
-			$("#oilSampleDiv").prop("hidden", false);
+			oilSampleInputs(false);
 		}
 		else {
-			$("#oilSampleDiv").prop("hidden", true);
+			oilSampleInputs(true);
 		}
 	});
 	$("input[name='oilServiceCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
-			$("#oilServiceDiv").prop("hidden", false);
+			oilServiceInputs(false);
 		}
 		else {
-			$("#oilServiceDiv").prop("hidden", true);
+			oilServiceInputs(true);
 		}
 	});
 	$("input[name='healthChecksCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
-			$("#healthChecksDiv").prop("hidden", false);
+			healthChecksInputs(false);
 		}
 		else {
-			$("#healthChecksDiv").prop("hidden", true);
+			healthChecksInputs(true);
 		}
 	});
 	// ##### engine config form #####
@@ -56,11 +47,11 @@
 	$("#engineTestRecord_engNum_dropDown").on("click", function () {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks) {
-			conditionalAutoFill('engineTestRecord', 'engNum', 'engType', j);
-			conditionalAutoFill('engineTestRecord', 'engNum', 'cylNum', j);
+			conditionalAutoFill('engineTestRecord', 'engType', 'engNum', 0);
+			conditionalAutoFill('engineTestRecord', 'cylNum', 'engNum', 0);
 			//set cylinder number as value for cylinders
+			setTimeout(function () { cylinderNo(); }, 100);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
-	// ##### cylinder no #####
 }

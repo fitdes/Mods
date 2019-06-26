@@ -32,7 +32,8 @@
             maxComponentNo: maxComponentNo
         },
         success: function (data) {
-            $(targetElementName).prop("disabled", false);
+			$(targetElementName).prop("disabled", false);
+			$(targetElementName).removeClass("fI_readOnly");
             $(targetElementName).val(data);
         },
         error: function () {
@@ -96,7 +97,8 @@ function conditionalDropDown(formArea, target, condition1, condition2, condition
             maxComponentNo: maxComponentNo
         },
         success: function (data) {
-            $(targetElementName).prop("disabled", false);
+			$(targetElementName).prop("disabled", false);
+			$(targetElementName).removeClass("fI_readOnly");
             $(targetElementName).html(data);
             //conditionalDropDownFormatting(formArea, target, componentNo);
         },

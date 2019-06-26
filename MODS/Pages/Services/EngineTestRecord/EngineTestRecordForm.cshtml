@@ -45,7 +45,7 @@
 
 					<!--conditional-->
 					<div class="accordionTextDiv">Engine Number<span style="color: red">*</span>: <span style="color: red">(Select Project Code First)</span></div>
-					<select class="formInput fI_readOnly" id="engineTestRecord_engNum_dropDown" asp-for="engNumb" disabled="disabled">@*@Html.Raw(Model.DropDownHTML("engineTestRecord_engNumb"))*@</select>
+					<select class="formInput fI_readOnly" id="engineTestRecord_engNum_dropDown" asp-for="engNumb" disabled="disabled">@Html.Raw(Model.DropDownHTML("engineTestRecord_engNumb"))</select>
 					<span asp-validation-for="engNumb"></span>
 
 				</div>
@@ -68,16 +68,15 @@
 				<div class="aP_full">
 
 					<!--tick boxes to select areas of form, unhide on engine selection, tick boxes unhide other accordions-->
-					<div class="accordionTextDiv">Select Data to Enter:</div>
-					<label><input type="checkbox" asp-for="testRecordCheck" />Test Record</label><br />
+					<div class="accordionTextDiv">Select Data to Enter: (Note that Test Record must be entered by default)</div>
 					<label><input type="checkbox" asp-for="oilSampleCheck" />Oil Sample</label><br />
 					<label><input type="checkbox" asp-for="oilServiceCheck" />Oil Service</label><br />
 					<label><input type="checkbox" asp-for="healthChecksCheck" />Health Checks</label>
-					</div>
 				</div>
+			</div>
 		</div>
 
-		<div class="accordionDiv" id="testRecordDiv" hidden="hidden">
+		<div class="accordionDiv" id="testRecordDiv">
 			<button class="accordionButton" type="button">Test Record</button>
 			<div class="accordionPanelDiv">
 				<div class="aP_left">
@@ -153,6 +152,8 @@
 			<button class="accordionButton" type="button">Oil Sample</button>
 			<div class="accordionPanelDiv">
 				<div class="aP_left">
+
+					<!--add radio for 1 or 2 samples - duplicate inputs-->
 
 					<!--oil sample name-->
 					<div class="accordionTextDiv">Oil Sample Name<span style="color: red">*</span>:</div>
@@ -235,7 +236,7 @@
 
 		<div class="accordionDiv" id="healthChecksDiv" hidden="hidden">
 			<button class="accordionButton" type="button">Health Checks</button>
-			<div class="accordionPanelDiv">
+			<div class="accordionPanelDiv" id="engineTestRecord_healthChecksAccordionPanel">
 
 				<div class="aP_full">Number of Cylinders selected automatically based on cylinder number (above).</div>
 				<hr />

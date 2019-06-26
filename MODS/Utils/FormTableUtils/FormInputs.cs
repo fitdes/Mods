@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MODS.FormsTablesLib;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
@@ -37,6 +38,16 @@ namespace MODS.Utils.FormTableUtils
 			{
 				switch (target)
 				{
+					//engine test record
+					case "engineTestRecord_engType":
+						var engineTestRecord_engTypeQuery = context.Eng.Where(x => x.EngNumb == condition1)
+							.Include(x => x.EngType).SingleOrDefault();
+						value = engineTestRecord_engTypeQuery?.EngType.EngType1;
+						break;
+					case "engineTestRecord_cylNum":
+						var engineTestRecord_cylNumQuery = context.Eng.Where(x => x.EngNumb == condition1).SingleOrDefault();
+						value = engineTestRecord_cylNumQuery?.CylNo.ToString();
+						break;
 					//head
 					case "engineConfig_head_description":
 					case "newHead_description": //double up cases on repeated dropdowns
@@ -78,6 +89,12 @@ namespace MODS.Utils.FormTableUtils
 					//engine test record
 					case "engineTestRecord_project":
 						goto case "engineConfig_project";
+					case "engineTestRecord_engNum":
+						//split project code
+						string[] projectCode = condition1.Split(new[] { ' ' }, 2);
+						query = context.Eng.Where(x => x.Project.ProjectCode == projectCode[0].Trim() && x.Project.EngineType == projectCode[1].Trim())
+							.Select(x => x.EngNumb).ToList();
+						break;
 					//engine config (general)
 					case "engineConfig_location":
 						selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engLocation);
