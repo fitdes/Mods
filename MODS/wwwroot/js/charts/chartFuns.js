@@ -428,3 +428,10 @@ function downloadCsv(csvContent) {
         }
     }
 };
+
+function appendChart(html, section) {
+    var div = document.createElement('div');
+    div.className = 'anotherChart';
+    div.innerHTML = html;
+    document.getElementById('blankDiv_' + section).appendChild(div);
+};

@@ -22,8 +22,14 @@
     //});
 
     // chart functions
-    $("#chartAddChart_1").on("click", function () {
-        plotClassyChart("tom", "chanName", "1_1_1");
+    //$("#chartAddChart_1").on("click", function () {
+    //    plotClassyChart("tom", "chanName", "1_1_1");
+    //});
+
+    // add chart
+    $(".addChart").on("click", function () {
+        var chartIDs = Object.keys(document.getElementsByClassName("chart_container"));
+        ajaxAddChart(chartIDs.length);
     });
 
     // change dates

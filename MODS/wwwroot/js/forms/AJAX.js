@@ -264,6 +264,30 @@ function AjaxDownload(section, range) {
     }
 }
 
+function ajaxAddChart(section) {
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=AddSection";
+    var actionpath = pathname + handler;
+    //ajax call
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+            section: section
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'html',
+        success: function (retData) {
+            appendChart(retData, section);
+        },
+        error: function () {
+            alert("AJAX request failed. Contact support");
+        }
+    })
+};
+
 //Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/
 function SendAjax(urlMethod, jsonData, returnFunction) {
     $.ajax({

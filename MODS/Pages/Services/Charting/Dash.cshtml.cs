@@ -86,6 +86,18 @@ namespace MODS.Pages.Services.Charting
             return new JsonResult(JsonConvert.SerializeObject(chartDataGlobal, Formatting.None));
         }
 
+        public IActionResult OnPostAddSection(int section)
+        {
+            string html = string.Empty;
+            html += BuildChartConfigOpener(section, 1);
+            html += BuildSeriesConfig(section, 1);
+            html += BuildSeriesConfig(section, 2);
+            html += BuildSeriesConfig(section, 3);
+            html += BuildSeriesConfigCloser(section);
+            html += BuildChartAccordion(section);
+            return html;
+        }
+
         public class ResponseMessage
         {
             public string StyleNumber { get; set; }

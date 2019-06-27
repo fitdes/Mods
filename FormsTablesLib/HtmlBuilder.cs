@@ -305,7 +305,7 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"<div class=\"add_section\">";
             html += $"<button class=\"button_large\" id=\"chartReset_{section}\" type=\"button\">Reset chart</button>";
-            html += $"<button class=\"button_large\" id=\"chartAddChart_{section}\" type=\"button\">Add chart</button>";
+            html += $"<button class=\"button_large addChart\" id=\"chartAddChart_{section}\" type=\"button\">Add chart</button>";
             html += $"<button class=\"button_large\" id=\"chartSave_{section}\" type=\"button\">Save layout</button>";
             html += $"</div>";
             html += $"</div>";
@@ -329,6 +329,8 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
+            html += $"</div>";
+            html += $"<div id=\"blankDiv_{section}\">";
             html += $"</div>";
             return html;
         }
