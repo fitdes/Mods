@@ -1,8 +1,13 @@
 ﻿function engineTestRecordLoad() {
 	//open first accordion menu
 	accordionMenu(0);
+	//disable inputs for multiple instances
 	noOilSamples(1);
 	engineTestRecordCylNo(true);
+	//disable inputs
+	oilSampleInputs(true);
+	oilServiceInputs(true);
+	healthChecksInputs(true);
 }
 function engineTestRecordCylNo(load = false) {
 	var cylNo;
@@ -27,18 +32,18 @@ function engineTestRecordCylNo(load = false) {
 			//show div
 			$("#engineTestRecord_cylinderDiv" + i).prop("hidden", false);
 			//enable inputs
-			$("#engineTestRecord_cylinderCompPressInput" + i).prop("disabled", false);
-			$("#engineTestRecord_cylinderLeakageInput" + i).prop("disabled", false);
-			$("#engineTestRecord_cylinderPlugCondInput" + i).prop("disabled", false);
-			$("#engineTestRecord_cylinderPlugFitTorqueInput" + i).prop("disabled", false);
-			$("#engineTestRecord_cylinderPlugGapInput" + i).prop("disabled", false);
+			$("#engineTestRecord_healthChecksCompPressInput" + i).prop("disabled", false);
+			$("#engineTestRecord_healthChecksLeakageInput" + i).prop("disabled", false);
+			$("#engineTestRecord_healthChecksPlugCondDropDown" + i).prop("disabled", false);
+			$("#engineTestRecord_healthChecksPlugFitTorqueInput" + i).prop("disabled", false);
+			$("#engineTestRecord_healthChecksPlugGapInput" + i).prop("disabled", false);
 		} else {
 			$("#engineTestRecord_cylinderDiv" + i).prop("hidden", true);
-			$("#engineTestRecord_cylinderCompPressInput" + i).prop("disabled", true);
-			$("#engineTestRecord_cylinderLeakageInput" + i).prop("disabled", true);
-			$("#engineTestRecord_cylinderPlugCondInput" + i).prop("disabled", true);
-			$("#engineTestRecord_cylinderPlugFitTorqueInput" + i).prop("disabled", true);
-			$("#engineTestRecord_cylinderPlugGapInput" + i).prop("disabled", true);
+			$("#engineTestRecord_healthChecksCompPressInput" + i).prop("disabled", true);
+			$("#engineTestRecord_healthChecksLeakageInput" + i).prop("disabled", true);
+			$("#engineTestRecord_healthChecksPlugCondDropDown" + i).prop("disabled", true);
+			$("#engineTestRecord_healthChecksPlugFitTorqueInput" + i).prop("disabled", true);
+			$("#engineTestRecord_healthChecksPlugGapInput" + i).prop("disabled", true);
 		}
 	}
 	if (document.getElementById("engineTestRecord_healthChecksAccordionPanel").style.maxHeight) {
@@ -46,14 +51,35 @@ function engineTestRecordCylNo(load = false) {
 	}
 }
 function oilSampleInputs(hide) {
+	//hide/show div
 	$("#oilSampleDiv").prop("hidden", hide);
-	//hide/disable inputs
+	//disable/enable inputs
+	for (var i = 1; i <= 2; i++) {
+		$("#engineTestRecord_oilSampleNoInput" + i).prop("disabled", hide);
+		$("#engineTestRecord_oilSampleTypeDropDown" + i).prop("disabled", hide);
+		$("#engineTestRecord_oilSampleTimeInput" + i).prop("disabled", hide);
+		$("#engineTestRecord_oilSampleTestNoInput" + i).prop("disabled", hide);
+		$("#engineTestRecord_oilSampleTechnicianDropDown" + i).prop("disabled", hide);
+	}
 }
 function oilServiceInputs(hide) {
 	$("#oilServiceDiv").prop("hidden", hide);
+	$("#engineTestRecord_oilServiceQuantityRemovedInput").prop("disabled", hide);
+	$("#engineTestRecord_oilServiceQuantityAddedInput").prop("disabled", hide);
+	$("#engineTestRecord_oilServiceQuantityTestNoInput").prop("disabled", hide);
+	$("#engineTestRecord_oilServiceQuantityTechnicianDropDown").prop("disabled", hide);
 }
 function healthChecksInputs(hide) {
 	$("#healthChecksDiv").prop("hidden", hide);
+	$("#engineTestRecord_healthChecksTestNoInput").prop("disabled", hide);
+	$("#engineTestRecord_healthChecksTestDetailsInput").prop("disabled", hide);
+	for (var i = 1; i <= 12; i++) {
+		$("#engineTestRecord_healthChecksCompPressInput" + i).prop("disabled", hide);
+		$("#engineTestRecord_healthChecksLeakageInput" + i).prop("disabled", hide);
+		$("#engineTestRecord_healthChecksPlugCondDropDown" + i).prop("disabled", hide);
+		$("#engineTestRecord_healthChecksPlugFitTorqueInput" + i).prop("disabled", hide);
+		$("#engineTestRecord_healthChecksPlugGapInput" + i).prop("disabled", hide);
+	}
 }
 function noOilSamples(number) {
 	for (var i = 1; i <= 2; i++) {

@@ -191,8 +191,7 @@ function redirectComponents(type) {
 }
 
 function redirectEngineConfig() {
-	//var engNum = $("#engineTestRecord_engNum_dropDown").val();
-	var engNum = "AE31/52936";
+	var engNum = $("#engineTestRecord_engNum_dropDown").val();
 	var pathname = window.location.pathname;
 	var handler = "?handler=EngineConfigurationForm";
 	var actionpath = pathname + handler;

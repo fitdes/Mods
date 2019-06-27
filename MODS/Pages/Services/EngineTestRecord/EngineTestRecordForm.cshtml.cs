@@ -41,6 +41,8 @@ namespace MODS.Pages.Services.EngineTestRecord
 		[BindProperty]
 		[Required]
 		public string technicianOilService { get; set; }
+		[BindProperty]
+		public string oilServiceDummy { get; set; }
 		//health checks
 		[BindProperty]
 		public EngHealth healthCheck { get; set; }
@@ -54,6 +56,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 		{
 			//set project etc. from strings
 			//assign cylinder data values for health checks
+			//save data to relevant tables (if not null) --> test record first, get id, then save others
 		}
 		public string DropDownHTML(string target, int componentNo = 0)
 		{

@@ -31,7 +31,7 @@
 		}
 	});
 	// ##### engine config form #####
-	$("input[name='hardwareChangeCheck']:radio").on("change", function () {
+	$("input[name='hardwareChangeCheck']:radio").on("click", function () {
 		if ($(this).val() == "yes") {
 			redirectEngineConfig();
 		}
