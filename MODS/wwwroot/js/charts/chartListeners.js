@@ -26,6 +26,11 @@
         AjaxDownload(2);
     });
 
+    // chart functions
+    $("#chartAddChart_1").on("click", function () {
+        plotClassyChart("tom", "chanName", "1_1_1");
+    });
+
     // change dates
     $(".date").on("click", function () {
         changeDates(this);
@@ -55,7 +60,7 @@
 
 function changePlot(icon) {
     // Get button
-    var iconId = findID(icon);
+    var iconId = findID(icon.id);
     // Get chosen chart type    
     for (var i = 1; i < 4; i++) {
         var elID = 'graphType_' + iconId[0] + '_' + iconId[1] + '_' + i;
@@ -67,9 +72,9 @@ function changePlot(icon) {
     document.getElementById(icon.id).classList.add("active");
 };
 
-function findID(element) {
+function findID(elementID) {
     var patt = /[0-9]/g;
-    var results = element.id.match(patt);
+    var results = elementID.match(patt);
     return results;
 }
 
@@ -81,15 +86,10 @@ function _plotData(series, section) {
 
 function __plotData(button) {
     // find which plot
-    var chartId = findID(button);
+    var chartId = findID(button.id);
     var section = chartId[0];
     var series = chartId[1];
-    // Only call accordion opener if not already open
-    var n = ((2 * parseInt(chartId[0])) - 1);
-    var accordion_panels = document.getElementsByClassName("accordion_panel");
-    if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
-        accordionMenu(n);
-    }
+
     // Get chosen chart type    
     for (var i = 1; i < 4; i++) {
         var elID = 'graphType_' + section + '_' + series + '_' + i;
@@ -115,10 +115,16 @@ function __plotData(button) {
     var dropDown = "cell_dropDown_" + section + "_" + series;
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
     plotData(series, section, cellNo + 1, chartType);
+    // Only call accordion opener if not already open
+    var n = ((2 * parseInt(chartId[0])) - 1);
+    var accordion_panels = document.getElementsByClassName("accordion_panel");
+    if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
+        accordionMenu(n);
+    }
 };
 
 function changeDates(iconID) {
-    var dateId = findID(iconID);
+    var dateId = findID(iconID.id);
     var i = "_" + dateId[0] + "_" + dateId[1];
     if (dateId[1] != "1") {
         if (document.getElementById("shareDate" + i).style.display === 'none') {

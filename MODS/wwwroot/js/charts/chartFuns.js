@@ -1,14 +1,20 @@
-﻿function onLoad() {
+﻿
+
+function onLoad() {
     // datePickers
-    for (var i = 1; i < 4; i++) {
-        var from = "#from_" + i;
-        var to = "#to_" + i;
-        dateBetweenPicker("#from_1_" + i, "#to_1_" + i);
-    }
+    loadDateSelectors(1);
     // expand config section
     accordionMenu(0);
     chartListeners();
 };
+
+function loadDateSelectors(section) {
+    for (var i = 1; i < 4; i++) {
+        var from = "#from_" + section + "_" + i;
+        var to = "#to_" + section + "_" + i;
+        dateBetweenPicker(from, to);
+    }
+}
 
 function plotData(seriesNo, section, cellNo, chartType) {
     // +1 for model variables
@@ -24,7 +30,7 @@ function plotData(seriesNo, section, cellNo, chartType) {
     }
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
-    
+
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
@@ -43,6 +49,125 @@ function plotData(seriesNo, section, cellNo, chartType) {
     }
 };
 
+function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
+    // Process data
+    //var myArray = jQuery.parseJSON(dataFeed);
+    //var datetimeArray = [];
+    //var dataArray = [];
+    //var labelArray = [];
+    //var seriesArray = [];
+    //for (var i = 0; i < myArray.length; i++) {
+    //    datetimeArray.push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
+    //    dataArray.push(myArray[i].Value);
+    //    labelArray.push(myArray[i].Label);
+    //    seriesArray.push([myArray[i].DateTime, myArray[i].Value])
+    //}
+    var seriesDefn = findID(seriesId);
+
+    // Store in data object
+    var data = new Object();    
+    data.seriesName = channel;
+    data.datetimeValues = datetimeArray;
+    data.dataValues = dataArray;
+    data.labels = labelArray;
+    data.chartSeries = seriesArray;
+    data.plotStyle = ((plotType == "line") ? 'line' : 'bar');
+    data.symbol = 'none';
+    data.axisPosition = ((seriesDefn[1] == 2) ? 'right' : 'left');
+    data.yMin = (yMin.length > 0 ? yMin : null);
+    data.yMax = (yMax.length > 0 ? yMax : null);
+
+    // Add data object to chart object
+    if (typeof window.chartData === 'undefined' || window.chartData === null) {
+        window.chartData = new Object();
+    }
+    window.chartData[seriesId] = data; // add unique seriesId series data here
+
+    // Find chart to plot to
+    var chartId = "chart_" + seriesDefn[0];
+    var myChart = echarts.init(document.getElementById(chartId));
+    // Get relevant data series to insert into chart
+    var cDataKeys = Object.keys(window.chartData);
+    var s = 0;
+    thisChartData = [];
+    yAxisList = [];
+    for (var i = 0; i < cDataKeys.length; i++) {
+        if (findID(cDataKeys[i])[0] === seriesDefn[0]) {
+            thisChartData[s] = {
+                name: chartData[cDataKeys[i]].seriesName,
+                type: chartData[cDataKeys[i]].plotStyle,
+                animation: false,
+                symbol: 'none',
+                yAxisIndex: s,
+                data: chartData[cDataKeys[i]].chartSeries
+            };
+            window.chartData[cDataKeys[i]];
+            yAxisList[s] = {
+                type: 'value',
+                name: chartData[cDataKeys[i]].seriesName,
+                position: ((s == 1) ? 'right' : 'left'),
+                offset: ((s == 1) ? 60 : 0),
+                nameRotate: 10,
+                min: chartData[cDataKeys[i]].yMin,
+                max: chartData[cDataKeys[i]].yMax,
+                splitLine: {
+                    lineStyle: { opacity: '0' }
+                }
+            };
+            s = s + 1;
+        }
+    }
+    // Configure chart options
+    var option = {
+        title: {
+            text: 'Live Data Chart',
+            x: 'center',
+            align: 'right'
+        },
+        tooltip: {
+            trigger: 'axis',
+            axisPointer: {
+                type: 'cross',
+                animation: false,
+                label: {
+                    backgroundColor: '#505765'
+                }
+            }
+        },
+        legend: {
+            x: 'right'
+        },
+        grid: {
+            bottom: 60
+        },
+        dataZoom: {
+            show: true,
+            realtime: true,
+            showDetail: false,
+            start: 0,
+            handleIcon: 'M10.7,11.9H9.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z',
+            end: 100
+        },
+        xAxis: {
+            type: 'time',
+            boundaryGap: false,
+            axisLine: {
+                axisLine: { onZero: false }
+            },
+            axisLabel: {
+                formatter: (function (value) {
+                    return moment(value).format('DD/MM/YY HH:mm');
+                })
+            }
+        },
+        yAxis: yAxisList,
+        series: thisChartData
+    };
+    // Send relevant chart series to
+    myChart.setOption(option);
+    // read this: https://yaoganglian.com/2013/07/17/javascript-class-from-string/
+};
+
 // called from AJAX
 function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
@@ -50,7 +175,7 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // zero-based array
     seriesNo = parseInt(seriesNo) - 1;
     if (seriesNo === 0) {
-        document.getElementById('1_2').style.visibility = "visible";        
+        document.getElementById('1_2').style.visibility = "visible";
     }
     else {
         document.getElementById('1_3').style.visibility = "visible";
@@ -59,8 +184,8 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
         //document.getElementById('chart').style.display = "inline";
         //document.getElementById('chart_placeholder').style.display = "none";
-       // document.getElementById('placeholder_text').style.display = "none";
-        
+        // document.getElementById('placeholder_text').style.display = "none";
+
         window.datetimeArray = [[]];
         window.dataArray = [[]];
         window.labelArray = [[]];
@@ -196,6 +321,8 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // use configuration item and data specified to show chart
     myChart.setOption(option);
 };
+
+
 
 function downloadDataset(dataFeed) {
     // Process data
