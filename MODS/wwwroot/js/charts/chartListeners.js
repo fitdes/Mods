@@ -3,28 +3,23 @@
     // plot data
     $(".plot_data").on("click", function () {
         __plotData(this);
-
     });
-    //$("#plot_data_1").on("click", function () {
-    //    _plotData(0, 1);
-    //});
-    //$("#plot_data_2").on("click", function () {
-    //    _plotData(1, 1);
-    //});
-    //$("#plot_data_3").on("click", function () {
-    //    _plotData(2, 1);
-    //});
-
     // download series
-    $("#chartDownloadChart").on("click", function () {
-        AjaxDownload(0);
+    $(".download").on("click", function () {
+        var sectionId = findID(this.id);
+        AjaxDownload(sectionId[0], sectionId[1]);
     });
-    $("#chartDownloadScreen").on("click", function () {
-        AjaxDownload(1);
-    });
-    $("#chartDownloadGlobal").on("click", function () {
-        AjaxDownload(2);
-    });
+    //$("#chartDownloadChart").on("click", function () {
+    //    _downloadAll(this);
+    //    AjaxDownload(0);
+    //});
+    //$("#chartDownloadScreen").on("click", function () {
+    //    _downloadVisible(this);
+    //    AjaxDownload(1);
+    //});
+    //$("#chartDownloadGlobal").on("click", function () {
+    //    AjaxDownload(2);
+    //});
 
     // chart functions
     $("#chartAddChart_1").on("click", function () {
@@ -44,17 +39,19 @@
     // plot type tool tip
     //$("#graphType_1_1_1").tooltip({ content: 'Line', show: { duration: 0, delay: 0 } });
 
-    // resize
+    // resize charts and chart containers
     window.onresize = function () {
-        myChart = echarts.init(document.getElementById('chart_1_1'));
-        myChart.resize();
-
-        //var n = ((2 * parseInt(chartId[0])) - 1);
-        //var accordion_panels = document.getElementsByClassName("accordion_panel");
-        //if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
-        //    accordionMenu(n);
-        //}
-        //accordion_panels[n].style.maxHeight = accordion_panels[n].scrollHeight + 20 + "px";
+        var chartIDs = Object.keys(document.getElementsByClassName("chart_container"));
+        for (var i = 0; i < chartIDs.length; i++) {
+            _chart = echarts.init(document.getElementById(chartIDs[i]));
+            _chart.resize();
+            var n = ((2 * chartIDs.length) - 1);
+            var accordion_panels = document.getElementsByClassName("accordion_panel");
+            if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
+                accordionMenu(n);
+            }
+            accordion_panels[n].style.maxHeight = accordion_panels[n].scrollHeight + 20 + "px";
+        }
     };
 };
 
@@ -114,7 +111,7 @@ function __plotData(button) {
     }
     var dropDown = "cell_dropDown_" + section + "_" + series;
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
-    plotData(series, section, cellNo + 1, chartType);
+    plotData(chartId, cellNo + 1, chartType);
     // Only call accordion opener if not already open
     var n = ((2 * parseInt(chartId[0])) - 1);
     var accordion_panels = document.getElementsByClassName("accordion_panel");

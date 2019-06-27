@@ -1,6 +1,4 @@
-﻿
-
-function onLoad() {
+﻿function onLoad() {
     // datePickers
     loadDateSelectors(1);
     // expand config section
@@ -14,11 +12,11 @@ function loadDateSelectors(section) {
         var to = "#to_" + section + "_" + i;
         dateBetweenPicker(from, to);
     }
-}
+};
 
-function plotData(seriesNo, section, cellNo, chartType) {
+function plotData(seriesId, cellNo, chartType) {
     // +1 for model variables
-    var _tempSeries = section + "_" + parseInt(seriesNo, 10);
+    var _tempSeries = seriesId[0] + "_" + seriesId[1];
     var channel = "#channel_dropDown_" + _tempSeries;
     var location = cellNo;
     var yMin = "#yMin_" + _tempSeries;
@@ -26,7 +24,7 @@ function plotData(seriesNo, section, cellNo, chartType) {
 
     // Check whether default dates are being used
     if (document.getElementById('shareDate_' + _tempSeries).style.display === 'none') {
-        _tempSeries = section + "_1";
+        _tempSeries = seriesId[0] + "_1";
     }
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
@@ -34,7 +32,7 @@ function plotData(seriesNo, section, cellNo, chartType) {
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
-                ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yMin, yMax)
+                ajaxPlotLiveData(start, end, channel, location, chartType, seriesId, yMin, yMax)
             }
             else {
                 alert("Please enter valid end date")
@@ -49,23 +47,28 @@ function plotData(seriesNo, section, cellNo, chartType) {
     }
 };
 
-function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
+function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
     // Process data
-    //var myArray = jQuery.parseJSON(dataFeed);
-    //var datetimeArray = [];
-    //var dataArray = [];
-    //var labelArray = [];
-    //var seriesArray = [];
-    //for (var i = 0; i < myArray.length; i++) {
-    //    datetimeArray.push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
-    //    dataArray.push(myArray[i].Value);
-    //    labelArray.push(myArray[i].Label);
-    //    seriesArray.push([myArray[i].DateTime, myArray[i].Value])
-    //}
-    var seriesDefn = findID(seriesId);
-
+    var myArray = jQuery.parseJSON(dataFeed);
+    var datetimeArray = [];
+    var dataArray = [];
+    var labelArray = [];
+    var seriesArray = [];
+    for (var i = 0; i < myArray.length; i++) {
+        datetimeArray.push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
+        dataArray.push(myArray[i].Value);
+        labelArray.push(myArray[i].Label);
+        seriesArray.push([myArray[i].DateTime, myArray[i].Value])
+    }
+    // Show other series inputs
+    if (seriesId[1] === "1") {
+        document.getElementById(seriesId[0] + '_2').style.visibility = "visible";
+    }
+    if (seriesId[1] === "2") {
+        document.getElementById(seriesId[0] + '_3').style.visibility = "visible";
+    }
     // Store in data object
-    var data = new Object();    
+    var data = new Object();
     data.seriesName = channel;
     data.datetimeValues = datetimeArray;
     data.dataValues = dataArray;
@@ -73,7 +76,7 @@ function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
     data.chartSeries = seriesArray;
     data.plotStyle = ((plotType == "line") ? 'line' : 'bar');
     data.symbol = 'none';
-    data.axisPosition = ((seriesDefn[1] == 2) ? 'right' : 'left');
+    data.axisPosition = ((seriesId[1] == 2) ? 'right' : 'left');
     data.yMin = (yMin.length > 0 ? yMin : null);
     data.yMax = (yMax.length > 0 ? yMax : null);
 
@@ -81,10 +84,10 @@ function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
     if (typeof window.chartData === 'undefined' || window.chartData === null) {
         window.chartData = new Object();
     }
-    window.chartData[seriesId] = data; // add unique seriesId series data here
+    window.chartData[seriesId[0] + '_' + seriesId[1]] = data; // add unique seriesId series data here
 
     // Find chart to plot to
-    var chartId = "chart_" + seriesDefn[0];
+    var chartId = "chart_" + seriesId[0];
     var myChart = echarts.init(document.getElementById(chartId));
     // Get relevant data series to insert into chart
     var cDataKeys = Object.keys(window.chartData);
@@ -92,7 +95,7 @@ function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
     thisChartData = [];
     yAxisList = [];
     for (var i = 0; i < cDataKeys.length; i++) {
-        if (findID(cDataKeys[i])[0] === seriesDefn[0]) {
+        if (findID(cDataKeys[i])[0] === seriesId[0]) {
             thisChartData[s] = {
                 name: chartData[cDataKeys[i]].seriesName,
                 type: chartData[cDataKeys[i]].plotStyle,
@@ -106,7 +109,7 @@ function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
                 type: 'value',
                 name: chartData[cDataKeys[i]].seriesName,
                 position: ((s == 1) ? 'right' : 'left'),
-                offset: ((s == 1) ? 60 : 0),
+                offset: ((s == 2) ? '60' : '0'),
                 nameRotate: 10,
                 min: chartData[cDataKeys[i]].yMin,
                 max: chartData[cDataKeys[i]].yMax,
@@ -138,7 +141,9 @@ function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
             x: 'right'
         },
         grid: {
-            bottom: 60
+            bottom: 60,
+            right: '10%',
+            left: '12%'
         },
         dataZoom: {
             show: true,
@@ -163,13 +168,12 @@ function plotClassyChart(dataFeed, channel, seriesId, plotType, yMin, yMax) {
         yAxis: yAxisList,
         series: thisChartData
     };
-    // Send relevant chart series to
+    // Plot relevant chart series
     myChart.setOption(option);
-    // read this: https://yaoganglian.com/2013/07/17/javascript-class-from-string/
 };
 
 // called from AJAX
-function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
+function _plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     // based on prepared DOM, initialize echarts instance
     var myChart = echarts.init(document.getElementById('chart_1'));
     // zero-based array
@@ -322,25 +326,18 @@ function plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     myChart.setOption(option);
 };
 
-
-
 function downloadDataset(dataFeed) {
     // Process data
     var myArray = jQuery.parseJSON(dataFeed);
-
     var csvContent = '';
     var row = "";
-
     for (var index in myArray[0]) {
         row += index + ',';
     }
-
     row = row.slice(0, -1);
     csvContent += row + '\r\n';
-
     for (var i = 0; i < myArray.length; i++) {
         var row = "";
-
         for (var index in myArray[i]) {
             if (index === "Time") {
                 var _time = moment(myArray[i][index]).format('DD/MM/YY HH:mm');
@@ -358,21 +355,20 @@ function downloadDataset(dataFeed) {
         return;
     }
     downloadCsv(csvContent);
-}
+};
 
-function downloadData(section) {
+function downloadData(section, range) {
     var lineArray = [];
-
-    if (section === 0) {
+    if (range === "0") {
         // export all
     }
-    else if (section === 1) {
+    else if (range === "1") {
         // export visible
-        var myChart = echarts.init(document.getElementById('chart'));
+        var myChart = echarts.init(document.getElementById('chart_' + section));
         var axis = myChart.getModel().option.xAxis[0];
         if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
             // take start and end points as plotted
-            section = 0;
+            range = "0";
         }
         else {
             //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
@@ -380,23 +376,35 @@ function downloadData(section) {
             var endTime = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
         }
     }
-
-    for (var i = 0; i < window.dataArray.length; i++) {
-        lineArray.push("DateTime (DD/MM/YYYY HH:mm)," + window.seriesName[i]);
-        window.dataArray[i].forEach(function (infoArray, index) {
-            if (section === 0) {
-                var line = datetimeArray[i][index] + ',' + infoArray;
+    // find datasets in section
+    var cDataKeys = Object.keys(window.chartData);
+    var s = 0;
+    _dataArray = [];
+    _datetimeArray = [];
+    _seriesName = [];
+    for (var i = 0; i < cDataKeys.length; i++) {
+        if (findID(cDataKeys[i])[0] === section) {
+            _dataArray[s] = window.chartData[cDataKeys[i]].dataValues;
+            _datetimeArray[s] = window.chartData[cDataKeys[i]].datetimeValues;
+            _seriesName[s] = window.chartData[cDataKeys[i]].seriesName;
+            s = s + 1;
+        }
+    };
+    for (var i = 0; i < _dataArray.length; i++) {
+        lineArray.push("DateTime (DD/MM/YYYY HH:mm)," + _seriesName[i]);
+        _dataArray[i].forEach(function (infoArray, index) {
+            if (range === "0") {
+                var line = _datetimeArray[i][index] + ',' + infoArray;
                 lineArray.push(line);
             }
-            else if (section === 1) {
-                if (datetimeArray[i][index] > startTime && datetimeArray[i][index] <= endTime) {
-                    var line = datetimeArray[i][index] + ',' + infoArray;
+            else if (range === "1") {
+                if (_datetimeArray[i][index] > startTime && _datetimeArray[i][index] <= endTime) {
+                    var line = _datetimeArray[i][index] + ',' + infoArray;
                     lineArray.push(line);
                 }
             }
         });
     }
-
     var csvContent = lineArray.join('\n');
     downloadCsv(csvContent);
 };
@@ -419,4 +427,4 @@ function downloadCsv(csvContent) {
             document.body.removeChild(link);
         }
     }
-}
+};

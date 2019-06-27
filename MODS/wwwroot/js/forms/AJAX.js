@@ -184,7 +184,7 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var locID_dd = location;
     var yMin = $(yMin).val();
     var yMax = $(yMax).val();
-    
+
     //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
@@ -212,13 +212,13 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     })
 }
 
-function AjaxDownload(section) {
-    if (typeof window.dataArray === 'undefined' || window.dataArray === null) {
+function AjaxDownload(section, range) {
+    if (typeof window.chartData === 'undefined' || window.chartData === null) {
         alert('Plot some data first')
     }
     else {
-        if (section < 2) {
-            downloadData(section);
+        if (range < 2) {
+            downloadData(section, range);
         }
         else {
             // download all data
@@ -228,20 +228,20 @@ function AjaxDownload(section) {
             var handler = "?handler=ExportAllData";
             var actionpath = pathname + handler;
             // export visible
-            var myChart = echarts.init(document.getElementById('chart'));
+            var myChart = echarts.init(document.getElementById('chart_' + section));
             var axis = myChart.getModel().option.xAxis[0];
             if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
                 // Find min and max start time from input boxes
-                var date_from = $("#from_1").val();
-                var date_to = $("#to_1").val();
+                var date_from = $("#from_" + section + "_1").val();
+                var date_to = $("#to_" + section + "_1").val();
             }
             else {
                 //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
                 var date_from = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
                 var date_to = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
             }
-            var dropDown = "cell_dropDown_1";
-            var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10)+1;
+            var dropDown = "cell_dropDown_" + section + "_1";
+            var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
             $.ajax({
                 headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
                 type: 'POST',

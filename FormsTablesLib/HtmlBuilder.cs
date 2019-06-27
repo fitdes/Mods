@@ -259,7 +259,7 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"<div id =\"chartPeriod_{section}_{series}\" style=\"visibility:{divVisibility};\">";
             html += $"<input class=\"date_input global_text\" type=\"text\" id=\"from_{section}_{series}\" size=\"8\">";
-            html += $"<text class=\"global_text bold\">–</text>";
+            html += $"<text class=\"global_text bold\">&nbsp–&nbsp</text>";
             html += $"<input class=\"date_input global_text\" type=\"text\" id=\"to_{section}_{series}\" size=\"8\">";
             html += $"</div>";
             return html;
@@ -291,7 +291,7 @@ namespace MODS.FormsTablesLib
             return html;
         }
 
-        public static string BuildChartConfigCloser(int section, int series)
+        public static string BuildChartConfigCloser(int section)
         {
             string html = null;
             html += $"</ul>";
@@ -299,14 +299,14 @@ namespace MODS.FormsTablesLib
             html += $"<div class=\"label bold\">Performance will decrease with large datasets. Data are logged and displayed at 1 point / minute.</div>";
             html += $"<hr />";
             html += $"<div class=\"download_button\">";
-            html += $"<button class=\"button_large download\" id=\"chartDownloadChart\" type=\"button\">Export Plotted Data</button>";
-            html += $"<button class=\"button_large download\" id=\"chartDownloadScreen\" type=\"button\">Export Zoomed Data</button>";
-            html += $"<button class=\"button_large download\" id=\"chartDownloadGlobal\" type=\"button\">Export Series 1 Dataset</button>";
+            html += $"<button class=\"button_large download\" id=\"chartDownload_{section}_0\" type=\"button\">Export Plotted Data</button>";
+            html += $"<button class=\"button_large download\" id=\"chartDownload_{section}_1\" type=\"button\">Export Zoomed Data</button>";
+            html += $"<button class=\"button_large download\" id=\"chartDownload_{section}_2\" type=\"button\">Export Series 1 Dataset</button>";
             html += $"</div>";
             html += $"<div class=\"add_section\">";
-            html += $"<button class=\"button_large download\" id=\"chartReset_1\" type=\"button\">Reset chart</button>";
-            html += $"<button class=\"button_large download\" id=\"chartAddChart_1\" type=\"button\">Add chart</button>";
-            html += $"<button class=\"button_large download\" id=\"chartSave_1\" type=\"button\">Save layout</button>";
+            html += $"<button class=\"button_large\" id=\"chartReset_{section}\" type=\"button\">Reset chart</button>";
+            html += $"<button class=\"button_large\" id=\"chartAddChart_{section}\" type=\"button\">Add chart</button>";
+            html += $"<button class=\"button_large\" id=\"chartSave_{section}\" type=\"button\">Save layout</button>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";

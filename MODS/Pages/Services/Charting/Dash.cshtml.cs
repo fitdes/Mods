@@ -178,47 +178,14 @@ namespace MODS.Pages.Services.Charting
             return HtmlBuilder.BuildSeriesConfig(channels, section, series);
         }
 
-        public string BuildSeriesConfigCloser(int section, int series)
+        public string BuildSeriesConfigCloser(int section)
         {
-            return HtmlBuilder.BuildChartConfigCloser(section, series);
+            return HtmlBuilder.BuildChartConfigCloser(section);
         }
 
         public string BuildChartAccordion(int section)
         {
             return HtmlBuilder.BuildChartAccordion(section);
         }
-
-        //public string BuildCellChannel(int section, int series)
-        //{
-        //    // inaccessible from library
-        //    LiveData _liveData = new LiveData();
-        //    List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
-        //        .OrderBy(x => x)
-        //        .ToList();
-
-        //    string html = HtmlBuilder.BuildCellChannelFields(channels, section, series);
-
-        //    return html;
-        //}
-
-
-        //public string BuildDateFields(int section, int series)
-        //{
-        //    string html = HtmlBuilder.BuildDateFields(section, series);
-
-        //    return html;
-        //}
-
-        //public string BuildYAxisConfig(int section, int series)
-        //{
-        //    string html = HtmlBuilder.BuildYAxisConfig(section, series);
-        //    return html;
-        //}
-
-        //public string BuildPlotOptions(int section, int series)
-        //{
-        //    string html = HtmlBuilder.BuildPlotOptions(section, series);
-        //    return html;
-        //}
     }
 }
