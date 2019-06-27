@@ -9,9 +9,9 @@
 	oilServiceInputs(true);
 	healthChecksInputs(true);
 }
-function engineTestRecordCylNo(load = false) {
+function engineTestRecordCylNo(loadOrHide = false) {
 	var cylNo;
-	if (load == true) {
+	if (loadOrHide == true) {
 		cylNo = 0;
 	}
 	else {
@@ -66,8 +66,8 @@ function oilServiceInputs(hide) {
 	$("#oilServiceDiv").prop("hidden", hide);
 	$("#engineTestRecord_oilServiceQuantityRemovedInput").prop("disabled", hide);
 	$("#engineTestRecord_oilServiceQuantityAddedInput").prop("disabled", hide);
-	$("#engineTestRecord_oilServiceQuantityTestNoInput").prop("disabled", hide);
-	$("#engineTestRecord_oilServiceQuantityTechnicianDropDown").prop("disabled", hide);
+	$("#engineTestRecord_oilServiceTestNoInput").prop("disabled", hide);
+	$("#engineTestRecord_oilServiceTechnicianDropDown").prop("disabled", hide);
 }
 function healthChecksInputs(hide) {
 	$("#healthChecksDiv").prop("hidden", hide);

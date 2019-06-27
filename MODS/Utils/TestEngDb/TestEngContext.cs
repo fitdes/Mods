@@ -4643,7 +4643,7 @@ namespace MODS.Utils.TestEngDb
                     .WithMany(p => p.Eng)
                     .HasForeignKey(d => d.EmployeeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__eng__employeeId__6EE2037B");
+                    .HasConstraintName("FK__eng__employee");
 
                 entity.HasOne(d => d.EngType)
                     .WithMany(p => p.Eng)
@@ -4722,6 +4722,8 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("engHealthDesc")
                     .IsUnicode(false);
 
+                entity.Property(e => e.EngHealthTestNo).HasColumnName("engHealthTestNo");
+
                 entity.Property(e => e.HealthAdded)
                     .HasColumnName("healthAdded")
                     .HasColumnType("smalldatetime")
@@ -4777,62 +4779,50 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.PlugCond1)
                     .HasColumnName("plugCond1")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond10)
                     .HasColumnName("plugCond10")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond11)
                     .HasColumnName("plugCond11")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond12)
                     .HasColumnName("plugCond12")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond2)
                     .HasColumnName("plugCond2")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond3)
                     .HasColumnName("plugCond3")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond4)
                     .HasColumnName("plugCond4")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond5)
                     .HasColumnName("plugCond5")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond6)
                     .HasColumnName("plugCond6")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond7)
                     .HasColumnName("plugCond7")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond8)
                     .HasColumnName("plugCond8")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugCond9)
                     .HasColumnName("plugCond9")
-                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.PlugGap1)
@@ -5961,30 +5951,38 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilId).HasColumnName("oilId");
 
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
                 entity.Property(e => e.EngId).HasColumnName("engId");
 
                 entity.Property(e => e.OilAdded)
                     .HasColumnName("oilAdded")
-                    .HasColumnType("smalldatetime")
-                    .HasDefaultValueSql("(getdate())");
-
-                entity.Property(e => e.OilQuantity)
-                    .HasColumnName("oilQuantity")
                     .HasColumnType("decimal(4, 2)");
 
+                entity.Property(e => e.OilRemoved)
+                    .HasColumnName("oilRemoved")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.OilTestNo).HasColumnName("oilTestNo");
+
                 entity.Property(e => e.OilTypeId).HasColumnName("oilTypeId");
+
+                entity.Property(e => e.OilUpdated)
+                    .HasColumnName("oilUpdated")
+                    .HasColumnType("smalldatetime")
+                    .HasDefaultValueSql("(getdate())");
 
                 entity.HasOne(d => d.Eng)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.EngId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_oil_eng");
+                    .HasConstraintName("FK__oil__eng");
 
                 entity.HasOne(d => d.OilType)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.OilTypeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_oil_oilType");
+                    .HasConstraintName("FK__oil__oilType");
             });
 
             modelBuilder.Entity<OilMeas>(entity =>
@@ -6009,6 +6007,8 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.Cu).HasColumnType("decimal(10, 5)");
 
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
                 entity.Property(e => e.Fe).HasColumnType("decimal(10, 5)");
 
                 entity.Property(e => e.H).HasColumnType("decimal(10, 5)");
@@ -6028,6 +6028,14 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.Ni).HasColumnType("decimal(10, 5)");
 
                 entity.Property(e => e.OilId).HasColumnName("oilId");
+
+                entity.Property(e => e.OilMeasNo).HasColumnName("oilMeasNo");
+
+                entity.Property(e => e.OilMeasTestNo).HasColumnName("oilMeasTestNo");
+
+                entity.Property(e => e.OilMeasTimeTaken)
+                    .HasColumnName("oilMeasTimeTaken")
+                    .HasColumnType("smalldatetime");
 
                 entity.Property(e => e.OilMeasType)
                     .HasColumnName("oilMeasType")

@@ -24,9 +24,12 @@
 	});
 	$("input[name='healthChecksCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
+			//set cylinder number as value for cylinders
+			engineTestRecordCylNo();
 			healthChecksInputs(false);
 		}
 		else {
+			engineTestRecordCylNo(true);
 			healthChecksInputs(true);
 		}
 	});
@@ -54,8 +57,6 @@
 			conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
 			conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
 			setTimeout(function () { conditionalAutoFill('engineTestRecord', 'tank', 'location', 0, true, false); }, 500);
-			//set cylinder number as value for cylinders
-			setTimeout(function () { engineTestRecordCylNo(); }, 500);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});

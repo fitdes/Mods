@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.Utils.EngineTestRecordUtils;
 using MODS.Utils.FormTableUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
@@ -30,33 +31,38 @@ namespace MODS.Pages.Services.EngineTestRecord
 		public TestRecord testRecord { get; set; }
 		[BindProperty]
 		[Required]
-		public string engineerFullName { get; set; }
+		public string testRecordEngineer { get; set; }
 		//oil sample
 		[BindProperty]
-		[Required]
-		public string technicianOilSample { get; set; }
+		public List<OilMeas> oilMeas { get; set; } = new List<OilMeas>();
 		[BindProperty]
-		public List<string> oilSampleDummy { get; set; } = new List<string>();
+		public string oilMeasTechnician { get; set; }
 		//oil service
 		[BindProperty]
-		[Required]
-		public string technicianOilService { get; set; }
+		public Oil oilService { get; set; }
 		[BindProperty]
-		public string oilServiceDummy { get; set; }
+		public string oilServiceTechnician { get; set; }
 		//health checks
 		[BindProperty]
 		public EngHealth healthCheck { get; set; }
-		[BindProperty]
-		[Required]
-		public int healthCheckTestNo { get; set; }
 		[BindProperty]
 		public List<CylData> cylinders { get; set; } = new List<CylData>();
 
 		public void SaveData()
 		{
-			//set project etc. from strings
+			//get engine id
+			using (TestEngContext context = new TestEngContext())
+			{
+				var engId = context.Eng.Where(x => x.EngNumb == engNumb);
+			}
+			//assign employee name for test record and oil checks
+			/*oilMeas = ETRAssign.oilMeasEmployee(oilMeas, oilMeasTechnician);
+			oilService = ETRAssign.oilServiceEmployee(oilService, oilServiceTechnician);
+			testRecord = ETRAssign.testRecordEmployee(testRecord, testRecordEngineer);
 			//assign cylinder data values for health checks
+			healthCheck = ETRAssign.healthCheckCylinderData(healthCheck, cylinders);*/
 			//save data to relevant tables (if not null) --> test record first, get id, then save others
+			//oil - get id from eng id and update
 		}
 		public string DropDownHTML(string target, int componentNo = 0)
 		{
