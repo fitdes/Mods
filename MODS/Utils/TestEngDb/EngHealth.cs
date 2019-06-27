@@ -7,18 +7,20 @@ namespace MODS.Utils.TestEngDb
     {
         public int EngHealthId { get; set; }
         public int TestRecordId { get; set; }
-        public string Plug1 { get; set; }
-        public string Plug2 { get; set; }
-        public string Plug3 { get; set; }
-        public string Plug4 { get; set; }
-        public string Plug5 { get; set; }
-        public string Plug6 { get; set; }
-        public string Plug7 { get; set; }
-        public string Plug8 { get; set; }
-        public string Plug9 { get; set; }
-        public string Plug10 { get; set; }
-        public string Plug11 { get; set; }
-        public string Plug12 { get; set; }
+        public string EngHealthDesc { get; set; }
+        public DateTime HealthAdded { get; set; }
+        public string PlugCond1 { get; set; }
+        public string PlugCond2 { get; set; }
+        public string PlugCond3 { get; set; }
+        public string PlugCond4 { get; set; }
+        public string PlugCond5 { get; set; }
+        public string PlugCond6 { get; set; }
+        public string PlugCond7 { get; set; }
+        public string PlugCond8 { get; set; }
+        public string PlugCond9 { get; set; }
+        public string PlugCond10 { get; set; }
+        public string PlugCond11 { get; set; }
+        public string PlugCond12 { get; set; }
         public decimal? CompressCyl1 { get; set; }
         public decimal? CompressCyl2 { get; set; }
         public decimal? CompressCyl3 { get; set; }
@@ -43,9 +45,30 @@ namespace MODS.Utils.TestEngDb
         public decimal? LeakCyl10 { get; set; }
         public decimal? LeakCyl11 { get; set; }
         public decimal? LeakCyl12 { get; set; }
-        public DateTime HealthAdded { get; set; }
-        public string HeathDesc { get; set; }
-        public byte[] BoroPics { get; set; }
+        public decimal? PlugGap1 { get; set; }
+        public decimal? PlugGap2 { get; set; }
+        public decimal? PlugGap3 { get; set; }
+        public decimal? PlugGap4 { get; set; }
+        public decimal? PlugGap5 { get; set; }
+        public decimal? PlugGap6 { get; set; }
+        public decimal? PlugGap7 { get; set; }
+        public decimal? PlugGap8 { get; set; }
+        public decimal? PlugGap9 { get; set; }
+        public decimal? PlugGap10 { get; set; }
+        public decimal? PlugGap11 { get; set; }
+        public decimal? PlugGap12 { get; set; }
+        public decimal? PlugTorque1 { get; set; }
+        public decimal? PlugTorque2 { get; set; }
+        public decimal? PlugTorque3 { get; set; }
+        public decimal? PlugTorque4 { get; set; }
+        public decimal? PlugTorque5 { get; set; }
+        public decimal? PlugTorque6 { get; set; }
+        public decimal? PlugTorque7 { get; set; }
+        public decimal? PlugTorque8 { get; set; }
+        public decimal? PlugTorque9 { get; set; }
+        public decimal? PlugTorque10 { get; set; }
+        public decimal? PlugTorque11 { get; set; }
+        public decimal? PlugTorque12 { get; set; }
 
         public virtual TestRecord TestRecord { get; set; }
     }

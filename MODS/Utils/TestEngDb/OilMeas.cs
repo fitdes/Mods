@@ -33,6 +33,7 @@ namespace MODS.Utils.TestEngDb
         public decimal? H { get; set; }
         public decimal? C { get; set; }
         public DateTime OilMeasUpdated { get; set; }
+        public string OilMeasType { get; set; }
 
         public virtual Oil Oil { get; set; }
     }

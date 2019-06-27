@@ -47,11 +47,20 @@
 	$("#engineTestRecord_engNum_dropDown").on("click", function () {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks) {
-			conditionalAutoFill('engineTestRecord', 'engType', 'engNum', 0);
-			conditionalAutoFill('engineTestRecord', 'cylNum', 'engNum', 0);
+			//engine data autofills
+			conditionalAutoFill('engineTestRecord', 'engType', 'engNum', 0, false, false);
+			conditionalAutoFill('engineTestRecord', 'cylNum', 'engNum', 0, false, false);
+			//test record autofill
+			conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
+			conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
+			setTimeout(function () { conditionalAutoFill('engineTestRecord', 'tank', 'location', 0, true, false); }, 500);
 			//set cylinder number as value for cylinders
-			setTimeout(function () { cylinderNo(); }, 100);
+			setTimeout(function () { engineTestRecordCylNo(); }, 500);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
+	});
+	// ##### number of oil samples #####
+	$("input[name='noOilSamples']:radio").on("change", function () {
+		noOilSamples($(this).val());
 	});
 }

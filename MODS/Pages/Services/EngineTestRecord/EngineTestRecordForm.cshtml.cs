@@ -4,6 +4,8 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.FormTableUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 
 namespace MODS.Pages.Services.EngineTestRecord
@@ -12,35 +14,46 @@ namespace MODS.Pages.Services.EngineTestRecord
     {
 		//project/engine selection
 		[BindProperty]
+		[Required]
 		public string projectCode { get; set; }
 		[BindProperty]
+		[Required]
 		public string engNumb { get; set; }
 		[BindProperty]
+		[Required]
 		public string engType { get; set; }
 		[BindProperty]
+		[Required]
 		public string cylNum { get; set; }
-		//checkboxes
-		[BindProperty]
-		public bool testRecordCheck { get; set; }
-		[BindProperty]
-		public bool oilSampleCheck { get; set; }
-		[BindProperty]
-		public bool oilServiceCheck { get; set; }
-		[BindProperty]
-		public bool healthChecksCheck { get; set; }
 		//test record
 		[BindProperty]
 		public TestRecord testRecord { get; set; }
 		[BindProperty]
-		public string engineerName { get; set; }
+		[Required]
+		public string engineerFullName { get; set; }
 		//oil sample
+		[BindProperty]
+		[Required]
+		public string technicianOilSample { get; set; }
+		[BindProperty]
+		public List<string> oilSampleDummy { get; set; } = new List<string>();
 		//oil service
+		[BindProperty]
+		[Required]
+		public string technicianOilService { get; set; }
 		//health checks
+		[BindProperty]
 		public EngHealth healthCheck { get; set; }
+		[BindProperty]
+		[Required]
+		public int healthCheckTestNo { get; set; }
+		[BindProperty]
+		public List<CylData> cylinders { get; set; } = new List<CylData>();
 
 		public void SaveData()
 		{
 			//set project etc. from strings
+			//assign cylinder data values for health checks
 		}
 		public string DropDownHTML(string target, int componentNo = 0)
 		{
@@ -72,12 +85,11 @@ namespace MODS.Pages.Services.EngineTestRecord
 				//save data
 				SaveData();
 				//session variables for form submission page
-				//change titles based on what is submitted --> tick boxes
 				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Engine Test Record Form");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Engine Number:");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Project Code:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value1, "engNumb");	//change
-				HttpContext.Session.SetString(FormSubmitSessionNames.value2, "projectCode");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, engNumb);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, projectCode);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
@@ -87,4 +99,20 @@ namespace MODS.Pages.Services.EngineTestRecord
 			}
 		}
     }
+	public class CylData
+	{
+		[Required]
+		[RegularExpression(@"^\d+(?:\.\d{1})$|0$", ErrorMessage = "1 Decimal Place Required")]
+		public decimal? CompPress { get; set; }
+		[Required]
+		[RegularExpression(@"^\d+(?:\.\d{1})$|0$", ErrorMessage = "1 Decimal Place Required")]
+		public decimal? Leakage { get; set; }
+		[Required]
+		public string PlugCond { get; set; }
+		[Required]
+		[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
+		public decimal? PlugFitTorque { get; set; }
+		[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
+		public decimal? PlugGap { get; set; }
+	}
 }

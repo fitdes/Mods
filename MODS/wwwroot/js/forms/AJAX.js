@@ -1,15 +1,23 @@
-﻿function conditionalAutoFill(formArea, target, condition1, componentNo) {
+﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input = false, removeClass = true) {
     //elements and values
     var targetElementName;
     var condition1ElementName;
-    if (componentNo != null && componentNo > 0) {
-        targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
-        condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+	if (componentNo != null && componentNo > 0) {
+		targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
+		condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+	} else if (input == true) {
+		targetElementName = "#" + formArea + "_" + target + "_input";
+		condition1ElementName = "#" + formArea + "_" + condition1 + "_input";
     } else {
         targetElementName = "#" + formArea + "_" + target + "_input";
         condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
-    }
-    var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+	}
+	var condition1Value;
+	if (input == true) {
+		condition1Value = $(condition1ElementName).val();
+	} else {
+		condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+	}
     var maxComponentNo = maxComponentNoFn(formArea);
 
     //ajax call setup
@@ -33,8 +41,10 @@
         },
         success: function (data) {
 			$(targetElementName).prop("disabled", false);
-			$(targetElementName).removeClass("fI_readOnly");
-            $(targetElementName).val(data);
+			$(targetElementName).val(data);
+			if (removeClass == true) {
+				$(targetElementName).removeClass("fI_readOnly");
+			}
         },
         error: function () {
             alert("AJAX Request Failed");
@@ -42,7 +52,7 @@
     });
 }
 
-function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo) {
+function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass = true) {
     //get target and condition element names and values
     var targetElementName;
     var condition1ElementName;
@@ -98,9 +108,10 @@ function conditionalDropDown(formArea, target, condition1, condition2, condition
         },
         success: function (data) {
 			$(targetElementName).prop("disabled", false);
-			$(targetElementName).removeClass("fI_readOnly");
-            $(targetElementName).html(data);
-            //conditionalDropDownFormatting(formArea, target, componentNo);
+			$(targetElementName).html(data);
+			if (removeClass == true) {
+				$(targetElementName).removeClass("fI_readOnly");
+			}
         },
         error: function () {
             alert("AJAX Request Failed, Contact Support");
