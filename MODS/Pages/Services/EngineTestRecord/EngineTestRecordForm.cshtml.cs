@@ -5,6 +5,7 @@ using MODS.Utils.EngineTestRecordUtils;
 using MODS.Utils.FormTableUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using Newtonsoft.Json;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
@@ -50,19 +51,46 @@ namespace MODS.Pages.Services.EngineTestRecord
 
 		public void SaveData()
 		{
-			//get engine id
 			using (TestEngContext context = new TestEngContext())
 			{
-				var engId = context.Eng.Where(x => x.EngNumb == engNumb);
+				//get eng id and oil id for engine
+				int engId = context.Eng.Where(x => x.EngNumb == engNumb).Single().EngId;
+				int oilId = context.Oil.Where(x => x.EngId == engId).OrderByDescending(x => x.OilUpdated).Single().OilId;
+				//save data to relevant tables (if relevant)
+				//test record
+				testRecord = ETRAssign.TestRecordEmployee(testRecord, testRecordEngineer, context);
+				testRecord.EngId = engId;
+				context.TestRecord.Add(testRecord);
+				context.SaveChanges();
+				int testRecordId = testRecord.TestRecordId;	//need to save changes first, then get id, otherwise it messes up
+				//health checks
+				if (healthCheck.EngHealthTestNo != null)
+				{
+					healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
+					healthCheck.TestRecordId = testRecordId;
+					context.EngHealth.Add(healthCheck);
+					context.SaveChanges();
+				}
+				//oil service
+				if (oilService.OilTestNo != null)
+				{
+					oilService.OilCellHours = testRecord.CellHours;
+					ETRAssign.OilService(oilService, oilId, oilServiceTechnician, context);
+					context.SaveChanges();
+				}
+				//oil sample/meas
+				if (oilMeas.Count > 0)
+				{
+					oilMeas = ETRAssign.OilMeasEmployee(oilMeas, oilMeasTechnician, context);
+					foreach (OilMeas o in oilMeas)
+					{
+						o.OilMeasCellHours = testRecord.CellHours;
+						o.OilId = oilId;
+						context.OilMeas.Add(o);
+					}
+					context.SaveChanges();
+				}
 			}
-			//assign employee name for test record and oil checks
-			/*oilMeas = ETRAssign.oilMeasEmployee(oilMeas, oilMeasTechnician);
-			oilService = ETRAssign.oilServiceEmployee(oilService, oilServiceTechnician);
-			testRecord = ETRAssign.testRecordEmployee(testRecord, testRecordEngineer);
-			//assign cylinder data values for health checks
-			healthCheck = ETRAssign.healthCheckCylinderData(healthCheck, cylinders);*/
-			//save data to relevant tables (if not null) --> test record first, get id, then save others
-			//oil - get id from eng id and update
 		}
 		public string DropDownHTML(string target, int componentNo = 0)
 		{
@@ -85,6 +113,16 @@ namespace MODS.Pages.Services.EngineTestRecord
 				var engId = context.Eng.Where(x => x.EngNumb == formEngNum).Single().EngId;
 				//return to browser for redirect
 				return new JsonResult(engId);
+			}
+		}
+		public JsonResult OnPostOilData(string formEngNum)
+		{
+			using (TestEngContext context = new TestEngContext())
+			{
+				var oilType = context.Oil.Where(x => x.Eng.EngNumb == formEngNum).OrderByDescending(x => x.OilUpdated).SingleOrDefault()
+					.OilType;
+				List<string> returnList = new List<string> { oilType.OilManufacturer, oilType.OilRange, oilType.OilGrade };
+				return new JsonResult(JsonConvert.SerializeObject(returnList));
 			}
 		}
 		public IActionResult OnPostSubmit()

@@ -10,7 +10,8 @@ namespace MODS.Utils.TestEngDb
         public DateTime OilMeasUpdated { get; set; }
         public string OilMeasType { get; set; }
         public int OilMeasNo { get; set; }
-        public DateTime? OilMeasTimeTaken { get; set; }
+        public decimal? OilMeasTimeTaken { get; set; }
+        public decimal OilMeasCellHours { get; set; }
         public int OilMeasTestNo { get; set; }
         public int EmployeeId { get; set; }
         public decimal? Ag { get; set; }

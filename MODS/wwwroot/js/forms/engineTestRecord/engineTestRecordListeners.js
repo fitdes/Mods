@@ -9,9 +9,11 @@
 	$("input[name='oilSampleCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
 			oilSampleInputs(false);
+			noOilSamples(1);
 		}
 		else {
 			oilSampleInputs(true);
+			noOilSamples(0);
 		}
 	});
 	$("input[name='oilServiceCheck']:checkbox").on("click", function () {
@@ -56,7 +58,12 @@
 			//test record autofill
 			conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
 			conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
-			setTimeout(function () { conditionalAutoFill('engineTestRecord', 'tank', 'location', 0, true, false); }, 500);
+			setTimeout(function () {
+				conditionalAutoFill('engineTestRecord', 'tank', 'location', 0, true, false);
+				if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
+					engineTestRecordCylNo();
+				}
+			}, 500);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});

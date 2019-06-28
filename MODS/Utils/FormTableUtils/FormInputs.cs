@@ -51,7 +51,7 @@ namespace MODS.Utils.FormTableUtils
 						break;
 					case "engineTestRecord_emsCal":
 						var engineTestRecord_emsCalQuery = context.TestRecord.Where(x => x.Eng.EngNumb == condition1)
-							.OrderByDescending(x => x.Eng.EngId).FirstOrDefault();
+							.OrderByDescending(x => x.TestRecordUpdated).FirstOrDefault();
 						value = engineTestRecord_emsCalQuery?.EmsCalibration;
 						break;
 					case "engineTestRecord_location":
@@ -63,6 +63,12 @@ namespace MODS.Utils.FormTableUtils
 						var engineTestRecord_tankQuery = context.Tank.Where(x => x.LocationType.LocationType1 == condition1)
 							.Include(x => x.TankType).SingleOrDefault();
 						value = engineTestRecord_tankQuery?.TankType.TankType1;
+						break;
+					case "engineTestRecord_oilManufacturer":
+						break;
+					case "engineTestRecord_oilRange":
+						break;
+					case "engineTestRecord_oilGrade":
 						break;
 					//head
 					case "engineConfig_head_description":

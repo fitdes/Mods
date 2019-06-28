@@ -16,9 +16,9 @@ namespace MODS.Utils.TestEngDb
         public int TestNo { get; set; }
         public int WisNo { get; set; }
         public string TestRecordDesc { get; set; }
-        public DateTime TestRecordUpdate { get; set; }
+        public DateTime TestRecordUpdated { get; set; }
         public int EmployeeId { get; set; }
-        public decimal? CellHours { get; set; }
+        public decimal CellHours { get; set; }
         public string EmsCalibration { get; set; }
 
         public virtual Eng Eng { get; set; }

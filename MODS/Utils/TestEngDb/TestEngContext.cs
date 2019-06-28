@@ -5959,6 +5959,10 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("oilAdded")
                     .HasColumnType("decimal(4, 2)");
 
+                entity.Property(e => e.OilCellHours)
+                    .HasColumnName("oilCellHours")
+                    .HasColumnType("decimal(18, 1)");
+
                 entity.Property(e => e.OilRemoved)
                     .HasColumnName("oilRemoved")
                     .HasColumnType("decimal(4, 2)");
@@ -6029,15 +6033,20 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilId).HasColumnName("oilId");
 
+                entity.Property(e => e.OilMeasCellHours)
+                    .HasColumnName("oilMeasCellHours")
+                    .HasColumnType("decimal(18, 1)");
+
                 entity.Property(e => e.OilMeasNo).HasColumnName("oilMeasNo");
 
                 entity.Property(e => e.OilMeasTestNo).HasColumnName("oilMeasTestNo");
 
                 entity.Property(e => e.OilMeasTimeTaken)
                     .HasColumnName("oilMeasTimeTaken")
-                    .HasColumnType("smalldatetime");
+                    .HasColumnType("decimal(4, 1)");
 
                 entity.Property(e => e.OilMeasType)
+                    .IsRequired()
                     .HasColumnName("oilMeasType")
                     .HasMaxLength(50)
                     .IsUnicode(false);
@@ -6537,8 +6546,8 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("testRecordDesc")
                     .IsUnicode(false);
 
-                entity.Property(e => e.TestRecordUpdate)
-                    .HasColumnName("testRecordUpdate")
+                entity.Property(e => e.TestRecordUpdated)
+                    .HasColumnName("testRecordUpdated")
                     .HasColumnType("smalldatetime")
                     .HasDefaultValueSql("(getdate())");
 

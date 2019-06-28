@@ -2,7 +2,7 @@
 	//open first accordion menu
 	accordionMenu(0);
 	//disable inputs for multiple instances
-	noOilSamples(1);
+	noOilSamples(0);
 	engineTestRecordCylNo(true);
 	//disable inputs
 	oilSampleInputs(true);
@@ -51,16 +51,7 @@ function engineTestRecordCylNo(loadOrHide = false) {
 	}
 }
 function oilSampleInputs(hide) {
-	//hide/show div
 	$("#oilSampleDiv").prop("hidden", hide);
-	//disable/enable inputs
-	for (var i = 1; i <= 2; i++) {
-		$("#engineTestRecord_oilSampleNoInput" + i).prop("disabled", hide);
-		$("#engineTestRecord_oilSampleTypeDropDown" + i).prop("disabled", hide);
-		$("#engineTestRecord_oilSampleTimeInput" + i).prop("disabled", hide);
-		$("#engineTestRecord_oilSampleTestNoInput" + i).prop("disabled", hide);
-		$("#engineTestRecord_oilSampleTechnicianDropDown" + i).prop("disabled", hide);
-	}
 }
 function oilServiceInputs(hide) {
 	$("#oilServiceDiv").prop("hidden", hide);

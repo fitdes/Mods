@@ -18,6 +18,7 @@ namespace MODS.Utils.TestEngDb
         public int OilTypeId { get; set; }
         public int? EmployeeId { get; set; }
         public int? OilTestNo { get; set; }
+        public decimal? OilCellHours { get; set; }
 
         public virtual Eng Eng { get; set; }
         public virtual OilType OilType { get; set; }
