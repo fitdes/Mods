@@ -88,6 +88,7 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostAddSection(int section)
         {
+
             string html = string.Empty;
             html += BuildChartConfigOpener(section, 1);
             html += BuildSeriesConfig(section, 1);
@@ -95,7 +96,7 @@ namespace MODS.Pages.Services.Charting
             html += BuildSeriesConfig(section, 3);
             html += BuildSeriesConfigCloser(section);
             html += BuildChartAccordion(section);
-            return html;
+            return Content(html);
         }
 
         public class ResponseMessage

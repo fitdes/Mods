@@ -1,10 +1,19 @@
 ﻿function onLoad() {
-    // datePickers
-    loadDateSelectors(1);
-    // expand config section
-    accordionMenu(0);
-    chartListeners();
+    //// datePickers
+    //loadDateSelectors(1);
+    //// expand config section
+    //accordionMenu(0);
+    newSectionConfig(1);
+    
 };
+
+function newSectionConfig(section) {
+    loadDateSelectors(section);
+    var lastSection = section - 1;
+    var accordionMenuNum = (section - 1) * 2;
+    accordionMenu(accordionMenuNum);
+    chartListeners();
+}
 
 function loadDateSelectors(section) {
     for (var i = 1; i < 4; i++) {
@@ -433,5 +442,7 @@ function appendChart(html, section) {
     var div = document.createElement('div');
     div.className = 'anotherChart';
     div.innerHTML = html;
-    document.getElementById('blankDiv_' + section).appendChild(div);
+    var lastSection = section - 1;
+    document.getElementById('blankDiv_' + lastSection).appendChild(div);
+    newSectionConfig(section);
 };

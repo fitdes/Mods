@@ -270,9 +270,9 @@ namespace MODS.FormsTablesLib
             string html = null;
             html += $"<div class=\"yAxis\" style=\"display:flex;\">";
             html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">min</span>:</div>";
-            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMin_{section}_{series}\">";
+            html += $"<input placeholder=\"Edit\" class=\"axis_input global_text\" type=\"text\" id=\"yMin_{section}_{series}\">";
             html += $"<div class=\"label bold ylabel\">Y<span style=\"vertical-align:sub\">max</span>:</div>";
-            html += $"<input class=\"axis_input global_text\" type=\"text\" id=\"yMax_{section}_{series}\">";
+            html += $"<input placeholder=\"Edit\" class=\"axis_input global_text\" type=\"text\" id=\"yMax_{section}_{series}\">";
             html += $"</div>";
             return html;
         }

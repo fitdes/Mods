@@ -278,7 +278,7 @@ function ajaxAddChart(section) {
             section: section
         },
         ContentType: "application/Json;Charset=utf-8",
-        dataType: 'html',
+        dataType: 'HTML',
         success: function (retData) {
             appendChart(retData, section);
         },
