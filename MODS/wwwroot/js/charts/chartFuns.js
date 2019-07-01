@@ -26,7 +26,7 @@ function loadDateSelectors(section) {
 function plotData(seriesId, cellNo, chartType) {
     // +1 for model variables
     var _tempSeries = seriesId[0] + "_" + seriesId[1];
-    var channel = "#channel_dropDown_" + _tempSeries;
+    var channel = "#channelDropDown_" + _tempSeries;
     var location = cellNo;
     var yMin = "#yMin_" + _tempSeries;
     var yMax = "#yMax_" + _tempSeries;

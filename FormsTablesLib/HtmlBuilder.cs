@@ -5,7 +5,7 @@ namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {
-<<<<<<< HEAD
+
         #region generic html strings
         private static readonly string _closeTag = ">";
         private static readonly string _close = "\" ";
@@ -20,8 +20,7 @@ namespace MODS.FormsTablesLib
         private static readonly string _style = "style=\"";
         #endregion
 
-=======
->>>>>>> origin/Ben's_Branch
+
         #region table header html
         private static readonly string _headerOpen = "<thead>";
         private static readonly string _headerColOpen = "<th>";
@@ -203,10 +202,10 @@ namespace MODS.FormsTablesLib
             int accordionMenuNum = (2 * (section - 1));
             string html = null;
             html += $"<div id=\"nav\">";
-            html += $"<div class=\"accordion_single\">";
-            html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} Config</button>";
-            html += $"<div class=\"accordion_panel\">";
-            html += $"<div class=\"accordion_datacontainer\">";
+            html += $"<div class=\"accordionSingle\">";
+            html += $"<button class=\"accordionButton aB_active\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} Config</button>";
+            html += $"<div class=\"accordionPanelDiv aP_active\">";
+            html += $"<div class=\"accordionDatacontainer\">";
             html += $"<div class=\"chartConfig\" id=\"chartConfig_{section}_{series}\">";
             html += $"<ul>";
             return html;
@@ -231,13 +230,13 @@ namespace MODS.FormsTablesLib
             html += $"<li>";
             html += $"<div id=\"{section}_{series}\" style=\"visibility: {divVisibility}\">";
             html += $"<div class=\"plotConfig\">";
-            html += $"<div class=\"channel_select global_text\" style=\"display:flex\">";
-            html += $"<select class=\"dropdown_small global_text\" id=\"cell_dropDown_{section}_{series}\">";
+            html += $"<div class=\"channelSelect globalText\" style=\"display:flex\">";
+            html += $"<select class=\"dropdownSmall globalText\" id=\"cellDropDown_{section}_{series}\">";
             html += BuildDropdown(CellDropDownHTML());
             html += $"</select>";
             html += $"</div>";
-            html += $"<div class=\"channel_select global_text\">";
-            html += $"<select class=\"dropdown_large global_text\" id=\"channel_dropDown_{section}_{series}\">";
+            html += $"<div class=\"channelSelect globalText\">";
+            html += $"<select class=\"dropdownLarge globalText\" id=\"channelDropDown_{section}_{series}\">";
             html += BuildDropdown(dbChannels);
             html += $"</select>";
             html += $"</div>";
@@ -261,9 +260,9 @@ namespace MODS.FormsTablesLib
             }
             html += $"</div>";
             html += $"<div id =\"chartPeriod_{section}_{series}\" style=\"visibility:{divVisibility};\">";
-            html += $"<input class=\"date_input global_text\" type=\"text\" id=\"from_{section}_{series}\" size=\"8\">";
-            html += $"<text class=\"global_text bold\">&nbsp–&nbsp</text>";
-            html += $"<input class=\"date_input global_text\" type=\"text\" id=\"to_{section}_{series}\" size=\"8\">";
+            html += $"<input class=\"dateInput globalText\" type=\"text\" id=\"from_{section}_{series}\" size=\"8\">";
+            html += $"<text class=\"globalText bold\">&nbsp–&nbsp</text>";
+            html += $"<input class=\"dateInput globalText\" type=\"text\" id=\"to_{section}_{series}\" size=\"8\">";
             html += $"</div>";
             return html;
         }
@@ -273,9 +272,9 @@ namespace MODS.FormsTablesLib
             string html = null;
             html += $"<div class=\"yAxis\" style=\"display:flex;\">";
             html += $"<div class=\"label bold\">Y<span style=\"vertical-align:sub\">min</span>:</div>";
-            html += $"<input placeholder=\"Edit\" class=\"axis_input global_text\" type=\"text\" id=\"yMin_{section}_{series}\">";
+            html += $"<input placeholder=\"Edit\" class=\"axisInput globalText\" type=\"text\" id=\"yMin_{section}_{series}\">";
             html += $"<div class=\"label bold ylabel\">Y<span style=\"vertical-align:sub\">max</span>:</div>";
-            html += $"<input placeholder=\"Edit\" class=\"axis_input global_text\" type=\"text\" id=\"yMax_{section}_{series}\">";
+            html += $"<input placeholder=\"Edit\" class=\"axisInput globalText\" type=\"text\" id=\"yMax_{section}_{series}\">";
             html += $"</div>";
             return html;
         }
@@ -287,7 +286,7 @@ namespace MODS.FormsTablesLib
             html += $"<img class=\"imageIcon graphType active\" id=\"graphType_{section}_{series}_1\" src=\"/images/logos-icons_png/line_graph.png\" alt=\"Line\" title=\"Line\"/>";
             html += $"<img class=\"imageIcon graphType\" id=\"graphType_{section}_{series}_2\" src=\"/images/logos-icons_png/bar.png\" alt=\"Bar\" title=\"Bar\"/>";
             html += $"<img class=\"imageIcon graphType\" id=\"graphType_{section}_{series}_3\" src=\"/images/logos-icons_png/contour.png\" alt=\"Contour\" title=\"Contour [N/A]\"/>";
-            html += $"<button class=\"button_small plot_data\" id=\"plot_{section}_{series}\" type=\"button\" style=\"float: right;\">Plot {series}/3</button>";
+            html += $"<button class=\"buttonSmall plotData\" id=\"plot_{section}_{series}\" type=\"button\" style=\"float: right;\">Plot {series}/3</button>";
             html += $"</div>";
             html += $"</div>";
             html += $"</li>";
@@ -301,15 +300,15 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"<div class=\"label bold\">Performance will decrease with large datasets. Data are logged and displayed at 1 point / minute.</div>";
             html += $"<hr />";
-            html += $"<div class=\"download_button\">";
-            html += $"<button class=\"button_large download\" id=\"chartDownload_{section}_0\" type=\"button\">Export Plotted Data</button>";
-            html += $"<button class=\"button_large download\" id=\"chartDownload_{section}_1\" type=\"button\">Export Zoomed Data</button>";
-            html += $"<button class=\"button_large download\" id=\"chartDownload_{section}_2\" type=\"button\">Export Series 1 Dataset</button>";
+            html += $"<div class=\"downloadButton\">";
+            html += $"<button class=\"buttonLarge download\" id=\"chartDownload_{section}_0\" type=\"button\">Export Plotted Data</button>";
+            html += $"<button class=\"buttonLarge download\" id=\"chartDownload_{section}_1\" type=\"button\">Export Zoomed Data</button>";
+            html += $"<button class=\"buttonLarge download\" id=\"chartDownload_{section}_2\" type=\"button\">Export Series 1 Dataset</button>";
             html += $"</div>";
-            html += $"<div class=\"add_section\">";
-            html += $"<button class=\"button_large\" id=\"chartReset_{section}\" type=\"button\">Reset chart</button>";
-            html += $"<button class=\"button_large addChart\" id=\"chartAddChart_{section}\" type=\"button\">Add chart</button>";
-            html += $"<button class=\"button_large\" id=\"chartSave_{section}\" type=\"button\">Save layout</button>";
+            html += $"<div class=\"addSection\">";
+            html += $"<button class=\"buttonLarge\" id=\"chartReset_{section}\" type=\"button\">Reset chart</button>";
+            html += $"<button class=\"buttonLarge addChart\" id=\"chartAddChart_{section}\" type=\"button\">Add chart</button>";
+            html += $"<button class=\"buttonLarge\" id=\"chartSave_{section}\" type=\"button\">Save layout</button>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
@@ -321,13 +320,13 @@ namespace MODS.FormsTablesLib
         {
             int accordionMenuNum = (2 * section) - 1;
             string html = null;
-            html += $"<div class=\"accordion_single\">";
-            html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} View</button>";
-            html += $"<div class=\"accordion_panel\">";
-            html += $"<div class=\"accordion_datacontainer\">";
-            html += $"<div class=\"chart_container\" id=\"chart_{section}\">";
+            html += $"<div class=\"accordionSingle\">";
+            html += $"<button class=\"accordionButton\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} View</button>";
+            html += $"<div class=\"accordionPanelDiv\">";
+            html += $"<div class=\"accordionDatacontainer\">";
+            html += $"<div class=\"chartContainer\" id=\"chart_{section}\">";
             html += $"<div id=\"chart_{section}\" style=\"width:inherit; height:inherit;\"></div>";
-            html += $"<div class=\"red bold\" id=\"placeholder_text\" img=\"\">Select data above</div>";
+            html += $"<div class=\"red bold\" id=\"placeholderText\" img=\"\">Select data above</div>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
