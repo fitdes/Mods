@@ -10,7 +10,7 @@
 
 function newSectionConfig(section) {
     loadDateSelectors(section);
-    var lastSection = section - 1;
+   // var lastSection = section - 1;
     var accordionMenuNum = (section - 1) * 2;
     accordionMenu(accordionMenuNum);
     chartListeners();
@@ -441,9 +441,9 @@ function downloadCsv(csvContent) {
 
 function appendChart(html, section) {
     var div = document.createElement('div');
-    div.id = 'nav_' + lastSection;
+    div.id = 'nav_' + section;
     div.innerHTML = html;
-    var lastSection = section - 1;
     document.getElementById('container').appendChild(div);
+    
     newSectionConfig(section);
 };

@@ -88,12 +88,9 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostAddSection(int section)
         {
-
             string html = string.Empty;
-            html += BuildChartConfigOpener(section, 1);
-            html += BuildSeriesConfig(section, 1);
-            html += BuildSeriesConfig(section, 2);
-            html += BuildSeriesConfig(section, 3);
+            html += BuildChartConfigOpener(section);
+            html += BuildSeriesConfig(section);
             html += BuildSeriesConfigCloser(section);
             html += BuildChartAccordion(section);
             return Content(html);
@@ -164,31 +161,24 @@ namespace MODS.Pages.Services.Charting
             public string Value { get; set; }
         }
 
-        public string BuildChartConfigOpener(int section, int series)
+        public string BuildChartConfigOpener(int section)
         {
-            return HtmlBuilder.BuildChartConfigOpener(section, series);
+            return HtmlBuilder.BuildChartConfigOpener(section);
         }
 
-        public string BuildSeriesConfigLoop(int section)
-        {
-            string html = string.Empty;
-
-            for (int series = 1; series < 4; series++)
-            {
-                html += BuildSeriesConfig(section, series);
-            }
-            return html;
-        }
-
-        public string BuildSeriesConfig(int section, int series)
+        public string BuildSeriesConfig(int section)
         {
             // inaccessible from library
             LiveData _liveData = new LiveData();
             List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
                 .OrderBy(x => x)
                 .ToList();
-
-            return HtmlBuilder.BuildSeriesConfig(channels, section, series);
+            string html = string.Empty;
+            for (int series = 1; series < 4; series++)
+            {
+                html += HtmlBuilder.BuildSeriesConfig(channels, section, series);
+            }
+            return html;
         }
 
         public string BuildSeriesConfigCloser(int section)
