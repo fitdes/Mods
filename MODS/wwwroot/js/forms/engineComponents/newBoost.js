@@ -6,13 +6,13 @@ function boostLoad(formType) {
 	}
 	else if (formType == "upd") {
 		$("#newBoost_type_dropDown").prop("disabled", true);
+		$("#newBoost_type_dropDown").addClass("fI_readOnly");
 		$("#newBoost_manufacturer_dropDown").prop("disabled", true);
+		$("#newBoost_manufacturer_dropDown").addClass("fI_readOnly");
 		$("#newBoost_customerPn_input").prop("readonly", true);
-		$("#newBoost_customerPn_input").removeClass("input");
-		$("#newBoost_customerPn_input").addClass("readonlyInput");
+		$("#newBoost_customerPn_input").addClass("fI_readOnly");
 		$("#newBoost_manufacturerPn_input").prop("readonly", true);
-		$("#newBoost_manufacturerPn_input").removeClass("input");
-		$("#newBoost_manufacturerPn_input").addClass("readonlyInput");
+		$("#newBoost_manufacturerPn_input").addClass("fI_readOnly");
 	}
 }
 //function to manage hiding select dropdowns and showing text inputs for relevant inputs

@@ -17,21 +17,18 @@
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/layoutobjects/twotilemenu/twotilemenu.css" />
+	<link rel="stylesheet" href="~/css/twoTileMenu.min.css" />
 </head>
 
 <body>
-    <div class="twotilemenu_container">
-        <div class="twotilemenu_buttons">
-            <div class="twotilemenu_links">
-                <!-- form main menu just has links to sub-menus -->
-                <a class="twotilemenu_link_left" style="padding-top: 75px" href="/Services/FuelData/FuelData_EnterMenu">Enter New<br />Fuel Report</a>
-                <a class="twotilemenu_link_right" style="padding-top: 75px" href="/Services/Charting/Dash">View / Update<br />Fuel Report</a>
-            </div>
+	<div class="twoTileMenuDiv">
+        <div class="twoTileMenuLinksDiv">
+            <a class="twoTileMenuLink TM2_Left" style="padding-top: 75px" href="/Services/FuelData/FuelDataEnterForm">Upload New<br />Fuel Report</a>
+            <a class="twoTileMenuLink TM2_Right" style="padding-top: 75px" href="/Services/Placeholder">View Existing<br />Fuel Reports</a>
         </div>
-        <div class="twotilemenu_images">
-            <div class="twotilemenu_image_left"><img src="~/images/web_sources/oil_drill_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.00)" /></div>
-            <div class="twotilemenu_image_right"><img src="~/images/web_sources/fuel2_cropped_640x360.jpg" style="filter: blur(0.75px); transform: scale(1.00)" /></div>
+        <div class="twoTileMenuImagesDiv">
+            <div class="twoTileMenuImageDiv TM2_Left"><img src="~/images/web_sources/oil_drill_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.00)" /></div>
+            <div class="twoTileMenuImageDiv TM2_Right"><img src="~/images/web_sources/fuel2_cropped_640x360.jpg" style="filter: blur(0.75px); transform: scale(1.00)" /></div>
         </div>
     </div>
 </body>

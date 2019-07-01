@@ -11,7 +11,6 @@ using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineConfigurationUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.FormTableUtils;
-using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -213,6 +212,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//insert new records or update existing records based on comparison
 				if (formType == "new")
 				{
+					//check if engine number exists --> if yes, switch formtype to edit
 					ECFDbChange.Insert(formType, newEng, newOil, newCoolant, newTurbConfig, newTurb, newCamConfig, newHeadConfig, newInjConfig, 
 						newPistonConfig, context);
 				}
@@ -265,9 +265,9 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
-        public JsonResult OnPostAJAXRedirect(string type)
-        {
-            HttpContext.Session.SetBoolean(FormSubmitSessionNames.subForm, true);
+		public JsonResult OnPostAJAXRedirect(string type)
+		{
+			Response.Cookies.Append("subFormCookie", "true");
             return new JsonResult("Success!");
         }
         public IActionResult OnPostSubmit()
@@ -280,13 +280,13 @@ namespace MODS.Pages.Services.EngineConfiguration
                 //clear all session variables for this form
                 ClearSession.Form("engineConfig");
 				//add values to session storage for "FormSubmit" success message
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "Engine Configuration Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Engine Number/Project:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value, newEng.EngNumb + "/" + newProjectCode);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
-                //redirect
-                return new RedirectResult("/Services/FormSubmit");
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Engine Configuration Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Engine Number:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Project Code:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, newEng.EngNumb);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, newProjectCode);
+				//redirect
+				return new RedirectResult("/Services/FormSubmit");
             }
             else
             {

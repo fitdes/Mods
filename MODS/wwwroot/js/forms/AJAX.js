@@ -1,15 +1,23 @@
-﻿function conditionalAutoFill(formArea, target, condition1, componentNo) {
+﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input = false, removeClass = true) {
     //elements and values
     var targetElementName;
     var condition1ElementName;
-    if (componentNo != null && componentNo > 0) {
-        targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
-        condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+	if (componentNo != null && componentNo > 0) {
+		targetElementName = "#" + formArea + "_" + target + componentNo + "_input";
+		condition1ElementName = "#" + formArea + "_" + condition1 + componentNo + "_dropDown";
+	} else if (input == true) {
+		targetElementName = "#" + formArea + "_" + target + "_input";
+		condition1ElementName = "#" + formArea + "_" + condition1 + "_input";
     } else {
         targetElementName = "#" + formArea + "_" + target + "_input";
         condition1ElementName = "#" + formArea + "_" + condition1 + "_dropDown";
-    }
-    var condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+	}
+	var condition1Value;
+	if (input == true) {
+		condition1Value = $(condition1ElementName).val();
+	} else {
+		condition1Value = $(condition1ElementName).children("option").filter(":selected").text();
+	}
     var maxComponentNo = maxComponentNoFn(formArea);
 
     //ajax call setup
@@ -32,8 +40,11 @@
             maxComponentNo: maxComponentNo
         },
         success: function (data) {
-            $(targetElementName).prop("disabled", false);
-            $(targetElementName).val(data);
+			$(targetElementName).prop("disabled", false);
+			$(targetElementName).val(data);
+			if (removeClass == true) {
+				$(targetElementName).removeClass("fI_readOnly");
+			}
         },
         error: function () {
             alert("AJAX Request Failed");
@@ -41,7 +52,7 @@
     });
 }
 
-function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo) {
+function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass = true) {
     //get target and condition element names and values
     var targetElementName;
     var condition1ElementName;
@@ -96,9 +107,11 @@ function conditionalDropDown(formArea, target, condition1, condition2, condition
             maxComponentNo: maxComponentNo
         },
         success: function (data) {
-            $(targetElementName).prop("disabled", false);
-            $(targetElementName).html(data);
-            //conditionalDropDownFormatting(formArea, target, componentNo);
+			$(targetElementName).prop("disabled", false);
+			$(targetElementName).html(data);
+			if (removeClass == true) {
+				$(targetElementName).removeClass("fI_readOnly");
+			}
         },
         error: function () {
             alert("AJAX Request Failed, Contact Support");
@@ -117,11 +130,11 @@ function maxComponentNoFn(formArea) {
             break;
         case "engineConfig_piston":
             //same as cylinderNo
-            maxComponentNo = $("#engineConfig_cylinders").val();
+            maxComponentNo = $("#engineConfigCylNumInput").val();
             break;
         case "engineConfig_injector":
             //cylinderNo * injectors per cylinder
-            var cylNo = $("#engineConfig_cylinders").val();
+            var cylNo = $("#engineConfigCylNumInput").val();
             var perCyl = $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
             if (!cylNo) {
                 maxComponentNo = perCyl;
@@ -139,7 +152,7 @@ function maxComponentNoFn(formArea) {
     return maxComponentNo;
 }
 
-function redirect(type) {
+function redirectComponents(type) {
     //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
     var component;
     switch (type) {
@@ -147,19 +160,19 @@ function redirect(type) {
             component = "Head";
             break;
         case "engineConfig_cam":
-            component = "Cam";
+			component = "Cam";
             break;
         case "engineConfig_piston":
-            component = "Piston";
+			component = "Piston";
             break;
         case "engineConfig_injector":
-            component = "Injector";
+			component = "Injector";
             break;
         case "engineConfig_boost":
-            component = "Boost";
+			component = "Boost";
             break;
-    }
-    window.open("/Services/EngineComponents/New" + component, "_blank");
+	}
+	window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
     var pathname = window.location.pathname;
     var handler = "?handler=AJAXRedirect";
     var actionpath = pathname + handler;
@@ -177,7 +190,29 @@ function redirect(type) {
     });
 }
 
-function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yMin, yMax) {
+function redirectEngineConfig() {
+	var engNum = $("#engineTestRecord_engNum_dropDown").val();
+	var pathname = window.location.pathname;
+	var handler = "?handler=EngineConfigurationForm";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			formEngNum: engNum
+		},
+		success: function (data) {
+			window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+}
+
+function ajaxPlotLiveData(start, end, channel, location, style, seriesNo) {
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
@@ -394,15 +429,15 @@ function tableFilterSort(method, table) {
         switch (table) {
             case "update":
                 col = $("input[name='Update_Filter.Type']:checked").val();
-                value = $("#updatefilter_value_select").val();
+                value = $("#fS_updateSelect").val();
                 break;
             case "edit":
                 col = $("input[name='Edit_Filter.Type']:checked").val();
-                value = $("#editfilter_value_select").val();
+                value = $("#fS_editSelect").val();
                 break;
             default:
                 col = $("input[name='Filter_Inputs.Type']:checked").val();
-                value = $("#filter_value_select").val();
+                value = $("#fS_filterSelect").val();
                 break;
         }
     }
@@ -412,45 +447,65 @@ function tableFilterSort(method, table) {
     }
     else if (method == "filterColumn") {
 
-    }
-    var pathname = window.location.pathname;
-    var handler = "?handler=BuildTable";
-    var actionpath = pathname + handler;
-    $.ajax({
-        dataType: 'json',
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        data: {
-            method: method,
-            col: col,
-            value: value
-        },
-        success: function (data) {
-            //programatic
-            var dataArr = $.parseJSON(data);
-            //var dataArr = jQuery.ParseJSON(data);
-            $("#viewmenu_table").html(dataArr[0]);
-            if (method == "filterRow" || method == "resetFilterRow") {
-                $("#filterRowString").html(dataArr[1]);
-                if (method == "resetFilterRow") {
-                    $("input[name='Filter_Inputs.Type']").val(["default"]);
-                    filterInputHideAll('viewmenu_filter_value_container');
-                }
-            }
-            else if (method == "sort" || method == "resetSort") {
-                $("#sortString").html(dataArr[1]);
-                if (method == "resetSort") {
-                    $("input[name='Sort_Inputs.Type']").val(["default"]);
-                }
-            }
-            else if (method == "filterColumn" || method == "resetFilterColumn") {
-                $("#filterColumnString").html(dataArr[1]);
-                //checked
-            }
-        },
-        error: function () {
-            alert("AJAX Request Failed");
-        }
-    });
+	}
+	var pathname = window.location.pathname;
+	var handler = "?handler=BuildTable";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			method: method,
+			col: col,
+			value: value,
+			table: table
+		},
+		success: function (data) {
+			var dataArr = $.parseJSON(data);
+			switch (table) {
+				case "update":
+					$("#enterMenuUpdateTable").html(dataArr[0]);
+					$("#fS_updateCurrentDiv").html(dataArr[1]);
+					if (method == "resetFilterRow") {
+						$("input[name='Update_Filter.Type']").val(["default"]);
+						filterInputHideAll('fS_update');
+					}
+					break;
+				case "edit":
+					$("#enterMenuEditTable").html(dataArr[0]);
+					$("#fS_editCurrentDiv").html(dataArr[1]);
+					if (method == "resetFilterRow") {
+						$("input[name='Edit_Filter.Type']").val(["default"]);
+						filterInputHideAll('fS_edit');
+					}
+					break;
+					break;
+				default:
+					$("#dataViewerTable").html(dataArr[0]);
+					if (method == "filterRow" || method == "resetFilterRow") {
+						$("#fS_filterCurrentDiv").html(dataArr[1]);
+						if (method == "resetFilterRow") {
+							$("input[name='Filter_Inputs.Type']").val(["default"]);
+							filterInputHideAll('fS_filter');
+						}
+					}
+					else if (method == "sort" || method == "resetSort") {
+						$("#fS_sortCurrentDiv").html(dataArr[1]);
+						if (method == "resetSort") {
+							$("input[name='Sort_Inputs.Type']").val(["default"]);
+						}
+					}
+					else if (method == "filterColumn" || method == "resetFilterColumn") {
+						$("#filterColumnString").html(dataArr[1]);
+						//checked
+					}
+					break;
+			}
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
 }

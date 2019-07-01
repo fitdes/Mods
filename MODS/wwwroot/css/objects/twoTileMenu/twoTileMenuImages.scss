@@ -1,0 +1,9 @@
+﻿@import 'twoTileMenu.scss';
+
+.twoTileMenuImageDiv {
+	position: absolute;
+	width: $twoTileMenuWidth;
+	height: $twoTileMenuHeight;
+	opacity: 0.7;
+	overflow: hidden;
+}

@@ -1,0 +1,26 @@
+﻿@import 'menuBar.scss';
+
+.mainMenuBarDiv a {
+	position: absolute;
+	width: $menuBarComponentWidth;
+	height: $menuBarHeight;
+	color: white;
+	text-decoration: none;
+	top: 0;
+}
+.mainMenuBarDiv a:hover, .mainMenuBarDiv a:active {
+	background-color: $hoverGrey;
+	transition: $backgroundFade;
+}
+#mainMenuLink {
+	left: $menuBarComponentWidth;
+}
+#infoLink {
+	left: $menuBarComponentWidth + $menuBarComponentWidth;
+}
+#logoutLink {
+	position: absolute;
+	right: 0;
+	border-bottom-right-radius: $commonBorderRadius;
+	border-top-right-radius: $commonBorderRadius;
+}

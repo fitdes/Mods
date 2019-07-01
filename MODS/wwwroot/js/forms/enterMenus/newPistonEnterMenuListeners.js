@@ -1,69 +1,35 @@
 ﻿function newPistonEnterMenuListeners() {
-	//##### buttons #####
-	//update
-	$(".entermenu_updatebutton").on("click", function () {
-		showUpdate();
-	});
-	//edit
-	$(".entermenu_editbutton").on("click", function () {
-		showEdit();
-	});
-	//##### accordion buttons (filter menus) #####
-	for (var i = 0; i <= 1; i++) {
-		var accordion = $(".accordion_button").eq(i);
-		let j = i;
-		$(accordion).on("click", function () { accordionMenu(j) });
-	}
-	//##### submit/reset buttons #####
-	//update
-	$("#updateSubmit").on("click", function () {
-		tableFilterSort('filterRow', 'update');
-		accordionMenu(0);
-	});
-	$("#updateReset").on("click", function () {
-		tableFilterSort('resetFilterRow', 'update');
-		accordionMenu(0);
-	});
-	//edit
-	$("#editSubmit").on("click", function () {
-		tableFilterSort('filterRow', 'edit');
-		accordionMenu(1);
-	});
-	$("#editReset").on("click", function () {
-		tableFilterSort('resetFilterRow', 'edit');
-		accordionMenu(1);
-	});
 	//##### filter radio buttons #####
 	//update
-	$("#update_reset").on("click", function () {
-		filterInput_hideall('entermenu_updatefilter_value_container');
+	$("#fS_updateReset").on("click", function () {
+		filterInputHideAll('fS_update');
 	});
-	$("#update_manufacturer").on("click", function () {
+	$("#fS_updateManufacturer").on("click", function () {
 		filterInputDropDown(1, "Update");
 	});
-	$("#update_description").on("click", function () {
+	$("#fS_updateDescription").on("click", function () {
 		filterInputDropDown(2, "Update");
 	});
-	$("#update_partNo").on("click", function () {
+	$("#fS_updatePartNo").on("click", function () {
 		filterInputDropDown(3, "Update");
 	});
 	//edit
-	$("#edit_reset").on("click", function () {
-		filterInput_hideall('entermenu_editfilter_value_container');
+	$("#fS_editReset").on("click", function () {
+		filterInputHideAll('fS_edit');
 	});
-	$("#edit_manufacturer").on("click", function () {
+	$("#fS_editManufacturer").on("click", function () {
 		filterInputDropDown(1, "Edit");
 	});
-	$("#edit_description").on("click", function () {
+	$("#fS_editDescription").on("click", function () {
 		filterInputDropDown(2, "Edit");
 	});
-	$("#edit_partNo").on("click", function () {
+	$("#fS_editPartNo").on("click", function () {
 		filterInputDropDown(3, "Edit");
 	});
-	$("#edit_serialNo").on("click", function () {
+	$("#fS_editSerialNo").on("click", function () {
 		filterInputDropDown(4, "Edit");
 	});
-	$("#edit_date").on("click", function () {
+	$("#fS_editDate").on("click", function () {
 		filterInputDropDown(5, "Edit");
 	});
 }

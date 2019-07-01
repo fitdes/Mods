@@ -1,11 +1,15 @@
-/* site.css - for sitewide css */
+/* site.css - for sitewide css (not including global scss variables - see scssGlobalVars.scss) */
 
 /* css folder structure: */
-	/* layoutobjects = common page elements eg. menus --> allows dev to easily plug in captions and images and be ready to go */
-	/* layouts = css for layout partial pages */
-	/* pages = css for specific pages */
+	/* pages - for page-specific css (try and avoid as far as possible, use as a last resort) */
+	/* layouts - for layout css */
+	/* objects - for generic objects used to build forms e.g. panel menus, collapsible accordions etc. */
 
-/* minify: https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification */
+/* sass/scss - allows use of variables in css, very useful */
+	/* download vs web compiler https://marketplace.visualstudio.com/items?itemName=MadsKristensen.WebCompiler to auto-compile into css */
+
+/* bundling and minification - all .css and .js files are bundled into single minified files referenced in layout */
+	/* add any new css and js files to minification list in bundleconfig.json in MODS root folder */
 
 html {
 	height: 100%;
@@ -18,8 +22,18 @@ body {
 	overflow-y: scroll;
 }
 button {
-	font-family: Bahnschrift, Consolas, monospace;
+	font-family: Bahnschrift, Courier, monospace;
+	cursor: pointer;
+	outline: none;
 }
 button:focus {
 	outline: none;
+}
+hr {
+	height: 1px;
+	background-color: lightgrey;
+	border: 0;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	text-align: left;
 }

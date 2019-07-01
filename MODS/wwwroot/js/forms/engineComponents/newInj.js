@@ -2,12 +2,13 @@
 	if (formType == "upd") {
 		$("#newInj_type_dropDown").val(injType);
 		$("#newInj_type_dropDown").prop("disabled", true);
-		$("#newInj_partNo_input").prop("readonly", true);
-		$("#newInj_partNo_input").removeClass("input");
-		$("#newInj_partNo_input").addClass("readonlyInput");
+		$("#newInj_type_dropDown").addClass("fI_readOnly");
+		$("#newInj_manufacturer_dropDown").prop("disabled", true);
+		$("#newInj_manufacturer_dropDown").addClass("fI_readOnly");
+		$("#newInj_pn_input").prop("readonly", true);
+		$("#newInj_pn_input").addClass("fI_readOnly");
 		$("#newInj_description_input").prop("readonly", true);
-		$("#newInj_description_input").removeClass("input");
-		$("#newInj_description_input").addClass("readonlyInput");
+		$("#newInj_description_input").addClass("fI_readOnly");
 	}
 	else if (formType == "edt") {
 		$("#newInj_type_dropDown").val(injType);

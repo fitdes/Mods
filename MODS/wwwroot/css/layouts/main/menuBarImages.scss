@@ -1,0 +1,14 @@
+﻿@import 'menuBar.scss';
+
+#mptLogoDiv {
+	position: relative;
+	width: $menuBarComponentWidth;
+	height: $menuBarHeight;
+	background-color: white;
+	border-top-left-radius: $commonBorderRadius;
+	border-bottom-left-radius: $commonBorderRadius;
+}
+#mptLogoImage {
+	position: center;
+	height: $menuBarHeight;
+}

@@ -44,7 +44,7 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 			List<string> headers = new List<string>();
 			string defaultSortCol = null;
 			string defaultSortValue = null;
-			List<List<string>> htmlElements = null;
+			List<(int, bool, List<int>, string)> htmlElements = null;
 			//get correct lists from tablelists class in switch statement and pass to buildtable fn
 			switch (table)
 			{

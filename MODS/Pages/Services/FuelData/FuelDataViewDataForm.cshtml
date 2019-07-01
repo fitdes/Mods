@@ -1,0 +1,69 @@
+﻿@page
+@model MODS.Pages.Services.FuelData.FuelDataViewDataFormModel
+@using Microsoft.AspNetCore.Http;
+@using MODS.Utils.FuelDataUtils
+
+@{
+	//page for viewing imported fuel data
+	ViewData["Title"] = "Fuel Data Viewer Form";
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_MainMenu");
+
+	PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+
+	byte[] pdfArray = dataandSourceDoc.SourceFileBytes;
+
+	string base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
+
+	string fileName = dataandSourceDoc.MetaData.FileName;
+	string fuelType = dataandSourceDoc.MetaData.FuelType;
+	string fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
+	string date = dataandSourceDoc.MetaData.Date;
+
+	Microsoft.AspNetCore.Html.IHtmlContent tableHtml = Html.Raw(Model.BuildHtmlTable());
+
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+
+	//pdf name
+	PdfDataTags.DataAndSourceDoc pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+	string pdfName = pdf.MetaData.FileName;
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/fuelData/fuelDataViewer.min.css" />
+</head>
+
+<body>
+	<form method="post" autocomplete="off" spellcheck="false">
+
+		<div class="fuelDataDiv" id="data">
+			<div class="formTextDiv">Date:</div>
+			<div>@date</div><br />
+			<div class="formTextDiv">Fuel Type:</div>
+			<div>@fuelType</div><br />
+			<div class="formTextDiv">Fuel Blend:</div>
+			<div>@fuelBlend</div>
+		</div>
+		<hr />
+		<div class="fuelDataDiv">
+			<div id="left">
+				<table>@tableHtml</table>
+			</div><div id="right">
+				<iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0"></iframe>
+			</div>
+		</div>
+		<hr />
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="fueldata_submit" type="submit" asp-page-handler="Submit">Submit</button>
+		</div>
+
+	</form>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
+</body>

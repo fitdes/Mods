@@ -19,5 +19,8 @@
         public static readonly string gas_95 = "95 E10";
         public static readonly string gas_98 = "98 E0";
         public static readonly string diesel = "Diesel";
+
+		//pdf
+		public static readonly string pdfName = "fuelData_pdfName";
     }
 }

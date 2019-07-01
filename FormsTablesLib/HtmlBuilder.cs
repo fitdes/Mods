@@ -5,6 +5,7 @@ namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {
+<<<<<<< HEAD
         #region generic html strings
         private static readonly string _closeTag = ">";
         private static readonly string _close = "\" ";
@@ -19,6 +20,8 @@ namespace MODS.FormsTablesLib
         private static readonly string _style = "style=\"";
         #endregion
 
+=======
+>>>>>>> origin/Ben's_Branch
         #region table header html
         private static readonly string _headerOpen = "<thead>";
         private static readonly string _headerColOpen = "<th>";

@@ -1,0 +1,55 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.bodyContent {
+  padding: 0; }
+
+.threeTileMenuDiv {
+  position: relative;
+  width: 100%;
+  margin: auto;
+  background-color: #3c3c3c;
+  border-radius: 4px;
+  font-size: 40px; }
+
+.TM3_oneRow {
+  height: 250px; }
+
+.TM3_twoRow {
+  height: 500px; }
+
+.TM3_threeRow {
+  height: 750px; }
+
+.TM3_left {
+  left: 0; }
+
+.TM3_centre {
+  left: 33.33%; }
+
+.TM3_right {
+  left: 66.66%; }
+
+.TM3_row01 {
+  top: 0; }
+
+.TM3_row02 {
+  top: 250px; }
+
+.TM3_row03 {
+  top: 500px; }
+
+.TM3_topLeft {
+  border-top-left-radius: 4px; }
+
+.TM3_topRight {
+  border-top-right-radius: 4px; }
+
+.TM3_bottomLeft {
+  border-bottom-left-radius: 4px; }
+
+.TM3_bottomRight {
+  border-bottom-right-radius: 4px; }

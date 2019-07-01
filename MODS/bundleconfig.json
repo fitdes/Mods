@@ -1,1 +1,94 @@
-﻿
+﻿[
+	//
+	//#####css#####
+	//
+	//site css and layouts
+	{
+		"outputFileName": "wwwroot/css/site.min.css",
+		"inputFiles": [
+			"wwwroot/css/site.css",
+			"wwwroot/css/objects/validationMessages/validationMessages.css",
+			"wwwroot/css/scssGlobals.min.css",
+			//main layout
+			"wwwroot/css/layouts/main/menuBar.min.css",
+			"wwwroot/css/layouts/main/menuBarImages.min.css",
+			"wwwroot/css/layouts/main/menuBarLinks.min.css",
+			"wwwroot/css/layouts/main/menuBarSpans.min.css",
+			"wwwroot/css/layouts/main/bodyContent.min.css",
+			"wwwroot/css/layouts/main/userDataPanel.min.css",
+			//login/logout layout
+			"wwwroot/css/layouts/loginLogout/menuBar.min.css",
+			"wwwroot/css/layouts/loginLogout/menuBarSpans.min.css",
+			"wwwroot/css/layouts/loginLogout/bodyContent.min.css"
+		]
+	},
+	//three tile menus
+	{
+		"outputFileName": "wwwroot/css/threeTileMenu.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/threeTileMenu/threeTileMenu.min.css",
+			"wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.min.css",
+			"wwwroot/css/objects/threeTileMenu/threeTileMenuImages.min.css",
+			"wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.min.css"
+		]
+	},
+	//two tile menus
+	{
+		"outputFileName": "wwwroot/css/twoTileMenu.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/twoTileMenu/twoTileMenu.min.css",
+			"wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.min.css",
+			"wwwroot/css/objects/twoTileMenu/twoTileMenuImages.min.css",
+			"wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.min.css"
+		]
+	},
+	//accordions & table filtering/sorting (always used together)
+	{
+		"outputFileName": "wwwroot/css/accordion.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/accordion/accordion.min.css",
+			"wwwroot/css/objects/accordion/accordionButtons.min.css",
+			"wwwroot/css/objects/accordion/accordionPanelDivs.min.css",
+			"wwwroot/css/objects/accordion/accordionPanels.min.css",
+			"wwwroot/css/objects/accordion/accordionTextDivs.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionButtons.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionDivs.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionSelects.min.css",
+			"wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionTextDivs.min.css"
+		]
+	},
+	//form elements
+	{
+		"outputFileName": "wwwroot/css/formElements.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/formElements/formButtons.min.css",
+			"wwwroot/css/objects/formElements/formInputs.min.css",
+			"wwwroot/css/objects/formElements/formTextDivs.min.css",
+			"wwwroot/css/objects/formElements/formTables.min.css"
+		]
+	},
+	//login/logout form elements
+	{
+		"outputFileName": "wwwroot/css/loginLogoutFormElements.min.css",
+		"inputFiles": [
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.min.css",
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.min.css",
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.min.css",
+			"wwwroot/css/objects/formElements/loginLogout/loginLogoutInputs.min.css"
+		]
+	},
+	//
+	//#####js#####
+	//
+	{
+		"outputFileName": "wwwroot/js/site.min.js",
+		"inputFiles": [
+
+		],
+		"minify": {
+			"enabled": true,
+			"renameLocals": true
+		},
+		"sourceMap": false
+	}
+]

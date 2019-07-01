@@ -12,9 +12,13 @@ namespace MODS.Utils.TestEngDb
 
         public int OilId { get; set; }
         public int EngId { get; set; }
-        public DateTime OilAdded { get; set; }
-        public decimal? OilQuantity { get; set; }
+        public DateTime OilUpdated { get; set; }
+        public decimal? OilAdded { get; set; }
+        public decimal? OilRemoved { get; set; }
         public int OilTypeId { get; set; }
+        public int? EmployeeId { get; set; }
+        public int? OilTestNo { get; set; }
+        public decimal? OilCellHours { get; set; }
 
         public virtual Eng Eng { get; set; }
         public virtual OilType OilType { get; set; }

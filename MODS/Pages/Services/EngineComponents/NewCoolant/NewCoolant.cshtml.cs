@@ -71,11 +71,9 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 				//clear session
 				ClearSession.Form("newCoolant");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Coolant Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Coolant Type:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, uCoolantType.CoolantType1);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");				
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Coolant Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Coolant Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uCoolantType.CoolantType1);			
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

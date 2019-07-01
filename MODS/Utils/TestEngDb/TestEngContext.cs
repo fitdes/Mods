@@ -31,6 +31,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Eng> Eng { get; set; }
         public virtual DbSet<EngHealth> EngHealth { get; set; }
         public virtual DbSet<EngType> EngType { get; set; }
+        public virtual DbSet<FuelType> FuelType { get; set; }
         public virtual DbSet<Head> Head { get; set; }
         public virtual DbSet<HeadConfig> HeadConfig { get; set; }
         public virtual DbSet<HeadMeas> HeadMeas { get; set; }
@@ -392,6 +393,11 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.CabhxCltflow)
+                    .HasColumnName("cabhx_cltflow")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
                 entity.Property(e => e.CacAirinpress)
                     .HasColumnName("cac_airinpress")
                     .HasColumnType("decimal(18, 4)")
@@ -399,6 +405,16 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CacAirinpressDup1)
                     .HasColumnName("cac_airinpress_dup1")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.CacAirinpressLh)
+                    .HasColumnName("cac_airinpress_lh")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.CacAirinpressRh)
+                    .HasColumnName("cac_airinpress_rh")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
@@ -414,6 +430,26 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CacAirintempDup1)
                     .HasColumnName("cac_airintemp_dup1")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.CacAirintempLh)
+                    .HasColumnName("cac_airintemp_lh")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.CacAirintempLhDup1)
+                    .HasColumnName("cac_airintemp_lh_dup1")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.CacAirintempRh)
+                    .HasColumnName("cac_airintemp_rh")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.CacAirintempRhDup1)
+                    .HasColumnName("cac_airintemp_rh_dup1")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
@@ -1420,6 +1456,11 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.EbpValvePos)
+                    .HasColumnName("ebp_valve_pos")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
                 entity.Property(e => e.EgrCo2inconcdry)
                     .HasColumnName("egr_co2inconcdry")
                     .HasColumnType("decimal(18, 4)")
@@ -2381,6 +2422,11 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.HeadCltoutpress)
+                    .HasColumnName("head_cltoutpress")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
                 entity.Property(e => e.HeadCltouttemp)
                     .HasColumnName("head_cltouttemp")
                     .HasColumnType("decimal(18, 4)")
@@ -2603,6 +2649,11 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.Iout3)
                     .HasColumnName("iout3")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.Kistlerclr1Cltinpress)
+                    .HasColumnName("kistlerclr1_cltinpress")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
@@ -2987,6 +3038,11 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilclrOilouttemp)
                     .HasColumnName("oilclr_oilouttemp")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
+                entity.Property(e => e.OilclrOilouttempDup1)
+                    .HasColumnName("oilclr_oilouttemp_dup1")
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
@@ -4284,6 +4340,10 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CamProfile).HasColumnName("camProfile");
 
+                entity.Property(e => e.CamProfileName)
+                    .HasColumnName("camProfileName")
+                    .IsUnicode(false);
+
                 entity.Property(e => e.CamType1)
                     .IsRequired()
                     .HasColumnName("camType")
@@ -4583,7 +4643,7 @@ namespace MODS.Utils.TestEngDb
                     .WithMany(p => p.Eng)
                     .HasForeignKey(d => d.EmployeeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__eng__employeeId__6EE2037B");
+                    .HasConstraintName("FK__eng__employee");
 
                 entity.HasOne(d => d.EngType)
                     .WithMany(p => p.Eng)
@@ -4609,8 +4669,6 @@ namespace MODS.Utils.TestEngDb
                 entity.ToTable("engHealth");
 
                 entity.Property(e => e.EngHealthId).HasColumnName("engHealthId");
-
-                entity.Property(e => e.BoroPics).HasColumnName("boroPics");
 
                 entity.Property(e => e.CompressCyl1)
                     .HasColumnName("compressCyl1")
@@ -4660,14 +4718,16 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("compressCyl9")
                     .HasColumnType("decimal(4, 1)");
 
+                entity.Property(e => e.EngHealthDesc)
+                    .HasColumnName("engHealthDesc")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.EngHealthTestNo).HasColumnName("engHealthTestNo");
+
                 entity.Property(e => e.HealthAdded)
                     .HasColumnName("healthAdded")
                     .HasColumnType("smalldatetime")
                     .HasDefaultValueSql("(getdate())");
-
-                entity.Property(e => e.HeathDesc)
-                    .HasColumnName("heathDesc")
-                    .IsUnicode(false);
 
                 entity.Property(e => e.LeakCyl1)
                     .HasColumnName("leakCyl1")
@@ -4717,65 +4777,149 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("leakCyl9")
                     .HasColumnType("decimal(4, 1)");
 
-                entity.Property(e => e.Plug1)
-                    .HasColumnName("plug1")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond1)
+                    .HasColumnName("plugCond1")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug10)
-                    .HasColumnName("plug10")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond10)
+                    .HasColumnName("plugCond10")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug11)
-                    .HasColumnName("plug11")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond11)
+                    .HasColumnName("plugCond11")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug12)
-                    .HasColumnName("plug12")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond12)
+                    .HasColumnName("plugCond12")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug2)
-                    .HasColumnName("plug2")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond2)
+                    .HasColumnName("plugCond2")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug3)
-                    .HasColumnName("plug3")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond3)
+                    .HasColumnName("plugCond3")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug4)
-                    .HasColumnName("plug4")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond4)
+                    .HasColumnName("plugCond4")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug5)
-                    .HasColumnName("plug5")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond5)
+                    .HasColumnName("plugCond5")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug6)
-                    .HasColumnName("plug6")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond6)
+                    .HasColumnName("plugCond6")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug7)
-                    .HasColumnName("plug7")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond7)
+                    .HasColumnName("plugCond7")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug8)
-                    .HasColumnName("plug8")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond8)
+                    .HasColumnName("plugCond8")
                     .IsUnicode(false);
 
-                entity.Property(e => e.Plug9)
-                    .HasColumnName("plug9")
-                    .HasMaxLength(50)
+                entity.Property(e => e.PlugCond9)
+                    .HasColumnName("plugCond9")
                     .IsUnicode(false);
+
+                entity.Property(e => e.PlugGap1)
+                    .HasColumnName("plugGap1")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap10)
+                    .HasColumnName("plugGap10")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap11)
+                    .HasColumnName("plugGap11")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap12)
+                    .HasColumnName("plugGap12")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap2)
+                    .HasColumnName("plugGap2")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap3)
+                    .HasColumnName("plugGap3")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap4)
+                    .HasColumnName("plugGap4")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap5)
+                    .HasColumnName("plugGap5")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap6)
+                    .HasColumnName("plugGap6")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap7)
+                    .HasColumnName("plugGap7")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap8)
+                    .HasColumnName("plugGap8")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugGap9)
+                    .HasColumnName("plugGap9")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque1)
+                    .HasColumnName("plugTorque1")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque10)
+                    .HasColumnName("plugTorque10")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque11)
+                    .HasColumnName("plugTorque11")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque12)
+                    .HasColumnName("plugTorque12")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque2)
+                    .HasColumnName("plugTorque2")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque3)
+                    .HasColumnName("plugTorque3")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque4)
+                    .HasColumnName("plugTorque4")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque5)
+                    .HasColumnName("plugTorque5")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque6)
+                    .HasColumnName("plugTorque6")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque7)
+                    .HasColumnName("plugTorque7")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque8)
+                    .HasColumnName("plugTorque8")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PlugTorque9)
+                    .HasColumnName("plugTorque9")
+                    .HasColumnType("decimal(4, 2)");
 
                 entity.Property(e => e.TestRecordId).HasColumnName("testRecordId");
 
@@ -4796,6 +4940,152 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("engType")
                     .HasMaxLength(20)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<FuelType>(entity =>
+            {
+                entity.ToTable("fuelType");
+
+                entity.Property(e => e.FuelTypeId).HasColumnName("fuelTypeId");
+
+                entity.Property(e => e.Carbon)
+                    .HasColumnName("carbon")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.CetaneNo)
+                    .HasColumnName("cetaneNo")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Cfpp)
+                    .HasColumnName("cfpp")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Date)
+                    .HasColumnName("date")
+                    .HasColumnType("smalldatetime");
+
+                entity.Property(e => e.Density)
+                    .HasColumnName("density")
+                    .HasColumnType("decimal(1, 1)");
+
+                entity.Property(e => e.E100)
+                    .HasColumnName("e100")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.E150)
+                    .HasColumnName("e150")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.E180)
+                    .HasColumnName("e180")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.E70)
+                    .HasColumnName("e70")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Ethanol)
+                    .HasColumnName("ethanol")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.FameContent)
+                    .HasColumnName("fameContent")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Fbp)
+                    .HasColumnName("fbp")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.FuelBlendNo)
+                    .IsRequired()
+                    .HasColumnName("fuelBlendNo")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.FuelType1)
+                    .IsRequired()
+                    .HasColumnName("fuelType")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.GrossCalVal)
+                    .HasColumnName("grossCalVal")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Hydrogen)
+                    .HasColumnName("hydrogen")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Ibp)
+                    .HasColumnName("ibp")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Mon)
+                    .HasColumnName("mon")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.NetCalVal)
+                    .HasColumnName("netCalVal")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.Oxygen)
+                    .HasColumnName("oxygen")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.PdfBytes)
+                    .IsRequired()
+                    .HasColumnName("pdfBytes");
+
+                entity.Property(e => e.PdfName)
+                    .IsRequired()
+                    .HasColumnName("pdfName")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.Residue)
+                    .HasColumnName("residue")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Ron)
+                    .HasColumnName("ron")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.Sulfur)
+                    .HasColumnName("sulfur")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap10)
+                    .HasColumnName("volEvap10")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap20)
+                    .HasColumnName("volEvap20")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap30)
+                    .HasColumnName("volEvap30")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap40)
+                    .HasColumnName("volEvap40")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap50)
+                    .HasColumnName("volEvap50")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap60)
+                    .HasColumnName("volEvap60")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap70)
+                    .HasColumnName("volEvap70")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap80)
+                    .HasColumnName("volEvap80")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.VolEvap90)
+                    .HasColumnName("volEvap90")
+                    .HasColumnType("decimal(4, 1)");
             });
 
             modelBuilder.Entity<Head>(entity =>
@@ -5661,30 +5951,42 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilId).HasColumnName("oilId");
 
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
                 entity.Property(e => e.EngId).HasColumnName("engId");
 
                 entity.Property(e => e.OilAdded)
                     .HasColumnName("oilAdded")
-                    .HasColumnType("smalldatetime")
-                    .HasDefaultValueSql("(getdate())");
-
-                entity.Property(e => e.OilQuantity)
-                    .HasColumnName("oilQuantity")
                     .HasColumnType("decimal(4, 2)");
 
+                entity.Property(e => e.OilCellHours)
+                    .HasColumnName("oilCellHours")
+                    .HasColumnType("decimal(18, 1)");
+
+                entity.Property(e => e.OilRemoved)
+                    .HasColumnName("oilRemoved")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.OilTestNo).HasColumnName("oilTestNo");
+
                 entity.Property(e => e.OilTypeId).HasColumnName("oilTypeId");
+
+                entity.Property(e => e.OilUpdated)
+                    .HasColumnName("oilUpdated")
+                    .HasColumnType("smalldatetime")
+                    .HasDefaultValueSql("(getdate())");
 
                 entity.HasOne(d => d.Eng)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.EngId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_oil_eng");
+                    .HasConstraintName("FK__oil__eng");
 
                 entity.HasOne(d => d.OilType)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.OilTypeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_oil_oilType");
+                    .HasConstraintName("FK__oil__oilType");
             });
 
             modelBuilder.Entity<OilMeas>(entity =>
@@ -5709,6 +6011,8 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.Cu).HasColumnType("decimal(10, 5)");
 
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
                 entity.Property(e => e.Fe).HasColumnType("decimal(10, 5)");
 
                 entity.Property(e => e.H).HasColumnType("decimal(10, 5)");
@@ -5728,6 +6032,24 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.Ni).HasColumnType("decimal(10, 5)");
 
                 entity.Property(e => e.OilId).HasColumnName("oilId");
+
+                entity.Property(e => e.OilMeasCellHours)
+                    .HasColumnName("oilMeasCellHours")
+                    .HasColumnType("decimal(18, 1)");
+
+                entity.Property(e => e.OilMeasNo).HasColumnName("oilMeasNo");
+
+                entity.Property(e => e.OilMeasTestNo).HasColumnName("oilMeasTestNo");
+
+                entity.Property(e => e.OilMeasTimeTaken)
+                    .HasColumnName("oilMeasTimeTaken")
+                    .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.OilMeasType)
+                    .IsRequired()
+                    .HasColumnName("oilMeasType")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.OilMeasUpdated)
                     .HasColumnName("oilMeasUpdated")
@@ -5766,6 +6088,10 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.OilTypeId).HasColumnName("oilTypeId");
 
                 entity.Property(e => e.DataSheet).HasColumnName("dataSheet");
+
+                entity.Property(e => e.DataSheetName)
+                    .HasColumnName("dataSheetName")
+                    .IsUnicode(false);
 
                 entity.Property(e => e.OilGrade)
                     .HasColumnName("oilGrade")
@@ -6201,22 +6527,34 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.TestRecordId).HasColumnName("testRecordId");
 
-                entity.Property(e => e.EngId).HasColumnName("engId");
+                entity.Property(e => e.CellHours)
+                    .HasColumnName("cellHours")
+                    .HasColumnType("decimal(18, 1)");
 
-                entity.Property(e => e.ProbeTdc)
-                    .HasColumnName("probeTdc")
-                    .HasColumnType("decimal(5, 2)");
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
+                entity.Property(e => e.EmsCalibration)
+                    .HasColumnName("emsCalibration")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.EngId).HasColumnName("engId");
 
                 entity.Property(e => e.TestNo).HasColumnName("testNo");
 
                 entity.Property(e => e.TestRecordDesc)
+                    .IsRequired()
                     .HasColumnName("testRecordDesc")
                     .IsUnicode(false);
 
-                entity.Property(e => e.TestRecordUpdate)
-                    .HasColumnName("testRecordUpdate")
+                entity.Property(e => e.TestRecordUpdated)
+                    .HasColumnName("testRecordUpdated")
                     .HasColumnType("smalldatetime")
                     .HasDefaultValueSql("(getdate())");
+
+                entity.Property(e => e.TestTitle)
+                    .IsRequired()
+                    .HasColumnName("testTitle")
+                    .IsUnicode(false);
 
                 entity.Property(e => e.WisNo).HasColumnName("wisNo");
 
