@@ -199,7 +199,7 @@ namespace MODS.FormsTablesLib
         {
             int accordionMenuNum = (2 * (section - 1));
             string html = null;
-            html += $"<div id=\"nav\">";
+            //html += $"<div id=\"nav_{section}\">";
             html += $"<div class=\"accordion_single\">";
             html += $"<button class=\"accordion_button\" type=\"button\" onclick=\"accordionMenu({accordionMenuNum})\">Chart {section} Config</button>";
             html += $"<div class=\"accordion_panel\">";
@@ -329,9 +329,7 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
-            html += $"</div>";
-            html += $"<div id=\"blankDiv_{section}\">";
-            html += $"</div>";
+            //html += $"</div>";
             return html;
         }
 

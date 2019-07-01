@@ -27,7 +27,8 @@
     //});
 
     // add chart
-    $(".addChart").on("click", function () {
+    $(".addChart").on('click', function () {
+        
         var chartIDs = Object.keys(document.getElementsByClassName("chart_container"));
         ajaxAddChart(chartIDs.length +1);
     });

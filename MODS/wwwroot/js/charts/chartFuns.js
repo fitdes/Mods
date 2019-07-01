@@ -3,6 +3,7 @@
     //loadDateSelectors(1);
     //// expand config section
     //accordionMenu(0);
+    ajaxAddChart(1);
     newSectionConfig(1);
     
 };
@@ -13,7 +14,7 @@ function newSectionConfig(section) {
     var accordionMenuNum = (section - 1) * 2;
     accordionMenu(accordionMenuNum);
     chartListeners();
-}
+};
 
 function loadDateSelectors(section) {
     for (var i = 1; i < 4; i++) {
@@ -67,7 +68,7 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
         datetimeArray.push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
         dataArray.push(myArray[i].Value);
         labelArray.push(myArray[i].Label);
-        seriesArray.push([myArray[i].DateTime, myArray[i].Value])
+        seriesArray.push([myArray[i].DateTime, myArray[i].Value]);
     }
     // Show other series inputs
     if (seriesId[1] === "1") {
@@ -128,7 +129,7 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
             };
             s = s + 1;
         }
-    }
+    };
     // Configure chart options
     var option = {
         title: {
@@ -192,7 +193,7 @@ function _plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     }
     else {
         document.getElementById('1_3').style.visibility = "visible";
-    }
+    };
     // Initialise arrays
     if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
         //document.getElementById('chart').style.display = "inline";
@@ -227,7 +228,7 @@ function _plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
         labelArray[seriesNo].push(myArray[i].Label);
         // generate x-y data
         seriesData[seriesNo].push([myArray[i].DateTime, myArray[i].Value])
-    } // push and pop http://book.mixu.net/node/ch5.html
+    }; // push and pop http://book.mixu.net/node/ch5.html
     // Series name
     window.seriesName[seriesNo] = colName;
     // Series type
@@ -248,29 +249,29 @@ function _plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
     };
     // Axis config
     if (seriesNo === 1) {
-        axisPosition = 'right'
+        axisPosition = 'right';
     }
     else {
-        axisPosition = 'left'
+        axisPosition = 'left';
     };
     if (seriesNo === 2) {
-        axisOffset = 60
+        axisOffset = 60;
     }
     else {
-        axisOffset = 0
+        axisOffset = 0;
     };
     if (yMin.length > 0) {
         var ymin = yMin;
     }
     else {
         var ymin = null;
-    }
+    };
     if (yMax.length > 0) {
         var ymax = yMax;
     }
     else {
         var ymax = null;
-    }
+    };
 
     // Add yAxis
     window.yAxisList[seriesNo] = {
@@ -383,8 +384,8 @@ function downloadData(section, range) {
             //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
             var startTime = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
             var endTime = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
-        }
-    }
+        };
+    };
     // find datasets in section
     var cDataKeys = Object.keys(window.chartData);
     var s = 0;
@@ -413,7 +414,7 @@ function downloadData(section, range) {
                 }
             }
         });
-    }
+    };
     var csvContent = lineArray.join('\n');
     downloadCsv(csvContent);
 };
@@ -435,14 +436,14 @@ function downloadCsv(csvContent) {
             link.click();
             document.body.removeChild(link);
         }
-    }
+    };
 };
 
 function appendChart(html, section) {
     var div = document.createElement('div');
-    div.className = 'anotherChart';
+    div.id = 'nav_' + lastSection;
     div.innerHTML = html;
     var lastSection = section - 1;
-    document.getElementById('blankDiv_' + lastSection).appendChild(div);
+    document.getElementById('container').appendChild(div);
     newSectionConfig(section);
 };
