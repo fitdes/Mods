@@ -9,6 +9,7 @@ $input-field-bottom: 15px;
 $transition: 0.1s;
 /*colours*/
 $mahle-blue: rgb(30, 42, 99);
+$mahle-blue-see-through: rgba(30, 42, 99, 0.8);
 $mods-grey: rgb(211, 211, 211);
 $font-grey: grey;
 $background-grey: rgba(30, 42, 99, 0.05);
@@ -61,6 +62,11 @@ hr {
     margin-right: -5px;
     float: right;
 }
+
+.navButton {
+    background-color: $mahle-blue-see-through !important;
+}
+
 /*chart*/
 .chartContainer {
     position: relative;
@@ -232,12 +238,12 @@ hr {
 
 #mySidenav button {
     position: fixed;
-    left: -80px;
+    left: -100px;
     transition: $transition ease-out;
     
     padding: 15px;
     padding-left: 5px;
-    width: 130px !important;
+    width: 150px !important;
     text-decoration: none;
     font-size: 20px;
     color: white;
@@ -263,6 +269,10 @@ hr {
 
 #loadLayout {
     top: 5.75* $button-height;
+}
+
+#downloadAll {
+    top: 7* $button-height;
 }
 
 #mySidenav button:hover {

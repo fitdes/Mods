@@ -35,6 +35,9 @@ hr {
   margin-right: -5px;
   float: right; }
 
+.navButton {
+  background-color: rgba(30, 42, 99, 0.8) !important; }
+
 /*chart*/
 .chartContainer {
   position: relative;
@@ -177,11 +180,11 @@ hr {
 
 #mySidenav button {
   position: fixed;
-  left: -80px;
+  left: -100px;
   transition: 0.1s ease-out;
   padding: 15px;
   padding-left: 5px;
-  width: 130px !important;
+  width: 150px !important;
   text-decoration: none;
   font-size: 20px;
   color: white;
@@ -203,6 +206,9 @@ hr {
 
 #loadLayout {
   top: 287.5px; }
+
+#downloadAll {
+  top: 350px; }
 
 #mySidenav button:hover {
   left: 0px; }

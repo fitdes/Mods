@@ -1,5 +1,4 @@
 ﻿function chartListeners() {
-
     // plot data
     $(".plotData").on("click", function () {
         __plotData(this);
@@ -9,45 +8,31 @@
         var sectionId = findID(this.id);
         AjaxDownload(sectionId[0], sectionId[1]);
     });
-    //$("#chartDownloadChart").on("click", function () {
-    //    _downloadAll(this);
-    //    AjaxDownload(0);
-    //});
-    //$("#chartDownloadScreen").on("click", function () {
-    //    _downloadVisible(this);
-    //    AjaxDownload(1);
-    //});
-    //$("#chartDownloadGlobal").on("click", function () {
-    //    AjaxDownload(2);
-    //});
-
-    // chart functions
-    //$("#chartAddChart_1").on("click", function () {
-    //    plotClassyChart("tom", "chanName", "1_1_1");
-    //});
-
     // add chart
     $("#addChart").off("click").on("click", function () {
         var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
         var section = chartIDs.length + 1;
         ajaxAddChart(section);
-   //     unBindAjax();
     });
-
-
+    // remove chart
+    $("#removeChart").off("click").on("click", function () {
+        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+        var section = chartIDs.length;
+        if (section > 1) {
+            removeChart("nav_" + section);
+        }
+        else {
+            alert("Cannot delete initial chart")
+        };
+    });
     // change dates
     $(".date").on("click", function () {
         changeDates(this);
     });
-
     // change plot
     $(".graphType").on("click", function () {
         changePlot(this);
     });
-
-    // plot type tool tip
-    //$("#graphType_1_1_1").tooltip({ content: 'Line', show: { duration: 0, delay: 0 } });
-
     // resize charts and chart containers
     window.onresize = function () {
         var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
@@ -63,10 +48,6 @@
         }
     };
 };
-
-function unBindAjax() {
-    $("body").off();
-}
 
 function changePlot(icon) {
     // Get button
