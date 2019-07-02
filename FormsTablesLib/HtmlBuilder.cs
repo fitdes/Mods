@@ -207,7 +207,7 @@ namespace MODS.FormsTablesLib
             html += $"<div class='accordionPanelDiv'>";
             html += $"<div class='accordionDatacontainer'>";
             html += $"<div class='chartConfig' id='chartConfig_{section}_1'>";
-            html += $"<ul class='configList'>";
+            html += $"<div class='configList'>";
             return html;
         }
 
@@ -227,7 +227,7 @@ namespace MODS.FormsTablesLib
         private static string BuildCellChannelFields(List<string> dbChannels, int section, int series)
         {
             string html = null;
-            html += $"<li style='display: inline-block;'>";
+            html += $"<div>";
             html += $"<div id='{section}_{series}' style='visibility: {divVisibility};'>";
             html += $"<div class='plotConfig'>";
             html += $"<div class='channelSelect globalText' style='display:flex'>";
@@ -289,7 +289,7 @@ namespace MODS.FormsTablesLib
             html += $"<button class='buttonSmall plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
             html += $"</div>";
             html += $"</div>";
-            html += $"</li>";
+            html += $"</div>";
             return html;
         }
 

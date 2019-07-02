@@ -29,7 +29,8 @@
     // add chart
     $(".addChart").on("click", function () {
         var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
-        ajaxAddChart(chartIDs.length +1);
+        var section = chartIDs.length + 1;
+        ajaxAddChart(chartIDs.length + 1);
     });
 
     // change dates

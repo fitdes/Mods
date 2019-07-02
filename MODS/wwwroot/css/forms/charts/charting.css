@@ -222,23 +222,6 @@ input:checked + .slider:before {
 .inline {
   float: left; }
 
-/*list*/
-ul {
-  border: 0px;
-  padding-left: 0px;
-  text-align: justify;
-  margin-top: 0px;
-  margin-bottom: 0px; }
-
-ul:after {
-  content: '';
-  display: inline-block;
-  width: 100%; }
-
-ul:before {
-  content: '';
-  display: block; }
-
-li {
-  margin-right: -.25em;
-  position: relative; }
+.configList {
+  display: flex;
+  justify-content: space-between; }
