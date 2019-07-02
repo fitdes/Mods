@@ -18,44 +18,48 @@
 
 <head>
     <!--accordion menu js-->
-    <script src="~/js/accordionmenu.js" type="text/javascript"></script>
+    <script type="text/javascript" src="~/js/accordionmenu.js"></script>
     <!-- charting scripts -->
-    <script src="~/js/importedLibs/moment/moment.js" type="text/javascript"></script>
-    <script src="~/js/charts/chartListeners.js" type="text/javascript"></script>
-    <script src="~/js/charts/chartFuns.js" type="text/javascript"></script>
-    <script src="~/js/forms/dateentry/DateFuns.js" type="text/javascript"></script>
-    <script src="~/js/importedLibs/echarts.min.js" type="text/javascript"></script>
-
+    <script type="text/javascript" src="~/js/importedLibs/moment/moment.js"></script>
+    <script type="text/javascript" src="~/js/charts/chartListeners.js"></script>
+    <script type="text/javascript" src="~/js/charts/chartFuns.js"></script>
+    <script type="text/javascript" src="~/js/forms/dateentry/DateFuns.js"></script>
+    <script type="text/javascript" src="~/js/importedLibs/echarts.min.js"></script>
     <!-- jquery datepicker scripts -->
-    <script src="~/lib/jquery/dist/jquery.js" type="text/javascript"></script>
-    <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
-
+    <script type="text/javascript" src="~/lib/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
     @*<script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>*@
 
     <!-- css -->
     <!--accordion menu css-->
-    <link href="~/css/accordion.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
     <link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
-
-    <link href="~/css/forms/charts/charting.css" rel="stylesheet" />
-    <link href="~/css/objects/datePicker/jquery-ui.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/forms/charts/charting.css" />
+    <link rel="stylesheet" href="~/css/objects/datePicker/jquery-ui.min.css" />
 
 
     <title>Dashboard</title>
 </head>
 <body>
+
     <form method="post">
+        <div id="mySidenav" class="sidenav">
+            <button type="button" class="buttonLarge addChartTab" id="addChart"><img class="sideNavIcon" src="~/images/logos-icons_png/add.png" />Add</button>
+            <button type="button" class="buttonLarge removeChart" id="removeChart"><img class="sideNavIcon" src="~/images/logos-icons_png/remove.png" />Remove</button>
+            <button type="button" class="buttonLarge saveLayout" id="saveLayout"><img class="sideNavIcon" src="~/images/logos-icons_png/save.png" />Save</button>
+            <button type="button" class="buttonLarge loadLayout" id="loadLayout"><img class="sideNavIcon" src="~/images/logos-icons_png/load.png" />Load</button>
+        </div>
         <div id="container">
 
         </div>
+
+
     </form>
 
     <!-- general JS -->
     <script src="~/js/forms/AJAX.js"></script>
     <script>
-        @* chart demo here: https://codepen.io/chartjs/pen/YVWZbz*@
         onLoad();
-        //chartListeners();
     </script>
 
     @section scripts {

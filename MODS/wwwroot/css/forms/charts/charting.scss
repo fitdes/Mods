@@ -25,7 +25,6 @@ $icon-padding: 5px;
 
 /*global settings - must be included*/
 body {
-
 }
 
 div#nav { //prevents overflow of div
@@ -55,6 +54,12 @@ hr {
     padding-right: $icon-padding;
     padding-left: $icon-padding;
 }
+
+.sideNavIcon {
+    height: $input-field-font;
+    margin-right: -5px;
+    float: right;
+}
 /*chart*/
 .chartContainer {
     position: relative;
@@ -62,6 +67,7 @@ hr {
     height: 60vh;
     width: 100%;
 }
+
 #chartPlaceholder {
     pointer-events: none;
 }
@@ -71,12 +77,15 @@ hr {
     padding: $icon-padding;
     border: ($icon-padding) solid transparent;
 }
+
 .chartOptions img:hover {
     border: ($icon-padding) solid $font-grey;
 }
+
 .chartOptions img.active {
     border: ($icon-padding) solid $mahle-blue;
 }
+
 .toolTip {
     visibility: hidden;
     width: 120px;
@@ -182,12 +191,15 @@ input:checked + .slider:before {
     outline: none;
     cursor: pointer;
 }
+
 .buttonSmall:hover, .buttonLarge:hover {
     background-color: grey;
 }
+
 .buttonSmall {
     width: $button-width-small;
 }
+
 .buttonLarge {
     width: $button-width-large;
 }
@@ -200,9 +212,10 @@ input:checked + .slider:before {
     border-width: $input-field-border-width;
     border-color: transparent;
     transition: border $transition ease-in;
-    outline: none;    
+    outline: none;
     margin-bottom: $input-field-bottom;
 }
+
 .dropdownSmall:focus, .dropdownLarge:focus {
     background-color: white;
     border-width: $input-field-border-width;
@@ -210,19 +223,23 @@ input:checked + .slider:before {
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
+
 .input, .dateInput, .axisInput {
     width: $input-field-width;
     height: $input-field-height;
     font-size: $input-field-font;
     /*box-sizing: border-box;*/
 }
+
 .dateInput {
     width: (0.6*$input-field-width);
 }
+
 .axisInput {
     width: (0.4*$input-field-width);
     margin-left: $icon-padding;
 }
+
 .input:focus {
     background-color: white;
     border-width: $input-field-margin;
@@ -230,6 +247,7 @@ input:checked + .slider:before {
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
+
 #placeholderText {
     font-size: $input-field-font;
     position: absolute;
@@ -241,30 +259,73 @@ input:checked + .slider:before {
 }
 
 /*fonts*/
-.red{
+.red {
     color: red;
 }
-.bold{
+
+.bold {
     font-weight: bold;
 }
+
 .label {
     color: grey;
     margin-top: $icon-padding;
     margin-left: $icon-padding;
 }
+
 .heading {
     color: red;
     font-size: $input-field-font;
 }
+
 .globalText {
     color: $font-grey !important;
 }
 
-.inline{
+.inline {
     float: left;
 }
 
 .configList {
     display: flex;
     justify-content: space-between;
+}
+
+#mySidenav button {
+    position: fixed;
+    left: -80px;
+    transition: $transition ease-out;
+    
+    padding: 15px;
+    padding-left: 5px;
+    width: 120px !important;
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    border-radius: 0 5px 5px 0;
+    z-index: 100;
+    display: block;
+    background-color: $mahle-blue;
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+#addChart {
+    top: 2* $button-height;
+}
+
+#removeChart {
+    top: 3.25* $button-height;
+}
+
+#saveLayout {
+    top: 4.5* $button-height;
+}
+
+#loadLayout {
+    top: 5.75* $button-height;
+}
+
+#mySidenav button:hover {
+    left: 0px;
 }

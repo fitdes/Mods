@@ -307,8 +307,6 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"<div class='addSection'>";
             html += $"<button class='buttonLarge' id='chartReset_{section}' type='button'>Reset chart</button>";
-            html += $"<button class='buttonLarge addChart' id='chartAddChart_{section}' type='button'>Add chart</button>";
-            html += $"<button class='buttonLarge' id='chartSave_{section}' type='button'>Save layout</button>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
