@@ -203,8 +203,8 @@ namespace MODS.FormsTablesLib
             string html = null;
             //html += $"<div id='nav_{section}'>";
             html += $"<div class='accordionSingle'>";
-            html += $"<button class='accordion_button' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} Config</button>";
-            html += $"<div class='accordion_panel'>";
+            html += $"<button class='accordionButton' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} Config</button>";
+            html += $"<div class='accordionPanelDiv'>";
             html += $"<div class='accordionDatacontainer'>";
             html += $"<div class='chartConfig' id='chartConfig_{section}_1'>";
             html += $"<ul class='configList'>";
@@ -321,8 +321,8 @@ namespace MODS.FormsTablesLib
             int accordionMenuNum = (2 * section) - 1;
             string html = null;
             html += $"<div class='accordionSingle'>";
-            html += $"<button class='accordion_button' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} View</button>";
-            html += $"<div class='accordion_panel'>";
+            html += $"<button class='accordionButton' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} View</button>";
+            html += $"<div class='accordionPanelDiv'>";
             html += $"<div class='accordionDatacontainer'>";
             html += $"<div class='chartContainer' id='chart_{section}'>";
             html += $"<div id='chart_{section}' style='width:inherit; height:inherit;'></div>";

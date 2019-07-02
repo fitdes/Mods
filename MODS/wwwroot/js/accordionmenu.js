@@ -1,8 +1,8 @@
 ﻿//js function to make accordion style menus smoothly extend and retract wehn user clicks them
 
 function accordionMenu(n) {
-	var accordion_buttons = document.getElementsByClassName("accordion_button");
-    var accordion_panels = document.getElementsByClassName("accordion_panel");
+	var accordion_buttons = document.getElementsByClassName("accordionButton");
+	var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
     if (accordion_buttons.length > 0) {
         accordion_buttons[n].classList.toggle("aB_active");	//for button colour
         accordion_panels[n].classList.toggle("aP_active");		//for panel outline
