@@ -12,16 +12,16 @@
 <body>
 <<<<<<< working copy
 	<div id="logoutmenu_container">
-		<div class="logoutmenu_text">
+		<div class="loginLogoutDiv">
 			<div>Are you sure you want to log out?</div>
 			<div>You will need to log back in to continue using the MODS system.</div>
 		</div>
-		<div class="logoutmenu_buttons">
+		<div class="loginLogoutButtonDiv">
 			<form method="post">
-				<button id="logoutmenu_submit" type="submit">Confirm Logout</button>
+				<button id="loginLogoutButton lLB2_left" type="submit">Confirm Logout</button>
 			</form>
 			<form asp-page-handler="CancelLogout" method="post">
-				<button id="logoutmenu_cancel" type="submit">Go Back</button>
+				<button id="loginLogoutButton lLB2_right" type="submit">Go Back</button>
 			</form>
 		</div>
 	</div>
@@ -31,16 +31,16 @@
 	</div>
 =======
     <div id="logoutmenu_container">
-        <div class="logoutmenu_text">
+        <div class="loginLogoutDiv">
             <div>Are you sure you want to log out?</div>
             <div>You will need to log back in to continue using the MODS system.</div>
         </div>
-        <div class="logoutmenu_buttons">
+        <div class="loginLogoutButtonDiv">
             <form method="post">
-                <button id="logoutmenu_submit" type="submit">Confirm Logout</button>
+                <button id="loginLogoutButton lLB2_left" type="submit">Confirm Logout</button>
             </form>
             <form asp-page-handler="CancelLogout" method="post">
-                <button id="logoutmenu_cancel" type="submit">Go Back</button>
+                <button id="loginLogoutButton lLB2_right" type="submit">Go Back</button>
             </form>
         </div>
     </div>

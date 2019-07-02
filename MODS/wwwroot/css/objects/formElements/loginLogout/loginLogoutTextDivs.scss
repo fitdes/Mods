@@ -1,0 +1,20 @@
+﻿.largeText {
+	font-size: 20px;
+}
+.red {
+	color: red;
+}
+.grey {
+	color: grey;
+}
+.center {
+	text-align: center;
+}
+a {
+	color: blue;
+	transition: color 0.1s ease-out;
+}
+a:hover {
+	color: red;
+	transition: color 0.1s ease-out;
+}

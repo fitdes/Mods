@@ -813,5 +813,16 @@ namespace MODS.Utils.TestEngDb
         public decimal? AirboxAirinpressLh { get; set; }
         public decimal? AirboxAirinpressRh { get; set; }
         public decimal? TurbOilintempDup1 { get; set; }
+        public decimal? Kistlerclr1Cltinpress { get; set; }
+        public decimal? EbpValvePos { get; set; }
+        public decimal? CacAirintempLh { get; set; }
+        public decimal? CacAirintempRh { get; set; }
+        public decimal? CacAirintempLhDup1 { get; set; }
+        public decimal? CacAirinpressLh { get; set; }
+        public decimal? CacAirintempRhDup1 { get; set; }
+        public decimal? CacAirinpressRh { get; set; }
+        public decimal? HeadCltoutpress { get; set; }
+        public decimal? CabhxCltflow { get; set; }
+        public decimal? OilclrOilouttempDup1 { get; set; }
     }
 }

@@ -109,11 +109,11 @@ namespace MODS.Pages.Services.EngineComponents.NewInj
 				//clear session
 				ClearSession.Form("newInj");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Injector Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Injector Serial No:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, uInj.InjSn);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");				
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Injector Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Injector Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Part No/Serial No:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uInjType.InjType1);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, uInjType.InjPartNo + "/" + uInj.InjSn);			
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

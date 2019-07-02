@@ -17,12 +17,12 @@ namespace MODS.Pages.LoginLogout
 			bool log = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loggedIn));
 			if (!log == true) //if they aren't
 			{
-				reason = "User is Not Logged In!" + "<br>" + "(Connection Timeout - 120 Minutes)";
+				reason = "User is Not Logged In!";
 				reasoncode = 1;
 			}
 			else //if they are (but access level is incorrect)
 			{
-				reason = "User Does Not Have Required Clearance to Access this Area of the Site";
+				reason = "User Does Not Have Access to this Area of the Site!";
 				reasoncode = 2;
 			}
 			return (reason, reasoncode);

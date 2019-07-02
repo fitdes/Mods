@@ -56,13 +56,13 @@ hr {
     padding-left: $icon-padding;
 }
 /*chart*/
-.chart_container {
+.chartContainer {
     position: relative;
     margin: auto;
     height: 60vh;
     width: 100%;
 }
-#chart_placeholder {
+#chartPlaceholder {
     pointer-events: none;
 }
 
@@ -169,7 +169,7 @@ input:checked + .slider:before {
 
 
 /*buttons*/
-.button_small, .button_large {
+.buttonSmall, .buttonLarge {
     height: $button-height;
     font-size: $input-field-font;
     text-align: center;
@@ -182,17 +182,17 @@ input:checked + .slider:before {
     outline: none;
     cursor: pointer;
 }
-.button_small:hover, .button_large:hover {
+.buttonSmall:hover, .buttonLarge:hover {
     background-color: grey;
 }
-.button_small {
+.buttonSmall {
     width: $button-width-small;
 }
-.button_large {
+.buttonLarge {
     width: $button-width-large;
 }
 /*input fields*/
-.dropdown_small, .dropdown_large, .date_input, .input, .axis_input {
+.dropdownSmall, .dropdownLarge, .dateInput, .input, .axisInput {
     height: $input-field-height;
     font-size: $input-field-font;
     box-sizing: border-box;
@@ -203,23 +203,23 @@ input:checked + .slider:before {
     outline: none;    
     margin-bottom: $input-field-bottom;
 }
-.dropdown_small:focus, .dropdown_large:focus {
+.dropdownSmall:focus, .dropdownLarge:focus {
     background-color: white;
     border-width: $input-field-border-width;
     border-style: solid;
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
-.input, .date_input, .axis_input {
+.input, .dateInput, .axisInput {
     width: $input-field-width;
     height: $input-field-height;
     font-size: $input-field-font;
     /*box-sizing: border-box;*/
 }
-.date_input {
+.dateInput {
     width: (0.6*$input-field-width);
 }
-.axis_input {
+.axisInput {
     width: (0.4*$input-field-width);
     margin-left: $icon-padding;
 }
@@ -230,7 +230,7 @@ input:checked + .slider:before {
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
-#placeholder_text {
+#placeholderText {
     font-size: $input-field-font;
     position: absolute;
     display: flex;
@@ -256,7 +256,7 @@ input:checked + .slider:before {
     color: red;
     font-size: $input-field-font;
 }
-.global_text {
+.globalText {
     color: $font-grey !important;
 }
 

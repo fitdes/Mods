@@ -7,7 +7,7 @@
 
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/NewOil/NewOil_EnterMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
@@ -16,45 +16,60 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/enginecomponents/newComponent.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/newComponentForms/newComponentForms.min.css" />
+
 	<script src="~/js/forms/engineComponents/newOil.js" type="text/javascript"></script>
 </head>
 
 <body>
 	@if (formType == "new" || formType == "upd")
 	{
-		<div class="newcomponent_heading">Create New Oil Type</div>
+		<div class="formHeadingDiv">Create New Oil Type</div>
 	}
 	else if (formType == "edt")
 	{
-		<div class="newcomponent_heading">Correct Oil Type Errors</div>
+		<div class="formHeadingDiv">Correct Oil Type Errors</div>
 	}
-	<hr style="width: 30%; margin-left: 35%" />
-	<div class="newcomponent_container">
-		<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
+	<hr />
+	<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
 
-			<div class="newcomponent_text">Manufacturer<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilManufacturer" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilManufacturer)" type="text" />
-			<span asp-validation-for="uOilType.OilManufacturer"></span>
+		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="uOilType.OilManufacturer" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilManufacturer)" type="text" />
+		<span asp-validation-for="uOilType.OilManufacturer"></span>
 
-			<div class="newcomponent_text">Oil Range<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilRange" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilRange)" type="text" />
-			<span asp-validation-for="uOilType.OilRange"></span>
+		<div class="formTextDiv">Oil Range<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="uOilType.OilRange" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilRange)" type="text" />
+		<span asp-validation-for="uOilType.OilRange"></span>
 
-			<div class="newcomponent_text">Oil Grade<span style="color: red">*</span>:</div>
-			<input class="input" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
-			<span asp-validation-for="uOilType.OilGrade"></span>
+		<div class="formTextDiv">Oil Grade<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
+		<span asp-validation-for="uOilType.OilGrade"></span>
 
-			@*<div class="newcomponent_text">Oil DataSheet (.pdf):</div>
-				<input class="inputFile"type="file" accept=".pdf" asp-for="Datasheet" />
-				<span asp-validation-for="Datasheet"></span>*@
+		@if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
+		{
+			<hr />
+			<div class="formTextDiv">Existing DataSheet:</div>
+			<hr style="width: 60%; margin-left: 20%" />
+			<iframe class="formPdfInput" src="~/pdf/@HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName)#toolbar=0"></iframe>
+			<hr style="width: 60%; margin-left: 20%" />
+			<div class="formTextDiv">Overwrite DataSheet (.pdf):</div>
+		}
+		else
+		{
+			<div class="formTextDiv">DataSheet (.pdf):</div>
+		}
+		<input class="formFileInput" type="file" accept=".pdf" asp-for="Datasheet" />
+		<span asp-validation-for="Datasheet"></span>
 
-			<hr style="width: 30%; margin-left: 35%" />
-			<div class="newcomponent_text"><span style="color: red">*</span> Denotes Required Field</div><br />
+		<hr />
+		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
+		<hr />
+		<div class="formSubmitButtonDiv">
+			<button type="submit" asp-page-handler="Submit" class="formSubmitButton fB1" id="engineComponentSubmit">Submit</button>
+		</div>
 
-			<button type="submit" asp-page-handler="Submit" id="engineComponentSubmit">Submit</button>
-		</form>
-	</div>
+	</form>
 
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")

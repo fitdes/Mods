@@ -4,71 +4,70 @@
 		setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0); }, 100);
 		if (pistonMeasCheck == "True") {
 			$("input:radio[name='PistonMeasCheck'][value='yes']").prop("checked", true);
-			$("#newPiston_crevvol").prop("disabled", false);
-			$("#newPiston_crevvol").prop("hidden", false);
-			$("#newPiston_crevvoltitle").prop("hidden", false);
-			$("#newPiston_buttgap").prop("disabled", false);
-			$("#newPiston_buttgap").prop("hidden", false);
-			$("#newPiston_buttgaptitle").prop("hidden", false);
-			$("#newPiston_cylvol").prop("disabled", false);
-			$("#newPiston_cylvol").prop("hidden", false);
-			$("#newPiston_cylvoltitle").prop("hidden", false);
-			$("#newPiston_ringgap").prop("disabled", false);
-			$("#newPiston_ringgap").prop("hidden", false);
-			$("#newPiston_ringgaptitle").prop("hidden", false);
-			$("#newPiston_cylnum").prop("disabled", false);
-			$("#newPiston_cylnum").prop("hidden", false);
-			$("#newPiston_cylnumtitle").prop("hidden", false);
-			$("#newPiston_hrmeas").prop("hidden", false);
+			$("#newPistonCrevVolInput").prop("disabled", false);
+			$("#newPistonCrevVolInput").prop("hidden", false);
+			$("#newPistonCrevVolDiv").prop("hidden", false);
+			$("#newPistonButtGapInput").prop("disabled", false);
+			$("#newPistonButtGapInput").prop("hidden", false);
+			$("#newPistonButtGapDiv").prop("hidden", false);
+			$("#newPistonCylVolInput").prop("disabled", false);
+			$("#newPistonCylVolInput").prop("hidden", false);
+			$("#newPistonCylVolDiv").prop("hidden", false);
+			$("#newPistonRingGapInput").prop("disabled", false);
+			$("#newPistonRingGapInput").prop("hidden", false);
+			$("#newPistonRingGapDiv").prop("hidden", false);
+			$("#newPistonCylNumInput").prop("disabled", false);
+			$("#newPistonCylNumInput").prop("hidden", false);
+			$("#newPistonCylNumDiv").prop("hidden", false);
+			$("#newPistonHr").prop("hidden", false);
 		}
 	}
 	if (formType == "upd") {
 		$("#newPiston_manufacturer_dropDown").prop("disabled", true);
-		$("#newPiston_partNo_input").prop("readonly", true);
-		$("#newPiston_partNo_input").removeClass("input");
-		$("#newPiston_partNo_input").addClass("readonlyInput");
+		$("#newPiston_manufacturer_dropDown").addClass("fI_readOnly");
+		$("#newPiston_pn_input").prop("readonly", true);
+		$("#newPiston_pn_input").addClass("fI_readOnly");
 		$("#newPiston_description_input").prop("readonly", true);
-		$("#newPiston_description_input").removeClass("input");
-		$("#newPiston_description_input").addClass("readonlyInput");
+		$("#newPiston_description_input").addClass("fI_readOnly");
 	}
 }
 function pistonListeners(formType) {
 	//##### pistonmeas inputs #####
 	$("input:radio[name='PistonMeasCheck']").on("change", function () {
 		if ($("input:radio[name='PistonMeasCheck']:checked").val() == "yes") {
-			$("#newPiston_crevvol").prop("disabled", false);
-			$("#newPiston_crevvol").prop("hidden", false);
-			$("#newPiston_crevvoltitle").prop("hidden", false);
-			$("#newPiston_buttgap").prop("disabled", false);
-			$("#newPiston_buttgap").prop("hidden", false);
-			$("#newPiston_buttgaptitle").prop("hidden", false);
-			$("#newPiston_cylvol").prop("disabled", false);
-			$("#newPiston_cylvol").prop("hidden", false);
-			$("#newPiston_cylvoltitle").prop("hidden", false);
-			$("#newPiston_ringgap").prop("disabled", false);
-			$("#newPiston_ringgap").prop("hidden", false);
-			$("#newPiston_ringgaptitle").prop("hidden", false);
-			$("#newPiston_cylnum").prop("disabled", false);
-			$("#newPiston_cylnum").prop("hidden", false);
-			$("#newPiston_cylnumtitle").prop("hidden", false);
-			$("#newPiston_hrmeas").prop("hidden", false);
+			$("#newPistonCrevVolInput").prop("disabled", false);
+			$("#newPistonCrevVolInput").prop("hidden", false);
+			$("#newPistonCrevVolDiv").prop("hidden", false);
+			$("#newPistonButtGapInput").prop("disabled", false);
+			$("#newPistonButtGapInput").prop("hidden", false);
+			$("#newPistonButtGapDiv").prop("hidden", false);
+			$("#newPistonCylVolInput").prop("disabled", false);
+			$("#newPistonCylVolInput").prop("hidden", false);
+			$("#newPistonCylVolDiv").prop("hidden", false);
+			$("#newPistonRingGapInput").prop("disabled", false);
+			$("#newPistonRingGapInput").prop("hidden", false);
+			$("#newPistonRingGapDiv").prop("hidden", false);
+			$("#newPistonCylNumInput").prop("disabled", false);
+			$("#newPistonCylNumInput").prop("hidden", false);
+			$("#newPistonCylNumDiv").prop("hidden", false);
+			$("#newPistonHr").prop("hidden", false);
 		} else {
-			$("#newPiston_crevvol").prop("disabled", true);
-			$("#newPiston_crevvol").prop("hidden", true);
-			$("#newPiston_crevvoltitle").prop("hidden", true);
-			$("#newPiston_buttgap").prop("disabled", true);
-			$("#newPiston_buttgap").prop("hidden", true);
-			$("#newPiston_buttgaptitle").prop("hidden", true);
-			$("#newPiston_cylvol").prop("disabled", true);
-			$("#newPiston_cylvol").prop("hidden", true);
-			$("#newPiston_cylvoltitle").prop("hidden", true);
-			$("#newPiston_ringgap").prop("disabled", true);
-			$("#newPiston_ringgap").prop("hidden", true);
-			$("#newPiston_ringgaptitle").prop("hidden", true);
-			$("#newPiston_cylnum").prop("disabled", true);
-			$("#newPiston_cylnum").prop("hidden", true);
-			$("#newPiston_cylnumtitle").prop("hidden", true);
-			$("#newPiston_hrmeas").prop("hidden", true);
+			$("#newPistonCrevVolInput").prop("disabled", true);
+			$("#newPistonCrevVolInput").prop("hidden", true);
+			$("#newPistonCrevVolDiv").prop("hidden", true);
+			$("#newPistonButtGapInput").prop("disabled", true);
+			$("#newPistonButtGapInput").prop("hidden", true);
+			$("#newPistonButtGapDiv").prop("hidden", true);
+			$("#newPistonCylVolInput").prop("disabled", true);
+			$("#newPistonCylVolInput").prop("hidden", true);
+			$("#newPistonCylVolDiv").prop("hidden", true);
+			$("#newPistonRingGapInput").prop("disabled", true);
+			$("#newPistonRingGapInput").prop("hidden", true);
+			$("#newPistonRingGapDiv").prop("hidden", true);
+			$("#newPistonCylNumInput").prop("disabled", true);
+			$("#newPistonCylNumInput").prop("hidden", true);
+			$("#newPistonCylNumDiv").prop("hidden", true);
+			$("#newPistonHr").prop("hidden", true);
 		}
 	});
 

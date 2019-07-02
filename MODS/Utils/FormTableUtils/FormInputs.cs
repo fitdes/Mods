@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MODS.FormsTablesLib;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
@@ -37,6 +38,38 @@ namespace MODS.Utils.FormTableUtils
 			{
 				switch (target)
 				{
+					//engine test record
+					case "engineTestRecord_engType":
+						var engineTestRecord_engTypeQuery = context.Eng.Where(x => x.EngNumb == condition1)
+							.Include(x => x.EngType).OrderByDescending(x => x.EngId).FirstOrDefault();
+						value = engineTestRecord_engTypeQuery?.EngType.EngType1;
+						break;
+					case "engineTestRecord_cylNum":
+						var engineTestRecord_cylNumQuery = context.Eng.Where(x => x.EngNumb == condition1)
+							.OrderByDescending(x => x.EngId).FirstOrDefault();
+						value = engineTestRecord_cylNumQuery?.CylNo.ToString();
+						break;
+					case "engineTestRecord_emsCal":
+						var engineTestRecord_emsCalQuery = context.TestRecord.Where(x => x.Eng.EngNumb == condition1)
+							.OrderByDescending(x => x.TestRecordUpdated).FirstOrDefault();
+						value = engineTestRecord_emsCalQuery?.EmsCalibration;
+						break;
+					case "engineTestRecord_location":
+						var engineTestRecord_locationQuery = context.Eng.Where(x => x.EngNumb == condition1)
+							.Include(x => x.LocationType).OrderByDescending(x => x.EngId).FirstOrDefault();
+						value = engineTestRecord_locationQuery?.LocationType.LocationType1;
+						break;
+					case "engineTestRecord_tank":
+						var engineTestRecord_tankQuery = context.Tank.Where(x => x.LocationType.LocationType1 == condition1)
+							.Include(x => x.TankType).SingleOrDefault();
+						value = engineTestRecord_tankQuery?.TankType.TankType1;
+						break;
+					case "engineTestRecord_oilManufacturer":
+						break;
+					case "engineTestRecord_oilRange":
+						break;
+					case "engineTestRecord_oilGrade":
+						break;
 					//head
 					case "engineConfig_head_description":
 					case "newHead_description": //double up cases on repeated dropdowns
@@ -75,6 +108,19 @@ namespace MODS.Utils.FormTableUtils
 			{
 				switch (target)
 				{
+					//engine test record
+					case "engineTestRecord_project":
+						goto case "engineConfig_project";
+					case "engineTestRecord_engNum":
+						//split project code
+						string[] projectCode = condition1.Split(new[] { ' ' }, 2);
+						query = context.Eng.Where(x => x.Project.ProjectCode == projectCode[0].Trim() && x.Project.EngineType == projectCode[1].Trim())
+							.Select(x => x.EngNumb).Distinct().ToList();
+						break;
+					case "engineTestRecord_engineer":
+						goto case "engineer_generic";
+					case "engineTestRecord_technician":
+						goto case "technician_generic";
 					//engine config (general)
 					case "engineConfig_location":
 						selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engLocation);
@@ -246,6 +292,13 @@ namespace MODS.Utils.FormTableUtils
 					case "inj_partNo_generic":
 						query = context.InjType.Where(x => x.InjType1 == condition1 && x.Manufacturer.Manufacturer1 == condition2)
 							.Select(x => x.InjPartNo).Distinct().ToList();
+						break;
+					//generic employees
+					case "technician_generic":
+						query = context.Employees.Where(x => x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
+						break;
+					case "engineer_generic":
+						query = context.Employees.Where(x => x.AccessLevelId == 2).Select(x => x.FirstName + " " + x.LastName).ToList();
 						break;
 					//default
 					default:

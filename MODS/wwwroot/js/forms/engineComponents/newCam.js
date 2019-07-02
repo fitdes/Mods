@@ -1,17 +1,22 @@
 ﻿function camLoad(formType, typeValue) {
+	if (formType == "upd" || formType == "edt") {
+		$("#newCam_type_dropDown").val(typeValue);
+	}
 	if (formType == "edt") {
 		conditionalDropDown('newCam', 'pn', 'type', null, null, 0);
 		setTimeout(function () { conditionalAutoFill('newCam', 'description', 'pn', 0); }, 100);
-		$("#newCam_type_dropDown").prop("disabled", true);
-		$("#newCam_partNo_input").prop("readonly", true);
-		$("#newCam_partNo_input").removeClass("input");
-		$("#newCam_partNo_input").addClass("readonlyInput");
-		$("#newCam_description_input").prop("readonly", true);
-		$("#newCam_description_input").removeClass("input");
-		$("#newCam_description_input").addClass("readonlyInput");
 	}
-	else if (formType == "upd" || formType == "edt") {
-		$("#newCam_type_dropDown").val(typeValue);
+	if (formType == "upd") {
+		$("#newCam_type_dropDown").prop("disabled", true);
+		$("#newCam_type_dropDown").addClass("fI_readOnly");
+		$("#newCam_pn_input").prop("readonly", true);
+		$("#newCam_pn_input").addClass("fI_readOnly");
+		$("#newCam_description_input").prop("readonly", true);
+		$("#newCam_description_input").addClass("fI_readOnly");
+		$("#newCam_duration_input").prop("readonly", true);
+		$("#newCam_duration_input").addClass("fI_readOnly");
+		$("#newCam_maxLift_input").prop("readonly", true);
+		$("#newCam_maxLift_input").addClass("fI_readOnly");
 	}
 }
 function camListeners(formType) {

@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using PdfSharp.Pdf;
 using PdfSharp.Pdf.IO;
 using PdfSharp.Pdf.Content;
 using PdfSharp.Pdf.Content.Objects;
 using System.IO;
-using MODS.FormsTablesLib;
 
 namespace MODS.Utils.FuelDataUtils
 {
@@ -32,7 +30,7 @@ namespace MODS.Utils.FuelDataUtils
                 //convert to text
                 var text = content.ExtractAllText();
                 //concantenate pages
-                fullText += String.Join("", text);
+                fullText += string.Join("", text);
             }
 
             //determine pdf type using data

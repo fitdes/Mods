@@ -14,6 +14,7 @@ namespace MODS.Utils.TestEngDb
         public decimal? CamDuration { get; set; }
         public decimal? CamMaxLift { get; set; }
         public byte[] CamProfile { get; set; }
+        public string CamProfileName { get; set; }
         public string CamType1 { get; set; }
         public string CamPartNo { get; set; }
         public string CamTypeDesc { get; set; }

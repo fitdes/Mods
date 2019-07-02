@@ -15,6 +15,7 @@ namespace MODS.Utils.TestEngDb
         public string OilRange { get; set; }
         public string OilGrade { get; set; }
         public byte[] DataSheet { get; set; }
+        public string DataSheetName { get; set; }
 
         public virtual ICollection<Oil> Oil { get; set; }
     }

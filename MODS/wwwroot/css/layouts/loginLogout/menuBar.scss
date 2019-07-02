@@ -1,0 +1,30 @@
+﻿@import '../../_scssGlobals.scss';
+
+$loginLogoutMenuBarWidth: 450px;
+$loginLogoutMenuBarHeight: 50px;
+
+.loginLogoutMenuBarDiv {
+	position: relative;
+	min-width: $loginLogoutMenuBarWidth;
+	max-width: $loginLogoutMenuBarWidth;
+	height: $loginLogoutMenuBarHeight;
+	margin: auto;
+	margin-bottom: $commonMarginBottom;
+	background-color: $mahleBlue;
+	border-radius: $commonBorderRadius;
+	text-align: center;
+	font-size: 20px;
+	line-height: $loginLogoutMenuBarHeight;
+	color: white;
+}
+.loginLogoutMenuBarDiv:before {
+	box-shadow: $boxShadow;
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: -1;
+	border-radius: $commonBorderRadius;
+}

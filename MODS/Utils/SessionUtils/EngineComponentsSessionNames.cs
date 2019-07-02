@@ -16,6 +16,9 @@
 		public static readonly string camPartNo = camBaseString + "partNo";
 		public static readonly string camDescription = camBaseString + "description";
 		public static readonly string camSerialNo = camBaseString + "serialNo";
+		public static readonly string camDuration = camBaseString + "duration";
+		public static readonly string camMaxLift = camBaseString + "maxLift";
+		public static readonly string camProfileName = camBaseString + "profileName";
 		#endregion
 		#region head
 		private static readonly string headBaseString = "newHead_";
@@ -52,6 +55,7 @@
 		public static readonly string oilManufacturer = oilBaseString + "manufacturer";
 		public static readonly string oilRange = oilBaseString + "range";
 		public static readonly string oilGrade = oilBaseString + "grade";
+		public static readonly string oilDataSheetName = oilBaseString + "datSheetName";
 		#endregion
 		#region coolant
 		private static readonly string coolantBaseString = "newCoolant_";

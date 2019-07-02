@@ -114,11 +114,11 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
 				//clear session
 				ClearSession.Form("newBoost");
                 //redirect to form submission page
-                HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Boost Unit Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Boost Unit Type/Customer Part No:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value, uBoostingType.BoostingType1 + "/" + uTurbType.CustomerPn);
-                HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Boost Unit Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Boost Unit Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Customer Part No:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uBoostingType.BoostingType1);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, uTurbType.CustomerPn);
                 return new RedirectResult("/Services/FormSubmit");
             }
             else

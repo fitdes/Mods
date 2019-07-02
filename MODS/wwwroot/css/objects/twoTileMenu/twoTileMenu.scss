@@ -1,0 +1,19 @@
+﻿@import '../../_scssGlobals.scss';
+
+$twoTileMenuWidth: 50%;
+$twoTileMenuHeight: 250px;
+
+.bodyContent {
+	width: $twoTileMenuWidth;
+	min-width: 600px;
+	padding: 0;
+}
+.twoTileMenuDiv {
+	position: relative;
+	width: 100%;
+	height: $twoTileMenuHeight;
+	margin: auto;
+	background-color: $backgroundGrey;
+	border-radius: $commonBorderRadius;
+	font-size: 40px;
+}

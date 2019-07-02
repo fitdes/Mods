@@ -1,0 +1,26 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.filterSortSelect {
+  width: 80%;
+  height: 25px;
+  font-size: 20px;
+  box-sizing: border-box;
+  background-color: rgba(30, 42, 99, 0.1);
+  border-width: 2px;
+  border-style: solid;
+  border-color: transparent;
+  transition: background-color 0.1s ease-in;
+  outline: none;
+  padding-bottom: 0px;
+  margin-bottom: 0px; }
+
+.filterSortSelect:focus {
+  background-color: white;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #1e2a63;
+  transition: background-color 0.1s ease-in; }

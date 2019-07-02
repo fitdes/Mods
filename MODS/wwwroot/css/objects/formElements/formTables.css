@@ -1,0 +1,87 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+/* table */
+table {
+  border: 2px solid #1e2a63;
+  border-collapse: collapse;
+  margin: auto;
+  table-layout: fixed; }
+
+th, td {
+  text-align: left;
+  border: 1px solid grey;
+  padding-left: 5px; }
+
+/* internal borders only */
+tr:first-child th {
+  border-top: none;
+  border-bottom: none; }
+
+tr:last-child td {
+  border-bottom: none; }
+
+tr td:first-child, tr th:first-child {
+  border-left: none;
+  min-width: 75px;
+  max-width: 75px; }
+
+tr td:last-child, tr th:last-child {
+  border-right: none; }
+
+th {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  font-size: 20px;
+  background-color: #1e2a63;
+  color: white;
+  font-weight: normal;
+  line-height: 20px;
+  flex: 1 auto;
+  min-width: 160px;
+  max-width: 160px; }
+
+td {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  flex: 1 auto;
+  min-width: 160px;
+  max-width: 160px;
+  word-wrap: break-word; }
+
+tr {
+  background-color: white;
+  transition: background-color linear 0.1s; }
+
+/* ensure header rows don't scroll with rest of table */
+thead tr {
+  flex: 1 auto;
+  display: block; }
+
+tbody {
+  max-width: 100%;
+  overflow-y: scroll;
+  max-height: 350px; }
+
+thead, tbody {
+  border-collapse: collapse;
+  border: none;
+  display: block; }
+
+/* table highlighting */
+tr:hover {
+  background-color: lightgrey;
+  transition: background-color linear 0.1s; }
+
+/* links */
+.formTableLink, .formTableLink:visited {
+  text-decoration: none;
+  color: blue;
+  transition: color 0.1s ease-in; }
+
+.formTableLink:hover {
+  color: red;
+  transition: color 0.1s ease-in; }

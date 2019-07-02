@@ -1,0 +1,31 @@
+﻿@import '../../scssGlobals.scss';
+
+$menuBarHeight: 50px;
+$menuBarComponentWidth: 150px;
+
+.mainMenuBarDiv {
+	position: relative;
+	width: $contentWidth;
+	min-width: $contentMinWidth;
+	max-width: $contentMaxWidth;
+	height: $menuBarHeight;
+	margin: auto;
+	margin-bottom: $commonMarginBottom;
+	background-color: $mahleBlue;
+	border-radius: $commonBorderRadius;
+	text-align: center;
+	font-size: 20px;
+	line-height: $menuBarHeight;
+	color: white;
+}
+.mainMenuBarDiv:before {
+	box-shadow: $boxShadow;
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: -1;
+	border-radius: $commonBorderRadius;
+}

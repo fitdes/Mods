@@ -1,0 +1,21 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.filterSortButton {
+  position: relative;
+  width: 10%;
+  height: 50px;
+  font-size: 20px;
+  text-align: center;
+  color: white;
+  background-color: #1e2a63;
+  transition: background-color 0.1s ease-in;
+  border: none;
+  border-radius: 4px; }
+
+.filterSortButton:hover {
+  background-color: grey;
+  transition: background-color 0.1s ease-in; }

@@ -38,7 +38,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 			string display = null;
 			string type = "newCoolantEdit";
 			List<string> headers = TableLists.newCoolantEditHeaders;
-			List<List<string>> htmlElements = TableLists.newCoolantEditHtmlElements;
+			List<(int, bool, List<int>, string)> htmlElements = TableLists.newCoolantEditHtmlElements;
 			(html, display) = BuildTableLINQ.BuildCoolantTypeTable("newCoolant_enterMenu", type, method, col, value, headers, htmlElements);
 			return (html, display);
 		}

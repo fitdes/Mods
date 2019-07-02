@@ -10,22 +10,24 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/pages/sitemap_page.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/information/siteMap.min.css" />
 </head>
 
 <body>
-	<div class="sitemap_header">Sitemap:</div>
-	<div class="sitemap_container">
-		<ul class="sitemap_list1">
+	<div class="formHeadingDiv">Sitemap:</div>
+	<hr />
+	<div class="formTextDiv">
+		<ul class="siteMapLevel1Div">
 			<li>
 				<a href="/Index">Login</a><br />
-				<ul class="sitemap_list2">
+				<ul class="siteMapLevel2Div">
 					<li>
 						<a href="@ViewData["HomePage"]">Home Page</a><br />
-						<ul class="sitemap_list3">
+						<ul class="siteMapLevel3Div">
 							<li>
 								Services<br />
-								<ul class="sitemap_list4">
+								<ul class="siteMapLevel4Div">
 									<li><a href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine Configuration</a></li>
 									<!-- add other services as they come online, make sure to list access -->
 								</ul>

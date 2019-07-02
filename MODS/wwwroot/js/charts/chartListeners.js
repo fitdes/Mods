@@ -1,7 +1,7 @@
 ﻿function chartListeners() {
 
     // plot data
-    $(".plot_data").on("click", function () {
+    $(".plotData").on("click", function () {
         __plotData(this);
     });
     // download series
@@ -27,9 +27,8 @@
     //});
 
     // add chart
-    $(".addChart").on('click', function () {
-        
-        var chartIDs = Object.keys(document.getElementsByClassName("chart_container"));
+    $(".addChart").on("click", function () {
+        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
         ajaxAddChart(chartIDs.length +1);
     });
 
@@ -48,12 +47,12 @@
 
     // resize charts and chart containers
     window.onresize = function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chart_container"));
+        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
         for (var i = 0; i < chartIDs.length; i++) {
             _chart = echarts.init(document.getElementById(chartIDs[i]));
             _chart.resize();
             var n = ((2 * chartIDs.length) - 1);
-            var accordion_panels = document.getElementsByClassName("accordion_panel");
+            var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
             if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
                 accordionMenu(n);
             }
@@ -83,7 +82,7 @@ function findID(elementID) {
 }
 
 function _plotData(series, section) {
-    var dropDown = "cell_dropDown_" + section + "_" + (parseInt(series) + 1);
+    var dropDown = "cellDropDown_" + section + "_" + (parseInt(series) + 1);
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
     plotData(series, section, cellNo);
 }
@@ -116,12 +115,12 @@ function __plotData(button) {
         default:
             break;
     }
-    var dropDown = "cell_dropDown_" + section + "_" + series;
+    var dropDown = "cellDropDown_" + section + "_" + series;
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
     plotData(chartId, cellNo + 1, chartType);
     // Only call accordion opener if not already open
     var n = ((2 * parseInt(chartId[0])) - 1);
-    var accordion_panels = document.getElementsByClassName("accordion_panel");
+    var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
     if (!accordion_panels[n].style.maxHeight) {	//if max height = 0
         accordionMenu(n);
     }

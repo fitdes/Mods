@@ -1,0 +1,23 @@
+﻿@import 'menuBar.scss';
+
+$loginLogoutMenuBarSpanPadding: 2.8%;
+
+#loginLogoutPageTitleSpan {
+	padding-right: $loginLogoutMenuBarSpanPadding;
+	text-align: right;
+	color: lightgrey;
+	top: 0;
+	right: 0;
+	float: right;
+	width: $loginLogoutMenuBarWidth;
+	height: $loginLogoutMenuBarHeight;
+}
+#systemNameSpan {
+	position: absolute;
+	top: 0;
+	right: 0;
+	padding-right: $loginLogoutMenuBarSpanPadding;
+	text-align: right;
+	width: $loginLogoutMenuBarWidth;
+	height: $loginLogoutMenuBarHeight;
+}
