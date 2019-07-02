@@ -9,7 +9,7 @@ using System;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
 
-namespace MODS.Pages.Services.EngineComponents.NewInj
+namespace MODS.Pages.Services.EngineComponents.NewInjector
 {
 	public class NewInjectorModel : PageModel
     {

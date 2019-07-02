@@ -54,7 +54,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 			using (TestEngContext context = new TestEngContext())
 			{
 				//get eng id and oil id for engine
-				int engId = context.Eng.Where(x => x.EngNumb == engNumb).Single().EngId;
+				int engId = context.Eng.Where(x => x.EngNumb == engNumb).OrderByDescending(x => x.EngUpdated).FirstOrDefault().EngId;
 				int oilId = context.Oil.Where(x => x.EngId == engId).OrderByDescending(x => x.OilUpdated).Single().OilId;
 				//save data to relevant tables (if relevant)
 				//test record

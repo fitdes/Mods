@@ -1,4 +1,11 @@
-﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input = false, removeClass = true) {
+﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
+	//default values (default parameter values not supported in IE because it's ECMA Script 2015)
+	if (input === undefined) {
+		input = false;
+	}
+	if (removeClass === undefined) {
+		removeClass = true;
+	}
     //elements and values
     var targetElementName;
     var condition1ElementName;
@@ -52,7 +59,11 @@
     });
 }
 
-function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass = true) {
+function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass) {
+	//default values
+	if (removeClass === undefined) {
+		removeClass = true;
+	}
     //get target and condition element names and values
     var targetElementName;
     var condition1ElementName;
@@ -280,81 +291,7 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
             alert(err.Message);
         }
     });
-    //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-    var component;
-    switch (type) {
-        case "engineConfig_head":
-            component = "Head";
-            break;
-        case "engineConfig_cam":
-            component = "Cam";
-            break;
-        case "engineConfig_piston":
-            component = "Piston";
-            break;
-        case "engineConfig_injector":
-            component = "Inj";
-            break;
-        case "engineConfig_boost":
-            component = "Boost";
-            break;
-    }
-    window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
-    var pathname = window.location.pathname;
-    var handler = "?handler=AJAXRedirect";
-    var actionpath = pathname + handler;
-    $.ajax({
-        dataType: 'json',
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        data: {
-            type: type
-        },
-        error: function () {
-            alert("AJAX Request Failed");
-        }
-    });
 }
-
-//call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-var component;
-if (typeof type !== 'undefined') {
-    switch (type) {
-        case "engineConfig_head":
-            component = "Head";
-            break;
-        case "engineConfig_cam":
-            component = "Cam";
-            break;
-        case "engineConfig_piston":
-            component = "Piston";
-            break;
-        case "engineConfig_injector":
-            component = "Injector";
-            break;
-        case "engineConfig_boost":
-            component = "Boost";
-            break;
-    }
-    window.open("/Services/EngineComponents/New" + component, "_blank");
-    var pathname = window.location.pathname;
-    var handler = "?handler=AJAXRedirect";
-    var actionpath = pathname + handler;
-    $.ajax({
-        dataType: 'json',
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        data: {
-            type: type
-        },
-        error: function () {
-            alert("AJAX Request Failed");
-        }
-    });
-}
-
 
 function tableFilterSort(method, table) {
     //programatic
