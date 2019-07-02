@@ -328,11 +328,14 @@ function ajaxAddChart(section) {
         dataType: 'HTML',
         success: function (retData) {
             appendChart(retData, section);
+          //  $(actionpath).off();
         },
         error: function () {
             alert("AJAX request failed. Contact support");
         }
     })
+   //$(document).off();
+
 };
 
 //Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/

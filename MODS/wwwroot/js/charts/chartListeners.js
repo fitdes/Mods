@@ -27,11 +27,13 @@
     //});
 
     // add chart
-    $("#addChart").on("click", function () {
+    $("#addChart").off("click").on("click", function () {
         var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
         var section = chartIDs.length + 1;
-        ajaxAddChart(chartIDs.length + 1);
+        ajaxAddChart(section);
+   //     unBindAjax();
     });
+
 
     // change dates
     $(".date").on("click", function () {
@@ -62,6 +64,10 @@
     };
 };
 
+function unBindAjax() {
+    $("body").off();
+}
+
 function changePlot(icon) {
     // Get button
     var iconId = findID(icon.id);
@@ -77,7 +83,7 @@ function changePlot(icon) {
 };
 
 function findID(elementID) {
-    var patt = /[0-9]/g;
+    var patt = /[0-9]+/g;
     var results = elementID.match(patt);
     return results;
 }

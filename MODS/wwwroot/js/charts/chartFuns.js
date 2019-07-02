@@ -5,12 +5,12 @@
     //accordionMenu(0);
     ajaxAddChart(1);
     newSectionConfig(1);
-    
+
 };
 
 function newSectionConfig(section) {
     loadDateSelectors(section);
-   // var lastSection = section - 1;
+    // var lastSection = section - 1;
     var accordionMenuNum = (section - 1) * 2;
     accordionMenu(accordionMenuNum);
     chartListeners();
@@ -182,160 +182,6 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
     myChart.setOption(option);
 };
 
-// called from AJAX
-function _plotChart(dataFeed, colName, plotType, seriesNo, yMin, yMax) {
-    // based on prepared DOM, initialize echarts instance
-    var myChart = echarts.init(document.getElementById('chart_1'));
-    // zero-based array
-    seriesNo = parseInt(seriesNo) - 1;
-    if (seriesNo === 0) {
-        document.getElementById('1_2').style.visibility = "visible";
-    }
-    else {
-        document.getElementById('1_3').style.visibility = "visible";
-    };
-    // Initialise arrays
-    if (typeof window.datetimeArray === 'undefined' || window.datetimeArray === null) {
-        //document.getElementById('chart').style.display = "inline";
-        //document.getElementById('chart_placeholder').style.display = "none";
-        // document.getElementById('placeholder_text').style.display = "none";
-
-        window.datetimeArray = [[]];
-        window.dataArray = [[]];
-        window.labelArray = [[]];
-        window.seriesData = [[]];
-        window.seriesList = [[]];
-        window.yAxisList = [[]];
-        window.seriesName = [];
-        window.plotStyle = [];
-        window.borderWidth = [];
-        window.isFilled = [];
-        window.pointRadius = [];
-    }
-    else {
-        window.datetimeArray[seriesNo] = [];
-        window.dataArray[seriesNo] = [];
-        window.labelArray[seriesNo] = [];
-        window.seriesData[seriesNo] = [];
-        window.seriesList[seriesNo] = [];
-        window.yAxisList[seriesNo] = [];
-    };
-    // Process data
-    var myArray = jQuery.parseJSON(dataFeed);
-    for (var i = 0; i < myArray.length; i++) {
-        datetimeArray[seriesNo].push(moment(myArray[i].DateTime).format('DD/MM/YYYY HH:mm'));
-        dataArray[seriesNo].push(myArray[i].Value);
-        labelArray[seriesNo].push(myArray[i].Label);
-        // generate x-y data
-        seriesData[seriesNo].push([myArray[i].DateTime, myArray[i].Value])
-    }; // push and pop http://book.mixu.net/node/ch5.html
-    // Series name
-    window.seriesName[seriesNo] = colName;
-    // Series type
-    if (plotType == "line") {
-        plotStyle[seriesNo] = 'line'
-    }
-    else {
-        plotStyle[seriesNo] = 'bar'
-    };
-    // Add series
-    window.seriesList[seriesNo] = {
-        name: seriesName[seriesNo],
-        type: plotStyle[seriesNo],
-        animation: false,
-        symbol: 'none',
-        yAxisIndex: seriesNo,
-        data: seriesData[seriesNo]
-    };
-    // Axis config
-    if (seriesNo === 1) {
-        axisPosition = 'right';
-    }
-    else {
-        axisPosition = 'left';
-    };
-    if (seriesNo === 2) {
-        axisOffset = 60;
-    }
-    else {
-        axisOffset = 0;
-    };
-    if (yMin.length > 0) {
-        var ymin = yMin;
-    }
-    else {
-        var ymin = null;
-    };
-    if (yMax.length > 0) {
-        var ymax = yMax;
-    }
-    else {
-        var ymax = null;
-    };
-
-    // Add yAxis
-    window.yAxisList[seriesNo] = {
-        type: 'value',
-        name: seriesName[seriesNo],
-        position: axisPosition,
-        offset: axisOffset,
-        nameRotate: 10,
-        min: ymin,
-        max: ymax,
-        splitLine: {
-            lineStyle: { opacity: '0' }
-        }
-    };
-    // specify chart configuration item and data
-    var option = {
-        title: {
-            text: 'Live Data Chart',
-            x: 'center',
-            align: 'right'
-        },
-        tooltip: {
-            trigger: 'axis',
-            axisPointer: {
-                type: 'cross',
-                animation: false,
-                label: {
-                    backgroundColor: '#505765'
-                }
-            }
-        },
-        legend: {
-            x: 'right'
-        },
-        grid: {
-            bottom: 60
-        },
-        dataZoom: {
-            show: true,
-            realtime: true,
-            showDetail: false,
-            start: 0,
-            handleIcon: 'M10.7,11.9H9.3c-4.9,0.3-8.8,4.4-8.8,9.4c0,5,3.9,9.1,8.8,9.4h1.3c4.9-0.3,8.8-4.4,8.8-9.4C19.5,16.3,15.6,12.2,10.7,11.9z M13.3,24.4H6.7V23h6.6V24.4z M13.3,19.6H6.7v-1.4h6.6V19.6z',
-            end: 100
-        },
-        xAxis: {
-            type: 'time',
-            boundaryGap: false,
-            axisLine: {
-                axisLine: { onZero: false }
-            },
-            axisLabel: {
-                formatter: (function (value) {
-                    return moment(value).format('DD/MM/YY HH:mm');
-                })
-            }
-        },
-        yAxis: window.yAxisList,
-        series: window.seriesList
-    };
-    // use configuration item and data specified to show chart
-    myChart.setOption(option);
-};
-
 function downloadDataset(dataFeed) {
     // Process data
     var myArray = jQuery.parseJSON(dataFeed);
@@ -444,6 +290,7 @@ function appendChart(html, section) {
     div.id = 'nav_' + section;
     div.innerHTML = html;
     document.getElementById('container').appendChild(div);
-    
     newSectionConfig(section);
+    
 };
+
