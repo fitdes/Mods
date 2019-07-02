@@ -1,4 +1,11 @@
-﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {// = false, removeClass = true) {
+﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
+    //default values (default parameter values not supported in IE because it's ECMA Script 2015)
+    if (input === undefined) {
+        input = false;
+    }
+    if (removeClass === undefined) {
+        removeClass = true;
+    }
     //elements and values
     var targetElementName;
     var condition1ElementName;
@@ -50,9 +57,13 @@
             alert("AJAX Request Failed");
         }
     });
-};
+}
 
-function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass) {// = true) {
+function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass) {
+    //default values
+    if (removeClass === undefined) {
+        removeClass = true;
+    }
     //get target and condition element names and values
     var targetElementName;
     var condition1ElementName;
