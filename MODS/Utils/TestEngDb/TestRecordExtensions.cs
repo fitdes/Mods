@@ -8,7 +8,7 @@ namespace MODS.Utils.TestEngDb
 	{
 		public class MetaData
 		{
-			[RegularExpression(@"^\d+(?:\.\d{1})$|0$", ErrorMessage = "1 Decimal Place Required")]
+			[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
 			public decimal CellHours { get; set; }
 		}
 	}

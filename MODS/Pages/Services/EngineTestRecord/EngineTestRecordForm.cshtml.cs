@@ -33,6 +33,8 @@ namespace MODS.Pages.Services.EngineTestRecord
 		[BindProperty]
 		[Required]
 		public string testRecordEngineer { get; set; }
+		[BindProperty]
+		public TankType testRecordTankType { get; set; }
 		//oil sample
 		[BindProperty]
 		public List<OilMeas> oilMeas { get; set; } = new List<OilMeas>();
@@ -63,6 +65,8 @@ namespace MODS.Pages.Services.EngineTestRecord
 				context.TestRecord.Add(testRecord);
 				context.SaveChanges();
 				int testRecordId = testRecord.TestRecordId;	//need to save changes first, then get id, otherwise it messes up
+				//fuel tank
+
 				//health checks
 				if (healthCheck.EngHealthTestNo != null)
 				{
@@ -129,6 +133,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 		{
 			if (ModelState.IsValid)
 			{
+				//clear form new session var
 				//save data
 				SaveData();
 				//session variables for form submission page

@@ -121,6 +121,8 @@ namespace MODS.Utils.FormTableUtils
 						goto case "engineer_generic";
 					case "engineTestRecord_technician":
 						goto case "technician_generic";
+					case "engineTestRecord_tank":
+						goto case "tank_generic";
 					//engine config (general)
 					case "engineConfig_location":
 						selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engLocation);
@@ -298,7 +300,11 @@ namespace MODS.Utils.FormTableUtils
 						query = context.Employees.Where(x => x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
 						break;
 					case "engineer_generic":
-						query = context.Employees.Where(x => x.AccessLevelId == 2).Select(x => x.FirstName + " " + x.LastName).ToList();
+						query = context.Employees.Where(x => x.AccessLevelId == 2 || x.AccessLevelId == 5).Select(x => x.FirstName + " " + x.LastName).ToList();
+						break;
+					//fuel tank
+					case "tank_generic":
+						query = context.TankType.Select(x => x.TankType1).ToList();
 						break;
 					//default
 					default:
