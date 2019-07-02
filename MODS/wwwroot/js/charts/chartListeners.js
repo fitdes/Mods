@@ -12,7 +12,12 @@
     $("#addChart").off("click").on("click", function () {
         var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
         var section = chartIDs.length + 1;
-        ajaxAddChart(section);
+        if (section > 99) {
+            alert("No more than 99 charts allowed")
+        }
+        else {
+            ajaxAddChart(section);
+        };        
     });
     // remove chart
     $("#removeChart").off("click").on("click", function () {

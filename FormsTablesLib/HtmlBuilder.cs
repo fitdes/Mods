@@ -305,9 +305,6 @@ namespace MODS.FormsTablesLib
             html += $"<button class='buttonLarge download' id='chartDownload_{section}_1' type='button'>Export Zoomed Data</button>";
             html += $"<button class='buttonLarge download' id='chartDownload_{section}_2' type='button'>Export Series 1 Dataset</button>";
             html += $"</div>";
-            html += $"<div class='addSection'>";
-            html += $"<button class='buttonLarge' id='chartReset_{section}' type='button'>Reset chart</button>";
-            html += $"</div>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
