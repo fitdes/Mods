@@ -9,50 +9,97 @@
 	<link rel="stylesheet" href="~/css/formElements.min.css" />
 	<link rel="stylesheet" href="~/css/pages/dataViewer/dataViewer.min.css" />
 
+	<script src="~/js/forms/dataViewer/dataViewerTable.js" type="text/javascript"></script>
+	<script src="~/js/forms/dataViewer/dataViewerListeners.js" type="text/javascript"></script>
+	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
+
+	<link rel="stylesheet" href="~/css/accordion.min.css" />
+	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
+
 </head>
 
 <body>
 
 	<!--sort-->
-	@if(Model.sort)
+	@if (Model.sort)
 	{
-		
+
 	}
 
 	<!--filter-->
+	<form method="post">
+		<div class="accordionDiv">
+			<button class="accordionButton" type="button">Filter Data</button>
+			<div class="accordionPanelDiv">
+				<div class="filterSortDiv">
+					<div class="filterSortTextDiv">Filter By:</div>
+					<label><input class="filterSortRadio" id="eng_default" name="Filter_Inputs.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+					<label><input class="filterSortRadio" id="eng_engNumb" name="Filter_Inputs.Type" type="radio" value="EngNumb" />Engine Number</label><br />
+					<label><input class="filterSortRadio" id="eng_engDesc" name="Filter_Inputs.Type" type="radio" value="EngDesc" />Description</label><br />
+					<label><input class="filterSortRadio" id="eng_project" name="Filter_Inputs.Type" type="radio" value="Project.ProjectCode Project.EngineType" />Project</label><br />
+					<label><input class="filterSortRadio" id="eng_location" name="Filter_Inputs.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
+					<label><input class="filterSortRadio" id="eng_user" name="Filter_Inputs.Type" type="radio" value="Employee.LastName Employee.FirstName" />Author</label><br />
+					<label><input class="filterSortRadio" id="eng_date" name="Filter_Inputs.Type" type="radio" value="EngUpdated" />Date/Time Updated</label><br />
+					<label><input class="filterSortRadio" id="eng_engType" name="Filter_Inputs.Type" type="radio" value="EngType.EngType1" />Engine Type</label><br />
+				</div>
+				<div class="filterSortDiv fS_filterValues" id="fS_filter" style="display: none">
+					<div class="filterSortTextDiv">Value:</div>
+					<select class="filterSortSelect" id="fS_filterSelect" hidden="hidden" name="Filter_Inputs.Value"></select>
+				</div>
+				<div class="filterSortDiv">
+					<div class="filterSortTextDiv">Current Filters:</div>
+					<div id="fS_filterRowCurrentDiv">None</div>
+				</div>
+				<div class="filterSortDiv fS_buttons">
+					<button class="filterSortButton" id="fS_filterRowSubmit" type="button">Filter</button>
+					<button class="filterSortButton" id="fS_filterRowReset" type="button">Reset</button>
+				</div>
+			</div>
+		</div>
+	</form>
 
 	<!--js to get filters from table columns-->
 
-	<table>
-		<thead>
-			<tr>
-				@foreach (PropertyInfo pI in Model.tableData[0].GetType().GetProperties())
-				{
-					@if (!(pI.GetIndexParameters().ToList().Count > 0))
-					{
-						<th>
-							@pI.Name.Replace("_", " ")
-						</th>
-					}
-				}
-			</tr>
-		</thead>
-		<tbody>
-			@foreach (dynamic d in Model.tableData)
-			{
+	<div class="dataViewerTableDiv">
+		<table id="dataViewerTable">
+			<thead>
 				<tr>
-					@foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+					@foreach (PropertyInfo pI in Model.tableData[0].GetType().GetProperties())
 					{
 						@if (!(pI.GetIndexParameters().ToList().Count > 0))
 						{
-							<td>
-								@d.GetType().GetProperty(pI.Name).GetValue(d, null)
-							</td>
+							<th>
+								@pI.Name.Replace("_", " ")
+							</th>
 						}
 					}
 				</tr>
-			}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				@foreach (dynamic d in Model.tableData)
+				{
+					<tr>
+						@foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+						{
+							@if (!(pI.GetIndexParameters().ToList().Count > 0))
+							{
+								<td>
+									@d.GetType().GetProperty(pI.Name).GetValue(d, null)
+								</td>
+							}
+						}
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<script>
+		dataViewerListeners();
+	</script>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
 
 </body>

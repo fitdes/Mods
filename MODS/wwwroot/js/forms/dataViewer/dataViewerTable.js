@@ -30,7 +30,6 @@ function filterInputDropDown(column) {
 	var options = [];
 	var i = 0;
 	for (var r = 1, n = table.rows.length; r < n; r++) {	//start at row 1 to avoid header row (0)
-		//window.alert(table.rows[r].cells[column].innerHTML);
 		var value = table.rows[r].cells[column].innerHTML;
 		//check if value is already displayed
 		if (arrayContains(options, value) != true) {
