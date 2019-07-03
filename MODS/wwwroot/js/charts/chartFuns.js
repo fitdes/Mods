@@ -1,11 +1,6 @@
 ﻿function onLoad() {
-    //// datePickers
-    //loadDateSelectors(1);
-    //// expand config section
-    //accordionMenu(0);
     ajaxAddChart(1);
     newSectionConfig(1);
-
 };
 
 function newSectionConfig(section) {
@@ -31,14 +26,12 @@ function plotData(seriesId, cellNo, chartType) {
     var location = cellNo;
     var yMin = "#yMin_" + _tempSeries;
     var yMax = "#yMax_" + _tempSeries;
-
     // Check whether default dates are being used
     if (document.getElementById('shareDate_' + _tempSeries).style.display === 'none') {
         _tempSeries = seriesId[0] + "_1";
     }
     var start = "#from_" + _tempSeries;
     var end = "#to_" + _tempSeries;
-
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {

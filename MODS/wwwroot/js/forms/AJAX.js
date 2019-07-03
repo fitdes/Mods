@@ -236,7 +236,21 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
-    //ajax call
+
+    //ajaxType = 'POST';
+    //ajaxUrl = actionpath;
+    //ajaxData = new Object();
+    //ajaxData.column = column_dd;
+    //ajaxData.locID = locID_dd;
+    //ajaxData.plotType = chartType;
+    //ajaxData.from = date_from;
+    //ajaxData.to = date_to;
+    //ajaxDataType = 'JSON';
+    //ajaxSuccessFun = plotChart;
+    //ajaxSuccessFunArgs = [column_dd, chartType, seriesNo, yMin, yMax];
+    //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun, ajaxSuccessFunArgs);
+
+    ////ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         type: 'POST',
@@ -289,6 +303,18 @@ function AjaxDownload(section, range) {
             }
             var dropDown = "cellDropDown_" + section + "_1";
             var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
+
+            //ajaxType = 'POST';
+            //ajaxUrl = actionpath;
+            //ajaxData = new Object();
+            //ajaxData.locID = locID_dd;
+            //ajaxData.from = date_from;
+            //ajaxData.to = date_to;
+            //ajaxDataType = 'JSON';
+            //ajaxSuccessFun = downloadDataset;
+            //ajaxErrorMessage = null;
+            //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun);
+
             $.ajax({
                 headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
                 type: 'POST',
@@ -312,11 +338,9 @@ function AjaxDownload(section, range) {
 };
 
 function ajaxAddChart(section) {
-    //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=AddSection";
     var actionpath = pathname + handler;
-    //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         type: 'POST',
@@ -328,15 +352,33 @@ function ajaxAddChart(section) {
         dataType: 'HTML',
         success: function (retData) {
             appendChart(retData, section);
-          //  $(actionpath).off();
         },
         error: function () {
             alert("AJAX request failed. Contact support");
         }
     })
-   //$(document).off();
-
 };
+
+function ajaxPopulateTankDropDown() {
+    var pathname = window.location.pathname;
+    var handler = "?handler=PopulateTankDropDown";
+    var actionpath = pathname + handler;
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'HTML',
+        success: function (retData) {
+            fillFuelTankDropDown(retData);
+        },
+        error: function () {
+            alert("AJAX request failed. Contact support");
+        }
+    })
+}
 
 //Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/
 function SendAjax(urlMethod, jsonData, returnFunction) {
@@ -360,80 +402,6 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
             alert(err.Message);
         }
     });
-    //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-    var component;
-    switch (type) {
-        case "engineConfig_head":
-            component = "Head";
-            break;
-        case "engineConfig_cam":
-            component = "Cam";
-            break;
-        case "engineConfig_piston":
-            component = "Piston";
-            break;
-        case "engineConfig_injector":
-            component = "Inj";
-            break;
-        case "engineConfig_boost":
-            component = "Boost";
-            break;
-    }
-    window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
-    var pathname = window.location.pathname;
-    var handler = "?handler=AJAXRedirect";
-    var actionpath = pathname + handler;
-    $.ajax({
-        dataType: 'json',
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        data: {
-            type: type
-        },
-        error: function () {
-            alert("AJAX Request Failed");
-        }
-    });
-
-
-    //call server-side page handler then redirect to another page --> allows setting of session variables etc. at same time
-    var component;
-    if (typeof type !== 'undefined') {
-        switch (type) {
-            case "engineConfig_head":
-                component = "Head";
-                break;
-            case "engineConfig_cam":
-                component = "Cam";
-                break;
-            case "engineConfig_piston":
-                component = "Piston";
-                break;
-            case "engineConfig_injector":
-                component = "Injector";
-                break;
-            case "engineConfig_boost":
-                component = "Boost";
-                break;
-        }
-        window.open("/Services/EngineComponents/New" + component, "_blank");
-        var pathname = window.location.pathname;
-        var handler = "?handler=AJAXRedirect";
-        var actionpath = pathname + handler;
-        $.ajax({
-            dataType: 'json',
-            url: actionpath,
-            type: 'POST',
-            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-            data: {
-                type: type
-            },
-            error: function () {
-                alert("AJAX Request Failed");
-            }
-        });
-    }
 };
 
 

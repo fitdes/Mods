@@ -11,75 +11,93 @@ using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
 using UtilitiesExtensionsLib.Extensions;
+using MODS.Tools;
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Reflection;
+using System.Linq.Expressions;
+using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
+using Newtonsoft.Json;
+using UtilitiesExtensionsLib.Utilities;
+using System.Data;
 
 namespace MODS.Pages.Services.FuelData
 {
 
-	public class FuelDataViewDataFormModel : PageModel
-	{
-		[BindProperty]
-		public List<decimal> pdfData { get; set; } = new List<decimal>();
+    public class FuelDataViewDataFormModel : PageModel
+    {
+        [BindProperty]
+        public List<decimal> pdfData { get; set; } = new List<decimal>();
 
-		//hosting environment for pdfs
-		private IHostingEnvironment env;
-		public FuelDataViewDataFormModel(IHostingEnvironment _env)
-		{
-			env = _env;
-		}
+        //hosting environment for pdfs
+        private IHostingEnvironment env;
+        public FuelDataViewDataFormModel(IHostingEnvironment _env)
+        {
+            env = _env;
+        }
 
-		public string BuildHtmlTable()
-		{
-			string html = string.Empty;
-			PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-			fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, TableLists.fuelDataHtmlElements);
-			fuel_certificate.TableRows.Insert(0, new List<string>	//add header row
+        public string BuildHtmlTable()
+        {
+            string html = string.Empty;
+            PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+            fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, TableLists.fuelDataHtmlElements);
+            fuel_certificate.TableRows.Insert(0, new List<string>	//add header row
 			{
-				"Test", "Result", "Info"
-			});
-			return HtmlBuilder.BuildTable(fuel_certificate.TableRows);
-		}
+                "Test", "Result", "Info"
+            });
+            return HtmlBuilder.BuildTable(fuel_certificate.TableRows);
+        }
 
-		//add form data classes/lists to parameters of function called on submission to access form data
-		public IActionResult OnPostSubmit()
-		{
-			if (ModelState.IsValid)
-			{
-				//save data to sql db
-				//inititalise class
-				FuelType fuel = new FuelType();
-				//get values from session
-				PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-				fuel.FuelType1 = fuel_certificate.MetaData.FuelType;
-				fuel.FuelBlendNo = fuel_certificate.MetaData.FuelBlend;
-				//fuel.Date = fuel_certificate.MetaData.Date;
-				//pdf
-				fuel.PdfBytes = fuel_certificate.SourceFileBytes;
-				fuel.PdfName = fuel_certificate.MetaData.FileName;
-				//assign values from form to parameters
-				fuel = FuelPDFToParameters.Assign(fuel, pdfData);
-				//save in db
-				using (TestEngContext context = new TestEngContext())
-				{
-					context.FuelType.Add(fuel);
-					context.SaveChanges();
-				}
-				//delete pdf from storage as it is now stored in the db
-				SavePDF.DeleteByName(fuel_certificate.MetaData.FileName, env);
-				//clear all session variables for this form
-				ClearSession.Form("fuelData");	//TO DO
-				//add values to session storage for "FormSubmit" success message
-				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Fuel Data Entry Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Fuel Type:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Blend No:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value1, fuel.FuelType1);
-				HttpContext.Session.SetString(FormSubmitSessionNames.value2, fuel.FuelBlendNo);
-				//redirect
-				return new RedirectResult("/Services/FormSubmit");
-			}
-			else
-			{
-				return Page();
-			}
-		}
-	}
+        //add form data classes/lists to parameters of function called on submission to access form data
+        public IActionResult OnPostSubmit()
+        {
+            if (ModelState.IsValid)
+            {
+                //save data to sql db
+                //inititalise class
+                FuelType fuel = new FuelType();
+                //get values from session
+                PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+                fuel.FuelType1 = fuel_certificate.MetaData.FuelType;
+                fuel.FuelBlendNo = fuel_certificate.MetaData.FuelBlend;
+                //fuel.Date = fuel_certificate.MetaData.Date;
+                //pdf
+                fuel.PdfBytes = fuel_certificate.SourceFileBytes;
+                fuel.PdfName = fuel_certificate.MetaData.FileName;
+                //assign values from form to parameters
+                fuel = FuelPDFToParameters.Assign(fuel, pdfData);
+                //save in db
+                using (TestEngContext context = new TestEngContext())
+                {
+                    context.FuelType.Add(fuel);
+                    context.SaveChanges();
+                }
+                //delete pdf from storage as it is now stored in the db
+                SavePDF.DeleteByName(fuel_certificate.MetaData.FileName, env);
+                //clear all session variables for this form
+                ClearSession.Form("fuelData");  //TO DO
+                                                //add values to session storage for "FormSubmit" success message
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Fuel Data Entry Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Fuel Type:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Blend No:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, fuel.FuelType1);
+                HttpContext.Session.SetString(FormSubmitSessionNames.value2, fuel.FuelBlendNo);
+                //redirect
+                return new RedirectResult("/Services/FormSubmit");
+            }
+            else
+            {
+                return Page();
+            }
+        }
+
+        //add form data classes/lists to parameters of function called on submission to access form data
+        public IActionResult OnPostPopulateTankDropDown()
+        {
+
+            return Content("");
+        }
+
+    }
 }

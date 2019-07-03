@@ -241,7 +241,6 @@ namespace MODS.FormsTablesLib
             html += $"</select>";
             html += $"</div>";
             html += $"</div>";
-
             return html;
         }
 
