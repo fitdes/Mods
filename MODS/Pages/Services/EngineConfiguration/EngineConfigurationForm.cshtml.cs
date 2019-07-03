@@ -10,7 +10,7 @@ using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineConfigurationUtils;
 using MODS.Utils.SessionUtils;
-using MODS.Utils.FormTableUtils;
+using MODS.Utils.FormUtils;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {

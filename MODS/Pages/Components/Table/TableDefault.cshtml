@@ -1,3 +1,58 @@
-﻿@{ 
-
+﻿@model (List<dynamic> tableData, bool sort)
+@using System.Reflection
+@{
+	
 }
+
+<head>
+
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/dataViewer/dataViewer.min.css" />
+
+</head>
+
+<body>
+
+	<!--sort-->
+	@if(Model.sort)
+	{
+		
+	}
+
+	<!--filter-->
+
+	<!--js to get filters from table columns-->
+
+	<table>
+		<thead>
+			<tr>
+				@foreach (PropertyInfo pI in Model.tableData[0].GetType().GetProperties())
+				{
+					@if (!(pI.GetIndexParameters().ToList().Count > 0))
+					{
+						<th>
+							@pI.Name.Replace("_", " ")
+						</th>
+					}
+				}
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (dynamic d in Model.tableData)
+			{
+				<tr>
+					@foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+					{
+						@if (!(pI.GetIndexParameters().ToList().Count > 0))
+						{
+							<td>
+								@d.GetType().GetProperty(pI.Name).GetValue(d, null)
+							</td>
+						}
+					}
+				</tr>
+			}
+		</tbody>
+	</table>
+
+</body>

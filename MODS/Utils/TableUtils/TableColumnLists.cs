@@ -1,0 +1,28 @@
+﻿using System.Collections.Generic;
+
+namespace MODS.Utils.TableUtils
+{
+	public static class TableColumnLists
+	{
+		#region Eng
+		public static List<TableColumn> engTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "EngNumb", HeaderName = "Engine_Number" },
+			new TableColumn { SqlColumnName = "EngDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "(Project.ProjectCode + \" \" + Project.EngineType)", HeaderName = "Project_Code" },
+			new TableColumn { SqlColumnName = "LocationType.LocationType1", HeaderName = "Location" },
+			new TableColumn { SqlColumnName = "(Employee.LastName + \", \" + Employee.FirstName)", HeaderName = "Author" },
+			new TableColumn { SqlColumnName = "EngUpdated", HeaderName = "Date_Updated" },
+			new TableColumn { SqlColumnName = "EngType.EngType1", HeaderName = "Engine_Type" },
+			new TableColumn { SqlColumnName = "CylNo", HeaderName = "Cylinder_Number" },
+			new TableColumn { SqlColumnName = "Capacity" },
+			new TableColumn { SqlColumnName = "Bore" },
+			new TableColumn { SqlColumnName = "Stroke" },
+			new TableColumn { SqlColumnName = "CrankOffset", HeaderName = "Crank_Offset" },
+			new TableColumn { SqlColumnName = "CrankThrow", HeaderName = "Crank_Throw" },
+			new TableColumn { SqlColumnName = "RodLength", HeaderName = "Rod_Length" },
+			new TableColumn { SqlColumnName = "Cr", HeaderName = "Compression_Ratio" }
+		};
+		#endregion
+	}
+}

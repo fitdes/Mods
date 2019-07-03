@@ -7,7 +7,7 @@ using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MODS.Utils.FormTableUtils
+namespace MODS.Utils.FormUtils
 {
 	public static class FormInputs
 	{
