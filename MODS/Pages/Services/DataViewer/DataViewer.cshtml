@@ -1,5 +1,6 @@
 ﻿@page "{text:length(3)}"
 @model MODS.Pages.Services.DataViewer.DataViewerModel
+@using MODS.Utils.TableUtils
 @{
 	//menu for viewing previously submitted (read only) forms
 
@@ -7,15 +8,15 @@
 
 	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
-	string type = RouteData.Values["text"].ToString();
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + type);
+	string tableType = RouteData.Values["text"].ToString();
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableType);
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
-	//html table
-	string html = null;
-	(html, _) = Model.BuildTableWrapper(null, null, null);
+	//table
+	string tableHtml = null;
+	(tableHtml, _) = BuildTable.Build(tableType, null, null, null);
 }
 
 <head>
@@ -100,9 +101,11 @@
 			</div>
 		</div>
 	</form>
+
 	<div class="dataViewerTableDiv">
-		<table id="dataViewerTable">@Html.Raw(html)</table>
+		<table id="dataViewerTable">@Html.Raw(tableHtml)</table>
 	</div>
+
 	<hr />
 	<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 

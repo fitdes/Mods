@@ -1,36 +1,64 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 
 namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {
-        #region table header html
-        private static readonly string _headerOpen = "<thead>";
-        private static readonly string _headerColOpen = "<th>";
-        private static readonly string _headerColClose = "</th>";
-        private static readonly string _headerClose = "</thead>";
+        #region table header
+        private static readonly string tHeadOpen = "<thead>";
+		private static readonly string tHeadClose = "</thead>";
+		private static readonly string headColumnOpen = "<th>";
+        private static readonly string headColumnClose = "</th>";
         #endregion
 
-        #region table cell content html
-        private static readonly string _rowOpen = "<tr>";
-        private static readonly string _bodyColOpen = "<td>";
-        private static readonly string _bodyColClose = "</td>";
-        private static readonly string _rowClose = "</tr>";
-        #endregion
+        #region table row
+        private static readonly string rowOpen = "<tr>";
+        private static readonly string rowClose = "</tr>";
+		#endregion
 
-        #region table body strings
-        private static readonly string _bodyOpen = "<tbody>";
-        private static readonly string _bodyClose = "</tbody>";
-        #endregion
+		#region table body
+		private static readonly string tBodyOpen = "<tbody>";
+        private static readonly string tBodyClose = "</tbody>";
+		private static readonly string bodyColumnOpen = "<td>";
+		private static readonly string bodyColumnClose = "</td>";
+		#endregion
 
-        #region dropdown html
-        private static readonly string _dropdownOpen = "<option ";
+		#region dropdown html
+		private static readonly string _dropdownOpen = "<option ";
         private static readonly string _dropdownSelected = "selected=\"selected\" ";
         private static readonly string _dropdownValue = "value=\"";
         private static readonly string _dropdownClose = "\">";
         private static readonly string _dropdownCloseTag = "</option>";
         #endregion
 
+		public static string BuildTable(List<dynamic> rows)
+		{
+			string tableHtml = tHeadOpen + rowOpen;
+			foreach(PropertyInfo pI in rows[0].GetType().GetProperties())
+			{
+				if(!(pI.GetIndexParameters().ToList().Count > 0))
+				{
+					tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
+				}
+			}
+			tableHtml += rowClose + tHeadClose + tBodyOpen;
+			foreach(dynamic d in rows)
+			{
+				tableHtml += rowOpen;
+				foreach(PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+				{
+					if(!(pI.GetIndexParameters().ToList().Count > 0))
+					{
+						tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+					}
+				}
+				tableHtml += rowClose;
+			}
+			tableHtml += tBodyClose;
+			return tableHtml;
+		}
         //build html table
         public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied
         {
@@ -40,17 +68,17 @@ namespace MODS.FormsTablesLib
             {
                 if (i == 0)
                 {
-                    tableHTML += _headerOpen;                   //<thead>
+                    tableHTML += tHeadOpen;                   //<thead>
                     tableHTML += BuildRow(rows[0], "header");   //<tr><th>...</th></tr>
-                    tableHTML += _headerClose;                  //</thead>
-                    tableHTML += _bodyOpen;                     //<tbody>
+                    tableHTML += tHeadClose;                  //</thead>
+                    tableHTML += tBodyOpen;                     //<tbody>
                 }
                 else
                 {
                     tableHTML += BuildRow(rows[i], "body");
                 }
             }
-            tableHTML += _bodyClose;
+            tableHTML += tBodyClose;
 
             return tableHTML;
         }
@@ -58,12 +86,12 @@ namespace MODS.FormsTablesLib
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
-            rowHTML += _rowOpen;
+            rowHTML += rowOpen;
             foreach (string s in row)
             {
                 rowHTML += BuildColumn(s, columnType);
             }
-            rowHTML += _rowClose;
+            rowHTML += rowClose;
             return rowHTML;
         }
         private static string BuildColumn(string value, string columnType)
@@ -73,13 +101,13 @@ namespace MODS.FormsTablesLib
             string endTag = null;
             if (columnType == "header")
             {
-                startTag = _headerColOpen;  //<th>
-                endTag = _headerColClose;
+                startTag = headColumnOpen;  //<th>
+                endTag = headColumnClose;
             }
             else
             {
-                startTag = _bodyColOpen;    //<td>
-                endTag = _bodyColClose;
+                startTag = bodyColumnOpen;    //<td>
+                endTag = bodyColumnClose;
             }
             columnHTML += startTag;
 			columnHTML += value;
