@@ -297,7 +297,7 @@ function tableFilterSort(method, table) {
     //programatic
     var col = null;
     var value = null;
-    if (method == "filterRow") {
+    if (method == "filter") {
         switch (table) {
             case "update":
                 col = $("input[name='Update_Filter.Type']:checked").val();
@@ -317,9 +317,6 @@ function tableFilterSort(method, table) {
         col = $("input[name='Sort_Inputs.Type']:checked").val();
         value = $("input[name='Sort_Inputs.Order']:checked").val();
     }
-    else if (method == "filterColumn") {
-
-	}
 	var pathname = window.location.pathname;
 	var handler = "?handler=BuildTable";
 	var actionpath = pathname + handler;
@@ -329,8 +326,8 @@ function tableFilterSort(method, table) {
 		type: 'POST',
 		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
 		data: {
-			method: method,
-			col: col,
+			sortFilter: method,
+			column: col,
 			value: value,
 			table: table
 		},
@@ -340,7 +337,7 @@ function tableFilterSort(method, table) {
 				case "update":
 					$("#enterMenuUpdateTable").html(dataArr[0]);
 					$("#fS_updateCurrentDiv").html(dataArr[1]);
-					if (method == "resetFilterRow") {
+					if (method == "resetFilter") {
 						$("input[name='Update_Filter.Type']").val(["default"]);
 						filterInputHideAll('fS_update');
 					}
@@ -348,7 +345,7 @@ function tableFilterSort(method, table) {
 				case "edit":
 					$("#enterMenuEditTable").html(dataArr[0]);
 					$("#fS_editCurrentDiv").html(dataArr[1]);
-					if (method == "resetFilterRow") {
+					if (method == "resetFilter") {
 						$("input[name='Edit_Filter.Type']").val(["default"]);
 						filterInputHideAll('fS_edit');
 					}
@@ -356,9 +353,9 @@ function tableFilterSort(method, table) {
 					break;
 				default:
 					$("#dataViewerTable").html(dataArr[0]);
-					if (method == "filterRow" || method == "resetFilterRow") {
+					if (method == "filter" || method == "resetFilter") {
 						$("#fS_filterCurrentDiv").html(dataArr[1]);
-						if (method == "resetFilterRow") {
+						if (method == "resetFilter") {
 							$("input[name='Filter_Inputs.Type']").val(["default"]);
 							filterInputHideAll('fS_filter');
 						}
@@ -368,10 +365,6 @@ function tableFilterSort(method, table) {
 						if (method == "resetSort") {
 							$("input[name='Sort_Inputs.Type']").val(["default"]);
 						}
-					}
-					else if (method == "filterColumn" || method == "resetFilterColumn") {
-						$("#filterColumnString").html(dataArr[1]);
-						//checked
 					}
 					break;
 			}

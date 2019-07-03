@@ -8,7 +8,7 @@ namespace MODS.Pages.Services.DataViewer
 {
 	public class DataViewerModel : PageModel
 	{
-		public JsonResult OnPostBuildTable(string sortFilter, string column, string value)
+		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string table = null)
 		{
 			string html = null;
 			string display = null;

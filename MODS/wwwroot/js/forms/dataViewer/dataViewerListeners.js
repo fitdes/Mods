@@ -15,11 +15,11 @@
 		accordionMenu(0);
 	});
 	$("#fS_filterRowSubmit").on("click", function () {
-		tableFilterSort('filterRow', null);
+		tableFilterSort('filter', null);
 		accordionMenu(1);
 	});
 	$("#fS_filterRowReset").on("click", function () {
-		tableFilterSort('resetFilterRow', null);
+		tableFilterSort('resetFilter', null);
 		accordionMenu(1);
 	});
 	//##### filter radio buttons #####

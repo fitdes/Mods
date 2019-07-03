@@ -11,9 +11,9 @@ namespace MODS.Utils.TableUtils
 			using (TestEngContext context = new TestEngContext())
 			{
 				var list = context.Set<T>()
-					.Select(select)
 					.Where(filter)
 					.OrderBy(sort)
+					.Select(select)
 					.ToDynamicList();
 				return list;
 			}
