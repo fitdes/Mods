@@ -93,11 +93,15 @@ namespace MODS.Pages.Services.FuelData
         }
 
         //add form data classes/lists to parameters of function called on submission to access form data
-        public IActionResult OnPostPopulateTankDropDown()
+        public string BuildTankDropDown()
         {
+            TankType tankType = new TankType();
+            string tank = from t in tankType.TankType1;
+            List<string> tankOptions = new List<string>
+            {
 
-            return Content("");
+            };
+            return "";
         }
-
     }
 }

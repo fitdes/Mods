@@ -7,3 +7,7 @@ function autoFillHtml() {
     var dDown = document.getElementById('tankDropDown');
     dDown.innerHTML = '';
 }
+
+function fillFuelTankDropDown(html) {
+
+}

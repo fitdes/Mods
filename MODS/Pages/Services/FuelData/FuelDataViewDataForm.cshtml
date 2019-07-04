@@ -23,6 +23,8 @@
 
     Microsoft.AspNetCore.Html.IHtmlContent tableHtml = Html.Raw(Model.BuildHtmlTable());
 
+    Microsoft.AspNetCore.Html.IHtmlContent tankType = Html.Raw(Model.BuildTankDropDown());
+
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
@@ -59,7 +61,10 @@
         </div>
         <hr />
         <div class="formSubmitButtonDiv">
-            <select class='dropdownSmall globalText' id='tankDropDown'></select>
+            <div class="tankType">
+                @tankType
+                <select class='dropdownSmall globalText' id='tankDropDown'></select>
+            </div>
             <button class="formSubmitButton fB1" id="fueldata_submit" type="submit" asp-page-handler="Submit">Submit</button>
         </div>
 
