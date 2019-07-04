@@ -6,7 +6,7 @@ namespace MODS.Utils.TableUtils
 {
 	public static class BuildTable
 	{
-		public static (string, string) Build(string tableType, string sortFilter, string column, string value)
+		public static (string, string) Build(string tableType, string sortFilter = null, string column = null, string value = null, string table = null)
 		{
 			string select = null;
 			string sort = null;
@@ -14,13 +14,13 @@ namespace MODS.Utils.TableUtils
 			string display = null;
 			List<dynamic> tableData = new List<dynamic>();
 
+			//massive case statement --> sorry lads
 			switch (tableType)
 			{
 				case "Eng":
 					(select, sort, filter, display) = LINQStringBuilder.BuildAll(TableColumnLists.engTableColumns, "dataViewer", null, sortFilter,
-						column, value, "engUpdated", "DESC");
+					column, value, "engUpdated", "DESC");
 					tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
-					//replace html (params data and columns)
 					break;
 				default:
 					break;

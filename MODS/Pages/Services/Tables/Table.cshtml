@@ -1,5 +1,5 @@
 ﻿@page "{text:length(3)}"
-@model MODS.Pages.Services.DataViewer.DataViewerModel
+@model MODS.Pages.Services.Tables.TableModel
 @using MODS.Utils.TableUtils
 @{
 	//menu for viewing previously submitted (read only) forms
@@ -15,8 +15,7 @@
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	//table
-	string tableHtml = null;
-	(tableHtml, _) = BuildTable.Build(tableType, null, null, null);
+	var (tableHtml, _) = BuildTable.Build(tableType);
 }
 
 <head>
