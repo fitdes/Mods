@@ -63,17 +63,17 @@
 					<div class="filterSortTextDiv">Filter By:</div>
 					<label><input class="filterSortRadio" id="singleDefault" name="Filter_Inputs.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
 				</div>
-				<div class="filterSortDiv fS_filterValues" id="fS_filter" style="display: none">
+				<div class="filterSortDiv fS_filterValues" id="fS_single" style="display: none">
 					<div class="filterSortTextDiv">Value:</div>
-					<select class="filterSortSelect" id="fS_filterSelect" hidden="hidden" name="Filter_Inputs.Value"></select>
+					<select class="filterSortSelect" id="fS_singleSelect" hidden="hidden" name="Filter_Inputs.Value"></select>
 				</div>
 				<div class="filterSortDiv">
 					<div class="filterSortTextDiv">Current Filters:</div>
 					<div id="fS_filterRowCurrentDiv">None</div>
 				</div>
 				<div class="filterSortDiv fS_buttons">
-					<button class="filterSortButton" id="fS_filterRowSubmit" type="button">Filter</button>
-					<button class="filterSortButton" id="fS_filterRowReset" type="button">Reset</button>
+					<button class="filterSortButton" id="fS_filterSubmit" type="button">Filter</button>
+					<button class="filterSortButton" id="fS_filterReset" type="button">Reset</button>
 				</div>
 			</div>
 		</div>
@@ -87,8 +87,9 @@
 	<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 
 	<script>
-		tableListeners();
-		generateSortFilter("single", true);
+		var tableType = "single";
+		tableListeners(tableType);
+		generateSortFilter(tableType, true);
 	</script>
 
 	@section scripts {

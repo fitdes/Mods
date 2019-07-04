@@ -1,5 +1,8 @@
 ﻿//static listeners
-function tableListeners() {
+function tableListeners(tableType, sort) {
+	if (sort === undefined) {
+		sort = false;
+	}
 	//##### accordion menus #####
 	for (var i = 0; i <= 1; i++) {
 		var accordion = $(".accordionButton").eq(i);
@@ -7,25 +10,27 @@ function tableListeners() {
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}
 	//##### submit/reset buttons #####
-	$("#fS_sortSubmit").on("click", function () {
-		tableFilterSort('sort', null);
-		accordionMenu(0);
-	});
-	$("#fS_sortReset").on("click", function () {
-		tableFilterSort('resetSort', null);
-		accordionMenu(0);
-	});
-	$("#fS_filterRowSubmit").on("click", function () {
+	/*if (sort == false) {
+		$("#fS_sortSubmit").on("click", function () {
+			tableFilterSort('sort', null);
+			accordionMenu(0);
+		});
+		$("#fS_sortReset").on("click", function () {
+			tableFilterSort('resetSort', null);
+			accordionMenu(0);
+		});
+	}
+	$("#fS_filterSubmit").on("click", function () {
 		tableFilterSort('filter', null);
 		accordionMenu(1);
 	});
-	$("#fS_filterRowReset").on("click", function () {
+	$("#fS_filterReset").on("click", function () {
 		tableFilterSort('resetFilter', null);
 		accordionMenu(1);
-	});
+	});*/ //SORT OUT
 	//##### filter radio buttons #####
-	$("#singleDefault").on("click", function () {
-		filterDropDownHide();
+	$("#" + tableType + "Filter").on("click", "#" + tableType + "Default", function () {
+		filterDropDownHide(tableType);
 	});
 }
 
@@ -67,8 +72,8 @@ function generateSortFilter(tableType, sort) {
 //function to show filter dropdown
 function filterDropDown(columnNo, tableType) {
 	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
-	var container = document.getElementById('fS_filter');
-	var dropdown = document.getElementById('fS_filterSelect');
+	var container = document.getElementById('fS_' + tableType);
+	var dropdown = document.getElementById('fS_' + tableType + 'Select');
 	var table = document.getElementById(tableType + 'Table');
 	//if hidden, unhide div containing dropdowns
 	if (container.style.display == 'none') {
@@ -104,8 +109,8 @@ function filterDropDown(columnNo, tableType) {
 		dropdown.add(valueOption);
 	}
 }
-function filterDropDownHide() {
-	var container = document.getElementById("fS_filter");
+function filterDropDownHide(tableType) {
+	var container = document.getElementById("fS_" + tableType);
 	if (container.style.display != 'none') {
 		container.style.display = 'none';
 	}
@@ -113,7 +118,6 @@ function filterDropDownHide() {
 
 //filtering functions
 function arrayContains(array, value) {
-	//check if array co
 	var i = array.length;
 	while (i--) {
 		if (array[i] === value) {
