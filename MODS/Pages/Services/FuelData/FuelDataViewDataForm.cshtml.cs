@@ -69,7 +69,7 @@ namespace MODS.Pages.Services.FuelData
                 //pdf
                 fuel.PdfBytes = fuel_certificate.SourceFileBytes;
                 fuel.PdfName = fuel_certificate.MetaData.FileName;
-                //user input
+                //user chosen tank #
                 using (TestEngContext context = new TestEngContext())
                 {
                     fuel.TankTypeId = context.TankType.Where(x => x.TankType1 == newFuelTankLocation.TankType1).Single().TankTypeId;

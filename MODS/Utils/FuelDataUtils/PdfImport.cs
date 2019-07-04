@@ -4,11 +4,12 @@ using PdfSharp.Pdf.IO;
 using PdfSharp.Pdf.Content;
 using PdfSharp.Pdf.Content.Objects;
 using System.IO;
+using System;
 
 namespace MODS.Utils.FuelDataUtils
 {
 
-	public static class PdfImport
+    public static class PdfImport
     {
         public static PdfDataTags.DataAndSourceDoc ImportPdf(MemoryStream ThisFile, string FileName, byte[] pdfBytes)
         {
@@ -41,18 +42,21 @@ namespace MODS.Utils.FuelDataUtils
 
             //break down text using definitions
             //PdfDataTags.TableData newFuelData = PdfDataTags.ExtractPdfData(fullText, bookEnds);
-            /*
-                calculate hc and oc ratios, AFR unox and AFR ox.
-                sanity check on H+C+O.
-            */
 
-            //find date and blend to show on screen
 
-           // tableData.Add(newFuelData);            
+            // tableData.Add(newFuelData);            
             tableData.Add(ExtractPdfData(fullText, bookEnds));
 
             //structure to hold metadata
             PdfDataTags.MetaData metaData = new PdfDataTags.MetaData(FileName, fuel, FuelCertStringToList.ExtractFuelBlend(fullText), FuelCertStringToList.ExtractDate(fullText));
+
+            string hydrogen = "";
+            string carbon = "";
+            string oxygen = "";
+            string hcRatio = "";
+            string ocRatio = "";
+            string afrStoic = "";
+            string afrStoicOx = "";
 
             //pulls paginated rows into single structure
             List<List<string>> tableRow = new List<List<string>>();
@@ -61,9 +65,62 @@ namespace MODS.Utils.FuelDataUtils
                 for (int j = 0; j < tableData[i].TableRows.Count; j++)
                 {
                     tableRow.Add(tableData[i].TableRows[j]);
+                    if (tableData[i].TableRows[j][0] == "Hydrogen" && tableData[i].TableRows[j][2] == "Pass")
+                    {
+                        hydrogen = tableData[i].TableRows[j][1];
+                    }
+                    if (tableData[i].TableRows[j][0] == "Carbon" && tableData[i].TableRows[j][2] == "Pass")
+                    {
+                        carbon = tableData[i].TableRows[j][1];
+                    }
+                    if (tableData[i].TableRows[j][0] == "Oxygen" && tableData[i].TableRows[j][2] == "Pass")
+                    {
+                        oxygen = tableData[i].TableRows[j][1];
+                    }
                 }
             }
-            
+
+            if (carbon != "")
+            {
+                if (hydrogen != "")
+                {
+                    hcRatio = (((Convert.ToDouble(hydrogen)) / (Convert.ToDouble(carbon))) * (12.01 / 1.008)).ToString();
+                    tableRow.Add(new List<string>
+                    {
+                        "HCRatio",hcRatio,"Pass"
+                    });
+                }
+                else
+                {
+                    tableRow.Add(new List<string>
+                    {
+                        "HCRatio","NaN","Fail"
+                    });
+                }
+                if (oxygen != "")
+                {
+                    ocRatio = (((Convert.ToDouble(oxygen)) / (Convert.ToDouble(carbon))) * (12.01 / 16)).ToString();
+                    tableRow.Add(new List<string>
+                    {
+                        "OCRatio",ocRatio,"Pass"
+                    });
+                }
+                else
+                {
+                    tableRow.Add(new List<string>
+                    {
+                        "OCRatio","NaN","Fail"
+                    });
+                }
+            }
+
+            /*
+    calculate hc and oc ratios, AFR unox and AFR ox.
+    sanity check on H+C+O.
+*/
+
+            //find date and blend to show on screen
+
             PdfDataTags.DataAndSourceDoc fuelandSource = new PdfDataTags.DataAndSourceDoc(tableRow, pdfBytes, metaData); //, Pdf_Data.Supplier);
 
             //return fuelData;
@@ -105,21 +162,21 @@ namespace MODS.Utils.FuelDataUtils
                 TableRows = new List<List<string>>()
             };
 
-			//if (thisPage == 0)
-			//{
+            //if (thisPage == 0)
+            //{
 
-			//}
+            //}
 
-			//fuel 1 = 95 RON
-			//fuel 2 = 98 RON
-			//fuel 3 = 100 RON
-			//fuel 4 = 102 RON
-			//fuel 5 = diesel
+            //fuel 1 = 95 RON
+            //fuel 2 = 98 RON
+            //fuel 3 = 100 RON
+            //fuel 4 = 102 RON
+            //fuel 5 = diesel
 
-			//List<BookEnd> bookEnds = new List<BookEnd>();
-			//bookEnds = PdfBookends.GenerateBookends(fuel);
+            //List<BookEnd> bookEnds = new List<BookEnd>();
+            //bookEnds = PdfBookends.GenerateBookends(fuel);
 
-			//find date in first page
+            //find date in first page
 
             foreach (PdfDataTags.BookEnd bookEnd in bookEnds)
             {

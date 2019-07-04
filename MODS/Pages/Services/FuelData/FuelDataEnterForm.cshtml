@@ -21,31 +21,27 @@
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/formElements.min.css"/>
-	<link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
 </head>
 
 <body>
-	<div class="formHeadingDiv">Upload New Fuel Sample Report</div>
-	<hr />
+    <div class="formHeadingDiv">Upload New Fuel Sample Report</div>
+    <hr />
 
-	<form method="post" enctype="multipart/form-data" autocomplete="off">
+    <form method="post" enctype="multipart/form-data" autocomplete="off">
+        <div class="formTextDiv">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
+        <input class="formFileInput" type="file" accept=".pdf" asp-for="ThisFile" />
+        <hr />
+        <div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
+        <hr />
+        <div class="formSubmitButtonDiv">
+            <button class="formSubmitButton fB1" type="submit" asp-page-handler="Submit">Submit</button>
+        </div>
+    </form>
 
-		<div class="formTextDiv">Fuel Certificate (.pdf)<span style="color: red">*</span>:</div>
-		<input class="formFileInput" type="file" accept=".pdf" asp-for="ThisFile" />
-
-		<hr/>
-		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
-
-		<hr />
-		<div class="formSubmitButtonDiv">
-			<button class="formSubmitButton fB1" type="submit" asp-page-handler="Submit">Submit</button>
-		</div>
-
-	</form>
-
-	@section scripts {
-		@await Html.PartialAsync("_ValidationScriptsPartial")
-	}
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
 
 </body>
