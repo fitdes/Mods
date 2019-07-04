@@ -8,9 +8,10 @@ namespace MODS.Utils.TestEngDb
         public int FuelTypeId { get; set; }
         public string FuelType1 { get; set; }
         public string FuelBlendNo { get; set; }
-        public DateTime? Date { get; set; }
+        public DateTime FuelTypeUpdated { get; set; }
         public string PdfName { get; set; }
         public byte[] PdfBytes { get; set; }
+        public int TankTypeId { get; set; }
         public decimal? Ron { get; set; }
         public decimal? Mon { get; set; }
         public decimal? Density { get; set; }
@@ -40,5 +41,7 @@ namespace MODS.Utils.TestEngDb
         public decimal? CetaneNo { get; set; }
         public decimal? Cfpp { get; set; }
         public decimal? FameContent { get; set; }
+
+        public virtual TankType TankType { get; set; }
     }
 }

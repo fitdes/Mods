@@ -8,7 +8,7 @@ namespace MODS.Utils.TestEngDb
         public int EngHealthId { get; set; }
         public int TestRecordId { get; set; }
         public string EngHealthDesc { get; set; }
-        public int? EngHealthTestNo { get; set; }
+        public int EngHealthTestNo { get; set; }
         public DateTime HealthAdded { get; set; }
         public string PlugCond1 { get; set; }
         public string PlugCond2 { get; set; }
