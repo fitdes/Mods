@@ -22,6 +22,8 @@ using Newtonsoft.Json;
 using UtilitiesExtensionsLib.Utilities;
 using System.Data;
 
+using MODS.Utils.FormUtils;
+
 namespace MODS.Pages.Services.FuelData
 {
 
@@ -29,6 +31,8 @@ namespace MODS.Pages.Services.FuelData
     {
         [BindProperty]
         public List<decimal> pdfData { get; set; } = new List<decimal>();
+        [BindProperty]
+        public TankType newFuelTankLocation { get; set; }
 
         //hosting environment for pdfs
         private IHostingEnvironment env;
@@ -65,6 +69,12 @@ namespace MODS.Pages.Services.FuelData
                 //pdf
                 fuel.PdfBytes = fuel_certificate.SourceFileBytes;
                 fuel.PdfName = fuel_certificate.MetaData.FileName;
+                //user input
+                using (TestEngContext context = new TestEngContext())
+                {
+                    fuel.TankTypeId = context.TankType.Where(x => x.TankType1 == newFuelTankLocation.TankType1).Single().TankTypeId;
+                }
+
                 //assign values from form to parameters
                 fuel = FuelPDFToParameters.Assign(fuel, pdfData);
                 //save in db
@@ -92,16 +102,9 @@ namespace MODS.Pages.Services.FuelData
             }
         }
 
-        //add form data classes/lists to parameters of function called on submission to access form data
-        public string BuildTankDropDown()
+        public string DropDownHTML(string target, int componentNo = 0)
         {
-            TankType tankType = new TankType();
-            string tank = from t in tankType.TankType1;
-            List<string> tankOptions = new List<string>
-            {
-
-            };
-            return "";
+            return FormInputs.DropDowns(target, i: componentNo);
         }
     }
 }

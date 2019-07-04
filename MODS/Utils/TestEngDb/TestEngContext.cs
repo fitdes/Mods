@@ -58,24 +58,23 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<TurbConfig> TurbConfig { get; set; }
         public virtual DbSet<TurbType> TurbType { get; set; }
         public virtual DbSet<Turbo> Turbo { get; set; }
+        public virtual DbSet<Wis> Wis { get; set; }
+        public virtual DbSet<WisLocal> WisLocal { get; set; }
 
-		public static string GetConnectionString()
-		{
-			return Startup.ConnectionString;
-		}
+        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
 
-		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-		{
-			if (!optionsBuilder.IsConfigured)
-			{
-				var con = GetConnectionString();
-				optionsBuilder.UseSqlServer(con);
-			}
-		}
-
-		protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            modelBuilder.HasAnnotation("ProductVersion", "2.2.3-servicing-35854");
+            if (!optionsBuilder.IsConfigured)
+            {
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
+                optionsBuilder.UseSqlServer("data source=GBNH-SQL01;initial catalog=TestEng;persist security info=True;user id=TestEng;password=iU6M4llf4yYGUFZS7a89;MultipleActiveResultSets=True;");
+            }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.HasAnnotation("ProductVersion", "2.2.1-servicing-10028");
 
             modelBuilder.Entity<AveData>(entity =>
             {
@@ -4719,6 +4718,7 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(4, 1)");
 
                 entity.Property(e => e.EngHealthDesc)
+                    .IsRequired()
                     .HasColumnName("engHealthDesc")
                     .IsUnicode(false);
 
@@ -4954,19 +4954,15 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CetaneNo)
                     .HasColumnName("cetaneNo")
-                    .HasColumnType("decimal(4, 1)");
+                    .HasColumnType("decimal(4, 2)");
 
                 entity.Property(e => e.Cfpp)
                     .HasColumnName("cfpp")
-                    .HasColumnType("decimal(4, 1)");
-
-                entity.Property(e => e.Date)
-                    .HasColumnName("date")
-                    .HasColumnType("smalldatetime");
+                    .HasColumnType("decimal(4, 2)");
 
                 entity.Property(e => e.Density)
                     .HasColumnName("density")
-                    .HasColumnType("decimal(1, 1)");
+                    .HasColumnType("decimal(4, 4)");
 
                 entity.Property(e => e.E100)
                     .HasColumnName("e100")
@@ -4990,7 +4986,7 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.FameContent)
                     .HasColumnName("fameContent")
-                    .HasColumnType("decimal(4, 1)");
+                    .HasColumnType("decimal(4, 2)");
 
                 entity.Property(e => e.Fbp)
                     .HasColumnName("fbp")
@@ -5005,6 +5001,11 @@ namespace MODS.Utils.TestEngDb
                     .IsRequired()
                     .HasColumnName("fuelType")
                     .IsUnicode(false);
+
+                entity.Property(e => e.FuelTypeUpdated)
+                    .HasColumnName("fuelTypeUpdated")
+                    .HasColumnType("smalldatetime")
+                    .HasDefaultValueSql("(getdate())");
 
                 entity.Property(e => e.GrossCalVal)
                     .HasColumnName("grossCalVal")
@@ -5030,12 +5031,9 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("oxygen")
                     .HasColumnType("decimal(4, 2)");
 
-                entity.Property(e => e.PdfBytes)
-                    .IsRequired()
-                    .HasColumnName("pdfBytes");
+                entity.Property(e => e.PdfBytes).HasColumnName("pdfBytes");
 
                 entity.Property(e => e.PdfName)
-                    .IsRequired()
                     .HasColumnName("pdfName")
                     .IsUnicode(false);
 
@@ -5050,6 +5048,8 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.Sulfur)
                     .HasColumnName("sulfur")
                     .HasColumnType("decimal(4, 1)");
+
+                entity.Property(e => e.TankTypeId).HasColumnName("tankTypeId");
 
                 entity.Property(e => e.VolEvap10)
                     .HasColumnName("volEvap10")
@@ -5086,6 +5086,12 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.VolEvap90)
                     .HasColumnName("volEvap90")
                     .HasColumnType("decimal(4, 1)");
+
+                entity.HasOne(d => d.TankType)
+                    .WithMany(p => p.FuelType)
+                    .HasForeignKey(d => d.TankTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__fuelType__tankTy__2320C190");
             });
 
             modelBuilder.Entity<Head>(entity =>
@@ -5847,6 +5853,11 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.PlenAirtempdemandDup1)
+                    .HasColumnName("plen_airtempdemand_dup1")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
                 entity.Property(e => e.Ptobrg01Temp)
                     .HasColumnName("PTOBrg01_Temp")
                     .HasColumnType("decimal(18, 4)")
@@ -5961,7 +5972,7 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilCellHours)
                     .HasColumnName("oilCellHours")
-                    .HasColumnType("decimal(18, 1)");
+                    .HasColumnType("decimal(18, 2)");
 
                 entity.Property(e => e.OilRemoved)
                     .HasColumnName("oilRemoved")
@@ -6035,7 +6046,7 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilMeasCellHours)
                     .HasColumnName("oilMeasCellHours")
-                    .HasColumnType("decimal(18, 1)");
+                    .HasColumnType("decimal(18, 2)");
 
                 entity.Property(e => e.OilMeasNo).HasColumnName("oilMeasNo");
 
@@ -6529,7 +6540,7 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CellHours)
                     .HasColumnName("cellHours")
-                    .HasColumnType("decimal(18, 1)");
+                    .HasColumnType("decimal(18, 2)");
 
                 entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
 
@@ -6691,6 +6702,194 @@ namespace MODS.Utils.TestEngDb
                     .WithMany(p => p.Turbo)
                     .HasForeignKey(d => d.TurbTypeId)
                     .HasConstraintName("FK_turbo_turbType");
+            });
+
+            modelBuilder.Entity<Wis>(entity =>
+            {
+                entity.ToTable("wis");
+
+                entity.Property(e => e.WisId).HasColumnName("wisId");
+
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
+                entity.Property(e => e.WisGlobName1).HasColumnName("wisGlobName1");
+
+                entity.Property(e => e.WisGlobName10).HasColumnName("wisGlobName10");
+
+                entity.Property(e => e.WisGlobName11).HasColumnName("wisGlobName11");
+
+                entity.Property(e => e.WisGlobName12).HasColumnName("wisGlobName12");
+
+                entity.Property(e => e.WisGlobName13).HasColumnName("wisGlobName13");
+
+                entity.Property(e => e.WisGlobName14).HasColumnName("wisGlobName14");
+
+                entity.Property(e => e.WisGlobName15).HasColumnName("wisGlobName15");
+
+                entity.Property(e => e.WisGlobName16).HasColumnName("wisGlobName16");
+
+                entity.Property(e => e.WisGlobName17).HasColumnName("wisGlobName17");
+
+                entity.Property(e => e.WisGlobName18).HasColumnName("wisGlobName18");
+
+                entity.Property(e => e.WisGlobName19).HasColumnName("wisGlobName19");
+
+                entity.Property(e => e.WisGlobName2).HasColumnName("wisGlobName2");
+
+                entity.Property(e => e.WisGlobName20).HasColumnName("wisGlobName20");
+
+                entity.Property(e => e.WisGlobName3).HasColumnName("wisGlobName3");
+
+                entity.Property(e => e.WisGlobName4).HasColumnName("wisGlobName4");
+
+                entity.Property(e => e.WisGlobName5).HasColumnName("wisGlobName5");
+
+                entity.Property(e => e.WisGlobName6).HasColumnName("wisGlobName6");
+
+                entity.Property(e => e.WisGlobName7).HasColumnName("wisGlobName7");
+
+                entity.Property(e => e.WisGlobName8).HasColumnName("wisGlobName8");
+
+                entity.Property(e => e.WisGlobName9).HasColumnName("wisGlobName9");
+
+                entity.Property(e => e.WisLocName1).HasColumnName("wisLocName1");
+
+                entity.Property(e => e.WisLocName10).HasColumnName("wisLocName10");
+
+                entity.Property(e => e.WisLocName11).HasColumnName("wisLocName11");
+
+                entity.Property(e => e.WisLocName12).HasColumnName("wisLocName12");
+
+                entity.Property(e => e.WisLocName13).HasColumnName("wisLocName13");
+
+                entity.Property(e => e.WisLocName14).HasColumnName("wisLocName14");
+
+                entity.Property(e => e.WisLocName15).HasColumnName("wisLocName15");
+
+                entity.Property(e => e.WisLocName16).HasColumnName("wisLocName16");
+
+                entity.Property(e => e.WisLocName17).HasColumnName("wisLocName17");
+
+                entity.Property(e => e.WisLocName18).HasColumnName("wisLocName18");
+
+                entity.Property(e => e.WisLocName19).HasColumnName("wisLocName19");
+
+                entity.Property(e => e.WisLocName2).HasColumnName("wisLocName2");
+
+                entity.Property(e => e.WisLocName20).HasColumnName("wisLocName20");
+
+                entity.Property(e => e.WisLocName3).HasColumnName("wisLocName3");
+
+                entity.Property(e => e.WisLocName4).HasColumnName("wisLocName4");
+
+                entity.Property(e => e.WisLocName5).HasColumnName("wisLocName5");
+
+                entity.Property(e => e.WisLocName6).HasColumnName("wisLocName6");
+
+                entity.Property(e => e.WisLocName7).HasColumnName("wisLocName7");
+
+                entity.Property(e => e.WisLocName8).HasColumnName("wisLocName8");
+
+                entity.Property(e => e.WisLocName9).HasColumnName("wisLocName9");
+            });
+
+            modelBuilder.Entity<WisLocal>(entity =>
+            {
+                entity.ToTable("wisLocal");
+
+                entity.Property(e => e.WisLocalId).HasColumnName("wisLocalId");
+
+                entity.Property(e => e.WisId).HasColumnName("wisId");
+
+                entity.Property(e => e.WisLocVar1)
+                    .HasColumnName("wisLocVar1")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar10)
+                    .HasColumnName("wisLocVar10")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar11)
+                    .HasColumnName("wisLocVar11")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar12)
+                    .HasColumnName("wisLocVar12")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar13)
+                    .HasColumnName("wisLocVar13")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar14)
+                    .HasColumnName("wisLocVar14")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar15)
+                    .HasColumnName("wisLocVar15")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar16)
+                    .HasColumnName("wisLocVar16")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar17)
+                    .HasColumnName("wisLocVar17")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar18)
+                    .HasColumnName("wisLocVar18")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar19)
+                    .HasColumnName("wisLocVar19")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar2)
+                    .HasColumnName("wisLocVar2")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar20)
+                    .HasColumnName("wisLocVar20")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar3)
+                    .HasColumnName("wisLocVar3")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar4)
+                    .HasColumnName("wisLocVar4")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar5)
+                    .HasColumnName("wisLocVar5")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar6)
+                    .HasColumnName("wisLocVar6")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar7)
+                    .HasColumnName("wisLocVar7")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar8)
+                    .HasColumnName("wisLocVar8")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLocVar9)
+                    .HasColumnName("wisLocVar9")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.WisLogNo).HasColumnName("wisLogNo");
+
+                entity.Property(e => e.WisLogValid)
+                    .IsRequired()
+                    .HasColumnName("wisLogValid")
+                    .HasMaxLength(10)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.WisTestNo).HasColumnName("wisTestNo");
             });
         }
     }

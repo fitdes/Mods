@@ -69,6 +69,7 @@ namespace MODS.Utils.TestEngDb
         public decimal? TvdTemp { get; set; }
         public decimal? ThrottleSpeedDemand { get; set; }
         public decimal? DebugColumn { get; set; }
+        public decimal? PlenAirtempdemandDup1 { get; set; }
 
         public virtual LocationType LocationType { get; set; }
     }
