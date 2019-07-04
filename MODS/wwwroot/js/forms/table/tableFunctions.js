@@ -1,14 +1,136 @@
-﻿//add functions for table sorting and filtering inc. listeners
-//function to generate sort/filter options
-function generateSortFilter() {
-	//get table element
-	var table = $("#dataViewerTable")[0];
-	//get table headers
-	var headerList = [];
-	for (var i = 0; i < table.rows[0].cells.length; i++) {
-		headerList.push(table.rows[0].cells[i].innerHTML);
+﻿//static listeners
+function tableListeners() {
+	//##### accordion menus #####
+	for (var i = 0; i <= 1; i++) {
+		var accordion = $(".accordionButton").eq(i);
+		let j = i;
+		$(accordion).on("click", function () { accordionMenu(j) });
 	}
-	//get sort and filter divs and inner html
-	//add radio buttons to div html (ADD not REPLACE)
-	//add listener
+	//##### submit/reset buttons #####
+	$("#fS_sortSubmit").on("click", function () {
+		tableFilterSort('sort', null);
+		accordionMenu(0);
+	});
+	$("#fS_sortReset").on("click", function () {
+		tableFilterSort('resetSort', null);
+		accordionMenu(0);
+	});
+	$("#fS_filterRowSubmit").on("click", function () {
+		tableFilterSort('filter', null);
+		accordionMenu(1);
+	});
+	$("#fS_filterRowReset").on("click", function () {
+		tableFilterSort('resetFilter', null);
+		accordionMenu(1);
+	});
+	//##### filter radio buttons #####
+	$("#singleDefault").on("click", function () {
+		filterDropDownHide();
+	});
+}
+
+//function to generate sort/filter options
+function generateSortFilter(tableType, sort) {
+	if (sort === undefined) {
+		sort = false;
+	}
+	//get table element
+	var table = $("#" + tableType + "Table")[0];
+	//get sort and filter div inner html
+	if (sort == true) {
+		var sortHtml = $("#" + tableType + "Sort").html();
+	}
+	var filterHtml = $("#" + tableType + "Filter").html();
+	for (var i = 0; i < table.rows[0].cells.length; i++) {
+		//get value
+		var header = table.rows[0].cells[i].innerHTML;
+		//add html and set
+		if (sort == true) {
+			sortHtml += "<label><input class=\"filterSortRadio\" name=\"Sort_Inputs.Type\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
+			$("#" + tableType + "Sort").html(sortHtml);
+		}
+		filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + tableType + header.replace(" ", "") + "\" name=\"Filter_Inputs.Type\" type=\"radio\" value=\"" + header + "\" />" + header + "</label > <br />";
+		$("#" + tableType + "Filter").html(filterHtml);		
+	}
+	setTimeout(function () {
+		for (var i = 0; i < table.rows[0].cells.length; i++) {
+			//add listener for (filter) radio buttons
+			var header = table.rows[0].cells[i].innerHTML;
+			let j = i;
+			$("#" + tableType + "Filter").on("click", "#" + tableType + header.replace(" ", ""), function () {
+				filterDropDown(j, tableType);
+			});
+		}
+	}, 1000);
+}
+
+//function to show filter dropdown
+function filterDropDown(columnNo, tableType) {
+	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
+	var container = document.getElementById('fS_filter');
+	var dropdown = document.getElementById('fS_filterSelect');
+	var table = document.getElementById(tableType + 'Table');
+	//if hidden, unhide div containing dropdowns
+	if (container.style.display == 'none') {
+		container.style.display = 'inline-block';
+	}
+	//if hidden, unhide dropdown box itself
+	if (dropdown.style.display != 'inline-block') {
+		dropdown.style.display = 'inline-block';
+	}
+	//clear old options from dropdown
+	for (var x = dropdown.options.length - 1; x >= 0; x--) {
+		dropdown.remove(x)
+	}
+	//add new options to dropdown (from table) --> value selected by user is sent to server when form is submitted, used to build sql query for table
+	var options = [];
+	var i = 0;
+	for (var r = 1, n = table.rows.length; r < n; r++) {	//start at row 1 to avoid header row (0)
+		var value = table.rows[r].cells[columnNo].innerHTML;
+		//check if value is already displayed
+		if (arrayContains(options, value) != true) {
+			//if not, add to array
+			options[i] = value;
+			i++;
+		}
+	}
+	//sort array in numerical/alphabetical order
+	options.sort(naturalCompare);
+	for (var u = 0; u < options.length; u++) {
+		//create dropdown option
+		var valueOption = document.createElement('option');
+		valueOption.text = options[u];
+		valueOption.value = options[u];
+		dropdown.add(valueOption);
+	}
+}
+function filterDropDownHide() {
+	var container = document.getElementById("fS_filter");
+	if (container.style.display != 'none') {
+		container.style.display = 'none';
+	}
+}
+
+//filtering functions
+function arrayContains(array, value) {
+	//check if array co
+	var i = array.length;
+	while (i--) {
+		if (array[i] === value) {
+			return true;
+		}
+	}
+	return false;
+}
+function naturalCompare(a, b) { //sort arrays of numbers or strings using regular expressions --> no, i don't know how it works either
+	var ax = [], bx = [];
+	a.replace(/(\d+)|(\D+)/g, function (_, $1, $2) { ax.push([$1 || Infinity, $2 || ""]) });
+	b.replace(/(\d+)|(\D+)/g, function (_, $1, $2) { bx.push([$1 || Infinity, $2 || ""]) });
+	while (ax.length && bx.length) {
+		var an = ax.shift();
+		var bn = bx.shift();
+		var nn = (an[0] - bn[0]) || an[1].localeCompare(bn[1]);
+		if (nn) return nn;
+	}
+	return ax.length - bx.length;
 }
