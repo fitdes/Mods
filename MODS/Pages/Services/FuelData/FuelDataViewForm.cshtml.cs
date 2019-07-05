@@ -27,7 +27,7 @@ using MODS.Utils.FormUtils;
 namespace MODS.Pages.Services.FuelData
 {
 
-    public class FuelDataViewDataFormModel : PageModel
+    public class FuelDataViewFormModel : PageModel
     {
         [BindProperty]
         public List<decimal> pdfData { get; set; } = new List<decimal>();
@@ -36,7 +36,7 @@ namespace MODS.Pages.Services.FuelData
 
         //hosting environment for pdfs
         private IHostingEnvironment env;
-        public FuelDataViewDataFormModel(IHostingEnvironment _env)
+        public FuelDataViewFormModel(IHostingEnvironment _env)
         {
             env = _env;
         }
@@ -46,11 +46,26 @@ namespace MODS.Pages.Services.FuelData
             string html = string.Empty;
             PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
             fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, TableLists.fuelDataHtmlElements);
-            fuel_certificate.TableRows.Insert(0, new List<string>	//add header row
+            List<List<string>> condensedTableRows = new List<List<string>>();
+            foreach (List<string> row in fuel_certificate.TableRows)
+            {
+                //List<string> _row = new List<string>
+                //{
+                //    row[0],row[1]
+                //};
+                condensedTableRows.Add(new List<string>
+                {
+                    row[0],row[1]
+                }
+                );
+            }
+
+            condensedTableRows.Insert(0, new List<string>	//add header row
 			{
-                "Test", "Result", "Info"
+               "Test", "Result"
+               // "Test", "Result", "Info"
             });
-            return HtmlBuilder.BuildTable(fuel_certificate.TableRows);
+            return HtmlBuilder.BuildTable(condensedTableRows, true);
         }
 
         //add form data classes/lists to parameters of function called on submission to access form data

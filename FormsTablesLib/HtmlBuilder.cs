@@ -64,7 +64,7 @@ namespace MODS.FormsTablesLib
         #endregion
 
         //build html table
-        public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied
+        public static string BuildTable(List<List<string>> rows, bool isValidate = false)   //call inside table tags --> id etc already applied  /// bgcolor="red"
         {
             string tableHTML = null;
 
