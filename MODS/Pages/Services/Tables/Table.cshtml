@@ -15,7 +15,7 @@
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	//table
-	var (tableHtml, _) = BuildTable.Build(tableType);
+	var (tableHtml, _) = BuildTable.Build(tableType, "single");
 }
 
 <head>
@@ -46,7 +46,7 @@
 				</div>
 				<div class="filterSortDiv">
 					<div class="filterSortTextDiv">Current Sort:</div>
-					<div id="fS_sortCurrentDiv">Default</div>
+					<div id="fS_singleSortCurrentDiv">Default</div>
 				</div>
 				<div class="filterSortDiv fS_buttons">
 					<button class="filterSortButton" id="fS_singleSortSubmit" type="button">Sort</button>
@@ -69,7 +69,7 @@
 				</div>
 				<div class="filterSortDiv">
 					<div class="filterSortTextDiv">Current Filters:</div>
-					<div id="fS_filterRowCurrentDiv">None</div>
+					<div id="fS_singleFilterCurrentDiv">None</div>
 				</div>
 				<div class="filterSortDiv fS_buttons">
 					<button class="filterSortButton" id="fS_singleFilterSubmit" type="button">Filter</button>

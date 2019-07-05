@@ -9,13 +9,13 @@ namespace MODS.Utils.TableUtils
 {
 	public static class LINQStringBuilder
 	{
-		public static (string, string, string, string) BuildAll(List<TableColumn> rows, string siteArea, string tableType, string sortFilter, 
+		public static (string, string, string, string) BuildAll(List<TableColumn> rows, string siteArea, string editUpdate, string sortFilter, 
 			string column, string value, string defaultSortColumn, string defaultSortValue)
 		{
 			string select = Select(rows);
-			string sort = Sort(siteArea, tableType, sortFilter, column, value, defaultSortColumn, defaultSortValue);
-			string filter = Filter(siteArea, tableType, sortFilter, column, value);
-			string display = Display(siteArea, tableType, sortFilter, column, value);
+			string sort = Sort(siteArea, editUpdate, sortFilter, column, value, defaultSortColumn, defaultSortValue);
+			string filter = Filter(siteArea, editUpdate, sortFilter, column, value);
+			string display = Display(siteArea, editUpdate, sortFilter, column, value);
 			return (select, sort, filter, display);
 		}
 		private static string Select(List<TableColumn> rows)
@@ -32,14 +32,14 @@ namespace MODS.Utils.TableUtils
 			select += ")";
 			return select;
 		}
-		private static string Sort(string siteArea, string tableType, string sortFilter,	string column, string value, 
+		private static string Sort(string siteArea, string editUpdate, string sortFilter, string column, string value, 
 			string defaultSortCol, string defaultSortValue)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			string sortCol = null;
 			string sortValue = null;
-			string sessionSortCol = http.HttpContext.Session.GetString(siteArea + "_" + tableType + DataViewerSessionNames.sortColumn);
-			string sessionSortValue = http.HttpContext.Session.GetString(siteArea + "_" + tableType + DataViewerSessionNames.sortColumnValue);
+			string sessionSortCol = http.HttpContext.Session.GetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
+			string sessionSortValue = http.HttpContext.Session.GetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
 			if (sessionSortCol != null)
 				sortCol = sessionSortCol;
 			if (sessionSortValue != null)
@@ -61,13 +61,13 @@ namespace MODS.Utils.TableUtils
 				}
 				if (sortCol == "default")
 				{
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.sortColumn);
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.sortColumnValue);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
 				}
 				else
 				{
-					http.HttpContext.Session.SetString(siteArea + "_" + tableType + DataViewerSessionNames.sortColumn, sortCol);
-					http.HttpContext.Session.SetString(siteArea + "_" + tableType + DataViewerSessionNames.sortColumnValue, sortValue);
+					http.HttpContext.Session.SetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn, sortCol);
+					http.HttpContext.Session.SetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue, sortValue);
 				}
 			}
 			if (sortCol == null || sortFilter == "resetSort")
@@ -76,20 +76,20 @@ namespace MODS.Utils.TableUtils
 				sortValue = defaultSortValue;
 				if (sortFilter == "resetSort")
 				{
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.sortColumn);
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.sortColumnValue);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
 				}
 			}
 			sortString = sortCol + " " + sortValue;
 			return sortString;
 		}
-		private static string Filter(string siteArea, string tableType, string sortFilter, string column, string value)
+		private static string Filter(string siteArea, string editUpdate, string sortFilter, string column, string value)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			List<string> rowFilters = new List<string>();
-			List<string> sessionRowFilters = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + tableType + DataViewerSessionNames.filterRow);
+			List<string> sessionRowFilters = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
 			List<string> rowFilterValues = new List<string>();
-			List<string> sessionRowFilterValues = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + tableType + DataViewerSessionNames.filterRowValues);
+			List<string> sessionRowFilterValues = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
 			if (sessionRowFilters != null)
 				rowFilters = sessionRowFilters;
 			if (sessionRowFilterValues != null)
@@ -101,8 +101,8 @@ namespace MODS.Utils.TableUtils
 				if (column == "default")
 				{
 					defaultFilter = true;
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.filterRow);
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.filterRowValues);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
 				}
 				else
 				{
@@ -136,8 +136,8 @@ namespace MODS.Utils.TableUtils
 						rowFilters.Add(column);
 						rowFilterValues.Add(value);
 					}
-					http.HttpContext.Session.SetObject(siteArea + "_" + tableType + DataViewerSessionNames.filterRow, rowFilters);
-					http.HttpContext.Session.SetObject(siteArea + "_" + tableType + DataViewerSessionNames.filterRowValues, rowFilterValues);
+					http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow, rowFilters);
+					http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues, rowFilterValues);
 				}
 			}
 			if (defaultFilter || rowFilters == null || rowFilters.Count == 0 || sortFilter == "resetFilter")
@@ -145,8 +145,8 @@ namespace MODS.Utils.TableUtils
 				rowFilterString = "1 = 1";
 				if (sortFilter == "resetFilter")
 				{
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.filterRow);
-					http.HttpContext.Session.Remove(siteArea + "_" + tableType + DataViewerSessionNames.filterRowValues);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
+					http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
 				}
 			}
 			else
@@ -160,13 +160,13 @@ namespace MODS.Utils.TableUtils
 			}
 			return rowFilterString;
 		}
-		private static string Display(string siteArea, string tableType, string sortFilter, string column, string value)
+		private static string Display(string siteArea, string editUpdate, string sortFilter, string column, string value)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			List<string> displayCols = new List<string>();
 			List<string> displayValues = new List<string>();
-			List<string> sessionCols = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + tableType + "_" + sortFilter + DataViewerSessionNames.displayColumns);
-			List<string> sessionValues = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + tableType + "_" + sortFilter + DataViewerSessionNames.displayValues);
+			List<string> sessionCols = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayColumns);
+			List<string> sessionValues = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayValues);
 			string displayString = null;
 			if (sortFilter != "none" && sortFilter != "resetSort" && sortFilter != "resetFilter")
 			{
@@ -194,16 +194,16 @@ namespace MODS.Utils.TableUtils
 				}
 				if (sortFilter == "filter")
 				{
-					http.HttpContext.Session.SetObject(siteArea + "_" + tableType + "_" + sortFilter + DataViewerSessionNames.displayColumns, displayCols);
-					http.HttpContext.Session.SetObject(siteArea + "_" + tableType + "_" + sortFilter + DataViewerSessionNames.displayValues, displayValues);
+					http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayColumns, displayCols);
+					http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayValues, displayValues);
 				}
 			}
 			else if (sortFilter == "resetSort" || sortFilter == "resetFilter")
 			{
 				if (sortFilter == "resetFilter")
 					sortFilter = "filter";
-				http.HttpContext.Session.Remove(siteArea + "_" + tableType + "_" + sortFilter + DataViewerSessionNames.displayColumns);
-				http.HttpContext.Session.Remove(siteArea + "_" + tableType + "_" + sortFilter + DataViewerSessionNames.displayValues);
+				http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayColumns);
+				http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayValues);
 				displayString = "None";
 			}
 			return displayString;

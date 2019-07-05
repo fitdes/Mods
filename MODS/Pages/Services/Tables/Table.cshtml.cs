@@ -8,10 +8,9 @@ namespace MODS.Pages.Services.Tables
 {
 	public class TableModel : PageModel
 	{
-		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string table = null)
+		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
 		{
-			//convert columns
-			var (html, display) = BuildTable.Build(RouteData.Values["text"].ToString(), sortFilter, column, value, table);	//hardcode tableType for eM
+			var (html, display) = BuildTable.Build(RouteData.Values["text"].ToString(), editUpdate, sortFilter, ConvertColumnNames.Convert(column), value);
 			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
 		}
 	}

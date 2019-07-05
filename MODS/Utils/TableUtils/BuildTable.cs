@@ -6,7 +6,7 @@ namespace MODS.Utils.TableUtils
 {
 	public static class BuildTable
 	{
-		public static (string, string) Build(string tableType, string sortFilter = null, string column = null, string value = null, string table = null)
+		public static (string, string) Build(string tableType, string editUpdate, string sortFilter = null, string column = null, string value = null)
 		{
 			string select = null;
 			string sort = null;
@@ -18,7 +18,7 @@ namespace MODS.Utils.TableUtils
 			switch (tableType)
 			{
 				case "Eng":
-					(select, sort, filter, display) = LINQStringBuilder.BuildAll(TableColumnLists.engTableColumns, "dataViewer", null, sortFilter,
+					(select, sort, filter, display) = LINQStringBuilder.BuildAll(TableColumnLists.engTableColumns, "dataViewer", editUpdate, sortFilter,
 					column, value, "engUpdated", "DESC");
 					tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
 					break;
