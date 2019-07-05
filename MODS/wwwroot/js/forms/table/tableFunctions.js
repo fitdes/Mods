@@ -1,8 +1,5 @@
 ﻿//static listeners
-function tableListeners(tableType, sort) {
-	if (sort === undefined) {
-		sort = false;
-	}
+function tableListeners(tableType) {
 	//##### accordion menus #####
 	for (var i = 0; i <= 1; i++) {
 		var accordion = $(".accordionButton").eq(i);
@@ -10,24 +7,38 @@ function tableListeners(tableType, sort) {
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}
 	//##### submit/reset buttons #####
-	/*if (sort == false) {
-		$("#fS_sortSubmit").on("click", function () {
-			tableFilterSort('sort', null);
-			accordionMenu(0);
-		});
-		$("#fS_sortReset").on("click", function () {
-			tableFilterSort('resetSort', null);
-			accordionMenu(0);
-		});
+	switch (tableType) {
+		case "edit":
+		case "update":
+			$("#fS_" + tableType + "FilterSubmit").on("click", function () {
+				tableFilterSort('filter', null);
+				accordionMenu(n = (tableType != "edit") ? 0 : 1);
+			});
+			$("#fS_" + tableType + "FilterReset").on("click", function () {
+				tableFilterSort('resetFilter', null);
+				accordionMenu(n = (tableType != "edit") ? 0 : 1);
+			});
+			break;
+		case "single":
+		default:
+			$("#fS_" + tableType + "SortSubmit").on("click", function () {
+				tableFilterSort('sort', null);
+				accordionMenu(0);
+			});
+			$("#fS_" + tableType + "SortReset").on("click", function () {
+				tableFilterSort('resetSort', null);
+				accordionMenu(0);
+			});
+			$("#fS_" + tableType + "FilterSubmit").on("click", function () {
+				tableFilterSort('filter', null);
+				accordionMenu(1);
+			});
+			$("#fS_" + tableType + "FilterReset").on("click", function () {
+				tableFilterSort('resetFilter', null);
+				accordionMenu(1);
+			});
+			break;
 	}
-	$("#fS_filterSubmit").on("click", function () {
-		tableFilterSort('filter', null);
-		accordionMenu(1);
-	});
-	$("#fS_filterReset").on("click", function () {
-		tableFilterSort('resetFilter', null);
-		accordionMenu(1);
-	});*/ //SORT OUT
 	//##### filter radio buttons #####
 	$("#" + tableType + "Filter").on("click", "#" + tableType + "Default", function () {
 		filterDropDownHide(tableType);
