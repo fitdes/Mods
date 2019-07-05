@@ -1,6 +1,18 @@
 ﻿//js functions to make div hiding and showing work on enter menu
 //only one div should be shown at a time --> need to both show the required table and hide the other one
 
+function enterMenuListeners() {
+	//##### buttons #####
+	//update
+	$("#updateButton").on("click", function () {
+		showUpdate();
+	});
+	//edit
+	$("#editButton").on("click", function () {
+		showEdit();
+	});
+}
+
 function showUpdate() {
 	var update = document.getElementById("enterMenuUpdateDiv");
 	var edit = document.getElementById("enterMenuEditDiv");

@@ -68,13 +68,10 @@ namespace MODS.Pages.Services.EngineTestRecord
 				//fuel tank
 
 				//health checks
-				if (healthCheck.EngHealthTestNo != null)
-				{
-					healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
-					healthCheck.TestRecordId = testRecordId;
-					context.EngHealth.Add(healthCheck);
-					context.SaveChanges();
-				}
+				healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
+				healthCheck.TestRecordId = testRecordId;
+				context.EngHealth.Add(healthCheck);
+				context.SaveChanges();
 				//oil service
 				if (oilService.OilTestNo != null)
 				{

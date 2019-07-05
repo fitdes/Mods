@@ -1,4 +1,5 @@
-﻿using MODS.FormsTablesLib;
+﻿using FormsTablesLib;
+using MODS.FormsTablesLib;
 using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 
@@ -12,19 +13,39 @@ namespace MODS.Utils.TableUtils
 			string sort = null;
 			string filter = null;
 			string display = null;
+			List<TableColumn> tableColumns = new List<TableColumn>();
 			List<dynamic> tableData = new List<dynamic>();
 
 			//massive case statement --> sorry lads
 			switch (tableType)
 			{
 				case "Eng":
-					(select, sort, filter, display) = LINQStringBuilder.BuildAll(TableColumnLists.engTableColumns, "dataViewer", editUpdate, sortFilter,
-					column, value, "engUpdated", "DESC");
-					tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
+					if (editUpdate == "edit")
+					{
+						tableColumns = TableColumnLists.engEditTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "engineConfig_enterMenu", editUpdate, sortFilter,
+							column, value, "engUpdated", "DESC");
+						tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
+					}
+					else if (editUpdate == "update")
+					{
+						tableColumns = TableColumnLists.engUpdateTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "engineConfig_enterMenu", editUpdate, sortFilter,
+							column, value, "engUpdated", "DESC");
+						tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
+					}
+					else
+					{
+						tableColumns = TableColumnLists.engTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", editUpdate, sortFilter,
+							column, value, "engUpdated", "DESC");
+						tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
+					}
 					break;
 				default:
 					break;
 			}
+			ValueToHtml.Convert(tableData, tableColumns);
 			return (HtmlBuilder.BuildTable(tableData), display);
 		}
 	}

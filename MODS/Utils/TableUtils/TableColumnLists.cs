@@ -23,6 +23,26 @@ namespace MODS.Utils.TableUtils
 			new TableColumn { SqlColumnName = "RodLength", HeaderName = "Rod_Length" },
 			new TableColumn { SqlColumnName = "Cr", HeaderName = "Compression_Ratio" }
 		};
+		public static List<TableColumn> engEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "EngId", HeaderName = "Link", Html = "" },
+			new TableColumn { SqlColumnName = "EngNumb", HeaderName = "Engine_Number" },
+			new TableColumn { SqlColumnName = "EngDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "(Project.ProjectCode + \" \" + Project.EngineType)", HeaderName = "Project_Code" },
+			new TableColumn { SqlColumnName = "LocationType.LocationType1", HeaderName = "Location" },
+			new TableColumn { SqlColumnName = "(Employee.LastName + \", \" + Employee.FirstName)", HeaderName = "Author" },
+			new TableColumn { SqlColumnName = "EngUpdated", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> engUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "EngId", HeaderName = "Link", Html = "" },
+			new TableColumn { SqlColumnName = "EngNumb", HeaderName = "Engine_Number" },
+			new TableColumn { SqlColumnName = "EngDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "(Project.ProjectCode + \" \" + Project.EngineType)", HeaderName = "Project_Code" },
+			new TableColumn { SqlColumnName = "LocationType.LocationType1", HeaderName = "Location" },
+			new TableColumn { SqlColumnName = "(Employee.LastName + \", \" + Employee.FirstName)", HeaderName = "Author" },
+			new TableColumn { SqlColumnName = "EngUpdated", HeaderName = "Date_Updated" }
+		};
 		#endregion
 	}
 }

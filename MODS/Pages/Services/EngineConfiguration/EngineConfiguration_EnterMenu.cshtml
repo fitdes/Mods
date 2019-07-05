@@ -1,5 +1,6 @@
 ﻿@page
 @using MODS.Utils.SessionUtils;
+@using MODS.Utils.TableUtils
 @model MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel
 @{
 	//menu for creating new forms and updating previously created (but not submitted) forms
@@ -16,11 +17,9 @@
 	//clear data on back
 	ClearSession.Form("engineConfig");
 
-	//table html
-	string htmlUpdate = null;
-	string htmlEdit = null;
-	(htmlUpdate, _) = Model.BuildTableWrapper(null, null, null, "update");
-	(htmlEdit, _) = Model.BuildTableWrapper(null, null, null, "edit");
+	//table
+	var (editHtml, _) = BuildTable.Build("Eng", "edit");
+	var (updateHtml, _) = BuildTable.Build("Eng", "update");
 }
 
 <head>
@@ -29,9 +28,7 @@
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
 	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/enterMenuTables.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/enterMenuListeners.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/engineConfigEnterMenuListeners.js" type="text/javascript"></script>
+	<script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js"></script>
 
 	<link rel="stylesheet" href="~/css/accordion.min.css" />
@@ -61,33 +58,27 @@
 				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
 					<div class="accordionPanelDiv">
-						<div class="filterSortDiv">
+						<div class="filterSortDiv" id="updateFilter">
 							<div class="filterSortTextDiv">Filter By:</div>
-							<label><input class="filterSortRadio" id="fS_updateReset" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-							<label><input class="filterSortRadio" id="fS_updateEngNumb" name="Update_Filter.Type" type="radio" value="EngNumb" />Engine Number</label><br />
-							<label><input class="filterSortRadio" id="fS_updateEngDesc" name="Update_Filter.Type" type="radio" value="EngDesc" />Description</label><br />
-							<label><input class="filterSortRadio" id="fS_updateProjectCode" name="Update_Filter.Type" type="radio" value="Project.ProjectCode Project.EngineType" />Project</label><br />
-							<label><input class="filterSortRadio" id="fS_updateLocation" name="Update_Filter.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
-							<label><input class="filterSortRadio" id="fS_updateUser" name="Update_Filter.Type" type="radio" value="Employee.LastName Employee.FirstName" />Author</label><br />
-							<label><input class="filterSortRadio" id="fS_updateDate" name="Update_Filter.Type" type="radio" value="EngUpdated" />Date Updated</label><br />
+							<label><input class="filterSortRadio" id="updateDefault" name="updateFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
 						</div>
 						<div class="filterSortDiv fS_filterValues" id="fS_update" style="display: none">
 							<div class="filterSortTextDiv">Value:</div>
-							<select class="filterSortSelect" id="fS_updateSelect" style="display: none" name="Update_Filter.Value"></select>
+							<select class="filterSortSelect" id="fS_updateSelect" style="display: none"></select>
 						</div>
 						<div class="filterSortDiv">
 							<div class="filterSortTextDiv">Current Filters:</div>
-							<div id="fS_updateCurrentDiv">Default</div>
+							<div id="fS_updateFilterCurrentDiv">Default</div>
 						</div>
 						<div class="filterSortDiv fS_buttons">
-							<button class="filterSortButton" id="fS_updateSubmit" type="button">Filter</button>
-							<button class="filterSortButton" id="fS_updateResetButton" type="button">Reset</button>
+							<button class="filterSortButton" id="fS_updateFilterSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_updateFilterReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>
 			</form>
 			<div class="enterMenuTableDiv">
-				<table id="enterMenuUpdateTable">@Html.Raw(htmlUpdate)</table>
+				<table id="updateTable">@Html.Raw(updateHtml)</table>
 			</div>
 		</div>
 	</div>
@@ -103,33 +94,27 @@
 				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
 					<div class="accordionPanelDiv">
-						<div class="filterSortDiv">
+						<div class="filterSortDiv" id="editFilter">
 							<div class="filterSortTextDiv">Filter By:</div>
-							<label><input class="filterSortRadio" id="fS_editReset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-							<label><input class="filterSortRadio" id="fS_editEngNumb" name="Edit_Filter.Type" type="radio" value="EngNumb" />Engine Number</label><br />
-							<label><input class="filterSortRadio" id="fS_editEngDesc" name="Edit_Filter.Type" type="radio" value="EngDesc" />Description</label><br />
-							<label><input class="filterSortRadio" id="fS_editProjectCode" name="Edit_Filter.Type" type="radio" value="Project.ProjectCode Project.EngineType" />Project</label><br />
-							<label><input class="filterSortRadio" id="fS_editLocation" name="Edit_Filter.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
-							<label><input class="filterSortRadio" id="fS_editUser" name="Edit_Filter.Type" type="radio" value="Employee.LastName Employee.FirstName" />Author</label><br />
-							<label><input class="filterSortRadio" id="fS_editDate" name="Edit_Filter.Type" type="radio" value="EngUpdated" />Date Updated</label><br />
+							<label><input class="filterSortRadio" id="editDefault" name="editFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
 						</div>
 						<div class="filterSortDiv fS_filterValues" id="fS_edit" style="display: none">
 							<div class="filterSortTextDiv">Value:</div>
-							<select class="filterSortSelect" id="fS_editSelect" style="display: none" name="Edit_Filter.Value"></select>
+							<select class="filterSortSelect" id="fS_editSelect" style="display: none"></select>
 						</div>
 						<div class="filterSortDiv">
 							<div class="filterSortTextDiv">Current Filters:</div>
-							<div id="fS_editCurrentDiv">Default</div>
+							<div id="fS_editFilterCurrentDiv">Default</div>
 						</div>
 						<div class="filterSortDiv fS_buttons">
-							<button class="filterSortButton" id="fS_editSubmit" type="button">Filter</button>
-							<button class="filterSortButton" id="fS_editResetButton" type="button">Reset</button>
+							<button class="filterSortButton" id="fS_editFilterSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_editFilterReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>
 			</form>
 			<div class="enterMenuTableDiv">
-				<table id="enterMenuEditTable">@Html.Raw(htmlEdit)</table>
+				<table id="editTable">@Html.Raw(editHtml)</table>
 			</div>
 			<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>
@@ -137,7 +122,10 @@
 
 	<script>
 		enterMenuListeners();
-		engineConfigEnterMenuListeners();
+		tableListeners("edit");
+		tableListeners("update");
+		generateSortFilter("edit", false);
+		generateSortFilter("update", false);
 	</script>
 
 	@section scripts {

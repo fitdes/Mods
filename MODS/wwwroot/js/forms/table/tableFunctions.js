@@ -1,21 +1,23 @@
 ﻿//static listeners
 function tableListeners(editUpdate) {
-	//##### accordion menus #####
-	for (var i = 0; i <= 1; i++) {
-		var accordion = $(".accordionButton").eq(i);
-		let j = i;
-		$(accordion).on("click", function () { accordionMenu(j) });
+	if (editUpdate == "single" || editUpdate == "edit") {	//to prevent two listeners getting attached to the same event
+		//##### accordion menus #####
+		for (var i = 0; i <= 1; i++) {
+			var accordion = $(".accordionButton").eq(i);
+			let j = i;
+			$(accordion).on("click", function () { accordionMenu(j) });
+		}
 	}
 	//##### submit/reset buttons #####
 	switch (editUpdate) {
 		case "edit":
 		case "update":
 			$("#fS_" + editUpdate + "FilterSubmit").on("click", function () {
-				tableFilterSort('filter', null);
+				tableFilterSort('filter', editUpdate);
 				accordionMenu(n = (editUpdate != "edit") ? 0 : 1);
 			});
 			$("#fS_" + editUpdate + "FilterReset").on("click", function () {
-				tableFilterSort('resetFilter', null);
+				tableFilterSort('resetFilter', editUpdate);
 				accordionMenu(n = (editUpdate != "edit") ? 0 : 1);
 			});
 			break;
@@ -62,10 +64,10 @@ function generateSortFilter(editUpdate, sort) {
 		var header = table.rows[0].cells[i].innerHTML;
 		//add html and set
 		if (sort == true) {
-			sortHtml += "<label><input class=\"filterSortRadio\" name=\"Sort_Inputs.Type\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
+			sortHtml += "<label><input class=\"filterSortRadio\" name=\"" + editUpdate + "SortInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
 			$("#" + editUpdate + "Sort").html(sortHtml);
 		}
-		filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(" ", "") + "\" name=\"Filter_Inputs.Type\" type=\"radio\" value=\"" + header + "\" />" + header + "</label > <br />";
+		filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(" ", "") + "\" name=\"" + editUpdate + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label > <br />";
 		$("#" + editUpdate + "Filter").html(filterHtml);		
 	}
 	setTimeout(function () {

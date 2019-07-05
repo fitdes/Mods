@@ -296,13 +296,13 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
 function tableFilterSort(sortFilter, editUpdate) {
     var col = null;
 	var value = null;
-    if (sortFilter == "filter") {
-		col = $("input[name='Filter_Inputs.Type']:checked").val();
+	if (sortFilter == "filter") {
+		col = $("input[name='" + editUpdate + "FilterInputs']:checked").val();
 		value = $("#fS_" + editUpdate + "Select").val();
     }
-    else if (sortFilter == "sort") {
-        col = $("input[name='Sort_Inputs.Type']:checked").val();
-        value = $("input[name='Sort_Inputs.Order']:checked").val();
+	else if (sortFilter == "sort") {
+		col = $("input[name='" + editUpdate + "SortInputs']:checked").val();
+		value = $("input[name='" + editUpdate + "SortOrder']:checked").val();
     }
 	var pathname = window.location.pathname;
 	var handler = "?handler=BuildTable";

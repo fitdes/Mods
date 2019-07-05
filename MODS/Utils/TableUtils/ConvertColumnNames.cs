@@ -10,6 +10,9 @@
 			switch(column)
 			{
 				//engine
+				case "Link":
+					column = "EngId";
+					break;
 				case "Engine Number":
 					column = "EngNumb";
 					break;

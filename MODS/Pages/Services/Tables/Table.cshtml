@@ -36,13 +36,13 @@
 			<div class="accordionPanelDiv">
 				<div class="filterSortDiv" id="singleSort">
 					<div class="filterSortTextDiv">Sort By:</div>
-					<label><input class="filterSortRadio" name="Sort_Inputs.Type" type="radio" value="default" checked="checked" />Default (Date Desc.)</label><br />
+					<label><input class="filterSortRadio" name="singleSortInputs" type="radio" value="default" checked="checked" />Default (Date Desc.)</label><br />
 					<!--other options generated programatically by javascript-->
 				</div>
 				<div class="filterSortDiv">
 					<div class="filterSortTextDiv">Order:</div>
-					<input class="filterSortRadio" name="Sort_Inputs.Order" type="radio" value="ASC" checked="checked" />Ascending<br />
-					<input class="filterSortRadio" name="Sort_Inputs.Order" type="radio" value="DESC" />Descending<br />
+					<input class="filterSortRadio" name="singleSortOrder" type="radio" value="ASC" checked="checked" />Ascending<br />
+					<input class="filterSortRadio" name="singleSortOrder" type="radio" value="DESC" />Descending<br />
 				</div>
 				<div class="filterSortDiv">
 					<div class="filterSortTextDiv">Current Sort:</div>
@@ -61,11 +61,11 @@
 			<div class="accordionPanelDiv">
 				<div class="filterSortDiv" id="singleFilter">
 					<div class="filterSortTextDiv">Filter By:</div>
-					<label><input class="filterSortRadio" id="singleDefault" name="Filter_Inputs.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
+					<label><input class="filterSortRadio" id="singleDefault" name="singleFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
 				</div>
 				<div class="filterSortDiv fS_filterValues" id="fS_single" style="display: none">
 					<div class="filterSortTextDiv">Value:</div>
-					<select class="filterSortSelect" id="fS_singleSelect" hidden="hidden" name="Filter_Inputs.Value"></select>
+					<select class="filterSortSelect" id="fS_singleSelect" hidden="hidden"></select>
 				</div>
 				<div class="filterSortDiv">
 					<div class="filterSortTextDiv">Current Filters:</div>
