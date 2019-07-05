@@ -50,13 +50,14 @@ namespace MODS.Utils.FuelDataUtils
             //structure to hold metadata
             PdfDataTags.MetaData metaData = new PdfDataTags.MetaData(FileName, fuel, FuelCertStringToList.ExtractFuelBlend(fullText), FuelCertStringToList.ExtractDate(fullText));
 
-            string hydrogen = "";
-            string carbon = "";
-            string oxygen = "";
-            string hcRatio = "";
-            string ocRatio = "";
-            string afrStoic = "";
-            string afrStoicOx = "";
+            double? hydrogen = null;
+            double? carbon = null;
+            double? oxygen = null;
+            double? hcRatio = null;
+            double? ocRatio = null;
+            double? afrStoic = null;
+            double? afrStoicOx = null;
+            double? hcoSanity = null;
 
             //pulls paginated rows into single structure
             List<List<string>> tableRow = new List<List<string>>();
@@ -67,28 +68,32 @@ namespace MODS.Utils.FuelDataUtils
                     tableRow.Add(tableData[i].TableRows[j]);
                     if (tableData[i].TableRows[j][0] == "Hydrogen" && tableData[i].TableRows[j][2] == "Pass")
                     {
-                        hydrogen = tableData[i].TableRows[j][1];
+                        hydrogen = Convert.ToDouble(tableData[i].TableRows[j][1]);
                     }
                     if (tableData[i].TableRows[j][0] == "Carbon" && tableData[i].TableRows[j][2] == "Pass")
                     {
-                        carbon = tableData[i].TableRows[j][1];
+                        carbon = Convert.ToDouble(tableData[i].TableRows[j][1]);
                     }
                     if (tableData[i].TableRows[j][0] == "Oxygen" && tableData[i].TableRows[j][2] == "Pass")
                     {
-                        oxygen = tableData[i].TableRows[j][1];
+                        oxygen = Convert.ToDouble(tableData[i].TableRows[j][1]);
                     }
                 }
             }
-
-            if (carbon != "")
+            /*
+    calculate hc and oc ratios, AFR unox and AFR ox.
+    sanity check on H+C+O.
+*/
+            if (carbon != null)
             {
-                if (hydrogen != "")
+                if (hydrogen != null)
                 {
-                    hcRatio = (((Convert.ToDouble(hydrogen)) / (Convert.ToDouble(carbon))) * (12.01 / 1.008)).ToString();
+                    hcRatio = Convert.ToDouble(hydrogen) / Convert.ToDouble(carbon) * (12.01 / 1.008);
                     tableRow.Add(new List<string>
                     {
-                        "HCRatio",hcRatio,"Pass"
+                        "HCRatio",Math.Round((Double)hcRatio,3).ToString(),"Pass"
                     });
+                    afrStoic = (34.562 * (4 + Convert.ToDouble(hcRatio)) / (12.011 + (1.008 * Convert.ToDouble(hcRatio))));
                 }
                 else
                 {
@@ -97,13 +102,15 @@ namespace MODS.Utils.FuelDataUtils
                         "HCRatio","NaN","Fail"
                     });
                 }
-                if (oxygen != "")
+                if (oxygen != null)
                 {
-                    ocRatio = (((Convert.ToDouble(oxygen)) / (Convert.ToDouble(carbon))) * (12.01 / 16)).ToString();
+                    ocRatio = Convert.ToDouble(oxygen) / Convert.ToDouble(carbon) * (12.01 / 16);
                     tableRow.Add(new List<string>
                     {
-                        "OCRatio",ocRatio,"Pass"
+                        "OCRatio",Math.Round((Double)ocRatio,5).ToString(),"Pass"
                     });
+                    afrStoicOx = (4 + hcRatio - 2 * ocRatio) * (32 + 3.773 * 28.16) / (4 * (12.011 + 1.008 * hcRatio + 16 * ocRatio));
+
                 }
                 else
                 {
@@ -113,11 +120,51 @@ namespace MODS.Utils.FuelDataUtils
                     });
                 }
             }
+            if (afrStoic != null)
+            {
+                tableRow.Add(new List<string>
+                    {
+                        "AFRSt",Math.Round((Double)afrStoic,2).ToString(),"Pass"
+                    });
+            }
+            else
+            {
+                tableRow.Add(new List<string>
+                    {
+                        "AFRSt","NaN","Fail"
+                    });
+            }
+            if (afrStoicOx != null)
+            {
+                tableRow.Add(new List<string>
+                    {
+                        "AFRStOx",Math.Round((Double)afrStoicOx,2).ToString(),"Pass"
+                    });
+            }
+            else
+            {
+                tableRow.Add(new List<string>
+                    {
+                        "AFRStOx","NaN","Fail"
+                    });
+            }
 
-            /*
-    calculate hc and oc ratios, AFR unox and AFR ox.
-    sanity check on H+C+O.
-*/
+            hcoSanity = carbon + hydrogen + oxygen;
+            if ((Math.Abs(hcoSanity.Value - 100.0)) < 1)
+            {
+                tableRow.Add(new List<string>
+                {
+                    "H+C+O",Math.Round((Double)hcoSanity,2).ToString(),"Pass"
+                });
+            }
+            else
+            {
+                tableRow.Add(new List<string>
+                {
+                    "H+C+O",Math.Round((Double)hcoSanity,2).ToString(),"Fail"
+                });
+            }
+
 
             //find date and blend to show on screen
 
