@@ -56,6 +56,10 @@ namespace MODS.Utils.TableUtils
 			new TableColumn { SqlColumnName = "CellHours", HeaderName = "Cell_Hours" },
 			new TableColumn { SqlColumnName = "TestRecordUpdated", HeaderName = "Date" },
 			new TableColumn { SqlColumnName = "(Employee.LastName + \", \" + Employee.FirstName)", HeaderName = "Engineer" },
+			//can do if statements (using ternary operator - condition ? true : false) inside linq queries!
+			new TableColumn { SqlColumnName = "(EngHealth.Count > 0 ? \"Yes\" : \"No\")", HeaderName = "Health_Checks" },
+			new TableColumn { SqlColumnName = "(OilMeas.Count > 0 ? \"Yes\" : \"No\")", HeaderName = "Oil_Samples" },
+			new TableColumn { SqlColumnName = "(Oil.Count > 0 ? \"Yes\" : \"No\")", HeaderName = "Oil_Service" }
 		};
 		#endregion
 	}
