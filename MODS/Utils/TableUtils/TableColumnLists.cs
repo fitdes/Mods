@@ -61,6 +61,15 @@ namespace MODS.Utils.TableUtils
 			new TableColumn { SqlColumnName = "(OilMeas.Count > 0 ? \"Yes\" : \"No\")", HeaderName = "Oil_Samples" },
 			new TableColumn { SqlColumnName = "(Oil.Count > 0 ? \"Yes\" : \"No\")", HeaderName = "Oil_Service" }
 		};
+		public static List<TableColumn> testRecordEngHealthColumns = new List<TableColumn> {
+
+		};
+		public static List<TableColumn> testRecordOilSamplesColumns = new List<TableColumn> {
+
+		};
+		public static List<TableColumn> testRecordOilServiceColumns = new List<TableColumn> {
+
+		};
 		#endregion
 	}
 }

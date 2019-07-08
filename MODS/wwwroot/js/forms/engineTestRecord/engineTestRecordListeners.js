@@ -68,6 +68,13 @@
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
+	$("#engineTestRecord_testRecordHistoryDropDown").on("click", function () {
+		var dropDownClicks = $(this).data("dropDownClicks");
+		if (dropDownClicks) {
+			tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
+		}
+		$(this).data("dropDownClicks", !dropDownClicks);
+	});
 	// ##### number of oil samples #####
 	$("input[name='noOilSamples']:radio").on("change", function () {
 		noOilSamples($(this).val());

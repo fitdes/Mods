@@ -426,13 +426,14 @@ function tableTestRecord(value) {
 			sortFilter: "filter",
 			column: null,
 			value: value,
-			editUpdate: "single"
+			editUpdate: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
 		},
 		success: function (data) {
 			var dataArr = $.parseJSON(data);
 			$("#singleTable").html(dataArr[0]);
 			if (dataArr[0] != null) {
-				$("#singleTable").prop("hidden", false);
+				$("#testRecordHistoryTableDiv").prop("hidden", false);
+				$("#engineTestRecord_testRecordHistoryDropDown").prop("disabled", false);
 				$("#noDataWarning").prop("hidden", true);
 				//resize panel
 				if (document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight) {
@@ -440,7 +441,8 @@ function tableTestRecord(value) {
 				}
 			}
 			else {
-				$("#singleTable").prop("hidden", true);
+				$("#testRecordHistoryTableDiv").prop("hidden", true);
+				$("#engineTestRecord_testRecordHistoryDropDown").prop("disabled", true);
 				$("#noDataWarning").prop("hidden", false);
 			}
 			$("#testRecordHistoryDiv").prop("hidden", false);

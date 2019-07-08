@@ -340,17 +340,19 @@
 			<!--show on engine selection, load-->
 			<button class="accordionButton" type="button">Test Record History</button>
 			<div class="accordionPanelDiv" id="engineTestRecord_testRecordHistoryAccordionPanel">
-				<div class="tableDiv">
-					<select class="formInput" style="width: 30%" id="engineTestRecord_testRecordHistoryDropDown">
+				<div id="testRecordHistoryTableDiv">
+					<select class="formInput" style="width: 30%" id="engineTestRecord_testRecordHistoryDropDown" disabled="disabled">
 						<option>Test Records Only</option>
 						<option>Engine Health Checks</option>
 						<option>Oil Samples</option>
 						<option>Oil Service</option>
 					</select>
 					<hr />
-					<table id="singleTable" hidden="hidden">@Html.Raw(tableHtml)</table>
-					<span style="color: red" id="noDataWarning" hidden="hidden">No Test Record History Found for Specified Engine Number!</span>
+					<div class="tableDiv">
+						<table id="singleTable">@Html.Raw(tableHtml)</table>
+					</div>
 				</div>
+				<span style="color: red" id="noDataWarning" hidden="hidden">No Test Record History Found for Specified Engine Number!</span>
 			</div>
 		</div>
 
