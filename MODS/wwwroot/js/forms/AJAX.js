@@ -57,7 +57,7 @@
             alert("AJAX Request Failed");
         }
     });
-}
+};
 
 function conditionalDropDown(formArea, target, condition1, condition2, condition3, componentNo, removeClass) {
     //default values
@@ -300,39 +300,40 @@ function AjaxDownload(section, range) {
                 //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
                 var date_from = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
                 var date_to = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
-            }
+            };
             var dropDown = "cellDropDown_" + section + "_1";
             var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
+        };
+        //ajaxType = 'POST';
+        //ajaxUrl = actionpath;
+        //ajaxData = new Object();
+        //ajaxData.locID = locID_dd;
+        //ajaxData.from = date_from;
+        //ajaxData.to = date_to;
+        //ajaxDataType = 'JSON';
+        //ajaxSuccessFun = downloadDataset;
+        //ajaxErrorMessage = null;
+        //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun);
 
-            //ajaxType = 'POST';
-            //ajaxUrl = actionpath;
-            //ajaxData = new Object();
-            //ajaxData.locID = locID_dd;
-            //ajaxData.from = date_from;
-            //ajaxData.to = date_to;
-            //ajaxDataType = 'JSON';
-            //ajaxSuccessFun = downloadDataset;
-            //ajaxErrorMessage = null;
-            //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun);
-
-            $.ajax({
-                headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-                type: 'POST',
-                url: actionpath,
-                data: {
-                    locID: locID_dd,
-                    from: date_from,
-                    to: date_to
-                },
-                ContentType: "application/Json;Charset=utf-8",
-                dataType: 'json',
-                success: function (retData) {
-                    downloadDataset(retData);
-                },
-                error: function () {
-                    alert("AJAX request failed. Contact support");
-                }
-            })
+        $.ajax({
+            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+            type: 'POST',
+            url: actionpath,
+            data: {
+                locID: locID_dd,
+                from: date_from,
+                to: date_to
+            },
+            ContentType: "application/Json;Charset=utf-8",
+            dataType: 'json',
+            success: function (retData) {
+                downloadDataset(retData);
+            },
+            error: function () {
+                alert("AJAX request failed. Contact support");
+            }
+        })
+    };
 };
 
 function ajaxAddChart(section) {
@@ -357,13 +358,13 @@ function ajaxAddChart(section) {
     })
 };
 
-        type: 'POST',
-        url: actionpath,
-        ContentType: "application/Json;Charset=utf-8",
-        dataType: 'HTML',
-        success: function (retData) {
-            fillFuelTankDropDown(retData);
-}
+//        type: 'POST',
+//        url: actionpath,
+//        ContentType: "application/Json;Charset=utf-8",
+//        dataType: 'HTML',
+//        success: function (retData) {
+//            fillFuelTankDropDown(retData);
+//}
 
 function tableFilterSort(sortFilter, editUpdate) {
     var col = null;
