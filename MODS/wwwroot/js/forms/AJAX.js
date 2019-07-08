@@ -277,7 +277,7 @@ function AjaxDownload(section, range) {
     if (typeof window.chartData === 'undefined' || window.chartData === null) {
         alert('Plot some data first')
     }
-    else {
+    else { //test comment
         if (range < 2) {
             downloadData(section, range);
         }
