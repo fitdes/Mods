@@ -9,6 +9,7 @@ $input-field-bottom: 15px;
 $transition: 0.1s;
 /*colours*/
 $mahle-blue: rgb(30, 42, 99);
+$mahle-blue-see-through: rgba(30, 42, 99, 0.8);
 $mods-grey: rgb(211, 211, 211);
 $font-grey: grey;
 $background-grey: rgba(30, 42, 99, 0.05);
@@ -25,7 +26,6 @@ $icon-padding: 5px;
 
 /*global settings - must be included*/
 body {
-
 }
 
 div#nav { //prevents overflow of div
@@ -49,86 +49,64 @@ hr {
 
 /*icons*/
 .imageIcon {
-    height: $input-field-font + $input-field-border-width;
+    height: $input-field-font + (4*$input-field-border-width);
     border-width: $input-field-border-width;
     padding-top: $input-field-border-width;
     padding-right: $icon-padding;
     padding-left: $icon-padding;
+    cursor: pointer;
 }
+
+.sideNavIcon {
+    height: $input-field-font;
+    margin-right: -5px;
+    float: right;
+}
+
+.navButton {
+    background-color: $mahle-blue-see-through !important;
+}
+
 /*chart*/
-.chart_container {
+.chartContainer {
     position: relative;
     margin: auto;
     height: 60vh;
     width: 100%;
 }
-#chart_placeholder {
+
+#chartPlaceholder {
     pointer-events: none;
 }
 
+.chartOptions img {
+    padding: $icon-padding;
+    border: ($icon-padding) solid transparent;
+}
 
-/*slider css https://www.w3schools.com/howto/howto_css_switch.asp*/
-/* The switch - the box around the slider */
-.switch {
-    position: relative;
-    display: inline-block;
-    width: $switch-width;
-    height: $switch-height;
-    top: 2-(($input-field-font)/2);
+.chartOptions img:hover {
+    border: ($icon-padding) solid $font-grey;
 }
-/* Hide default HTML checkbox */
-.switch input {
-    opacity: 0;
-    width: 0;
-    height: 0;
+
+.chartOptions img.active {
+    border: ($icon-padding) solid $mahle-blue;
 }
-/* The slider */
-.slider {
+
+.toolTip {
+    visibility: hidden;
+    width: 120px;
+    background-color: black;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    /* Position the tooltip */
     position: absolute;
-    cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: $mahle-blue;
-    -webkit-transition: $transition;
-    transition: $transition;
+    z-index: 1;
+    top: 100%;
+    left: 50%;
+    margin-left: -60px;
 }
-
-.slider:before {
-    position: absolute;
-    content: "";
-    height: $switch-height - 4;
-    width: $switch-height - 4;
-    left: 2px;
-    bottom: 2px;
-    background-color: white;
-    -webkit-transition: $transition;
-    transition: $transition;
-}
-
-input:checked + .slider {
-    background-color: $mahle-blue;
-}
-
-input:focus + .slider {
-    box-shadow: 0 0 0px $mahle-blue;
-}
-
-input:checked + .slider:before {
-    -webkit-transform: translateX($switch-height+1);
-    -ms-transform: translateX($switch-height+1);
-    transform: translateX($switch-height+1);
-}
-/* Rounded sliders */
-.slider.round {
-    border-radius: $switch-height;
-}
-
-.slider.round:before {
-    border-radius: 50%;
-}
-/*slider css*/
 
 #content {
     margin-left: 10px;
@@ -145,7 +123,7 @@ input:checked + .slider:before {
 
 
 /*buttons*/
-.button_small, .button_large {
+.buttonSmall, .buttonLarge {
     height: $button-height;
     font-size: $input-field-font;
     text-align: center;
@@ -158,17 +136,20 @@ input:checked + .slider:before {
     outline: none;
     cursor: pointer;
 }
-.button_small:hover, .button_large:hover {
+
+.buttonSmall:hover, .buttonLarge:hover {
     background-color: grey;
 }
-.button_small {
+
+.buttonSmall {
     width: $button-width-small;
 }
-.button_large {
+
+.buttonLarge {
     width: $button-width-large;
 }
 /*input fields*/
-.dropdown_small, .dropdown_large, .date_input, .input, .axis_input {
+.dropdownSmall, .dropdownLarge, .dateInput, .input, .axisInput {
     height: $input-field-height;
     font-size: $input-field-font;
     box-sizing: border-box;
@@ -176,28 +157,34 @@ input:checked + .slider:before {
     border-width: $input-field-border-width;
     border-color: transparent;
     transition: border $transition ease-in;
-    outline: none;    
+    outline: none;
     margin-bottom: $input-field-bottom;
 }
-.dropdown_small:focus, .dropdown_large:focus {
+
+.dropdownSmall:focus, .dropdownLarge:focus {
     background-color: white;
     border-width: $input-field-border-width;
     border-style: solid;
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
-.input, .date_input, .axis_input {
+
+.input, .dateInput, .axisInput {
     width: $input-field-width;
     height: $input-field-height;
     font-size: $input-field-font;
     /*box-sizing: border-box;*/
 }
-.date_input {
+
+.dateInput {
     width: (0.6*$input-field-width);
 }
-.axis_input {
-    width: (0.5*$input-field-width);
+
+.axisInput {
+    width: (0.4*$input-field-width);
+    margin-left: $icon-padding;
 }
+
 .input:focus {
     background-color: white;
     border-width: $input-field-margin;
@@ -205,7 +192,8 @@ input:checked + .slider:before {
     border-color: $mahle-blue;
     transition: border $transition ease-in
 }
-#placeholder_text {
+
+#placeholderText {
     font-size: $input-field-font;
     position: absolute;
     display: flex;
@@ -216,45 +204,77 @@ input:checked + .slider:before {
 }
 
 /*fonts*/
-.red{
+.red {
     color: red;
 }
-.bold{
+
+.bold {
     font-weight: bold;
 }
+
 .label {
     color: grey;
+    margin-top: $icon-padding;
+    margin-left: $icon-padding;
 }
+
 .heading {
     color: red;
     font-size: $input-field-font;
 }
-.global_text {
+
+.globalText {
     color: $font-grey !important;
 }
 
-.inline{
+.inline {
     float: left;
 }
-/*list*/
-ul {
-    border: 0px;
-    padding-left: 0px;
-    text-align: justify;
-    margin-top: 0px;
-    margin-bottom: 0px;
-}    
-ul:after{
-    content: '';
-    display: inline-block;
-    width: 100%;
+
+.configList {
+    display: flex;
+    justify-content: space-between;
 }
-ul:before {
-    content: '';
+
+#mySidenav button {
+    position: fixed;
+    left: -110px;
+    transition: $transition ease-out;
+    
+    padding: 15px;
+    padding-left: 5px;
+    width: 160px !important;
+    text-decoration: none;
+    font-size: 20px;
+    color: white;
+    border-radius: 0 5px 5px 0;
+    z-index: 100;
     display: block;
+    background-color: $mahle-blue;
+    text-align: justify;
+    text-justify: inter-word;
 }
-li {
-    display: inline-block;
-    margin-right: -.25em;
-    position: relative;
+
+#addChart {
+    top: 2* $button-height;
+}
+
+#removeChart {
+    top: 3.25* $button-height;
+}
+
+#saveLayout {
+    top: 4.5* $button-height;
+}
+
+#loadLayout {
+    top: 5.75* $button-height;
+}
+
+#downloadAll {
+    top: 7* $button-height;
+}
+
+#mySidenav button:hover {
+    left: 0px;
 }

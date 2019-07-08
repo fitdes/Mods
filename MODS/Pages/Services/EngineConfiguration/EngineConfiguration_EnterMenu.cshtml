@@ -1,5 +1,6 @@
 ﻿@page
 @using MODS.Utils.SessionUtils;
+@using MODS.Utils.TableUtils
 @model MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel
 @{
 	//menu for creating new forms and updating previously created (but not submitted) forms
@@ -16,127 +17,115 @@
 	//clear data on back
 	ClearSession.Form("engineConfig");
 
-	//table html
-	string htmlUpdate = null;
-	string htmlEdit = null;
-	(htmlUpdate, _) = Model.BuildTableWrapper(null, null, null, "update");
-	(htmlEdit, _) = Model.BuildTableWrapper(null, null, null, "edit");
+	//table
+	var (editHtml, _) = BuildTable.Build("Eng", "edit");
+	var (updateHtml, _) = BuildTable.Build("Eng", "update");
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/forms/entermenus/entermenu.css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
 	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/enterMenuTables.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/engineConfigEnterMenuListeners.js" type="text/javascript"></script>
+	<script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js"></script>
 
-	<!-- stylesheets for accordion menus -->
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />
-	<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/filtersort.css" />
+	<link rel="stylesheet" href="~/css/accordion.min.css" />
 	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
 </head>
 
 <body>
-	<div class="entermenu_container">
-		<div class="entermenu_create">
-			<div class="entermenu_text">Create New Engine Configuration:</div>
+	<div>
+		<div class="formTextDiv">Create New Engine Configuration:</div>
+		<form method="post">
+			<div class="formSubmitButtonDiv">
+				<button class="formSubmitButton fB1" type="submit" asp-page-handler="Create">Create</button>
+			</div>
+		</form>
+	</div>
+	<hr />
+	<div>
+		<div class="formTextDiv">Update Existing Engine Configuration:</div>
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="updateButton">Update</button>
+		</div>
+		<!-- hide div by default, show from page load if user has applied a filter/just reset filters -->
+		<div id="enterMenuUpdateDiv" style="display: none">
+			<div class="formTextDiv">Choose Engine to Update:</div>
+			<!-- table filtering (accordion menu) -->
 			<form method="post">
-				<button class="entermenu_createbutton" type="submit" asp-page-handler="Create">Create</button>
+				<div class="accordionDiv">
+					<button class="accordionButton" type="button">Filter Data</button>
+					<div class="accordionPanelDiv">
+						<div class="filterSortDiv" id="updateFilter">
+							<div class="filterSortTextDiv">Filter By:</div>
+							<label><input class="filterSortRadio" id="updateDefault" name="updateFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
+						</div>
+						<div class="filterSortDiv fS_filterValues" id="fS_update" style="display: none">
+							<div class="filterSortTextDiv">Value:</div>
+							<select class="filterSortSelect" id="fS_updateSelect" style="display: none"></select>
+						</div>
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Current Filters:</div>
+							<div id="fS_updateFilterCurrentDiv">Default</div>
+						</div>
+						<div class="filterSortDiv fS_buttons">
+							<button class="filterSortButton" id="fS_updateFilterSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_updateFilterReset" type="button">Reset</button>
+						</div>
+					</div>
+				</div>
 			</form>
+			<div class="tableDiv">
+				<table id="updateTable">@Html.Raw(updateHtml)</table>
+			</div>
 		</div>
 	</div>
 	<hr />
-	<div class="entermenu_container" id="update">
-		<div class="entermenu_text">Update Existing Engine Configuration:</div>
-		<button class="entermenu_updatebutton">Update</button>
-		<!-- hide div by default, show from page load if user has applied a filter/just reset filters -->
-		<div id="entermenu_update" style="display: none">
-			<div class="entermenu_text">Choose Engine to Update:</div>
-			<!-- table filtering (accordion menu) -->
-			<form method="post">
-				<div class="accordion_single">
-					<button class="accordion_button" type="button">Filter Data</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-							<div class="filter_variable_container">
-								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" id="update_reset" name="Update_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="update_engNumb" name="Update_Filter.Type" type="radio" value="EngNumb" />Engine Number</label><br />
-								<label><input class="filter_radio" id="update_engDesc" name="Update_Filter.Type" type="radio" value="EngDesc" />Description</label><br />
-								<label><input class="filter_radio" id="update_project" name="Update_Filter.Type" type="radio" value="Project.ProjectCode Project.EngineType" />Project</label><br />
-								<label><input class="filter_radio" id="update_location" name="Update_Filter.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
-								<label><input class="filter_radio" id="update_user" name="Update_Filter.Type" type="radio" value="Employee.LastName Employee.FirstName" />Author</label><br />
-								<label><input class="filter_radio" id="update_date" name="Update_Filter.Type" type="radio" value="EngUpdated" />Date Updated</label><br />
-							</div>
-							<div id="updatefilter_value_container" style="display: none">
-								<div class="filter_titles">Value:</div>
-								<select id="updatefilter_value_select" style="display: none" name="Update_Filter.Value"></select>
-							</div>
-							<div class="filter_current_container">
-								<div class="filter_titles">Current Filters:</div>
-								<div id="filterRowUpdateString">Default</div>
-							</div>
-							<div class="filter_button_container">
-								<button class="filter_enterbutton" id="updateSubmit" type="button">Filter</button>
-								<button class="filter_resetbutton" id="updateReset" type="button">Reset</button>
-							</div>
-						</div>
-					</div>
-				</div>
-			</form>
-			<div class="entermenu_tablecontainer">
-				<table id="updatetable">@Html.Raw(htmlUpdate)</table>
-			</div>
+	<div>
+		<div class="formTextDiv">Correct Errors in Existing Engine Configuration:</div>
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1" id="editButton">Correct Errors</button>
 		</div>
-	</div>
-	<hr style="height: 1px" />
-	<div class="entermenu_container">
-		<div class="entermenu_text" id="edit">Correct Errors in Existing Engine Configuration:</div>
-		<button class="entermenu_editbutton">Correct Errors</button>
-		<div id="entermenu_edit" style="display: none">
-			<div class="entermenu_text">Choose Configuration to Edit:</div>
+		<div id="enterMenuEditDiv" style="display: none">
+			<div class="formTextDiv">Choose Configuration to Edit:</div>
 			<form method="post">
-				<div class="accordion_single">
-					<button class="accordion_button" type="button">Filter Data</button>
-					<div class="accordion_panel">
-						<div class="accordion_datacontainer">
-							<div class="filter_variable_container">
-								<div class="filter_titles">Filter By:</div>
-								<label><input class="filter_radio" id="edit_reset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-								<label><input class="filter_radio" id="edit_engNumb" name="Edit_Filter.Type" type="radio" value="EngNumb" />Engine Number</label><br />
-								<label><input class="filter_radio" id="edit_engDesc" name="Edit_Filter.Type" type="radio" value="EngDesc" />Description</label><br />
-								<label><input class="filter_radio" id="edit_project" name="Edit_Filter.Type" type="radio" value="Project.ProjectCode Project.EngineType" />Project</label><br />
-								<label><input class="filter_radio" id="edit_location" name="Edit_Filter.Type" type="radio" value="LocationType.LocationType1" />Location</label><br />
-								<label><input class="filter_radio" id="edit_user" name="Edit_Filter.Type" type="radio" value="Employee.LastName Employee.FirstName" />Author</label><br />
-								<label><input class="filter_radio" id="edit_date" name="Edit_Filter.Type" type="radio" value="EngUpdated" />Date Updated</label><br />
-							</div>
-							<div id="editfilter_value_container" style="display: none">
-								<div class="filter_titles">Value:</div>
-								<select id="editfilter_value_select" style="display: none" name="Edit_Filter.Value"></select>
-							</div>
-							<div class="filter_current_container">
-								<div class="filter_titles">Current Filters:</div>
-								<div id="filterRowEditString">Default</div>
-							</div>
-							<div class="filter_button_container">
-								<button class="filter_enterbutton" id="editSubmit" type="button">Filter</button>
-								<button class="filter_resetbutton" id="editReset" type="button">Reset</button>
-							</div>
+				<div class="accordionDiv">
+					<button class="accordionButton" type="button">Filter Data</button>
+					<div class="accordionPanelDiv">
+						<div class="filterSortDiv" id="editFilter">
+							<div class="filterSortTextDiv">Filter By:</div>
+							<label><input class="filterSortRadio" id="editDefault" name="editFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
+						</div>
+						<div class="filterSortDiv fS_filterValues" id="fS_edit" style="display: none">
+							<div class="filterSortTextDiv">Value:</div>
+							<select class="filterSortSelect" id="fS_editSelect" style="display: none"></select>
+						</div>
+						<div class="filterSortDiv">
+							<div class="filterSortTextDiv">Current Filters:</div>
+							<div id="fS_editFilterCurrentDiv">Default</div>
+						</div>
+						<div class="filterSortDiv fS_buttons">
+							<button class="filterSortButton" id="fS_editFilterSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_editFilterReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>
 			</form>
-			<div class="entermenu_tablecontainer">
-				<table id="edittable">@Html.Raw(htmlEdit)</table>
+			<div class="tableDiv">
+				<table id="editTable">@Html.Raw(editHtml)</table>
 			</div>
-			<div class="entermenu_text">Use Arrow Keys to Scroll Left/Right:</div>
+			<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>
 	</div>
 
 	<script>
-		engineConfigEnterMenuListeners();
+		enterMenuListeners();
+		tableListeners("edit");
+		tableListeners("update");
+		generateSortFilter("edit", false);
+		generateSortFilter("update", false);
 	</script>
 
 	@section scripts {

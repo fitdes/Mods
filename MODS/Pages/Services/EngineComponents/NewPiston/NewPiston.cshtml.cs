@@ -3,11 +3,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
 using System.Linq;
-using MODS.Utils.FormTableUtils;
+
 using MODS.Utils.SessionUtils;
 using System;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.FormUtils;
 
 namespace MODS.Pages.Services.EngineComponents.NewPiston
 {
@@ -133,11 +134,9 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 				//clear session
 				ClearSession.Form("newPiston");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Piston Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Piston Serial No:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value, uPiston.PistonSn);
-                HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Piston Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Part No/Serial No:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, uPistonType.PistonPartNo + "/" + uPiston.PistonSn);
                 //redirect
                 return new RedirectResult("/Services/FormSubmit");
             }

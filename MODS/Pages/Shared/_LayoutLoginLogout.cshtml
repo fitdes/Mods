@@ -7,38 +7,32 @@
 
 <head>
 
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>MODS: @ViewData["Title"]</title>
+	<title>MODS: @ViewData["Title"]</title>
 
-    <link rel="stylesheet" href="~/css/site.css" />
-    <link rel="stylesheet" href="~/css/layouts/loginlogout_layout.css" />
-    @*<link rel="stylesheet" href="~/css/layouts/general_layout.css" />*@
-    <link rel="stylesheet" href="~/css/validationmessages.css" type="text/css" />
+	<script src="~/lib/jquery/dist/jquery.min.js" type="text/javascript"></script>
 
-    <script src="~/lib/jquery/dist/jquery.min.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="~/css/site.min.css" />
 
 </head>
 
 <body>
 
-    <div class="loginlogout_header">
-        <div class="mpt_logo">
-            <img id="mpt_logo_image" src="~/images/logos-icons_png/mpt_logo.png" alt="mpt_logo" />
+    <div class="loginLogoutMenuBarDiv">
+        <div id="mptLogoDiv">
+            <img id="mptLogoImage" src="~/images/logos-icons_png/mpt_logo.png" alt="mptLogoImage" />
         </div>
-        <div class="system_name">
-            <p>MODS v0.1</p>
-        </div>
+        <span id="systemNameSpan">MODS v0.0</span>
     </div>
 
-    <div class="loginlogout_body_content">
+    <div class="loginLogoutBodyContent">
         @RenderBody()
     </div>
 
-    <div class="loginlogout_footer">
-        <span id="systemdate"></span>
-        <span id="page_id">@ViewData["Title"]</span>
+    <div class="loginLogoutMenuBarDiv">
+        <span id="loginLogoutPageTitleSpan">@ViewData["Title"]</span>
     </div>
 
     @RenderSection("Scripts", required: false)

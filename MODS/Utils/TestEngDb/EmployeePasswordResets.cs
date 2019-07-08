@@ -9,7 +9,5 @@ namespace MODS.Utils.TestEngDb
         public int EmployeeId { get; set; }
         public string Hash { get; set; }
         public DateTime Expiry { get; set; }
-
-        public virtual Employees Employee { get; set; }
     }
 }

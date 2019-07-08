@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -6,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
-using MODS.Utils.FormTableUtils;
+using MODS.Utils.FormUtils;
 using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
@@ -71,12 +72,16 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
 
-			//saving pdf
+			//saving pdf to db
 			if (Profile != null && Profile.ContentType.ToLower() == "application/pdf")
 			{
-				SavePDF.SaveFromFile(Profile, env);
 				uCamType.CamProfile = FileToByteArray.Convert(Profile);
-				uCamType.CamProfileName = Profile.FileName;
+				uCamType.CamProfileName = Path.GetFileName(Profile.FileName);
+			}
+			//delete existing pdf from static storage --> stored in db instead
+			if ((formType == "upd" || formType == "edt") && HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName) != null)
+			{
+				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName), env);
 			}
 
 			using (var context = new TestEngContext())
@@ -127,11 +132,11 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 				//clear session
 				ClearSession.Form("newCam");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Camshaft Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Cam Type/Serial No:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, uCamType.CamType1 + "/" + uCam.CamSn);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");				
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Camshaft Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Cam Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Part No/Serial No:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uCamType.CamType1);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, uCamType.CamPartNo + "/" + uCam.CamSn);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

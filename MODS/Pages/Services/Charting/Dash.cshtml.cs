@@ -14,6 +14,7 @@ using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
 using Newtonsoft.Json;
 using UtilitiesExtensionsLib.Utilities;
 using System.Data;
+using FormsTablesLib;
 
 namespace MODS.Pages.Services.Charting
 {
@@ -85,6 +86,16 @@ namespace MODS.Pages.Services.Charting
             return new JsonResult(JsonConvert.SerializeObject(chartDataGlobal, Formatting.None));
         }
 
+        public IActionResult OnPostAddSection(int section)
+        {
+            string html = string.Empty;
+            html += BuildChartConfigOpener(section);
+            html += BuildSeriesConfig(section);
+            html += BuildSeriesConfigCloser(section);
+            html += BuildChartAccordion(section);
+            return Content(html);
+        }
+
         public class ResponseMessage
         {
             public string StyleNumber { get; set; }
@@ -150,17 +161,34 @@ namespace MODS.Pages.Services.Charting
             public string Value { get; set; }
         }
 
-        public string GeneratePage()
+        public string BuildChartConfigOpener(int section)
         {
+            return HtmlBuilder.BuildChartConfigOpener(section);
+        }
+
+        public string BuildSeriesConfig(int section)
+        {
+            // inaccessible from library
+            LiveData _liveData = new LiveData();
+            List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
+                .OrderBy(x => x)
+                .ToList();
             string html = string.Empty;
-            // Create plot area
-
-            // Create channel config area
-
-            // Create buttons
-
-
+            for (int series = 1; series < 4; series++)
+            {
+                html += HtmlBuilder.BuildSeriesConfig(channels, section, series);
+            }
             return html;
+        }
+
+        public string BuildSeriesConfigCloser(int section)
+        {
+            return HtmlBuilder.BuildChartConfigCloser(section);
+        }
+
+        public string BuildChartAccordion(int section)
+        {
+            return HtmlBuilder.BuildChartAccordion(section);
         }
     }
 }

@@ -6,26 +6,24 @@
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/pages/logout_page.css" />
+    <link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
 </head>
 
 <body>
-	<div id="logoutmenu_container">
-		<div class="logoutmenu_text">
-			<div>Are you sure you want to log out?</div>
-			<div>You will need to log back in to continue using the MODS system.</div>
-		</div>
-		<div class="logoutmenu_buttons">
-			<form method="post">
-				<button id="logoutmenu_submit" type="submit">Confirm Logout</button>
-			</form>
-			<form asp-page-handler="CancelLogout" method="post">
-				<button id="logoutmenu_cancel" type="submit">Go Back</button>
-			</form>
-		</div>
+	<div class="loginLogoutDiv">
+		<div class="loginLogoutTextDiv">Are you sure you want to log out?</div>
+		<div class="loginLogoutTextDiv">You will need to log back in to continue using the MODS system.</div>
 	</div>
-	<div id="logoutmenu_feedback">
-		<div>Feedback: <a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a> (Opens Lotus Notes Mail Message)</div>
-		
+	<div class="loginLogoutButtonDiv">
+		<form method="post">
+			<button class="loginLogoutButton lLB2_left" type="submit">Confirm Logout</button>
+		</form>
+		<form asp-page-handler="CancelLogout" method="post">
+			<button class="loginLogoutButton lLB2_right" type="submit">Go Back</button>
+		</form>
+	</div>
+	<hr />
+	<div class="loginLogoutDiv">
+		<div class="loginLogoutTextDiv">Feedback: <a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a> (Opens Lotus Notes Mail Message)</div>
 	</div>
 </body>

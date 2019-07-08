@@ -1,0 +1,20 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.formTextDiv {
+  color: grey; }
+
+.formHeadingDiv {
+  color: red;
+  font-size: 20px; }
+
+.formTextDiv a {
+  color: blue;
+  transition: color 0.1s ease-out; }
+
+.formTextDiv a:hover {
+  color: red;
+  transition: color 0.1s ease-out; }

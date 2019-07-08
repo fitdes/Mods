@@ -7,7 +7,7 @@ using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
 using System;
-using System.ComponentModel.DataAnnotations;
+using System.IO;
 using System.Linq;
 using UtilitiesExtensionsLib.Utilities;
 
@@ -18,7 +18,6 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 		[BindProperty]
 		public OilType uOilType { get; set; }
 		[BindProperty]
-		//[FileExtensions(Extensions = ".pdf", ErrorMessage = "Incorrect File Type! (.pdf)")]
 		public IFormFile Datasheet { get; set; }
 
 		//hosting environment for pdfs
@@ -56,9 +55,13 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 			//saving pdf
 			if (Datasheet != null && Datasheet.ContentType.ToLower() == "application/pdf")
 			{
-				SavePDF.SaveFromFile(Datasheet, env);
 				uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
-				uOilType.DataSheetName = Datasheet.FileName;
+				uOilType.DataSheetName = Path.GetFileName(Datasheet.FileName);
+			}
+			//delete existing pdf as stored in db
+			if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
+			{
+				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName), env);
 			}
 			using (TestEngContext context = new TestEngContext())
 			{
@@ -91,11 +94,9 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 				//clear session
 				ClearSession.Form("newOil");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Config.");
-				HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Oil Form");
-				HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Oil Type:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value, uOilType.OilManufacturer + "/" + uOilType.OilRange + "/" + uOilType.OilGrade);
-				HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");
+				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Oil Form");
+				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Oil Type:");
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uOilType.OilManufacturer + "/" + uOilType.OilRange + "/" + uOilType.OilGrade);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

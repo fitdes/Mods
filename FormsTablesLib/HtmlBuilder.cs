@@ -1,35 +1,28 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 
 namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {
-        #region generic html strings
-        private static readonly string _closeTag = ">";
-        private static readonly string _close = "\" ";
-        private static readonly string _class = "class=\"";
-        private static readonly string _classParam = "{0}";
-        private static readonly string _id = "id=\"";
-        private static readonly string _idParam = "{1}";
+        #region table header
+        private static readonly string tHeadOpen = "<thead>";
+        private static readonly string tHeadClose = "</thead>";
+        private static readonly string headColumnOpen = "<th>";
+        private static readonly string headColumnClose = "</th>";
         #endregion
 
-        #region table header html
-        private static readonly string _headerOpen = "<thead>";
-        private static readonly string _headerColOpen = "<th>";
-        private static readonly string _headerColClose = "</th>";
-        private static readonly string _headerClose = "</thead>";
+        #region table row
+        private static readonly string rowOpen = "<tr>";
+        private static readonly string rowClose = "</tr>";
         #endregion
 
-        #region table cell content html
-        private static readonly string _rowOpen = "<tr>";
-        private static readonly string _bodyColOpen = "<td>";
-        private static readonly string _bodyColClose = "</td>";
-        private static readonly string _rowClose = "</tr>";
-        #endregion
-
-        #region table body strings
-        private static readonly string _bodyOpen = "<tbody>";
-        private static readonly string _bodyClose = "</tbody>";
+        #region table body
+        private static readonly string tBodyOpen = "<tbody>";
+        private static readonly string tBodyClose = "</tbody>";
+        private static readonly string bodyColumnOpen = "<td>";
+        private static readonly string bodyColumnClose = "</td>";
         #endregion
 
         #region dropdown html
@@ -40,8 +33,43 @@ namespace MODS.FormsTablesLib
         private static readonly string _dropdownCloseTag = "</option>";
         #endregion
 
+        #region html section variables
+        static string divVisibility;
+        static string iconDisplay;
+        #endregion
+
+        public static string BuildTable(List<dynamic> rows)
+        {
+			string tableHtml = null;
+			if (rows.Count > 0)
+			{
+				tableHtml = tHeadOpen + rowOpen;
+				foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
+				{
+					if (!(pI.GetIndexParameters().ToList().Count > 0))
+					{
+						tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
+					}
+				}
+				tableHtml += rowClose + tHeadClose + tBodyOpen;
+				foreach (dynamic d in rows)
+				{
+					tableHtml += rowOpen;
+					foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+					{
+						if (!(pI.GetIndexParameters().ToList().Count > 0))
+						{
+							tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+						}
+					}
+					tableHtml += rowClose;
+				}
+				tableHtml += tBodyClose;
+			}
+            return tableHtml;
+        }
         //build html table
-        public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied
+        public static string BuildTable(List<List<string>> rows, bool isValidate = false)   //call inside table tags --> id etc already applied  /// bgcolor="red"
         {
             string tableHTML = null;
 
@@ -49,17 +77,17 @@ namespace MODS.FormsTablesLib
             {
                 if (i == 0)
                 {
-                    tableHTML += _headerOpen;                   //<thead>
+                    tableHTML += tHeadOpen;                   //<thead>
                     tableHTML += BuildRow(rows[0], "header");   //<tr><th>...</th></tr>
-                    tableHTML += _headerClose;                  //</thead>
-                    tableHTML += _bodyOpen;                     //<tbody>
+                    tableHTML += tHeadClose;                  //</thead>
+                    tableHTML += tBodyOpen;                     //<tbody>
                 }
                 else
                 {
                     tableHTML += BuildRow(rows[i], "body");
                 }
             }
-            tableHTML += _bodyClose;
+            tableHTML += tBodyClose;
 
             return tableHTML;
         }
@@ -67,12 +95,12 @@ namespace MODS.FormsTablesLib
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
-            rowHTML += _rowOpen;
+            rowHTML += rowOpen;
             foreach (string s in row)
             {
                 rowHTML += BuildColumn(s, columnType);
             }
-            rowHTML += _rowClose;
+            rowHTML += rowClose;
             return rowHTML;
         }
         private static string BuildColumn(string value, string columnType)
@@ -82,13 +110,13 @@ namespace MODS.FormsTablesLib
             string endTag = null;
             if (columnType == "header")
             {
-                startTag = _headerColOpen;  //<th>
-                endTag = _headerColClose;
+                startTag = headColumnOpen;  //<th>
+                endTag = headColumnClose;
             }
             else
             {
-                startTag = _bodyColOpen;    //<td>
-                endTag = _bodyColClose;
+                startTag = bodyColumnOpen;    //<td>
+                endTag = bodyColumnClose;
             }
             columnHTML += startTag;
             columnHTML += value;
@@ -116,14 +144,147 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
 
-        //build html list
-        public static string BuildList(List<string> options, string selected = null)
+        public static string BuildChartConfigOpener(int section)
         {
-            string listHTML = null;
+            int accordionMenuNum = (2 * (section - 1));
+            string html = null;
+            //html += $"<div id='nav_{section}'>";
+            html += $"<div class='accordionSingle'>";
+            html += $"<button class='accordionButton' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} Config</button>";
+            html += $"<div class='accordionPanelDiv'>";
+            html += $"<div class='accordionDatacontainer'>";
+            html += $"<div class='chartConfig' id='chartConfig_{section}_1'>";
+            html += $"<div class='configList'>";
+            return html;
+        }
 
+        public static string BuildSeriesConfig(List<string> dbChannels, int section, int series)
+        {
+            divVisibility = series > 1 ? "hidden" : "visible";
+            iconDisplay = series > 1 ? "none" : "inherit";
 
+            string html = null;
+            html += BuildCellChannelFields(dbChannels, section, series);
+            html += BuildDateFields(section, series);
+            html += BuildYAxisConfig(section, series);
+            html += BuildPlotOptions(section, series);
+            return html;
+        }
 
-            return listHTML;
+        private static string BuildCellChannelFields(List<string> dbChannels, int section, int series)
+        {
+            string html = null;
+            html += $"<div>";
+            html += $"<div id='{section}_{series}' style='visibility: {divVisibility};'>";
+            html += $"<div class='plotConfig'>";
+            html += $"<div class='channelSelect globalText' style='display:flex'>";
+            html += $"<select class='dropdownSmall globalText' id='cellDropDown_{section}_{series}'>";
+            html += BuildDropdown(CellDropDownHTML());
+            html += $"</select>";
+            html += $"</div>";
+            html += $"<div class='channelSelect globalText'>";
+            html += $"<select class='dropdownLarge globalText' id='channelDropDown_{section}_{series}'>";
+            html += BuildDropdown(dbChannels);
+            html += $"</select>";
+            html += $"</div>";
+            html += $"</div>";
+            return html;
+        }
+
+        private static string BuildDateFields(int section, int series)
+        {
+            string html = null;
+            html += $"<div id='editDate_{section}_{series}'>";
+            if (series == 1)
+            {
+                html += $"<img class='imageIcon date' id='shareDate_{section}_{series}' src='/images/logos-icons_png/calendar.png' alt='Date' style='float:left;'/>";
+            }
+            else
+            {
+                html += $"<img class='imageIcon date' id='changeDate_{section}_{series}' src='/images/logos-icons_png/calendar_add.png' alt='Date' style='float:left;'/>";
+                html += $"<img class='imageIcon date' id='shareDate_{section}_{series}' src='/images/logos-icons_png/calendar.png' alt='Date' style='float:left; display:{iconDisplay};'/>";
+            }
+            html += $"</div>";
+            html += $"<div id ='chartPeriod_{section}_{series}' style='visibility:{divVisibility};'>";
+            html += $"<input class='dateInput globalText' type='text' id='from_{section}_{series}' size='8'>";
+            html += $"<text class='globalText bold'>&nbsp–&nbsp</text>";
+            html += $"<input class='dateInput globalText' type='text' id='to_{section}_{series}' size='8'>";
+            html += $"</div>";
+            return html;
+        }
+
+        private static string BuildYAxisConfig(int section, int series)
+        {
+            string html = null;
+            html += $"<div class='yAxis' style='display:flex;'>";
+            html += $"<div class='label bold'>Y<span style='vertical-align:sub'>min</span>:</div>";
+            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
+            html += $"<div class='label bold ylabel'>Y<span style='vertical-align:sub'>max</span>:</div>";
+            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
+            html += $"</div>";
+            return html;
+        }
+
+        private static string BuildPlotOptions(int section, int series)
+        {
+            string html = null;
+            html += $"<div class='chartOptions'>";
+            html += $"<img class='imageIcon graphType active' id='graphType_{section}_{series}_1' src='/images/logos-icons_png/line_graph.png' alt='Line' title='Line'/>";
+            html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_2' src='/images/logos-icons_png/bar.png' alt='Bar' title='Bar'/>";
+            html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
+            html += $"<button class='buttonSmall plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            return html;
+        }
+
+        public static string BuildChartConfigCloser(int section)
+        {
+            string html = null;
+            html += $"</ul>";
+            html += $"</div>";
+            html += $"<div class='label bold'>Performance will decrease with large datasets. Data are logged and displayed at 1 point / minute.</div>";
+            html += $"<hr />";
+            html += $"<div class='downloadButton'>";
+            html += $"<button class='buttonLarge download' id='chartDownload_{section}_0' type='button'>Export Plotted Data</button>";
+            html += $"<button class='buttonLarge download' id='chartDownload_{section}_1' type='button'>Export Zoomed Data</button>";
+            html += $"<button class='buttonLarge download' id='chartDownload_{section}_2' type='button'>Export Series 1 Dataset</button>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            return html;
+        }
+
+        public static string BuildChartAccordion(int section)
+        {
+            int accordionMenuNum = (2 * section) - 1;
+            string html = null;
+            html += $"<div class='accordionSingle'>";
+            html += $"<button class='accordionButton' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} View</button>";
+            html += $"<div class='accordionPanelDiv'>";
+            html += $"<div class='accordionDatacontainer'>";
+            html += $"<div class='chartContainer' id='chart_{section}'>";
+            html += $"<div id='chart_{section}' style='width:inherit; height:inherit;'></div>";
+            html += $"<div class='red bold' id='placeholderText' img=''>Select data</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            html += $"</div>";
+            //html += $"</div>";
+            return html;
+        }
+
+        private static List<string> CellDropDownHTML(int cellCount = 12)
+        {
+            // creates drop-down Test Cell list for input into BuildDropdown function
+            List<string> list = new List<string>();
+            for (int i = 1; i < cellCount + 1; i++)
+            {
+                list.Add(($"Test Cell " + i.ToString()));
+            }
+            return list;
         }
     }
 }

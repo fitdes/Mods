@@ -4,7 +4,195 @@
     "inputFile": "wwwroot/css/forms/charts/charting.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/datepicker.css",
-    "inputFile": "wwwroot/css/layouts/datepicker.scss"
+    "outputFile": "wwwroot/css/objects/datePicker/datePicker.css",
+    "inputFile": "wwwroot/css/objects/datePicker/datePicker.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/_scssGlobals.css",
+    "inputFile": "wwwroot/css/_scssGlobals.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/menuBars.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBars.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/menuBar.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBar.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main_layout.css",
+    "inputFile": "wwwroot/css/layouts/main_layout.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/menuBarImages.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBarImages.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/menuBarLinks.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBarLinks.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/menuBarSpans.css",
+    "inputFile": "wwwroot/css/layouts/main/menuBarSpans.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/bodyContent.css",
+    "inputFile": "wwwroot/css/layouts/main/bodyContent.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/main/userDataPanel.css",
+    "inputFile": "wwwroot/css/layouts/main/userDataPanel.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/loginLogout/menuBar.css",
+    "inputFile": "wwwroot/css/layouts/loginLogout/menuBar.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/loginLogout/bodyContent.css",
+    "inputFile": "wwwroot/css/layouts/loginLogout/bodyContent.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.css",
+    "inputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenu.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenu.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuImages.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuImages.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.css",
+    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenu.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenu.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuImages.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuImages.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.css",
+    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionButtons.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionPanelDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionPanelDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionPanels.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionPanels.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordionText.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionText.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/accordion.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordion.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionsTextDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionsTextDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionSelects.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionSelects.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formSubmitButtons.css",
+    "inputFile": "wwwroot/css/objects/formElements/formSubmitButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formInputs.css",
+    "inputFile": "wwwroot/css/objects/formElements/formInputs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formTextDivs.css",
+    "inputFile": "wwwroot/css/objects/formElements/formTextDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/newComponentForms/newComponentForms.css",
+    "inputFile": "wwwroot/css/pages/newComponentForms/newComponentForms.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/formTables.css",
+    "inputFile": "wwwroot/css/objects/formElements/formTables.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/enterMenus/enterMenus.css",
+    "inputFile": "wwwroot/css/pages/enterMenus/enterMenus.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/engineConfigurationForm/engineConfigForm.css",
+    "inputFile": "wwwroot/css/pages/engineConfigurationForm/engineConfigForm.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutButtons.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutTextDivs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/loginLogout/accessDenied.css",
+    "inputFile": "wwwroot/css/pages/loginLogout/accessDenied.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutInputs.css",
+    "inputFile": "wwwroot/css/objects/formElements/loginLogout/loginLogoutInputs.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/information/information.css",
+    "inputFile": "wwwroot/css/pages/information/information.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/information/siteMap.css",
+    "inputFile": "wwwroot/css/pages/information/siteMap.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/dataViewer/dataViewer.css",
+    "inputFile": "wwwroot/css/pages/dataViewer/dataViewer.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/fuelData/fuelData.css",
+    "inputFile": "wwwroot/css/pages/fuelData/fuelData.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/fuelData/fuelDataViewer.css",
+    "inputFile": "wwwroot/css/pages/fuelData/fuelDataViewer.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/engineTestRecord/engineTestRecordForm.css",
+    "inputFile": "wwwroot/css/pages/engineTestRecord/engineTestRecordForm.scss"
   }
 ]

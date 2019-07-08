@@ -4,35 +4,32 @@
 		setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0); }, 200);
 		if (cylNo > 0) {
 			$("input:radio[name='HeadMeasCheck'][value='yes']").prop("checked", true);
-			$("#newhead_cylinders").prop("disabled", false);
-			$("#newhead_cylinders").prop("hidden", false);
-			$("#newhead_cylinderstitle").prop("hidden", false);
-			$("#newhead_hrtop").prop("hidden", false);
-			$("#newhead_hrbottom").prop("hidden", false);
+			$("#newHeadCylNoInput").prop("disabled", false);
+			$("#newHeadCylNoInput").prop("hidden", false);
+			$("#newHeadCylNoDiv").prop("hidden", false);
+			$("#newHeadTopHr").prop("hidden", false);
+			$("#newHeadBottomHr").prop("hidden", false);
 			for (var i = 1; i <= 12; i++) {
 				if (i <= cylNo) {
-					$("#newhead_cylvoltitle" + i).prop("hidden", false);
-					$("#newhead_cylvol" + i).prop("disabled", false);
-					$("#newhead_cylvol" + i).prop("hidden", false);
-					$("#newhead_hr" + i).prop("hidden", false);
+					$("#newHeadCylVolDiv" + i).prop("hidden", false);
+					$("#newHeadCylVolInput" + i).prop("disabled", false);
+					$("#newHeadCylVolInput" + i).prop("hidden", false);
 				}
 				else {
-					$("#newhead_cylvoltitle" + i).prop("hidden", true);
-					$("#newhead_cylvol" + i).prop("disabled", true);
-					$("#newhead_cylvol" + i).prop("hidden", true);
-					$("#newhead_hr" + i).prop("hidden", true);
+					$("#newHeadCylVolDiv" + i).prop("hidden", true);
+					$("#newHeadCylVolInput" + i).prop("disabled", true);
+					$("#newHeadCylVolInput" + i).prop("hidden", true);
 				}
 			}
 		}
-		else if (formType == "upd") {
-			$("#newHead_manufacturer_dropDown").prop("disabled", true);
-			$("#newHead_partNo_input").prop("readonly", true);
-			$("#newHead_partNo_input").removeClass("input");
-			$("#newHead_partNo_input").addClass("readonlyInput");
-			$("#newHead_description_input").prop("readonly", true);
-			$("#newHead_description_input").removeClass("input");
-			$("#newHead_description_input").addClass("readonlyInput");
-		}
+	}
+	else if (formType == "upd") {
+		$("#newHead_manufacturer_dropDown").prop("disabled", true);
+		$("#newHead_manufacturer_dropDown").addClass("fI_readOnly");
+		$("#newHead_pn_input").prop("readonly", true);
+		$("#newHead_pn_input").addClass("fI_readOnly");
+		$("#newHead_description_input").prop("readonly", true);
+		$("#newHead_description_input").addClass("fI_readOnly");
 	}
 }
 function headListeners(formType) {
@@ -40,51 +37,48 @@ function headListeners(formType) {
 	//enter data - show cylno input
 	$("input:radio[name='HeadMeasCheck']").on("change", function () {
 		if ($("input:radio[name='HeadMeasCheck']:checked").val() == "yes") {
-			$("#newhead_cylinders").prop("disabled", false);
-			$("#newhead_cylinders").prop("hidden", false);
-			$("#newhead_cylinders").val(0);
-			$("#newhead_cylinderstitle").prop("hidden", false);
-			$("#newhead_hrbottom").prop("hidden", false);
+			$("#newHeadCylNoInput").prop("disabled", false);
+			$("#newHeadCylNoInput").prop("hidden", false);
+			$("#newHeadCylNoInput").val(0);
+			$("#newHeadCylNoDiv").prop("hidden", false);
+			$("#newHeadBottomHr").prop("hidden", false);
 		} else {
-			$("#newhead_cylinders").prop("disabled", true);
-			$("#newhead_cylinders").prop("hidden", true);
-			$("#newhead_cylinders").val(0);
-			$("#newhead_cylinderstitle").prop("hidden", true);
+			$("#newHeadCylNoInput").prop("disabled", true);
+			$("#newHeadCylNoInput").prop("hidden", true);
+			$("#newHeadCylNoInput").val(0);
+			$("#newHeadCylNoDiv").prop("hidden", true);
 			for (var i = 1; i <= 12; i++) {
-				$("#newhead_cylvoltitle" + i).prop("hidden", true);
-				$("#newhead_cylvol" + i).prop("disabled", true);
-				$("#newhead_cylvol" + i).prop("hidden", true);
-				$("#newhead_cylvol" + i).val("");
-				$("#newhead_hr" + i).prop("hidden", true);
+				$("#newHeadCylVolDiv" + i).prop("hidden", true);
+				$("#newHeadCylVolInput" + i).prop("disabled", true);
+				$("#newHeadCylVolInput" + i).prop("hidden", true);
+				$("#newHeadCylVolInput" + i).val("");
 			}
-			$("#newhead_hrtop").prop("hidden", true);
-			$("#newhead_hrbottom").prop("hidden", true);
+			$("#newHeadTopHr").prop("hidden", true);
+			$("#newHeadBottomHr").prop("hidden", true);
 		}
 	});
 
 	//cyl no - show required number of cylvol inputs
-	$("#newhead_cylinders").on("change keyup", function () {
-		var cylNo = $("#newhead_cylinders").val();
+	$("#newHeadCylNoInput").on("change keyup", function () {
+		var cylNo = $("#newHeadCylNoInput").val();
 		if (cylNo > 0) {
-			$("#newhead_hrtop").prop("hidden", false);
-			$("#newhead_hrbottom").prop("hidden", false);
+			$("#newHeadTopHr").prop("hidden", false);
+			$("#newHeadBottomHr").prop("hidden", false);
 		} else {
-			$("#newhead_hrtop").prop("hidden", true);
-			$("#newhead_hrbottom").prop("hidden", true);
+			$("#newHeadTopHr").prop("hidden", true);
+			$("#newHeadBottomHr").prop("hidden", true);
 		}
 		for (var i = 1; i <= 12; i++) {
 			if (i <= cylNo) {
-				$("#newhead_cylvoltitle" + i).prop("hidden", false);
-				$("#newhead_cylvol" + i).prop("disabled", false);
-				$("#newhead_cylvol" + i).prop("hidden", false);
-				$("#newhead_hr" + i).prop("hidden", false);
+				$("#newHeadCylVolDiv" + i).prop("hidden", false);
+				$("#newHeadCylVolInput" + i).prop("disabled", false);
+				$("#newHeadCylVolInput" + i).prop("hidden", false);
 			}
 			else {
-				$("#newhead_cylvoltitle" + i).prop("hidden", true);
-				$("#newhead_cylvol" + i).prop("disabled", true);
-				$("#newhead_cylvol" + i).prop("hidden", true);
-				$("#newhead_cylvol" + i).val("");
-				$("#newhead_hr" + i).prop("hidden", true);
+				$("#newHeadCylVolDiv" + i).prop("hidden", true);
+				$("#newHeadCylVolInput" + i).prop("disabled", true);
+				$("#newHeadCylVolInput" + i).prop("hidden", true);
+				$("#newHeadCylVolInput" + i).val("");
 			}
 		}
 	});

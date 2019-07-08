@@ -1,0 +1,43 @@
+﻿@charset "UTF-8";
+/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.accordionDiv {
+  margin-bottom: 10px; }
+
+.accordionButton {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  background-color: #1e2a63;
+  transition: background-color 0.1s ease-in;
+  border-radius: 4px;
+  padding-left: 10px;
+  padding-right: 10px;
+  color: white;
+  text-align: left;
+  font-size: 20px;
+  line-height: 50px;
+  border: none; }
+
+.accordionButton:hover, .aB_active {
+  background-color: grey;
+  transition: background-color 0.1s ease-in; }
+
+.aB_active {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0; }
+
+.accordionButton:after {
+  content: "+";
+  font-size: 20px;
+  color: white;
+  outline: none;
+  border: 0;
+  float: right; }
+
+.aB_active:after {
+  content: "−"; }

@@ -8,32 +8,36 @@
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/pages/resetpw_page.css" />
+	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
 </head>
 
 <body>
-	<div class="reset_container">
-		<form class="reset_form" method="post" autocomplete="off" spellcheck="false">
-			<div class="reset_datacontainer">
-				<div class="reset_text">Enter Email Address Associated with MODS Account:</div>
-				<input class="reset_email" asp-for="Email" />
-				<span asp-validation-for="Email"></span>
-			</div>
-			<div class="reset_error">@ViewData["Error"]</div>
-			@{
-				if (!Convert.ToBoolean(ViewData["ButtonHide"]) == true)	//if button has not been pressed yet
-				{
-					<button class="reset_button" type="submit">Submit</button>
-				}
-				else //if button has been pressed, replace with message to avoid user pressing it more than once
-				{
-					<div class="reset_emailsent">@Html.Raw(ViewData["EmailSent"])</div>
-				}
+	<form method="post" autocomplete="off" spellcheck="false">
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Enter Email Address Associated with MODS Account:</div>
+			<input class="loginLogoutTextInput" asp-for="Email" />
+			<span asp-validation-for="Email"></span>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv red">@ViewData["Error"]</div>
+		</div>
+		@{
+			if (!Convert.ToBoolean(ViewData["ButtonHide"]) == true) //if button has not been pressed yet
+			{
+				<div class="loginLogoutButtonDiv">
+					<button class="loginLogoutButton lLB1" type="submit">Submit</button>
+				</div>
 			}
-		</form>
-	</div>
+			else //if button has been pressed, replace with message to avoid user pressing it more than once
+			{
+				<div class="loginLogoutTextDiv">@Html.Raw(ViewData["EmailSent"])</div>
+			}
+		}
+	</form>
+
 	@section scripts {
 		@await Html.PartialAsync("_ValidationScriptsPartial")
 	}
+
 </body>
 

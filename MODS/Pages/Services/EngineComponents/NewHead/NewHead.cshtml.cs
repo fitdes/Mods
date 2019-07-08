@@ -5,11 +5,11 @@ using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using MODS.Utils.FormTableUtils;
 using MODS.Utils.SessionUtils;
 using System;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.FormUtils;
 
 namespace MODS.Pages.Services.EngineComponents.NewHead
 {
@@ -26,7 +26,6 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 		[BindProperty]
 		public string HeadMeasCheck { get; set; }
 		[BindProperty]
-		[Range(1, 12, ErrorMessage = "1 \u2264 Cylinder Number \u2264 12")]
 		public int CylNo { get; set; }
 		[BindProperty]
 		public List<CylVol> CylVols { get; set; } = new List<CylVol>();
@@ -151,11 +150,9 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 				//clear session
 				ClearSession.Form("newHead");
 				//session
-				HttpContext.Session.SetString(FormSubmitSessionNames.serviceType, "Eng. Comp.");
-                HttpContext.Session.SetString(FormSubmitSessionNames.formName, "New Head Form");
-                HttpContext.Session.SetString(FormSubmitSessionNames.valueType, "Head Serial No:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value, uHead.HeadSn);
-                HttpContext.Session.SetString(FormSubmitSessionNames.menuButton, "/Services/EngineComponents/EngineComponents_MainMenu");                
+                HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Head Form");
+                HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Part No/Serial No:");
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, uHeadType.HeadPartNo + "/" + uHead.HeadSn);               
 				//redirect
                 return new RedirectResult("/Services/FormSubmit");
             }

@@ -11,9 +11,7 @@
 	//user data), but view components can, so use a vc instead
 
 	string accessLevel = StringConverter.AccessLevel(Model.accessLevelString);
-}
 
-@{ 
 	if (!Model.loggedin == true)
 	{
 		<div id="userdatapanel_notloggedin">Not Logged In!</div>

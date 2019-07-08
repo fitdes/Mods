@@ -1,0 +1,34 @@
+﻿@import 'threeTileMenu.scss';
+
+.TM3_left {
+	left: 0;
+}
+.TM3_centre {
+	left: $threeTileMenuPanelWidth;
+}
+.TM3_right {
+	left: ($threeTileMenuPanelWidth*2);
+}
+
+.TM3_row01 {
+	top: 0;
+}
+.TM3_row02 {
+	top: $threeTileMenuSingleRowHeight;
+}
+.TM3_row03 {
+	top: ($threeTileMenuSingleRowHeight*2);
+}
+
+.TM3_topLeft {
+	border-top-left-radius: $commonBorderRadius;
+}
+.TM3_topRight {
+	border-top-right-radius: $commonBorderRadius;
+}
+.TM3_bottomLeft {
+	border-bottom-left-radius: $commonBorderRadius;
+}
+.TM3_bottomRight {
+	border-bottom-right-radius: $commonBorderRadius;
+}

@@ -7,6 +7,14 @@ namespace MODS.Utils.TestEngDb
     {
         public int OilMeasId { get; set; }
         public int OilId { get; set; }
+        public DateTime OilMeasUpdated { get; set; }
+        public string OilMeasType { get; set; }
+        public int OilMeasNo { get; set; }
+        public decimal? OilMeasTimeTaken { get; set; }
+        public decimal OilMeasCellHours { get; set; }
+        public int OilMeasTestNo { get; set; }
+        public int EmployeeId { get; set; }
+        public int? TestRecordId { get; set; }
         public decimal? Ag { get; set; }
         public decimal? Al { get; set; }
         public decimal? B { get; set; }
@@ -32,8 +40,8 @@ namespace MODS.Utils.TestEngDb
         public decimal? Zn { get; set; }
         public decimal? H { get; set; }
         public decimal? C { get; set; }
-        public DateTime OilMeasUpdated { get; set; }
 
         public virtual Oil Oil { get; set; }
+        public virtual TestRecord TestRecord { get; set; }
     }
 }

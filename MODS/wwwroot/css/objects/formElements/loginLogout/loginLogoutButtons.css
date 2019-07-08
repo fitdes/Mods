@@ -1,0 +1,31 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.loginLogoutButton {
+  position: absolute;
+  width: 49%;
+  height: 50px;
+  font-size: 20px;
+  text-align: center;
+  color: white;
+  background-color: #1e2a63;
+  transition: background-color 0.1s ease-in;
+  border-radius: 4px;
+  border: none;
+  float: left; }
+
+.loginLogoutButton:hover {
+  background-color: grey;
+  transition: background-color 0.1s ease-in; }
+
+.lLB1 {
+  margin-left: 25.5%; }
+
+.lLB2_left {
+  margin-left: 0%; }
+
+.lLB2_right {
+  margin-left: 51%; }

@@ -1,0 +1,54 @@
+﻿$pageHeight: 700px;
+div#nav { //prevents overflow of div
+    width: 100%;
+    overflow: hidden;
+}
+.fuelDataDiv {
+	width: 100%;
+}
+#data {
+	height: 48px;
+	margin: auto;
+}
+#data div {
+	float: left;
+	padding-right: 10px;
+}
+
+.formPdfInput {
+	width: 100%;
+	height: $pageHeight;
+	border: none;
+}
+table {
+	width: 100%;
+	height: $pageHeight;
+}
+table input {
+	border: none;
+	height: 100%;
+	width: 100%;
+	border-left: 4px;
+}
+tbody {
+	max-height: 655px;
+}
+th, td, tr td:first-child, tr th:first-child {
+    min-width: 125px;
+    max-width: 125px;
+}
+#left {
+	width: 25%;
+	height: $pageHeight;
+	display: inline-block;
+}
+#right {
+	width: 75%;
+	height: $pageHeight;
+	display: inline-block;
+}
+#tankDropDown {
+    display: table;
+    margin: 0 auto;
+    width: 160px;
+}

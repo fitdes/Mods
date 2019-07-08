@@ -1,0 +1,11 @@
+﻿.filterSortDiv {
+  display: inline-block;
+  box-sizing: border-box;
+  width: 20%;
+  margin-bottom: 10px; }
+
+.fS_filterValues {
+  width: 30%; }
+
+.fS_buttons {
+  width: 100%; }

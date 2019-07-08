@@ -1,0 +1,22 @@
+﻿@import 'menuBar.scss';
+
+$menuBarSpanOffset: 1%;
+$menuBarSpanWidth: 500px;
+
+.mainMenuBarDiv span {
+	position: absolute;
+	width: $menuBarSpanWidth;
+	height: $menuBarHeight;
+	color: white;
+	text-decoration: none;
+	top: 0;
+	color: lightgrey;
+}
+#systemDateSpan {
+	left: $menuBarSpanOffset;
+	text-align: left;
+}
+#pageTitleSpan {
+	right: $menuBarSpanOffset;
+	text-align: right;
+}

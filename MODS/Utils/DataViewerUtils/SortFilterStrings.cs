@@ -111,7 +111,7 @@ namespace MODS.Utils.DataViewerUtils
 				sortCol = sessionSortCol;
 			if (sessionSortValue != null)
 				sortValue = sessionSortValue;
-			string sortString = null;
+			string fS_sortCurrentDiv = null;
 			if (method == "sort")
 			{
 				sortCol = col;
@@ -147,8 +147,8 @@ namespace MODS.Utils.DataViewerUtils
 					http.HttpContext.Session.Remove(area + "_" + type + DataViewerSessionNames.sortColumnValue);
 				}
 			}
-			sortString = sortCol + " " + sortValue;
-			return sortString;
+			fS_sortCurrentDiv = sortCol + " " + sortValue;
+			return fS_sortCurrentDiv;
 		}
 		public static string BuildDisplayString(string area, string type, string method, string col, string value)
 		{

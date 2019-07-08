@@ -11,33 +11,35 @@
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/pages/accessdenied_page.css" />
+	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/loginLogout/accessDenied.min.css" />
 </head>
 
 <body>
-	<div class="accessdenied_text">
-		You don't have access to this page for the following reason:
+	<div class="loginLogoutDiv">
+		<div class="loginLogoutTextDiv red center">@Html.Raw(reason)</div>
 	</div>
-	<div class="accessdenied_data" style="color: red; text-align: center">
-		@Html.Raw(reason)
+	<div class="loginLogoutDiv">
+		<!-- ah ah ah, you didn't say the magic word -->
+		<img id="dennis" src="~/images/gif/dennis.gif" />
 	</div>
-	@{
-		if (reasoncode == 1) //if user isn't logged in, show link to login page
-		{
-			<form method="post">
-				<button id="accessdenied_button" type="submit">Login</button>
-			</form>
+	<div class="loginLogoutButtonDiv">
+		@{
+			if (reasoncode == 1) //if user isn't logged in, show link to login page
+			{
+				<form method="post">
+					<button class="loginLogoutButton lLB1" type="submit">Login</button>
+				</form>
+			}
+			else if (reasoncode == 2) //if user has insufficient access, link them back to where they came from
+			{
+				<form method="post">
+					<button class="loginLogoutButton lLB2_left" type="submit">Login Page</button>
+				</form>
+				<form asp-page-handler="Return" method="post">
+					<button class="loginLogoutButton lLB2_right" type="submit">Main Menu</button>
+				</form>
+			}
 		}
-		else if (reasoncode == 2) //if user has insufficient access, link them back to where they came from
-		{
-			<form method="post">
-				<button id="accessdenied_button" type="submit">Login Page</button>
-			</form>
-			<form asp-page-handler="Return" method="post">
-				<button id="accessdenied_button" type="submit">Main Menu</button>
-			</form>
-		}
-	}
-	<!-- ah ah ah, you didn't say the magic word -->
-	<img id="dennis" src="~/images/gif/dennis.gif" />
+	</div>
 </body>
