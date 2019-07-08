@@ -1,5 +1,4 @@
-﻿using FormsTablesLib;
-using MODS.FormsTablesLib;
+﻿using MODS.FormsTablesLib;
 using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 
@@ -45,8 +44,8 @@ namespace MODS.Utils.TableUtils
 				default:
 					break;
 			}
-			ValueToHtml.Convert(tableData, tableColumns);
-			return (HtmlBuilder.BuildTable(tableData), display);
+			ValueToHtml.ConvertValue(tableData, tableColumns);	//convert specific values to html as necessary
+			return (HtmlBuilder.BuildTable(tableData), display);	//return table html string and filter/sort display string
 		}
 	}
 }

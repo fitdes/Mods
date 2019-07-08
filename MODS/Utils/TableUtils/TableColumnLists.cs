@@ -25,7 +25,9 @@ namespace MODS.Utils.TableUtils
 		};
 		public static List<TableColumn> engEditTableColumns = new List<TableColumn>
 		{
-			new TableColumn { SqlColumnName = "EngId", HeaderName = "Link", Html = "" },
+			//note on adding html to values -->
+			new TableColumn { SqlColumnName = "EngId.ToString()", HeaderName = "Link",
+				Html = "<a class=\"formTableLink\" href=\"EngineConfigurationForm/edt/###REPLACE###\">Create<a />" },
 			new TableColumn { SqlColumnName = "EngNumb", HeaderName = "Engine_Number" },
 			new TableColumn { SqlColumnName = "EngDesc", HeaderName = "Description" },
 			new TableColumn { SqlColumnName = "(Project.ProjectCode + \" \" + Project.EngineType)", HeaderName = "Project_Code" },
@@ -35,7 +37,8 @@ namespace MODS.Utils.TableUtils
 		};
 		public static List<TableColumn> engUpdateTableColumns = new List<TableColumn>
 		{
-			new TableColumn { SqlColumnName = "EngId", HeaderName = "Link", Html = "" },
+			new TableColumn { SqlColumnName = "EngId.ToString()", HeaderName = "Link",
+				Html = "<a class=\"formTableLink\" href=\"EngineConfigurationForm/upd/###REPLACE###\">Update<a />" },
 			new TableColumn { SqlColumnName = "EngNumb", HeaderName = "Engine_Number" },
 			new TableColumn { SqlColumnName = "EngDesc", HeaderName = "Description" },
 			new TableColumn { SqlColumnName = "(Project.ProjectCode + \" \" + Project.EngineType)", HeaderName = "Project_Code" },
