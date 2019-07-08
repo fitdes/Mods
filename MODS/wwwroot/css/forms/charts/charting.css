@@ -4,22 +4,12 @@
 /*switches*/
 /*buttons*/
 /*icons*/
-.imageIcon {
-  height: 22px;
-  border-width: 2px;
-  padding-top: 2px;
-  padding-right: 5px;
-  padding-left: 5px; }
+/*global settings - must be included*/
+div#nav {
+  width: 100%;
+  overflow: hidden; }
 
-/*#chart {
-    display: none;
-}*/
-.chart_container {
-  position: relative;
-  margin: auto;
-  height: 60vh;
-  width: 100%; }
-
+/*page layout*/
 hr {
   height: 1px;
   background-color: lightgrey;
@@ -28,62 +18,61 @@ hr {
   margin-bottom: 10px;
   text-align: left; }
 
-/*slider css https://www.w3schools.com/howto/howto_css_switch.asp*/
-/* The switch - the box around the slider */
-.switch {
+.download {
+  float: left !important; }
+
+/*icons*/
+.imageIcon {
+  height: 28px;
+  border-width: 2px;
+  padding-top: 2px;
+  padding-right: 5px;
+  padding-left: 5px;
+  cursor: pointer; }
+
+.sideNavIcon {
+  height: 20px;
+  margin-right: -5px;
+  float: right; }
+
+.navButton {
+  background-color: rgba(30, 42, 99, 0.8) !important; }
+
+/*chart*/
+.chartContainer {
   position: relative;
-  display: inline-block;
-  width: 51px;
-  height: 25px; }
+  margin: auto;
+  height: 60vh;
+  width: 100%; }
 
-/* Hide default HTML checkbox */
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0; }
+#chartPlaceholder {
+  pointer-events: none; }
 
-/* The slider */
-.slider {
+.chartOptions img {
+  padding: 5px;
+  border: 5px solid transparent; }
+
+.chartOptions img:hover {
+  border: 5px solid grey; }
+
+.chartOptions img.active {
+  border: 5px solid #1e2a63; }
+
+.toolTip {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  /* Position the tooltip */
   position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #1e2a63;
-  -webkit-transition: 0.1s;
-  transition: 0.1s; }
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  margin-left: -60px; }
 
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 21px;
-  width: 21px;
-  left: 2px;
-  bottom: 2px;
-  background-color: white;
-  -webkit-transition: 0.1s;
-  transition: 0.1s; }
-
-input:checked + .slider {
-  background-color: #1e2a63; }
-
-input:focus + .slider {
-  box-shadow: 0 0 0px #1e2a63; }
-
-input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px); }
-
-/* Rounded sliders */
-.slider.round {
-  border-radius: 25px; }
-
-.slider.round:before {
-  border-radius: 50%; }
-
-/*slider css*/
 #content {
   margin-left: 10px;
   width: 100%; }
@@ -92,13 +81,8 @@ input:checked + .slider:before {
   margin: auto;
   width: 100%; }
 
-.button_small {
-  width: 80px; }
-
-.button_large {
-  width: 160px; }
-
-.button_small, .button_large {
+/*buttons*/
+.buttonSmall, .buttonLarge {
   height: 50px;
   font-size: 20px;
   text-align: center;
@@ -106,14 +90,22 @@ input:checked + .slider:before {
   background-color: #1e2a63;
   transition: background-color 0.1s ease-in;
   border: none;
+  margin-right: 4px;
   border-radius: 4px;
   outline: none;
   cursor: pointer; }
 
-.button_small:hover, .button_large:hover {
+.buttonSmall:hover, .buttonLarge:hover {
   background-color: grey; }
 
-.dropdown_small, .dropdown_large, .date_input {
+.buttonSmall {
+  width: 80px; }
+
+.buttonLarge {
+  width: 160px; }
+
+/*input fields*/
+.dropdownSmall, .dropdownLarge, .dateInput, .input, .axisInput {
   height: 30px;
   font-size: 20px;
   box-sizing: border-box;
@@ -122,23 +114,27 @@ input:checked + .slider:before {
   border-color: transparent;
   transition: border 0.1s ease-in;
   outline: none;
-  margin-bottom: 20px; }
+  margin-bottom: 15px; }
 
-.dropdown_small:focus, .dropdown_large:focus {
+.dropdownSmall:focus, .dropdownLarge:focus {
   background-color: white;
   border-width: 2px;
   border-style: solid;
   border-color: #1e2a63;
   transition: border 0.1s ease-in; }
 
-.input, .date_input {
+.input, .dateInput, .axisInput {
   width: 180px;
   height: 30px;
   font-size: 20px;
   /*box-sizing: border-box;*/ }
 
-.date_input {
+.dateInput {
   width: 108px; }
+
+.axisInput {
+  width: 72px;
+  margin-left: 5px; }
 
 .input:focus {
   background-color: white;
@@ -147,7 +143,7 @@ input:checked + .slider:before {
   border-color: #1e2a63;
   transition: border 0.1s ease-in; }
 
-#placeholder_text {
+#placeholderText {
   font-size: 20px;
   position: absolute;
   display: flex;
@@ -156,6 +152,7 @@ input:checked + .slider:before {
   margin-right: -50%;
   transform: translate(-50%, -100%); }
 
+/*fonts*/
 .red {
   color: red; }
 
@@ -163,59 +160,55 @@ input:checked + .slider:before {
   font-weight: bold; }
 
 .label {
-  color: grey; }
+  color: grey;
+  margin-top: 5px;
+  margin-left: 5px; }
 
 .heading {
   color: red;
   font-size: 20px; }
 
-.global_text {
+.globalText {
   color: grey !important; }
 
 .inline {
   float: left; }
 
-ul {
-  border: 0px;
-  padding-left: 0px;
-  text-align: justify; }
+.configList {
+  display: flex;
+  justify-content: space-between; }
 
-ul:after {
-  content: '';
-  display: inline-block;
-  width: 100%; }
+#mySidenav button {
+  position: fixed;
+  left: -110px;
+  transition: 0.1s ease-out;
+  padding: 15px;
+  padding-left: 5px;
+  width: 160px !important;
+  text-decoration: none;
+  font-size: 20px;
+  color: white;
+  border-radius: 0 5px 5px 0;
+  z-index: 100;
+  display: block;
+  background-color: #1e2a63;
+  text-align: justify;
+  text-justify: inter-word; }
 
-ul:before {
-  content: '';
-  display: block; }
+#addChart {
+  top: 100px; }
 
-li {
-  display: inline-block;
-  margin-right: -.25em;
-  position: relative; }
+#removeChart {
+  top: 162.5px; }
 
-/*ul:after {
-    content: '';
-    display: inline-block;
-    width: 100%;
-}
+#saveLayout {
+  top: 225px; }
 
-ul:before {
-    content: '';
-    display: block;
-    margin-top: -1.25em;
-}
+#loadLayout {
+  top: 287.5px; }
 
-li {
-    background-color: hotPink;
-    color: #fff;
-    display: inline-block;
-    font: 1em/1.5 sans-serif;
-    margin-right: -.25em;
-    padding: .75em 1.5em;
-    position: relative;
-    top: 1.25em;
-}*/
-/*.overlay {
-    position: fixed;
-}*/
+#downloadAll {
+  top: 350px; }
+
+#mySidenav button:hover {
+  left: 0px; }

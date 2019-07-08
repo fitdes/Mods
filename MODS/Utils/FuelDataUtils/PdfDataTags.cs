@@ -4,56 +4,8 @@ using MODS.FormsTablesLib;
 
 namespace MODS.Utils.FuelDataUtils
 {
-	public class PdfDataTags
+    public class PdfDataTags
     {
-        //public static TableData ExtractPdfData(string fullText, List<BookEnd> bookEnds)
-        //{
-        //    TableData tableData = new TableData
-        //    {
-        //        TableRows = new List<TableRow>()
-        //    };
-
-        //    //if (thisPage == 0)
-        //    //{
-
-        //    //}
-
-        //    //fuel 1 = 95 RON
-        //    //fuel 2 = 98 RON
-        //    //fuel 3 = 100 RON
-        //    //fuel 4 = 102 RON
-        //    //fuel 5 = diesel
-
-        //    //List<BookEnd> bookEnds = new List<BookEnd>();
-        //    //bookEnds = PdfBookends.GenerateBookends(fuel);
-
-        //    //find date in first page
-
-        //    tableData.TableRows.Add(new TableRow
-        //    {
-        //        Columns = new List<TableColumn>
-        //            {
-        //                new TableColumn{Value = "Test"},
-        //                new TableColumn{Value = "Result"},
-        //                new TableColumn{Value = "Info"}
-        //            }
-        //    });
-
-        //    TableRow row = FuelCertStringToList.ExtractDate(fullText);
-        //    tableData.TableRows.Add(row);
-
-        //    foreach (BookEnd bookEnd in bookEnds)
-        //    {
-        //        row = FuelCertStringToList.ExtractString(fullText, bookEnd);
-
-        //        if (row.Columns[1].Value != string.Empty)
-        //        {
-        //            tableData.TableRows.Add(row);
-        //        }
-        //    }
-        //    return tableData;
-        //}
-
         public class BookEnd
         {
             public string Column { get; set; } = string.Empty;
@@ -104,7 +56,6 @@ namespace MODS.Utils.FuelDataUtils
             public List<List<string>> TableRows;
         }
 
-
         public class MetaData
         {
             public string FileName { get; set; }
@@ -134,25 +85,5 @@ namespace MODS.Utils.FuelDataUtils
                 MetaData = metaData;
             }
         }
-
-        //public class DataAndSourceDoc
-        //{
-        //    //holds fuel datas and source pdf as byte array
-        //    public List<TableRow> TableRow { get; set; }
-        //    public byte[] SourceFileBytes { get; set; }
-        //    public string FileName { get; set; }
-        //    //public string Supplier { get; set; }
-        //    public string FuelType { get; set; }
-        //    public DataAndSourceDoc(List<TableRow> tableRow, byte[] sourceFileBytes,
-        //        string fileName, /*string supplier = "", */string fuelType = "")
-        //    {
-        //        TableRow = tableRow;
-        //        SourceFileBytes = sourceFileBytes;
-        //        FileName = fileName;
-        //        //Supplier = supplier;
-        //        FuelType = fuelType;
-        //    }
-        //}
-
     }
 }

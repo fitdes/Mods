@@ -1,0 +1,17 @@
+﻿.safariButton {
+	position: relative;
+	width: 49%;
+	height: 50px;
+	margin-left: 25.5%;
+	font-size: 20px;
+	text-align: center;
+	color: white;
+	background-color: rgb(30, 42, 99);
+	transition: background-color 0.1s ease-in;
+	border: none;
+	border-radius: 4px;
+}
+.safariButton:hover {
+	background-color: grey;
+	transition: background-color 0.1s ease-in;
+}
