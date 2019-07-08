@@ -47,5 +47,16 @@ namespace MODS.Utils.TableUtils
 			new TableColumn { SqlColumnName = "EngUpdated", HeaderName = "Date_Updated" }
 		};
 		#endregion
+		#region TestRecord
+		public static List<TableColumn> testRecordColumns = new List<TableColumn> {
+			new TableColumn { SqlColumnName = "TestTitle", HeaderName = "Title" },
+			new TableColumn { SqlColumnName = "TestRecordDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "TestNo", HeaderName = "Test_Number" },
+			new TableColumn { SqlColumnName = "WisNo", HeaderName = "WIS_Number" },
+			new TableColumn { SqlColumnName = "CellHours", HeaderName = "Cell_Hours" },
+			new TableColumn { SqlColumnName = "TestRecordUpdated", HeaderName = "Date" },
+			new TableColumn { SqlColumnName = "(Employee.LastName + \", \" + Employee.FirstName)", HeaderName = "Engineer" },
+		};
+		#endregion
 	}
 }

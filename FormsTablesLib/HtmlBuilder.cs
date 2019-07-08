@@ -35,28 +35,32 @@ namespace MODS.FormsTablesLib
 
 		public static string BuildTable(List<dynamic> rows)
 		{
-			string tableHtml = tHeadOpen + rowOpen;
-			foreach(PropertyInfo pI in rows[0].GetType().GetProperties())
+			string tableHtml = null;
+			if (rows.Count > 0)
 			{
-				if(!(pI.GetIndexParameters().ToList().Count > 0))
+				tableHtml = tHeadOpen + rowOpen;
+				foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
 				{
-					tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
-				}
-			}
-			tableHtml += rowClose + tHeadClose + tBodyOpen;
-			foreach(dynamic d in rows)
-			{
-				tableHtml += rowOpen;
-				foreach(PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-				{
-					if(!(pI.GetIndexParameters().ToList().Count > 0))
+					if (!(pI.GetIndexParameters().ToList().Count > 0))
 					{
-						tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+						tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
 					}
 				}
-				tableHtml += rowClose;
+				tableHtml += rowClose + tHeadClose + tBodyOpen;
+				foreach (dynamic d in rows)
+				{
+					tableHtml += rowOpen;
+					foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+					{
+						if (!(pI.GetIndexParameters().ToList().Count > 0))
+						{
+							tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+						}
+					}
+					tableHtml += rowClose;
+				}
+				tableHtml += tBodyClose;
 			}
-			tableHtml += tBodyClose;
 			return tableHtml;
 		}
         //build html table

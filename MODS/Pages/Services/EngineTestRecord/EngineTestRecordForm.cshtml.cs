@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.EngineTestRecordUtils;
 using MODS.Utils.FormUtils;
 using MODS.Utils.SessionUtils;
+using MODS.Utils.TableUtils;
 using MODS.Utils.TestEngDb;
 using Newtonsoft.Json;
 using System.Collections.Generic;
@@ -55,7 +56,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 		{
 			using (TestEngContext context = new TestEngContext())
 			{
-				//get eng id and oil id for engine
+				//get eng id and oil id based on engine number
 				int engId = context.Eng.Where(x => x.EngNumb == engNumb).OrderByDescending(x => x.EngUpdated).FirstOrDefault().EngId;
 				int oilId = context.Oil.Where(x => x.EngId == engId).OrderByDescending(x => x.OilUpdated).Single().OilId;
 				//save data to relevant tables (if relevant)
@@ -75,6 +76,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 				//oil service
 				if (oilService.OilTestNo != null)
 				{
+					oilService.TestRecordId = testRecordId;
 					oilService.OilCellHours = testRecord.CellHours;
 					ETRAssign.OilService(oilService, oilId, oilServiceTechnician, context);
 					context.SaveChanges();
@@ -85,6 +87,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 					oilMeas = ETRAssign.OilMeasEmployee(oilMeas, oilMeasTechnician, context);
 					foreach (OilMeas o in oilMeas)
 					{
+						o.TestRecordId = testRecordId;
 						o.OilMeasCellHours = testRecord.CellHours;
 						o.OilId = oilId;
 						context.OilMeas.Add(o);
@@ -103,6 +106,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 		}
 		public JsonResult OnPostAJAXRedirect(string type)
 		{
+			//use a cookie here (instead of a session var) as cookies are accessible across all tabs in the browser and session vars aren't
 			Response.Cookies.Append("subFormCookie", "true");
 			return new JsonResult("Success!");
 		}
@@ -147,7 +151,20 @@ namespace MODS.Pages.Services.EngineTestRecord
 				return Page();
 			}
 		}
-    }
+		//table builder
+		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+		{
+			//testRecord specific --> get engId from engNumb for query
+			column = "EngId";
+			using (TestEngContext context = new TestEngContext())
+			{
+				value = context.Eng.Where(x => x.EngNumb == value).OrderByDescending(x => x.EngUpdated).Single().EngId.ToString();
+			}
+			//continue as normal
+			var (html, display) = BuildTable.Build("TestRecord", editUpdate, sortFilter, column, value);
+			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+		}
+	}
 	public class CylData
 	{
 		[Required]

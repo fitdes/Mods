@@ -824,5 +824,6 @@ namespace MODS.Utils.TestEngDb
         public decimal? HeadCltoutpress { get; set; }
         public decimal? CabhxCltflow { get; set; }
         public decimal? OilclrOilouttempDup1 { get; set; }
+        public decimal? Rauxthrottlepos { get; set; }
     }
 }

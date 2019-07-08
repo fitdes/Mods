@@ -340,3 +340,40 @@ function tableFilterSort(sortFilter, editUpdate) {
 		}
 	});
 }
+function tableTestRecord(value) {
+	var pathname = window.location.pathname;
+	var handler = "?handler=BuildTable";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			sortFilter: "filter",
+			column: null,
+			value: value,
+			editUpdate: "single"
+		},
+		success: function (data) {
+			var dataArr = $.parseJSON(data);
+			$("#singleTable").html(dataArr[0]);
+			if (dataArr[0] != null) {
+				$("#singleTable").prop("hidden", false);
+				$("#noDataWarning").prop("hidden", true);
+				//resize panel
+				if (document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight) {
+					document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight = document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").scrollHeight + 20 + "px";
+				}
+			}
+			else {
+				$("#singleTable").prop("hidden", true);
+				$("#noDataWarning").prop("hidden", false);
+			}
+			$("#testRecordHistoryDiv").prop("hidden", false);
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+}

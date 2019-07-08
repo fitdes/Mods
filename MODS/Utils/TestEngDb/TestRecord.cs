@@ -8,6 +8,8 @@ namespace MODS.Utils.TestEngDb
         public TestRecord()
         {
             EngHealth = new HashSet<EngHealth>();
+            Oil = new HashSet<Oil>();
+            OilMeas = new HashSet<OilMeas>();
         }
 
         public int TestRecordId { get; set; }
@@ -21,7 +23,10 @@ namespace MODS.Utils.TestEngDb
         public decimal CellHours { get; set; }
         public string EmsCalibration { get; set; }
 
+        public virtual Employees Employee { get; set; }
         public virtual Eng Eng { get; set; }
         public virtual ICollection<EngHealth> EngHealth { get; set; }
+        public virtual ICollection<Oil> Oil { get; set; }
+        public virtual ICollection<OilMeas> OilMeas { get; set; }
     }
 }

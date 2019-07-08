@@ -41,6 +41,13 @@ namespace MODS.Utils.TableUtils
 						tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
 					}
 					break;
+				case "TestRecord":
+					tableColumns = TableColumnLists.testRecordColumns;
+					(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", editUpdate, sortFilter,
+						column, value, "testRecordUpdated", "ASC");
+					tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
+					//add extra functions here as required
+					break;
 				default:
 					break;
 			}

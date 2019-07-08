@@ -3463,6 +3463,11 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.Rauxthrottlepos)
+                    .HasColumnName("rauxthrottlepos")
+                    .HasColumnType("decimal(18, 4)")
+                    .HasDefaultValueSql("((0))");
+
                 entity.Property(e => e.Rboostactuator)
                     .HasColumnName("rboostactuator")
                     .HasColumnType("decimal(18, 4)")
@@ -4516,12 +4521,6 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("hash")
                     .HasMaxLength(64)
                     .IsUnicode(false);
-
-                entity.HasOne(d => d.Employee)
-                    .WithMany(p => p.EmployeePasswordResets)
-                    .HasForeignKey(d => d.EmployeeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__employeeP__emplo__10780170");
             });
 
             modelBuilder.Entity<Employees>(entity =>
@@ -4930,7 +4929,7 @@ namespace MODS.Utils.TestEngDb
                     .WithMany(p => p.EngHealth)
                     .HasForeignKey(d => d.TestRecordId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_engHealth_testRecord");
+                    .HasConstraintName("FK__engHealth__testRecord");
             });
 
             modelBuilder.Entity<EngType>(entity =>
@@ -5094,7 +5093,7 @@ namespace MODS.Utils.TestEngDb
                     .WithMany(p => p.FuelType)
                     .HasForeignKey(d => d.TankTypeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__fuelType__tankTy__2320C190");
+                    .HasConstraintName("FK__fuelType__tankType");
             });
 
             modelBuilder.Entity<Head>(entity =>
@@ -5990,6 +5989,8 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("smalldatetime")
                     .HasDefaultValueSql("(getdate())");
 
+                entity.Property(e => e.TestRecordId).HasColumnName("testRecordId");
+
                 entity.HasOne(d => d.Eng)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.EngId)
@@ -6001,6 +6002,11 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.OilTypeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK__oil__oilType");
+
+                entity.HasOne(d => d.TestRecord)
+                    .WithMany(p => p.Oil)
+                    .HasForeignKey(d => d.TestRecordId)
+                    .HasConstraintName("FK__oil__testRecord");
             });
 
             modelBuilder.Entity<OilMeas>(entity =>
@@ -6082,6 +6088,8 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.Sn).HasColumnType("decimal(10, 5)");
 
+                entity.Property(e => e.TestRecordId).HasColumnName("testRecordId");
+
                 entity.Property(e => e.Ti).HasColumnType("decimal(10, 5)");
 
                 entity.Property(e => e.V).HasColumnType("decimal(10, 5)");
@@ -6093,6 +6101,11 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.OilId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_oilMeas_oil");
+
+                entity.HasOne(d => d.TestRecord)
+                    .WithMany(p => p.OilMeas)
+                    .HasForeignKey(d => d.TestRecordId)
+                    .HasConstraintName("FK__oilMeas__testRecord");
             });
 
             modelBuilder.Entity<OilType>(entity =>
@@ -6571,6 +6584,12 @@ namespace MODS.Utils.TestEngDb
                     .IsUnicode(false);
 
                 entity.Property(e => e.WisNo).HasColumnName("wisNo");
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.TestRecord)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__testRecor__emplo__3EC8DC05");
 
                 entity.HasOne(d => d.Eng)
                     .WithMany(p => p.TestRecord)

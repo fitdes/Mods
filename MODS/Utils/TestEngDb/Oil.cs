@@ -19,9 +19,11 @@ namespace MODS.Utils.TestEngDb
         public int? EmployeeId { get; set; }
         public int? OilTestNo { get; set; }
         public decimal? OilCellHours { get; set; }
+        public int? TestRecordId { get; set; }
 
         public virtual Eng Eng { get; set; }
         public virtual OilType OilType { get; set; }
+        public virtual TestRecord TestRecord { get; set; }
         public virtual ICollection<OilMeas> OilMeas { get; set; }
     }
 }

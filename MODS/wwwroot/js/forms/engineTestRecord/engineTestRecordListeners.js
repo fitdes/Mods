@@ -63,6 +63,8 @@
 					engineTestRecordCylNo();
 				}
 			}, 500);
+			//test record history table --> unhide container and send ajax call
+			tableTestRecord($(this).val());
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
