@@ -5,7 +5,7 @@ using MODS.Utils.DataViewerUtils;
 using MODS.Utils.TestEngDb;
 using Newtonsoft.Json;
 
-namespace MODS.Pages.Services.EngineComponents.NewInj
+namespace MODS.Pages.Services.EngineComponents.NewInjector
 {
 	public class NewInjector_EnterMenuModel : PageModel
     {

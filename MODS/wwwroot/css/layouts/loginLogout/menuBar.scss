@@ -1,12 +1,13 @@
 ﻿@import '../../_scssGlobals.scss';
 
-$loginLogoutMenuBarWidth: 450px;
+$loginLogoutMenuBarWidth: 30%;
+$loginLogoutMenuBarMinWidth: 350px;
 $loginLogoutMenuBarHeight: 50px;
 
 .loginLogoutMenuBarDiv {
 	position: relative;
-	min-width: $loginLogoutMenuBarWidth;
-	max-width: $loginLogoutMenuBarWidth;
+	min-width: $loginLogoutMenuBarMinWidth;
+	width: $loginLogoutMenuBarWidth;
 	height: $loginLogoutMenuBarHeight;
 	margin: auto;
 	margin-bottom: $commonMarginBottom;

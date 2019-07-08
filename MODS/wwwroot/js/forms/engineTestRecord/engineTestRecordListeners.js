@@ -59,7 +59,6 @@
 			conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
 			conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
 			setTimeout(function () {
-				conditionalAutoFill('engineTestRecord', 'tank', 'location', 0, true, false);
 				if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
 					engineTestRecordCylNo();
 				}

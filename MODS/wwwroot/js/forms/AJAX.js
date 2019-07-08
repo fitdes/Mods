@@ -333,8 +333,6 @@ function AjaxDownload(section, range) {
                     alert("AJAX request failed. Contact support");
                 }
             })
-        }
-    }
 };
 
 function ajaxAddChart(section) {
@@ -359,79 +357,25 @@ function ajaxAddChart(section) {
     })
 };
 
-function ajaxPopulateTankDropDown() {
-    var pathname = window.location.pathname;
-    var handler = "?handler=PopulateTankDropDown";
-    var actionpath = pathname + handler;
-    $.ajax({
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         type: 'POST',
         url: actionpath,
-        data: {
-        },
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'HTML',
         success: function (retData) {
             fillFuelTankDropDown(retData);
-        },
-        error: function () {
-            alert("AJAX request failed. Contact support");
-        }
-    })
 }
 
-//Commmon Ajax - http://www.search-this.com/2010/04/26/asp-net-linq-jquery-json-ajax-oh-my/
-function SendAjax(urlMethod, jsonData, returnFunction) {
-    $.ajax({
-        type: "POST",
-        contentType: "application/json; charset=utf-8",
-        url: urlMethod,
-        data: jsonData,
-        dataType: "json",
-        success: function (msg) {
-            // Do something interesting here.
-            if (msg != null) {
-                returnFunction(msg);
-            }
-        },
-        error: function (xhr, status, error) {
-            // Boil the ASP.NET AJAX error down to JSON.
-            var err = eval("(" + xhr.responseText + ")");
-
-            // Display the specific error raised by the server
-            alert(err.Message);
-        }
-    });
-};
-
-
-function tableFilterSort(method, table) {
-    //programatic
+function tableFilterSort(sortFilter, editUpdate) {
     var col = null;
-    var value = null;
-    if (method == "filterRow") {
-        switch (table) {
-            case "update":
-                col = $("input[name='Update_Filter.Type']:checked").val();
-                value = $("#fS_updateSelect").val();
-                break;
-            case "edit":
-                col = $("input[name='Edit_Filter.Type']:checked").val();
-                value = $("#fS_editSelect").val();
-                break;
-            default:
-                col = $("input[name='Filter_Inputs.Type']:checked").val();
-                value = $("#fS_filterSelect").val();
-                break;
-        }
+	var value = null;
+	if (sortFilter == "filter") {
+		col = $("input[name='" + editUpdate + "FilterInputs']:checked").val();
+		value = $("#fS_" + editUpdate + "Select").val();
     }
-    else if (method == "sort") {
-        col = $("input[name='Sort_Inputs.Type']:checked").val();
-        value = $("input[name='Sort_Inputs.Order']:checked").val();
+	else if (sortFilter == "sort") {
+		col = $("input[name='" + editUpdate + "SortInputs']:checked").val();
+		value = $("input[name='" + editUpdate + "SortOrder']:checked").val();
     }
-    else if (method == "filterColumn") {
-
-    };
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
@@ -441,51 +385,26 @@ function tableFilterSort(method, table) {
         type: 'POST',
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         data: {
-            method: method,
-            col: col,
+			sortFilter: sortFilter,
+			column: col,
             value: value,
-            table: table
+			editUpdate: editUpdate
         },
         success: function (data) {
             var dataArr = $.parseJSON(data);
-            switch (table) {
-                case "update":
-                    $("#enterMenuUpdateTable").html(dataArr[0]);
-                    $("#fS_updateCurrentDiv").html(dataArr[1]);
-                    if (method == "resetFilterRow") {
-                        $("input[name='Update_Filter.Type']").val(["default"]);
-                        filterInputHideAll('fS_update');
-                    }
-                    break;
-                case "edit":
-                    $("#enterMenuEditTable").html(dataArr[0]);
-                    $("#fS_editCurrentDiv").html(dataArr[1]);
-                    if (method == "resetFilterRow") {
-                        $("input[name='Edit_Filter.Type']").val(["default"]);
-                        filterInputHideAll('fS_edit');
-                    }
-                    break;
-                    break;
-                default:
-                    $("#dataViewerTable").html(dataArr[0]);
-                    if (method == "filterRow" || method == "resetFilterRow") {
-                        $("#fS_filterCurrentDiv").html(dataArr[1]);
-                        if (method == "resetFilterRow") {
-                            $("input[name='Filter_Inputs.Type']").val(["default"]);
-                            filterInputHideAll('fS_filter');
-                        }
-                    }
-                    else if (method == "sort" || method == "resetSort") {
-                        $("#fS_sortCurrentDiv").html(dataArr[1]);
-                        if (method == "resetSort") {
-                            $("input[name='Sort_Inputs.Type']").val(["default"]);
-                        }
-                    }
-                    else if (method == "filterColumn" || method == "resetFilterColumn") {
-                        $("#filterColumnString").html(dataArr[1]);
-                        //checked
-                    }
-                    break;
+			$("#" + editUpdate + "Table").html(dataArr[0]);
+			if (sortFilter.includes("sort") || sortFilter.includes("Sort")) {
+				$("#fS_" + editUpdate + "SortCurrentDiv").html(dataArr[1]);
+				if (sortFilter.includes("reset")) {
+					$("input[name='Sort_Inputs.Type']").val(["default"]);
+				}
+			}
+			else {
+				$("#fS_" + editUpdate + "FilterCurrentDiv").html(dataArr[1]);
+				if (sortFilter.includes("reset")) {
+					$("input[name='Filter_Inputs.Type']").val(["default"]);
+					filterDropDownHide(editUpdate);
+				}
             }
         },
         error: function () {

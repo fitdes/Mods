@@ -17,6 +17,14 @@
 
   <ItemGroup>
     <Content Remove="wwwroot\css\objects\threeTileMenu\threeTileMenuMinimised.min.css" />
+    <Content Remove="wwwroot\js\forms\enterMenus\engineConfigEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newBoostEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newCamEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newCoolantEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newHeadEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newInjEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newOilEnterMenuListeners.js" />
+    <Content Remove="wwwroot\js\forms\enterMenus\newPistonEnterMenuListeners.js" />
   </ItemGroup>
 
   <ItemGroup>

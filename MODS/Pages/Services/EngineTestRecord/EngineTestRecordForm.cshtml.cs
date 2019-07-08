@@ -34,6 +34,8 @@ namespace MODS.Pages.Services.EngineTestRecord
         [BindProperty]
         [Required]
         public string testRecordEngineer { get; set; }
+		[BindProperty]
+		public TankType testRecordTankType { get; set; }
         //oil sample
         [BindProperty]
         public List<OilMeas> oilMeas { get; set; } = new List<OilMeas>();
@@ -55,7 +57,7 @@ namespace MODS.Pages.Services.EngineTestRecord
             using (TestEngContext context = new TestEngContext())
             {
                 //get eng id and oil id for engine
-                int engId = context.Eng.Where(x => x.EngNumb == engNumb).Single().EngId;
+				int engId = context.Eng.Where(x => x.EngNumb == engNumb).OrderByDescending(x => x.EngUpdated).FirstOrDefault().EngId;
                 int oilId = context.Oil.Where(x => x.EngId == engId).OrderByDescending(x => x.OilUpdated).Single().OilId;
                 //save data to relevant tables (if relevant)
                 //test record
@@ -64,14 +66,13 @@ namespace MODS.Pages.Services.EngineTestRecord
                 context.TestRecord.Add(testRecord);
                 context.SaveChanges();
                 int testRecordId = testRecord.TestRecordId; //need to save changes first, then get id, otherwise it messes up
+				//fuel tank
+
                                                             //health checks
-                if (healthCheck.EngHealthTestNo != null)
-                {
-                    healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
-                    healthCheck.TestRecordId = testRecordId;
-                    context.EngHealth.Add(healthCheck);
-                    context.SaveChanges();
-                }
+				healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
+				healthCheck.TestRecordId = testRecordId;
+				context.EngHealth.Add(healthCheck);
+				context.SaveChanges();
                 //oil service
                 if (oilService.OilTestNo != null)
                 {
@@ -130,6 +131,7 @@ namespace MODS.Pages.Services.EngineTestRecord
         {
             if (ModelState.IsValid)
             {
+				//clear form new session var
                 //save data
                 SaveData();
                 //session variables for form submission page

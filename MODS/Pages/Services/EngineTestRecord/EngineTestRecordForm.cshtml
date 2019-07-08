@@ -100,7 +100,7 @@
 					<input class="formInput fI_readOnly" id="engineTestRecord_location_input" readonly="readonly" />
 
 					<!--cell clock-->
-					<div class="accordionTextDiv">Cell Hours (Hours / 1 d.p.)<span style="color: red">*</span>:</div>
+					<div class="accordionTextDiv">Cell Hours (Hours / 2 d.p.)<span style="color: red">*</span>:</div>
 					<input class="formInput" asp-for="testRecord.CellHours" />
 					<span asp-validation-for="testRecord.CellHours"></span>
 
@@ -113,9 +113,14 @@
 				<div class="aP_right">
 
 					<!--fuel tank-->
-					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div>
-					<input class="formInput fI_readOnly" id="engineTestRecord_tank_input" readonly="readonly" />
+					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div> @*select tank and write to tank table, also select date for fuelUpdated using date picker*@
+					<select class="formInput" asp-for="testRecordTankType.TankType1">@Html.Raw(Model.DropDownHTML("engineTestRecord_tank"))</select>
+					<span asp-validation-for="testRecordTankType.TankType1"></span>
 
+					<!--fuel tank date changed (datepicker)-->
+
+
+					<!--ems calibration-->
 					<div class="accordionTextDiv">EMS Calibration: (Previous Value Loaded - Change as Required)</div>
 					<input class="formInput" id="engineTestRecord_emsCal_input" asp-for="testRecord.EmsCalibration" />
 					<span asp-validation-for="testRecord.EmsCalibration"></span>

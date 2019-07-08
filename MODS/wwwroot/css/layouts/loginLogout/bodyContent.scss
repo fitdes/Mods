@@ -2,8 +2,8 @@
 
 .loginLogoutBodyContent {
 	position: relative;
-	min-width: $loginLogoutMenuBarWidth;
-	max-width: $loginLogoutMenuBarWidth;
+	min-width: $loginLogoutMenuBarMinWidth;
+	width: $loginLogoutMenuBarWidth;
 	margin: auto;
 	margin-bottom: $commonMarginBottom;
 	background-color: white;

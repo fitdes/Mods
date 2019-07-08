@@ -9,7 +9,12 @@
 	oilServiceInputs(true);
 	healthChecksInputs(true);
 }
-function engineTestRecordCylNo(loadOrHide = false) {
+function engineTestRecordCylNo(loadOrHide) {
+	//default values
+	if (loadOrHide === undefined) {
+		loadOrHide = false;
+	}
+	//fn
 	var cylNo;
 	if (loadOrHide == true) {
 		cylNo = 0;

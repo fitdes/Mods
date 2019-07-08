@@ -124,8 +124,8 @@ namespace MODS.Utils.FormUtils
                         goto case "engineer_generic";
                     case "engineTestRecord_technician":
                         goto case "technician_generic";
-                    case "engineTestRecord_tank":
-                        goto case "tank_generic";
+					case "engineTestRecord_tank":
+						goto case "tank_generic";
                     //engine config (general)
                     case "engineConfig_location":
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engLocation);

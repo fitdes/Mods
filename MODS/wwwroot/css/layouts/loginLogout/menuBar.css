@@ -6,8 +6,8 @@
 /* shadow */
 .loginLogoutMenuBarDiv {
   position: relative;
-  min-width: 450px;
-  max-width: 450px;
+  min-width: 350px;
+  width: 30%;
   height: 50px;
   margin: auto;
   margin-bottom: 10px;
