@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.FormsTablesLib;
-using MODS.Utils.DataViewerUtils;
 using MODS.Utils.FuelDataUtils;
 using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
@@ -14,11 +13,15 @@ using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.FuelData
 {
-
 	public class FuelDataViewDataFormModel : PageModel
 	{
 		[BindProperty]
 		public List<decimal> pdfData { get; set; } = new List<decimal>();
+
+		public static List<(int, bool, List<int>, string)> fuelDataHtmlElements = new List<(int, bool, List<int>, string)>
+		{
+			(1, true, null, "<input type=\"text\" value=\"###REPLACE###\" size=\"7\" name=\"pdfData[###INDEX###]\" />")
+		};
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;
@@ -31,7 +34,7 @@ namespace MODS.Pages.Services.FuelData
 		{
 			string html = string.Empty;
 			PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-			fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, TableLists.fuelDataHtmlElements);
+			fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, fuelDataHtmlElements);
 			fuel_certificate.TableRows.Insert(0, new List<string>	//add header row
 			{
 				"Test", "Result", "Info"

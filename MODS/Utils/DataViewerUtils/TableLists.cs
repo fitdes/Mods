@@ -4,13 +4,6 @@ namespace MODS.Utils.DataViewerUtils
 {
 	public static class TableLists
 	{
-		#region fuelData
-		public static List<(int, bool, List<int>, string)> fuelDataHtmlElements = new List<(int, bool, List<int>, string)>
-		{
-			(1, true, null, "<input type=\"text\" value=\"###REPLACE###\" size=\"7\" name=\"pdfData[###INDEX###]\" />")
-		};
-		#endregion
-
 		#region newBoost
 		public static List<string> newBoostUpdateHeaders = new List<string> { "Link", "Boosting Type", "Manufacturer", "Customer PN",
 			"Manufacturer PN" };
