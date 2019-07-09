@@ -53,12 +53,12 @@ namespace MODS.Utils.TableUtils
 							column, value, "testRecordUpdated", "ASC");
 						tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
 					}
-					else if (editUpdate == "Health Checks")
+					else if (editUpdate == "Engine Health Checks")
 					{
 						editUpdate = "single";
 						tableColumns = TableColumnLists.testRecordEngHealthColumns;
 						(select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", editUpdate, sortFilter,
-							column, value, "testRecordUpdated", "ASC");	//#####update default sort#####
+							column, value, "EngHealth.First().EngHealthUpdated", "ASC");
 						filter += " AND EngHealth.Count > 0";
 						tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
 					}
@@ -67,7 +67,7 @@ namespace MODS.Utils.TableUtils
 						editUpdate = "single";
 						tableColumns = TableColumnLists.testRecordOilSamplesColumns;
 						(select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", editUpdate, sortFilter,
-							column, value, "testRecordUpdated", "ASC");
+							column, value, "OilMeas.First().OilMeasUpdated", "ASC");
 						filter += " AND OilMeas.Count > 0";
 						tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
 					}
@@ -84,7 +84,6 @@ namespace MODS.Utils.TableUtils
 				default:
 					break;
 			}
-			ValueToHtml.ConvertValue(tableData, tableColumns);	//convert specific values to html as necessary
 			return (HtmlBuilder.BuildTable(tableData), display);	//return table html string and filter/sort display string
 		}
 	}

@@ -8,6 +8,8 @@ namespace MODS.Utils.TestEngDb
         public Employees()
         {
             Eng = new HashSet<Eng>();
+            Oil = new HashSet<Oil>();
+            OilMeas = new HashSet<OilMeas>();
             TestRecord = new HashSet<TestRecord>();
         }
 
@@ -24,6 +26,8 @@ namespace MODS.Utils.TestEngDb
 
         public virtual Project Project { get; set; }
         public virtual ICollection<Eng> Eng { get; set; }
+        public virtual ICollection<Oil> Oil { get; set; }
+        public virtual ICollection<OilMeas> OilMeas { get; set; }
         public virtual ICollection<TestRecord> TestRecord { get; set; }
     }
 }

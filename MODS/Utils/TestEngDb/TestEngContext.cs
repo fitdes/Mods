@@ -61,20 +61,23 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Wis> Wis { get; set; }
         public virtual DbSet<WisLocal> WisLocal { get; set; }
 
-        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
+		public static string GetConnectionString()
+		{
+			return Startup.ConnectionString;
+		}
 
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer("data source=GBNH-SQL01;initial catalog=TestEng;persist security info=True;user id=TestEng;password=iU6M4llf4yYGUFZS7a89;MultipleActiveResultSets=True;");
-            }
-        }
+		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+		{
+			if (!optionsBuilder.IsConfigured)
+			{
+				var con = GetConnectionString();
+				optionsBuilder.UseSqlServer(con);
+			}
+		}
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.HasAnnotation("ProductVersion", "2.2.1-servicing-10028");
+            modelBuilder.HasAnnotation("ProductVersion", "2.2.4-servicing-10062");
 
             modelBuilder.Entity<AveData>(entity =>
             {
@@ -4717,14 +4720,13 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(4, 1)");
 
                 entity.Property(e => e.EngHealthDesc)
-                    .IsRequired()
                     .HasColumnName("engHealthDesc")
                     .IsUnicode(false);
 
                 entity.Property(e => e.EngHealthTestNo).HasColumnName("engHealthTestNo");
 
-                entity.Property(e => e.HealthAdded)
-                    .HasColumnName("healthAdded")
+                entity.Property(e => e.EngHealthUpdated)
+                    .HasColumnName("engHealthUpdated")
                     .HasColumnType("smalldatetime")
                     .HasDefaultValueSql("(getdate())");
 
@@ -5988,6 +5990,11 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.TestRecordId).HasColumnName("testRecordId");
 
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.Oil)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .HasConstraintName("FK__oil__employeeId__55AC415D");
+
                 entity.HasOne(d => d.Eng)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.EngId)
@@ -6093,6 +6100,12 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.Zn).HasColumnType("decimal(10, 5)");
 
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.OilMeas)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__oilMeas__employe__3FBD003E");
+
                 entity.HasOne(d => d.Oil)
                     .WithMany(p => p.OilMeas)
                     .HasForeignKey(d => d.OilId)
@@ -6102,6 +6115,7 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.TestRecord)
                     .WithMany(p => p.OilMeas)
                     .HasForeignKey(d => d.TestRecordId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK__oilMeas__testRecord");
             });
 

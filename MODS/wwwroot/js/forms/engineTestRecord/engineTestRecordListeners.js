@@ -72,6 +72,12 @@
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks) {
 			tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
+			if ($(this).val() == "Oil Samples") {
+				$("#oilSamplesWarning").prop("hidden", false);
+			}
+			else {
+				$("#oilSamplesWarning").prop("hidden", true);
+			}
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});

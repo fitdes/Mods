@@ -66,15 +66,19 @@ namespace MODS.Pages.Services.EngineTestRecord
                 context.TestRecord.Add(testRecord);
                 context.SaveChanges();
                 int testRecordId = testRecord.TestRecordId; //need to save changes first, then get id, otherwise it messes up
+
 				//fuel tank
 
-                                                            //health checks
-				healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
-				healthCheck.TestRecordId = testRecordId;
-				context.EngHealth.Add(healthCheck);
-				context.SaveChanges();
+                //health checks
+				if (healthCheck.EngHealthTestNo != 0)
+				{
+					healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
+					healthCheck.TestRecordId = testRecordId;
+					context.EngHealth.Add(healthCheck);
+					context.SaveChanges();
+				}
                 //oil service
-                if (oilService.OilTestNo != null)
+                if (oilService.OilTestNo != null && oilService.OilTestNo != 0)	//oil test no is nullable int (int?) so can be used for this check
                 {
 					oilService.TestRecordId = testRecordId;
                     oilService.OilCellHours = testRecord.CellHours;

@@ -48,7 +48,10 @@ namespace MODS.FormsTablesLib
 				{
 					if (!(pI.GetIndexParameters().ToList().Count > 0))
 					{
-						tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
+						tableHtml += headColumnOpen;
+						//replace placeholder strings --> dynamic linq queries can't parse special characters
+						tableHtml += pI.Name.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
+						tableHtml += headColumnClose;
 					}
 				}
 				tableHtml += rowClose + tHeadClose + tBodyOpen;

@@ -432,6 +432,7 @@ function tableTestRecord(value) {
 			var dataArr = $.parseJSON(data);
 			$("#singleTable").html(dataArr[0]);
 			if (dataArr[0] != null) {
+				//redo hiding --> hide table only, show message but always keep dropdown
 				$("#testRecordHistoryTableDiv").prop("hidden", false);
 				$("#engineTestRecord_testRecordHistoryDropDown").prop("disabled", false);
 				$("#noDataWarning").prop("hidden", true);
