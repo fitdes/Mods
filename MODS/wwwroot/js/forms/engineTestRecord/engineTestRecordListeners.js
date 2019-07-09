@@ -64,6 +64,7 @@
 				}
 			}, 500);
 			//test record history table --> unhide container and send ajax call
+			$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
 			tableTestRecord($(this).val());
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);

@@ -340,18 +340,16 @@
 			<!--show on engine selection, load-->
 			<button class="accordionButton" type="button">Test Record History</button>
 			<div class="accordionPanelDiv" id="engineTestRecord_testRecordHistoryAccordionPanel">
-				<div id="testRecordHistoryTableDiv">
-					<select class="formInput" style="width: 30%" id="engineTestRecord_testRecordHistoryDropDown" disabled="disabled">
-						<option>Test Records Only</option>
-						<option>Engine Health Checks</option>
-						<option>Oil Samples</option>
-						<option>Oil Service</option>
-					</select>
-					<span id="oilSamplesWarning" style="color: red" hidden="hidden">Each Test Record can have up to 2 Oil Samples associated with it!</span>
-					<hr />
-					<div class="tableDiv">
-						<table id="singleTable">@Html.Raw(tableHtml)</table>
-					</div>
+				<select class="formInput" style="width: 30%" id="engineTestRecord_testRecordHistoryDropDown">
+					<option>Test Records Only</option>
+					<option>Engine Health Checks</option>
+					<option>Oil Samples</option>
+					<option>Oil Service</option>
+				</select>
+				<span id="oilSamplesWarning" style="color: red" hidden="hidden">Each Test Record can have up to 2 Oil Samples associated with it!</span>
+				<hr />
+				<div class="tableDiv">
+					<table id="singleTable">@Html.Raw(tableHtml)</table>
 				</div>
 				<span style="color: red" id="noDataWarning" hidden="hidden">No Test Record History Found for Specified Engine Number!</span>
 			</div>

@@ -433,8 +433,7 @@ function tableTestRecord(value) {
 			$("#singleTable").html(dataArr[0]);
 			if (dataArr[0] != null) {
 				//redo hiding --> hide table only, show message but always keep dropdown
-				$("#testRecordHistoryTableDiv").prop("hidden", false);
-				$("#engineTestRecord_testRecordHistoryDropDown").prop("disabled", false);
+				$("#singleTable").prop("hidden", false);
 				$("#noDataWarning").prop("hidden", true);
 				//resize panel
 				if (document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight) {
@@ -442,8 +441,7 @@ function tableTestRecord(value) {
 				}
 			}
 			else {
-				$("#testRecordHistoryTableDiv").prop("hidden", true);
-				$("#engineTestRecord_testRecordHistoryDropDown").prop("disabled", true);
+				$("#singleTable").prop("hidden", true);
 				$("#noDataWarning").prop("hidden", false);
 			}
 			$("#testRecordHistoryDiv").prop("hidden", false);
