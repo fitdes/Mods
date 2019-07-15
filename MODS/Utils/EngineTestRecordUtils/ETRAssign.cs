@@ -35,6 +35,7 @@ namespace MODS.Utils.EngineTestRecordUtils
 				oil.OilRemoved = newOil.OilRemoved;
 				oil.OilTestNo = newOil.OilTestNo;
 				oil.OilCellHours = newOil.OilCellHours;
+				oil.TestRecordId = newOil.TestRecordId;
 				//changes saved in next level
 			}
 		}

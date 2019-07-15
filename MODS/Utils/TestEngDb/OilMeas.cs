@@ -14,7 +14,7 @@ namespace MODS.Utils.TestEngDb
         public decimal OilMeasCellHours { get; set; }
         public int OilMeasTestNo { get; set; }
         public int EmployeeId { get; set; }
-        public int? TestRecordId { get; set; }
+        public int TestRecordId { get; set; }
         public decimal? Ag { get; set; }
         public decimal? Al { get; set; }
         public decimal? B { get; set; }
@@ -41,6 +41,7 @@ namespace MODS.Utils.TestEngDb
         public decimal? H { get; set; }
         public decimal? C { get; set; }
 
+        public virtual Employees Employee { get; set; }
         public virtual Oil Oil { get; set; }
         public virtual TestRecord TestRecord { get; set; }
     }

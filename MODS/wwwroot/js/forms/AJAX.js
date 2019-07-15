@@ -426,12 +426,13 @@ function tableTestRecord(value) {
 			sortFilter: "filter",
 			column: null,
 			value: value,
-			editUpdate: "single"
+			editUpdate: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
 		},
 		success: function (data) {
 			var dataArr = $.parseJSON(data);
 			$("#singleTable").html(dataArr[0]);
 			if (dataArr[0] != null) {
+				//redo hiding --> hide table only, show message but always keep dropdown
 				$("#singleTable").prop("hidden", false);
 				$("#noDataWarning").prop("hidden", true);
 				//resize panel

@@ -64,7 +64,21 @@
 				}
 			}, 500);
 			//test record history table --> unhide container and send ajax call
+			$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
 			tableTestRecord($(this).val());
+		}
+		$(this).data("dropDownClicks", !dropDownClicks);
+	});
+	$("#engineTestRecord_testRecordHistoryDropDown").on("click", function () {
+		var dropDownClicks = $(this).data("dropDownClicks");
+		if (dropDownClicks) {
+			tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
+			if ($(this).val() == "Oil Samples") {
+				$("#oilSamplesWarning").prop("hidden", false);
+			}
+			else {
+				$("#oilSamplesWarning").prop("hidden", true);
+			}
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
