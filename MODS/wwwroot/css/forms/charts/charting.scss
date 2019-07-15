@@ -63,9 +63,7 @@ hr {
     float: right;
 }
 
-.navButton {
-    background-color: $mahle-blue-see-through !important;
-}
+
 
 /*chart*/
 .chartContainer {
@@ -239,7 +237,7 @@ hr {
 #mySidenav button {
     position: fixed;
     left: -110px;
-    transition: $transition ease-out;
+    transition: ($transition*2) ease-out;
     
     padding: 15px;
     padding-left: 5px;
@@ -253,6 +251,14 @@ hr {
     background-color: $mahle-blue;
     text-align: justify;
     text-justify: inter-word;
+}
+
+.navButton {
+    background-color: $mahle-blue-see-through !important;
+}
+
+.navButton :hover {
+    background-color: $mahle-blue !important;
 }
 
 #addChart {
@@ -277,4 +283,9 @@ hr {
 
 #mySidenav button:hover {
     left: 0px;
+    background-color: $mahle-blue !important;
+}
+
+#holdPosition {
+    transition: 1s;
 }

@@ -40,32 +40,32 @@ namespace MODS.FormsTablesLib
 
         public static string BuildTable(List<dynamic> rows)
         {
-			string tableHtml = null;
-			if (rows.Count > 0)
-			{
-				tableHtml = tHeadOpen + rowOpen;
-				foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
-				{
-					if (!(pI.GetIndexParameters().ToList().Count > 0))
-					{
-						tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
-					}
-				}
-				tableHtml += rowClose + tHeadClose + tBodyOpen;
-				foreach (dynamic d in rows)
-				{
-					tableHtml += rowOpen;
-					foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-					{
-						if (!(pI.GetIndexParameters().ToList().Count > 0))
-						{
-							tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
-						}
-					}
-					tableHtml += rowClose;
-				}
-				tableHtml += tBodyClose;
-			}
+            string tableHtml = null;
+            if (rows.Count > 0)
+            {
+                tableHtml = tHeadOpen + rowOpen;
+                foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
+                {
+                    if (!(pI.GetIndexParameters().ToList().Count > 0))
+                    {
+                        tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
+                    }
+                }
+                tableHtml += rowClose + tHeadClose + tBodyOpen;
+                foreach (dynamic d in rows)
+                {
+                    tableHtml += rowOpen;
+                    foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                    {
+                        if (!(pI.GetIndexParameters().ToList().Count > 0))
+                        {
+                            tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+                        }
+                    }
+                    tableHtml += rowClose;
+                }
+                tableHtml += tBodyClose;
+            }
             return tableHtml;
         }
         //build html table
@@ -216,11 +216,12 @@ namespace MODS.FormsTablesLib
         private static string BuildYAxisConfig(int section, int series)
         {
             string html = null;
+            string plhldr = "Auto";
             html += $"<div class='yAxis' style='display:flex;'>";
             html += $"<div class='label bold'>Y<span style='vertical-align:sub'>min</span>:</div>";
-            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
+            html += $"<input placeholder={plhldr} class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
             html += $"<div class='label bold ylabel'>Y<span style='vertical-align:sub'>max</span>:</div>";
-            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
+            html += $"<input placeholder={plhldr} class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
             html += $"</div>";
             return html;
         }
@@ -231,7 +232,7 @@ namespace MODS.FormsTablesLib
             html += $"<div class='chartOptions'>";
             html += $"<img class='imageIcon graphType active' id='graphType_{section}_{series}_1' src='/images/logos-icons_png/line_graph.png' alt='Line' title='Line'/>";
             html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_2' src='/images/logos-icons_png/bar.png' alt='Bar' title='Bar'/>";
-            html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
+            // html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
             html += $"<button class='buttonSmall plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
             html += $"</div>";
             html += $"</div>";

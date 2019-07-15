@@ -4,7 +4,7 @@
         __plotData(this);
     });
     // download series
-    $(".download").on("click", function () {
+    $(".download").off("click").on("click", function () {
         var sectionId = findID(this.id);
         AjaxDownload(sectionId[0], sectionId[1]);
     });
@@ -27,9 +27,14 @@
             removeChart("nav_" + section);
         }
         else {
-            alert("Cannot delete initial chart")
+            alert("Cannot delete first chart")
         };
     });
+    // nav tab modifiers
+    $("#navButton").on("hover", function () {
+        document.querySelector('navButton').classList.toggle('holdPosition');
+    });
+
     // change dates
     $(".date").on("click", function () {
         changeDates(this);
