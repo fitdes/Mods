@@ -194,5 +194,9 @@
   {
     "outputFile": "wwwroot/css/pages/engineTestRecord/engineTestRecordForm.css",
     "inputFile": "wwwroot/css/pages/engineTestRecord/engineTestRecordForm.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/pages/loginLogout/index.css",
+    "inputFile": "wwwroot/css/pages/loginLogout/index.scss"
   }
 ]

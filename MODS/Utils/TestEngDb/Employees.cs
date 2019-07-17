@@ -10,6 +10,7 @@ namespace MODS.Utils.TestEngDb
             Eng = new HashSet<Eng>();
             Oil = new HashSet<Oil>();
             OilMeas = new HashSet<OilMeas>();
+            ServiceMessage = new HashSet<ServiceMessage>();
             TestRecord = new HashSet<TestRecord>();
         }
 
@@ -28,6 +29,7 @@ namespace MODS.Utils.TestEngDb
         public virtual ICollection<Eng> Eng { get; set; }
         public virtual ICollection<Oil> Oil { get; set; }
         public virtual ICollection<OilMeas> OilMeas { get; set; }
+        public virtual ICollection<ServiceMessage> ServiceMessage { get; set; }
         public virtual ICollection<TestRecord> TestRecord { get; set; }
     }
 }

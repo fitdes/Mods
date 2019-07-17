@@ -51,6 +51,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<PistonMeas> PistonMeas { get; set; }
         public virtual DbSet<PistonType> PistonType { get; set; }
         public virtual DbSet<Project> Project { get; set; }
+        public virtual DbSet<ServiceMessage> ServiceMessage { get; set; }
         public virtual DbSet<Tank> Tank { get; set; }
         public virtual DbSet<TankMeas> TankMeas { get; set; }
         public virtual DbSet<TankType> TankType { get; set; }
@@ -6425,6 +6426,36 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.ProjectStartDate)
                     .HasColumnName("projectStartDate")
                     .HasColumnType("smalldatetime");
+            });
+
+            modelBuilder.Entity<ServiceMessage>(entity =>
+            {
+                entity.ToTable("serviceMessage");
+
+                entity.Property(e => e.ServiceMessageId).HasColumnName("serviceMessageId");
+
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
+                entity.Property(e => e.ServiceMessage1)
+                    .IsRequired()
+                    .HasColumnName("serviceMessage")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.ServiceMessageTitle)
+                    .IsRequired()
+                    .HasColumnName("serviceMessageTitle")
+                    .IsUnicode(false);
+
+                entity.Property(e => e.ServiceMessageUpdated)
+                    .HasColumnName("serviceMessageUpdated")
+                    .HasColumnType("smalldatetime")
+                    .HasDefaultValueSql("(getdate())");
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.ServiceMessage)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK__serviceMe__emplo__5E41875E");
             });
 
             modelBuilder.Entity<Tank>(entity =>

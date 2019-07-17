@@ -9,39 +9,15 @@
 	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
 </head>
 
-@if (Model.HttpContext.Session.GetString(LoginSessionNames.browserType) != "Safari")
-{
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv red">The web browser you are using (@Model.HttpContext.Session.GetString(LoginSessionNames.browserType)) is not supported.</div>
+<div class="loginLogoutDiv">
+	<div class="loginLogoutTextDiv red">The web browser you are using (@Model.HttpContext.Session.GetString(LoginSessionNames.browserType)) is not supported.</div>
+</div>
+<div class="loginLogoutDiv">
+	<div class="loginLogoutTextDiv">The following browsers are fully supported. You are required to use one of them to access this website:
+		<ul>
+			<li>Microsoft Internet Explorer (Version 6+)</li>
+			<li>Google Chrome</li>
+			<li>Mozilla Firefox</li>
+		</ul>
 	</div>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv">The following browsers are fully supported. You are required to use one of them to access this website:
-			<ul>
-				<li>Microsoft Internet Explorer (Version 6+)</li>
-				<li>Google Chrome</li>
-				<li>Mozilla Firefox</li>
-			</ul>
-		</div>
-	</div>
-}
-else
-{
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv red">Safari is not fully supported by this website. Functionality cannot be guaranteed in all areas of the site.</div>
-	</div>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv">
-			It is recommended that you use one of the following fully supported browsers instead:
-			<ul>
-				<li>Microsoft Internet Explorer (Version 6+)</li>
-				<li>Google Chrome</li>
-				<li>Mozilla Firefox</li>
-			</ul>
-		</div>
-	</div>
-	<div class="loginLogoutButtonDiv">
-		<form method="post">
-			<button class="loginLogoutButton lLB1" type="submit" asp-page-handler="SafariContinue">Acknowledge</button>
-		</form>
-	</div>
-}
+</div>

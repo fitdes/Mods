@@ -6,7 +6,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MODS.Utils.TestEngDb;
-using React.AspNet;
 
 namespace MODS
 {
@@ -43,10 +42,16 @@ namespace MODS
                 options.IdleTimeout = TimeSpan.FromMinutes(120);
             });
 
-            //EF core db connection
+            //EF core db connection --> get connection string from .json file
             services.AddDbContext<TestEngContext>(options =>
                 options.UseSqlServer(ConfigurationRoot.GetConnectionString("TestEngContext")));
-        }
+
+			//IIS config (hosting)
+			services.Configure<IISServerOptions>(options =>
+			{
+				options.AutomaticAuthentication = false;
+			});
+		}
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {

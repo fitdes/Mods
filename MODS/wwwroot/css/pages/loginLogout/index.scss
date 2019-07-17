@@ -1,0 +1,264 @@
+﻿@import '../../_scssGlobals.scss';
+
+.carouselDiv {
+	height: 160px;
+	width: 70%;	/* need to set width (even though parent is already set) due to absolute postitioning */
+	overflow: hidden;
+	position: absolute;
+}
+.carouselDiv ul {
+	margin: 0;
+	padding: 0;
+	position: relative;
+}
+.carouselDiv li {
+	width: 100%;
+	height: 160px;
+	position: absolute;
+	top: -160px;
+	list-style: none;
+}
+.carouselDiv .title {
+	font-size: 20px;
+	color: $mahleBlue;
+}
+.carouselDiv .message, .carouselDiv .author, .carouselDiv .date {
+	text-align: left;
+}
+.carouselDiv .author, .carouselDiv .date {
+	color: red;
+}
+.carouselDiv .author {
+	float: left;
+	padding-right: 10px;
+}
+/* scss for loop */
+@for $i from 1 through 10 {
+	.carouselDiv li.carouselList#{$i} {
+		animation: cycle#{$i} 80s linear infinite;
+	}
+}
+.carouselDiv:hover li {
+	animation-play-state: paused;
+}
+@keyframes cycle1 {
+	/* fade in 1% of cycle, stay in location 9%, fade out 1%, reset 0.5% */
+	99.5% {
+		/* start fade in */
+		top: -160px;
+		opacity: 0;
+	}
+	0.5% {
+		/* end fade in */
+		top: 0;
+		opacity: 1;
+	}
+	9.5% {
+		/* start fade out */
+		top: 0;
+		opacity: 1;
+	}
+	10.5% {
+		/* end fade out */
+		top: 160px;
+		opacity: 0;
+	}
+	11% {
+		/* reset to top */
+		top: -160px;
+	}
+}
+@keyframes cycle2 {
+	9.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	10.5% {
+		top: 0;
+		opacity: 1;
+	}
+	19.5% {
+		top: 0;
+		opacity: 1;
+	}
+	20.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	21% {
+		top: -160px;
+	}
+}
+@keyframes cycle3 {
+	19.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	20.5% {
+		top: 0;
+		opacity: 1;
+	}
+	29.5% {
+		top: 0;
+		opacity: 1;
+	}
+	30.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	31% {
+		top: -160px;
+	}
+}
+@keyframes cycle4 {
+	29.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	30.5% {
+		top: 0;
+		opacity: 1;
+	}
+	39.5% {
+		top: 0;
+		opacity: 1;
+	}
+	40.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	41% {
+		top: -160px;
+	}
+}
+@keyframes cycle5 {
+	39.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	40.5% {
+		top: 0;
+		opacity: 1;
+	}
+	49.5% {
+		top: 0;
+		opacity: 1;
+	}
+	50.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	51% {
+		top: -160px;
+	}
+}
+@keyframes cycle6 {
+	49.5% {
+		top: -160px;
+		opacity: 0;
+	}
+
+	50.5% {
+		top: 0;
+		opacity: 1;
+	}
+
+	59.5% {
+		top: 0;
+		opacity: 1;
+	}
+
+	60.5% {
+		top: 160px;
+		opacity: 0;
+	}
+
+	61% {
+		top: -160px;
+	}
+}
+@keyframes cycle7 {
+	59.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	60.5% {
+		top: 0;
+		opacity: 1;
+	}
+	69.5% {
+		top: 0;
+		opacity: 1;
+	}
+	70.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	71% {
+		top: -160px;
+	}
+}
+@keyframes cycle8 {
+	69.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	70.5% {
+		top: 0;
+		opacity: 1;
+	}
+	79.5% {
+		top: 0;
+		opacity: 1;
+	}
+	80.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	81% {
+		top: -160px;
+	}
+}
+@keyframes cycle9 {
+	79.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	80.5% {
+		top: 0;
+		opacity: 1;
+	}
+	89.5% {
+		top: 0;
+		opacity: 1;
+	}
+	90.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	91% {
+		top: -160px;
+	}
+}
+@keyframes cycle10 {
+	89.5% {
+		top: -160px;
+		opacity: 0;
+	}
+	90.5% {
+		top: 0;
+		opacity: 1;
+	}
+	99.5% {
+		top: 0;
+		opacity: 1;
+	}
+	0.5% {
+		top: 160px;
+		opacity: 0;
+	}
+	1% {
+		top: -160px;
+		opacity: 0;
+	}
+}
