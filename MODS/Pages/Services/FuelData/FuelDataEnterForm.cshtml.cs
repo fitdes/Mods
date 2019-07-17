@@ -37,10 +37,12 @@ namespace MODS.Pages.Services.FuelData
                 }
                 //save pdf to directory (Ben) --> display on next page
                 _ = SavePDF.SaveFromFile(ThisFile, env); //ignore returned byte array --> same as above
+
                 //store pdf (name/byte array) and data in session
                 HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 //redirect to viewer page
                 return new RedirectResult("/Services/FuelData/FuelDataViewForm");
+
             }
             else
             {

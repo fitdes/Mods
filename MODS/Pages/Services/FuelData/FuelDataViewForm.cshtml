@@ -12,23 +12,35 @@
 
     PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
 
-    byte[] pdfArray = dataandSourceDoc.SourceFileBytes;
+    byte[] pdfArray;
+    string base64PDF = string.Empty;
+    string fileName = string.Empty;
+    string fuelType = "N/A";
+    string fuelBlend = "If you believe this is a fault please contact Test Engineering.";
+    string date = "Incompatible pdf, please choose another.";
+    string pdfName = string.Empty;
+    Microsoft.AspNetCore.Html.IHtmlContent tableHtml = null;
+    //pdf name
+    PdfDataTags.DataAndSourceDoc pdf = null;
 
-    string base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
+    if (dataandSourceDoc != null)
+    {
+        pdfArray = dataandSourceDoc.SourceFileBytes;
 
-    string fileName = dataandSourceDoc.MetaData.FileName;
-    string fuelType = dataandSourceDoc.MetaData.FuelType;
-    string fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
-    string date = dataandSourceDoc.MetaData.Date;
+        base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
 
-    Microsoft.AspNetCore.Html.IHtmlContent tableHtml = Html.Raw(Model.BuildHtmlTable());
+        fileName = dataandSourceDoc.MetaData.FileName;
+        fuelType = dataandSourceDoc.MetaData.FuelType;
+        fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
+        date = dataandSourceDoc.MetaData.Date;
 
+        tableHtml = Html.Raw(Model.BuildHtmlTable());
+        //pdf name
+        pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+        pdfName = pdf.MetaData.FileName;
+    }
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
-
-    //pdf name
-    PdfDataTags.DataAndSourceDoc pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-    string pdfName = pdf.MetaData.FileName;
 }
 
 <head>
@@ -50,11 +62,12 @@
             <div>@fuelBlend</div>
         </div>
         <hr />
-        <div class="fuelDataDiv">
+        <div class="fuelDataDiv" id="fuelInfo">
             <div id="left">
                 <table>@tableHtml</table>
-            </div><div id="right">
-                <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=160,130,80"></iframe>
+            </div>
+            <div id="right">
+                <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=140"></iframe>
             </div>
         </div>
         <hr />
