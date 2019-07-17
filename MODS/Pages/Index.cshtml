@@ -2,56 +2,62 @@
 @using UtilitiesExtensionsLib.Utilities;
 @model IndexModel
 @{
-	//index is root of site --> used here as login page for all users
+    //index is root of site --> used here as login page for all users
 
-	//set which layout to use for this page (layouts found in "Pages/Shared" folder)
-	Layout = "_LayoutLoginLogout";
+    //set which layout to use for this page (layouts found in "Pages/Shared" folder)
+    Layout = "_LayoutLoginLogout";
 
-	//set page title (to be displayed in header --> see layout)
-	ViewData["Title"] = "Login";
+    //set page title (to be displayed in header --> see layout)
+    ViewData["Title"] = "Login";
 
-	//call login function in pagemodel file associated with this page (press F7) to display user info on page
-	(string userName, string name, string email, int accessLevel, string accessLevelString) = Model.Login();
-	accessLevelString = StringConverter.AccessLevel(accessLevelString);
+    //call login function in pagemodel file associated with this page (press F7) to display user info on page
+    //(string userName, string name, string email, int accessLevel, string accessLevelString) = Model.Login();
+    string userName = "M0064900";
+    string name = "Tom Dwyer";
+    string email = "tom.dwyer@gb.mahle.com";
+    int accessLevel = 5;
+    string accessLevelString = "Admin";
 
-	//check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
-	if (HttpContext.Session.GetBoolean(LoginSessionNames.safari) != true)
-	{
-		bool redirectBrowser = BrowserCheck.IEChromeFirefox(LoginSessionNames.browserType);
-		if (redirectBrowser == true)
-		{
-			<script>window.location.replace("/LoginLogout/BrowserWarning")</script>
-		}
-	}
+    accessLevelString = StringConverter.AccessLevel(accessLevelString);
+
+    //check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
+    if (HttpContext.Session.GetBoolean(LoginSessionNames.safari) != true)
+    {
+        bool redirectBrowser = BrowserCheck.IEChromeFirefox(LoginSessionNames.browserType);
+        if (redirectBrowser == true)
+        {
+            <script>window.location.replace("/LoginLogout/BrowserWarning")</script>
+        }
+    }
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
+    <link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
 </head>
 
 <body>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv grey">Username:</div>
-		<div class="loginLogoutTextDiv largeText">@userName</div>
-	</div>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv grey">Name:</div>
-		<div class="loginLogoutTextDiv largeText">@name</div>
-	</div>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv grey">Email:</div>
-		<div class="loginLogoutTextDiv largeText">@email</div>
-	</div>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv grey">Account Type:</div>
-		<div class="loginLogoutTextDiv largeText">@accessLevelString (Clearance @accessLevel)</div>
-	</div>
-	<div class="loginLogoutButtonDiv">
-		<form asp-page-handler="Submit" method="post">
-			<button class="loginLogoutButton lLB2_left" type="submit">Login</button>
-		</form>
-		<form asp-page-handler="DifferentUser" method="post">
-			<button class="loginLogoutButton lLB2_right" type="submit">Login (Different User)</button>
-		</form>
-	</div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Username:</div>
+        <div class="loginLogoutTextDiv largeText">@userName</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Name:</div>
+        <div class="loginLogoutTextDiv largeText">@name</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Email:</div>
+        <div class="loginLogoutTextDiv largeText">@email</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Account Type:</div>
+        <div class="loginLogoutTextDiv largeText">@accessLevelString (Clearance @accessLevel)</div>
+    </div>
+    <div class="loginLogoutButtonDiv">
+        <form asp-page-handler="Submit" method="post">
+            <button class="loginLogoutButton lLB2_left" type="submit">Login</button>
+        </form>
+        <form asp-page-handler="DifferentUser" method="post">
+            <button class="loginLogoutButton lLB2_right" type="submit">Login (Different User)</button>
+        </form>
+    </div>
 </body>

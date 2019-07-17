@@ -1,118 +1,105 @@
 ﻿using System.Collections.Generic;
-<<<<<<< HEAD
-using MODS;
-=======
 using System.Linq;
 using System.Reflection;
->>>>>>> origin/Ben's_Branch
 
 namespace MODS.FormsTablesLib
 {
     public static class HtmlBuilder
     {
-<<<<<<< HEAD
-
-        #region generic html strings
-        private static readonly string _closeTag = ">";
-        private static readonly string _close = "\" ";
-        private static readonly string _class = "class=\"";
-        private static readonly string _classParam = "{0}";
-        private static readonly string _id = "id=\"";
-        private static readonly string _idParam = "{1}";
-        private static readonly string _divOpen = "<div";
-        private static readonly string _divClose = "</div>";
-        private static readonly string _selectOpen = "<select";
-        private static readonly string _selectClose = "</select>";
-        private static readonly string _style = "style=\"";
-        #endregion
-
-
-        #region table header html
-        private static readonly string _headerOpen = "<thead>";
-        private static readonly string _headerColOpen = "<th>";
-        private static readonly string _headerColClose = "</th>";
-        private static readonly string _headerClose = "</thead>";
-=======
         #region table header
         private static readonly string tHeadOpen = "<thead>";
-		private static readonly string tHeadClose = "</thead>";
-		private static readonly string headColumnOpen = "<th>";
+        private static readonly string tHeadClose = "</thead>";
+        private static readonly string headColumnOpen = "<th>";
         private static readonly string headColumnClose = "</th>";
->>>>>>> origin/Ben's_Branch
         #endregion
 
         #region table row
         private static readonly string rowOpen = "<tr>";
         private static readonly string rowClose = "</tr>";
-		#endregion
+        #endregion
 
-		#region table body
-		private static readonly string tBodyOpen = "<tbody>";
+        #region table body
+        private static readonly string tBodyOpen = "<tbody>";
         private static readonly string tBodyClose = "</tbody>";
-		private static readonly string bodyColumnOpen = "<td>";
-		private static readonly string bodyColumnClose = "</td>";
-		#endregion
+        private static readonly string bodyColumnOpen = "<td>";
+        private static readonly string bodyColumnClose = "</td>";
+        #endregion
 
-<<<<<<< HEAD
         #region dropdown html
         private static readonly string _dropdownOpen = "<option ";
-        private static readonly string _dropdownSelected = "selected='selected' ";
-        private static readonly string _dropdownValue = "value='";
-        private static readonly string _dropdownClose = "'>";
-        private static readonly string _dropdownCloseTag = "</option>";
-        #endregion
-
-        #region list
-        private static readonly string _listUnorderedOpen = "<ul>";
-        private static readonly string _listItemOpen = "<li>";
-        private static readonly string _listUnorderedClose = "</ul>";
-        private static readonly string _listItemClose = "</li>";
-        #endregion
-
-        #region html section variables
-        static string divVisibility;
-        static string iconDisplay;
-        //static int section;
-        //static int series;
-        //static List<string> channels;
-        #endregion
-
-=======
-		#region dropdown html
-		private static readonly string _dropdownOpen = "<option ";
         private static readonly string _dropdownSelected = "selected=\"selected\" ";
         private static readonly string _dropdownValue = "value=\"";
         private static readonly string _dropdownClose = "\">";
         private static readonly string _dropdownCloseTag = "</option>";
         #endregion
 
-		public static string BuildTable(List<dynamic> rows)
-		{
-			string tableHtml = tHeadOpen + rowOpen;
-			foreach(PropertyInfo pI in rows[0].GetType().GetProperties())
+        #region html section variables
+        static string divVisibility;
+        static string iconDisplay;
+        #endregion
+
+        public static string BuildTable(List<dynamic> rows)
+        {
+<<<<<<< HEAD
+            string tableHtml = null;
+            if (rows.Count > 0)
+            {
+                tableHtml = tHeadOpen + rowOpen;
+                foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
+                {
+                    if (!(pI.GetIndexParameters().ToList().Count > 0))
+                    {
+                        tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
+                    }
+                }
+                tableHtml += rowClose + tHeadClose + tBodyOpen;
+                foreach (dynamic d in rows)
+                {
+                    tableHtml += rowOpen;
+                    foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                    {
+                        if (!(pI.GetIndexParameters().ToList().Count > 0))
+                        {
+                            tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+                        }
+                    }
+                    tableHtml += rowClose;
+                }
+                tableHtml += tBodyClose;
+            }
+=======
+			string tableHtml = null;
+			if (rows.Count > 0)
 			{
-				if(!(pI.GetIndexParameters().ToList().Count > 0))
+				tableHtml = tHeadOpen + rowOpen;
+				foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
 				{
-					tableHtml += headColumnOpen + pI.Name.Replace("_", " ") + headColumnClose;
-				}
-			}
-			tableHtml += rowClose + tHeadClose + tBodyOpen;
-			foreach(dynamic d in rows)
-			{
-				tableHtml += rowOpen;
-				foreach(PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-				{
-					if(!(pI.GetIndexParameters().ToList().Count > 0))
+					if (!(pI.GetIndexParameters().ToList().Count > 0))
 					{
-						tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+						tableHtml += headColumnOpen;
+						//replace placeholder strings --> dynamic linq queries can't parse special characters
+						tableHtml += pI.Name.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
+						tableHtml += headColumnClose;
 					}
 				}
-				tableHtml += rowClose;
+				tableHtml += rowClose + tHeadClose + tBodyOpen;
+				foreach (dynamic d in rows)
+				{
+					tableHtml += rowOpen;
+					foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+					{
+						if (!(pI.GetIndexParameters().ToList().Count > 0))
+						{
+							tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+						}
+					}
+					tableHtml += rowClose;
+				}
+				tableHtml += tBodyClose;
 			}
-			tableHtml += tBodyClose;
-			return tableHtml;
-		}
 >>>>>>> origin/Ben's_Branch
+            return tableHtml;
+        }
         //build html table
         public static string BuildTable(List<List<string>> rows, bool isValidate = false)   //call inside table tags --> id etc already applied  /// bgcolor="red"
         {
@@ -189,64 +176,6 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
 
-        //build html list
-        public static string BuildList(List<string> options, string selected = null)
-        {
-            string listHTML = null;
-            for (int i = 0; i < options.Count; i++)
-            {
-                //listHTML +=
-            }
-            return listHTML;
-        }
-
-        //public static string BuildChartConfig(List<string> dbChannels, int section = 1, int series = 1)
-        //{
-        //    // Tried - not used as is veeeerrryyyy clunky. Alternative method with clearer content used below - "BuildCellChannelFields"
-
-        //    // location = 1 (left), 2 (middle) or 3 (right)
-        //    // chart = 1, 2, 3... n
-        //    string html = null;
-        //    List<string> classItems = new List<string>();
-        //    //Config section within <div class="accordion_datacontainer">
-        //    classItems.Add("chartConfig");
-        //    html += BuildOpeningSection(_divOpen, classItems, $"chartConfig_{section}_{series}", null);
-        //    html += _listUnorderedOpen;
-        //    html += _listItemOpen;
-
-        //    //** plotConfig **
-        //    classItems.Clear();
-        //    classItems.Add("plotConfig");
-        //    html += BuildOpeningSection(_divOpen, classItems, null, null);
-        //    //cell selector dropdown div
-        //    classItems.Clear();
-        //    classItems.Add("channel_select");
-        //    classItems.Add("global_text");
-        //    html += BuildOpeningSection(_divOpen, classItems, null, "display:flex");
-        //    classItems.Clear();
-        //    classItems.Add("dropdown_small");
-        //    classItems.Add("global_text");
-        //    html += BuildOpeningSection(_selectOpen, classItems, $"cell_dropDown_{section}_{series}", null);
-        //    html += BuildDropdown(CellDropDownHTML());
-        //    html += _selectClose;
-        //    html += _divClose;
-        //    //channel selector dropdown div
-        //    classItems.Clear();
-        //    classItems.Add("channel_select");
-        //    classItems.Add("global_text");
-        //    html += BuildOpeningSection(_divOpen, classItems, null, null);
-        //    classItems.Clear();
-        //    classItems.Add("dropdown_large");
-        //    classItems.Add("global_text");
-        //    html += BuildOpeningSection(_selectOpen, classItems, $"channel_dropDown_{section}_{series}", null);
-        //    html += BuildDropdown(dbChannels);
-        //    html += _selectClose;
-        //    html += _divClose;
-        //    html += _divClose;
-
-        //    return html;
-        //}
-
         public static string BuildChartConfigOpener(int section)
         {
             int accordionMenuNum = (2 * (section - 1));
@@ -319,11 +248,12 @@ namespace MODS.FormsTablesLib
         private static string BuildYAxisConfig(int section, int series)
         {
             string html = null;
+            string plhldr = "Auto";
             html += $"<div class='yAxis' style='display:flex;'>";
             html += $"<div class='label bold'>Y<span style='vertical-align:sub'>min</span>:</div>";
-            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
+            html += $"<input placeholder={plhldr} class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
             html += $"<div class='label bold ylabel'>Y<span style='vertical-align:sub'>max</span>:</div>";
-            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
+            html += $"<input placeholder={plhldr} class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
             html += $"</div>";
             return html;
         }
@@ -334,7 +264,7 @@ namespace MODS.FormsTablesLib
             html += $"<div class='chartOptions'>";
             html += $"<img class='imageIcon graphType active' id='graphType_{section}_{series}_1' src='/images/logos-icons_png/line_graph.png' alt='Line' title='Line'/>";
             html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_2' src='/images/logos-icons_png/bar.png' alt='Bar' title='Bar'/>";
-            html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
+            // html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
             html += $"<button class='buttonSmall plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
             html += $"</div>";
             html += $"</div>";
@@ -376,30 +306,6 @@ namespace MODS.FormsTablesLib
             html += $"</div>";
             html += $"</div>";
             //html += $"</div>";
-            return html;
-        }
-
-        private static string BuildOpeningSection(string sectionType, List<string> classItems, string id, string CSS)
-        {
-            string html = sectionType;
-            if (classItems.Count > 0)
-            {
-                html += " " + _class;
-                foreach (string _classItem in classItems)
-                {
-                    html += _classItem + " ";
-                }
-                html += _close;
-            }
-            if (id != null)
-            {
-                html += _id + id + _close;
-            }
-            if (CSS != null)
-            {
-                html += "style='" + CSS + _close;
-            }
-            html += _closeTag;
             return html;
         }
 

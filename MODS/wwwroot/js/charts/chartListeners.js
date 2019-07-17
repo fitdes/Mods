@@ -1,4 +1,7 @@
 ﻿function chartListeners() {
+    // Some constants
+    var chartContainer = document.getElementsByClassName("chartContainer");
+    var addBtn = document.getElementById("addChart");
     // plot data
     $(".plotData").on("click", function () {
         __plotData(this);
@@ -9,19 +12,21 @@
         AjaxDownload(sectionId[0], sectionId[1]);
     });
     // add chart
-    $("#addChart").off("click").on("click", function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+    $("#addChart").off("click").on("click", function (event) {
+        addBtn.disabled = true;
+        var chartIDs = Object.keys(chartContainer);
         var section = chartIDs.length + 1;
         if (section > 99) {
             alert("No more than 99 charts allowed")
         }
         else {
             ajaxAddChart(section);
-        };        
+        };
+        addBtn.disabled = false;
     });
     // remove chart
     $("#removeChart").off("click").on("click", function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+        var chartIDs = Object.keys(chartContainer);
         var section = chartIDs.length;
         if (section > 1) {
             removeChart("nav_" + section);
@@ -45,7 +50,7 @@
     });
     // resize charts and chart containers
     window.onresize = function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+        var chartIDs = Object.keys(chartContainer);
         for (var i = 0; i < chartIDs.length; i++) {
             _chart = echarts.init(document.getElementById(chartIDs[i]));
             _chart.resize();
