@@ -12,8 +12,8 @@
         AjaxDownload(sectionId[0], sectionId[1]);
     });
     // add chart
-    $("#addChart").off("click").on("click", function (event) {
-        addBtn.disabled = true;
+    $(".addChart").off("click").one("click", function () {
+        $(".addChart").attr("disabled", true);
         var chartIDs = Object.keys(chartContainer);
         var section = chartIDs.length + 1;
         if (section > 99) {
@@ -22,7 +22,7 @@
         else {
             ajaxAddChart(section);
         };
-        addBtn.disabled = false;
+        $(".addChart").attr("disabled", false);
     });
     // remove chart
     $("#removeChart").off("click").on("click", function () {
@@ -63,6 +63,18 @@
         }
     };
 };
+
+function addChart() {
+    var chartIDs = Object.keys(chartContainer);
+    var section = chartIDs.length + 1;
+    if (section > 99) {
+        alert("No more than 99 charts allowed")
+    }
+    else {
+        ajaxAddChart(section);
+    };
+    //$("#addChart").prop("disabled", false);
+}
 
 function changePlot(icon) {
     // Get button
