@@ -70,7 +70,7 @@
 							{
 								<div class="title">@messages[i - 1].ServiceMessageTitle</div><br />
 								<div class="message">@messages[i - 1].ServiceMessage1</div><br />
-								<div class="author">@(messages[i - 1].Employee.FirstName + messages[i - 1].Employee.LastName)</div>
+								<div class="author">Author: @(messages[i - 1].Employee.FirstName + " " + messages[i - 1].Employee.LastName)</div>
 								<div class="date">Date: @messages[i - 1].ServiceMessageUpdated.ToString()</div>
 								}
 						</li>

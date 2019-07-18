@@ -43,221 +43,221 @@
 }
 @keyframes cycle1 {
 	/* fade in 1% of cycle, stay in location 9%, fade out 1%, reset 0.5% */
-	99.5% {
+	99% {
 		/* start fade in */
 		top: -160px;
 		opacity: 0;
 	}
-	0.5% {
-		/* end fade in */
+	0% {
+		/* end fade in - start cycle with most recent news story showing */
 		top: 0;
 		opacity: 1;
 	}
-	9.5% {
+	9% {
 		/* start fade out */
 		top: 0;
 		opacity: 1;
 	}
-	10.5% {
+	10% {
 		/* end fade out */
 		top: 160px;
 		opacity: 0;
 	}
-	11% {
+	10.5% {
 		/* reset to top */
 		top: -160px;
 	}
 }
 @keyframes cycle2 {
-	9.5% {
+	9% {
 		top: -160px;
 		opacity: 0;
 	}
-	10.5% {
+	10% {
 		top: 0;
 		opacity: 1;
 	}
-	19.5% {
+	19% {
 		top: 0;
 		opacity: 1;
 	}
-	20.5% {
+	20% {
 		top: 160px;
 		opacity: 0;
 	}
-	21% {
+	20.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle3 {
-	19.5% {
+	19% {
 		top: -160px;
 		opacity: 0;
 	}
-	20.5% {
+	20% {
 		top: 0;
 		opacity: 1;
 	}
-	29.5% {
+	29% {
 		top: 0;
 		opacity: 1;
 	}
-	30.5% {
+	30% {
 		top: 160px;
 		opacity: 0;
 	}
-	31% {
+	30.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle4 {
-	29.5% {
+	29% {
 		top: -160px;
 		opacity: 0;
 	}
-	30.5% {
+	30% {
 		top: 0;
 		opacity: 1;
 	}
-	39.5% {
+	39% {
 		top: 0;
 		opacity: 1;
 	}
-	40.5% {
+	40% {
 		top: 160px;
 		opacity: 0;
 	}
-	41% {
+	40.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle5 {
-	39.5% {
+	39% {
 		top: -160px;
 		opacity: 0;
 	}
-	40.5% {
+	40% {
 		top: 0;
 		opacity: 1;
 	}
-	49.5% {
+	49% {
 		top: 0;
 		opacity: 1;
 	}
-	50.5% {
+	50% {
 		top: 160px;
 		opacity: 0;
 	}
-	51% {
+	50.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle6 {
-	49.5% {
+	49% {
 		top: -160px;
 		opacity: 0;
 	}
 
-	50.5% {
+	50% {
 		top: 0;
 		opacity: 1;
 	}
 
-	59.5% {
+	59% {
 		top: 0;
 		opacity: 1;
 	}
 
-	60.5% {
+	60% {
 		top: 160px;
 		opacity: 0;
 	}
 
-	61% {
+	60.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle7 {
-	59.5% {
+	59% {
 		top: -160px;
 		opacity: 0;
 	}
-	60.5% {
+	60% {
 		top: 0;
 		opacity: 1;
 	}
-	69.5% {
+	69% {
 		top: 0;
 		opacity: 1;
 	}
-	70.5% {
+	70% {
 		top: 160px;
 		opacity: 0;
 	}
-	71% {
+	70.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle8 {
-	69.5% {
+	69% {
 		top: -160px;
 		opacity: 0;
 	}
-	70.5% {
+	70% {
 		top: 0;
 		opacity: 1;
 	}
-	79.5% {
+	79% {
 		top: 0;
 		opacity: 1;
 	}
-	80.5% {
+	80% {
 		top: 160px;
 		opacity: 0;
 	}
-	81% {
+	80.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle9 {
-	79.5% {
+	79% {
 		top: -160px;
 		opacity: 0;
 	}
-	80.5% {
+	80% {
 		top: 0;
 		opacity: 1;
 	}
-	89.5% {
+	89% {
 		top: 0;
 		opacity: 1;
 	}
-	90.5% {
+	90% {
 		top: 160px;
 		opacity: 0;
 	}
-	91% {
+	90.5% {
 		top: -160px;
 	}
 }
 @keyframes cycle10 {
-	89.5% {
+	89% {
 		top: -160px;
 		opacity: 0;
 	}
-	90.5% {
+	90% {
 		top: 0;
 		opacity: 1;
 	}
-	99.5% {
+	99% {
 		top: 0;
 		opacity: 1;
 	}
-	0.5% {
+	0% {
 		top: 160px;
 		opacity: 0;
 	}
-	1% {
+	0.5% {
 		top: -160px;
 		opacity: 0;
 	}
