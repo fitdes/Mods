@@ -198,5 +198,9 @@
   {
     "outputFile": "wwwroot/css/pages/loginLogout/index.css",
     "inputFile": "wwwroot/css/pages/loginLogout/index.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/carousel/carousel.css",
+    "inputFile": "wwwroot/css/objects/carousel/carousel.scss"
   }
 ]

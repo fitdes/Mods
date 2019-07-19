@@ -11,7 +11,7 @@ using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.LoginLogout
 {
-	public class CustomLoginModel : PageModel
+	public class LoginModel : PageModel
     {
 		//bind client-side inputs to server-side variables (uses custom class, see below)
 		[BindProperty]

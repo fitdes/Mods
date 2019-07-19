@@ -3,7 +3,7 @@
 @using MODS.Utils.TestEngDb;
 @model IndexModel
 @{
-	//index is root of site --> used here as login page for all users
+	//index is root of site --> login page
 
 	//custom layout for landing page --> based on standard layout, uses same css
 	Layout = null;
@@ -41,6 +41,7 @@
 	<!--css-->
 	<link rel="stylesheet" href="~/css/site.min.css" type="text/css" />
 	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/objects/carousel/carousel.min.css" />
 	<link rel="stylesheet" href="~/css/pages/loginLogout/index.min.css" />
 
 </head>
@@ -52,16 +53,17 @@
 		<div id="mptLogoDiv">
 			<img id="mptLogoImage" src="~/images/logos-icons_png/mpt_logo.png" alt="mptLogoImage" />
 		</div>
-		<span id="modsTitleSpan" style="right: 25%">MAHLE Online Database System (MODS) v0.0</span>
+		<span id="modsTitleSpan">MAHLE Online Database System (MODS) v0.0</span>
 	</div>
 
 	<!-- content -->
 	<div class="bodyContent">
-		<div style="width: 70%; margin-left: 0; float: left" id="newsDiv">
-			<span style="color: rgb(30, 42, 99); font-size: 20px">MODS Service Updates</span>
+		<!-- news carousel (filled from db) -->
+		<div id="newsDiv">
+			<span class="loginHeadingSpan">MODS Service Updates</span>
 			<hr />
-			<span style="color: lightgrey; font-size: 10px; float: right">Hover to Pause Scrolling</span>
-			<div class="carouselDiv" style="float: left">
+			<span id="loginPauseScrollingSpan">Hover to Pause Scrolling</span>
+			<div class="carouselDiv">
 				<ul>
 					@for (int i = 1; i <= 10; i++)
 					{
@@ -72,33 +74,35 @@
 								<div class="message">@messages[i - 1].ServiceMessage1</div><br />
 								<div class="author">Author: @(messages[i - 1].Employee.FirstName + " " + messages[i - 1].Employee.LastName)</div>
 								<div class="date">Date: @messages[i - 1].ServiceMessageUpdated.ToString()</div>
-								}
+							}
 						</li>
 					}
 				</ul>
 			</div>
 		</div>
-		<div style="width: 25%; margin-left: 75%" id="loginDiv">
-			<span style="color: rgb(30, 42, 99); font-size: 20px">Login</span>
+		<!-- login fields -->
+		<div id="loginDiv">
+			<span class="loginHeadingSpan">Login</span>
 			<hr />
 			<form method="post" autocomplete="off" spellcheck="false" asp-page-handler="Submit">
 				<span>Username (Same as Windows Login):</span><br />
-				<input class="formInput" style="width: 100%" type="text" asp-for="userName" /><br />
+				<input class="formInput" type="text" asp-for="userName" /><br />
 				<span>Password:</span><br />
-				<input class="formInput" style="width: 100%" type="password" asp-for="password" /><br />
-				<a href="/CustomLogin">Reset Password</a>
+				<input class="formInput" type="password" asp-for="password" /><br />
+				<a href="/Password/Reset">Reset Password</a>
 				@if (ViewData["LoginError"] != null)
-							{
+				{
 					<hr />
-					<span style="color: red">@ViewData["LoginError"]</span>
+					<span id="loginErrorSpan">@ViewData["LoginError"]</span>
 				}
 				<hr />
-				<button class="formLinkButton" style="width: 100%; margin-left: 0" type="submit">Login</button>
+				<button class="formLinkButton" type="submit">Login</button>
 			</form>
 		</div>
+		<!-- live data snapshot (filled from db) -->
 		@*<hr />
-		<div style="width: 100%" id="dataDiv">
-			<span style="color: rgb(30, 42, 99); font-size: 20px">Live Data Snapshot</span>
+		<div id="dataDiv">
+			<span class="loginHeadingSpan">Live Data Snapshot</span>
 			<hr />
 			data coming soon - just pretend there's something really useful and interesting here
 		</div>*@
