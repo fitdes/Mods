@@ -32,9 +32,14 @@
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv grey"><a href="/LoginLogout/Password/Reset">Reset Password</a></div>
 		</div>
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutTextDiv red">@ViewData["LoginError"]</div>
-		</div>
+		@if (ViewData["LoginError"] != null)
+		{
+			<hr />
+			<div class="loginLogoutDiv">
+				<div class="loginLogoutTextDiv red">@ViewData["LoginError"]</div>
+			</div>
+		}
+		<hr />
 		<div class="loginLogoutButtonDiv">
 			<button class="loginLogoutButton lLB1" type="submit">Login</button>
 		</div>

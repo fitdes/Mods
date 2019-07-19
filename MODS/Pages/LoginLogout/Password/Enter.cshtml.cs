@@ -8,13 +8,13 @@ using UtilitiesExtensionsLib.Utilities;
 
 namespace MODS.Pages.LoginLogout.Password
 {
-	public class NewPasswordEntryModel : PageModel
+	public class EnterModel : PageModel
     {
 		[BindProperty]
 		[Required(ErrorMessage = "UserName Required!")]
-		public string UserName { get; set; }
+		public string resetUsername { get; set; }
 		[BindProperty]
-		public PasswordChange NewPassword { get; set; }
+		public NewPassword newPassword { get; set; }
 
 		//check hash code in web address (as sent to user in reset email) against hash stored in database
 		public bool CheckHash(string hashGiven)
@@ -23,7 +23,7 @@ namespace MODS.Pages.LoginLogout.Password
 
 			using (var context = new TestEngContext())
 			{
-				var user = context.Employees.Where(x => x.UserName == UserName).SingleOrDefault();
+				var user = context.Employees.Where(x => x.UserName == resetUsername).SingleOrDefault();
 				if (user != null)
 				{
 					int userId = user.EmployeeId;
@@ -42,25 +42,25 @@ namespace MODS.Pages.LoginLogout.Password
 							}
 							else
 							{
-								ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid";
+								ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Invalid!";
 								ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 							}
 						}
 						else
 						{
-							ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Expired";
+							ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Expired!";
 							ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 						}
 					}
 					else
 					{
-						ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Not Found";
+						ViewData["Error"] = "Password Reset Unsuccessful - Password Reset Code Not Found!";
 						ViewData["NewLink"] = "<a href=\"/LoginLogout/Password/Reset\">Click Here To Get a New Reset Code</a>";
 					}
 				}
 				else
 				{
-					ViewData["Error"] = "Password Reset Unsuccessful - Username Not Found";
+					ViewData["Error"] = "Password Reset Unsuccessful - Username Not Found!";
 				}
 				return hashValid;
 			}
@@ -68,14 +68,14 @@ namespace MODS.Pages.LoginLogout.Password
 		public void UpdatePassword()
 		{
 			//if new passwords entered match
-			if (NewPassword.NewPassword1 == NewPassword.NewPassword2)
+			if (newPassword.NewPassword1 == newPassword.NewPassword2)
 			{
 				using (var context = new TestEngContext())
 				{
-					var user = context.Employees.Where(x => x.UserName == UserName).SingleOrDefault();
+					var user = context.Employees.Where(x => x.UserName == resetUsername).SingleOrDefault();
 					if (user != null)
 					{
-						user.PasswordEncrypted = HashCreator.CreateSHA2_512Hash(NewPassword.NewPassword1);
+						user.PasswordEncrypted = HashCreator.CreateSHA2_512Hash(newPassword.NewPassword1);
 						context.SaveChanges();
 					}
 				}
@@ -92,7 +92,7 @@ namespace MODS.Pages.LoginLogout.Password
 				{
 					//display success message with link to login page
 					UpdatePassword();
-					return new RedirectToPageResult("/LoginLogout/CustomLogin");
+					return new RedirectToPageResult("/LoginLogout/Login");
 				}
 				else
 				{
@@ -105,7 +105,7 @@ namespace MODS.Pages.LoginLogout.Password
 			}
 		}
     }
-	public class PasswordChange
+	public class NewPassword
 	{
 		//example of multiple client-side validation requirements
 		[Required(ErrorMessage = "New Password Required!")]

@@ -1,5 +1,5 @@
 ﻿@page "{id:length(64)}"
-@model NewPasswordEntryModel
+@model MODS.Pages.LoginLogout.Password.EnterModel
 @{
 	//note - "{id:length(64)}" means that to access this page, link must have 64-character hash appended to the end
 	//ie. LoginLogout/Password/NewPasswordEntry/(64-character hash)
@@ -14,31 +14,33 @@
 </head>
 
 <body>
-	<form method="post" autocomplete="off">
+	<form method="post" autocomplete="off" spellcheck="false">
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv grey">Enter Username:</div>
-			<input class="loginLogoutTextInput" id="userName" type="text" asp-for="UserName" />
-			<span asp-validation-for="UserName"></span>
+			<input class="loginLogoutTextInput" id="userName" type="text" asp-for="resetUsername" />
+			<span asp-validation-for="resetUsername"></span>
 		</div>
+		<hr />
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv grey">Enter New Password:</div>
 			<div class="loginLogoutTextDiv red">
 				Passwords must contain (at least) 1 uppercase letter, 1 lowercase letter,
 				1 number and 1 special character, and be at least 8 characters long
 			</div>
-			<input class="loginLogoutTextInput" type="password" id="password1" asp-for="NewPassword.NewPassword1" />
-			<span asp-validation-for="NewPassword.NewPassword1"></span>
+			<input class="loginLogoutTextInput" type="password" id="password1" autocomplete="new-password" asp-for="newPassword.NewPassword1" />
+			<span asp-validation-for="newPassword.NewPassword1"></span>
 		</div>
+		<hr />
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv grey">Confirm New Password:</div>
-			<input class="loginLogoutTextInput" type="password" id="password2" asp-for="NewPassword.NewPassword2" />
-			<span asp-validation-for="NewPassword.NewPassword2"></span>
+			<input class="loginLogoutTextInput" type="password" id="password2" autocomplete="new-password" asp-for="newPassword.NewPassword2" />
+			<span asp-validation-for="newPassword.NewPassword2"></span>
 		</div>
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv">@ViewData["Error"]</div>
 			<div class="loginLogoutTextDiv">@Html.Raw(ViewData["NewLink"])</div>
 		</div>
-
+		<hr />
 		<div class="loginLogoutButtonDiv">
 			<button class="loginLogoutButton lLB1" type="submit">Update Password</button>
 		</div>
