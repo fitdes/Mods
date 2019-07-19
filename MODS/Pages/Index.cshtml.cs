@@ -20,7 +20,7 @@ namespace MODS.Pages
 		//"bind" form values to server side --> gets data entered into form when the page is submitted
 		[BindProperty]
 		[Required]
-		public string userName { get; set; }
+		public string username { get; set; }
 		[BindProperty]
 		[Required]
 		public string password { get; set; }
@@ -31,7 +31,7 @@ namespace MODS.Pages
 			Employees user = null;
 			using (var context = new TestEngContext())
 			{
-				user = context.Employees.Where(x => x.UserName == userName).SingleOrDefault();
+				user = context.Employees.Where(x => x.UserName == username).SingleOrDefault();
 			}
 			return user;
 		}
@@ -39,7 +39,7 @@ namespace MODS.Pages
 		public bool CheckPassword(Employees user)
 		{
 			bool check = false;
-			if (HashCreator.CreateSHA2_512Hash(password) == user.PasswordEncrypted)
+			if (HashCreator.CreateSHA2_512Hash(password) == System.Text.RegularExpressions.Regex.Unescape(user.PasswordEncrypted))
 			{
 				check = true;
 			}

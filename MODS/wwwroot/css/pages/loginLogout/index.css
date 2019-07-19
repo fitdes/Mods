@@ -41,3 +41,12 @@
 .formLinkButton {
   width: 100%;
   margin-left: 0; }
+
+/* links */
+a {
+  color: blue;
+  transition: color 0.1s ease-out; }
+
+a:hover {
+  color: red;
+  transition: color 0.1s ease-out; }

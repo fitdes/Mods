@@ -86,7 +86,7 @@
 			<hr />
 			<form method="post" autocomplete="off" spellcheck="false" asp-page-handler="Submit">
 				<span>Username (Same as Windows Login):</span><br />
-				<input class="formInput" type="text" asp-for="userName" /><br />
+				<input class="formInput" type="text" asp-for="username" /><br />
 				<span>Password:</span><br />
 				<input class="formInput" type="password" asp-for="password" /><br />
 				<a href="/Password/Reset">Reset Password</a>
@@ -101,11 +101,11 @@
 		</div>
 		<!-- live data snapshot (filled from db) -->
 		@*<hr />
-		<div id="dataDiv">
-			<span class="loginHeadingSpan">Live Data Snapshot</span>
-			<hr />
-			data coming soon - just pretend there's something really useful and interesting here
-		</div>*@
+			<div id="dataDiv">
+				<span class="loginHeadingSpan">Live Data Snapshot</span>
+				<hr />
+				data coming soon - just pretend there's something really useful and interesting here
+			</div>*@
 	</div>
 
 	<!-- footer -->
@@ -113,7 +113,12 @@
 		<span id="systemDateSpan"></span>
 		<span id="pageTitleSpan">@ViewData["Title"]</span>
 	</div>
-	
+
+	@section scripts {
+		<!-- include ValidationScriptsPartial for client-side validation -->
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
 </body>
 
 </html>

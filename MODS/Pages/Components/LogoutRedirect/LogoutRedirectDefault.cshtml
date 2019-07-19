@@ -1,12 +1,26 @@
 ﻿@model int[]
 @using MODS.Utils.SessionUtils;
-@{ 
+@{
 	//view component --> redirect user if they don't have access to the page or if they aren't logged in
 
-	Redirect rdr = new Redirect();
-	int redirecttoken = rdr.LoginAccessRedirect(Model);
-	if (redirecttoken != 0) //use javascript redirect because c# redirect object doesn't seem to work
+	//check user login status and access level (if they are logged in)
+	var (loginCheck, accessLevelCheck) = Redirect.LoginAccessRedirect(Model);
+	//redirect user if either check fails
+	if (!loginCheck || !accessLevelCheck)
 	{
-		<script type="text/javascript">window.location.replace("/LoginLogout/AccessDenied");</script>
+		//set token to show that user has been redirected
+		HttpContextAccessor http = new HttpContextAccessor();
+		http.HttpContext.Session.SetBoolean(LoginSessionNames.loginRedirectToken, true);
+		//redirect (js because c# redirect doesn't seem to be working)
+		if (!loginCheck)
+		{
+			//redirect to login page if not logged in
+			<script type="text/javascript">window.location.replace("/LoginLogout/Login");</script>
+		}
+		else
+		{
+			//else if user is logged in but doesn't have the right access, redirect to access denied page
+			<script type="text/javascript">window.location.replace("/LoginLogout/AccessDenied");</script>
+		}
 	}
 }

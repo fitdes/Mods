@@ -1,5 +1,4 @@
-﻿using System;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
@@ -8,6 +7,7 @@ using System.Linq;
 using UtilitiesExtensionsLib.Extensions;
 using UtilitiesExtensionsLib.Utilities;
 using MODS.Utils.SessionUtils;
+using System;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -15,104 +15,91 @@ namespace MODS.Pages.LoginLogout
     {
 		//bind client-side inputs to server-side variables (uses custom class, see below)
 		[BindProperty]
-		public LoginData LoginData { get; set; }
+		[Required(ErrorMessage = "Username Required!")]
+		public string username { get; set; }
+		[BindProperty]
+		[Required(ErrorMessage = "Password Required!")]
+		public string password { get; set; }
 
-		//checks password entered by user against password stored in sql db
-		public (bool userNameCheck, bool passwordCheck, string name, string email, int accessLevel, string accessLevelString) CheckPassword()
+		//check user exists
+		public Employees CheckUser()
 		{
-			bool userNameCheck = false;	//keep two separate checks to make sure user gets the correct error message
-			bool passwordCheck = false;
-
+			Employees user = null;
 			using (var context = new TestEngContext())
 			{
-				//match username and (encrypted) password to db
-				var user = context.Employees
-					.Where(x => x.UserName == LoginData.UserName)
-					.SingleOrDefault();
-				if (user != null)
-				{
-					userNameCheck = true;
-					var access = context.EmployeeAccessLevel.Where(x => x.AccessLevelId == user.AccessLevelId).SingleOrDefault();
-					string passwordGivenSHA512 = HashCreator.CreateSHA2_512Hash(LoginData.Password);
-					string passwordCorrectSHA512 = System.Text.RegularExpressions.Regex.Unescape(user.PasswordEncrypted);
-					if (passwordGivenSHA512 == passwordCorrectSHA512)
-					{
-						passwordCheck = true;
-					}
-					return (userNameCheck, passwordCheck, user.FirstName + " " + user.LastName, user.InternalEmail, access.AccessLevelId, access.AccessLevel);
-				}
-				else
-				{
-					return (userNameCheck, passwordCheck, null, null, 0, null);
-				}
+				user = context.Employees.Where(x => x.UserName == username).SingleOrDefault();
+			}
+			return user;
+		}
+		//check password
+		public bool CheckPassword(Employees user)
+		{
+			bool check = false;
+			if (HashCreator.CreateSHA2_512Hash(password) == System.Text.RegularExpressions.Regex.Unescape(user.PasswordEncrypted))
+			{
+				check = true;
+			}
+			return check;
+		}
+		//get and store user data
+		public string StoreLoginData(Employees user)
+		{
+			HttpContext.Session.SetString(LoginSessionNames.userName, user.UserName);
+			HttpContext.Session.SetString(LoginSessionNames.name, user.FirstName + " " + user.LastName);
+			HttpContext.Session.SetString(LoginSessionNames.email, user.InternalEmail);
+			HttpContext.Session.SetBoolean(LoginSessionNames.loggedIn, true);
+			using (var context = new TestEngContext())
+			{
+				var access = context.EmployeeAccessLevel.Where(x => x.AccessLevelId == user.AccessLevelId).SingleOrDefault();
+				HttpContext.Session.SetInt32(LoginSessionNames.accessLevelInt, access.AccessLevelId);
+				HttpContext.Session.SetString(LoginSessionNames.accessLevelString, access.AccessLevel);
+				return access.AccessLevel;
 			}
 		}
-
-		public void StoreCustomUserData(string userName, string name, string email, int accessLevel, string accessLevelString)
-		{
-			HttpContext.Session.SetString(LoginSessionNames.userName, userName);
-			HttpContext.Session.SetString(LoginSessionNames.name, name);
-			HttpContext.Session.SetString(LoginSessionNames.email, email);
-			HttpContext.Session.SetInt32(LoginSessionNames.accessLevelInt, accessLevel);
-			HttpContext.Session.SetString(LoginSessionNames.accessLevelString, accessLevelString);
-			HttpContext.Session.SetBoolean(LoginSessionNames.loggedIn, true);
-		}
-
-		public IActionResult OnPost()
+		public IActionResult OnPostSubmit()
         {
 			//modelstate indicates inputs have passed client-side validation
 			if (ModelState.IsValid == true)
 			{
-				//check user inputs
-				(bool userNameCheck, bool passwordCheck, string name, string email, int accessLevel, string accessLevelString) = CheckPassword();
-				//if username is valid
-				if (userNameCheck == true)
+				//check user exists
+				Employees user = CheckUser();
+				if (user != null)
 				{
-					//and if password is correct
-					if (passwordCheck == true)
+					//check password
+					if (CheckPassword(user))
 					{
-						//save user data in session storage
-						StoreCustomUserData(LoginData.UserName, name, email, accessLevel, accessLevelString);
-						bool token = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken));
-						//redirect
-						if (!token)
+						//store user data and redirect
+						string accessLevel = StoreLoginData(user);
+						if (Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken)))
 						{
-							string url = "/Menus/" + accessLevelString + "_MainMenu";
-							return new RedirectToPageResult(url);
+							//if user has been redirected to login page --> redirect them back where they came from
+							//remove token first
+							HttpContext.Session.Remove(LoginSessionNames.loginRedirectToken);
+							return new RedirectToPageResult(HttpContext.Session.GetString("page"));
 						}
 						else
 						{
-							string page = HttpContext.Session.GetString("page");
-							return new RedirectToPageResult(page);
+							//else redirect them to main menu (normal login behaviour)
+							return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
 						}
 					}
 					else
 					{
-						ViewData["Error"] = "Incorrect Password";
+						ViewData["LoginError"] = "Incorrect Password!";
 						return Page();
 					}
 				}
 				else
 				{
-					ViewData["Error"] = "Username Not Found";
+					ViewData["LoginError"] = "Username Not Found!";
 					return Page();
 				}
 			}
 			else
 			{
-				ViewData["Error"] = "Invalid Form Entry";
+				ViewData["LoginError"] = "Username and Password Required!";
 				return Page();
 			}
         }
     }
-	//custom class to bind form data and apply server-side validation
-	public class LoginData
-	{
-		//square brackets [] enclose server-side validation attributes
-		[Required(ErrorMessage = "Username Required!")]
-		public string UserName { get; set; }
-
-		[Required(ErrorMessage = "Password Required!")]
-		public string Password { get; set; }
-	}
 }
