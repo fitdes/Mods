@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Http;
-using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -21,26 +20,6 @@ namespace MODS.Pages.LoginLogout
 				return Page();
 			}
 			
-		}
-		//use session storage to allow user to redirect back where they came from if they don't want to logout
-		public IActionResult OnPostCancelLogout()
-		{
-			if (ModelState.IsValid)
-			{
-				string previouspage = HttpContext.Session.GetString(GlobalSessionNames.page);
-				if (string.IsNullOrEmpty(previouspage))
-				{
-					return Page();
-				}
-				else
-				{
-					return new RedirectToPageResult(previouspage);
-				}
-			}
-			else
-			{
-				return Page();
-			}				
 		}
     }
 }
