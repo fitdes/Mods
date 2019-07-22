@@ -2,8 +2,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.FormUtils;
+using MODS.Utils.LoginLogoutUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using System;
 using System.Linq;
 using UtilitiesExtensionsLib.Utilities;
 
@@ -12,12 +14,24 @@ namespace MODS.Pages.LoginLogout
 	public class NewUserModel : PageModel
     {
 		[BindProperty]
-		public Employees newUser { get; set; }
-		[BindProperty]
-		public string email { get; set; }
-		[BindProperty]
-		public string accessLevel { get; set; }
+		public NewUser_User user { get; set; }	//bind class --> NOT db entity --> contains model binding specifically for this form without messing up the entity
 
+		public Employees AssignUserInfo(TestEngContext c)
+		{
+			Employees userEntity = new Employees
+			{
+				FirstName = user.FirstName,
+				LastName = user.LastName,
+				UserName = user.Username,
+				Title = user.Title,
+				InternalEmail = user.Email,
+				InternalNumber = Convert.ToInt32(user.Phone),	//phone number is string (to avoid "required" submission error --> convert
+				PasswordEncrypted = HashCreator.CreateSHA2_512Hash("password")
+			};
+			//access level from db
+			userEntity.AccessLevelId = c.EmployeeAccessLevel.Where(x => x.AccessLevel == user.AccessLevel).Select(x => x.AccessLevelId).Single();
+			return userEntity;
+		}
 		public string DropDownHTML(string target, int componentNo = 0)
 		{
 			return FormInputs.DropDowns(target, i: componentNo);
@@ -28,23 +42,14 @@ namespace MODS.Pages.LoginLogout
 			{
 				using (var context = new TestEngContext())
 				{
-					if (email.Contains("@"))
-					{
-						newUser.InternalEmail = email;
-					}
-					else
-					{
-						newUser.InternalEmail = email + "@gb.mahle.com";
-					}
-					newUser.AccessLevelId = context.EmployeeAccessLevel.Where(x => x.AccessLevel == accessLevel).Select(x => x.AccessLevelId).Single();
-					newUser.PasswordEncrypted = HashCreator.CreateSHA2_512Hash("password");
-					context.Employees.Add(newUser);
+					Employees userEntity = AssignUserInfo(context);
+					context.Employees.Add(userEntity);
 					context.SaveChanges();
 				}
 				//add values to session storage for "FormSubmit" success message
 				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New User Form");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Username/Name:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value1, newUser.UserName + "/" + newUser.LastName + ", " + newUser.FirstName);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, user.Username + "/" + user.LastName + ", " + user.FirstName);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
