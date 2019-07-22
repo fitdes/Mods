@@ -8,11 +8,12 @@ using MODS.Utils.SessionUtils;
 
 namespace MODS.Utils.EngineConfigurationUtils
 {
-	public static class ECFSession
+	public static class EngineConfig_Load
 	{
 		public static void Eng(Eng eng)
 		{
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
+			//store values in session so they can be displayed on the form
 			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engProject, eng.Project.ProjectCode + " " + eng.Project.EngineType);
 			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engNumber, eng.EngNumb);
 			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.engDescription, eng.EngDesc);
@@ -45,29 +46,27 @@ namespace MODS.Utils.EngineConfigurationUtils
 			httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.coolantRatio, coolant.CoolantType.CoolantRatio);
 			httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.coolantId, coolant.CoolantId);
 		}
-		public static (int, List<Turbo>) Turbo(TurbConfig config)
+		public static int Turbo(TurbConfig config)
 		{
 			int count = 0;
-			List<Turbo> list = new List<Turbo>();
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
 			using (var context = new TestEngContext())
 			{
+				//loop through all components in configuration
 				for (int i = 1; i <= 4; i++)
 				{
+					//get component id
 					int turbId = Convert.ToInt32(config.GetType().GetProperty("TurbId" + i).GetValue(config, null));
 					if (turbId != 0)
 					{
-						if (config.TurbLoc1 == "Null Placeholder")
-						{
-							continue;
-						}
 						count++;
+						//get component data
 						var turbo = context.Turbo.Where(x => x.TurbId == turbId)
 							.Include(x => x.TurbType)
 							.Include(x => x.TurbType.BoostingType)
 							.Include(x => x.TurbType.Manufacturer)
 							.Single();
-						list.Add(turbo);
+						//store in session
 						//boosting type
 						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.boostType + i, turbo.TurbType.BoostingType.BoostingType1);
 						//manufacturer
@@ -81,14 +80,14 @@ namespace MODS.Utils.EngineConfigurationUtils
 							config.GetType().GetProperty("TurbLoc" + i).GetValue(config, null).ToString());
 					}
 				}
+				//add config id to session for comparison later
 				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.turbConfigId, config.TurbConfigId);
 			}
-			return (count, list);
+			return count;
 		}
-		public static (int, List<Cam>) Cam(CamConfig config)
+		public static int Cam(CamConfig config)
 		{
 			int count = 0;
-			List<Cam> list = new List<Cam>();
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
 			using (var context = new TestEngContext())
 			{
@@ -101,7 +100,6 @@ namespace MODS.Utils.EngineConfigurationUtils
 						var cam = context.Cam.Where(x => x.CamId == camId)
 							.Include(x => x.CamType)
 							.Single();
-						list.Add(cam);
 						//cam type
 						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.camType + i, cam.CamType.CamType1);
 						//part no
@@ -118,12 +116,11 @@ namespace MODS.Utils.EngineConfigurationUtils
 				}
 				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.camConfigId, config.CamConfigId);
 			}
-			return (count, list);
+			return count;
 		}
-		public static (int, List<Head>) Head(HeadConfig config)
+		public static int Head(HeadConfig config)
 		{
 			int count = 0;
-			List<Head> list = new List<Head>();
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
 			using (var context = new TestEngContext())
 			{
@@ -137,7 +134,6 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Include(x => x.HeadType)
 							.Include(x => x.HeadType.Manufacturer)
 							.Single();
-						list.Add(head);
 						//manufacturer
 						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.headManufacturer + i, head.HeadType.Manufacturer.Manufacturer1);
 						//part no
@@ -151,12 +147,11 @@ namespace MODS.Utils.EngineConfigurationUtils
 				}
 				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.headConfigId, config.HeadConfigId);
 			}
-			return (count, list);
+			return count;
 		}
-		public static (int, List<Inj>) Inj(InjConfig config)
+		public static int Inj(InjConfig config)
 		{
 			int count = 0;
-			List<Inj> list = new List<Inj>();
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
 			using (var context = new TestEngContext())
 			{
@@ -170,7 +165,6 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Include(x => x.InjType)
 							.Include(x => x.InjType.Manufacturer)
 							.Single();
-						list.Add(inj);
 						//type
 						if (i == 1)
 							httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.injType, inj.InjType.InjType1);
@@ -187,12 +181,11 @@ namespace MODS.Utils.EngineConfigurationUtils
 				}
 				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.injConfigId, config.InjConfigId);
 			}
-			return (count, list);
+			return count;
 		}
-		public static (int, List<Piston>) Piston(PistonConfig config)
+		public static int Piston(PistonConfig config)
 		{
 			int count = 0;
-			List<Piston> list = new List<Piston>();
 			HttpContextAccessor httpAccess = new HttpContextAccessor();
 			using (var context = new TestEngContext())
 			{
@@ -206,7 +199,6 @@ namespace MODS.Utils.EngineConfigurationUtils
 							.Include(x => x.PistonType)
 							.Include(x => x.PistonType.Manufacturer)
 							.Single();
-						list.Add(piston);
 						//manufacturer
 						httpAccess.HttpContext.Session.SetString(EngineConfigSessionNames.pistonManufacturer + i, piston.PistonType.Manufacturer.Manufacturer1);
 						//part no
@@ -220,7 +212,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 				}
 				httpAccess.HttpContext.Session.SetInt32(EngineConfigSessionNames.pistonConfigId, config.PistonConfigId);
 			}
-			return (count, list);
+			return count;
 		}
 	}
 }

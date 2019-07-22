@@ -6,7 +6,7 @@ using System.Linq;
 
 namespace MODS.Utils.EngineConfigurationUtils
 {
-	public static class ECFGetComponents
+	public static class EngineConfig_LoadComponents
 	{
 		public static (List<Turbo>, TurbConfig) GetTurbos(int turbConfigId, TestEngContext context)
 		{

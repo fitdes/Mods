@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace MODS.Utils.EngineTestRecordUtils
 {
-	public static class ETRAssign
+	public static class EngineTestRecord_Assign
 	{
 		public static TestRecord TestRecordEmployee(TestRecord testRecord, string employeeName, TestEngContext context)
 		{

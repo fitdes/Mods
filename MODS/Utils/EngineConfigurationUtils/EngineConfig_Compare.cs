@@ -5,54 +5,104 @@ using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
 using System.Linq;
 using UtilitiesExtensionsLib.Utilities;
+using MODS.Utils.EngineConfigurationUtils.DataTypes;
 
 namespace MODS.Utils.EngineConfigurationUtils
 {
-	public static class ECFCompare
+	public static class EngineConfig_Compare
 	{
 		//
 		// eng
 		//
-		public static (bool, Eng) CompareEng(int engId, Eng newEng, string newProject, LocationType newLocation, 
-			EngType newType, TestEngContext context)
+		public static (bool, Eng) CompareEng(int engLoadId, EngineConfig_Eng data, TestEngContext context)
 		{
-			//get old engine
-			var oldEng = engId != 0 ? context.Eng.Where(x => x.EngId == engId).Single() : new Eng();
-			//add relevant parts to form (new) eng
-			string[] projectCode = newProject.Split(new[] { ' ' }, 2);
-			newEng.ProjectId = context.Project
-				.Where(x => x.ProjectCode == projectCode[0].Trim() && x.EngineType == projectCode[1].Trim())
-				.Select(x => x.ProjectId)
-				.Single();
-			newEng.LocationTypeId = context.LocationType.Where(x => x.LocationType1 == newLocation.LocationType1).Select(x => x.LocationTypeId).Single();
-			newEng.EngTypeId = context.EngType.Where(x => x.EngType1 == newType.EngType1).Select(x => x.EngTypeId).Single();
+			//http context accessor to allow access to session values
 			HttpContextAccessor http = new HttpContextAccessor();
-			string employeeUserName = http.HttpContext.Session.GetString(LoginSessionNames.userName);
-			newEng.EmployeeId = context.Employees.Where(x => x.UserName == employeeUserName).Select(x => x.EmployeeId).Single();
-			//now compare and return result
+
+			//init new engine and assign values --> id values use linq queries
+			var eng = new Eng
+			{
+				ProjectId = context.Project
+					.Where(x => x.ProjectCode == data.ProjectCode.Split(new[] { ' ' }, 2)[0].Trim()
+						&& x.EngineType == data.ProjectCode.Split(new[] { ' ' }, 2)[1].Trim())
+					.Select(x => x.ProjectId)
+					.Single(),
+				EngNumb = data.EngNumb,
+				EngDesc = data.EngDesc,
+				CylNo = data.CylNo,
+				EngTypeId = context.EngType
+					.Where(x => x.EngType1 == data.EngType)
+					.Select(x => x.EngTypeId)
+					.Single(),
+				LocationTypeId = context.LocationType
+					.Where(x => x.LocationType1 == data.Location)
+					.Select(x => x.LocationTypeId)
+					.Single(),
+				EmployeeId = context.Employees.Where(x => x.UserName 
+						== http.HttpContext.Session.GetString(LoginSessionNames.userName))
+					.Select(x => x.EmployeeId)
+					.Single(),
+				Bore = data.Bore,
+				Stroke = data.Stroke,
+				RodLength = data.RodLength,
+				CrankOffset = data.CrankOffset,
+				Cr = data.CompressionRatio,
+				Capacity = data.Capacity,
+				CrankThrow = data.CrankThrow,
+				PinOffset = data.PinOffset
+			};
+			//get old engine
+			var engLoad = engLoadId != 0 ? context.Eng
+				.Where(x => x.EngId == engLoadId)
+				.Single() 
+				: new Eng();
+			//compare old and new 
+			//	--> properties in ignoreList are not compared, as they are not relevant to this form (mostly linked entity id's --> not important)
 			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "Employee", "EngUpdated", "Oil",
 				"Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };
-			return (TypeComparison.Compare(oldEng, newEng, ignoreList), newEng);
+			return (TypeComparison.Compare(engLoad, eng, ignoreList), eng);
 		}
 		//
 		// oil
 		//
-		public static (bool, Oil) CompareOil(int oilId, Oil newOil, OilType newOilType, TestEngContext context)
+		public static (bool, Oil) CompareOil(int oilLoadId, EngineConfig_Oil data, TestEngContext context)
 		{
-			var oldOil = oilId != 0 ? context.Oil.Where(x => x.OilId == oilId).Include(x => x.OilType).Single() : new Oil();
-			newOil.OilTypeId = context.OilType.Where(x => x.OilManufacturer == newOilType.OilManufacturer &&
-				x.OilRange == newOilType.OilRange && x.OilGrade == newOilType.OilGrade).Select(x => x.OilTypeId).Single();
-			List<string> ignoreList = new List<string> { "OilId", "OilType", "EngId", "Eng", "OilMeas", "OilAdded" };
-			return (TypeComparison.Compare(oldOil, newOil, ignoreList), newOil);
+			Oil newOil = new Oil
+			{
+				OilTypeId = context.OilType
+					.Where(x => x.OilManufacturer == data.Manufacturer 
+						&& x.OilRange == data.Range 
+						&& x.OilGrade == data.Grade)
+					.Select(x => x.OilTypeId)
+					.Single()
+			};
+			var oilLoad = oilLoadId != 0 ? context.Oil
+				.Where(x => x.OilId == oilLoadId)
+				.Include(x => x.OilType)
+				.Single() 
+				: new Oil();
+			List<string> ignoreList = new List<string> { "OilId", "OilType", "EngId", "Eng", "OilMeas", "OilUpdated", "EmployeeId", "Employee",
+				"OilAdded", "OilRemoved", "OilTestNo", "OilCellHours", "TestRecordId", "TestRecord" };
+			return (TypeComparison.Compare(oilLoad, newOil, ignoreList), newOil);
 		}
 		//
 		// coolant
 		//
-		public static (bool, Coolant) CompareCoolant(int coolantId, Coolant newCoolant, CoolantType newCoolantType, TestEngContext context)
+		public static (bool, Coolant) CompareCoolant(int coolantId, EngineConfig_Coolant data, TestEngContext context)
 		{
-			var oldCoolant = coolantId != 0 ? context.Coolant.Where(x => x.CoolantId == coolantId).Include(x => x.CoolantType).Single() : new Coolant();
-			newCoolant.CoolantTypeId = context.CoolantType.Where(x => x.CoolantType1 == newCoolantType.CoolantType1 &&
-				x.CoolantRatio == newCoolantType.CoolantRatio).Select(x => x.CoolantTypeId).Single();
+			Coolant newCoolant = new Coolant
+			{
+				CoolantTypeId = context.CoolantType
+				.Where(x => x.CoolantType1 == data.Type
+					&& x.CoolantRatio == data.Ratio)
+					.Select(x => x.CoolantTypeId)
+					.Single()
+			};
+			var oldCoolant = coolantId != 0 ? context.Coolant
+				.Where(x => x.CoolantId == coolantId)
+				.Include(x => x.CoolantType)
+				.Single() 
+				: new Coolant();
 			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantAdded" };
 			return (TypeComparison.Compare(oldCoolant, newCoolant, ignoreList), newCoolant);
 		}
@@ -63,12 +113,20 @@ namespace MODS.Utils.EngineConfigurationUtils
 			List<TurbType> newTurbType, List<BoostingType> newBoostingType, List<Manufacturer> newManufacturer, List<string> newLocation,
 			TestEngContext context)
 		{
+			//build all data types (look at load for fields, look at extensions and form for restrictions)
+
+			//delete loadcomponents? --> pass turbConfigId (load), data list and context
+			//load turbos from old config
+			//compare turbo count
+			//assign values to turbos, compare turbos individually
+			//compare turbconfig
+
 			//initialise variables
-			bool check = true;
+			bool changed = true;
 			TurbConfig newTurbConfig = new TurbConfig();
 			if (oldTurbo.Count != newTurbo.Count)
 			{
-				check = false;
+				changed = false;
 			}
 			for (int i = 0; i < newTurbo.Count; i++)
 			{
@@ -79,7 +137,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 				//compare turbo
 				List<string> turbIgnoreList = new List<string> { "TurbId", "TurbAdded", "TurbType", "TurbConfigTurbId1Navigation",
 					"TurbConfigTurbId2Navigation", "TurbConfigTurbId3Navigation", "TurbConfigTurbId4Navigation" };
-				check = TypeComparison.Compare(oldTurbo[i], newTurbo[i], turbIgnoreList);
+				changed = TypeComparison.Compare(oldTurbo[i], newTurbo[i], turbIgnoreList);
 				//assign values to turbConfig for comparison (turbId and location)
 				newTurbConfig.GetType().GetProperty("TurbId" + (i + 1)).SetValue(newTurbConfig,
 					context.Turbo.Where(x => x.TurbSn == newTurbo[i].TurbSn && x.TurbTypeId == newTurbo[i].TurbTypeId)
@@ -89,9 +147,9 @@ namespace MODS.Utils.EngineConfigurationUtils
 			//compare turbConfig
 			List<string> turbConfigIgnoreList = new List<string> { "TurbConfigId", "EngId", "Eng", "TurbConfigUpdated", "TurbId1Navigation",
 				"TurbId2Navigation", "TurbId3Navigation", "TurbId4Navigation" };
-			check = TypeComparison.Compare(oldTurbConfig, newTurbConfig, turbConfigIgnoreList);
+			changed = TypeComparison.Compare(oldTurbConfig, newTurbConfig, turbConfigIgnoreList);
 			//return
-			return (check, newTurbConfig, newTurbo);
+			return (changed, newTurbConfig, newTurbo);
 		}
 		//
 		// cam

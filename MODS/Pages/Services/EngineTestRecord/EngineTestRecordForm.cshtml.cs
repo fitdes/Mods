@@ -61,7 +61,7 @@ namespace MODS.Pages.Services.EngineTestRecord
                 int oilId = context.Oil.Where(x => x.EngId == engId).OrderByDescending(x => x.OilUpdated).Single().OilId;
                 //save data to relevant tables (if relevant)
                 //test record
-                testRecord = ETRAssign.TestRecordEmployee(testRecord, testRecordEngineer, context);
+                testRecord = EngineTestRecord_Assign.TestRecordEmployee(testRecord, testRecordEngineer, context);
                 testRecord.EngId = engId;
                 context.TestRecord.Add(testRecord);
                 context.SaveChanges();
@@ -72,7 +72,7 @@ namespace MODS.Pages.Services.EngineTestRecord
                 //health checks
 				if (healthCheck.EngHealthTestNo != 0)
 				{
-					healthCheck = ETRAssign.HealthCheckCylinderData(healthCheck, cylinders, context);
+					healthCheck = EngineTestRecord_Assign.HealthCheckCylinderData(healthCheck, cylinders, context);
 					healthCheck.TestRecordId = testRecordId;
 					context.EngHealth.Add(healthCheck);
 					context.SaveChanges();
@@ -82,13 +82,13 @@ namespace MODS.Pages.Services.EngineTestRecord
                 {
 					oilService.TestRecordId = testRecordId;
                     oilService.OilCellHours = testRecord.CellHours;
-                    ETRAssign.OilService(oilService, oilId, oilServiceTechnician, context);
+                    EngineTestRecord_Assign.OilService(oilService, oilId, oilServiceTechnician, context);
                     context.SaveChanges();
                 }
                 //oil sample/meas
                 if (oilMeas.Count > 0)
                 {
-                    oilMeas = ETRAssign.OilMeasEmployee(oilMeas, oilMeasTechnician, context);
+                    oilMeas = EngineTestRecord_Assign.OilMeasEmployee(oilMeas, oilMeasTechnician, context);
                     foreach (OilMeas o in oilMeas)
                     {
 						o.TestRecordId = testRecordId;
