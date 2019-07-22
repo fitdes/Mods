@@ -6,7 +6,6 @@ namespace MODS.Pages.LoginLogout
 {
 	public class LogoutModel : PageModel
     {
-
 		public IActionResult OnPost()
 		{
 			if (ModelState.IsValid)

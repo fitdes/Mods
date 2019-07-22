@@ -1,23 +1,10 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Utils.TestEngDb;
-using MODS.Tools;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Dynamic;
-using System.Threading.Tasks;
-using System.Reflection;
-using System.Linq.Expressions;
-using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using MODS.Pages.Services.Charting;
 using System.IO;
 
 namespace MODS.Tools
 {
-    public static class ToJson
+	public static class ToJson
     {
         public static string ToJsonFast(this DashModel.ChartData d)
         {

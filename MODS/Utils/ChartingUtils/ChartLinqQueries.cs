@@ -1,16 +1,12 @@
 ﻿using System;
-using System.Data;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using MODS.Utils.TestEngDb;
-using MODS.Tools;
 using static MODS.Pages.Services.Charting.DashModel;
-using System.Reflection;
 
 namespace MODS.Tools
 {
-    public class ChartLinqQueries
+	public class ChartLinqQueries
     {
         public static List<ChartData> GetDataBetween(TestEngContext context, string column, string locID, string from, string to)
         {
