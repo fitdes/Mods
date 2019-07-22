@@ -13,6 +13,8 @@
 		public static readonly string loginRedirectToken = baseString + "loginRedirectToken";
 		public static readonly string safari = baseString + "safari";
 		public static readonly string browserType = baseString + "browserType";
+		public static readonly string firstTimePasswordReset = baseString + "firstTimePasswordReset";
+		public static readonly string firstTimeUserName = baseString + "firstTimeUserName";
 
 		//public static readonly string
 	}

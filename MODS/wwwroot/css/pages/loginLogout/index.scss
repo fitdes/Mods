@@ -1,4 +1,6 @@
-﻿/* header/footer */
+﻿@import '../../_scssGlobals.scss';
+
+/* header/footer */
 #modsTitleSpan {
 	right: 25%;
 }
@@ -19,7 +21,7 @@
 
 /* text */
 .loginHeadingSpan {
-	color: rgb(30, 42, 99);
+	color: $mahleBlue;
 	font-size: 20px;
 }
 #loginPauseScrollingSpan {

@@ -50,13 +50,6 @@
 }
 
 @keyframes cycle1 {
-	/* fade in 1% of cycle, stay in location 9%, fade out 1%, reset 0.5% */
-	99% {
-		/* start fade in */
-		top: -160px;
-		opacity: 0;
-	}
-
 	0% {
 		/* end fade in - start cycle with most recent news story showing */
 		top: 0;
@@ -78,6 +71,17 @@
 	10.5% {
 		/* reset to top */
 		top: -160px;
+	}
+
+	99% {
+		/* start fade in */
+		top: -160px;
+		opacity: 0;
+	}
+	100% {
+		/* need to add stop at 100% to make fade in work properly - only for this cycle */
+		top: 0;
+		opacity: 1;
 	}
 }
 

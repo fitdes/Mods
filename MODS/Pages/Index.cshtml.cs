@@ -31,7 +31,7 @@ namespace MODS.Pages
 			Employees user = null;
 			using (var context = new TestEngContext())
 			{
-				user = context.Employees.Where(x => x.UserName == username).SingleOrDefault();
+				user = context.Employees.Where(x => x.UserName == username).Include(x => x.EmployeePasswordResets).SingleOrDefault();
 			}
 			return user;
 		}
@@ -39,11 +39,33 @@ namespace MODS.Pages
 		public bool CheckPassword(Employees user)
 		{
 			bool check = false;
-			if (HashCreator.CreateSHA2_512Hash(password) == System.Text.RegularExpressions.Regex.Unescape(user.PasswordEncrypted))
-			{
+			if (HashCreator.CreateSHA2_512Hash(password).SequenceEqual(user.PasswordEncrypted))
 				check = true;
-			}
 			return check;
+		}
+		public bool CheckFirstTimeLogin(Employees user)
+		{
+			bool check = false;
+			if (user.EmployeePasswordResets.Count == 0 || user.PasswordEncrypted.SequenceEqual(HashCreator.CreateSHA2_512Hash("password")))
+				check = true;	//set true if user is logging in for the first time/with default password
+			return check;
+		}
+		public string FirstTimeLoginResetPassword(Employees user)
+		{
+			string hash = HashCreator.CreateRNGHash(64);
+			var reset = new EmployeePasswordResets
+			{
+				EmployeeId = user.EmployeeId,
+				Hash = hash
+			};
+			using (var context = new TestEngContext())
+			{
+				context.EmployeePasswordResets.Add(reset);
+				context.SaveChanges();
+			}
+			HttpContext.Session.SetBoolean(LoginSessionNames.firstTimePasswordReset, true);
+			HttpContext.Session.SetString(LoginSessionNames.firstTimeUserName, user.UserName);
+			return hash;
 		}
 		//function to get and store user data in server-side session storage
 		public string StoreLoginData(Employees user)
@@ -73,9 +95,19 @@ namespace MODS.Pages
 					//check password is correct
 					if (CheckPassword(user))
 					{
-						//store user data and redirect to main menu
-						string accessLevel = StoreLoginData(user);
-						return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+						//first time login --> if user is logging in for the first time (with default password), make them create a new password
+						if (CheckFirstTimeLogin(user))
+						{
+							//redirect to password reset page with newly generated 64-bit hash
+							string hash = FirstTimeLoginResetPassword(user);
+							return new RedirectResult("./LoginLogout/Password/Enter/" + hash + "");
+						}
+						else
+						{
+							//store user data and redirect to main menu
+							string accessLevel = StoreLoginData(user);
+							return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+						}
 					}
 					else
 					{

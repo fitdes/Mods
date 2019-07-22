@@ -35,11 +35,35 @@ namespace MODS.Pages.LoginLogout
 		public bool CheckPassword(Employees user)
 		{
 			bool check = false;
-			if (HashCreator.CreateSHA2_512Hash(password) == System.Text.RegularExpressions.Regex.Unescape(user.PasswordEncrypted))
+			if (HashCreator.CreateSHA2_512Hash(password).SequenceEqual(user.PasswordEncrypted))
 			{
 				check = true;
 			}
 			return check;
+		}
+		public bool CheckFirstTimeLogin(Employees user)
+		{
+			bool check = false;
+			if (user.EmployeePasswordResets.Count == 0 || user.PasswordEncrypted.SequenceEqual(HashCreator.CreateSHA2_512Hash("password")))
+				check = true;   //set true if user is logging in for the first time/with default password
+			return check;
+		}
+		public string FirstTimeLoginResetPassword(Employees user)
+		{
+			string hash = HashCreator.CreateRNGHash(64);
+			var reset = new EmployeePasswordResets
+			{
+				EmployeeId = user.EmployeeId,
+				Hash = hash
+			};
+			using (var context = new TestEngContext())
+			{
+				context.EmployeePasswordResets.Add(reset);
+				context.SaveChanges();
+			}
+			HttpContext.Session.SetBoolean(LoginSessionNames.firstTimePasswordReset, true);
+			HttpContext.Session.SetString(LoginSessionNames.firstTimeUserName, user.UserName);
+			return hash;
 		}
 		//get and store user data
 		public string StoreLoginData(Employees user)
@@ -68,19 +92,28 @@ namespace MODS.Pages.LoginLogout
 					//check password
 					if (CheckPassword(user))
 					{
-						//store user data and redirect
-						string accessLevel = StoreLoginData(user);
-						if (Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken)))
+						//check is user is logging in for the first time with deafult password
+						if (CheckFirstTimeLogin(user))
 						{
-							//if user has been redirected to login page --> redirect them back where they came from
-							//remove token first
-							HttpContext.Session.Remove(LoginSessionNames.loginRedirectToken);
-							return new RedirectToPageResult(HttpContext.Session.GetString("page"));
+							string hash = FirstTimeLoginResetPassword(user);
+							return new RedirectResult("./LoginLogout/Password/Enter/" + hash + "");
 						}
 						else
 						{
-							//else redirect them to main menu (normal login behaviour)
-							return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+							//store user data and redirect
+							string accessLevel = StoreLoginData(user);
+							if (Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken)))
+							{
+								//if user has been redirected to login page --> redirect them back where they came from
+								//remove token first
+								HttpContext.Session.Remove(LoginSessionNames.loginRedirectToken);
+								return new RedirectToPageResult(HttpContext.Session.GetString("page"));
+							}
+							else
+							{
+								//else redirect them to main menu (normal login behaviour)
+								return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+							}
 						}
 					}
 					else
