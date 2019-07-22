@@ -100,7 +100,7 @@ namespace MODS.Pages
 						{
 							//redirect to password reset page with newly generated 64-bit hash
 							string hash = FirstTimeLoginResetPassword(user);
-							return new RedirectResult("./LoginLogout/Password/Enter/" + hash + "");
+							return new RedirectResult("./LoginLogout/Password/Enter/" + hash);
 						}
 						else
 						{

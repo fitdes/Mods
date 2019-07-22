@@ -96,7 +96,7 @@ namespace MODS.Pages.LoginLogout
 						if (CheckFirstTimeLogin(user))
 						{
 							string hash = FirstTimeLoginResetPassword(user);
-							return new RedirectResult("./LoginLogout/Password/Enter/" + hash + "");
+							return new RedirectResult("./Password/Enter/" + hash);
 						}
 						else
 						{

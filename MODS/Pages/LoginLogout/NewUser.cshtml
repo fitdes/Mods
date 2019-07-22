@@ -1,0 +1,71 @@
+﻿@page
+@model MODS.Pages.LoginLogout.NewUserModel
+@{
+	//page to allow (admins only) to add new users
+
+	ViewData["Title"] = "New User Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
+
+	int[] accessLevels = { 5 };
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+</head>
+
+<body>
+
+	<form autocomplete="off" spellcheck="false" method="post">
+
+		<div class="formTextDiv grey">First Name:</div>
+		<input class="formInput" asp-for="newUser.FirstName" />
+		<span asp-validation-for="newUser.FirstName"></span>
+
+		<div class="formTextDiv grey">Last Name:</div>
+		<input class="formInput" asp-for="newUser.LastName" />
+		<span asp-validation-for="newUser.FirstName"></span>
+
+		<div class="formTextDiv grey">Username:</div>
+		<input class="formInput" asp-for="newUser.UserName" />
+		<span asp-validation-for="newUser.FirstName"></span>
+
+		<div class="formTextDiv grey">Title:</div>
+		<input class="formInput" asp-for="newUser.Title" />
+		<span asp-validation-for="newUser.FirstName"></span>
+
+		<div class="formTextDiv grey">Email:</div>
+		<input class="formInput" style="width: 15%" asp-for="email" />@@gb.mahle.com
+		<span asp-validation-for="email"></span>
+
+		<div class="formTextDiv grey">Internal Phone #:</div>
+		<input class="formInput" asp-for="newUser.InternalNumber" />
+		<span asp-validation-for="newUser.FirstName"></span>
+
+		<div class="formTextDiv grey">Access Level:</div>
+		<select class="formInput" asp-for="accessLevel">@Html.Raw(Model.DropDownHTML("newUser_accessLevels"))</select>
+		<span asp-validation-for="accessLevel"></span>
+
+		<hr />
+
+		<div class="formTextDiv red">
+			Password will be automatically set to "password".<br />
+			User will be prompted to change on first login.
+		</div>
+
+		<hr />
+
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1">Submit</button>
+		</div>
+
+	</form>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
+</body>

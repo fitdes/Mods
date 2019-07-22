@@ -108,6 +108,10 @@ namespace MODS.Utils.FormUtils
             {
                 switch (target)
                 {
+					//new user access levels
+					case "newUser_accessLevels":
+						query = context.EmployeeAccessLevel.Select(x => x.AccessLevel).ToList();
+						break;
                     //fuel tank dropdown
                     case "fuelData_tank":
                         goto case "tank_generic";
