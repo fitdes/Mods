@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MODS.Utils.EngineConfigurationUtils.DataTypes
+namespace MODS.Utils.EngineConfigurationUtils.Cam
 {
 	public class EngineConfig_Cam
 	{

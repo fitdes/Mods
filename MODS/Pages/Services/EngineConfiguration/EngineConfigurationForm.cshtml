@@ -160,7 +160,7 @@
 
 				@for (int i = 1; i <= 4; i++)
 				{
-					Model.newHead.Add(new Utils.EngineConfigurationUtils.DataTypes.EngineConfig_Head());
+					Model.newHead.Add(new Utils.EngineConfigurationUtils.Head.EngineConfig_Head());
 
 					string side = (i == 1 || i == 3) ? "left" : "right";
 
@@ -226,7 +226,7 @@
 
 				@for (int i = 1; i <= 4; i++)
 				{
-					Model.newCam.Add(new Utils.EngineConfigurationUtils.DataTypes.EngineConfig_Cam());
+					Model.newCam.Add(new Utils.EngineConfigurationUtils.Cam.EngineConfig_Cam());
 
 					string side = (i == 1 || i == 3) ? "left" : "right";
 
@@ -289,7 +289,7 @@
 					@for (int i = 1; i <= 12; i++)
 					{
 
-						Model.newPiston.Add(new Utils.EngineConfigurationUtils.DataTypes.EngineConfig_Piston());
+						Model.newPiston.Add(new Utils.EngineConfigurationUtils.Piston.EngineConfig_Piston());
 
 						string side = ((i % 2) != 0) ? "left" : "right";
 
@@ -360,7 +360,7 @@
 					@for (int i = 1; i <= 24; i++)
 					{
 
-						Model.newInj.Add(new Utils.EngineConfigurationUtils.DataTypes.EngineConfig_Inj());
+						Model.newInj.Add(new Utils.EngineConfigurationUtils.Inj.EngineConfig_Inj());
 
 						string side = ((i % 2) != 0) ? "left" : "right";
 
@@ -420,7 +420,7 @@
 				@for (int i = 1; i <= 4; i++)
 				{
 
-					Model.newTurb.Add(new Utils.EngineConfigurationUtils.DataTypes.EngineConfig_Turbo());
+					Model.newTurb.Add(new Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo());
 
 					string side = (i == 1 || i == 3) ? "left" : "right";
 

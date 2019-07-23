@@ -8,10 +8,16 @@ using Microsoft.AspNetCore.Routing;
 using MODS.Utils.TestEngDb;
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
-using MODS.Utils.EngineConfigurationUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.FormUtils;
-using MODS.Utils.EngineConfigurationUtils.DataTypes;
+using MODS.Utils.EngineConfigurationUtils.Cam;
+using MODS.Utils.EngineConfigurationUtils.Eng;
+using MODS.Utils.EngineConfigurationUtils.Oil;
+using MODS.Utils.EngineConfigurationUtils.Coolant;
+using MODS.Utils.EngineConfigurationUtils.Turbo;
+using MODS.Utils.EngineConfigurationUtils.Head;
+using MODS.Utils.EngineConfigurationUtils.Inj;
+using MODS.Utils.EngineConfigurationUtils.Piston;
 
 namespace MODS.Pages.Services.EngineConfiguration
 {
@@ -73,7 +79,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 						.Include(x => x.EngType)
 						.OrderByDescending(x => x.EngUpdated)
 						.FirstOrDefault();
-					EngineConfig_Load.Eng(eng);
+					EngineConfig_LoadEng.Load(eng);
 
                     //oil
                     var oil = context.Oil.Where(x => x.EngId == formEngId)
@@ -81,7 +87,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 						.OrderByDescending(x => x.OilUpdated)
 						.FirstOrDefault();
 					if (oil != null)
-                        EngineConfig_Load.Oil(oil);
+                        EngineConfig_LoadOil.Load(oil);
 
                     //coolant
                     var coolant = context.Coolant.Where(x => x.EngId == formEngId)
@@ -89,42 +95,42 @@ namespace MODS.Pages.Services.EngineConfiguration
 						.OrderByDescending(x => x.CoolantUpdated)
 						.FirstOrDefault();
 					if (coolant != null)
-                        EngineConfig_Load.Coolant(coolant);
+                        EngineConfig_LoadCoolant.Load(coolant);
 
                     //turbo
                     var turbConfig = context.TurbConfig.Where(x => x.EngId == formEngId)
 						.OrderByDescending(x => x.TurbConfigUpdated)
 						.FirstOrDefault();
                     if (turbConfig != null)
-                        turbNo = EngineConfig_Load.Turbo(turbConfig);
+                        turbNo = EngineConfig_LoadTurbo.Load(turbConfig);
 
                     //cam
                     var camConfig = context.CamConfig.Where(x => x.EngId == formEngId)
 						.OrderByDescending(x => x.CamConfigUpdated)
 						.FirstOrDefault();
                     if (camConfig != null)
-                        camNo = EngineConfig_Load.Cam(camConfig);
+                        camNo = EngineConfig_LoadCam.Load(camConfig);
 
                     //head
                     var headConfig = context.HeadConfig.Where(x => x.EngId == formEngId)
 						.OrderByDescending(x => x.HeadConfigUpdated)
 						.FirstOrDefault();
                     if (headConfig != null)
-                        headNo = EngineConfig_Load.Head(headConfig);
+                        headNo = EngineConfig_LoadHead.Load(headConfig);
 
                     //inj
                     var injConfig = context.InjConfig.Where(x => x.EngId == formEngId)
 						.OrderByDescending(x => x.InjConfigUpdated)
 						.FirstOrDefault();
                     if (injConfig != null)
-                        injNo = EngineConfig_Load.Inj(injConfig);
+                        injNo = EngineConfig_LoadInj.Load(injConfig);
 
                     //piston
                     var pistonConfig = context.PistonConfig.Where(x => x.EngId == formEngId)
 						.OrderByDescending(x => x.PistonConfigUpdated)
 						.FirstOrDefault();
                     if (pistonConfig != null)
-                        pistonNo = EngineConfig_Load.Piston(pistonConfig);
+                        pistonNo = EngineConfig_LoadPiston.Load(pistonConfig);
                 }
                 //update
             }
@@ -152,41 +158,41 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//	--> determines whether to edit exisitng entities, create new ones, or do nothing
 
 				//eng
-                var (engChanged, engEntity) = EngineConfig_Compare.CompareEng(engId, newEng, context);
+                var (engChanged, engEntity) = EngineConfig_CompareEng.Compare(engId, newEng, context);
 
                 //oil
-                var (oilChanged, oilEntity) = EngineConfig_Compare.CompareOil(oilId, newOil, context);
+                var (oilChanged, oilEntity) = EngineConfig_CompareOil.Compare(oilId, newOil, context);
 
                 //coolant
-                var (coolantChanged, coolantEntity) = EngineConfig_Compare.CompareCoolant(coolantId, newCoolant, context);
+                var (coolantChanged, coolantEntity) = EngineConfig_CompareCoolant.Compare(coolantId, newCoolant, context);
 
                 //turbo
-                var (turbChanged, turbConfigEntity) = EngineConfig_Compare.CompareTurbo(turbConfigId, newTurb, context);
+                var (turbChanged, turbConfigEntity) = EngineConfig_CompareTurbo.Compare(turbConfigId, newTurb, context);
 
                 //cam
-                var (camChanged, camConfigEntity) = EngineConfig_Compare.CompareCam(camConfigId, newCam, context);
+                var (camChanged, camConfigEntity) = EngineConfig_CompareCam.Compare(camConfigId, newCam, context);
 
                 //head
-                var (headChanged, headConfigEntity) = EngineConfig_Compare.CompareHead(headConfigId, newHead, context);
+                var (headChanged, headConfigEntity) = EngineConfig_CompareHead.Compare(headConfigId, newHead, context);
 
                 //inj
-                var (injChanged, injConfigEntity) = EngineConfig_Compare.CompareInj(injConfigId, newInj, newInjType, context);
+                var (injChanged, injConfigEntity) = EngineConfig_CompareInj.Compare(injConfigId, newInj, newInjType, context);
 
                 //piston
-                var (pistonChanged, pistonConfigEntity) = EngineConfig_Compare.ComparePiston(pistonConfigId, newPiston, context);
+                var (pistonChanged, pistonConfigEntity) = EngineConfig_ComparePiston.Compare(pistonConfigId, newPiston, context);
 
                 //insert new records or update existing records based on comparison
                 if (formType == "new")
                 {
 					//if new engine --> insert new records for engine and all associated components
-					engId = EngineConfig_DBAccess.InsertEng(engEntity, context);  //get engine id and use to link other components
-					EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
-					EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
-					EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
-					EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
-					EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
-					EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
-					EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
+					engId = EngineConfig_SaveEng.Insert(engEntity, context);  //get engine id and use to link other components
+					EngineConfig_SaveOil.Insert(engId, oilEntity, context);
+					EngineConfig_SaveCoolant.Insert(engId, coolantEntity, context);
+					EngineConfig_SaveTurbo.Insert(engId, turbConfigEntity, context);
+					EngineConfig_SaveCam.Insert(engId, camConfigEntity, context);
+					EngineConfig_SaveHead.Insert(engId, headConfigEntity, context);
+					EngineConfig_SaveInj.Insert(engId, injConfigEntity, context);
+					EngineConfig_SavePiston.Insert(engId, pistonConfigEntity, context);
 				}
                 else if (formType == "upd")
                 {
@@ -194,53 +200,53 @@ namespace MODS.Pages.Services.EngineConfiguration
                     if (engChanged)
 					{
 						//if engine itself has changed --> create new engine entity, then component entities with new engine id
-						engId = EngineConfig_DBAccess.InsertEng(engEntity, context);
-						EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
-						EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
-						EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
-						EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
-						EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
-						EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
-						EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
+						engId = EngineConfig_SaveEng.Insert(engEntity, context);
+						EngineConfig_SaveOil.Insert(engId, oilEntity, context);
+						EngineConfig_SaveCoolant.Insert(engId, coolantEntity, context);
+						EngineConfig_SaveTurbo.Insert(engId, turbConfigEntity, context);
+						EngineConfig_SaveCam.Insert(engId, camConfigEntity, context);
+						EngineConfig_SaveHead.Insert(engId, headConfigEntity, context);
+						EngineConfig_SaveInj.Insert(engId, injConfigEntity, context);
+						EngineConfig_SavePiston.Insert(engId, pistonConfigEntity, context);
 					}
 					else
 					{
 						//otherwise change individual components as required
 						if (oilChanged)
-							EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
+							EngineConfig_SaveOil.Insert(engId, oilEntity, context);
 						if (coolantChanged)
-							EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
+							EngineConfig_SaveCoolant.Insert(engId, coolantEntity, context);
 						if (camChanged)
-							EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
+							EngineConfig_SaveCam.Insert(engId, camConfigEntity, context);
 						if (headChanged)
-							EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
+							EngineConfig_SaveHead.Insert(engId, headConfigEntity, context);
 						if (injChanged)
-							EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
+							EngineConfig_SaveInj.Insert(engId, injConfigEntity, context);
 						if (pistonChanged)
-							EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
+							EngineConfig_SavePiston.Insert(engId, pistonConfigEntity, context);
 						if (turbChanged)
-							EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
+							EngineConfig_SaveTurbo.Insert(engId, turbConfigEntity, context);
 					}
                 }
                 else
                 {
 					//if editing/correcting errors --> make changes to existing entities
                     if (engChanged)
-                        EngineConfig_DBAccess.UpdateEng(engId, engEntity, context);
+                        EngineConfig_SaveEng.Update(engId, engEntity, context);
                     if (oilChanged)
-                        EngineConfig_DBAccess.UpdateOil(oilId, oilEntity, context);
+                        EngineConfig_SaveOil.Update(oilId, oilEntity, context);
                     if (coolantChanged)
-                        EngineConfig_DBAccess.UpdateCoolant(coolantId, coolantEntity, context);
+                        EngineConfig_SaveCoolant.Update(coolantId, coolantEntity, context);
                     if (camChanged)
-                        EngineConfig_DBAccess.UpdateCam(camConfigId, camConfigEntity, context);
+                        EngineConfig_SaveCam.Update(camConfigId, camConfigEntity, context);
                     if (headChanged)
-                        EngineConfig_DBAccess.UpdateHead(headConfigId, headConfigEntity, context);
+                        EngineConfig_SaveHead.Update(headConfigId, headConfigEntity, context);
                     if (injChanged)
-                        EngineConfig_DBAccess.UpdateInj(injConfigId, injConfigEntity, context);
+                        EngineConfig_SaveInj.Update(injConfigId, injConfigEntity, context);
                     if (pistonChanged)
-                        EngineConfig_DBAccess.UpdatePiston(pistonConfigId, pistonConfigEntity, context);
+                        EngineConfig_SavePiston.Update(pistonConfigId, pistonConfigEntity, context);
                     if (turbChanged)
-                        EngineConfig_DBAccess.UpdateTurbo(turbConfigId, turbConfigEntity, context);
+                        EngineConfig_SaveTurbo.Update(turbConfigId, turbConfigEntity, context);
                 }
             }
         }

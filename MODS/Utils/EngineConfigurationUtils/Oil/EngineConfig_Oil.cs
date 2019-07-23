@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace MODS.Utils.EngineConfigurationUtils.DataTypes
+namespace MODS.Utils.EngineConfigurationUtils.Oil
 {
 	public class EngineConfig_Oil
 	{

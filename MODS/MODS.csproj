@@ -59,14 +59,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Utils\EngineConfigurationUtils\Eng\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Coolant\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Cam\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Inj\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Head\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Piston\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Turbo\" />
-    <Folder Include="Utils\EngineConfigurationUtils\Oil\" />
     <Folder Include="wwwroot\css\objects\datePicker\images\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
