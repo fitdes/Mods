@@ -86,7 +86,7 @@ namespace MODS.Pages.Services.EngineConfiguration
                     //coolant
                     var coolant = context.Coolant.Where(x => x.EngId == formEngId)
                         .Include(x => x.CoolantType)
-						.OrderByDescending(x => x.CoolantAdded)
+						.OrderByDescending(x => x.CoolantUpdated)
 						.FirstOrDefault();
 					if (coolant != null)
                         EngineConfig_Load.Coolant(coolant);
@@ -135,10 +135,9 @@ namespace MODS.Pages.Services.EngineConfiguration
         {
             //get page data
             string formType = RouteData.Values["text"].ToString();
-            int engineId = Convert.ToInt32(RouteData.Values["id"]);
+            int engId = Convert.ToInt32(RouteData.Values["id"]);
 
             //get component id's from session
-            int engId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.engId));
             int oilId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.oilId));
             int coolantId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.coolantId));
             int turbConfigId = Convert.ToInt32(HttpContext.Session.GetInt32(EngineConfigSessionNames.turbConfigId));

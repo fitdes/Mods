@@ -231,7 +231,7 @@ namespace MODS.Utils.FormUtils
                         goto case "manufacturer_generic";
                     case "engineConfig_boost_customerPartNo":
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.boostCustomerPn + i);
-                        goto case "newBoost_customerPn";
+                        goto case "boost_partNo_generic";
                     case "engineConfig_boost_serialNo":
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.boostSerialNo + i);
                         query = context.Turbo.Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
@@ -247,12 +247,9 @@ namespace MODS.Utils.FormUtils
                         goto case "manufacturer_generic";
                     case "newBoost_customerPn":
                         selectedValue = http.HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn);
-                        query = context.TurbType.Where(x => x.BoostingType.BoostingType1 == condition1
-                            && x.Manufacturer.Manufacturer1 == condition2)
-                            .Select(x => x.CustomerPn).ToList();
-                        break;
-                    //new cam form
-                    case "newCam_pn":
+						goto case "boost_partNo_generic";
+					//new cam form
+					case "newCam_pn":
                         selectedValue = http.HttpContext.Session.GetString(EngineComponentsSessionNames.camPartNo);
                         goto case "cam_partNo_generic";
                     //new head form
@@ -284,6 +281,12 @@ namespace MODS.Utils.FormUtils
                     case "boost_type_generic":
                         query = context.BoostingType.Select(x => x.BoostingType1).ToList();
                         break;
+					//generic boost part no
+					case "boost_partNo_generic":
+						query = context.TurbType.Where(x => x.BoostingType.BoostingType1 == condition1
+							&& x.Manufacturer.Manufacturer1 == condition2)
+							.Select(x => x.CustomerPn).ToList();
+						break;
                     //generic cam part no
                     case "cam_partNo_generic":
                         query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();

@@ -59,8 +59,8 @@ namespace MODS.Utils.EngineConfigurationUtils
 				: new Eng();
 			//compare old and new 
 			//	--> properties in ignoreList are not compared, as they are not relevant to this form (mostly linked entity id's --> not important)
-			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "Employee", "EngUpdated", "Oil",
-				"Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };
+			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "Employee",
+				"EngUpdated", "Oil", "Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };
 			//note that type comparison method returns TRUE if objects are DIFFERENT (i.e. TRUE if eng has changed)
 			return (TypeComparison.Compare(engLoad, eng, ignoreList), eng);
 		}
@@ -105,7 +105,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 				.Include(x => x.CoolantType)
 				.Single() 
 				: new Coolant();
-			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantAdded" };
+			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantUpdated" };
 			return (TypeComparison.Compare(oldCoolant, coolant, ignoreList), coolant);
 		}
 		//
@@ -120,17 +120,17 @@ namespace MODS.Utils.EngineConfigurationUtils
 			//init
 			TurbConfig turbConfig = new TurbConfig();
 			List<Turbo> turbList = new List<Turbo>();
-			for (int i = 1; i <= 4; i++)
+			for (int i = 1; i <= data.Count; i++)
 			{
 				//load turbos based on form data and assign to new turbConfig entity
-				if (data[i] != null)
+				if (data[i - 1] != null)
 				{
 					//get turbo --> make sure to include all (relevant) child components
 					var turb = context.Turbo
-						.Where(x => x.TurbType.BoostingType.BoostingType1 == data[i].BoostingType
-							&& x.TurbType.Manufacturer.Manufacturer1 == data[i].Manufacturer
-							&& x.TurbType.CustomerPn == data[i].CustomerPartNo
-							&& x.TurbSn == data[i].SerialNo)
+						.Where(x => x.TurbType.BoostingType.BoostingType1 == data[i - 1].BoostingType
+							&& x.TurbType.Manufacturer.Manufacturer1 == data[i - 1].Manufacturer
+							&& x.TurbType.CustomerPn == data[i - 1].CustomerPartNo
+							&& x.TurbSn == data[i - 1].SerialNo)
 						.Include(x => x.TurbType)
 						.Include(x => x.TurbType.BoostingType)
 						.Include(x => x.TurbType.Manufacturer)
@@ -141,7 +141,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 						turbList.Add(turb);
 						//assign turbo id and location to config (reflection)
 						turbConfig.GetType().GetProperty("TurbId" + i).SetValue(turbConfig, turb.TurbId);
-						turbConfig.GetType().GetProperty("TurbLoc" + (i + 1)).SetValue(turbConfig, data[i].Location);
+						turbConfig.GetType().GetProperty("TurbLoc" + i).SetValue(turbConfig, data[i - 1].Location);
 					}
 				}
 			}
@@ -202,22 +202,22 @@ namespace MODS.Utils.EngineConfigurationUtils
 
 			CamConfig camConfig = new CamConfig();
 			List<Cam> camList = new List<Cam>();
-			for (int i = 1; i <= 4; i++)
+			for (int i = 1; i <= data.Count; i++)
 			{
-				if (data[i] != null)
+				if (data[i - 1] != null)
 				{
 					var cam = context.Cam
-						.Where(x => x.CamType.CamType1 == data[i].Type
-							&& x.CamType.CamPartNo == data[i].PartNo
-							&& x.CamSn == data[i].SerialNo)
+						.Where(x => x.CamType.CamType1 == data[i - 1].Type
+							&& x.CamType.CamPartNo == data[i - 1].PartNo
+							&& x.CamSn == data[i - 1].SerialNo)
 						.Include(x => x.CamType)
 						.SingleOrDefault();
 					if (cam != null)
 					{
 						camList.Add(cam);
-						camConfig.GetType().GetProperty("CamId" + (i + 1)).SetValue(camConfig, cam.CamId);
-						camConfig.GetType().GetProperty("CamLoc" + (i + 1)).SetValue(camConfig, data[i].Location);
-						camConfig.GetType().GetProperty("Mop" + (i + 1)).SetValue(camConfig, data[i].MOP);
+						camConfig.GetType().GetProperty("CamId" + i).SetValue(camConfig, cam.CamId);
+						camConfig.GetType().GetProperty("CamLoc" + i).SetValue(camConfig, data[i - 1].Location);
+						camConfig.GetType().GetProperty("Mop" + i).SetValue(camConfig, data[i - 1].MOP);
 					}
 				}
 			}
@@ -267,22 +267,22 @@ namespace MODS.Utils.EngineConfigurationUtils
 
 			HeadConfig headConfig = new HeadConfig();
 			List<Head> headList = new List<Head>();
-			for (int i = 1; i <= 4; i++)
+			for (int i = 1; i <= data.Count; i++)
 			{
-				if (data[i] != null)
+				if (data[i - 1] != null)
 				{
 					var head = context.Head
-						.Where(x => x.HeadType.Manufacturer.Manufacturer1 == data[i].Manufacturer
-							&& x.HeadType.HeadPartNo == data[i].PartNo
-							&& x.HeadSn == data[i].SerialNo)
+						.Where(x => x.HeadType.Manufacturer.Manufacturer1 == data[i - 1].Manufacturer
+							&& x.HeadType.HeadPartNo == data[i - 1].PartNo
+							&& x.HeadSn == data[i - 1].SerialNo)
 						.Include(x => x.HeadType)
 						.Include(x => x.HeadType.Manufacturer)
 						.SingleOrDefault();
 					if (head != null)
 					{
 						headList.Add(head);
-						headConfig.GetType().GetProperty("HeadId" + (i + 1)).SetValue(headConfig, head.HeadId);
-						headConfig.GetType().GetProperty("HeadLoc" + (i + 1)).SetValue(headConfig, data[i].Location);
+						headConfig.GetType().GetProperty("HeadId" + i).SetValue(headConfig, head.HeadId);
+						headConfig.GetType().GetProperty("HeadLoc" + i).SetValue(headConfig, data[i - 1].Location);
 					}
 				}
 			}
@@ -333,23 +333,23 @@ namespace MODS.Utils.EngineConfigurationUtils
 
 			InjConfig injConfig = new InjConfig();
 			List<Inj> injList = new List<Inj>();
-			for (int i = 1; i <= 24; i++)
+			for (int i = 1; i <= data.Count; i++)
 			{
-				if (data[i] != null)
+				if (data[i - 1] != null)
 				{
 					var inj = context.Inj
-						.Where(x => x.InjType.Manufacturer.Manufacturer1 == data[i].Manufacturer
+						.Where(x => x.InjType.Manufacturer.Manufacturer1 == data[i - 1].Manufacturer
 							&& x.InjType.InjType1 == injType
-							&& x.InjType.InjPartNo == data[i].PartNo
-							&& x.InjSn == data[i].SerialNo)
+							&& x.InjType.InjPartNo == data[i - 1].PartNo
+							&& x.InjSn == data[i - 1].SerialNo)
 						.Include(x => x.InjType)
 						.Include(x => x.InjType.Manufacturer)
 						.SingleOrDefault();
 					if (inj != null)
 					{
 						injList.Add(inj);
-						injConfig.GetType().GetProperty("InjId" + (i + 1)).SetValue(injConfig, inj.InjId);
-						injConfig.GetType().GetProperty("InjLoc" + (i + 1)).SetValue(injConfig, data[i].Location);
+						injConfig.GetType().GetProperty("InjId" + i).SetValue(injConfig, inj.InjId);
+						injConfig.GetType().GetProperty("InjLoc" + i).SetValue(injConfig, data[i - 1].Location);
 					}
 				}
 			}
@@ -408,29 +408,29 @@ namespace MODS.Utils.EngineConfigurationUtils
 
 			PistonConfig pistonConfig = new PistonConfig();
 			List<Piston> pistonList = new List<Piston>();
-			for (int i = 1; i <= 24; i++)
+			for (int i = 1; i <= data.Count; i++)
 			{
-				if (data[i] != null)
+				if (data[i - 1] != null)
 				{
 					var piston = context.Piston
-						.Where(x => x.PistonType.Manufacturer.Manufacturer1 == data[i].Manufacturer
-							&& x.PistonType.PistonPartNo == data[i].PartNo
-							&& x.PistonSn == data[i].SerialNo)
+						.Where(x => x.PistonType.Manufacturer.Manufacturer1 == data[i - 1].Manufacturer
+							&& x.PistonType.PistonPartNo == data[i - 1].PartNo
+							&& x.PistonSn == data[i - 1].SerialNo)
 						.Include(x => x.PistonType)
 						.Include(x => x.PistonType.Manufacturer)
 						.SingleOrDefault();
 					if (piston != null)
 					{
 						pistonList.Add(piston);
-						pistonConfig.GetType().GetProperty("PistonId" + (i + 1)).SetValue(pistonConfig, piston.PistonId);
-						pistonConfig.GetType().GetProperty("PistonLoc" + (i + 1)).SetValue(pistonConfig, data[i].Location);
+						pistonConfig.GetType().GetProperty("PistonId" + i).SetValue(pistonConfig, piston.PistonId);
+						pistonConfig.GetType().GetProperty("PistonLoc" + i).SetValue(pistonConfig, data[i - 1].Location);
 					}
 				}
 			}
 
 			var pistonConfigLoad = pistonConfigIdLoad != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigIdLoad).Single() : new PistonConfig();
 			List<Piston> pistonListLoad = new List<Piston>();
-			for (int i = 1; i <= 24; i++)
+			for (int i = 1; i <= 12; i++)
 			{
 				int pistonId = Convert.ToInt32(pistonConfigLoad.GetType().GetProperty("PistonId" + i).GetValue(pistonConfigLoad, null));
 				if (pistonId != 0)

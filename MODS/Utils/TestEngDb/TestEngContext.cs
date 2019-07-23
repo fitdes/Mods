@@ -326,16 +326,16 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CoolantId).HasColumnName("coolantId");
 
-                entity.Property(e => e.CoolantAdded)
-                    .HasColumnName("coolantAdded")
-                    .HasColumnType("smalldatetime")
-                    .HasDefaultValueSql("(getdate())");
-
                 entity.Property(e => e.CoolantQuantity)
                     .HasColumnName("coolantQuantity")
                     .HasColumnType("decimal(6, 2)");
 
                 entity.Property(e => e.CoolantTypeId).HasColumnName("coolantTypeId");
+
+                entity.Property(e => e.CoolantUpdated)
+                    .HasColumnName("coolantUpdated")
+                    .HasColumnType("smalldatetime")
+                    .HasDefaultValueSql("(getdate())");
 
                 entity.Property(e => e.EngId).HasColumnName("engId");
 
@@ -471,7 +471,7 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.Expiry)
                     .HasColumnName("expiry")
                     .HasColumnType("smalldatetime")
-                    .HasDefaultValueSql("(getdate())");
+                    .HasDefaultValueSql("(dateadd(day,(1),getdate()))");
 
                 entity.Property(e => e.Hash)
                     .IsRequired()
@@ -568,6 +568,7 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
 
                 entity.Property(e => e.EngDesc)
+                    .IsRequired()
                     .HasColumnName("engDesc")
                     .IsUnicode(false);
 
@@ -1956,7 +1957,7 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.Employee)
                     .WithMany(p => p.Oil)
                     .HasForeignKey(d => d.EmployeeId)
-                    .HasConstraintName("FK__oil__employeeId__55AC415D");
+                    .HasConstraintName("FK__oil__employee");
 
                 entity.HasOne(d => d.Eng)
                     .WithMany(p => p.Oil)
@@ -2652,7 +2653,6 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.TurbId1Navigation)
                     .WithMany(p => p.TurbConfigTurbId1Navigation)
                     .HasForeignKey(d => d.TurbId1)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK__turbConfig__turbo4");
 
                 entity.HasOne(d => d.TurbId2Navigation)

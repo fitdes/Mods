@@ -72,12 +72,13 @@ namespace MODS.Utils.EngineConfigurationUtils
 		}
 		public static void UpdateOil(int oilId, Oil newOil, TestEngContext context)
 		{
-			List<string> ignoreList = new List<string> { "OilId", "OilType", "EngId", "Eng", "OilMeas", "OilAdded" };
+			List<string> ignoreList = new List<string> { "OilId", "OilType", "EngId", "Eng", "OilMeas", "OilUpdated", "EmployeeId", "Employee",
+				"OilAdded", "OilRemoved", "OilTestNo", "OilCellHours", "TestRecordId", "TestRecord" };
 			ContextCompareSet.CompareAndSet(oilId, newOil, ignoreList, context);
 		}
 		public static void UpdateCoolant(int coolantId, Coolant newCoolant, TestEngContext context)
 		{
-			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantAdded" };
+			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantUpdated" };
 			ContextCompareSet.CompareAndSet(coolantId, newCoolant, ignoreList, context);
 		}
 		public static void UpdateTurbo(int turbConfigId, TurbConfig newTurbConfig, TestEngContext context)
@@ -102,7 +103,9 @@ namespace MODS.Utils.EngineConfigurationUtils
 		{
 			List<string> ignoreList = new List<string> { "InjConfigId", "InjConfigUpdated", "EngId", "Eng", "InjId1Navigation",
 				"InjId2Navigation", "InjId3Navigation", "InjId4Navigation", "InjId5Navigation", "InjId6Navigation", "InjId7Navigation",
-				"InjId8Navigation", "InjId9Navigation", "InjId10Navigation", "InjId11Navigation", "InjId12Navigation" };
+				"InjId8Navigation", "InjId9Navigation", "InjId10Navigation", "InjId11Navigation", "InjId12Navigation", "InjId13Navigation",
+				"InjId14Navigation", "InjId15Navigation", "InjId16Navigation", "InjId17Navigation", "InjId18Navigation", "InjId19Navigation",
+				"InjId20Navigation", "InjId21Navigation", "InjId22Navigation", "InjId23Navigation", "InjId24Navigation" };
 			ContextCompareSet.CompareAndSet(injConfigId, newInjConfig, ignoreList, context);
 		}
 		public static void UpdatePiston(int pistonConfigId, PistonConfig newPistonConfig, TestEngContext context)

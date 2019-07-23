@@ -7,7 +7,7 @@ namespace MODS.Utils.TestEngDb
     {
         public int TurbConfigId { get; set; }
         public int EngId { get; set; }
-        public int TurbId1 { get; set; }
+        public int? TurbId1 { get; set; }
         public string TurbLoc1 { get; set; }
         public int? TurbId2 { get; set; }
         public string TurbLoc2 { get; set; }

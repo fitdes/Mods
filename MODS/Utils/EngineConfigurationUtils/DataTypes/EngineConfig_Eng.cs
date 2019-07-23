@@ -36,7 +36,7 @@ namespace MODS.Utils.EngineConfigurationUtils.DataTypes
 		public decimal? CompressionRatio { get; set; }
 		[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
 		public decimal? CrankThrow { get; set; }
-		[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
+		[RegularExpression(@"^-?\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]   //also allows -ve values
 		public decimal? PinOffset { get; set; }
 	}
 }

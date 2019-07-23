@@ -140,6 +140,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					//enable inputs
 					$("#" + formArea + "_manufacturer" + i + "_dropDown").prop("disabled", false);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", false);
+					//add readonly class
+					$("#" + formArea + "_partNo" + i + "_dropDown").addClass("fI_readOnly");
+					$("#" + formArea + "_description" + i + "_input").addClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").addClass("fI_readOnly");
 				} else {
 					//headings
 					$("#" + formArea + "_heading" + i).css({ "color": "grey" });
@@ -158,6 +162,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_description" + i + "_input").prop("disabled", true);
 					$("#" + formArea + "_serialNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", true);
+					//remove readonly class (consistent disabled appearance)
+					$("#" + formArea + "_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+					$("#" + formArea + "_description" + i + "_input").removeClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 				}
 			}
 			break;
@@ -172,6 +180,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_type" + i + "_dropDown").prop("disabled", false);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", false);
 					$("#" + formArea + "_mop" + i + "_input").prop("disabled", false);
+					//add readonly class
+					$("#" + formArea + "_partNo" + i + "_dropDown").addClass("fI_readOnly");
+					$("#" + formArea + "_description" + i + "_input").addClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").addClass("fI_readOnly");
 				} else {
 					//headings
 					$("#" + formArea + "_heading" + i).css({ "color": "grey" });
@@ -192,6 +204,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_serialNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_mop" + i + "_input").prop("disabled", true);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", true);
+					//remove readonly class (consistent disabled appearance)
+					$("#" + formArea + "_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+					$("#" + formArea + "_description" + i + "_input").removeClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 				}
 			}
 			break;
@@ -220,6 +236,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 						&& $("#" + formArea + "_location" + i + "_input").val() != "Cylinder " + i)) {
 						$("#" + formArea + "_location" + i + "_input").val("Cylinder " + i);
 					}
+					//add readonly class
+					$("#" + formArea + "_partNo" + i + "_dropDown").addClass("fI_readOnly");
+					$("#" + formArea + "_description" + i + "_input").addClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").addClass("fI_readOnly");
 				} else {
 					//hide div first
 					$("#" + formArea + "_container" + i).hide();
@@ -236,6 +256,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_description" + i + "_input").prop("disabled", true);
 					$("#" + formArea + "_serialNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", true);
+					//remove readonly class (consistent disabled appearance)
+					$("#" + formArea + "_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+					$("#" + formArea + "_description" + i + "_input").removeClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 				}
 			}
 			if (document.getElementById("engineConfig_piston_accordionPanel").style.maxHeight) {
@@ -279,6 +303,9 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 							$("#" + formArea + "_location" + i + "_input").val("Cylinder " + roundedCylNo);
 						}
 					}
+					//add readonly class
+					$("#" + formArea + "_partNo" + i + "_dropDown").addClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").addClass("fI_readOnly");
 				} else {
 					//hide div first
 					$("#" + formArea + "_container" + i).hide();
@@ -293,6 +320,9 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_partNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_serialNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", true);
+					//remove readonly class (consistent disabled appearance)
+					$("#" + formArea + "_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 				}
 			}
 			//resize accordion container to fit
@@ -311,6 +341,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_type" + i + "_dropDown").prop("disabled", false);
 					$("#" + formArea + "_manufacturer" + i + "_dropDown").prop("disabled", false);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", false);
+					//add readonly class
+					$("#" + formArea + "_customerPartNo" + i + "_dropDown").addClass("fI_readOnly");
+					$("#" + formArea + "_manufacturerPartNo" + i + "_input").addClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").addClass("fI_readOnly");
 				} else {
 					//headings
 					$("#" + formArea + "_heading" + i).css({ "color": "grey" });
@@ -330,6 +364,10 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_manufacturerPartNo" + i + "_input").prop("disabled", true);
 					$("#" + formArea + "_serialNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", true);
+					//remove readonly class (consistent disabled appearance)
+					$("#" + formArea + "_customerPartNo" + i + "_dropDown").removeClass("fI_readOnly");
+					$("#" + formArea + "_manufacturerPartNo" + i + "_input").removeClass("fI_readOnly");
+					$("#" + formArea + "_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 				}
 			}
 			break;
@@ -365,22 +403,32 @@ function enableInputs() {
 	$("#engineConfig_oil_range_dropDown").prop("disabled", false);
 	$("#engineConfig_oil_grade_dropDown").prop("disabled", false);
 	$("#engineConfig_coolant_ratio_dropDown").prop("disabled", false);
+	//+ remove class
+	$("#engineConfig_oil_range_dropDown").removeClass("fI_readOnly");
+	$("#engineConfig_oil_grade_dropDown").removeClass("fI_readOnly");
+	$("#engineConfig_coolant_ratio_dropDown").removeClass("fI_readOnly");
 	//head
 	var headNo = $("input:radio[name='Head_Count.Count']:checked").val();
 	for (var i = 1; i <= headNo; i++) {
 		$("#engineConfig_head_partNo" + i + "_dropDown").prop("disabled", false);
-		$("#engineConfig_head_description" + i + "input").prop("disabled", false);
+		$("#engineConfig_head_description" + i + "_input").prop("disabled", false);
 		$("#engineConfig_head_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_head_location" + i + "_input").prop("disabled", false);
+		//remove class
+		$("#engineConfig_head_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+		$("#engineConfig_head_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 	}
 	//cam
 	var camNo = $("input:radio[name='Cam_Count.Count']:checked").val();
 	for (var i = 1; i <= camNo; i++) {
 		$("#engineConfig_cam_partNo" + i + "_dropDown").prop("disabled", false);
-		$("#engineConfig_cam_description" + i + "input").prop("disabled", false);
+		$("#engineConfig_cam_description" + i + "_input").prop("disabled", false);
 		$("#engineConfig_cam_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_cam_mop" + i + "_input").prop("disabled", false);
 		$("#engineConfig_cam_location" + i + "_input").prop("disabled", false);
+		//remove class
+		$("#engineConfig_cam_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+		$("#engineConfig_cam_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 	}
 	//pistons
 	var pistNo = $("#engineConfigCylNumInput").val();
@@ -388,6 +436,9 @@ function enableInputs() {
 		$("#engineConfig_piston_partNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_piston_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_piston_location" + i + "_input").prop("disabled", false);
+		//remove class
+		$("#engineConfig_piston_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+		$("#engineConfig_piston_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 	}
 	//injectors
 	var injNo = $("#engineConfigCylNumInput").val() * $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
@@ -395,6 +446,9 @@ function enableInputs() {
 		$("#engineConfig_injector_partNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_injector_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_injector_location" + i + "_input").prop("disabled", false);
+		//remove class
+		$("#engineConfig_injector_partNo" + i + "_dropDown").removeClass("fI_readOnly");
+		$("#engineConfig_injector_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 	}
 	//boost
 	var boostNo = $("input:radio[name='Boost_Count.Count']:checked").val();
@@ -402,5 +456,8 @@ function enableInputs() {
 		$("#engineConfig_boost_customerPartNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_boost_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_boost_location" + i + "_input").prop("disabled", false);
+		//remove class
+		$("#engineConfig_boost_customerPartNo" + i + "_dropDown").removeClass("fI_readOnly");
+		$("#engineConfig_boost_serialNo" + i + "_dropDown").removeClass("fI_readOnly");
 	}
 }
