@@ -37,31 +37,31 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Boost Unit Type <span style="color: red">*</span>:</div>
-		<select class="formInput" id="newBoost_type_dropDown" asp-for="uBoostingType.BoostingType1">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
-		<span asp-validation-for="uBoostingType.BoostingType1"></span>
+		<select class="formInput" id="newBoost_type_dropDown" asp-for="turbo.BoostingType">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
+		<span asp-validation-for="turbo.BoostingType"></span>
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newBoost_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
-		<span asp-validation-for="uManufacturer.Manufacturer1"></span>
+		<select class="formInput" id="newBoost_manufacturer_dropDown" asp-for="turbo.Manufacturer">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
+		<span asp-validation-for="turbo.Manufacturer"></span>
 
 		<div class="formTextDiv">Customer Part Number<span style="color: red">*</span>:</div>
 		@if (formType == "edt")
 		{
-			<select class="formInput" id="newBoost_customerPn_dropDown" asp-for="uTurbType.CustomerPn"></select>
+			<select class="formInput" id="newBoost_customerPn_dropDown" asp-for="turbo.CustomerPartNo"></select>
 		}
 		else
 		{
-			<input class="formInput" id="newBoost_customerPn_input" asp-for="uTurbType.CustomerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn)" type="text" />
+			<input class="formInput" id="newBoost_customerPn_input" asp-for="turbo.CustomerPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn)" type="text" />
 		}
-		<span asp-validation-for="uTurbType.CustomerPn"></span>
+		<span asp-validation-for="turbo.CustomerPartNo"></span>
 
 		<div class="formTextDiv">Manufacturer Part Number (if applicable):</div>
-		<input class="formInput" id="newBoost_manufacturerPn_input" asp-for="uTurbType.ManufacturerPn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostManufacturerPn)" type="text" />
-		<span asp-validation-for="uTurbType.ManufacturerPn"></span>
+		<input class="formInput" id="newBoost_manufacturerPn_input" asp-for="turbo.ManufacturerPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostManufacturerPn)" type="text" />
+		<span asp-validation-for="turbo.ManufacturerPartNo"></span>
 
 		<div class="formTextDiv">Serial Number<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uTurbo.TurbSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostSerialNo)" type="text" />
-		<span asp-validation-for="uTurbo.TurbSn"></span>
+		<input class="formInput" asp-for="turbo.SerialNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.boostSerialNo)" type="text" />
+		<span asp-validation-for="turbo.SerialNo"></span>
 
 		<hr />
 		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>

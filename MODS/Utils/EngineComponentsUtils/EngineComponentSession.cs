@@ -15,7 +15,7 @@ namespace MODS.Utils.EngineComponentsUtils
 			if (turbType.ManufacturerPn != null)
 				http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostManufacturerPn, turbType.ManufacturerPn);
 		}
-		public static void Turbo (Turbo turbo)
+		public static void Turbo (TestEngDb.Turbo turbo)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.boostType, turbo.TurbType.BoostingType.BoostingType1);
