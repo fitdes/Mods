@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UtilitiesExtensionsLib.Utilities;
 using MODS.Utils.EngineConfigurationUtils.DataTypes;
+using System;
 
 namespace MODS.Utils.EngineConfigurationUtils
 {
@@ -60,6 +61,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 			//	--> properties in ignoreList are not compared, as they are not relevant to this form (mostly linked entity id's --> not important)
 			List<string> ignoreList = new List<string> { "EngId", "Project", "LocationType", "EngType", "EmployeeId", "Employee", "EngUpdated", "Oil",
 				"Coolant", "TurbConfig", "CamConfig", "HeadConfig", "InjConfig", "PistonConfig", "TestRecord" };
+			//note that type comparison method returns TRUE if objects are DIFFERENT (i.e. TRUE if eng has changed)
 			return (TypeComparison.Compare(engLoad, eng, ignoreList), eng);
 		}
 		//
@@ -67,7 +69,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 		//
 		public static (bool, Oil) CompareOil(int oilLoadId, EngineConfig_Oil data, TestEngContext context)
 		{
-			Oil newOil = new Oil
+			Oil oil = new Oil
 			{
 				OilTypeId = context.OilType
 					.Where(x => x.OilManufacturer == data.Manufacturer 
@@ -83,14 +85,14 @@ namespace MODS.Utils.EngineConfigurationUtils
 				: new Oil();
 			List<string> ignoreList = new List<string> { "OilId", "OilType", "EngId", "Eng", "OilMeas", "OilUpdated", "EmployeeId", "Employee",
 				"OilAdded", "OilRemoved", "OilTestNo", "OilCellHours", "TestRecordId", "TestRecord" };
-			return (TypeComparison.Compare(oilLoad, newOil, ignoreList), newOil);
+			return (TypeComparison.Compare(oilLoad, oil, ignoreList), oil);
 		}
 		//
 		// coolant
 		//
 		public static (bool, Coolant) CompareCoolant(int coolantId, EngineConfig_Coolant data, TestEngContext context)
 		{
-			Coolant newCoolant = new Coolant
+			Coolant coolant = new Coolant
 			{
 				CoolantTypeId = context.CoolantType
 				.Where(x => x.CoolantType1 == data.Type
@@ -104,170 +106,367 @@ namespace MODS.Utils.EngineConfigurationUtils
 				.Single() 
 				: new Coolant();
 			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantAdded" };
-			return (TypeComparison.Compare(oldCoolant, newCoolant, ignoreList), newCoolant);
+			return (TypeComparison.Compare(oldCoolant, coolant, ignoreList), coolant);
 		}
 		//
 		// turbo
 		//
-		public static (bool, TurbConfig, List<Turbo>) CompareTurbo(TurbConfig oldTurbConfig, List<Turbo> oldTurbo, List<Turbo> newTurbo, 
-			List<TurbType> newTurbType, List<BoostingType> newBoostingType, List<Manufacturer> newManufacturer, List<string> newLocation,
-			TestEngContext context)
+		public static (bool, TurbConfig) CompareTurbo(int turbConfigIdLoad, List<EngineConfig_Turbo> data, TestEngContext context)
 		{
-			//build all data types (look at load for fields, look at extensions and form for restrictions)
-
-			//delete loadcomponents? --> pass turbConfigId (load), data list and context
-			//load turbos from old config
-			//compare turbo count
-			//assign values to turbos, compare turbos individually
-			//compare turbconfig
-
 			//initialise variables
-			bool changed = true;
-			TurbConfig newTurbConfig = new TurbConfig();
-			if (oldTurbo.Count != newTurbo.Count)
+			bool changed = false;
+
+			//new config and components
+			//init
+			TurbConfig turbConfig = new TurbConfig();
+			List<Turbo> turbList = new List<Turbo>();
+			for (int i = 1; i <= 4; i++)
 			{
-				changed = false;
+				//load turbos based on form data and assign to new turbConfig entity
+				if (data[i] != null)
+				{
+					//get turbo --> make sure to include all (relevant) child components
+					var turb = context.Turbo
+						.Where(x => x.TurbType.BoostingType.BoostingType1 == data[i].BoostingType
+							&& x.TurbType.Manufacturer.Manufacturer1 == data[i].Manufacturer
+							&& x.TurbType.CustomerPn == data[i].CustomerPartNo
+							&& x.TurbSn == data[i].SerialNo)
+						.Include(x => x.TurbType)
+						.Include(x => x.TurbType.BoostingType)
+						.Include(x => x.TurbType.Manufacturer)
+						.SingleOrDefault();
+					if (turb != null)
+					{
+						//add to list for comparison 
+						turbList.Add(turb);
+						//assign turbo id and location to config (reflection)
+						turbConfig.GetType().GetProperty("TurbId" + i).SetValue(turbConfig, turb.TurbId);
+						turbConfig.GetType().GetProperty("TurbLoc" + (i + 1)).SetValue(turbConfig, data[i].Location);
+					}
+				}
 			}
-			for (int i = 0; i < newTurbo.Count; i++)
+
+			//old config and components
+			//init --> get turbconfig from id parameter
+			var turbConfigLoad = turbConfigIdLoad != 0 ? context.TurbConfig.Where(x => x.TurbConfigId == turbConfigIdLoad).Single() : new TurbConfig();
+			List<Turbo> turbListLoad = new List<Turbo>();
+			for (int i = 1; i <= 4; i++)
 			{
-				//assign values to each turbo for comparison
-				newTurbo[i].TurbTypeId = context.TurbType.Where(x => x.BoostingType.BoostingType1 == newBoostingType[i].BoostingType1 &&
-					x.Manufacturer.Manufacturer1 == newManufacturer[i].Manufacturer1 && x.CustomerPn == newTurbType[i].CustomerPn)
-					.Select(x => x.TurbTypeId).Single();
-				//compare turbo
-				List<string> turbIgnoreList = new List<string> { "TurbId", "TurbAdded", "TurbType", "TurbConfigTurbId1Navigation",
+				//get turbos and assign to list
+				int turbId = Convert.ToInt32(turbConfigLoad.GetType().GetProperty("TurbId" + i).GetValue(turbConfigLoad, null));
+				if (turbId != 0)
+				{
+					var turb = context.Turbo
+					.Where(x => x.TurbId == turbId)
+					.Include(x => x.TurbType)
+					.Include(x => x.TurbType.BoostingType)
+					.Include(x => x.TurbType.Manufacturer)
+					.Single();
+					//add to list for comparison
+					if (turb != null)
+					{
+						turbListLoad.Add(turb);
+					}
+				}
+			}
+
+			//compare turbo count
+			if (turbList.Count != turbListLoad.Count)
+			{
+				changed = true;
+			}
+			else
+			{
+				//compare turbos individually
+				for (int i = 0; i < turbList.Count; i++)
+				{
+					//compare turbo
+					List<string> turbIgnoreList = new List<string> { "TurbId", "TurbAdded", "TurbType", "TurbConfigTurbId1Navigation",
 					"TurbConfigTurbId2Navigation", "TurbConfigTurbId3Navigation", "TurbConfigTurbId4Navigation" };
-				changed = TypeComparison.Compare(oldTurbo[i], newTurbo[i], turbIgnoreList);
-				//assign values to turbConfig for comparison (turbId and location)
-				newTurbConfig.GetType().GetProperty("TurbId" + (i + 1)).SetValue(newTurbConfig,
-					context.Turbo.Where(x => x.TurbSn == newTurbo[i].TurbSn && x.TurbTypeId == newTurbo[i].TurbTypeId)
-					.Select(x => x.TurbId).Single());
-				newTurbConfig.GetType().GetProperty("TurbLoc" + (i + 1)).SetValue(newTurbConfig, newLocation[i]);
-			}
-			//compare turbConfig
-			List<string> turbConfigIgnoreList = new List<string> { "TurbConfigId", "EngId", "Eng", "TurbConfigUpdated", "TurbId1Navigation",
+					changed = TypeComparison.Compare(turbList[i], turbListLoad[i], turbIgnoreList);
+				}
+				//compare config
+				List<string> turbConfigIgnoreList = new List<string> { "TurbConfigId", "EngId", "Eng", "TurbConfigUpdated", "TurbId1Navigation",
 				"TurbId2Navigation", "TurbId3Navigation", "TurbId4Navigation" };
-			changed = TypeComparison.Compare(oldTurbConfig, newTurbConfig, turbConfigIgnoreList);
+				changed = TypeComparison.Compare(turbConfig, turbConfigLoad, turbConfigIgnoreList);
+			}
 			//return
-			return (changed, newTurbConfig, newTurbo);
+			return (changed, turbConfig);
 		}
 		//
 		// cam
 		//
-		public static (bool, CamConfig, List<Cam>) CompareCam(CamConfig oldCamConfig, List<Cam> oldCam, List<Cam> newCam, List<CamType> newCamType, 
-			List<string> newLocation, List<MOP> newMop, TestEngContext context)
+		public static (bool, CamConfig) CompareCam(int camConfigIdLoad, List<EngineConfig_Cam> data, TestEngContext context)
 		{
-			bool check = true;
-			CamConfig newCamConfig = new CamConfig();
-			if (oldCam.Count != newCam.Count)
+			bool changed = false;
+
+			CamConfig camConfig = new CamConfig();
+			List<Cam> camList = new List<Cam>();
+			for (int i = 1; i <= 4; i++)
 			{
-				check = false;
+				if (data[i] != null)
+				{
+					var cam = context.Cam
+						.Where(x => x.CamType.CamType1 == data[i].Type
+							&& x.CamType.CamPartNo == data[i].PartNo
+							&& x.CamSn == data[i].SerialNo)
+						.Include(x => x.CamType)
+						.SingleOrDefault();
+					if (cam != null)
+					{
+						camList.Add(cam);
+						camConfig.GetType().GetProperty("CamId" + (i + 1)).SetValue(camConfig, cam.CamId);
+						camConfig.GetType().GetProperty("CamLoc" + (i + 1)).SetValue(camConfig, data[i].Location);
+						camConfig.GetType().GetProperty("Mop" + (i + 1)).SetValue(camConfig, data[i].MOP);
+					}
+				}
 			}
-			for (int i = 0; i < newCam.Count; i++)
+
+			var camConfigLoad = camConfigIdLoad != 0 ? context.CamConfig.Where(x => x.CamConfigId == camConfigIdLoad).Single() : new CamConfig();
+			List<Cam> camListLoad = new List<Cam>();
+			for (int i = 1; i <= 4; i++)
 			{
-				newCam[i].CamTypeId = context.CamType.Where(x => x.CamType1 == newCamType[i].CamType1 && x.CamPartNo == newCamType[i].CamPartNo)
-					.Select(x => x.CamTypeId).Single();
-				List<string> camIgnoreList = new List<string> { "CamId", "CamAdded", "CamType", "CamConfigCamId1Navigation", "CamConfigCamId2Navigation",
+				int camId = Convert.ToInt32(camConfigLoad.GetType().GetProperty("CamId" + i).GetValue(camConfigLoad, null));
+				if (camId != 0)
+				{
+					var cam = context.Cam
+					.Where(x => x.CamId == camId)
+					.Include(x => x.CamType)
+					.Single();
+					if (cam != null)
+					{
+						camListLoad.Add(cam);
+					}
+				}
+			}
+
+			if (camList.Count != camListLoad.Count)
+			{
+				changed = true;
+			}
+			else
+			{
+				for (int i = 0; i < camList.Count; i++)
+				{
+					List<string> camIgnoreList = new List<string> { "CamId", "CamAdded", "CamType", "CamConfigCamId1Navigation", "CamConfigCamId2Navigation",
 					"CamConfigCamId3Navigation", "CamConfigCamId4Navigation" };
-				check = TypeComparison.Compare(oldCam[i], newCam[i], camIgnoreList);
-				newCamConfig.GetType().GetProperty("CamId" + (i + 1)).SetValue(newCamConfig,
-					context.Cam.Where(x => x.CamSn == newCam[i].CamSn && x.CamTypeId == newCam[i].CamTypeId).Select(x => x.CamId).Single());
-				newCamConfig.GetType().GetProperty("CamLoc" + (i + 1)).SetValue(newCamConfig, newLocation[i]);
-				newCamConfig.GetType().GetProperty("Mop" + (i + 1)).SetValue(newCamConfig, newMop[i].Value);
-			}
-			List<string> camConfigIgnoreList = new List<string> { "CamConfigId", "CamConfigUpdated", "EngId", "Eng", "CamId1Navigation",
+					changed = TypeComparison.Compare(camList[i], camListLoad[i], camIgnoreList);
+				}
+				List<string> camConfigIgnoreList = new List<string> { "CamConfigId", "CamConfigUpdated", "EngId", "Eng", "CamId1Navigation",
 				"CamId2Navigation", "CamId3Navigation", "CamId4Navigation" };
-			check = TypeComparison.Compare(oldCamConfig, newCamConfig, camConfigIgnoreList);
-			return (check, newCamConfig, newCam);
+				changed = TypeComparison.Compare(camConfig, camConfigLoad, camConfigIgnoreList);
+			}
+			return (changed, camConfig);
 		}
 		//
 		// head
 		//
-		public static (bool, HeadConfig, List<Head>) CompareHead(HeadConfig oldHeadConfig, List<Head> oldHead, List<Head> newHead, 
-			List<HeadType> newHeadType, List<Manufacturer> newManufacturer, List<string> newLocation, TestEngContext context)
+		public static (bool, HeadConfig) CompareHead(int headConfigIdLoad, List<EngineConfig_Head> data, TestEngContext context)
 		{
-			bool check = true;
-			HeadConfig newHeadConfig = new HeadConfig();
-			if (oldHead.Count != newHead.Count)
+			bool changed = false;
+
+			HeadConfig headConfig = new HeadConfig();
+			List<Head> headList = new List<Head>();
+			for (int i = 1; i <= 4; i++)
 			{
-				check = false;
+				if (data[i] != null)
+				{
+					var head = context.Head
+						.Where(x => x.HeadType.Manufacturer.Manufacturer1 == data[i].Manufacturer
+							&& x.HeadType.HeadPartNo == data[i].PartNo
+							&& x.HeadSn == data[i].SerialNo)
+						.Include(x => x.HeadType)
+						.Include(x => x.HeadType.Manufacturer)
+						.SingleOrDefault();
+					if (head != null)
+					{
+						headList.Add(head);
+						headConfig.GetType().GetProperty("HeadId" + (i + 1)).SetValue(headConfig, head.HeadId);
+						headConfig.GetType().GetProperty("HeadLoc" + (i + 1)).SetValue(headConfig, data[i].Location);
+					}
+				}
 			}
-			for (int i = 0; i < newHead.Count; i++)
+
+			var headConfigLoad = headConfigIdLoad != 0 ? context.HeadConfig.Where(x => x.HeadConfigId == headConfigIdLoad).Single() : new HeadConfig();
+			List<Head> headListLoad = new List<Head>();
+			for (int i = 1; i <= 4; i++)
 			{
-				newHead[i].HeadTypeId = context.HeadType.Where(x => x.HeadPartNo == newHeadType[i].HeadPartNo).Select(x => x.HeadTypeId).Single();
-				List<string> headIgnoreList = new List<string> { "HeadId", "HeadAdded", "HeadType", "HeadConfigHeadId1Navigation",
+				int headId = Convert.ToInt32(headConfigLoad.GetType().GetProperty("HeadId" + i).GetValue(headConfigLoad, null));
+				if (headId != 0)
+				{
+					var head = context.Head
+					.Where(x => x.HeadId == headId)
+					.Include(x => x.HeadType)
+					.Include(x => x.HeadType.Manufacturer)
+					.SingleOrDefault();
+					if (head != null)
+					{
+						headListLoad.Add(head);
+					}
+				}
+			}
+
+			if (headList.Count != headListLoad.Count)
+			{
+				changed = true;
+			}
+			else
+			{
+				for (int i = 0; i < headList.Count; i++)
+				{
+					List<string> headIgnoreList = new List<string> { "HeadId", "HeadAdded", "HeadType", "HeadConfigHeadId1Navigation",
 					"HeadConfigHeadId2Navigation", "HeadConfigHeadId3Navigation", "HeadConfigHeadId4Navigation", "HeadMeas" };
-				check = TypeComparison.Compare(oldHead[i], newHead[i], headIgnoreList);
-				newHeadConfig.GetType().GetProperty("HeadId" + (i + 1)).SetValue(newHeadConfig,
-					context.Head.Where(x => x.HeadSn == newHead[i].HeadSn && x.HeadTypeId == newHead[i].HeadTypeId).Select(x => x.HeadId).Single());
-				newHeadConfig.GetType().GetProperty("HeadLoc" + (i + 1)).SetValue(newHeadConfig, newLocation[i]);
-			}
-			List<string> headConfigIgnoreList = new List<string> { "HeadConfigId", "HeadConfigUpdated", "EngId", "Eng", "HeadId1Navigation",
+					changed = TypeComparison.Compare(headList[i], headListLoad[i], headIgnoreList);
+				}
+				List<string> headConfigIgnoreList = new List<string> { "HeadConfigId", "HeadConfigUpdated", "EngId", "Eng", "HeadId1Navigation",
 				"HeadId2Navigation", "HeadId3Navigation", "HeadId4Navigation" };
-			check = TypeComparison.Compare(oldHeadConfig, newHeadConfig, headConfigIgnoreList);
-			return (check, newHeadConfig, newHead);
+				changed = TypeComparison.Compare(headConfig, headConfigLoad, headConfigIgnoreList);
+			}
+			return (changed, headConfig);
 		}
 		//
 		// inj
 		//
-		public static (bool, InjConfig, List<Inj>) CompareInj(InjConfig oldInjConfig, List<Inj> oldInj, List<Inj> newInj, List<InjType> newInjType,
-			List<Manufacturer> newManufacturer, List<string> newLocation, TestEngContext context)
+		public static (bool, InjConfig) CompareInj(int injConfigIdLoad, List<EngineConfig_Inj> data, string injType, TestEngContext context)
 		{
-			bool check = true;
-			InjConfig newInjConfig = new InjConfig();
-			if (oldInj.Count != newInj.Count)
+			bool changed = false;
+
+			InjConfig injConfig = new InjConfig();
+			List<Inj> injList = new List<Inj>();
+			for (int i = 1; i <= 24; i++)
 			{
-				check = false;
+				if (data[i] != null)
+				{
+					var inj = context.Inj
+						.Where(x => x.InjType.Manufacturer.Manufacturer1 == data[i].Manufacturer
+							&& x.InjType.InjType1 == injType
+							&& x.InjType.InjPartNo == data[i].PartNo
+							&& x.InjSn == data[i].SerialNo)
+						.Include(x => x.InjType)
+						.Include(x => x.InjType.Manufacturer)
+						.SingleOrDefault();
+					if (inj != null)
+					{
+						injList.Add(inj);
+						injConfig.GetType().GetProperty("InjId" + (i + 1)).SetValue(injConfig, inj.InjId);
+						injConfig.GetType().GetProperty("InjLoc" + (i + 1)).SetValue(injConfig, data[i].Location);
+					}
+				}
 			}
-			for (int i = 0; i < newInj.Count; i++)
+
+			var injConfigLoad = injConfigIdLoad != 0 ? context.InjConfig.Where(x => x.InjConfigId == injConfigIdLoad).Single() : new InjConfig();
+			List<Inj> injListLoad = new List<Inj>();
+			for (int i = 1; i <= 24; i++)
 			{
-				newInj[i].InjTypeId = context.InjType.Where(x => x.InjType1 == newInjType[i].InjType1 &&
-					x.InjPartNo == newInjType[i].InjPartNo).Select(x => x.InjTypeId).Single();
-				List<string> injIgnoreList = new List<string> { "InjId", "InjAdded", "InjType", "InjConfigInjId1Navigation",
-					"InjConfigInjId2Navigation", "InjConfigInjId3Navigation", "InjConfigInjId4Navigation", "InjConfigInjId4Navigation",
-					"InjConfigInjId5Navigation", "InjConfigInjId6Navigation", "InjConfigInjId7Navigation", "InjConfigInjId8Navigation",
-					"InjConfigInjId9Navigation", "InjConfigInjId10Navigation", "InjConfigInjId11Navigation", "InjConfigInjId12Navigation" };
-				check = TypeComparison.Compare(oldInj[i], newInj[i], injIgnoreList);
-				newInjConfig.GetType().GetProperty("InjId" + (i + 1)).SetValue(newInjConfig,
-					context.Inj.Where(x => x.InjSn == newInj[i].InjSn && x.InjTypeId == newInj[i].InjTypeId).Select(x => x.InjId).Single());
-				newInjConfig.GetType().GetProperty("InjLoc" + (i + 1)).SetValue(newInjConfig, newLocation[i]);
+				int injId = Convert.ToInt32(injConfigLoad.GetType().GetProperty("InjId" + i).GetValue(injConfigLoad, null));
+				if (injId != 0)
+				{
+					var inj = context.Inj
+					.Where(x => x.InjId == injId)
+					.Include(x => x.InjType)
+					.Include(x => x.InjType.Manufacturer)
+					.SingleOrDefault();
+					if (inj != null)
+					{
+						injListLoad.Add(inj);
+					}
+				}
 			}
-			List<string> injConfigIgnoreList = new List<string> { "InjConfigId", "InjConfigUpdated", "EngId", "Eng", "InjId1Navigation",
-				"InjId2Navigation", "InjId3Navigation", "InjId4Navigation", "InjId5Navigation", "InjId6Navigation", "InjId7Navigation",
-				"InjId8Navigation", "InjId9Navigation", "InjId10Navigation", "InjId11Navigation", "InjId12Navigation" };
-			check = TypeComparison.Compare(oldInjConfig, newInjConfig, injConfigIgnoreList);
-			return (check, newInjConfig, newInj);
+
+			if (injList.Count != injListLoad.Count)
+			{
+				changed = true;
+			}
+			else
+			{
+				for (int i = 0; i < injList.Count; i++)
+				{
+					List<string> injIgnoreList = new List<string> { "InjId", "InjAdded", "InjType", "InjConfigInjId1Navigation",
+						"InjConfigInjId2Navigation", "InjConfigInjId3Navigation", "InjConfigInjId4Navigation", "InjConfigInjId5Navigation",
+						"InjConfigInjId6Navigation", "InjConfigInjId7Navigation", "InjConfigInjId8Navigation", "InjConfigInjId9Navigation",
+						"InjConfigInjId10Navigation", "InjConfigInjId11Navigation", "InjConfigInjId12Navigation", "InjConfigInjId13Navigation",
+						"InjConfigInjId14Navigation", "InjConfigInjId15Navigation", "InjConfigInjId16Navigation", "InjConfigInjId17Navigation",
+						"InjConfigInjId18Navigation", "InjConfigInjId19Navigation", "InjConfigInjId20Navigation", "InjConfigInjId21Navigation",
+						"InjConfigInjId22Navigation", "InjConfigInjId23Navigation", "InjConfigInjId24Navigation" };
+					changed = TypeComparison.Compare(injList[i], injListLoad[i], injIgnoreList);
+				}
+				List<string> injConfigIgnoreList = new List<string> { "InjConfigId", "InjConfigUpdated", "EngId", "Eng", "InjId1Navigation",
+					"InjId2Navigation", "InjId3Navigation", "InjId4Navigation", "InjId5Navigation",	"InjId6Navigation", "InjId7Navigation",
+					"InjId8Navigation", "InjId9Navigation", "InjId10Navigation", "InjId11Navigation", "InjId12Navigation", "InjId13Navigation",
+					"InjId14Navigation", "InjId15Navigation", "InjId16Navigation", "InjId17Navigation",	"InjId18Navigation", "InjId19Navigation",
+					"InjId20Navigation", "InjId21Navigation", "InjId22Navigation", "InjId23Navigation", "InjId24Navigation" };
+				changed = TypeComparison.Compare(injConfig, injConfigLoad, injConfigIgnoreList);
+			}
+			return (changed, injConfig);
 		}
 		//
 		// piston
 		//
-		public static (bool, PistonConfig, List<Piston>) ComparePiston(PistonConfig oldPistonConfig, List<Piston> oldPiston, List<Piston> newPiston,
-			List<PistonType> newPistonType, List<Manufacturer> newManufacturer, List<string> newLocation, TestEngContext context)
+		public static (bool, PistonConfig) ComparePiston(int pistonConfigIdLoad, List<EngineConfig_Piston> data, TestEngContext context)
 		{
-			bool check = true;
-			PistonConfig newPistonConfig = new PistonConfig();
-			if (oldPiston.Count != newPiston.Count)
+			bool changed = false;
+
+			PistonConfig pistonConfig = new PistonConfig();
+			List<Piston> pistonList = new List<Piston>();
+			for (int i = 1; i <= 24; i++)
 			{
-				check = false;
+				if (data[i] != null)
+				{
+					var piston = context.Piston
+						.Where(x => x.PistonType.Manufacturer.Manufacturer1 == data[i].Manufacturer
+							&& x.PistonType.PistonPartNo == data[i].PartNo
+							&& x.PistonSn == data[i].SerialNo)
+						.Include(x => x.PistonType)
+						.Include(x => x.PistonType.Manufacturer)
+						.SingleOrDefault();
+					if (piston != null)
+					{
+						pistonList.Add(piston);
+						pistonConfig.GetType().GetProperty("PistonId" + (i + 1)).SetValue(pistonConfig, piston.PistonId);
+						pistonConfig.GetType().GetProperty("PistonLoc" + (i + 1)).SetValue(pistonConfig, data[i].Location);
+					}
+				}
 			}
-			for (int i = 0; i < newPiston.Count; i++)
+
+			var pistonConfigLoad = pistonConfigIdLoad != 0 ? context.PistonConfig.Where(x => x.PistonConfigId == pistonConfigIdLoad).Single() : new PistonConfig();
+			List<Piston> pistonListLoad = new List<Piston>();
+			for (int i = 1; i <= 24; i++)
 			{
-				newPiston[i].PistonTypeId = context.PistonType.Where(x => x.PistonPartNo == newPistonType[i].PistonPartNo)
-					.Select(x => x.PistonTypeId).Single();
-				List<string> pistonIgnoreList = new List<string> { "PistonId", "PistonAdded", "PistonType", "PistonConfigPistonId1Navigation",
+				int pistonId = Convert.ToInt32(pistonConfigLoad.GetType().GetProperty("PistonId" + i).GetValue(pistonConfigLoad, null));
+				if (pistonId != 0)
+				{
+					var piston = context.Piston
+					.Where(x => x.PistonId == pistonId)
+					.Include(x => x.PistonType)
+					.Include(x => x.PistonType.Manufacturer)
+					.SingleOrDefault();
+					if (piston != null)
+					{
+						pistonListLoad.Add(piston);
+					}
+				}
+			}
+
+			if (pistonList.Count != pistonListLoad.Count)
+			{
+				changed = true;
+			}
+			else
+			{
+				for (int i = 0; i < pistonList.Count; i++)
+				{
+					List<string> pistonIgnoreList = new List<string> { "PistonId", "PistonAdded", "PistonType", "PistonConfigPistonId1Navigation",
 					"PistonConfigPistonId2Navigation", "PistonConfigPistonId3Navigation", "PistonConfigPistonId4Navigation", "PistonConfigPistonId4Navigation",
 					"PistonConfigPistonId5Navigation", "PistonConfigPistonId6Navigation", "PistonConfigPistonId7Navigation", "PistonConfigPistonId8Navigation",
 					"PistonConfigPistonId9Navigation", "PistonConfigPistonId10Navigation", "PistonConfigPistonId11Navigation", "PistonConfigPistonId12Navigation" };
-				check = TypeComparison.Compare(oldPiston[i], newPiston[i], pistonIgnoreList);
-				newPistonConfig.GetType().GetProperty("PistonId" + (i + 1)).SetValue(newPistonConfig,
-					context.Piston.Where(x => x.PistonSn == newPiston[i].PistonSn && x.PistonTypeId == newPiston[i].PistonTypeId).Select(x => x.PistonId).Single());
-				newPistonConfig.GetType().GetProperty("PistonLoc" + (i + 1)).SetValue(newPistonConfig, newLocation[i]);
+					changed = TypeComparison.Compare(pistonList[i], pistonListLoad[i], pistonIgnoreList);
+				}
+				List<string> pistonConfigIgnoreList = new List<string> { "PistonConfigId", "PistonConfigUpdated", "EngId", "Eng", "PistonId1Navigation",
+					"PistonId2Navigation", "PistonId3Navigation", "PistonId4Navigation", "PistonId5Navigation", "PistonId6Navigation", "PistonId7Navigation",
+					"PistonId8Navigation", "PistonId9Navigation", "PistonId10Navigation", "PistonId11Navigation", "PistonId12Navigation" };
+				changed = TypeComparison.Compare(pistonConfig, pistonConfigLoad, pistonConfigIgnoreList);
 			}
-			List<string> pistonConfigIgnoreList = new List<string> { "PistonConfigId", "PistonConfigUpdated", "EngId", "Eng", "PistonId1Navigation",
-				"PistonId2Navigation", "PistonId3Navigation", "PistonId4Navigation", "PistonId5Navigation", "PistonId6Navigation", "PistonId7Navigation",
-				"PistonId8Navigation", "PistonId9Navigation", "PistonId10Navigation", "PistonId11Navigation", "PistonId12Navigation" };
-			check = TypeComparison.Compare(oldPistonConfig, newPistonConfig, pistonConfigIgnoreList);
-			return (check, newPistonConfig, newPiston);
+			return (changed, pistonConfig);
 		}
 	}
 }
