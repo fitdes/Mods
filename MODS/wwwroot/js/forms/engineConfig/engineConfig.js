@@ -284,7 +284,6 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					$("#" + formArea + "_container" + i).hide();
 					//clear inputs
 					$("#" + formArea + "_partNo" + i + "_dropDown").html("");
-					$("#" + formArea + "_description" + i + "_input").val("");
 					$("#" + formArea + "_serialNo" + i + "_dropDown").html("");
 					if (!load) {
 						$("#" + formArea + "_location" + i + "_input").val("");
@@ -292,7 +291,6 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 					//disable inputs
 					$("#" + formArea + "_manufacturer" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_partNo" + i + "_dropDown").prop("disabled", true);
-					$("#" + formArea + "_description" + i + "_input").prop("disabled", true);
 					$("#" + formArea + "_serialNo" + i + "_dropDown").prop("disabled", true);
 					$("#" + formArea + "_location" + i + "_input").prop("disabled", true);
 				}
@@ -364,9 +362,9 @@ function enableInputs() {
 		accordion_buttons[i].classList.toggle("aB_active");
 	}
 	//oil and coolant
-	$("#engineConfig_oil_range").prop("disabled", false);
-	$("#engineConfig_oil_grade").prop("disabled", false);
-	$("#engineConfig_coolant_ratio").prop("disabled", false);
+	$("#engineConfig_oil_range_dropDown").prop("disabled", false);
+	$("#engineConfig_oil_grade_dropDown").prop("disabled", false);
+	$("#engineConfig_coolant_ratio_dropDown").prop("disabled", false);
 	//head
 	var headNo = $("input:radio[name='Head_Count.Count']:checked").val();
 	for (var i = 1; i <= headNo; i++) {
@@ -385,25 +383,23 @@ function enableInputs() {
 		$("#engineConfig_cam_location" + i + "_input").prop("disabled", false);
 	}
 	//pistons
-	var pistNo = $("#engineConfig_ylinders").val();
+	var pistNo = $("#engineConfigCylNumInput").val();
 	for (var i = 1; i <= pistNo; i++) {
 		$("#engineConfig_piston_partNo" + i + "_dropDown").prop("disabled", false);
-		$("#engineConfig_piston_description" + i + "input").prop("disabled", false);
 		$("#engineConfig_piston_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_piston_location" + i + "_input").prop("disabled", false);
 	}
 	//injectors
-	var injNo = $("#engineConfigCylNumInput").val() * $("input:radio[name='Inj_ConfigData.PerCylinder']:checked").val();
+	var injNo = $("#engineConfigCylNumInput").val() * $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
 	for (var i = 1; i <= injNo; i++) {
 		$("#engineConfig_injector_partNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_injector_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_injector_location" + i + "_input").prop("disabled", false);
 	}
 	//boost
-	var boostNo = $("input:radio[name='Turbo_Count.Count']:checked").val();
+	var boostNo = $("input:radio[name='Boost_Count.Count']:checked").val();
 	for (var i = 1; i <= boostNo; i++) {
 		$("#engineConfig_boost_customerPartNo" + i + "_dropDown").prop("disabled", false);
-		$("#engineConfig_boost_manufacturerPartNo" + i + "input").prop("disabled", false);
 		$("#engineConfig_boost_serialNo" + i + "_dropDown").prop("disabled", false);
 		$("#engineConfig_boost_location" + i + "_input").prop("disabled", false);
 	}

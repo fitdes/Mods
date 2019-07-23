@@ -76,11 +76,11 @@
 					<span asp-validation-for="newOil.Manufacturer"></span>
 
 					<div class="accordionTextDiv">Oil Range<span style="color: red">*</span>: <span style="color: red">(Select Oil Manufacturer First)</span></div>
-					<select class="formInput" id="engineConfig_oil_range_dropDown" asp-for="newOil.Range" disabled="disabled"></select>
+					<select class="formInput fI_readOnly" id="engineConfig_oil_range_dropDown" asp-for="newOil.Range" disabled="disabled"></select>
 					<span asp-validation-for="newOil.Range"></span>
 
 					<div class="accordionTextDiv">Oil Grade<span style="color: red">*</span>: <span style="color: red">(Select Oil Type First)</span></div>
-					<select class="formInput" id="engineConfig_oil_grade_dropDown" asp-for="newOil.Grade" disabled="disabled"></select>
+					<select class="formInput fI_readOnly" id="engineConfig_oil_grade_dropDown" asp-for="newOil.Grade" disabled="disabled"></select>
 					<span asp-validation-for="newOil.Grade"></span>
 
 					<div class="accordionTextDiv">Coolant Type<span style="color: red">*</span>:</div>
@@ -90,7 +90,7 @@
 					<span asp-validation-for="newCoolant.Type"></span>
 
 					<div class="accordionTextDiv">Coolant Ratio<span style="color: red">*</span>: <span style="color: red">(Select Coolant Type First)</span></div>
-					<select class="formInput" id="engineConfig_coolant_ratio_dropDown" asp-for="newCoolant.Ratio" disabled="disabled"></select>
+					<select class="formInput fI_readOnly" id="engineConfig_coolant_ratio_dropDown" asp-for="newCoolant.Ratio" disabled="disabled"></select>
 					<span asp-validation-for="newCoolant.Ratio"></span>
 
 				</div>
@@ -175,14 +175,14 @@
 						<span asp-validation-for="@Model.newHead[i - 1].Manufacturer"></span>
 
 						<div class="accordionTextDiv">Part Number<span class="engineConfig_head_asterisk@(i)">*</span>: <span class="engineConfig_head_label@(i)">(Select Manufacturer First)</span></div>
-						<select class="formInput" id="engineConfig_head_partNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].PartNo" disabled="disabled"></select>
+						<select class="formInput fI_readOnly" id="engineConfig_head_partNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].PartNo" disabled="disabled"></select>
 						<span asp-validation-for="@Model.newHead[i - 1].PartNo"></span>
 
 						<div class="accordionTextDiv">Description (readonly):</div>
-						<input class="formInput" id="engineConfig_head_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
+						<input class="formInput fI_readOnly" id="engineConfig_head_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
 
 						<div class="accordionTextDiv">Serial Number<span class="engineConfig_head_asterisk@(i)">*</span>: <span class="engineConfig_head_label@(i)">(Select Part Number First)</span></div>
-						<select class="formInput" id="engineConfig_head_serialNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].SerialNo" disabled="disabled"></select>
+						<select class="formInput fI_readOnly" id="engineConfig_head_serialNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].SerialNo" disabled="disabled"></select>
 						<span asp-validation-for="@Model.newHead[i - 1].SerialNo"></span>
 
 						<div class="accordionTextDiv">Location<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
@@ -241,14 +241,14 @@
 						<span asp-validation-for="@Model.newCam[i - 1].Type"></span>
 
 						<div class="accordionTextDiv">Part Number<span class="engineConfig_cam_asterisk@(i)">*</span>: <span class="engineConfig_cam_label@(i)">(Select Camshaft Type First)</span></div>
-						<select class="formInput" id="engineConfig_cam_partNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].PartNo" disabled="disabled"></select>
+						<select class="formInput fI_readOnly" id="engineConfig_cam_partNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].PartNo" disabled="disabled"></select>
 						<span asp-validation-for="@Model.newCam[i - 1].PartNo"></span>
 
 						<div class="accordionTextDiv">Description (readonly):</div>
-						<input class="formInput" id="engineConfig_cam_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
+						<input class="formInput fI_readOnly" id="engineConfig_cam_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
 
 						<div class="accordionTextDiv">Serial Number<span class="engineConfig_cam_asterisk@(i)">*</span>: <span class="engineConfig_cam_label@(i)">(Select Part Number First)</span></div>
-						<select class="formInput" id="engineConfig_cam_serialNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].SerialNo" disabled="disabled"></select>
+						<select class="formInput fI_readOnly" id="engineConfig_cam_serialNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].SerialNo" disabled="disabled"></select>
 						<span asp-validation-for="@Model.newCam[i - 1].SerialNo"></span>
 
 						<div class="accordionTextDiv">Maximum Opening Point (MOP / 1 d.p.) (&#xB0)<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
@@ -304,14 +304,14 @@
 							<span asp-validation-for="@Model.newPiston[i - 1].Manufacturer"></span>
 
 							<div class="accordionTextDiv">Part Number<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_piston_label@(i)">(Select Manufacturer First)</span></div>
-							<select class="formInput" id="engineConfig_piston_partNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].PartNo" disabled="disabled"></select>
+							<select class="formInput fI_readOnly" id="engineConfig_piston_partNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].PartNo" disabled="disabled"></select>
 							<span asp-validation-for="@Model.newPiston[i - 1].PartNo"></span>
 
 							<div class="accordionTextDiv">Description (readonly):</div>
-							<input class="formInput" id="engineConfig_piston_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
+							<input class="formInput fI_readOnly" id="engineConfig_piston_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
 
 							<div class="accordionTextDiv">Serial Number<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_piston_label@(i)">(Select Part Number First)</span></div>
-							<select class="formInput" id="engineConfig_piston_serialNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].SerialNo" disabled="disabled"></select>
+							<select class="formInput fI_readOnly" id="engineConfig_piston_serialNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].SerialNo" disabled="disabled"></select>
 							<span asp-validation-for="@Model.newPiston[i - 1].SerialNo"></span>
 
 							<div class="accordionTextDiv">Location<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>:</div>
@@ -375,11 +375,11 @@
 							<span asp-validation-for="@Model.newInj[i - 1].Manufacturer"></span>
 
 							<div class="accordionTextDiv">Part Number<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_injector_label@(i)">(Select Manufacturer First)</span></div>
-							<select class="formInput" id="engineConfig_injector_partNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].PartNo" disabled="disabled"></select>
+							<select class="formInput fI_readOnly" id="engineConfig_injector_partNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].PartNo" disabled="disabled"></select>
 							<span asp-validation-for="@Model.newInj[i - 1].PartNo"></span>
 
 							<div class="accordionTextDiv">Serial Number<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_injector_label@(i)">(Select Part Number First)</span></div>
-							<select class="formInput" id="engineConfig_injector_serialNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].SerialNo" disabled="disabled"></select>
+							<select class="formInput fI_readOnly" id="engineConfig_injector_serialNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].SerialNo" disabled="disabled"></select>
 							<span asp-validation-for="@Model.newInj[i - 1].SerialNo"></span>
 
 							<div class="accordionTextDiv">Location<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>:</div>
@@ -441,14 +441,14 @@
 						<span asp-validation-for="@Model.newTurb[i - 1].Manufacturer"></span>
 
 						<div class="accordionTextDiv">Customer Part Number<span class="engineConfig_boost_asterisk@(i)">*</span>: <span class="engineConfig_boost_label@(i)">(Select Boost Unit Type First)</span></div>
-						<select class="formInput" id="engineConfig_boost_customerPartNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].CustomerPartNo" disabled="disabled"></select>
+						<select class="formInput fI_readOnly" id="engineConfig_boost_customerPartNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].CustomerPartNo" disabled="disabled"></select>
 						<span asp-validation-for="@Model.newTurb[i - 1].CustomerPartNo"></span>
 
 						<div class="accordionTextDiv">Manufacturer Part Number (readonly):</div>
-						<input class="formInput" id="engineConfig_boost_manufacturerPartNo@(i)_input" value="" readonly="readonly" />
+						<input class="formInput fI_readOnly" id="engineConfig_boost_manufacturerPartNo@(i)_input" value="" readonly="readonly" />
 
 						<div class="accordionTextDiv">Serial Number<span class="engineConfig_boost_asterisk@(i)">*</span>: <span class="engineConfig_boost_label@(i)">(Select Part Number First)</span></div>
-						<select class="formInput" id="engineConfig_boost_serialNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].SerialNo" disabled="disabled"></select>
+						<select class="formInput fI_readOnly" id="engineConfig_boost_serialNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].SerialNo" disabled="disabled"></select>
 						<span asp-validation-for="@Model.newTurb[i - 1].SerialNo"></span>
 
 						<div class="accordionTextDiv">Location<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>

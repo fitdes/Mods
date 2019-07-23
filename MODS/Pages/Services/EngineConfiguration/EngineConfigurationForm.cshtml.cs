@@ -71,8 +71,9 @@ namespace MODS.Pages.Services.EngineConfiguration
 						.Include(x => x.LocationType)	//make sure to include child entities in query (.Include(x => x.ChildEntity))
 						.Include(x => x.Project)
 						.Include(x => x.EngType)
-                        .Single();
-                    EngineConfig_Load.Eng(eng);
+						.OrderByDescending(x => x.EngUpdated)
+						.FirstOrDefault();
+					EngineConfig_Load.Eng(eng);
 
                     //oil
                     var oil = context.Oil.Where(x => x.EngId == formEngId)
