@@ -6,18 +6,6 @@ namespace MODS.Utils.EngineConfigurationUtils
 {
 	public static class EngineConfig_DBAccess
 	{
-		public static void Insert(string formType, Eng eng, Oil oil, Coolant coolant, TurbConfig turbConfig, List<Turbo> turbList, CamConfig camConfig, 
-			HeadConfig headConfig, InjConfig injConfig, PistonConfig pistonConfig, TestEngContext context)
-		{
-			int engId = InsertEng(eng, context);
-			InsertOil(engId, oil, context);
-			InsertCoolant(engId, coolant, context);
-			InsertTurbo(engId, turbConfig, new List<Turbo>(), turbList, formType, context);
-			InsertCam(engId, camConfig, context);
-			InsertHead(engId, headConfig, context);
-			InsertInj(engId, injConfig, context);
-			InsertPiston(engId, pistonConfig, context);
-		}
 		//
 		// insert queries
 		//
@@ -39,34 +27,14 @@ namespace MODS.Utils.EngineConfigurationUtils
 			context.Coolant.Add(coolant);
 			context.SaveChanges();
 		}
-		public static void InsertTurbo(int engId, TurbConfig turbConfig, List<Turbo> oldTurbList, List<Turbo> newTurbList, 
-			string formType, TestEngContext context)
+		public static void InsertTurbo(int engId, TurbConfig turbConfig, TestEngContext context)
 		{
-			if (newTurbList.Count > 0)
+			if (turbConfig != null)
 			{
 				turbConfig.EngId = engId;
 				context.TurbConfig.Add(turbConfig);
+				context.SaveChanges();
 			}
-			else
-			{
-				if (formType == "upd")
-				{
-					int oldCount = 0;
-					for (int i = 0; i < 4; i++)
-					{
-						if (oldTurbList[i].TurbId != 0)
-							oldCount++;
-					}
-					if (oldCount > 0)
-					{
-						turbConfig.TurbId1 = 31;
-						turbConfig.TurbLoc1 = "Null Placeholder";
-						turbConfig.EngId = engId;
-						context.TurbConfig.Add(turbConfig);
-					}
-				}
-			}
-			context.SaveChanges();
 		}
 		public static void InsertCam(int engId, CamConfig camConfig, TestEngContext context)
 		{
@@ -112,23 +80,11 @@ namespace MODS.Utils.EngineConfigurationUtils
 			List<string> ignoreList = new List<string> { "CoolantId", "CoolantType", "EngId", "Eng", "CoolantQuantity", "CoolantAdded" };
 			ContextCompareSet.CompareAndSet(coolantId, newCoolant, ignoreList, context);
 		}
-		public static void UpdateTurbo(int turbConfigId, TurbConfig newTurbConfig, TestEngContext context, List<Turbo> newTurbList)
+		public static void UpdateTurbo(int turbConfigId, TurbConfig newTurbConfig, TestEngContext context)
 		{
 			List<string> ignoreList = new List<string> { "TurbConfigId", "EngId", "Eng", "TurbConfigUpdated", "TurbId1Navigation",
 				"TurbId2Navigation", "TurbId3Navigation", "TurbId4Navigation" };
-			if (newTurbList.Count > 0)
-			{
-				ContextCompareSet.CompareAndSet(turbConfigId, newTurbConfig, ignoreList, context);
-			}
-			else
-			{
-				var tc = context.Find(typeof(TurbConfig), turbConfigId);
-				if (tc != null)
-				{
-					context.TurbConfig.Remove((TurbConfig)tc);
-					context.SaveChanges();
-				}
-			}
+			ContextCompareSet.CompareAndSet(turbConfigId, newTurbConfig, ignoreList, context);
 		}
 		public static void UpdateCam(int camConfigId, CamConfig newCamConfig, TestEngContext context)
 		{

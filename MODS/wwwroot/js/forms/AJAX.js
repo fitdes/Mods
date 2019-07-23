@@ -186,7 +186,7 @@ function redirectComponents(type) {
     }
     window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
     var pathname = window.location.pathname;
-    var handler = "?handler=AJAXRedirect";
+    var handler = "?handler=AJAXSubForm";
     var actionpath = pathname + handler;
     $.ajax({
         dataType: 'json',

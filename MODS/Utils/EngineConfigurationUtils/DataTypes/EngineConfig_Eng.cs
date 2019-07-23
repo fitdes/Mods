@@ -13,7 +13,7 @@ namespace MODS.Utils.EngineConfigurationUtils.DataTypes
 		[Required(ErrorMessage = "Cylinder No. Required!")]
 		public int CylNo { get; set; }
 		[Required(ErrorMessage = "Engine Type Required!")]
-		public string EngType { get; set; }
+		public string Type { get; set; }
 		[Required(ErrorMessage = "Location Required!")]
 		public string Location { get; set; }
 		[Required(ErrorMessage = "Bore Required!")]

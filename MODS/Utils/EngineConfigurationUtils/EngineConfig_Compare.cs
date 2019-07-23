@@ -32,7 +32,7 @@ namespace MODS.Utils.EngineConfigurationUtils
 				EngDesc = data.EngDesc,
 				CylNo = data.CylNo,
 				EngTypeId = context.EngType
-					.Where(x => x.EngType1 == data.EngType)
+					.Where(x => x.EngType1 == data.Type)
 					.Select(x => x.EngTypeId)
 					.Single(),
 				LocationTypeId = context.LocationType

@@ -151,8 +151,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 				//assign values entered by user to entities, then compare entity values against values at load
 				//	--> determines whether to edit exisitng entities, create new ones, or do nothing
 
-				//eng --> xChanged is boolean check if component has changed (from load), 
-				//	xEntity is new entity with all new data assigned to it, ready to go into db
+				//eng
                 var (engChanged, engEntity) = EngineConfig_Compare.CompareEng(engId, newEng, context);
 
                 //oil
@@ -179,30 +178,49 @@ namespace MODS.Pages.Services.EngineConfiguration
                 //insert new records or update existing records based on comparison
                 if (formType == "new")
                 {
-                    //if new engine --> insert new records for engine and all associated components
-                    EngineConfig_DBAccess.Insert(formType, engEntity, oilEntity, coolantEntity, turbConfigEntity, newTurb, camConfigEntity, headConfigEntity, injConfigEntity,
-                        pistonConfigEntity, context);
-                }
+					//if new engine --> insert new records for engine and all associated components
+					engId = EngineConfig_DBAccess.InsertEng(engEntity, context);  //get engine id and use to link other components
+					EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
+					EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
+					EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
+					EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
+					EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
+					EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
+					EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
+				}
                 else if (formType == "upd")
                 {
-					//if updating engine --> insert new records only for edited components
-					//	--> if engine entity itself has changed, insert new, and insert new components to match new engine id 
+					//if updating engine
                     if (engChanged)
-                        engId = EngineConfig_DBAccess.InsertEng(engEntity, context); //change engId if required
-                    if (oilChanged)
-                        EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
-                    if (coolantChanged)
-                        EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
-                    if (camChanged)
-                        EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
-                    if (headChanged)
-                        EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
-                    if (injChanged)
-                        EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
-                    if (pistonChanged)
-                        EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
-                    if (turbChanged)
-                        EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
+					{
+						//if engine itself has changed --> create new engine entity, then component entities with new engine id
+						engId = EngineConfig_DBAccess.InsertEng(engEntity, context);
+						EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
+						EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
+						EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
+						EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
+						EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
+						EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
+						EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
+					}
+					else
+					{
+						//otherwise change individual components as required
+						if (oilChanged)
+							EngineConfig_DBAccess.InsertOil(engId, oilEntity, context);
+						if (coolantChanged)
+							EngineConfig_DBAccess.InsertCoolant(engId, coolantEntity, context);
+						if (camChanged)
+							EngineConfig_DBAccess.InsertCam(engId, camConfigEntity, context);
+						if (headChanged)
+							EngineConfig_DBAccess.InsertHead(engId, headConfigEntity, context);
+						if (injChanged)
+							EngineConfig_DBAccess.InsertInj(engId, injConfigEntity, context);
+						if (pistonChanged)
+							EngineConfig_DBAccess.InsertPiston(engId, pistonConfigEntity, context);
+						if (turbChanged)
+							EngineConfig_DBAccess.InsertTurbo(engId, turbConfigEntity, context);
+					}
                 }
                 else
                 {
@@ -226,16 +244,18 @@ namespace MODS.Pages.Services.EngineConfiguration
                 }
             }
         }
+		//function to make dropdowns (the ones which don't depend on any other values) work --> call function which retrieves dropdown options
         public string DropDownHTML(string target, int componentNo = 0)
         {
             return FormInputs.DropDowns(target, i: componentNo);
         }
-        //function to update dropdown box options based on chosen value of previous dropdown --> called using js ajax request
+        //function to update dropdown box options/autofill values based on chosen value of previous dropdown --> called using js ajax request
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
-        public JsonResult OnPostAJAXRedirect(string type)
+		//function to open component creation sub-forms in a new tab
+        public JsonResult OnPostAJAXSubForm(string type)
         {
             Response.Cookies.Append("subFormCookie", "true");
             return new JsonResult("Success!");
@@ -248,13 +268,13 @@ namespace MODS.Pages.Services.EngineConfiguration
                 SaveData();
                 //clear all session variables for this form
                 ClearSession.Form("engineConfig");
-                //add values to session storage for "FormSubmit" success message
+                //add values to session storage for "FormSubmit" success page
                 HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Engine Configuration Form");
                 HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Engine Number:");
                 HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Project Code:");
                 HttpContext.Session.SetString(FormSubmitSessionNames.value1, newEng.EngNumb);
                 HttpContext.Session.SetString(FormSubmitSessionNames.value2, newEng.ProjectCode);
-                //redirect
+                //redirect to success page
                 return new RedirectResult("/Services/FormSubmit");
             }
             else
