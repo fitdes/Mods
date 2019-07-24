@@ -3,7 +3,7 @@
 		conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
 		setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0); }, 200);
 		if (cylNo > 0) {
-			$("input:radio[name='HeadMeasCheck'][value='yes']").prop("checked", true);
+			$("input:radio[name='headMeasCheck'][value='yes']").prop("checked", true);
 			$("#newHeadCylNoInput").prop("disabled", false);
 			$("#newHeadCylNoInput").prop("hidden", false);
 			$("#newHeadCylNoDiv").prop("hidden", false);
@@ -35,8 +35,8 @@
 function headListeners(formType) {
 	//##### headmeas inputs #####
 	//enter data - show cylno input
-	$("input:radio[name='HeadMeasCheck']").on("change", function () {
-		if ($("input:radio[name='HeadMeasCheck']:checked").val() == "yes") {
+	$("input:radio[name='headMeasCheck']").on("change", function () {
+		if ($("input:radio[name='headMeasCheck']:checked").val() == "yes") {
 			$("#newHeadCylNoInput").prop("disabled", false);
 			$("#newHeadCylNoInput").prop("hidden", false);
 			$("#newHeadCylNoInput").val(0);

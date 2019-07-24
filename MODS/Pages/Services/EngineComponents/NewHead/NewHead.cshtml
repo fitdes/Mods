@@ -38,50 +38,50 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newHead_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.HeadDropDown("newHead_manufacturer"))</select>
-		<span asp-validation-for="uManufacturer.Manufacturer1"></span>
+		<select class="formInput" id="newHead_manufacturer_dropDown" asp-for="head.Manufacturer">@Html.Raw(Model.HeadDropDown("newHead_manufacturer"))</select>
+		<span asp-validation-for="head.Manufacturer"></span>
 
 		<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>
 		@if (formType == "edt")
 		{
-			<select class="formInput" id="newHead_pn_dropDown" asp-for="uHeadType.HeadPartNo"></select>
+			<select class="formInput" id="newHead_pn_dropDown" asp-for="head.PartNo"></select>
 		}
 		else
 		{
-			<input class="formInput" id="newHead_pn_input" asp-for="uHeadType.HeadPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headPartNo)" type="text" spellcheck="false" />
+			<input class="formInput" id="newHead_pn_input" asp-for="head.PartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headPartNo)" type="text" spellcheck="false" />
 		}
-		<span asp-validation-for="uHeadType.HeadPartNo"></span>
+		<span asp-validation-for="head.PartNo"></span>
 
 		<div class="formTextDiv">Description:</div>
-		<input class="formInput" id="newHead_description_input" asp-for="uHeadType.HeadTypeDesc" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headDescription)" type="text" spellcheck="false" />
-		<span asp-validation-for="uHeadType.HeadTypeDesc"></span>
+		<input class="formInput" id="newHead_description_input" asp-for="head.Description" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headDescription)" type="text" spellcheck="false" />
+		<span asp-validation-for="head.Description"></span>
 
 		<div class="formTextDiv">Serial Number<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uHead.HeadSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headSerialNo)" type="text" spellcheck="false" />
-		<span asp-validation-for="uHead.HeadSn"></span>
+		<input class="formInput" asp-for="head.SerialNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headSerialNo)" type="text" spellcheck="false" />
+		<span asp-validation-for="head.SerialNo"></span>
 
 		<div class="formTextDiv">Enter Cylinder Head Measurement Data Now?</div>
 		<div>
-			<label><input class="formRadioInput" asp-for="HeadMeasCheck" type="radio" value="yes" /><span>Yes</span></label>
-			<label><input class="formRadioInput" style="margin-left: 0.5%" asp-for="HeadMeasCheck" type="radio" value="no" checked="checked" /><span>No</span></label>
+			<label><input class="formRadioInput" asp-for="headMeasCheck" type="radio" value="yes" /><span>Yes</span></label>
+			<label><input class="formRadioInput" style="margin-left: 0.5%" asp-for="headMeasCheck" type="radio" value="no" checked="checked" /><span>No</span></label>
 		</div>
-		<span asp-validation-for="HeadMeasCheck"></span>
+		<span asp-validation-for="headMeasCheck"></span>
 
 		<hr />
 
 		<div class="formTextDiv" id="newHeadCylNoDiv" hidden="hidden">Number of Cylinders<span style="color: red">*</span>:</div>
-		<input class="formInput" id="newHeadCylNoInput" asp-for="CylNo" value="@cylNo" type="number" hidden="hidden" disabled="disabled" />
-		<span asp-validation-for="CylNo"></span>
+		<input class="formInput" id="newHeadCylNoInput" asp-for="headMeasCylNo" value="@cylNo" type="number" hidden="hidden" disabled="disabled" />
+		<span asp-validation-for="headMeasCylNo"></span>
 
 		<hr id="newHeadTopHr" hidden="hidden" />
 
 		@for (int i = 1; i <= 12; i++)
 		{
-			Model.CylVols.Add(new NewHeadModel.CylVol());
+			Model.headMeadCylVols.Add(new Utils.EngineComponentsUtils.Head.EngineComp_HeadCylVol());
 
 			<div class="formTextDiv" id="newHeadCylVolDiv@(i)" hidden="hidden">Cylinder @i Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
-			<input class="formInput" id="newHeadCylVolInput@(i)" asp-for="@Model.CylVols[i - 1].Vol" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headChamberVol + i)" type="text" hidden="hidden" disabled="disabled" />
-			<span asp-validation-for="@Model.CylVols[i - 1].Vol"></span>
+			<input class="formInput" id="newHeadCylVolInput@(i)" asp-for="@Model.headMeadCylVols[i - 1].Volume" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.headChamberVol + i)" type="text" hidden="hidden" disabled="disabled" />
+			<span asp-validation-for="@Model.headMeadCylVols[i - 1].Volume"></span>
 		}
 
 		<hr id="newHeadBottomHr" hidden="hidden" />

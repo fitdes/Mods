@@ -11,6 +11,7 @@ namespace MODS.Utils.EngineConfigurationUtils.Eng
 		[Required(ErrorMessage = "Engine Desc. Required!")]
 		public string EngDesc { get; set; }
 		[Required(ErrorMessage = "Cylinder No. Required!")]
+		[Range(1, 12, ErrorMessage = "Must Be Between 1 and 12!")]
 		public int CylNo { get; set; }
 		[Required(ErrorMessage = "Engine Type Required!")]
 		public string Type { get; set; }
