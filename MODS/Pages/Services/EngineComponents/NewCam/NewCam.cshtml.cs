@@ -19,7 +19,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 	public class NewCamModel : PageModel
     {
 		[BindProperty]
-		public TestRecord_Cam cam { get; set; }
+		public EngineComp_Cam cam { get; set; }
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;

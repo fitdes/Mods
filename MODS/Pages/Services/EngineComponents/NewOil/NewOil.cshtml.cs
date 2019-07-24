@@ -17,7 +17,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 	public class NewOilModel : PageModel
     {
 		[BindProperty]
-		public TestRecord_Oil oil { get; set; }
+		public EngineComp_Oil oil { get; set; }
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;

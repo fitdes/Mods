@@ -2,7 +2,7 @@
 
 namespace MODS.Utils.EngineComponentsUtils.Turbo
 {
-	public class TestRecord_Turbo
+	public class EngineComp_Turbo
 	{
 		[Required(ErrorMessage = "Manufacturer Required!")]
 		public string Manufacturer { get; set; }

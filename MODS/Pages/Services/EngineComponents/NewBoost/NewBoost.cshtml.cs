@@ -15,7 +15,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
     public class NewBoostModel : PageModel
     {
         [BindProperty]
-        public TestRecord_Turbo turbo { get; set; }
+        public EngineComp_Turbo turbo { get; set; }
 
         public string LoadTurbo()
         {
@@ -122,9 +122,9 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
 						.Single()
 						.ManufacturerId;
                     existingTurbo.TurbTypeId = context.TurbType
-                        .Where(x => x.BoostingTypeId == boostingTypeId)
-                        .Where(x => x.ManufacturerId == manufacturerId)
-                        .Where(x => x.CustomerPn == turbo.CustomerPartNo)
+                        .Where(x => x.BoostingTypeId == boostingTypeId 
+							&& x.ManufacturerId == manufacturerId 
+							&& x.CustomerPn == turbo.CustomerPartNo)
                         .Single()
 						.TurbTypeId;
                     existingTurbo.TurbSn = turbo.SerialNo;

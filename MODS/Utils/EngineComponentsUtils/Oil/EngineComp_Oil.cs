@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MODS.Utils.EngineComponentsUtils.Oil
 {
-	public class TestRecord_Oil
+	public class EngineComp_Oil
 	{
 		[Required(ErrorMessage = "Manufacturer Required!")]
 		public string Manufacturer { get; set; }

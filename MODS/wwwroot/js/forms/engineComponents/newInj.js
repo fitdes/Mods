@@ -35,5 +35,8 @@ function injListeners(formType) {
 	});
 
 	//##### form submission #####
-	$("#engineComponentSubmit").on("click", function () { $("#newInj_type_dropDown").prop("disabled", false); });
+	$("#engineComponentSubmit").on("click", function () {
+		$("#newInj_type_dropDown").prop("disabled", false);
+		$("#newInj_manufacturer_dropDown").prop("disabled", false);
+	});
 }

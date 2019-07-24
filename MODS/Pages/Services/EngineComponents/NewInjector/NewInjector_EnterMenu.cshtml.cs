@@ -13,7 +13,7 @@ namespace MODS.Pages.Services.EngineComponents.NewInjector
 		{
 			if (ModelState.IsValid)
 			{
-				return new RedirectResult("/Services/EngineComponents/NewInj/NewInjector/new/0");
+				return new RedirectResult("/Services/EngineComponents/NewInjector/NewInjector/new/0");
 			}
 			else
 			{

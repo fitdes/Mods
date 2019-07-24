@@ -14,7 +14,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 	public class NewCoolantModel : PageModel
     {
 		[BindProperty]
-		public TestRecord_Coolant coolant { get; set; }
+		public EngineComp_Coolant coolant { get; set; }
 
 		public string LoadCoolant()
 		{

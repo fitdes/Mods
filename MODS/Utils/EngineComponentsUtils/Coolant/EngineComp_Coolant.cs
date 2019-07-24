@@ -2,7 +2,7 @@
 
 namespace MODS.Utils.EngineComponentsUtils.Coolant
 {
-	public class TestRecord_Coolant
+	public class EngineComp_Coolant
 	{
 		[Required(ErrorMessage = "Coolant Type Required")]
 		public string Type { get; set; }

@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MODS.Utils.EngineComponentsUtils.Cam
 {
-	public class TestRecord_Cam
+	public class EngineComp_Cam
 	{
 		[Required(ErrorMessage = "Cam Type Required!")]
 		public string Type { get; set; }
