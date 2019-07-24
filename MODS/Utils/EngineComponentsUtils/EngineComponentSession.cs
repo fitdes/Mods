@@ -35,7 +35,7 @@ namespace MODS.Utils.EngineComponentsUtils
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camDuration, camType.CamDuration.ToString());
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camMaxLift, camType.CamMaxLift.ToString());
 		}
-		public static void Cam (Cam cam)
+		public static void Cam (TestEngDb.Cam cam)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.camType, cam.CamType.CamType1);
@@ -54,7 +54,7 @@ namespace MODS.Utils.EngineComponentsUtils
 				http.HttpContext.Session.SetString(EngineComponentsSessionNames.headDescription, headType.HeadTypeDesc);
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headPartNo, headType.HeadPartNo);
 		}
-		public static void Head (Head head)
+		public static void Head (TestEngDb.Head head)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.headManufacturer, head.HeadType.Manufacturer.Manufacturer1);
@@ -86,7 +86,7 @@ namespace MODS.Utils.EngineComponentsUtils
 				http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonDescription, pistonType.PistonTypeDesc);
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonPartNo, pistonType.PistonPartNo);
 		}
-		public static void Piston (Piston piston)
+		public static void Piston (TestEngDb.Piston piston)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.pistonManufacturer, piston.PistonType.Manufacturer.Manufacturer1);
@@ -117,7 +117,7 @@ namespace MODS.Utils.EngineComponentsUtils
 			if (injType.MaxPress != null)
 				http.HttpContext.Session.SetString(EngineComponentsSessionNames.injMaxPress, injType.MaxPress.ToString());
 		}
-		public static void Inj (Inj inj)
+		public static void Inj (TestEngDb.Inj inj)
 		{
 			HttpContextAccessor http = new HttpContextAccessor();
 			http.HttpContext.Session.SetString(EngineComponentsSessionNames.injType, inj.InjType.InjType1);

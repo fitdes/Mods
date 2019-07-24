@@ -26,12 +26,14 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
             string formType = RouteData.Values["text"].ToString();
             int formId = Convert.ToInt32(RouteData.Values["id"]);
 
+			//load data
             if (formType != "new")
             {
                 using (TestEngContext context = new TestEngContext())
                 {
                     if (formType == "upd")
                     {
+						//if update --> create new sn with existing turbo type, therefore only load turbType
                         var turbType = context.TurbType
 							.Where(x => x.TurbTypeId == formId)
 							.Include(x => x.BoostingType)
@@ -41,6 +43,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
                     }
                     else if (formType == "edt")
                     {
+						//correct errors in existing turbo, therefore load entire turbo entity
                         var turbo = context.Turbo.Where(x => x.TurbId == formId)
 							.Include(x => x.TurbType)
 							.Include(x => x.TurbType.BoostingType)
@@ -58,52 +61,82 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
             string formType = RouteData.Values["text"].ToString();
             int formId = Convert.ToInt32(RouteData.Values["id"]);
 
-            turbo.TurbType = new TurbType();
-            using (var context = new TestEngContext())
+			//save data
+			using (var context = new TestEngContext())
             {
                 if (formType == "new" || formType == "upd")
                 {
-                    //check if turbType already exists --> get id if it does, else use data from form to insert new turbType
-                    var turbTypeQuery = context.TurbType
-                        .Where(x => x.BoostingType.BoostingType1 == uBoostingType.BoostingType1)
-							&& x.Manufacturer.Manufacturer1 == uManufacturer.Manufacturer1
-							&& x.CustomerPn == uTurbType.CustomerPn)
+					//init new turbo and assign form values
+					var turboEntity = new Turbo
+					{
+						TurbSn = turbo.SerialNo,
+					};
+
+					//check if turbType already exists --> query using values from form
+					var turbType = context.TurbType
+                        .Where(x => x.BoostingType.BoostingType1 == turbo.BoostingType
+							&& x.Manufacturer.Manufacturer1 == turbo.Manufacturer
+							&& x.CustomerPn == turbo.CustomerPartNo)
                         .SingleOrDefault();
-                    if (turbTypeQuery != null)
+                    if (turbType != null)
                     {
-                        turbo.TurbTypeId = turbTypeQuery.TurbTypeId;
-                    }
+						//if turbType already exists --> use id
+                        turboEntity.TurbTypeId = turbType.TurbTypeId;
+					}
                     else
                     {
-                        turbo.TurbType = uTurbType;
-                        turbo.TurbType.BoostingTypeId =
-                            context.BoostingType.Where(x => x.BoostingType1 == uBoostingType.BoostingType1).Single().BoostingTypeId;
-                        turbo.TurbType.ManufacturerId =
-                            context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-                    }
-                    //save
-                    context.Turbo.Add(turbo);
+						//otherwise assign form values to new turbType
+						turboEntity.TurbType = new TurbType
+						{
+							CustomerPn = turbo.CustomerPartNo,
+							ManufacturerPn = turbo.ManufacturerPartNo,
+							BoostingTypeId = context.BoostingType
+								.Where(x => x.BoostingType1 == turbo.BoostingType)
+								.Single()
+								.BoostingTypeId,
+							ManufacturerId = context.Manufacturer
+								.Where(x => x.Manufacturer1 == turbo.Manufacturer)
+								.Single()
+								.ManufacturerId
+						};
+					}
+                    //add new turbo to db
+                    context.Turbo.Add(turboEntity);
                 }
                 else if (formType == "edt")
                 {
                     //edit existing turbo
-                    var existingTurbo = context.Turbo.Where(x => x.TurbId == formId).Single();
-                    int boostingTypeId = context.BoostingType.Where(x => x.BoostingType1 == uBoostingType.BoostingType1).Single().BoostingTypeId;
-                    int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
+					//get from db
+                    var existingTurbo = context.Turbo
+						.Where(x => x.TurbId == formId)
+						.Single();
+					//assign new values
+                    int boostingTypeId = context.BoostingType
+						.Where(x => x.BoostingType1 == turbo.BoostingType)
+						.Single()
+						.BoostingTypeId;
+                    int manufacturerId = context.Manufacturer
+						.Where(x => x.Manufacturer1 == turbo.Manufacturer)
+						.Single()
+						.ManufacturerId;
                     existingTurbo.TurbTypeId = context.TurbType
                         .Where(x => x.BoostingTypeId == boostingTypeId)
                         .Where(x => x.ManufacturerId == manufacturerId)
-                        .Where(x => x.CustomerPn == uTurbType.CustomerPn)
-                        .Single().TurbTypeId;
-                    existingTurbo.TurbSn = turbo.TurbSn;
+                        .Where(x => x.CustomerPn == turbo.CustomerPartNo)
+                        .Single()
+						.TurbTypeId;
+                    existingTurbo.TurbSn = turbo.SerialNo;
                 }
+				//save db
                 context.SaveChanges();
             }
         }
+		//dropdowns
         public string TurboDropDown(string target)
         {
             return FormInputs.DropDowns(target);
         }
+		//conditional dropdowns/autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.EngineComponentsUtils.Cam;
 using MODS.Utils.FormUtils;
 using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
@@ -18,11 +19,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 	public class NewCamModel : PageModel
     {
 		[BindProperty]
-		public CamType uCamType { get; set; }
-		[BindProperty]
-		public Cam uCam { get; set; }
-		[BindProperty]
-		public IFormFile Profile { get; set; }
+		public TestRecord_Cam cam { get; set; }
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;
@@ -33,19 +30,26 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 
 		public string LoadCam()
 		{
+			//clear session
 			ClearSession.Form("newCam");
-			//use url data to determine which turbo/turbtype to load
+
+			//use url data to determine which cam/camType to load (if at all)
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
+
+			//load data
 			if (formType != "new")
 			{
 				using (TestEngContext context = new TestEngContext())
 				{
 					if (formType == "upd")
 					{
-						var camType = context.CamType.Where(x => x.CamTypeId == formId).Single();
+						//if update --> creating new sn with existing part no, only load camType
+						var camType = context.CamType
+							.Where(x => x.CamTypeId == formId)
+							.Single();
 						EngineComponentSession.CamType(camType);
-						//datasheet
+						//datasheet .pdf --> store in server-side so it can be displayed on the form
 						if (camType.CamProfile != null)
 						{
 							SavePDF.SaveFromByteArray(camType.CamProfile, camType.CamProfileName, env);
@@ -54,9 +58,13 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 					}
 					else if (formType == "edt")
 					{
-						var cam = context.Cam.Where(x => x.CamId == formId).Include(x => x.CamType).Single();
+						//edit --> correct errors in cam, load cam
+						var cam = context.Cam
+							.Where(x => x.CamId == formId)
+							.Include(x => x.CamType)
+							.Single();
 						EngineComponentSession.Cam(cam);
-						//datasheet
+						//datasheet .pdf --> store in server-side so it can be displayed on the form
 						if (cam.CamType.CamProfile != null)
 						{
 							SavePDF.SaveFromByteArray(cam.CamType.CamProfile, cam.CamType.CamProfileName, env);
@@ -69,56 +77,82 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 		}
 		public void SaveCam()
 		{
+			//url data
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
 
-			//saving pdf to db
-			if (Profile != null && Profile.ContentType.ToLower() == "application/pdf")
-			{
-				uCamType.CamProfile = FileToByteArray.Convert(Profile);
-				uCamType.CamProfileName = Path.GetFileName(Profile.FileName);
-			}
-			//delete existing pdf from static storage --> stored in db instead
-			if ((formType == "upd" || formType == "edt") && HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName) != null)
-			{
-				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName), env);
-			}
-
+			//save data
 			using (var context = new TestEngContext())
 			{
 				if (formType == "new" || formType == "upd")
 				{
-					var camTypeQuery = context.CamType
-					.Where(x => x.CamType1 == uCamType.CamType1)
-					.Where(x => x.CamPartNo == uCamType.CamPartNo)
-					.SingleOrDefault();
-					if (camTypeQuery != null)
+					//init new cam and assign form values to it
+					var camEntity = new Cam
 					{
-						uCam.CamTypeId = camTypeQuery.CamTypeId;
+						CamSn = cam.SerialNo,
+						CamType = new CamType()
+					};
+
+					//add pdf to entity (if it exists)
+					if (cam.Profile != null && cam.Profile.ContentType.ToLower() == "application/pdf")
+					{
+						camEntity.CamType.CamProfile = FileToByteArray.Convert(cam.Profile);
+						camEntity.CamType.CamProfileName = Path.GetFileName(cam.Profile.FileName);
+					}
+
+					//check if camType already exists
+					var camType = context.CamType
+						.Where(x => x.CamType1 == cam.Type 
+							&& x.CamPartNo == cam.PartNo)
+						.SingleOrDefault();
+					if (camType != null)
+					{
+						//if it does, just use id
+						camEntity.CamTypeId = camType.CamTypeId;
 					}
 					else
 					{
-						uCam.CamType = uCamType;
+						//otherwise assign form values to new camType
+						camEntity.CamType.CamType1 = cam.Type;
+						camEntity.CamType.CamPartNo = cam.PartNo;
+						camEntity.CamType.CamTypeDesc = cam.Description;
+						camEntity.CamType.CamMaxLift = cam.MaxLift;
+						camEntity.CamType.CamDuration = cam.Duration;
 					}
-					context.Cam.Add(uCam);
+					//add new cam to db
+					context.Cam.Add(camEntity);
 				}
 				else if (formType == "edt")
 				{
-					var existingCam = context.Cam.Where(x => x.CamId == formId).Single();
+					//get existing cam and set new values
+					//query from db
+					var existingCam = context.Cam
+						.Where(x => x.CamId == formId)
+						.Single();
 					existingCam.CamTypeId = context.CamType
-						.Where(x => x.CamType1 == uCamType.CamType1)
-						.Where(x => x.CamPartNo == uCamType.CamPartNo)
-						.Single().CamTypeId;
-					existingCam.CamSn = uCam.CamSn;
-					if (uCamType.CamProfile != null)
+						.Where(x => x.CamType1 == cam.Type 
+							&& x.CamPartNo == cam.PartNo)
+						.Single()
+						.CamTypeId;
+					//assign new values from form
+					existingCam.CamSn = cam.SerialNo;
+					if (cam.Profile != null && cam.Profile.ContentType.ToLower() == "application/pdf")
 					{
-						existingCam.CamType.CamProfile = uCamType.CamProfile;
-						existingCam.CamType.CamProfileName = uCamType.CamProfileName;
+						existingCam.CamType.CamProfile = FileToByteArray.Convert(cam.Profile);
+						existingCam.CamType.CamProfileName = Path.GetFileName(cam.Profile.FileName);
 					}
 				}
+				//save to db
 				context.SaveChanges();
+
+				//delete existing pdf from server-side storage (if it exists) --> store in db instead
+				if ((formType == "upd" || formType == "edt") && HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName) != null)
+				{
+					SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName), env);
+				}
 			}
 		}
+		//conditional dropdowns and autofills --> AJAX
 		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{
 			return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
@@ -135,8 +169,8 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Camshaft Form");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Cam Type:");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Part No/Serial No:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uCamType.CamType1);
-				HttpContext.Session.SetString(FormSubmitSessionNames.value2, uCamType.CamPartNo + "/" + uCam.CamSn);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, cam.Type);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value2, cam.PartNo + "/" + cam.SerialNo);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}

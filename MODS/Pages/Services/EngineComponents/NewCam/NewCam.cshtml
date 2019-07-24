@@ -36,38 +36,38 @@
 	<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Camshaft Type<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newCam_type_dropDown" asp-for="uCamType.CamType1">
+		<select class="formInput" id="newCam_type_dropDown" asp-for="cam.Type">
 			<option value="Intake">Intake</option>
 			<option value="Exhaust">Exhaust</option>
 		</select>
-		<span asp-validation-for="uCamType.CamType1"></span>
+		<span asp-validation-for="cam.Type"></span>
 
 		<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>
 		@if (formType == "edt")
 		{
-			<select class="formInput" id="newCam_pn_dropDown" asp-for="uCamType.CamPartNo"></select>
+			<select class="formInput" id="newCam_pn_dropDown" asp-for="cam.PartNo"></select>
 		}
 		else
 		{
-			<input class="formInput" id="newCam_pn_input" asp-for="uCamType.CamPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camPartNo)" type="text" />
+			<input class="formInput" id="newCam_pn_input" asp-for="cam.PartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camPartNo)" type="text" />
 		}
-		<span asp-validation-for="uCamType.CamPartNo"></span>
+		<span asp-validation-for="cam.PartNo"></span>
 
 		<div class="formTextDiv">Description:</div>
-		<input class="formInput" id="newCam_description_input" asp-for="uCamType.CamTypeDesc" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camDescription)" type="text" />
-		<span asp-validation-for="uCamType.CamTypeDesc"></span>
+		<input class="formInput" id="newCam_description_input" asp-for="cam.Description" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camDescription)" type="text" />
+		<span asp-validation-for="cam.Description"></span>
 
 		<div class="formTextDiv">Serial Number<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uCam.CamSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camSerialNo)" type="text" />
-		<span asp-validation-for="uCam.CamSn"></span>
+		<input class="formInput" asp-for="cam.SerialNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camSerialNo)" type="text" />
+		<span asp-validation-for="cam.SerialNo"></span>
 
 		<div class="formTextDiv">Duration (&#xB0 / 1 d.p.):</div>
-		<input class="formInput" id="newCam_duration_input" asp-for="uCamType.CamDuration" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camDuration)" type="text" />
-		<span asp-validation-for="uCamType.CamDuration"></span>
+		<input class="formInput" id="newCam_duration_input" asp-for="cam.Duration" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camDuration)" type="text" />
+		<span asp-validation-for="cam.Duration"></span>
 
 		<div class="formTextDiv">Max Lift (mm / 2 d.p.):</div>
-		<input class="formInput" id="newCam_maxLift_input" asp-for="uCamType.CamMaxLift" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camMaxLift)" type="text" />
-		<span asp-validation-for="uCamType.CamMaxLift"></span>
+		<input class="formInput" id="newCam_maxLift_input" asp-for="cam.MaxLift" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.camMaxLift)" type="text" />
+		<span asp-validation-for="cam.MaxLift"></span>
 
 		@if ((formType == "upd" || formType == "edt") && HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName) != null)
 		{
@@ -91,8 +91,8 @@
 		}
 		@if (formType != "upd")
 		{
-			<input class="formFileInput" id="newCam_profile_input" type="file" accept=".pdf" asp-for="Profile" />
-			<span asp-validation-for="Profile"></span>
+			<input class="formFileInput" id="newCam_profile_input" type="file" accept=".pdf" asp-for="cam.Profile" />
+			<span asp-validation-for="cam.Profile"></span>
 			<hr />
 		}
 

@@ -8,6 +8,7 @@ using UtilitiesExtensionsLib.Extensions;
 using UtilitiesExtensionsLib.Utilities;
 using MODS.Utils.SessionUtils;
 using System;
+using Microsoft.EntityFrameworkCore;
 
 namespace MODS.Pages.LoginLogout
 {
@@ -27,7 +28,10 @@ namespace MODS.Pages.LoginLogout
 			Employees user = null;
 			using (var context = new TestEngContext())
 			{
-				user = context.Employees.Where(x => x.UserName == username).SingleOrDefault();
+				user = context.Employees
+					.Where(x => x.UserName == username)
+					.Include(x => x.EmployeePasswordResets)
+					.SingleOrDefault();
 			}
 			return user;
 		}
@@ -92,7 +96,7 @@ namespace MODS.Pages.LoginLogout
 					//check password
 					if (CheckPassword(user))
 					{
-						//check is user is logging in for the first time with deafult password
+						//check is user is logging in for the first time with default password
 						if (CheckFirstTimeLogin(user))
 						{
 							string hash = FirstTimeLoginResetPassword(user);

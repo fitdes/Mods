@@ -31,7 +31,10 @@ namespace MODS.Pages
 			Employees user = null;
 			using (var context = new TestEngContext())
 			{
-				user = context.Employees.Where(x => x.UserName == username).Include(x => x.EmployeePasswordResets).SingleOrDefault();
+				user = context.Employees
+					.Where(x => x.UserName == username)
+					.Include(x => x.EmployeePasswordResets)
+					.SingleOrDefault();
 			}
 			return user;
 		}
