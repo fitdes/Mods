@@ -46,7 +46,7 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 							.Include(x => x.Manufacturer)
 							.Single();
 						//store data in session
-						EngineComponentSession.PistonType(pistonType);
+						EngineComp_PistonSession.PistonType(pistonType);
 					}
 					else if (formType == "edt")
 					{
@@ -60,11 +60,11 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
 							.Where(x => x.PistonId == formId)
 							.SingleOrDefault();
 						//store data in session
-						EngineComponentSession.Piston(piston);
+						EngineComp_PistonSession.Piston(piston);
 						if (pistonMeas != null)
 						{
 							//store data in session
-							EngineComponentSession.PistonMeas(pistonMeas);
+							EngineComp_PistonSession.PistonMeas(pistonMeas);
 							pistonMeasCheck = true;
 						}
 					}

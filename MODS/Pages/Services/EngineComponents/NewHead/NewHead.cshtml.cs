@@ -51,7 +51,7 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 							.Include(x => x.Manufacturer)
 							.Single();
 						//store data in session
-						EngineComponentSession.HeadType(headType);
+						EngineComp_HeadSession.HeadType(headType);
 					}
 					else if (formType == "edt")
 					{
@@ -65,10 +65,10 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 							.Where(x => x.HeadId == formId)
 							.SingleOrDefault();
 						//store in session
-						EngineComponentSession.Head(head);
+						EngineComp_HeadSession.Head(head);
 						if (headMeas != null)
 							//get cylNo from headMeas and store headMeas data in session
-							cylNo = EngineComponentSession.HeadMeas(headMeas);
+							cylNo = EngineComp_HeadSession.HeadMeas(headMeas);
 					}
 				}
 			}

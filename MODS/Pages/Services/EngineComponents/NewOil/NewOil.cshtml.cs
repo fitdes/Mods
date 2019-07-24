@@ -44,7 +44,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 						.Where(x => x.OilTypeId == formId)
 						.Single();
 					//store data in session
-					EngineComponentSession.OilType(oilType);
+					EngineComp_OilSession.OilType(oilType);
 					//datasheet --> store pdf in server-side storage so it can be displayed on form
 					if (oilType.DataSheet != null)
 					{

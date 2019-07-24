@@ -49,7 +49,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 							.Where(x => x.CamTypeId == formId)
 							.Single();
 						//store data in session
-						EngineComponentSession.CamType(camType);
+						EngineComp_CamSession.CamType(camType);
 						//datasheet .pdf --> store in server-side so it can be displayed on the form
 						if (camType.CamProfile != null)
 						{
@@ -65,7 +65,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 							.Include(x => x.CamType)
 							.Single();
 						//store data in session
-						EngineComponentSession.Cam(cam);
+						EngineComp_CamSession.Cam(cam);
 						//datasheet .pdf --> store in server-side so it can be displayed on the form
 						if (cam.CamType.CamProfile != null)
 						{

@@ -34,7 +34,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
 						.Where(x => x.CoolantTypeId == formId)
 						.Single();
 					//store data in session
-					EngineComponentSession.CoolantType(coolantType);
+					EngineComp_CoolantSession.CoolantType(coolantType);
 				}
 			}
 			return formType;

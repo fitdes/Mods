@@ -40,7 +40,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
 							.Include(x => x.Manufacturer)
                             .Single();
 						//store data in session
-                        EngineComponentSession.TurbType(turbType);
+                        EngineComp_TurboSession.TurbType(turbType);
                     }
                     else if (formType == "edt")
                     {
@@ -51,7 +51,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
                             .Include(x => x.TurbType.Manufacturer)
 							.Single();
 						//store data in session
-                        EngineComponentSession.Turbo(turbo);
+						EngineComp_TurboSession.Turbo(turbo);
                     }
                 }
             }

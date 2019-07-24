@@ -43,7 +43,7 @@ namespace MODS.Pages.Services.EngineComponents.NewInjector
 							.Include(x => x.Manufacturer)
 							.Single();
 						//store data in session
-                        EngineComponentSession.InjType(injType);
+                        EngineComp_InjSession.InjType(injType);
 						//set return values
                         injTypeString = injType.InjType1;
                         if (injType.NozzelCnt != null)
@@ -58,7 +58,7 @@ namespace MODS.Pages.Services.EngineComponents.NewInjector
 							.Include(x => x.InjType.Manufacturer)
                             .Single();
 						//store in session
-                        EngineComponentSession.Inj(inj);
+						EngineComp_InjSession.Inj(inj);
 						//return values
                         injTypeString = inj.InjType.InjType1;
                         if (inj.InjType.NozzelCnt != null)
