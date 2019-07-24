@@ -59,10 +59,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Utils\EngineComponentsUtils\Coolant\" />
     <Folder Include="Utils\EngineComponentsUtils\Inj\" />
     <Folder Include="Utils\EngineComponentsUtils\Head\" />
-    <Folder Include="Utils\EngineComponentsUtils\Oil\" />
     <Folder Include="Utils\EngineComponentsUtils\Piston\" />
     <Folder Include="wwwroot\css\objects\datePicker\images\" />
     <Folder Include="wwwroot\pdf\" />

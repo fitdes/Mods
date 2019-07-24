@@ -5,7 +5,7 @@ namespace MODS.Utils.EngineComponentsUtils.Cam
 {
 	public class TestRecord_Cam
 	{
-		[Required(ErrorMessage = "Type Required!")]
+		[Required(ErrorMessage = "Cam Type Required!")]
 		public string Type { get; set; }
 		[Required(ErrorMessage = "Part Number Required!")]
 		public string PartNo { get; set; }

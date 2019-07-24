@@ -35,16 +35,16 @@
 	<form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uOilType.OilManufacturer" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilManufacturer)" type="text" />
-		<span asp-validation-for="uOilType.OilManufacturer"></span>
+		<input class="formInput" asp-for="oil.Manufacturer" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilManufacturer)" type="text" />
+		<span asp-validation-for="oil.Manufacturer"></span>
 
 		<div class="formTextDiv">Oil Range<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uOilType.OilRange" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilRange)" type="text" />
-		<span asp-validation-for="uOilType.OilRange"></span>
+		<input class="formInput" asp-for="oil.Range" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilRange)" type="text" />
+		<span asp-validation-for="oil.Range"></span>
 
 		<div class="formTextDiv">Oil Grade<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uOilType.OilGrade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
-		<span asp-validation-for="uOilType.OilGrade"></span>
+		<input class="formInput" asp-for="oil.Grade" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.oilGrade)" type="text" />
+		<span asp-validation-for="oil.Grade"></span>
 
 		@if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
 		{
@@ -59,8 +59,8 @@
 		{
 			<div class="formTextDiv">DataSheet (.pdf):</div>
 		}
-		<input class="formFileInput" type="file" accept=".pdf" asp-for="Datasheet" />
-		<span asp-validation-for="Datasheet"></span>
+		<input class="formFileInput" type="file" accept=".pdf" asp-for="oil.DataSheet" />
+		<span asp-validation-for="oil.DataSheet"></span>
 
 		<hr />
 		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>

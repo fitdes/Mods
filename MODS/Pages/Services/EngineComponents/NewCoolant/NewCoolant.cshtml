@@ -33,15 +33,19 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Coolant Type<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uCoolantType.CoolantType1" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantType)" type="text" />
-		<span asp-validation-for="uCoolantType.CoolantType1"></span>
+		<input class="formInput" asp-for="coolant.Type" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantType)" type="text" />
+		<span asp-validation-for="coolant.Type"></span>
 
-		<div class="formTextDiv">Product Code:</div>
-		<input class="formInput" asp-for="uCoolantType.ProductCode" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantProductCode)" type="text" />
-		<span asp-validation-for="uCoolantType.ProductCode"></span><br />
+		<div class="formTextDiv">Product Code<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="coolant.ProductCode" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.coolantProductCode)" type="text" />
+		<span asp-validation-for="coolant.ProductCode"></span><br />
 
 		<hr />
-		<div class="formTextDiv"><span style="color: red">Note:</span><br />All coolant ratios (50:50, 60:40, 30:70, 20:80)<br />are created/corrected automatically.</div>
+		<div class="formTextDiv"><span style="color: red">Note:</span>
+			<br />
+			All coolant ratios (50:50, 60:40, 30:70, 20:80)<br />
+			are created/corrected automatically.
+		</div>
 		
 		<hr />
 		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.EngineComponentsUtils;
+using MODS.Utils.EngineComponentsUtils.Oil;
 using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
@@ -16,9 +17,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 	public class NewOilModel : PageModel
     {
 		[BindProperty]
-		public OilType uOilType { get; set; }
-		[BindProperty]
-		public IFormFile Datasheet { get; set; }
+		public TestRecord_Oil oil { get; set; }
 
 		//hosting environment for pdfs
 		private IHostingEnvironment env;
@@ -29,16 +28,24 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 
 		public string LoadOil()
 		{
+			//clear session
 			ClearSession.Form("newOil");
+
+			//url data
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
+
+			//load data
 			if (formType != "new")
 			{
 				using (TestEngContext context = new TestEngContext())
 				{
-					var oilType = context.OilType.Where(x => x.OilTypeId == formId).Single();
+					var oilType = context.OilType
+						.Where(x => x.OilTypeId == formId)
+						.Single();
+					//store data in session
 					EngineComponentSession.OilType(oilType);
-					//datasheet
+					//datasheet --> store pdf in server-side storage so it can be displayed on form
 					if (oilType.DataSheet != null)
 					{
 						SavePDF.SaveFromByteArray(oilType.DataSheet, oilType.DataSheetName, env);
@@ -50,41 +57,57 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 		}
 		public void SaveOil()
 		{
+			//url data
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
-			//saving pdf
-			if (Datasheet != null && Datasheet.ContentType.ToLower() == "application/pdf")
-			{
-				uOilType.DataSheet = FileToByteArray.Convert(Datasheet);
-				uOilType.DataSheetName = Path.GetFileName(Datasheet.FileName);
-			}
-			//delete existing pdf as stored in db
-			if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
-			{
-				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName), env);
-			}
+
 			using (TestEngContext context = new TestEngContext())
 			{
 				if (formType == "new")
 				{
-					context.Add(uOilType);
+					//init new oilType and assign values from form
+					var oilTypeEntity = new OilType
+					{
+						OilManufacturer = oil.Manufacturer,
+						OilRange = oil.Range,
+						OilGrade = oil.Grade
+					};
+					//add .pdf if not null
+					if (oil.DataSheet != null && oil.DataSheet.ContentType.ToLower() == "application/pdf")
+					{
+						oilTypeEntity.DataSheet = FileToByteArray.Convert(oil.DataSheet);
+						oilTypeEntity.DataSheetName = Path.GetFileName(oil.DataSheet.FileName);
+					}
+					//add to db
+					context.Add(oilTypeEntity);
 				}
 				else if (formType == "edt")
 				{
-					var existingOilType = context.OilType.Where(x => x.OilTypeId == formId).Single();
-					existingOilType.OilManufacturer = uOilType.OilManufacturer;
-					existingOilType.OilRange = uOilType.OilRange;
-					existingOilType.OilGrade = uOilType.OilGrade;
-					if (uOilType.DataSheet != null)
+					//get existing oilType and assign new values
+					//query from db
+					var existingOilType = context.OilType
+						.Where(x => x.OilTypeId == formId)
+						.Single();
+					//assign new values
+					existingOilType.OilManufacturer = oil.Manufacturer;
+					existingOilType.OilRange = oil.Range;
+					existingOilType.OilGrade = oil.Grade;
+					//datasheet pdf
+					if (oil.DataSheet != null && oil.DataSheet.ContentType.ToLower() == "application/pdf")
 					{
-						existingOilType.DataSheet = uOilType.DataSheet;
-						existingOilType.DataSheetName = uOilType.DataSheetName;
+						existingOilType.DataSheet = FileToByteArray.Convert(oil.DataSheet);
+						existingOilType.DataSheetName = Path.GetFileName(oil.DataSheet.FileName);
 					}
 				}
+				//save db
 				context.SaveChanges();
 			}
+			//delete existing pdf if stored in db
+			if (formType == "edt" && HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName) != null)
+			{
+				SavePDF.DeleteByName(HttpContext.Session.GetString(EngineComponentsSessionNames.oilDataSheetName), env);
+			}
 		}
-
         public IActionResult OnPostSubmit()
         {
 			if (ModelState.IsValid)
@@ -96,7 +119,7 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 				//session
 				HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Oil Form");
 				HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Oil Type:");
-				HttpContext.Session.SetString(FormSubmitSessionNames.value1, uOilType.OilManufacturer + "/" + uOilType.OilRange + "/" + uOilType.OilGrade);
+				HttpContext.Session.SetString(FormSubmitSessionNames.value1, oil.Manufacturer + "/" + oil.Range + "/" + oil.Grade);
 				//redirect
 				return new RedirectResult("/Services/FormSubmit");
 			}
