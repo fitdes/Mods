@@ -43,26 +43,26 @@
 				<div class="aP_left">
 
 					<div class="accordionTextDiv">Project Code<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineTestRecord_project_dropDown" asp-for="projectCode">@Html.Raw(Model.DropDownHTML("engineTestRecord_project"))</select>
-					<span asp-validation-for="projectCode"></span>
+					<select class="formInput" id="engineTestRecord_project_dropDown" asp-for="eng.ProjectCode">@Html.Raw(Model.DropDownHTML("engineTestRecord_project"))</select>
+					<span asp-validation-for="eng.ProjectCode"></span>
 
 					<!--conditional-->
 					<div class="accordionTextDiv">Engine Number<span style="color: red">*</span>: <span style="color: red">(Select Project Code First)</span></div>
-					<select class="formInput fI_readOnly" id="engineTestRecord_engNum_dropDown" asp-for="engNumb" disabled="disabled">@Html.Raw(Model.DropDownHTML("engineTestRecord_engNumb"))</select>
-					<span asp-validation-for="engNumb"></span>
+					<select class="formInput fI_readOnly" id="engineTestRecord_engNum_dropDown" asp-for="eng.EngNumb" disabled="disabled">@Html.Raw(Model.DropDownHTML("engineTestRecord_engNumb"))</select>
+					<span asp-validation-for="eng.EngNumb"></span>
 
 				</div>
 				<div class="aP_right">
 
 					<!--autofill-->
 					<div class="accordionTextDiv">Engine Type: <span style="color: red">(Select Engine Number First)</span></div>
-					<input class="formInput fI_readOnly" id="engineTestRecord_engType_input" asp-for="engType" readonly="readonly" />
-					<span asp-validation-for="engType"></span>
+					<input class="formInput fI_readOnly" id="engineTestRecord_engType_input" asp-for="eng.EngType" readonly="readonly" />
+					<span asp-validation-for="eng.EngType"></span>
 
 					<!--autofill-->
 					<div class="accordionTextDiv">Cylinder Number: <span style="color: red">(Select Engine Number First)</span></div>
-					<input class="formInput fI_readOnly" id="engineTestRecord_cylNum_input" asp-for="cylNum" readonly="readonly" />
-					<span asp-validation-for="cylNum"></span>
+					<input class="formInput fI_readOnly" id="engineTestRecord_cylNum_input" asp-for="eng.CylNo" readonly="readonly" />
+					<span asp-validation-for="eng.CylNo"></span>
 
 				</div>
 
@@ -96,8 +96,8 @@
 
 					<!--wis no-->
 					<div class="accordionTextDiv">WIS Number<span style="color: red">*</span>:</div>
-					<input class="formInput" asp-for="testRecord.WisNo" />
-					<span asp-validation-for="testRecord.WisNo"></span>
+					<input class="formInput" asp-for="testRecord.WISNo" />
+					<span asp-validation-for="testRecord.WISNo"></span>
 
 					<!--cell-->
 					<div class="accordionTextDiv">Test Cell/Location<span style="color: red">*</span>:</div>
@@ -110,22 +110,22 @@
 
 					<!--engineer-->
 					<div class="accordionTextDiv">Engineer<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="testRecordEngineer">@Html.Raw(Model.DropDownHTML("engineTestRecord_engineer"))</select>
-					<span asp-validation-for="testRecordEngineer"></span>
+					<select class="formInput" asp-for="testRecord.Engineer">@Html.Raw(Model.DropDownHTML("engineTestRecord_engineer"))</select>
+					<span asp-validation-for="testRecord.Engineer"></span>
 
 				</div>
 				<div class="aP_right">
 
 					<!--fuel tank-->
 					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div> @*select tank and write to tank table, also select date for fuelUpdated using date picker*@
-					<select class="formInput" asp-for="testRecordTankType.TankType1">@Html.Raw(Model.DropDownHTML("engineTestRecord_tank"))</select>
-					<span asp-validation-for="testRecordTankType.TankType1"></span>
+					<select class="formInput" asp-for="testRecord.TankType">@Html.Raw(Model.DropDownHTML("engineTestRecord_tank"))</select>
+					<span asp-validation-for="testRecord.TankType"></span>
 
 					<!--fuel tank date changed (datepicker)-->
 					<!--ems calibration-->
 					<div class="accordionTextDiv">EMS Calibration: (Previous Value Loaded - Change as Required)</div>
-					<input class="formInput" id="engineTestRecord_emsCal_input" style="width: 90%" asp-for="testRecord.EmsCalibration" />
-					<span asp-validation-for="testRecord.EmsCalibration"></span>
+					<input class="formInput" id="engineTestRecord_emsCal_input" style="width: 90%" asp-for="testRecord.EMSCalibration" />
+					<span asp-validation-for="testRecord.EMSCalibration"></span>
 
 					<hr />
 
@@ -143,8 +143,8 @@
 
 					<!--test record description-->
 					<div class="accordionTextDiv">Test Details/Comments<span style="color: red">*</span>:</div>
-					<textarea class="formInput" asp-for="testRecord.TestRecordDesc"></textarea>
-					<span asp-validation-for="testRecord.TestRecordDesc"></span>
+					<textarea class="formInput" asp-for="testRecord.Description"></textarea>
+					<span asp-validation-for="testRecord.Description"></span>
 
 				</div>
 			</div>
@@ -162,13 +162,13 @@
 
 					<!--test no-->
 					<div class="accordionTextDiv">(Preceding) Test Number<span style="color: red">*</span>:</div>
-					<input class="formInput" id="engineTestRecord_healthChecksTestNoInput" style="width: 30%" asp-for="healthCheck.EngHealthTestNo" />
-					<span asp-validation-for="healthCheck.EngHealthTestNo"></span>
+					<input class="formInput" id="engineTestRecord_healthChecksTestNoInput" style="width: 30%" asp-for="healthCheck.TestNo" />
+					<span asp-validation-for="healthCheck.TestNo"></span>
 
 					<!--comments-->
 					<div class="accordionTextDiv">Test Details/Comments<span style="color: red">*</span>:</div>
-					<textarea class="formInput" id="engineTestRecord_healthChecksTestDetailsInput" asp-for="healthCheck.EngHealthDesc"></textarea>
-					<span asp-validation-for="healthCheck.EngHealthDesc"></span>
+					<textarea class="formInput" id="engineTestRecord_healthChecksTestDetailsInput" asp-for="healthCheck.Description"></textarea>
+					<span asp-validation-for="healthCheck.Description"></span>
 
 					<hr />
 
@@ -190,7 +190,7 @@
 					@for (int i = 1; i <= 12; i++)
 					{
 						//model binding
-						Model.cylinders.Add(new CylData());
+						Model.cylData.Add(new Utils.EngineTestRecordUtils.TestRecord_EngHealthCylData());
 
 						string side = ((i % 2) != 0) ? "left" : "right";
 
@@ -201,17 +201,17 @@
 
 							<!--compression pressure-->
 							<div class="accordionTextDiv">Compression Pressure (psi / 1 d.p.)<span style="color: red">*</span>:</div>
-							<input class="formInput" id="engineTestRecord_healthChecksCompPressInput@(i)" asp-for="cylinders[i - 1].CompPress" />
-							<span asp-validation-for="cylinders[i - 1].CompPress"></span>
+							<input class="formInput" id="engineTestRecord_healthChecksCompPressInput@(i)" asp-for="cylData[i - 1].CompPress" />
+							<span asp-validation-for="cylData[i - 1].CompPress"></span>
 
 							<!--cylinder leakage-->
 							<div class="accordionTextDiv">Cylinder Leakage (% / 1 d.p.)<span style="color: red">*</span>:</div>
-							<input class="formInput" id="engineTestRecord_healthChecksLeakageInput@(i)" asp-for="cylinders[i - 1].Leakage" />
-							<span asp-validation-for="cylinders[i - 1].Leakage"></span>
+							<input class="formInput" id="engineTestRecord_healthChecksLeakageInput@(i)" asp-for="cylData[i - 1].Leakage" />
+							<span asp-validation-for="cylData[i - 1].Leakage"></span>
 
 							<!--spark plug condition-->
 							<div class="accordionTextDiv">Spark Plug Condition (See Image)<span style="color: red">*</span>:</div>
-							<select class="formInput" id="engineTestRecord_healthChecksPlugCondDropDown@(i)" asp-for="cylinders[i - 1].PlugCond">
+							<select class="formInput" id="engineTestRecord_healthChecksPlugCondDropDown@(i)" asp-for="cylData[i - 1].PlugCond">
 								<option>Normal</option>
 								<option>Over Heating</option>
 								<option>Carbon Fowling</option>
@@ -220,17 +220,17 @@
 								<option>Insulator Crack</option>
 								<option>Corona Stain</option>
 							</select>
-							<span asp-validation-for="cylinders[i - 1].PlugCond"></span>
+							<span asp-validation-for="cylData[i - 1].PlugCond"></span>
 
 							<!--spark plug fitting torque-->
 							<div class="accordionTextDiv">Spark Plug Fitting Torque (Nm / 2 d.p.)<span style="color: red">*</span>:</div>
-							<input class="formInput" id="engineTestRecord_healthChecksPlugFitTorqueInput@(i)" asp-for="cylinders[i - 1].PlugFitTorque" />
-							<span asp-validation-for="cylinders[i - 1].PlugFitTorque"></span>
+							<input class="formInput" id="engineTestRecord_healthChecksPlugFitTorqueInput@(i)" asp-for="cylData[i - 1].PlugFitTorque" />
+							<span asp-validation-for="cylData[i - 1].PlugFitTorque"></span>
 
 							<!--spark plug gap-->
 							<div class="accordionTextDiv">Spark Plug Gap (mm / 2 d.p.):</div>
-							<input class="formInput" id="engineTestRecord_healthChecksPlugGapInput@(i)" asp-for="cylinders[i - 1].PlugGap" />
-							<span asp-validation-for="cylinders[i - 1].PlugGap"></span>
+							<input class="formInput" id="engineTestRecord_healthChecksPlugGapInput@(i)" asp-for="cylData[i - 1].PlugGap" />
+							<span asp-validation-for="cylData[i - 1].PlugGap"></span>
 
 							<hr />
 						</div>
@@ -256,41 +256,41 @@
 
 				@for (int i = 1; i <= 2; i++)
 				{
-					Model.oilMeas.Add(new Utils.TestEngDb.OilMeas());
+					Model.oilSamples.Add(new Utils.EngineTestRecordUtils.TestRecord_OilSample());
 
 					<div class="aP_full" id="engineTestRecord_oilSampleDiv@(i)">
 						<div class="aP_left">
 
 							<!--oil sample no-->
 							<div class="accordionTextDiv">Oil Sample Number<span style="color: red">*</span>:</div>
-							<input type="text" value="" class="formInput" id="engineTestRecord_oilSampleNoInput@(i)" asp-for="oilMeas[i - 1].OilMeasNo" />
-							<span asp-validation-for="oilMeas[i - 1].OilMeasNo"></span>
+							<input type="text" value="" class="formInput" id="engineTestRecord_oilSampleNoInput@(i)" asp-for="oilSamples[i - 1].Number" />
+							<span asp-validation-for="oilSamples[i - 1].Number"></span>
 
 							<!--sample type-->
 							<div class="accordionTextDiv">Oil Sample Type<span style="color: red">*</span>:</div>
-							<select class="formInput" id="engineTestRecord_oilSampleTypeDropDown@(i)" asp-for="oilMeas[i - 1].OilMeasType">
+							<select class="formInput" id="engineTestRecord_oilSampleTypeDropDown@(i)" asp-for="oilSamples[i - 1].Type">
 								<option>Wear Metals</option>
 								<option>Oil Dilution</option>
 							</select>
-							<span asp-validation-for="oilMeas[i - 1].OilMeasType"></span>
+							<span asp-validation-for="oilSamples[i - 1].Type"></span>
 
 							<!--time taken-->
 							<div class="accordionTextDiv">Time Taken (Hours / 1 d.p.)<span style="color: red">*</span>:</div>
-							<input type="text" value="" class="formInput" id="engineTestRecord_oilSampleTimeInput@(i)" asp-for="oilMeas[i - 1].OilMeasTimeTaken" />
-							<span asp-validation-for="oilMeas[i - 1].OilMeasTimeTaken"></span>
+							<input type="text" value="" class="formInput" id="engineTestRecord_oilSampleTimeInput@(i)" asp-for="oilSamples[i - 1].TimeTaken" />
+							<span asp-validation-for="oilSamples[i - 1].TimeTaken"></span>
 
 						</div>
 						<div class="aP_right">
 
 							<!--test no-->
 							<div class="accordionTextDiv">(Preceding) Test Number<span style="color: red">*</span>:</div>
-							<input type="text" value="" class="formInput" id="engineTestRecord_oilSampleTestNoInput@(i)" asp-for="oilMeas[i - 1].OilMeasTestNo" />
-							<span asp-validation-for="oilMeas[i - 1].OilMeasTestNo"></span>
+							<input type="text" value="" class="formInput" id="engineTestRecord_oilSampleTestNoInput@(i)" asp-for="oilSamples[i - 1].TestNo" />
+							<span asp-validation-for="oilSamples[i - 1].TestNo"></span>
 
 							<!--technician-->
 							<div class="accordionTextDiv">Technician<span style="color: red">*</span>:</div>
-							<select class="formInput" id="engineTestRecord_oilSampleTechnicianDropDown@(i)" asp-for="oilMeasTechnician">@Html.Raw(Model.DropDownHTML("engineTestRecord_technician"))</select>
-							<span asp-validation-for="oilMeasTechnician"></span>
+							<select class="formInput" id="engineTestRecord_oilSampleTechnicianDropDown@(i)" asp-for="oilSamples[i - 1].Technician">@Html.Raw(Model.DropDownHTML("engineTestRecord_technician"))</select>
+							<span asp-validation-for="oilSamples[i - 1].Technician"></span>
 
 						</div>
 					</div>
@@ -310,26 +310,26 @@
 
 					<!--oil quantity removed-->
 					<div class="accordionTextDiv">Quantity Removed (g / 2 d.p.)<span style="color: red">*</span>:</div>
-					<input class="formInput" id="engineTestRecord_oilServiceQuantityRemovedInput" asp-for="oilService.OilRemoved" />
-					<span asp-validation-for="oilService.OilRemoved"></span>
+					<input class="formInput" id="engineTestRecord_oilServiceQuantityRemovedInput" asp-for="oilService.Removed" />
+					<span asp-validation-for="oilService.Removed"></span>
 
 					<!--oil quantity added-->
 					<div class="accordionTextDiv">Quantity Added (g / 2 d.p.)<span style="color: red">*</span>:</div>
-					<input class="formInput" id="engineTestRecord_oilServiceQuantityAddedInput" asp-for="oilService.OilAdded" />
-					<span asp-validation-for="oilService.OilAdded"></span>
+					<input class="formInput" id="engineTestRecord_oilServiceQuantityAddedInput" asp-for="oilService.Added" />
+					<span asp-validation-for="oilService.Added"></span>
 
 				</div>
 				<div class="aP_right">
 
 					<!--test no-->
 					<div class="accordionTextDiv">(Preceding) Test Number<span style="color: red">*</span>:</div>
-					<input type="text" class="formInput" id="engineTestRecord_oilServiceTestNoInput" asp-for="oilService.OilTestNo" />
-					<span asp-validation-for="oilService.OilTestNo"></span>
+					<input type="text" class="formInput" id="engineTestRecord_oilServiceTestNoInput" asp-for="oilService.TestNo" />
+					<span asp-validation-for="oilService.TestNo"></span>
 
 					<!--technician-->
 					<div class="accordionTextDiv">Technician<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineTestRecord_oilServiceTechnicianDropDown" asp-for="oilServiceTechnician">@Html.Raw(Model.DropDownHTML("engineTestRecord_technician"))</select>
-					<span asp-validation-for="oilServiceTechnician"></span>
+					<select class="formInput" id="engineTestRecord_oilServiceTechnicianDropDown" asp-for="oilService.Technician">@Html.Raw(Model.DropDownHTML("engineTestRecord_technician"))</select>
+					<span asp-validation-for="oilService.Technician"></span>
 
 				</div>
 			</div>
