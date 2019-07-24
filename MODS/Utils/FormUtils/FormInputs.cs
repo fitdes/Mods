@@ -64,12 +64,6 @@ namespace MODS.Utils.FormUtils
                             .Include(x => x.TankType).SingleOrDefault();
                         value = engineTestRecord_tankQuery?.TankType.TankType1;
                         break;
-                    case "engineTestRecord_oilManufacturer":
-                        break;
-                    case "engineTestRecord_oilRange":
-                        break;
-                    case "engineTestRecord_oilGrade":
-                        break;
                     //head
                     case "engineConfig_head_description":
                     case "newHead_description": //double up cases on repeated dropdowns
@@ -82,17 +76,39 @@ namespace MODS.Utils.FormUtils
                         var engineConfig_camDescQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
                         value = engineConfig_camDescQuery?.CamTypeDesc;
                         break;
+					case "newCam_duration":
+						var newCam_camDurationQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
+						value = newCam_camDurationQuery?.CamDuration.ToString();
+						break;
+					case "newCam_maxLift":
+						var newCam_camMaxLiftQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
+						value = newCam_camMaxLiftQuery?.CamMaxLift.ToString();
+						break;
                     //piston
                     case "engineConfig_piston_description":
                     case "newPiston_description":
                         var engineConfig_pistonTypeQuery = context.PistonType.Where(x => x.PistonPartNo == condition1).SingleOrDefault();
                         value = engineConfig_pistonTypeQuery?.PistonTypeDesc;
                         break;
+					//boost
                     case "engineConfig_boost_manufacturerPartNo":
                     case "newBoost_manufacturerPn":
                         var engineConfig_boostManufacturerPnQuery = context.TurbType.Where(x => x.CustomerPn == condition1).FirstOrDefault();
                         value = engineConfig_boostManufacturerPnQuery?.ManufacturerPn;
                         break;
+					//inj
+					case "newInj_nozzleCount":
+						var newInj_nozzleCountQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
+						value = newInj_nozzleCountQuery?.NozzelCnt.ToString();
+						break;
+					case "newInj_qStatRefPress":
+						var newInj_qStatRefPressQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
+						value = newInj_qStatRefPressQuery?.QStatRefPress.ToString();
+						break;
+					case "newInj_maxPress":
+						var newInj_maxPressQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
+						value = newInj_maxPressQuery?.MaxPress.ToString();
+						break;
                     default:
                         break;
                 }

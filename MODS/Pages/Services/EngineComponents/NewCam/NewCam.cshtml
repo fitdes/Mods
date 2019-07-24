@@ -76,23 +76,16 @@
 			<hr style="width: 60%; margin-left: 20%" />
 			<iframe class="formPdfInput" src="~/pdf/@HttpContext.Session.GetString(EngineComponentsSessionNames.camProfileName)#toolbar=0"></iframe>
 			<hr style="width: 60%; margin-left: 20%" />
-			@if (formType == "edt")
-			{
-				<div class="formTextDiv">Overwrite Camshaft Profile (.pdf):</div>
-			}
 		}
-		else if (formType != "upd")
+		else if (formType == "new")
 		{
 			<div class="formTextDiv">Camshaft Profile (.pdf):</div>
+			<input class="formFileInput" id="newCam_profile_input" type="file" accept=".pdf" asp-for="cam.Profile" />
+			<span asp-validation-for="cam.Profile"></span>
+			<hr />
 		}
 		else
 		{
-			<hr />
-		}
-		@if (formType != "upd")
-		{
-			<input class="formFileInput" id="newCam_profile_input" type="file" accept=".pdf" asp-for="cam.Profile" />
-			<span asp-validation-for="cam.Profile"></span>
 			<hr />
 		}
 

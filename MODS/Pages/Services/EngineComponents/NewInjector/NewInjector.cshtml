@@ -67,15 +67,15 @@
 		@if (!((formType == "upd" && injMeasCheck == false) || (formType == "edt" && injMeasCheck == false)))
 		{
 			<div class="formTextDiv" id="newInj_nozcnttitle">Nozzle Count:</div>
-			<input class="formInput" id="newInj_nozcnt" asp-for="inj.NozzleCount" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injNozzelCnt)" type="number" />
+			<input class="formInput" id="newInj_nozzleCount_input" asp-for="inj.NozzleCount" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injNozzelCnt)" type="number" />
 			<span asp-validation-for="inj.NozzleCount"></span>
 
 			<div class="formTextDiv" id="newInj_qstattitle">qStatRef Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-			<input class="formInput" id="newInj_qstat" asp-for="inj.QStatRefPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injQStatRefPress)" type="text" />
+			<input class="formInput" id="newInj_qStatRefPress_input" asp-for="inj.QStatRefPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injQStatRefPress)" type="text" />
 			<span asp-validation-for="inj.QStatRefPress"></span>
 
 			<div class="formTextDiv" id="newInj_maxpresstitle">Maximum Pressure (kPa / 2 d.p.):</div>@*kpa or bar?*@
-			<input class="formInput" id="newInj_maxpress" asp-for="inj.MaxPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injMaxPress)" type="text" />
+			<input class="formInput" id="newInj_maxPress_input" asp-for="inj.MaxPress" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.injMaxPress)" type="text" />
 			<span asp-validation-for="inj.MaxPress"></span>
 		}
 
