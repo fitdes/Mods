@@ -92,6 +92,8 @@
 				if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
 					engineTestRecordCylNo();
 				}
+				//re-disable location input
+				$("#engineTestRecord_location_input").prop("disabled", true);
 			}, 500);
 			//test record history table --> unhide container and send ajax call
 			$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
@@ -125,5 +127,10 @@
 			testRecordTankCheck();
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
+	});
+
+	// ##### submit button #####
+	$("#engineTestRecord_submit").on("click", function () {
+		$("#engineTestRecord_location_input").prop("disabled", false);
 	});
 }

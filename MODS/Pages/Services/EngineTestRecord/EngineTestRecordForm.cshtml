@@ -109,7 +109,7 @@
 
 					<!--cell (readonly, bind data because it's needed for fuel tank)-->
 					<div class="accordionTextDiv">Test Cell/Location<span style="color: red">*</span>:</div>
-					<input class="formInput fI_readOnly" id="engineTestRecord_location_input" asp-for="fuelTank.LocationType" readonly="readonly" />
+					<input class="formInput fI_readOnly" id="engineTestRecord_location_input" asp-for="fuelTank.LocationType" disabled="disabled" />
 					<span asp-validation-for="fuelTank.LocationType"></span>
 
 					<!--cell clock-->
