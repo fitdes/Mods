@@ -30,6 +30,14 @@
 	<link rel="stylesheet" href="~/css/accordion.min.css" />
 	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
 
+	<!--date picker-->
+	<script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
+
+	<!--time picker-->
+	<script src="~/lib/jquery/dist/jquery.timepicker.min.js" type="text/javascript"></script>
+	<link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery.timepicker.min.css" />
+
 </head>
 
 <body>
@@ -80,8 +88,8 @@
 		</div>
 
 		<div class="accordionDiv" id="testRecordDiv">
-			<button class="accordionButton" type="button">Test Record</button>
-			<div class="accordionPanelDiv">
+			<button class="accordionButton" id="engineTestRecord_testRecordAccordionButton" type="button">Test Record</button>
+			<div class="accordionPanelDiv" id="engineTestRecord_testRecordAccordionPanel">
 				<div class="aP_left">
 
 					<!--test title-->
@@ -99,9 +107,10 @@
 					<input class="formInput" asp-for="testRecord.WISNo" />
 					<span asp-validation-for="testRecord.WISNo"></span>
 
-					<!--cell-->
+					<!--cell (readonly, bind data because it's needed for fuel tank)-->
 					<div class="accordionTextDiv">Test Cell/Location<span style="color: red">*</span>:</div>
-					<input class="formInput fI_readOnly" id="engineTestRecord_location_input" readonly="readonly" />
+					<input class="formInput fI_readOnly" id="engineTestRecord_location_input" asp-for="fuelTank.LocationType" readonly="readonly" />
+					<span asp-validation-for="fuelTank.LocationType"></span>
 
 					<!--cell clock-->
 					<div class="accordionTextDiv">Cell Hours (Hours / 2 d.p.)<span style="color: red">*</span>:</div>
@@ -117,11 +126,32 @@
 				<div class="aP_right">
 
 					<!--fuel tank-->
-					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div> @*select tank and write to tank table, also select date for fuelUpdated using date picker*@
-					<select class="formInput" asp-for="testRecord.TankType">@Html.Raw(Model.DropDownHTML("engineTestRecord_tank"))</select>
-					<span asp-validation-for="testRecord.TankType"></span>
+					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div>
+					<select class="formInput" id="engineTestRecord_tank_dropDown" asp-for="fuelTank.TankType">@Html.Raw(Model.DropDownHTML("engineTestRecord_tank"))</select>
+					<span asp-validation-for="fuelTank.TankType"></span>
 
-					<!--fuel tank date changed (datepicker)-->
+					<div id="fuelTank_dateTimeDiv" hidden="hidden">
+
+						<hr />
+
+						<div style="float: left; width: 50%;">
+							<!--fuel tank date changed-->
+							<div class="accordionTextDiv" style="color: red">Fuel Tank Change Date*:</div>
+							<input class="formInput" id="fuelTank_datePicker" asp-for="fuelTank.Date" style="width: 90%" disabled="disabled" />
+							<span asp-validation-for="fuelTank.Date"></span>
+						</div>
+
+						<div style="margin-left: 50%; width: 50%">
+							<!--fuel tank time changed-->
+							<div class="accordionTextDiv" style="color: red">Time*:</div>
+							<input class="formInput" id="fuelTank_timePicker" asp-for="fuelTank.Time" style="width: 90%" disabled="disabled" />
+							<span asp-validation-for="fuelTank.Time"></span>
+						</div>
+
+					</div>
+
+					<hr />
+
 					<!--ems calibration-->
 					<div class="accordionTextDiv">EMS Calibration: (Previous Value Loaded - Change as Required)</div>
 					<input class="formInput" id="engineTestRecord_emsCal_input" style="width: 90%" asp-for="testRecord.EMSCalibration" />
@@ -131,8 +161,7 @@
 
 					<!--hardware changed (opens engine config form)-->
 					<div class="accordionTextDiv">Hardware Changed? (Start of Test)<span style="color: red">*</span>: <span style="color: red">(Select Engine Number First)</span></div>
-					<div class="accordionTextDiv">(Clicking "Yes" Opens Engine Configuration Update Form)</div>
-					<label><input class="filterSortRadio" name="hardwareChangeCheck" type="radio" value="yes">Yes</label><br />
+					<label><input class="filterSortRadio" name="hardwareChangeCheck" type="radio" value="yes">Yes (Opens Engine Config. Update Form)</label><br />
 					<label><input class="filterSortRadio" name="hardwareChangeCheck" type="radio" value="no" checked="checked">No</label>
 
 				</div>

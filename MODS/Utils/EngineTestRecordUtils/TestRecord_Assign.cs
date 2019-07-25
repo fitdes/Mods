@@ -65,7 +65,7 @@ namespace MODS.Utils.EngineTestRecordUtils
 		//
 		public static Oil OilService(TestRecord_OilService oilService, int oilId, TestEngContext context)
 		{
-			//get exisiting oil from db
+			//get existing oil from db
 			var oilEntity = context.Oil
 				.Where(x => x.OilId == oilId)
 				.SingleOrDefault();

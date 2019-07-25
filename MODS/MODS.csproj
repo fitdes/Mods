@@ -59,7 +59,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\css\objects\datePicker\images\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

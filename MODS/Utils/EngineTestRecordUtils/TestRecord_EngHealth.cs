@@ -7,6 +7,6 @@ namespace MODS.Utils.EngineTestRecordUtils
 		[Required(ErrorMessage = "Test Number Required!")]
 		public int TestNo { get; set; }
 		[Required(ErrorMessage = "Description Required!")]
-		public string Description { get; set; }
+		public string Description { get; set; } = "default";
 	}
 }

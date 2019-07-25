@@ -1,4 +1,27 @@
 ﻿function engineTestRecordListeners() {
+	//##### date picker #####
+	$(function () {
+		$("#fuelTank_datePicker").datepicker({
+			dateFormat: "dd-mm-yy",
+			maxDate: "+0Y +0M + 0D"	//set max date as today
+		});
+	});
+
+	//##### time picker #####
+	$(function () {
+		$("#fuelTank_timePicker").timepicker({
+			timeFormat: 'HH:mm:ss',
+			interval: 30,
+			minTime: '0',
+			maxTime: '23:59',
+			defaultTime: '0',
+			startTime: '0',
+			dynamic: false,
+			dropdown: true,
+			scrollbar: true
+		});
+	});
+
 	//##### accordion menus #####
 	for (var i = 0; i <= 6; i++) {
 		var accordion = $(".accordionButton").eq(i);
@@ -24,7 +47,7 @@
 			oilServiceInputs(true);
 		}
 	});
-	$("input[name='healthChecksCheck']:checkbox").on("click", function () {
+	/*$("input[name='healthChecksCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
 			//set cylinder number as value for cylinders
 			engineTestRecordCylNo();
@@ -34,7 +57,7 @@
 			engineTestRecordCylNo(true);
 			healthChecksInputs(true);
 		}
-	});
+	});*/
 	// ##### engine config form #####
 	$("input[name='hardwareChangeCheck']:radio").on("click", function () {
 		if ($(this).val() == "yes") {
@@ -85,5 +108,14 @@
 	// ##### number of oil samples #####
 	$("input[name='noOilSamples']:radio").on("change", function () {
 		noOilSamples($(this).val());
+	});
+
+	// ##### fuel tank #####
+	$("#engineTestRecord_tank_dropDown").on("click", function () {
+		var dropDownClicks = $(this).data("dropDownClicks");
+		if (dropDownClicks) {
+			testRecordTankCheck();
+		}
+		$(this).data("dropDownClicks", !dropDownClicks);
 	});
 }

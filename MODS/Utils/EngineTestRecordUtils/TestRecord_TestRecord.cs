@@ -15,8 +15,6 @@ namespace MODS.Utils.EngineTestRecordUtils
 		public decimal CellHours { get; set; }
 		[Required(ErrorMessage = "Engineer Required!")]
 		public string Engineer { get; set; }
-		[Required(ErrorMessage = "Tank Type Required!")]
-		public string TankType { get; set; }
 		public string EMSCalibration { get; set; }
 		[Required(ErrorMessage = "Test Description Required!")]
 		public string Description { get; set; }
