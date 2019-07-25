@@ -81,6 +81,13 @@
 			//test record autofill
 			conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
 			conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
+			//form submit button and associated text etc.
+			$("#engineTestRecord_submit_div").prop("hidden", false);
+			$("#submit_hr").prop("hidden", false);
+			$("#required_div").prop("hidden", false);
+			//show test record div and open it
+			$("#testRecordDiv").prop("hidden", false);
+			accordionMenu(1);
 			setTimeout(function () {
 				if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
 					engineTestRecordCylNo();

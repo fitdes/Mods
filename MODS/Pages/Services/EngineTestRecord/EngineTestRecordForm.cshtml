@@ -87,7 +87,7 @@
 			</div>
 		</div>
 
-		<div class="accordionDiv" id="testRecordDiv">
+		<div class="accordionDiv" id="testRecordDiv" hidden="hidden">
 			<button class="accordionButton" id="engineTestRecord_testRecordAccordionButton" type="button">Test Record</button>
 			<div class="accordionPanelDiv" id="engineTestRecord_testRecordAccordionPanel">
 				<div class="aP_left">
@@ -383,10 +383,10 @@
 			</div>
 		</div>
 
-		<div class="accordionTextDiv"><span style="color: red">*</span> Denotes Required Field</div>
-		<hr />
-		<div class="formSubmitButtonDiv">
-			<button class="formSubmitButton fB1" id="engineConfig_submit" type="submit" asp-page-handler="Submit">Submit</button>
+		<div class="accordionTextDiv" id="required_div" hidden="hidden"><span style="color: red">*</span> Denotes Required Field</div>
+		<hr id="submit_hr" hidden="hidden" />
+		<div class="formSubmitButtonDiv" id="engineTestRecord_submit_div" hidden="hidden">
+			<button class="formSubmitButton fB1" id="engineTestRecord_submit" type="submit" asp-page-handler="Submit">Submit</button>
 		</div>
 
 	</form>
