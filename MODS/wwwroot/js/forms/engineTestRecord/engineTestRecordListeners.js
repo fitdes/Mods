@@ -47,7 +47,7 @@
 			oilServiceInputs(true);
 		}
 	});
-	/*$("input[name='healthChecksCheck']:checkbox").on("click", function () {
+	$("input[name='healthChecksCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
 			//set cylinder number as value for cylinders
 			engineTestRecordCylNo();
@@ -57,7 +57,7 @@
 			engineTestRecordCylNo(true);
 			healthChecksInputs(true);
 		}
-	});*/
+	});
 	// ##### engine config form #####
 	$("input[name='hardwareChangeCheck']:radio").on("click", function () {
 		if ($(this).val() == "yes") {
@@ -88,6 +88,7 @@
 			}, 500);
 			//test record history table --> unhide container and send ajax call
 			$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
+			$("#oilSamplesWarning").prop("hidden", true);
 			tableTestRecord($(this).val());
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
