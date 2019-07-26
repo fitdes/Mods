@@ -81,6 +81,70 @@ namespace MODS.Utils.TableUtils
 						tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
 					}
 					break;
+				case "Turbo":
+					if (editUpdate == "edit")
+					{
+						tableColumns = TableColumnLists.turboEditTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newBoost_enterMenu", editUpdate, sortFilter,
+							column, value, "turbAdded", "DESC");
+						tableData = TableSqlQuery.Query<Turbo>(select, sort, filter);
+					}
+					else if (editUpdate == "update")
+					{
+						tableColumns = TableColumnLists.turboUpdateTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newBoost_enterMenu", editUpdate, sortFilter,
+							column, value, "turbTypeId", "DESC");
+						tableData = TableSqlQuery.Query<TurbType>(select, sort, filter);
+					}
+					break;
+				case "Cam":
+					if (editUpdate == "edit")
+					{
+						tableColumns = TableColumnLists.camEditTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newCam_enterMenu", editUpdate, sortFilter,
+							column, value, "camAdded", "DESC");
+						tableData = TableSqlQuery.Query<Cam>(select, sort, filter);
+					}
+					else if (editUpdate == "update")
+					{
+						tableColumns = TableColumnLists.camUpdateTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newCam_enterMenu", editUpdate, sortFilter,
+							column, value, "camTypeId", "DESC");
+						tableData = TableSqlQuery.Query<CamType>(select, sort, filter);
+					}
+					break;
+				case "Head":
+					if (editUpdate == "edit")
+					{
+						tableColumns = TableColumnLists.headEditTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newHead_enterMenu", editUpdate, sortFilter,
+							column, value, "headAdded", "DESC");
+						tableData = TableSqlQuery.Query<Head>(select, sort, filter);
+					}
+					else if (editUpdate == "update")
+					{
+						tableColumns = TableColumnLists.headUpdateTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newHead_enterMenu", editUpdate, sortFilter,
+							column, value, "headTypeId", "DESC");
+						tableData = TableSqlQuery.Query<HeadType>(select, sort, filter);
+					}
+					break;
+				case "Piston":
+					if (editUpdate == "edit")
+					{
+						tableColumns = TableColumnLists.pistonEditTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newPiston_enterMenu", editUpdate, sortFilter,
+							column, value, "pistonAdded", "DESC");
+						tableData = TableSqlQuery.Query<Piston>(select, sort, filter);
+					}
+					else if (editUpdate == "update")
+					{
+						tableColumns = TableColumnLists.pistonUpdateTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newPiston_enterMenu", editUpdate, sortFilter,
+							column, value, "pistonTypeId", "DESC");
+						tableData = TableSqlQuery.Query<PistonType>(select, sort, filter);
+					}
+					break;
 				default:
 					break;
 			}

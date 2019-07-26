@@ -23,7 +23,7 @@ namespace MODS.Pages.Services.EngineConfiguration
 		}
 		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
 		{
-			var (html, display) = BuildTable.Build("Eng", editUpdate, sortFilter, ConvertColumnNames.Convert(column), value);
+			var (html, display) = BuildTable.Build("Eng", editUpdate, sortFilter, ConvertColumnNames.Convert(column, "Eng"), value);
 			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
 		}
 	}
