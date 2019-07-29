@@ -54,14 +54,16 @@
             <div id="left">
                 <table>@tableHtml</table>
             </div><div id="right">
-                <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=160,130,80"></iframe>
+                <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0"></iframe>
             </div>
         </div>
         <hr />
         <div class="tankType">
-            <select class="formInput" id="tankDropDown" asp-for="newFuelTankLocation.TankType1">
+			<div class="formTextDiv">Fuel Tank<span style="color: red">*</span>:</div>
+            <select class="formInput" id="tankDropDown" asp-for="fuelTankLocation">
                 @Html.Raw(Model.DropDownHTML("fuelData_tank"))
             </select>
+			<span asp-validation-for="fuelTankLocation"></span>
         </div>
         <hr />
         <div class="formSubmitButtonDiv">

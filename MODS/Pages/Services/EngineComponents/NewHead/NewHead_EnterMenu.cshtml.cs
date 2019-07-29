@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Utils.DataViewerUtils;
 using MODS.Utils.TableUtils;
 using Newtonsoft.Json;
 

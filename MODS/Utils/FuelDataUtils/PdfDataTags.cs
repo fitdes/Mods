@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using MODS.FormsTablesLib;
 
 namespace MODS.Utils.FuelDataUtils
 {
@@ -51,10 +50,10 @@ namespace MODS.Utils.FuelDataUtils
             public DateTime DateAuth { get; set; }
         }
 
-        public class TableData
-        {
-            public List<List<string>> TableRows;
-        }
+		public class TableData
+		{
+			public List<List<string>> TableRows;
+		}
 
         public class MetaData
         {
