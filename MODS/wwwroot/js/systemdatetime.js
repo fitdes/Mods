@@ -2,7 +2,8 @@
 
 function systemDateTime() {
     var d = new Date();
-    var n = d.toLocaleString('en-GB', { timeZone: 'UTC' });
+	var n = d.toLocaleString('en-GB');
     $("#systemDateSpan").text(n);
 }
+systemDateTime();
 setInterval(systemDateTime, 1000);

@@ -32,11 +32,15 @@
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+	<!-- favicon.ico -->
+	<link href="~/mfavicon.ico" rel="shortcut icon" type="image/x-icon" />
+
 	<!-- page title (set in html head on each page)-->
 	<title>MODS: @ViewData["Title"]</title>
 
 	<!--js-->
 	<script src="~/lib/jquery/dist/jquery.min.js" type="text/javascript"></script>
+	<script src="~/js/systemdatetime.js" type="text/javascript"></script>
 
 	<!--css-->
 	<link rel="stylesheet" href="~/css/site.min.css" type="text/css" />
@@ -118,6 +122,10 @@
 		<!-- include ValidationScriptsPartial for client-side validation -->
 		@await Html.PartialAsync("_ValidationScriptsPartial")
 	}
+
+	<script>
+		systemDateTime();
+	</script>
 
 </body>
 
