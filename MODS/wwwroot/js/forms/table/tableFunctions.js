@@ -47,6 +47,31 @@ function tableListeners(editUpdate) {
 	});
 }
 
+function tableListenersOilCoolant() {
+	$("#editButton").on("click", function () {
+		showEditOnly();
+	});
+
+	for (var i = 0; i <= 1; i++) {
+		var accordion = $(".accordionButton").eq(i);
+		let j = i;
+		$(accordion).on("click", function () { accordionMenu(j) });
+	}
+
+	$("#fS_editFilterSubmit").on("click", function () {
+		tableFilterSort('filter', "edit");
+		accordionMenu(0);
+	});
+	$("#fS_editFilterReset").on("click", function () {
+		tableFilterSort('resetFilter', "edit");
+		accordionMenu(0);
+	});
+
+	$("#editFilter").on("click", "#editDefault", function () {
+		filterDropDownHide("edit");
+	});
+};
+
 //function to generate sort/filter options
 function generateSortFilter(editUpdate, sort) {
 	if (sort === undefined) {

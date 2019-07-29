@@ -251,5 +251,47 @@ namespace MODS.Utils.TableUtils
 			new TableColumn { SqlColumnName = "PistonPartNo", HeaderName = "Part_No" }
 		};
 		#endregion
+
+		#region Injector
+		public static List<TableColumn> injectorEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewInjector/edt/\" + InjId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "InjType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "InjType.InjType1", HeaderName = "Injector_Type" },
+			new TableColumn { SqlColumnName = "InjType.InjPartNo", HeaderName = "Part_No" },
+			new TableColumn { SqlColumnName = "InjSn", HeaderName = "Serial_No" },
+			new TableColumn { SqlColumnName = "InjAdded", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> injectorUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewInjector/upd/\" + InjTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "InjType1", HeaderName = "Injector_Type" },
+			new TableColumn { SqlColumnName = "InjPartNo", HeaderName = "Part_No" }
+		};
+		#endregion
+
+		#region Oil
+		public static List<TableColumn> oilTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewOil/edt/\" + OilTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "OilManufacturer", HeaderName = "Oil_Manufacturer" },
+			new TableColumn { SqlColumnName = "OilRange", HeaderName = "Oil_Range" },
+			new TableColumn { SqlColumnName = "OilGrade", HeaderName = "Oil_Grade" }
+		};
+		#endregion
+
+		#region Coolant
+		public static List<TableColumn> coolantTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCoolant/edt/\" + CoolantTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "CoolantType1", HeaderName = "Coolant_Type" },
+			new TableColumn { SqlColumnName = "ProductCode", HeaderName = "Product_Code" }
+		};
+		#endregion
 	}
 }

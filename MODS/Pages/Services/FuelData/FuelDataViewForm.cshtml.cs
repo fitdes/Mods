@@ -11,23 +11,14 @@ using MODS.Utils.PDFUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
 using UtilitiesExtensionsLib.Extensions;
-using MODS.Tools;
-using System;
 using System.Linq;
-using System.Threading.Tasks;
-using System.Reflection;
-using System.Linq.Expressions;
-using Microsoft.AspNetCore.Rewrite.Internal.UrlMatches;
-using Newtonsoft.Json;
-using UtilitiesExtensionsLib.Utilities;
-using System.Data;
 
 using MODS.Utils.FormUtils;
 
 namespace MODS.Pages.Services.FuelData
 {
 
-    public class FuelDataViewFormModel : PageModel
+	public class FuelDataViewFormModel : PageModel
     {
         [BindProperty]
         public List<decimal> pdfData { get; set; } = new List<decimal>();

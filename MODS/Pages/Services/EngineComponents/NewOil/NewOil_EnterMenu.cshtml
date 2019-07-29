@@ -1,6 +1,7 @@
 ﻿@page
 @model MODS.Pages.Services.EngineComponents.NewOil.NewOil_EnterMenuModel
 @using MODS.Utils.SessionUtils;
+@using MODS.Utils.TableUtils;
 @{
 	ViewData["Title"] = "New Oil Type (Data Entry Menu)";
 
@@ -11,8 +12,7 @@
 	int[] accessLevels = { 1, 2, 3, 4, 5 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
-	string htmlEdit = null;
-	(htmlEdit, _) = Model.BuildTableWrapper(null, null, null);
+	var (editHtml, _) = BuildTable.Build("Oil", "edit");
 
 	ClearSession.Form("newOil");
 }
@@ -23,8 +23,7 @@
 
 	<!-- js scripts to make hiding/showing update/edit containers work properly + for table filtering -->
 	<script src="~/js/forms/enterMenus/enterMenu.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/enterMenuTables.js" type="text/javascript"></script>
-	<script src="~/js/forms/enterMenus/newOilEnterMenuListeners.js" type="text/javascript"></script>
+	<script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
 	<script src="~/js/forms/AJAX.js"></script>
 
 	<!-- stylesheets for accordion menus -->
@@ -53,36 +52,35 @@
 				<div class="accordionDiv">
 					<button class="accordionButton" type="button">Filter Data</button>
 					<div class="accordionPanelDiv">
-						<div class="filterSortDiv">
+						<div class="filterSortDiv" id="editFilter">
 							<div class="filterSortTextDiv">Filter By:</div>
-							<label><input class="filterSortRadio" id="fS_editReset" name="Edit_Filter.Type" type="radio" value="default" checked="checked" />No Filtering</label><br />
-							<label><input class="filterSortRadio" id="fS_editManufacturer" name="Edit_Filter.Type" type="radio" value="OilManufacturer" />Manufacturer</label><br />
-							<label><input class="filterSortRadio" id="fS_editRange" name="Edit_Filter.Type" type="radio" value="OilRange" />Range</label><br />
-							<label><input class="filterSortRadio" id="fS_editGrade" name="Edit_Filter.Type" type="radio" value="OilGrade" />Grade</label><br />
+							<label><input class="filterSortRadio" id="editDefault" name="editFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
 						</div>
 						<div class="filterSortDiv fS_filterValues" id="fS_edit" style="display: none">
 							<div class="filterSortTextDiv">Value:</div>
-							<select class="filterSortSelect" id="fS_editSelect" style="display: none" name="Edit_Filter.Value"></select>
+							<select class="filterSortSelect" id="fS_editSelect" style="display: none"></select>
 						</div>
 						<div class="filterSortDiv">
 							<div class="filterSortTextDiv">Current Filters:</div>
-							<div id="fS_editCurrentDiv">Default</div>
+							<div id="fS_editFilterCurrentDiv">Default</div>
 						</div>
 						<div class="filterSortDiv fS_buttons">
-							<button class="filterSortButton" id="fS_editSubmit" type="button">Filter</button>
-							<button class="filterSortButton" id="fS_editResetButton" type="button">Reset</button>
+							<button class="filterSortButton" id="fS_editFilterSubmit" type="button">Filter</button>
+							<button class="filterSortButton" id="fS_editFilterReset" type="button">Reset</button>
 						</div>
 					</div>
 				</div>
 			</form>
-			<div class="enterMenuTableDiv">
-				<table id="enterMenuEditTable">@Html.Raw(htmlEdit)</table>
+			<div class="tableDiv">
+				<table id="editTable">@Html.Raw(editHtml)</table>
 			</div>
+			<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>
 	</div>
 
 	<script>
-		newOilEnterMenuListeners();
+		tableListenersOilCoolant();
+		generateSortFilter("edit", false);
 	</script>
 
 	@section scripts {

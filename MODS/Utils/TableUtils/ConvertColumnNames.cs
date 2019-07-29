@@ -67,11 +67,30 @@
 					else
 						column = "CamType1";
 					break;
-				//head
-				//piston
 				//inj
+				case "Injector Type":
+					if (editUpdate == "edit")
+						column = "InjType.InjType1";
+					else
+						column = "InjType1";
+					break;
 				//coolant
+				case "Coolant Type":
+					column = "CoolantType1";
+					break;
+				case "Product Code":
+					column = "ProductCode";
+					break;
 				//oil
+				case "Oil Manufacturer":
+					column = "OilManufacturer";
+					break;
+				case "Oil Range":
+					column = "OilRange";
+					break;
+				case "Oil Grade":
+					column = "OilRange";
+					break;
 				//columns which appear in multiple tables --> use tableType input
 				case "Manufacturer":
 					switch (tableType)
@@ -91,6 +110,12 @@
 						case "Piston":
 							if (editUpdate == "edit")
 								column = "PistonType.Manufacturer.Manufacturer1";
+							else
+								column = "Manufacturer.Manufacturer1";
+							break;
+						case "Injector":
+							if (editUpdate == "edit")
+								column = "InjType.Manufacturer.Manufacturer1";
 							else
 								column = "Manufacturer.Manufacturer1";
 							break;
@@ -119,6 +144,12 @@
 							else
 								column = "PistonPartNo";
 							break;
+						case "Injector":
+							if (editUpdate == "edit")
+								column = "InjType.InjPartNo";
+							else
+								column = "InjPartNo";
+							break;
 						default:
 							break;
 					}
@@ -137,6 +168,9 @@
 							break;
 						case "Piston":
 							column = "PistonSn";
+							break;
+						case "Injector":
+							column = "InjSn";
 							break;
 						default:
 							break;
@@ -159,6 +193,9 @@
 							break;
 						case "Piston":
 							column = "PistonAdded";
+							break;
+						case "Injector":
+							column = "InjAdded";
 							break;
 						default:
 							break;

@@ -145,6 +145,35 @@ namespace MODS.Utils.TableUtils
 						tableData = TableSqlQuery.Query<PistonType>(select, sort, filter);
 					}
 					break;
+				case "Injector":
+					if (editUpdate == "edit")
+					{
+						tableColumns = TableColumnLists.injectorEditTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newInjector_enterMenu", editUpdate, sortFilter,
+							column, value, "injAdded", "DESC");
+						tableData = TableSqlQuery.Query<Inj>(select, sort, filter);
+					}
+					else if (editUpdate == "update")
+					{
+						tableColumns = TableColumnLists.injectorUpdateTableColumns;
+						(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newInjector_enterMenu", editUpdate, sortFilter,
+							column, value, "injTypeId", "DESC");
+						tableData = TableSqlQuery.Query<InjType>(select, sort, filter);
+					}
+					break;
+				case "Oil":
+					tableColumns = TableColumnLists.oilTableColumns;
+					(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newOil_enterMenu", editUpdate, sortFilter,
+						column, value, "oilTypeId", "DESC");
+					tableData = TableSqlQuery.Query<OilType>(select, sort, filter);
+					break;
+				case "Coolant":
+					tableColumns = TableColumnLists.coolantTableColumns;
+					(select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newCoolant_enterMenu", editUpdate, sortFilter,
+						column, value, "coolantTypeId", "DESC");
+					filter += " AND CoolantRatio = \"50:50\"";
+					tableData = TableSqlQuery.Query<CoolantType>(select, sort, filter);
+					break;
 				default:
 					break;
 			}
