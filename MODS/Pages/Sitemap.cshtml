@@ -3,8 +3,6 @@
 @{
 	ViewData["Title"] = "Sitemap";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Sitemap");
 	ViewData["Page"] = "/Sitemap";
 }
@@ -23,7 +21,7 @@
 				<a href="/Index">Login</a><br />
 				<ul class="siteMapLevel2Div">
 					<li>
-						<a href="@ViewData["HomePage"]">Home Page</a><br />
+						<a href="/Home">Home Page</a><br />
 						<ul class="siteMapLevel3Div">
 							<li>
 								Services<br />

@@ -5,8 +5,6 @@
 
     ViewData["Title"] = "Engine Configuration (Data Entry Form)";
 
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
     //redirect to previous menu on login --> form page id messes up redirects
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
 

@@ -4,8 +4,6 @@
 	Layout = "_LayoutLoginlogout";
 	ViewData["Title"] = "Submission Successful";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
 	(string formType, string heading1, string heading2, string value1, string value2) = Model.SubmitData();
 
 	//no redirect on this page --> to avoid having someone start a form, leave to go and get some info to fill it in...

@@ -7,7 +7,6 @@
 
     //menu for entering and viewing fuel data
     ViewData["Title"] = "Fuel Data Upload Form";
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_MainMenu");
 

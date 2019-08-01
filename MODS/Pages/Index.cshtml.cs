@@ -71,7 +71,7 @@ namespace MODS.Pages
 			return hash;
 		}
 		//function to get and store user data in server-side session storage
-		public string StoreLoginData(Employees user)
+		public void StoreLoginData(Employees user)
 		{
 			HttpContext.Session.SetString(LoginSessionNames.userName, user.UserName);
 			HttpContext.Session.SetString(LoginSessionNames.name, user.FirstName + " " + user.LastName);
@@ -82,7 +82,6 @@ namespace MODS.Pages
 				var access = context.EmployeeAccessLevel.Where(x => x.AccessLevelId == user.AccessLevelId).SingleOrDefault();
 				HttpContext.Session.SetInt32(LoginSessionNames.accessLevelInt, access.AccessLevelId);
 				HttpContext.Session.SetString(LoginSessionNames.accessLevelString, access.AccessLevel);
-				return access.AccessLevel;
 			}
 		}
 		//handles login button press
@@ -108,8 +107,8 @@ namespace MODS.Pages
 						else
 						{
 							//store user data and redirect to main menu
-							string accessLevel = StoreLoginData(user);
-							return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+							StoreLoginData(user);
+							return new RedirectToPageResult("/Home");
 						}
 					}
 					else

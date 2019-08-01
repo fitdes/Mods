@@ -19,7 +19,7 @@ namespace MODS.Pages
 		}
 		public IActionResult OnPostHomePage()
 		{
-			return new RedirectToPageResult("/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu");
+			return new RedirectToPageResult("/Home");
 		}
 		public IActionResult OnPostPreviousPage()
 		{

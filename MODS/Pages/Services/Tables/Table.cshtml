@@ -6,8 +6,6 @@
 
 	ViewData["Title"] = "Data Viewer";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
 	string tableType = RouteData.Values["text"].ToString();
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableType);
 

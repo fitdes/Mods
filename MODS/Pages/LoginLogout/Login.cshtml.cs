@@ -70,7 +70,7 @@ namespace MODS.Pages.LoginLogout
 			return hash;
 		}
 		//get and store user data
-		public string StoreLoginData(Employees user)
+		public void StoreLoginData(Employees user)
 		{
 			HttpContext.Session.SetString(LoginSessionNames.userName, user.UserName);
 			HttpContext.Session.SetString(LoginSessionNames.name, user.FirstName + " " + user.LastName);
@@ -81,7 +81,6 @@ namespace MODS.Pages.LoginLogout
 				var access = context.EmployeeAccessLevel.Where(x => x.AccessLevelId == user.AccessLevelId).SingleOrDefault();
 				HttpContext.Session.SetInt32(LoginSessionNames.accessLevelInt, access.AccessLevelId);
 				HttpContext.Session.SetString(LoginSessionNames.accessLevelString, access.AccessLevel);
-				return access.AccessLevel;
 			}
 		}
 		public IActionResult OnPostSubmit()
@@ -105,7 +104,7 @@ namespace MODS.Pages.LoginLogout
 						else
 						{
 							//store user data and redirect
-							string accessLevel = StoreLoginData(user);
+							StoreLoginData(user);
 							if (Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken)))
 							{
 								//if user has been redirected to login page --> redirect them back where they came from
@@ -116,7 +115,7 @@ namespace MODS.Pages.LoginLogout
 							else
 							{
 								//else redirect them to main menu (normal login behaviour)
-								return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+								return new RedirectToPageResult("/Home");
 							}
 						}
 					}

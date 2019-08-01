@@ -9,7 +9,7 @@ namespace MODS.Pages.LoginLogout
     {
 		public IActionResult OnPost()
 		{
-			return new RedirectToPageResult("/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu");
+			return new RedirectToPageResult("/Home");
 		}
     }
 }

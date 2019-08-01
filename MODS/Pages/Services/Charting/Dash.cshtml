@@ -6,7 +6,6 @@
 @using Microsoft.AspNetCore.Http;
 @{
     ViewData["Title"] = "Chart Demo";
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString("loginData_accessLevelString") + "_MainMenu";
 
     HttpContext.Session.SetString("page", "/Services/Charting/Dash");
 

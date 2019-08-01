@@ -5,8 +5,6 @@
 
 	ViewData["Title"] = "New Camshaft Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/NewCam/NewCam_EnterMenu");
 
 	int[] accessLevels = { 1, 2, 3, 4, 5 };

@@ -113,7 +113,7 @@ namespace MODS.Pages.LoginLogout.Password
 					//save user data
 					string accessLevel = StoreLoginData(user);
 					//redirect to main menu --> normal login behaviour
-					return new RedirectToPageResult("/Menus/" + accessLevel + "_MainMenu");
+					return new RedirectToPageResult("/Home");
 				}
 				else
 				{

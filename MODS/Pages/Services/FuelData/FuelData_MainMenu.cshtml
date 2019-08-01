@@ -5,8 +5,6 @@
 
     ViewData["Title"] = "Fuel Data (Main Menu)";
 
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_MainMenu");
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };

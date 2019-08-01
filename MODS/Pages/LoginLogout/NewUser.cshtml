@@ -5,8 +5,6 @@
 
 	ViewData["Title"] = "New User Form";
 
-	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
-
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
 
 	int[] accessLevels = { 5 };

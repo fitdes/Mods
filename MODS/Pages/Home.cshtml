@@ -1,0 +1,55 @@
+﻿@page
+@model MODS.Pages.HomeModel
+@{
+	//page title
+	ViewData["Title"] = "HomePage";
+	//page address (for redirects)
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Home");
+	//access levels --> redirect view component included as part of layout
+	int[] accessLevels = { 1, 2, 3, 4, 5 };
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+
+	//get user access level
+	string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/threeTileMenu.min.css" />
+</head>
+
+<body>
+	@* show different links based on user access level *@
+	@switch (accessLevel)
+	{
+		case "Admin":
+			<div class="threeTileMenuDiv TM3_twoRow">
+				<div class="threeTileMenuLinks">
+					<a class="threeTileMenuLink TM3_left TM3_row01 TM3_topLeft" style="padding-top: 75px" href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine<br>Configuration</a>
+					<a class="threeTileMenuLink TM3_centre TM3_row01" style="padding-top: 75px" href="/Services/EngineComponents/EngineComponents_MainMenu">Engine<br>Components</a>
+					<a class="threeTileMenuLink TM3_right TM3_row01 TM3_topRight" href="/Services/FuelData/FuelData_MainMenu">Fuel Reports</a>
+					<a class="threeTileMenuLink TM3_left TM3_row02 TM3_bottomLeft" href="/Services/Charting/Dash">Data Charts</a>
+					<a class="threeTileMenuLink TM3_centre TM3_row02" style="padding-top: 75px" href="/Services/EngineTestRecord/EngineTestRecordForm">Engine<br />Test Record</a>
+					<a class="threeTileMenuLink TM3_right TM3_row02 TM3_bottomRight" href="/LoginLogout/NewUser">Add Users</a>
+				</div>
+				<div class="threeTileMenuImages">
+					<div class="threeTileMenuImageDiv TM3_left TM3_row01 TM3_topLeft" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/enginecover_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+					<div class="threeTileMenuImageDiv TM3_centre TM3_row01" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/pistonrod_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+					<div class="threeTileMenuImageDiv TM3_right TM3_row01 TM3_topRight" id="admin"><img src="~/images/web_sources/fuel_cropped_640x360.jpg" /></div>
+					<div class="threeTileMenuImageDiv TM3_left TM3_row02 TM3_bottomLeft" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/blur-chart-check-up-640x.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+					<div class="threeTileMenuImageDiv TM3_centre TM3_row02" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/engine2_cropped_640x360.jpg" /></div>
+					<div class="threeTileMenuImageDiv TM3_right TM3_row02 TM3_bottomRight" id="admin"><img src="~/images/mahle_mediabase/cropped_640x360/rdec_cropped_640x360_2.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
+				</div>
+			</div>
+			break;
+		case "Calib":
+			break;
+		case "Cell":
+			break;
+		case "Eng":
+			break;
+		case "Tech":
+			break;
+		default:
+			break;
+	}
+</body>
