@@ -27,7 +27,7 @@ namespace MODS.Utils.TableUtils
 		public static List<TableColumn> engEditTableColumns = new List<TableColumn>
 		{
 			//concatenate strings together to incorporate values into html --> make sure to convert int values to string when concatenating
-			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='EngineConfigurationForm/edt/\" + EngId.ToString() + \"'>Create<a />\")",
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='EngineConfigurationForm/edt/\" + EngId.ToString() + \"'>Edit<a />\")",
 				HeaderName = "Link" },
 			new TableColumn { SqlColumnName = "EngNumb", HeaderName = "Engine_Number" },
 			new TableColumn { SqlColumnName = "EngDesc", HeaderName = "Description" },
@@ -166,7 +166,132 @@ namespace MODS.Utils.TableUtils
 		};
 		#endregion
 
-		#region Boost
+		#region Turbo
+		public static List<TableColumn> turboEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewBoost/edt/\" + TurbId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "TurbType.BoostingType.BoostingType1", HeaderName = "Boosting_Type" },
+			new TableColumn { SqlColumnName = "TurbType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "TurbType.CustomerPn", HeaderName = "Customer_Part_No" },
+			new TableColumn { SqlColumnName = "TurbType.ManufacturerPn", HeaderName = "Manufacturer_Part_No" },
+			new TableColumn { SqlColumnName = "TurbSn", HeaderName = "Serial_No" },
+			new TableColumn { SqlColumnName = "TurbAdded", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> turboUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewBoost/upd/\" + TurbTypeId.ToString() + \"'>Create<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "BoostingType.BoostingType1", HeaderName = "Boosting_Type" },
+			new TableColumn { SqlColumnName = "Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "CustomerPn", HeaderName = "Customer_Part_No" },
+			new TableColumn { SqlColumnName = "ManufacturerPn", HeaderName = "Manufacturer_Part_No" }
+		};
+		#endregion
+
+		#region Cam
+		public static List<TableColumn> camEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCam/edt/\" + CamId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "CamType.CamType1", HeaderName = "Cam_Type" },
+			new TableColumn { SqlColumnName = "CamType.CamTypeDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "CamType.CamPartNo", HeaderName = "Part_No" },
+			new TableColumn { SqlColumnName = "CamSn", HeaderName = "Serial_No" },
+			new TableColumn { SqlColumnName = "CamAdded", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> camUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCam/upd/\" + CamTypeId.ToString() + \"'>Create<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "CamType1", HeaderName = "Cam_Type" },
+			new TableColumn { SqlColumnName = "CamTypeDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "CamPartNo", HeaderName = "Part_No" }
+		};
+		#endregion
+
+		#region Head
+		public static List<TableColumn> headEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewHead/edt/\" + HeadId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "HeadType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "HeadType.HeadTypeDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "HeadType.HeadPartNo", HeaderName = "Part_No" },
+			new TableColumn { SqlColumnName = "HeadSn", HeaderName = "Serial_No" },
+			new TableColumn { SqlColumnName = "HeadAdded", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> headUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewHead/upd/\" + HeadTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "HeadTypeDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "HeadPartNo", HeaderName = "Part_No" }
+		};
+		#endregion
+
+		#region Piston
+		public static List<TableColumn> pistonEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewPiston/edt/\" + PistonId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "PistonType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "PistonType.PistonTypeDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "PistonType.PistonPartNo", HeaderName = "Part_No" },
+			new TableColumn { SqlColumnName = "PistonSn", HeaderName = "Serial_No" },
+			new TableColumn { SqlColumnName = "PistonAdded", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> pistonUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewPiston/upd/\" + PistonTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "PistonTypeDesc", HeaderName = "Description" },
+			new TableColumn { SqlColumnName = "PistonPartNo", HeaderName = "Part_No" }
+		};
+		#endregion
+
+		#region Injector
+		public static List<TableColumn> injectorEditTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewInjector/edt/\" + InjId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "InjType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "InjType.InjType1", HeaderName = "Injector_Type" },
+			new TableColumn { SqlColumnName = "InjType.InjPartNo", HeaderName = "Part_No" },
+			new TableColumn { SqlColumnName = "InjSn", HeaderName = "Serial_No" },
+			new TableColumn { SqlColumnName = "InjAdded", HeaderName = "Date_Updated" }
+		};
+		public static List<TableColumn> injectorUpdateTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewInjector/upd/\" + InjTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+			new TableColumn { SqlColumnName = "InjType1", HeaderName = "Injector_Type" },
+			new TableColumn { SqlColumnName = "InjPartNo", HeaderName = "Part_No" }
+		};
+		#endregion
+
+		#region Oil
+		public static List<TableColumn> oilTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewOil/edt/\" + OilTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "OilManufacturer", HeaderName = "Oil_Manufacturer" },
+			new TableColumn { SqlColumnName = "OilRange", HeaderName = "Oil_Range" },
+			new TableColumn { SqlColumnName = "OilGrade", HeaderName = "Oil_Grade" }
+		};
+		#endregion
+
+		#region Coolant
+		public static List<TableColumn> coolantTableColumns = new List<TableColumn>
+		{
+			new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCoolant/edt/\" + CoolantTypeId.ToString() + \"'>Edit<a />\")",
+				HeaderName = "Link" },
+			new TableColumn { SqlColumnName = "CoolantType1", HeaderName = "Coolant_Type" },
+			new TableColumn { SqlColumnName = "ProductCode", HeaderName = "Product_Code" }
+		};
 		#endregion
 	}
 }

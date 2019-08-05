@@ -41,13 +41,14 @@ table input {
   border-left: 4px; }
 
 tbody {
-  max-height: 655px; }
+  max-height: 655px !important; }
 
 th, td, tr td:first-child, tr th:first-child {
   min-width: 125px;
   max-width: 125px; }
 
-#tankDropDown {
-  display: table;
-  margin: 0 auto;
-  width: 160px; }
+/*#tankDropDown {
+    display: table;
+    margin: 0 auto;
+    width: 160px;
+}*/

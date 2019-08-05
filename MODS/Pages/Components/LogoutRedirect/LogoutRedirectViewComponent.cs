@@ -10,6 +10,7 @@ namespace MODS.Pages.Components.LogoutRedirect
 		public LogoutRedirectViewComponent() { }
 		public IViewComponentResult Invoke()
 		{
+			//access level array (contains permitted access levels for that page) set and stored in session at top of each page
 			int[] accessLevels = HttpContext.Session.GetObject<int[]>(LoginSessionNames.accessLevels);
 			return View("LogoutRedirectDefault", accessLevels);
 		}

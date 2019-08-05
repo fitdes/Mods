@@ -13,14 +13,14 @@ namespace MODS.Pages.LoginLogout.Password
     {
 		[BindProperty]
 		[Required(ErrorMessage = "Email Required!")]
-		public string Email { get; set; }
+		public string email { get; set; }
 
 		//get user data from sql db based on email entered to inlcude in email message
 		public (string userName, string name, int userId) GetUserInfo()
 		{
 			using (var context = new TestEngContext())
 			{
-				var resetUser = context.Employees.Where(x => x.InternalEmail == Email).SingleOrDefault();
+				var resetUser = context.Employees.Where(x => x.InternalEmail == email).SingleOrDefault();
 				if (resetUser != null)
 				{
 					return (resetUser.UserName, resetUser.FirstName + " " + resetUser.LastName, resetUser.EmployeeId);
@@ -35,7 +35,7 @@ namespace MODS.Pages.LoginLogout.Password
 		public string CreateLink(string hash)
 		{
 			string domain = Request.Scheme + "://" + Request.Host + Request.PathBase;
-			string siteArea = "/LoginLogout/Password/NewPasswordEntry/";
+			string siteArea = "/LoginLogout/Password/Enter/";
 			string link = domain + siteArea + hash;
 			return link;
 		}
@@ -69,7 +69,7 @@ namespace MODS.Pages.LoginLogout.Password
 
 			MailMessage msg = new MailMessage();
 			msg.From = new MailAddress(sender, "MODS Password Reset");
-			msg.To.Add(new MailAddress(Email));
+			msg.To.Add(new MailAddress(email));
 			msg.Subject = "Your MODS Password Reset Link";
 			msg.Body = mailBody;
 

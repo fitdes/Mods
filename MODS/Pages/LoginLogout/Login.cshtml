@@ -1,0 +1,53 @@
+﻿@page
+@model MODS.Pages.LoginLogout.LoginModel
+@{
+	Layout = "_LayoutLoginLogout";
+	ViewData["Title"] = "Login (Different User)";
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
+</head>
+
+<body>
+	@if (Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loginRedirectToken)))
+	{
+		//if user has been redirected to login page (because they weren't logged in)
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv red">You Need to Log In to Use MODS!</div>
+		</div>
+		<hr />
+	}
+	<form method="post" autocomplete="off" spellcheck="false" asp-page-handler="Submit">
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Username (Same as Windows Username):</div>
+			<input class="loginLogoutTextInput" asp-for="username" />
+			<span asp-validation-for="username"></span>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Password:</div>
+			<input class="loginLogoutTextInput" type="password" asp-for="password" />
+			<span asp-validation-for="password"></span>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey"><a href="/LoginLogout/Password/Reset">Reset Password</a></div>
+		</div>
+		@if (ViewData["LoginError"] != null)
+		{
+			<hr />
+			<div class="loginLogoutDiv">
+				<div class="loginLogoutTextDiv red">@ViewData["LoginError"]</div>
+			</div>
+		}
+		<hr />
+		<div class="loginLogoutButtonDiv">
+			<button class="loginLogoutButton lLB1" type="submit">Login</button>
+		</div>
+	</form>
+
+	@section scripts {
+		<!-- include ValidationScriptsPartial for client-side validation -->
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
+</body>

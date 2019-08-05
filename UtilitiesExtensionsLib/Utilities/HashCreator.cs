@@ -25,13 +25,12 @@ namespace UtilitiesExtensionsLib.Utilities
 			}
 			return hash;
 		}
-		public static string CreateSHA2_512Hash(string word)
+		public static byte[] CreateSHA2_512Hash(string word)
 		{
 			byte[] word_byte = Encoding.ASCII.GetBytes(word);
 			SHA512Managed sha = new SHA512Managed();
 			byte[] encrypted_byte = sha.ComputeHash(word_byte);
-			string encrypted_word = Encoding.ASCII.GetString(encrypted_byte);
-			return encrypted_word;
+			return encrypted_byte;
 		}
 	}
 }

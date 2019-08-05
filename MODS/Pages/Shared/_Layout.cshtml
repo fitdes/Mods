@@ -10,13 +10,14 @@
     <!-- js script to check user access level and redirect them if they don't have access to a page or aren't logged in -->
     <script src="~/lib/jquery/dist/jquery.min.js" type="text/javascript"></script>
     <!-- js script to get and display system time and date on page -->
-    @*<script src="~/js/systemDateSpanTime.js" type="text/javascript"></script>*@
-    <script src="~/js/importedLibs/moment/moment.js"></script>
-    <script src="~/js/importedLibs/moment/moment-timezone-with-data.js"></script>
+    <script src="~/js/systemdatetime.js" type="text/javascript"></script>
 
     <!-- metadata -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+	<!-- favicon.ico -->
+	<link href="~/mfavicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <!-- page title (set in html head on each page)-->
     <title>MODS: @ViewData["Title"]</title>
@@ -56,6 +57,10 @@
 
     <!-- run any js scripts contained in a <script> block on a page after html loading is complete -->
     @RenderSection("Scripts", required: false)
+
+	<script>
+		systemDateTime();
+	</script>
 
 </body>
 

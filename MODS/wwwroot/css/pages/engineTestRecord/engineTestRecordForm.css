@@ -1,6 +1,6 @@
 ﻿.formInput {
   width: 60%; }
 
-tr td:first-child, tr th:first-child {
+table:not(.ui-datepicker-calendar) tr td:first-child, table:not(.ui-datepicker-calendar) tr th:first-child {
   min-width: 160px !important;
   max-width: 160px !important; }

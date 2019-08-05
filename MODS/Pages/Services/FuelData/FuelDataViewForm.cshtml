@@ -72,9 +72,11 @@
         </div>
         <hr />
         <div class="tankType">
-            <select class="formInput" id="tankDropDown" asp-for="newFuelTankLocation.TankType1">
+			<div class="formTextDiv">Fuel Tank<span style="color: red">*</span>:</div>
+            <select class="formInput" id="tankDropDown" asp-for="fuelTankLocation">
                 @Html.Raw(Model.DropDownHTML("fuelData_tank"))
             </select>
+			<span asp-validation-for="fuelTankLocation"></span>
         </div>
         <hr />
         <div class="formSubmitButtonDiv">

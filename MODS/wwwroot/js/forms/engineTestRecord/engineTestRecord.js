@@ -8,6 +8,7 @@
 	oilSampleInputs(true);
 	oilServiceInputs(true);
 	healthChecksInputs(true);
+	$("#engineTestRecord_location_input").prop("disabled", true);
 }
 function engineTestRecordCylNo(loadOrHide) {
 	//default values
@@ -69,7 +70,7 @@ function healthChecksInputs(hide) {
 	$("#healthChecksDiv").prop("hidden", hide);
 	$("#engineTestRecord_healthChecksTestNoInput").prop("disabled", hide);
 	$("#engineTestRecord_healthChecksTestDetailsInput").prop("disabled", hide);
-	//indidual/per-cylinder inputs enabled/disabled in cylNo function above
+	//individual/per-cylinder inputs enabled/disabled in cylNo function above
 }
 function noOilSamples(number) {
 	for (var i = 1; i <= 2; i++) {

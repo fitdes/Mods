@@ -42,8 +42,8 @@
 				<div class="aP_left">
 
 					<div class="accordionTextDiv">Project<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="newProjectCode">@Html.Raw(Model.DropDownHTML("engineConfig_project"))</select>
-					<span asp-validation-for="newProjectCode"></span>
+					<select class="formInput" asp-for="newEng.ProjectCode">@Html.Raw(Model.DropDownHTML("engineConfig_project"))</select>
+					<span asp-validation-for="newEng.ProjectCode"></span>
 
 					<div class="accordionTextDiv">Engine Number<span style="color: red">*</span>:</div>
 					<input class="formInput" asp-for="newEng.EngNumb" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engNumber)" />
@@ -59,39 +59,39 @@
 					<span asp-validation-for="newEng.CylNo"></span>
 
 					<div class="accordionTextDiv">Engine Type<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="newEngType.EngType1">@Html.Raw(Model.DropDownHTML("engineConfig_engineType"))</select>
-					<span asp-validation-for="newEngType.EngType1"></span>
+					<select class="formInput" asp-for="newEng.Type">@Html.Raw(Model.DropDownHTML("engineConfig_engineType"))</select>
+					<span asp-validation-for="newEng.Type"></span>
 
 					<div class="accordionTextDiv">Test Cell/Location<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="newEngLocationType.LocationType1">@Html.Raw(Model.DropDownHTML("engineConfig_location"))</select>
-					<span asp-validation-for="newEngLocationType.LocationType1"></span>
+					<select class="formInput" asp-for="newEng.Location">@Html.Raw(Model.DropDownHTML("engineConfig_location"))</select>
+					<span asp-validation-for="newEng.Location"></span>
 
 				</div>
 				<div class="aP_right">
 
 					<div class="accordionTextDiv">Oil Manufacturer<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineConfig_oil_manufacturer_dropDown" asp-for="newOilType.OilManufacturer">
+					<select class="formInput" id="engineConfig_oil_manufacturer_dropDown" asp-for="newOil.Manufacturer">
 						@Html.Raw(Model.DropDownHTML("engineConfig_oil_manufacturer"))
 					</select>
-					<span asp-validation-for="newOilType.OilManufacturer"></span>
+					<span asp-validation-for="newOil.Manufacturer"></span>
 
 					<div class="accordionTextDiv">Oil Range<span style="color: red">*</span>: <span style="color: red">(Select Oil Manufacturer First)</span></div>
-					<select class="formInput" id="engineConfig_oil_range_dropDown" asp-for="newOilType.OilRange" disabled="disabled"></select>
-					<span asp-validation-for="newOilType.OilRange"></span>
+					<select class="formInput fI_readOnly" id="engineConfig_oil_range_dropDown" asp-for="newOil.Range" disabled="disabled"></select>
+					<span asp-validation-for="newOil.Range"></span>
 
 					<div class="accordionTextDiv">Oil Grade<span style="color: red">*</span>: <span style="color: red">(Select Oil Type First)</span></div>
-					<select class="formInput" id="engineConfig_oil_grade_dropDown" asp-for="newOilType.OilGrade" disabled="disabled"></select>
-					<span asp-validation-for="newOilType.OilGrade"></span>
+					<select class="formInput fI_readOnly" id="engineConfig_oil_grade_dropDown" asp-for="newOil.Grade" disabled="disabled"></select>
+					<span asp-validation-for="newOil.Grade"></span>
 
 					<div class="accordionTextDiv">Coolant Type<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineConfig_coolant_type_dropDown" asp-for="newCoolantType.CoolantType1">
+					<select class="formInput" id="engineConfig_coolant_type_dropDown" asp-for="newCoolant.Type">
 						@Html.Raw(Model.DropDownHTML("engineConfig_coolant_type"))
 					</select>
-					<span asp-validation-for="newCoolantType.CoolantType1"></span>
+					<span asp-validation-for="newCoolant.Type"></span>
 
 					<div class="accordionTextDiv">Coolant Ratio<span style="color: red">*</span>: <span style="color: red">(Select Coolant Type First)</span></div>
-					<select class="formInput" id="engineConfig_coolant_ratio_dropDown" asp-for="newCoolantType.CoolantRatio" disabled="disabled"></select>
-					<span asp-validation-for="newCoolantType.CoolantRatio"></span>
+					<select class="formInput fI_readOnly" id="engineConfig_coolant_ratio_dropDown" asp-for="newCoolant.Ratio" disabled="disabled"></select>
+					<span asp-validation-for="newCoolant.Ratio"></span>
 
 				</div>
 			</div>
@@ -120,8 +120,8 @@
 					<span asp-validation-for="newEng.CrankThrow"></span>
 
 					<div class="accordionTextDiv">Compression Ratio (Nominal) (2 d.p.):</div>
-					<input class="formInput" asp-for="newEng.Cr" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCR)" />
-					<span asp-validation-for="newEng.Cr"></span>
+					<input class="formInput" asp-for="newEng.CompressionRatio" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCR)" />
+					<span asp-validation-for="newEng.CompressionRatio"></span>
 
 				</div>
 				<div class="aP_right">
@@ -160,10 +160,7 @@
 
 				@for (int i = 1; i <= 4; i++)
 				{
-					Model.newHead.Add(new Utils.TestEngDb.Head());
-					Model.newHeadType.Add(new Utils.TestEngDb.HeadType());
-					Model.newHeadManufacturer.Add(new Utils.TestEngDb.Manufacturer());
-					Model.newHeadLocation.Add(new String(string.Empty));
+					Model.newHead.Add(new Utils.EngineConfigurationUtils.Head.EngineConfig_Head());
 
 					string side = (i == 1 || i == 3) ? "left" : "right";
 
@@ -172,26 +169,25 @@
 						<hr />
 
 						<div class="accordionTextDiv">Manufacturer<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
-						<select class="formInput" id="engineConfig_head_manufacturer@(i)_dropDown" asp-for="@Model.newHeadManufacturer[i - 1].Manufacturer1">
+						<select class="formInput" id="engineConfig_head_manufacturer@(i)_dropDown" asp-for="@Model.newHead[i - 1].Manufacturer">
 							@Html.Raw(Model.DropDownHTML("engineConfig_head_manufacturer", componentNo: i))
 						</select>
-						<span asp-validation-for="@Model.newHeadManufacturer[i - 1].Manufacturer1"></span>
+						<span asp-validation-for="@Model.newHead[i - 1].Manufacturer"></span>
 
 						<div class="accordionTextDiv">Part Number<span class="engineConfig_head_asterisk@(i)">*</span>: <span class="engineConfig_head_label@(i)">(Select Manufacturer First)</span></div>
-						<select class="formInput" id="engineConfig_head_partNo@(i)_dropDown" asp-for="@Model.newHeadType[i - 1].HeadPartNo" disabled="disabled"></select>
-						<span asp-validation-for="@Model.newHeadType[i - 1].HeadPartNo"></span>
+						<select class="formInput" id="engineConfig_head_partNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].PartNo" disabled="disabled"></select>
+						<span asp-validation-for="@Model.newHead[i - 1].PartNo"></span>
 
 						<div class="accordionTextDiv">Description (readonly):</div>
 						<input class="formInput" id="engineConfig_head_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
 
 						<div class="accordionTextDiv">Serial Number<span class="engineConfig_head_asterisk@(i)">*</span>: <span class="engineConfig_head_label@(i)">(Select Part Number First)</span></div>
-						<select class="formInput" id="engineConfig_head_serialNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].HeadSn" disabled="disabled"></select>
-						<span asp-validation-for="@Model.newHead[i - 1].HeadSn"></span>
+						<select class="formInput" id="engineConfig_head_serialNo@(i)_dropDown" asp-for="@Model.newHead[i - 1].SerialNo" disabled="disabled"></select>
+						<span asp-validation-for="@Model.newHead[i - 1].SerialNo"></span>
 
 						<div class="accordionTextDiv">Location<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
-						<input class="formInput" id="engineConfig_head_location@(i)_input" asp-for="@Model.newHeadLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.headLoc + i)" />
-						<span asp-validation-for="@Model.newHeadLocation[i - 1]"></span>
-						<span asp-validation-for="@Model.newHeadLocation[i - 1]"></span>
+						<input class="formInput" id="engineConfig_head_location@(i)_input" asp-for="@Model.newHead[i - 1].Location" value="@HttpContext.Session.GetString(EngineConfigSessionNames.headLoc + i)" />
+						<span asp-validation-for="@Model.newHead[i - 1].Location"></span>
 
 					</div>
 
@@ -230,10 +226,7 @@
 
 				@for (int i = 1; i <= 4; i++)
 				{
-					Model.newCam.Add(new Utils.TestEngDb.Cam());
-					Model.newCamType.Add(new Utils.TestEngDb.CamType());
-					Model.newCamLocation.Add(new String(string.Empty));
-					Model.newCamMop.Add(new Utils.EngineConfigurationUtils.MOP());
+					Model.newCam.Add(new Utils.EngineConfigurationUtils.Cam.EngineConfig_Cam());
 
 					string side = (i == 1 || i == 3) ? "left" : "right";
 
@@ -242,29 +235,29 @@
 						<hr />
 
 						<div class="accordionTextDiv">Camshaft Type<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
-						<select class="formInput" id="engineConfig_cam_type@(i)_dropDown" asp-for="@Model.newCamType[i - 1].CamType1">
+						<select class="formInput" id="engineConfig_cam_type@(i)_dropDown" asp-for="@Model.newCam[i - 1].Type">
 							@Html.Raw(Model.DropDownHTML("engineConfig_cam_type", componentNo: i))
 						</select>
-						<span asp-validation-for="@Model.newCamType[i - 1].CamType1"></span>
+						<span asp-validation-for="@Model.newCam[i - 1].Type"></span>
 
 						<div class="accordionTextDiv">Part Number<span class="engineConfig_cam_asterisk@(i)">*</span>: <span class="engineConfig_cam_label@(i)">(Select Camshaft Type First)</span></div>
-						<select class="formInput" id="engineConfig_cam_partNo@(i)_dropDown" asp-for="@Model.newCamType[i - 1].CamPartNo" disabled="disabled"></select>
-						<span asp-validation-for="@Model.newCamType[i - 1].CamPartNo"></span>
+						<select class="formInput" id="engineConfig_cam_partNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].PartNo" disabled="disabled"></select>
+						<span asp-validation-for="@Model.newCam[i - 1].PartNo"></span>
 
 						<div class="accordionTextDiv">Description (readonly):</div>
 						<input class="formInput" id="engineConfig_cam_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
 
 						<div class="accordionTextDiv">Serial Number<span class="engineConfig_cam_asterisk@(i)">*</span>: <span class="engineConfig_cam_label@(i)">(Select Part Number First)</span></div>
-						<select class="formInput" id="engineConfig_cam_serialNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].CamSn" disabled="disabled"></select>
-						<span asp-validation-for="@Model.newCam[i - 1].CamSn"></span>
+						<select class="formInput" id="engineConfig_cam_serialNo@(i)_dropDown" asp-for="@Model.newCam[i - 1].SerialNo" disabled="disabled"></select>
+						<span asp-validation-for="@Model.newCam[i - 1].SerialNo"></span>
 
 						<div class="accordionTextDiv">Maximum Opening Point (MOP / 1 d.p.) (&#xB0)<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
-						<input class="formInput" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.newCamMop[i - 1].Value" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camMop + i)" />
-						<span asp-validation-for="@Model.newCamMop[i - 1].Value"></span>
+						<input class="formInput" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.newCam[i - 1].MOP" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camMop + i)" />
+						<span asp-validation-for="@Model.newCam[i - 1].MOP"></span>
 
 						<div class="accordionTextDiv">Location<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
-						<input class="formInput" id="engineConfig_cam_location@(i)_input" asp-for="@Model.newCamLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camLoc + i)" />
-						<span asp-validation-for="@Model.newCamLocation[i - 1]"></span>
+						<input class="formInput" id="engineConfig_cam_location@(i)_input" asp-for="@Model.newCam[i - 1].Location" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camLoc + i)" />
+						<span asp-validation-for="@Model.newCam[i - 1].Location"></span>
 					</div>
 
 					if (i == 2 || i == 4)
@@ -296,10 +289,7 @@
 					@for (int i = 1; i <= 12; i++)
 					{
 
-						Model.newPiston.Add(new Utils.TestEngDb.Piston());
-						Model.newPistonType.Add(new Utils.TestEngDb.PistonType());
-						Model.newPistonManufacturer.Add(new Utils.TestEngDb.Manufacturer());
-						Model.newPistonLocation.Add(new String(string.Empty));
+						Model.newPiston.Add(new Utils.EngineConfigurationUtils.Piston.EngineConfig_Piston());
 
 						string side = ((i % 2) != 0) ? "left" : "right";
 
@@ -308,25 +298,25 @@
 							<hr />
 
 							<div class="accordionTextDiv">Manufacturer<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>:</div>
-							<select class="formInput" id="engineConfig_piston_manufacturer@(i)_dropDown" asp-for="@Model.newPistonManufacturer[i - 1].Manufacturer1">
+							<select class="formInput" id="engineConfig_piston_manufacturer@(i)_dropDown" asp-for="@Model.newPiston[i - 1].Manufacturer">
 								@Html.Raw(Model.DropDownHTML("engineConfig_piston_manufacturer", componentNo: i))
 							</select>
-							<span asp-validation-for="@Model.newPistonManufacturer[i - 1].Manufacturer1"></span>
+							<span asp-validation-for="@Model.newPiston[i - 1].Manufacturer"></span>
 
 							<div class="accordionTextDiv">Part Number<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_piston_label@(i)">(Select Manufacturer First)</span></div>
-							<select class="formInput" id="engineConfig_piston_partNo@(i)_dropDown" asp-for="@Model.newPistonType[i - 1].PistonPartNo" disabled="disabled"></select>
-							<span asp-validation-for="@Model.newPistonType[i - 1].PistonPartNo"></span>
+							<select class="formInput" id="engineConfig_piston_partNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].PartNo" disabled="disabled"></select>
+							<span asp-validation-for="@Model.newPiston[i - 1].PartNo"></span>
 
 							<div class="accordionTextDiv">Description (readonly):</div>
 							<input class="formInput" id="engineConfig_piston_description@(i)_input" value="" readonly="readonly" disabled="disabled" />
 
 							<div class="accordionTextDiv">Serial Number<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_piston_label@(i)">(Select Part Number First)</span></div>
-							<select class="formInput" id="engineConfig_piston_serialNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].PistonSn" disabled="disabled"></select>
-							<span asp-validation-for="@Model.newPiston[i - 1].PistonSn"></span>
+							<select class="formInput" id="engineConfig_piston_serialNo@(i)_dropDown" asp-for="@Model.newPiston[i - 1].SerialNo" disabled="disabled"></select>
+							<span asp-validation-for="@Model.newPiston[i - 1].SerialNo"></span>
 
 							<div class="accordionTextDiv">Location<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>:</div>
-							<input class="formInput" id="engineConfig_piston_location@(i)_input" asp-for="@Model.newPistonLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.pistonLoc + i)" />
-							<span asp-validation-for="@Model.newPistonLocation[i - 1]"></span>
+							<input class="formInput" id="engineConfig_piston_location@(i)_input" asp-for="@Model.newPiston[i - 1].Location" value="@HttpContext.Session.GetString(EngineConfigSessionNames.pistonLoc + i)" />
+							<span asp-validation-for="@Model.newPiston[i - 1].Location"></span>
 
 							<hr />
 						</div>
@@ -354,10 +344,10 @@
 
 				<div class="aP_full" id="engineConfig_injector_dataContainer">
 					<div class="accordionTextDiv">Fuel Injection Type<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineConfig_injector_type_dropDown" asp-for="newInjTypeString">
+					<select class="formInput" id="engineConfig_injector_type_dropDown" asp-for="newInjType">
 						@Html.Raw(Model.DropDownHTML("engineConfig_injector_type"))
 					</select>
-					<span asp-validation-for="newInjTypeString"></span>
+					<span asp-validation-for="newInjType"></span>
 
 					<div class="accordionTextDiv">Number of Injectors Per Cylinder<span style="color: red">*</span>:</div>
 					@for (int i = 1; i <= 2; i++)
@@ -370,10 +360,7 @@
 					@for (int i = 1; i <= 24; i++)
 					{
 
-						Model.newInj.Add(new Utils.TestEngDb.Inj());
-						Model.newInjType.Add(new Utils.TestEngDb.InjType());
-						Model.newInjManufacturer.Add(new Utils.TestEngDb.Manufacturer());
-						Model.newInjLocation.Add(new String(string.Empty));
+						Model.newInj.Add(new Utils.EngineConfigurationUtils.Inj.EngineConfig_Inj());
 
 						string side = ((i % 2) != 0) ? "left" : "right";
 
@@ -382,22 +369,22 @@
 							<hr />
 
 							<div class="accordionTextDiv">Manufacturer<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>:</div>
-							<select class="formInput" id="engineConfig_injector_manufacturer@(i)_dropDown" asp-for="@Model.newInjManufacturer[i - 1].Manufacturer1">
+							<select class="formInput" id="engineConfig_injector_manufacturer@(i)_dropDown" asp-for="@Model.newInj[i - 1].Manufacturer">
 								@Html.Raw(Model.DropDownHTML("engineConfig_injector_manufacturer", componentNo: i))
 							</select>
-							<span asp-validation-for="@Model.newInjManufacturer[i - 1].Manufacturer1"></span>
+							<span asp-validation-for="@Model.newInj[i - 1].Manufacturer"></span>
 
 							<div class="accordionTextDiv">Part Number<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_injector_label@(i)">(Select Manufacturer First)</span></div>
-							<select class="formInput" id="engineConfig_injector_partNo@(i)_dropDown" asp-for="@Model.newInjType[i - 1].InjPartNo" disabled="disabled"></select>
-							<span asp-validation-for="@Model.newInjType[i - 1].InjPartNo"></span>
+							<select class="formInput" id="engineConfig_injector_partNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].PartNo" disabled="disabled"></select>
+							<span asp-validation-for="@Model.newInj[i - 1].PartNo"></span>
 
 							<div class="accordionTextDiv">Serial Number<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>: <span class="engineConfig_injector_label@(i)">(Select Part Number First)</span></div>
-							<select class="formInput" id="engineConfig_injector_serialNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].InjSn" disabled="disabled"></select>
-							<span asp-validation-for="@Model.newInj[i - 1].InjSn"></span>
+							<select class="formInput" id="engineConfig_injector_serialNo@(i)_dropDown" asp-for="@Model.newInj[i - 1].SerialNo" disabled="disabled"></select>
+							<span asp-validation-for="@Model.newInj[i - 1].SerialNo"></span>
 
 							<div class="accordionTextDiv">Location<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>:</div>
-							<input class="formInput" id="engineConfig_injector_location@(i)_input" asp-for="@Model.newInjLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.injLoc + i)" />
-							<span asp-validation-for="@Model.newInjLocation[i - 1]"></span>
+							<input class="formInput" id="engineConfig_injector_location@(i)_input" asp-for="@Model.newInj[i - 1].Location" value="@HttpContext.Session.GetString(EngineConfigSessionNames.injLoc + i)" />
+							<span asp-validation-for="@Model.newInj[i - 1].Location"></span>
 
 							<hr />
 						</div>
@@ -433,11 +420,7 @@
 				@for (int i = 1; i <= 4; i++)
 				{
 
-					Model.newTurb.Add(new Utils.TestEngDb.Turbo());
-					Model.newTurbType.Add(new Utils.TestEngDb.TurbType());
-					Model.newBoostingType.Add(new Utils.TestEngDb.BoostingType());
-					Model.newTurbManufacturer.Add(new Utils.TestEngDb.Manufacturer());
-					Model.newTurbLocation.Add(new String(string.Empty));
+					Model.newTurb.Add(new Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo());
 
 					string side = (i == 1 || i == 3) ? "left" : "right";
 
@@ -446,31 +429,31 @@
 						<hr />
 
 						<div class="accordionTextDiv">Boost Unit Type<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
-						<select class="formInput" id="engineConfig_boost_type@(i)_dropDown" asp-for="@Model.newBoostingType[i - 1].BoostingType1">
+						<select class="formInput" id="engineConfig_boost_type@(i)_dropDown" asp-for="@Model.newTurb[i - 1].BoostingType">
 							@Html.Raw(Model.DropDownHTML("engineConfig_boost_type", componentNo: i))
 						</select>
-						<span asp-validation-for="@Model.newBoostingType[i - 1].BoostingType1"></span>
+						<span asp-validation-for="@Model.newTurb[i - 1].BoostingType"></span>
 
 						<div class="accordionTextDiv">Manufacturer<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
-						<select class="formInput" id="engineConfig_boost_manufacturer@(i)_dropDown" asp-for="@Model.newTurbManufacturer[i - 1].Manufacturer1">
+						<select class="formInput" id="engineConfig_boost_manufacturer@(i)_dropDown" asp-for="@Model.newTurb[i - 1].Manufacturer">
 							@Html.Raw(Model.DropDownHTML("engineConfig_boost_manufacturer", componentNo: i))
 						</select>
-						<span asp-validation-for="@Model.newTurbManufacturer[i - 1].Manufacturer1"></span>
+						<span asp-validation-for="@Model.newTurb[i - 1].Manufacturer"></span>
 
 						<div class="accordionTextDiv">Customer Part Number<span class="engineConfig_boost_asterisk@(i)">*</span>: <span class="engineConfig_boost_label@(i)">(Select Boost Unit Type First)</span></div>
-						<select class="formInput" id="engineConfig_boost_customerPartNo@(i)_dropDown" asp-for="@Model.newTurbType[i - 1].CustomerPn" disabled="disabled"></select>
-						<span asp-validation-for="@Model.newTurbType[i - 1].CustomerPn"></span>
+						<select class="formInput" id="engineConfig_boost_customerPartNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].CustomerPartNo" disabled="disabled"></select>
+						<span asp-validation-for="@Model.newTurb[i - 1].CustomerPartNo"></span>
 
 						<div class="accordionTextDiv">Manufacturer Part Number (readonly):</div>
 						<input class="formInput" id="engineConfig_boost_manufacturerPartNo@(i)_input" value="" readonly="readonly" />
 
 						<div class="accordionTextDiv">Serial Number<span class="engineConfig_boost_asterisk@(i)">*</span>: <span class="engineConfig_boost_label@(i)">(Select Part Number First)</span></div>
-						<select class="formInput" id="engineConfig_boost_serialNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].TurbSn" disabled="disabled"></select>
-						<span asp-validation-for="@Model.newTurb[i - 1].TurbSn"></span>
+						<select class="formInput" id="engineConfig_boost_serialNo@(i)_dropDown" asp-for="@Model.newTurb[i - 1].SerialNo" disabled="disabled"></select>
+						<span asp-validation-for="@Model.newTurb[i - 1].SerialNo"></span>
 
 						<div class="accordionTextDiv">Location<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
-						<input class="formInput" id="engineConfig_boost_location@(i)_input" asp-for="@Model.newTurbLocation[i - 1]" value="@HttpContext.Session.GetString(EngineConfigSessionNames.boostLoc + i)" />
-						<span asp-validation-for="@Model.newTurbLocation[i - 1]"></span>
+						<input class="formInput" id="engineConfig_boost_location@(i)_input" asp-for="@Model.newTurb[i - 1].Location" value="@HttpContext.Session.GetString(EngineConfigSessionNames.boostLoc + i)" />
+						<span asp-validation-for="@Model.newTurb[i - 1].Location"></span>
 					</div>
 
 					if (i == 2 || i == 4)

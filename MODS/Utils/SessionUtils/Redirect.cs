@@ -5,38 +5,33 @@ using UtilitiesExtensionsLib.Extensions;
 namespace MODS.Utils.SessionUtils
 {
 	//class to check user access level against permitted access levels listed in the pagemodel of each page using redirect system
-	public class Redirect
+	public static class Redirect
 	{ 
-		public int LoginAccessRedirect(int[] permittedlevels)
+		public static (bool, bool) LoginAccessRedirect(int[] permittedlevels)
 		{
-			int redirecttoken = 0;
-
 			HttpContextAccessor Access = new HttpContextAccessor();
 
-			//get user login and access level from session storage (stored when user logs in)
-			bool loggedin = Convert.ToBoolean(Access.HttpContext.Session.GetBoolean(LoginSessionNames.loggedIn));
-			int accesslevel = Convert.ToInt32(Access.HttpContext.Session.GetInt32(LoginSessionNames.accessLevelInt));
+			//check user is logged in
+			bool loginCheck = Convert.ToBoolean(Access.HttpContext.Session.GetBoolean(LoginSessionNames.loggedIn));
 
-			//first check if user is logged in
-			if (!loggedin == true) //if they aren't
+			//check user access level
+			bool accessLevelCheck = false;
+			//no need to check if user isn't logged in --> login status takes precedence
+			if (loginCheck)
 			{
-				redirecttoken = 1;
-			}
-			else
-			{
-				bool accessmatch = false;
-				foreach (int i in permittedlevels) { //check user access level against permitted access levels and set flag accordingly
-					if (accesslevel == i)
+				int userAccessLevel = Convert.ToInt32(Access.HttpContext.Session.GetInt32(LoginSessionNames.accessLevelInt));
+				foreach (int i in permittedlevels)
+				{
+					//check user access level against permitted access levels and set flag accordingly
+					if (userAccessLevel == i)
 					{
-						accessmatch = true;
+						accessLevelCheck = true;
 					}
 				}
-				if (accessmatch == false)
-				{
-					redirecttoken = 1;
-				}
 			}
-			return redirecttoken;
+			
+			//return
+			return (loginCheck, accessLevelCheck);
 		}
 	}
 }

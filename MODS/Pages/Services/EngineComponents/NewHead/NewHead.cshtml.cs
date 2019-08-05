@@ -3,62 +3,71 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using MODS.Utils.TestEngDb;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using MODS.Utils.SessionUtils;
 using System;
 using Microsoft.EntityFrameworkCore;
-using MODS.Utils.EngineComponentsUtils;
 using MODS.Utils.FormUtils;
+using MODS.Utils.EngineComponentsUtils.Head;
+using System.ComponentModel.DataAnnotations;
 
 namespace MODS.Pages.Services.EngineComponents.NewHead
 {
 	public class NewHeadModel : PageModel
     {
 		[BindProperty]
-		public Head uHead { get; set; }
+		public EngineComp_Head head { get; set; }
 		[BindProperty]
-		public HeadType uHeadType { get; set; }
+		public string headMeasCheck { get; set; }
 		[BindProperty]
-		public Manufacturer uManufacturer { get; set; }
+		[Range(1, 12, ErrorMessage = "Must Be Between 1 and 12!")]
+		public int headMeasCylNo { get; set; }
 		[BindProperty]
-		public HeadMeas uHeadMeas { get; set; }
-		[BindProperty]
-		public string HeadMeasCheck { get; set; }
-		[BindProperty]
-		public int CylNo { get; set; }
-		[BindProperty]
-		public List<CylVol> CylVols { get; set; } = new List<CylVol>();
-
-		public class CylVol //internal class for internal data type
-		{
-			[Required(ErrorMessage = "Cylinder Volume Required!")]
-			[RegularExpression(@"^\d+\.\d{2}$", ErrorMessage = "2 Decimal Places Required")]
-			public decimal? Vol { get; set; }
-		}
+		public List<EngineComp_HeadCylVol> headMeadCylVols { get; set; } = new List<EngineComp_HeadCylVol>();
 
 		public (string, int) LoadHead()
 		{
+			//clear session
 			ClearSession.Form("newHead");
+
+			//url data
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
+
+			//init return values
 			int cylNo = 0;
+
+			//load data
 			if (formType != "new")
 			{
 				using (TestEngContext context = new TestEngContext())
 				{
 					if (formType == "upd")
 					{
-						var headType = context.HeadType.Where(x => x.HeadTypeId == formId).Include(x => x.Manufacturer).Single();
-						EngineComponentSession.HeadType(headType);
+						//new sn with existing pn --> headType only
+						var headType = context.HeadType
+							.Where(x => x.HeadTypeId == formId)
+							.Include(x => x.Manufacturer)
+							.Single();
+						//store data in session
+						EngineComp_HeadSession.HeadType(headType);
 					}
 					else if (formType == "edt")
 					{
-						var head = context.Head.Where(x => x.HeadId == formId).Include(x => x.HeadType).Include(x => x.HeadType.Manufacturer).Single();
-						var headMeas = context.HeadMeas.Where(x => x.HeadId == formId).SingleOrDefault();
-						EngineComponentSession.Head(head);
+						//load head inc. headType and headMeas for editing
+						var head = context.Head
+							.Where(x => x.HeadId == formId)
+							.Include(x => x.HeadType)
+							.Include(x => x.HeadType.Manufacturer)
+							.Single();
+						var headMeas = context.HeadMeas
+							.Where(x => x.HeadId == formId)
+							.SingleOrDefault();
+						//store in session
+						EngineComp_HeadSession.Head(head);
 						if (headMeas != null)
-							cylNo = EngineComponentSession.HeadMeas(headMeas);
+							//get cylNo from headMeas and store headMeas data in session
+							cylNo = EngineComp_HeadSession.HeadMeas(headMeas);
 					}
 				}
 			}
@@ -66,77 +75,123 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 		}
 		public void SaveHead()
         {
+			//url data
 			string formType = RouteData.Values["text"].ToString();
 			int formId = Convert.ToInt32(RouteData.Values["id"]);
-			//save head and headmeas if applicable (null check)
+
+			//save data
 			using (var context = new TestEngContext())
 			{
 				if (formType == "new" || formType == "upd")
 				{
-					var headTypeQuery = context.HeadType
-					.Where(x => x.Manufacturer.Manufacturer1 == uManufacturer.Manufacturer1)
-					.Where(x => x.HeadPartNo == uHeadType.HeadPartNo)
-					.SingleOrDefault();
-					if (headTypeQuery != null)
+					//init new head entity and assign values
+					var headEntity = new Head
 					{
-						uHead.HeadTypeId = headTypeQuery.HeadTypeId;
+						HeadSn = head.SerialNo
+					};
+
+					//check if headType already exists
+					var headType = context.HeadType
+						.Where(x => x.Manufacturer.Manufacturer1 == head.Manufacturer
+							&& x.HeadPartNo == head.PartNo)
+						.SingleOrDefault();
+					if (headType != null)
+					{
+						//if headType exists, assign id only
+						headEntity.HeadTypeId = headType.HeadTypeId;
 					}
 					else
 					{
-						uHead.HeadType = uHeadType;
-						uHead.HeadType.ManufacturerId =
-							context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
-					}
-					//save head
-					context.Head.Add(uHead);
-					//check if headMeas data exists --> assign data and save it
-					if (HeadMeasCheck == "yes")
-					{
-						for (int i = 0; i < CylVols.Count; i++)
+						//else init new headType and assign values from form
+						headEntity.HeadType = new HeadType
 						{
-							uHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(uHeadMeas, CylVols[i].Vol);
+							ManufacturerId = context.Manufacturer
+								.Where(x => x.Manufacturer1 == head.Manufacturer)
+								.Single()
+								.ManufacturerId,
+							HeadPartNo = head.PartNo,
+							HeadTypeDesc = head.Description
+						};
+							
+					}
+					//add head to db
+					context.Head.Add(headEntity);
+
+					//if headMeas data has been input to form --> init and save new headMeas entity
+					if (headMeasCheck == "yes")
+					{
+						var headMeasEntity = new HeadMeas
+						{
+							HeadId = headEntity.HeadId  //add head to db before using its id
+						};
+						for (int i = 0; i < headMeadCylVols.Count; i++)
+						{
+							headMeasEntity.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(headMeasEntity, headMeadCylVols[i].Volume);
 						}
-						uHeadMeas.HeadId = uHead.HeadId;
-						context.HeadMeas.Add(uHeadMeas);
+						//add headMeas to db
+						context.HeadMeas.Add(headMeasEntity);
 					}
 				}
 				else
 				{
-					var existingHead = context.Head.Where(x => x.HeadId == formId).Single();
-					int manufacturerId = context.Manufacturer.Where(x => x.Manufacturer1 == uManufacturer.Manufacturer1).Single().ManufacturerId;
+					//get existing head (and headType, headMeas) and assign new values from form
+					//query from db
+					var existingHead = context.Head
+						.Where(x => x.HeadId == formId)
+						.Single();
+					//assign values
+					int manufacturerId = context
+						.Manufacturer.Where(x => x.Manufacturer1 == head.Manufacturer)
+						.Single()
+						.ManufacturerId;
 					existingHead.HeadTypeId = context.HeadType
-						.Where(x => x.ManufacturerId == manufacturerId)
-						.Where(x => x.HeadPartNo == uHeadType.HeadPartNo)
+						.Where(x => x.ManufacturerId == manufacturerId 
+							&& x.HeadPartNo == head.PartNo)
 						.Single().HeadTypeId;
-					existingHead.HeadSn = uHead.HeadSn;
-					var existingHeadMeas = context.HeadMeas.Where(x => x.HeadId == formId).SingleOrDefault();
-					if (HeadMeasCheck == "yes")
+					existingHead.HeadSn = head.SerialNo;
+
+					//headMeas
+					var existingHeadMeas = context.HeadMeas
+						.Where(x => x.HeadId == formId)
+						.SingleOrDefault();
+					if (headMeasCheck == "yes")
 					{
 						if (existingHeadMeas != null)
 						{
+							//if headMeas already exists, simply assign new values from form
 							for (int i = 0; i < 12; i++)
 							{
-								if (i < CylVols.Count)
-									existingHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(existingHeadMeas, CylVols[i].Vol);
+								if (i < headMeadCylVols.Count)
+									existingHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(existingHeadMeas, headMeadCylVols[i].Volume);
 								else
 									existingHeadMeas.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(existingHeadMeas, null);
 							}
 						}
 						else
 						{
-							uHeadMeas.HeadId = formId;
-							context.HeadMeas.Add(uHeadMeas);
+							var headMeasEntity = new HeadMeas
+							{
+								HeadId = existingHead.HeadId
+							};
+							for (int i = 0; i < headMeadCylVols.Count; i++)
+							{
+								headMeasEntity.GetType().GetProperty("ChamberVol" + (i + 1)).SetValue(headMeasEntity, headMeadCylVols[i].Volume);
+							}
+							context.HeadMeas.Add(headMeasEntity);
 						}
 					}
 				}
+				//save db
 				context.SaveChanges();
 
 			}
         }
+		//dropdowns
 		public string HeadDropDown(string target)
 		{
 			return FormInputs.DropDowns(target);
 		}
+		//conditional dropdowns
 		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{
 			return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
@@ -152,7 +207,7 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 				//session
                 HttpContext.Session.SetString(FormSubmitSessionNames.formType, "New Head Form");
                 HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Part No/Serial No:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value1, uHeadType.HeadPartNo + "/" + uHead.HeadSn);               
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, head.PartNo + "/" + head.SerialNo);               
 				//redirect
                 return new RedirectResult("/Services/FormSubmit");
             }

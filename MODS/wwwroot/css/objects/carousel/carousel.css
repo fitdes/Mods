@@ -1,0 +1,242 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+.carouselDiv {
+  height: 160px;
+  width: 70%;
+  /* need to set width (even though parent is already set) due to absolute postitioning */
+  overflow: hidden;
+  position: absolute; }
+
+.carouselDiv ul {
+  margin: 0;
+  padding: 0;
+  position: relative; }
+
+.carouselDiv li {
+  width: 100%;
+  height: 160px;
+  position: absolute;
+  top: -160px;
+  list-style: none; }
+
+.carouselDiv .title {
+  font-size: 20px;
+  color: #1e2a63; }
+
+.carouselDiv .message, .carouselDiv .author, .carouselDiv .date {
+  text-align: left; }
+
+.carouselDiv .author, .carouselDiv .date {
+  color: red; }
+
+.carouselDiv .author {
+  float: left;
+  padding-right: 10px; }
+
+/* scss for loop */
+.carouselDiv li.carouselList1 {
+  animation: cycle1 80s linear infinite; }
+
+.carouselDiv li.carouselList2 {
+  animation: cycle2 80s linear infinite; }
+
+.carouselDiv li.carouselList3 {
+  animation: cycle3 80s linear infinite; }
+
+.carouselDiv li.carouselList4 {
+  animation: cycle4 80s linear infinite; }
+
+.carouselDiv li.carouselList5 {
+  animation: cycle5 80s linear infinite; }
+
+.carouselDiv li.carouselList6 {
+  animation: cycle6 80s linear infinite; }
+
+.carouselDiv li.carouselList7 {
+  animation: cycle7 80s linear infinite; }
+
+.carouselDiv li.carouselList8 {
+  animation: cycle8 80s linear infinite; }
+
+.carouselDiv li.carouselList9 {
+  animation: cycle9 80s linear infinite; }
+
+.carouselDiv li.carouselList10 {
+  animation: cycle10 80s linear infinite; }
+
+.carouselDiv:hover li {
+  animation-play-state: paused; }
+
+@keyframes cycle1 {
+  0% {
+    /* end fade in - start cycle with most recent news story showing */
+    top: 0;
+    opacity: 1; }
+  9% {
+    /* start fade out */
+    top: 0;
+    opacity: 1; }
+  10% {
+    /* end fade out */
+    top: 160px;
+    opacity: 0; }
+  10.5% {
+    /* reset to top */
+    top: -160px; }
+  99% {
+    /* start fade in */
+    top: -160px;
+    opacity: 0; }
+  100% {
+    /* need to add stop at 100% to make fade in work properly - only for this cycle */
+    top: 0;
+    opacity: 1; } }
+
+@keyframes cycle2 {
+  9% {
+    top: -160px;
+    opacity: 0; }
+  10% {
+    top: 0;
+    opacity: 1; }
+  19% {
+    top: 0;
+    opacity: 1; }
+  20% {
+    top: 160px;
+    opacity: 0; }
+  20.5% {
+    top: -160px; } }
+
+@keyframes cycle3 {
+  19% {
+    top: -160px;
+    opacity: 0; }
+  20% {
+    top: 0;
+    opacity: 1; }
+  29% {
+    top: 0;
+    opacity: 1; }
+  30% {
+    top: 160px;
+    opacity: 0; }
+  30.5% {
+    top: -160px; } }
+
+@keyframes cycle4 {
+  29% {
+    top: -160px;
+    opacity: 0; }
+  30% {
+    top: 0;
+    opacity: 1; }
+  39% {
+    top: 0;
+    opacity: 1; }
+  40% {
+    top: 160px;
+    opacity: 0; }
+  40.5% {
+    top: -160px; } }
+
+@keyframes cycle5 {
+  39% {
+    top: -160px;
+    opacity: 0; }
+  40% {
+    top: 0;
+    opacity: 1; }
+  49% {
+    top: 0;
+    opacity: 1; }
+  50% {
+    top: 160px;
+    opacity: 0; }
+  50.5% {
+    top: -160px; } }
+
+@keyframes cycle6 {
+  49% {
+    top: -160px;
+    opacity: 0; }
+  50% {
+    top: 0;
+    opacity: 1; }
+  59% {
+    top: 0;
+    opacity: 1; }
+  60% {
+    top: 160px;
+    opacity: 0; }
+  60.5% {
+    top: -160px; } }
+
+@keyframes cycle7 {
+  59% {
+    top: -160px;
+    opacity: 0; }
+  60% {
+    top: 0;
+    opacity: 1; }
+  69% {
+    top: 0;
+    opacity: 1; }
+  70% {
+    top: 160px;
+    opacity: 0; }
+  70.5% {
+    top: -160px; } }
+
+@keyframes cycle8 {
+  69% {
+    top: -160px;
+    opacity: 0; }
+  70% {
+    top: 0;
+    opacity: 1; }
+  79% {
+    top: 0;
+    opacity: 1; }
+  80% {
+    top: 160px;
+    opacity: 0; }
+  80.5% {
+    top: -160px; } }
+
+@keyframes cycle9 {
+  79% {
+    top: -160px;
+    opacity: 0; }
+  80% {
+    top: 0;
+    opacity: 1; }
+  89% {
+    top: 0;
+    opacity: 1; }
+  90% {
+    top: 160px;
+    opacity: 0; }
+  90.5% {
+    top: -160px; } }
+
+@keyframes cycle10 {
+  89% {
+    top: -160px;
+    opacity: 0; }
+  90% {
+    top: 0;
+    opacity: 1; }
+  99% {
+    top: 0;
+    opacity: 1; }
+  0% {
+    top: 160px;
+    opacity: 0; }
+  0.5% {
+    top: -160px;
+    opacity: 0; } }

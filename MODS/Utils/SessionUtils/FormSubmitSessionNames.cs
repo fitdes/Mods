@@ -8,6 +8,5 @@
 		public static readonly string heading2 = baseString + "heading2";
 		public static readonly string value1 = baseString + "value1";
 		public static readonly string value2 = baseString + "value2";
-		public static readonly string subForm = baseString + "subForm";
 	}
 }

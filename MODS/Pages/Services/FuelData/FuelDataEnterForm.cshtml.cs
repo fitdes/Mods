@@ -33,6 +33,7 @@ namespace MODS.Pages.Services.FuelData
                 {
                     ThisFile.CopyTo(memStream);
                     byte[] pdfBytes = memStream.ToArray();
+					//get pdf data
                     dataAndSourceDoc = PdfImport.ImportPdf(memStream, Path.GetFileName(ThisFile.FileName), pdfBytes);
                 }
                 //save pdf to directory (Ben) --> display on next page

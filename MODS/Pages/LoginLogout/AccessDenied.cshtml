@@ -1,13 +1,14 @@
 ﻿@page
 @model MODS.Pages.LoginLogout.AccessDeniedModel
 @{
-	//user gets redirected here if redirect system determines they can't access a page --> wrong access level or not logged in
+	//user gets redirected here if redirect system determines they don't have the right access level to visit a page
 	//redirects are handled by separate js function and c# class (see "Tools" folder)
 
-    Layout = "_LayoutLoginLogout";
-	ViewData["Title"] = "Access Denied";
+	//remove redirect token
+	HttpContext.Session.Remove(LoginSessionNames.loginRedirectToken);
 
-	(string reason, int reasoncode) = Model.GetReason();
+	Layout = "_LayoutLoginLogout";
+	ViewData["Title"] = "Access Denied";
 }
 
 <head>
@@ -17,29 +18,15 @@
 
 <body>
 	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv red center">@Html.Raw(reason)</div>
+		<div class="loginLogoutTextDiv red center">You Don't Have Access to This Page!</div>
 	</div>
 	<div class="loginLogoutDiv">
 		<!-- ah ah ah, you didn't say the magic word -->
 		<img id="dennis" src="~/images/gif/dennis.gif" />
 	</div>
 	<div class="loginLogoutButtonDiv">
-		@{
-			if (reasoncode == 1) //if user isn't logged in, show link to login page
-			{
-				<form method="post">
-					<button class="loginLogoutButton lLB1" type="submit">Login</button>
-				</form>
-			}
-			else if (reasoncode == 2) //if user has insufficient access, link them back to where they came from
-			{
-				<form method="post">
-					<button class="loginLogoutButton lLB2_left" type="submit">Login Page</button>
-				</form>
-				<form asp-page-handler="Return" method="post">
-					<button class="loginLogoutButton lLB2_right" type="submit">Main Menu</button>
-				</form>
-			}
-		}
+		<form method="post">
+			<button class="loginLogoutButton lLB1" type="submit">Return to Main Menu</button>
+		</form>
 	</div>
 </body>

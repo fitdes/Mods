@@ -9,7 +9,7 @@ namespace MODS.Utils.TestEngDb
         public int EngId { get; set; }
         public decimal? CoolantQuantity { get; set; }
         public int CoolantTypeId { get; set; }
-        public DateTime CoolantAdded { get; set; }
+        public DateTime CoolantUpdated { get; set; }
 
         public virtual CoolantType CoolantType { get; set; }
         public virtual Eng Eng { get; set; }

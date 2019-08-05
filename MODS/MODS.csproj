@@ -59,7 +59,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\css\objects\datePicker\images\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 
@@ -67,5 +66,9 @@
     <ProjectReference Include="..\FormsTablesLib\FormsTablesLib.csproj" />
     <ProjectReference Include="..\UtilitiesExtensionsLib\UtilitiesExtensionsLib.csproj" />
   </ItemGroup>
+  
+  <ItemGroup>
+	  <Content Update="wwwroot/**/*.db" CopyToPublishDirectory="Never" />
+	</ItemGroup>
 
 </Project>

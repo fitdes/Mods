@@ -5,9 +5,9 @@ VisualStudioVersion = 15.0.28010.2050
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MODS", "MODS\MODS.csproj", "{C3E81777-110E-4A4F-8445-C7BE77EF5AC4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UtilitiesExtensionsLib", "UtilitiesExtensionsLib\UtilitiesExtensionsLib.csproj", "{765D9281-21D9-4376-A253-3ACB6956DFA2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UtilitiesExtensionsLib", "UtilitiesExtensionsLib\UtilitiesExtensionsLib.csproj", "{765D9281-21D9-4376-A253-3ACB6956DFA2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FormsTablesLib", "FormsTablesLib\FormsTablesLib.csproj", "{8D96AD95-0F94-4DA0-98D6-FA79D5F859AD}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FormsTablesLib", "FormsTablesLib\FormsTablesLib.csproj", "{8D96AD95-0F94-4DA0-98D6-FA79D5F859AD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

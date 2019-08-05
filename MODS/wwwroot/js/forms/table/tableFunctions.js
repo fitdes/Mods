@@ -47,6 +47,31 @@ function tableListeners(editUpdate) {
 	});
 }
 
+function tableListenersOilCoolant() {
+	$("#editButton").on("click", function () {
+		showEditOnly();
+	});
+
+	for (var i = 0; i <= 1; i++) {
+		var accordion = $(".accordionButton").eq(i);
+		let j = i;
+		$(accordion).on("click", function () { accordionMenu(j) });
+	}
+
+	$("#fS_editFilterSubmit").on("click", function () {
+		tableFilterSort('filter', "edit");
+		accordionMenu(0);
+	});
+	$("#fS_editFilterReset").on("click", function () {
+		tableFilterSort('resetFilter', "edit");
+		accordionMenu(0);
+	});
+
+	$("#editFilter").on("click", "#editDefault", function () {
+		filterDropDownHide("edit");
+	});
+};
+
 //function to generate sort/filter options
 function generateSortFilter(editUpdate, sort) {
 	if (sort === undefined) {
@@ -62,20 +87,22 @@ function generateSortFilter(editUpdate, sort) {
 	for (var i = 0; i < table.rows[0].cells.length; i++) {
 		//get value
 		var header = table.rows[0].cells[i].innerHTML;
-		//add html and set
-		if (sort == true) {
-			sortHtml += "<label><input class=\"filterSortRadio\" name=\"" + editUpdate + "SortInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
-			$("#" + editUpdate + "Sort").html(sortHtml);
+		if (header != "Link") {
+			//add html and set
+			if (sort == true) {
+				sortHtml += "<label><input class=\"filterSortRadio\" name=\"" + editUpdate + "SortInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
+				$("#" + editUpdate + "Sort").html(sortHtml);
+			}
+			filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(/ /g, "") + "\" name=\"" + editUpdate + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label > <br />";
+			$("#" + editUpdate + "Filter").html(filterHtml);	
 		}
-		filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(" ", "") + "\" name=\"" + editUpdate + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label > <br />";
-		$("#" + editUpdate + "Filter").html(filterHtml);		
 	}
 	setTimeout(function () {
 		for (var i = 0; i < table.rows[0].cells.length; i++) {
 			//add listener for (filter) radio buttons
 			var header = table.rows[0].cells[i].innerHTML;
 			let j = i;
-			$("#" + editUpdate + "Filter").on("click", "#" + editUpdate + header.replace(" ", ""), function () {
+			$("#" + editUpdate + "Filter").on("click", "#" + editUpdate + header.replace(/ /g, ""), function () {
 				filterDropDown(j, editUpdate);
 			});
 		}

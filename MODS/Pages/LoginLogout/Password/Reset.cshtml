@@ -15,12 +15,13 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv grey">Enter Email Address Associated with MODS Account:</div>
-			<input class="loginLogoutTextInput" asp-for="Email" />
-			<span asp-validation-for="Email"></span>
+			<input class="loginLogoutTextInput" asp-for="email" />
+			<span asp-validation-for="email"></span>
 		</div>
 		<div class="loginLogoutDiv">
 			<div class="loginLogoutTextDiv red">@ViewData["Error"]</div>
 		</div>
+		<hr />
 		@{
 			if (!Convert.ToBoolean(ViewData["ButtonHide"]) == true) //if button has not been pressed yet
 			{

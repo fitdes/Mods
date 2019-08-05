@@ -1,8 +1,10 @@
 ﻿//load
 function boostLoad(formType) {
 	if (formType == "edt") {
+		$("#newBoost_manufacturerPn_input").prop("readonly", true);
+		$("#newBoost_manufacturerPn_input").addClass("fI_readOnly");
 		conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
-		setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0); }, 100);
+		setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false); }, 100);
 	}
 	else if (formType == "upd") {
 		$("#newBoost_type_dropDown").prop("disabled", true);
@@ -22,7 +24,7 @@ function boostListeners(formType) {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks && formType == "edt") {
 			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0); }, 100);
+			setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false); }, 100);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
@@ -30,7 +32,7 @@ function boostListeners(formType) {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks && formType == "edt") {
 			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0); }, 100);
+			setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false); }, 100);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
@@ -41,7 +43,7 @@ function boostListeners(formType) {
 		$("#newBoost_customerPn_dropDown").on("click", function () {
 			var dropDownClicks = $(this).data("dropDownClicks");
 			if (dropDownClicks) {
-				conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0)
+				conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false)
 			}
 			$(this).data("dropDownClicks", !dropDownClicks);
 		});

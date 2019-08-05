@@ -1,9 +1,11 @@
 ﻿function pistonLoad(formType, pistonMeasCheck) {
 	if (formType == "edt") {
+		$("#newPiston_description_input").prop("readonly", true);
+		$("#newPiston_description_input").addClass("fI_readOnly");
 		conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
-		setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0); }, 100);
+		setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false); }, 100);
 		if (pistonMeasCheck == "True") {
-			$("input:radio[name='PistonMeasCheck'][value='yes']").prop("checked", true);
+			$("input:radio[name='pistonMeasCheck'][value='yes']").prop("checked", true);
 			$("#newPistonCrevVolInput").prop("disabled", false);
 			$("#newPistonCrevVolInput").prop("hidden", false);
 			$("#newPistonCrevVolDiv").prop("hidden", false);
@@ -33,8 +35,8 @@
 }
 function pistonListeners(formType) {
 	//##### pistonmeas inputs #####
-	$("input:radio[name='PistonMeasCheck']").on("change", function () {
-		if ($("input:radio[name='PistonMeasCheck']:checked").val() == "yes") {
+	$("input:radio[name='pistonMeasCheck']").on("change", function () {
+		if ($("input:radio[name='pistonMeasCheck']:checked").val() == "yes") {
 			$("#newPistonCrevVolInput").prop("disabled", false);
 			$("#newPistonCrevVolInput").prop("hidden", false);
 			$("#newPistonCrevVolDiv").prop("hidden", false);
@@ -76,7 +78,7 @@ function pistonListeners(formType) {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks && formType == "edt") {
 			conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0); }, 100);
+			setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false); }, 100);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
@@ -85,7 +87,7 @@ function pistonListeners(formType) {
 	$("#newPiston_pn_dropDown").on("click", function () {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks && formType == "edt") {
-			conditionalAutoFill('newPiston', 'description', 'pn', 0);
+			conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});

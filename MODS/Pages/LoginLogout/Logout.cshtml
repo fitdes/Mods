@@ -11,19 +11,11 @@
 
 <body>
 	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv">Are you sure you want to log out?</div>
-		<div class="loginLogoutTextDiv">You will need to log back in to continue using the MODS system.</div>
+		<div class="loginLogoutTextDiv" style="text-align: center">Are you sure you want to log out?</div>
 	</div>
 	<div class="loginLogoutButtonDiv">
 		<form method="post">
-			<button class="loginLogoutButton lLB2_left" type="submit">Confirm Logout</button>
+			<button class="loginLogoutButton lLB1" type="submit">Confirm Logout</button>
 		</form>
-		<form asp-page-handler="CancelLogout" method="post">
-			<button class="loginLogoutButton lLB2_right" type="submit">Go Back</button>
-		</form>
-	</div>
-	<hr />
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv">Feedback: <a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a> (Opens Lotus Notes Mail Message)</div>
 	</div>
 </body>

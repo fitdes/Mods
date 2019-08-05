@@ -186,7 +186,7 @@ function redirectComponents(type) {
     }
     window.open("/Services/EngineComponents/New" + component + "/New" + component + "_EnterMenu", "_blank");
     var pathname = window.location.pathname;
-    var handler = "?handler=AJAXRedirect";
+    var handler = "?handler=AJAXSubForm";
     var actionpath = pathname + handler;
     $.ajax({
         dataType: 'json',
@@ -450,4 +450,40 @@ function tableTestRecord(value) {
 			alert("AJAX Request Failed");
 		}
 	});
-}
+};
+
+function testRecordTankCheck() {
+	//get values from form
+	var locationType = $("#engineTestRecord_location_input").val();
+	var tankType = $("#engineTestRecord_tank_dropDown").val();
+	var pathname = window.location.pathname;
+	var handler = "?handler=CheckTank";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			locationType: locationType,
+			tankType: tankType
+		},
+		success: function (data) {
+			if (data) {
+				//if fuel tank has changed --> enable inputs, show div
+				$("#fuelTank_datePicker").prop("disabled", false);
+				$("#fuelTank_timePicker").prop("disabled", false);
+				$("#fuelTank_dateTimeDiv").slideDown();
+			}
+			else {
+				//otherwise --> fuel tank unchanged
+				$("#fuelTank_datePicker").prop("disabled", true);
+				$("#fuelTank_timePicker").prop("disabled", true);
+				$("#fuelTank_dateTimeDiv").slideUp();
+			}
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});
+};

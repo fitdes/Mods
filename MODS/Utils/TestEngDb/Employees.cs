@@ -7,9 +7,11 @@ namespace MODS.Utils.TestEngDb
     {
         public Employees()
         {
+            EmployeePasswordResets = new HashSet<EmployeePasswordResets>();
             Eng = new HashSet<Eng>();
             Oil = new HashSet<Oil>();
             OilMeas = new HashSet<OilMeas>();
+            ServiceMessage = new HashSet<ServiceMessage>();
             TestRecord = new HashSet<TestRecord>();
         }
 
@@ -21,13 +23,15 @@ namespace MODS.Utils.TestEngDb
         public string InternalEmail { get; set; }
         public int? InternalNumber { get; set; }
         public int? AccessLevelId { get; set; }
-        public string PasswordEncrypted { get; set; }
+        public byte[] PasswordEncrypted { get; set; }
         public int? ProjectId { get; set; }
 
         public virtual Project Project { get; set; }
+        public virtual ICollection<EmployeePasswordResets> EmployeePasswordResets { get; set; }
         public virtual ICollection<Eng> Eng { get; set; }
         public virtual ICollection<Oil> Oil { get; set; }
         public virtual ICollection<OilMeas> OilMeas { get; set; }
+        public virtual ICollection<ServiceMessage> ServiceMessage { get; set; }
         public virtual ICollection<TestRecord> TestRecord { get; set; }
     }
 }

@@ -1,9 +1,11 @@
 ﻿function headLoad(formType, cylNo) {
 	if (formType == "edt") {
+		$("#newHead_description_input").prop("readonly", true);
+		$("#newHead_description_input").addClass("fI_readOnly");
 		conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
-		setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0); }, 200);
+		setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0, false, false); }, 200);
 		if (cylNo > 0) {
-			$("input:radio[name='HeadMeasCheck'][value='yes']").prop("checked", true);
+			$("input:radio[name='headMeasCheck'][value='yes']").prop("checked", true);
 			$("#newHeadCylNoInput").prop("disabled", false);
 			$("#newHeadCylNoInput").prop("hidden", false);
 			$("#newHeadCylNoDiv").prop("hidden", false);
@@ -35,8 +37,8 @@
 function headListeners(formType) {
 	//##### headmeas inputs #####
 	//enter data - show cylno input
-	$("input:radio[name='HeadMeasCheck']").on("change", function () {
-		if ($("input:radio[name='HeadMeasCheck']:checked").val() == "yes") {
+	$("input:radio[name='headMeasCheck']").on("change", function () {
+		if ($("input:radio[name='headMeasCheck']:checked").val() == "yes") {
 			$("#newHeadCylNoInput").prop("disabled", false);
 			$("#newHeadCylNoInput").prop("hidden", false);
 			$("#newHeadCylNoInput").val(0);
@@ -88,7 +90,7 @@ function headListeners(formType) {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks && formType == "edt") {
 			conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0); }, 100);
+			setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0, false, false); }, 100);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
@@ -97,7 +99,7 @@ function headListeners(formType) {
 	$("#newHead_pn_dropDown").on("click", function () {
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks && formType == "edt") {
-			conditionalAutoFill('newHead', 'description', 'pn', 0);
+			conditionalAutoFill('newHead', 'description', 'pn', 0, false, false);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});

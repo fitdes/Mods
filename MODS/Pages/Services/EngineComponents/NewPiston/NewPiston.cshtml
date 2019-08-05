@@ -38,56 +38,56 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newPiston_manufacturer_dropDown" asp-for="uManufacturer.Manufacturer1">@Html.Raw(Model.PistonDropDown("newPiston_manufacturer"))</select>
-		<span asp-validation-for="uManufacturer.Manufacturer1"></span>
+		<select class="formInput" id="newPiston_manufacturer_dropDown" asp-for="piston.Manufacturer">@Html.Raw(Model.PistonDropDown("newPiston_manufacturer"))</select>
+		<span asp-validation-for="piston.Manufacturer"></span>
 
 		<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>
 		@if (formType == "edt")
 		{
-			<select class="formInput" id="newPiston_pn_dropDown" asp-for="uPistonType.PistonPartNo"></select>
+			<select class="formInput" id="newPiston_pn_dropDown" asp-for="piston.PartNo"></select>
 		}
 		else
 		{
-			<input class="formInput" id="newPiston_pn_input" asp-for="uPistonType.PistonPartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonPartNo)" type="text" spellcheck="false" />
+			<input class="formInput" id="newPiston_pn_input" asp-for="piston.PartNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonPartNo)" type="text" spellcheck="false" />
 		}
-		<span asp-validation-for="uPistonType.PistonPartNo"></span>
+		<span asp-validation-for="piston.PartNo"></span>
 
 		<div class="formTextDiv">Piston Description:</div>
-		<input class="formInput" id="newPiston_description_input" asp-for="uPistonType.PistonTypeDesc" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonDescription)" type="text" />
-		<span asp-validation-for="uPistonType.PistonTypeDesc"></span>
+		<input class="formInput" id="newPiston_description_input" asp-for="piston.Description" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonDescription)" type="text" />
+		<span asp-validation-for="piston.Description"></span>
 
 		<div class="formTextDiv">Serial Number<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="uPiston.PistonSn" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonSerialNo)" type="text" />
-		<span asp-validation-for="uPiston.PistonSn"></span>
+		<input class="formInput" asp-for="piston.SerialNo" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonSerialNo)" type="text" />
+		<span asp-validation-for="piston.SerialNo"></span>
 
 		<div class="formTextDiv">Enter Piston Measurement Data Now?</div>
 		<div>
-			<label><input class="formRadioInput" asp-for="PistonMeasCheck" type="radio" value="yes" /><span>Yes</span></label>
-			<label><input class="formRadioInput" style="margin-left: 0.5%" asp-for="PistonMeasCheck" type="radio" value="no" checked="checked" /><span>No</span></label>
+			<label><input class="formRadioInput" asp-for="pistonMeasCheck" type="radio" value="yes" /><span>Yes</span></label>
+			<label><input class="formRadioInput" style="margin-left: 0.5%" asp-for="pistonMeasCheck" type="radio" value="no" checked="checked" /><span>No</span></label>
 		</div>
-		<span asp-validation-for="PistonMeasCheck"></span>
+		<span asp-validation-for="pistonMeasCheck"></span>
 
 		<hr id="newPistonHr" hidden="hidden" />
 
 		<div class="formTextDiv" id="newPistonCrevVolDiv" hidden="hidden">Crevice Volume (cm&#xB3 / 2 d.p.)<span style="color: red">*</span>:</div>
-		<input class="formInput" id="newPistonCrevVolInput" asp-for="uPistonMeas.CreviceVol" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonCreviceVol)" type="text" hidden="hidden" disabled="disabled" />
-		<span asp-validation-for="uPistonMeas.CreviceVol"></span>
+		<input class="formInput" id="newPistonCrevVolInput" asp-for="pistonMeas.CreviceVol" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonCreviceVol)" type="text" hidden="hidden" disabled="disabled" />
+		<span asp-validation-for="pistonMeas.CreviceVol"></span>
 
 		<div class="formTextDiv" id="newPistonButtGapDiv" hidden="hidden">Butt Gap (mm / 2 d.p.)<span style="color: red">*</span>:</div>
-		<input class="formInput" id="newPistonButtGapInput" asp-for="uPistonMeas.ButtGap" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonButtGap)" type="text" hidden="hidden" disabled="disabled" />
-		<span asp-validation-for="uPistonMeas.ButtGap"></span>
+		<input class="formInput" id="newPistonButtGapInput" asp-for="pistonMeas.ButtGap" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonButtGap)" type="text" hidden="hidden" disabled="disabled" />
+		<span asp-validation-for="pistonMeas.ButtGap"></span>
 
 		<div class="formTextDiv" id="newPistonCylVolDiv" hidden="hidden">Cylinder Volume (cm&#xB3 / 3 d.p.)<span style="color: red">*</span>:</div>
-		<input class="formInput" id="newPistonCylVolInput" asp-for="uPistonMeas.CylVol" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonCylVol)" type="text" hidden="hidden" disabled="disabled" />
-		<span asp-validation-for="uPistonMeas.CylVol"></span>
+		<input class="formInput" id="newPistonCylVolInput" asp-for="pistonMeas.CylVol" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonCylVol)" type="text" hidden="hidden" disabled="disabled" />
+		<span asp-validation-for="pistonMeas.CylVol"></span>
 
 		<div class="formTextDiv" id="newPistonRingGapDiv" hidden="hidden">Ring Gap (mm / 3 d.p.)<span style="color: red">*</span>:</div>
-		<input class="formInput" id="newPistonRingGapInput" asp-for="uPistonMeas.RingGap" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonRingGap)" type="text" hidden="hidden" disabled="disabled" />
-		<span asp-validation-for="uPistonMeas.RingGap"></span>
+		<input class="formInput" id="newPistonRingGapInput" asp-for="pistonMeas.RingGap" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonRingGap)" type="text" hidden="hidden" disabled="disabled" />
+		<span asp-validation-for="pistonMeas.RingGap"></span>
 
 		<div class="formTextDiv" id="newPistonCylNumDiv" hidden="hidden">Cylinder Number<span style="color: red">*</span>:</div>
-		<input class="formInput" id="newPistonCylNumInput" asp-for="uPistonMeas.CylNum" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonCylNum)" type="text" hidden="hidden" disabled="disabled" />
-		<span asp-validation-for="uPistonMeas.CylNum"></span>
+		<input class="formInput" id="newPistonCylNumInput" asp-for="pistonMeas.CylNum" value="@HttpContext.Session.GetString(EngineComponentsSessionNames.pistonCylNum)" type="text" hidden="hidden" disabled="disabled" />
+		<span asp-validation-for="pistonMeas.CylNum"></span>
 
 		<hr />
 		<div class="formTextDiv"><span style="color: red">*</span> Denotes Required Field</div>

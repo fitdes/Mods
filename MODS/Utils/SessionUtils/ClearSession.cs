@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using MODS.Utils.FuelDataUtils;
 
 namespace MODS.Utils.SessionUtils
 {
@@ -125,6 +126,9 @@ namespace MODS.Utils.SessionUtils
 				case "newCoolant":
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.coolantType);
 					http.HttpContext.Session.Remove(EngineComponentsSessionNames.coolantProductCode);
+					break;
+				case "fuelData":
+					http.HttpContext.Session.Remove(FuelGlobalNames.httpSessObj_FuelCert);
 					break;
 				default:
                     break;

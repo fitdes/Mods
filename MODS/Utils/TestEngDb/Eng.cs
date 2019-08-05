@@ -20,6 +20,7 @@ namespace MODS.Utils.TestEngDb
         public int EngId { get; set; }
         public int LocationTypeId { get; set; }
         public string EngNumb { get; set; }
+        public string EngDesc { get; set; }
         public int ProjectId { get; set; }
         public int EngTypeId { get; set; }
         public decimal Capacity { get; set; }
@@ -34,7 +35,6 @@ namespace MODS.Utils.TestEngDb
         public decimal? Cr { get; set; }
         public decimal? CrankThrow { get; set; }
         public decimal? PinOffset { get; set; }
-        public string EngDesc { get; set; }
 
         public virtual Employees Employee { get; set; }
         public virtual EngType EngType { get; set; }

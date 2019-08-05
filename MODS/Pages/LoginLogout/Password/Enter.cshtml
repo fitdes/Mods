@@ -1,0 +1,73 @@
+﻿@page "{id:length(64)}"
+@model MODS.Pages.LoginLogout.Password.EnterModel
+@{
+	//note - "{id:length(64)}" means that to access this page, link must have 64-character hash appended to the end
+	//ie. LoginLogout/Password/NewPasswordEntry/(64-character hash)
+	//hash and username entered by user are checked against sql db to ensure password reset link is valid
+
+	Layout = "_LayoutLoginLogout";
+	ViewData["Title"] = "Enter New Password";
+
+	//if user has been sent here because they are logging in for the first time --> display a message
+	bool firstTimeCheck = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.firstTimePasswordReset));
+	string firstTimeUserName = HttpContext.Session.GetString(LoginSessionNames.firstTimeUserName);
+	HttpContext.Session.Remove(LoginSessionNames.firstTimePasswordReset);
+	HttpContext.Session.Remove(LoginSessionNames.firstTimeUserName);
+}
+
+<head>
+	<link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
+
+	<script src="~/js/forms/loginLogout/password/enter.js" type="text/javascript"></script>
+</head>
+
+<body>
+	@if (firstTimeCheck)
+	{
+		<div class="loginLogoutTextDiv red" style="text-align: center">
+			You Are Logging In For the First Time.<br />
+			You Need to Enter a New Password.
+		</div>
+		<hr />
+	}
+	<form method="post" autocomplete="off" spellcheck="false">
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Username (Same as Windows Username):</div>
+			<input class="loginLogoutTextInput" id="userName" type="text" asp-for="resetUsername" value="@firstTimeUserName"/>
+			<span asp-validation-for="resetUsername"></span>
+		</div>
+		<hr />
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">New Password:</div>
+			<input class="loginLogoutTextInput" type="password" id="password1" autocomplete="new-password" asp-for="newPassword.NewPassword1" />
+			<span asp-validation-for="newPassword.NewPassword1"></span>
+			<div class="loginLogoutTextDiv red" id="passwordGuide" hidden="hidden">
+				Passwords must contain (at least) 1 uppercase letter, 1 lowercase letter,
+				1 number and 1 special character, and be at least 8 characters long
+			</div>
+		</div>
+		<hr />
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv grey">Confirm New Password:</div>
+			<input class="loginLogoutTextInput" type="password" id="password2" autocomplete="new-password" asp-for="newPassword.NewPassword2" />
+			<span asp-validation-for="newPassword.NewPassword2"></span>
+		</div>
+		<div class="loginLogoutDiv">
+			<div class="loginLogoutTextDiv">@ViewData["Error"]</div>
+			<div class="loginLogoutTextDiv">@Html.Raw(ViewData["NewLink"])</div>
+		</div>
+		<hr />
+		<div class="loginLogoutButtonDiv">
+			<button class="loginLogoutButton lLB1" type="submit">Update Password</button>
+		</div>
+	</form>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
+	<script>
+		enterListeners();
+	</script>
+
+</body>

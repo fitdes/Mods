@@ -1,0 +1,71 @@
+﻿@page
+@model MODS.Pages.LoginLogout.NewUserModel
+@{
+	//page to allow (admins only) to add new users
+
+	ViewData["Title"] = "New User Form";
+
+	ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
+
+	int[] accessLevels = { 5 };
+	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+</head>
+
+<body>
+
+	<form autocomplete="off" spellcheck="false" method="post">
+
+		<div class="formTextDiv grey">First Name<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="user.FirstName" />
+		<span asp-validation-for="user.FirstName"></span>
+
+		<div class="formTextDiv grey">Last Name<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="user.LastName" />
+		<span asp-validation-for="user.LastName"></span>
+
+		<div class="formTextDiv grey">Username<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="user.Username" />
+		<span asp-validation-for="user.Username"></span>
+
+		<div class="formTextDiv grey">Title:</div>
+		<input class="formInput" asp-for="user.Title" />
+		<span asp-validation-for="user.Title"></span>
+
+		<div class="formTextDiv grey">(Internal) Email<span style="color: red">*</span>:</div>
+		<input class="formInput" asp-for="user.Email" />
+		<span asp-validation-for="user.Email"></span>
+
+		<div class="formTextDiv grey">(Internal) Phone #:</div>
+		<input class="formInput" asp-for="user.Phone" />
+		<span asp-validation-for="user.Phone"></span>
+
+		<div class="formTextDiv grey">Access Level<span style="color: red">*</span>:</div>
+		<select class="formInput" asp-for="user.AccessLevel">@Html.Raw(Model.DropDownHTML("newUser_accessLevels"))</select>
+		<span asp-validation-for="user.AccessLevel"></span>
+
+		<hr />
+
+		<div class="formTextDiv red">
+			Password will be automatically set to "password".<br />
+			User will be prompted to change on first login.
+		</div>
+
+		<hr />
+
+		<div class="formSubmitButtonDiv">
+			<button class="formSubmitButton fB1">Submit</button>
+		</div>
+
+	</form>
+
+	@section scripts {
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
+</body>

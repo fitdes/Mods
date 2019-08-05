@@ -1,0 +1,58 @@
+﻿/* width/height */
+/* colour */
+/* transitions */
+/* border radius */
+/* bottom margin */
+/* shadow */
+/* header/footer */
+#modsTitleSpan {
+  right: 25%; }
+
+/* container divs */
+#newsDiv {
+  width: 70%;
+  margin-left: 0;
+  float: left; }
+
+#loginDiv {
+  width: 25%;
+  margin-left: 75%; }
+
+#dataDiv {
+  width: 100%; }
+
+/* text */
+.loginHeadingSpan {
+  color: #1e2a63;
+  font-size: 20px; }
+
+#loginPauseScrollingSpan {
+  color: lightgrey;
+  font-size: 10px;
+  float: right; }
+
+#loginErrorSpan {
+  color: red; }
+
+/* news carousel */
+.carouselDiv {
+  /* applies specifically to login page carousel only */
+  float: left; }
+
+/* form components */
+.formInput {
+  /* username and password fields */
+  width: 100%; }
+
+.formLinkButton {
+  width: 100%;
+  margin-left: 0; }
+
+/* links */
+a {
+  color: blue;
+  transition: color 0.1s ease-out; }
+
+a:hover {
+  color: red;
+  transition: color 0.1s ease-out; }
