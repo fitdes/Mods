@@ -327,7 +327,8 @@ function componentNo(formArea, componentNo, load) {	//optional load input avoids
 			}
 			//resize accordion container to fit
 			if (document.getElementById("engineConfig_injector_accordionPanel").style.maxHeight) {
-				document.getElementById("engineConfig_injector_accordionPanel").style.maxHeight = document.getElementById("engineConfig_injector_accordionPanel").scrollHeight + 20 + "px";
+				document.getElementById("engineConfig_injector_accordionPanel").style.maxHeight =
+					document.getElementById("engineConfig_injector_accordionPanel").scrollHeight + 20 + "px";
 			}
 			break;
 		case "engineConfig_boost":

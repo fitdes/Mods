@@ -391,11 +391,16 @@ function tableFilterSort(sortFilter, editUpdate) {
             value: value,
 			editUpdate: editUpdate
         },
-        success: function (data) {
-            var dataArr = $.parseJSON(data);
+		success: function (data) {
+			//get data array from server
+			var dataArr = $.parseJSON(data);
+			//element 1 is table html, element 2 is filter/sort display string
+			//set table html as new value
 			$("#" + editUpdate + "Table").html(dataArr[0]);
 			if (sortFilter.includes("sort") || sortFilter.includes("Sort")) {
+				//add sort display string as new value
 				$("#fS_" + editUpdate + "SortCurrentDiv").html(dataArr[1]);
+				//
 				if (sortFilter.includes("reset")) {
 					$("input[name='Sort_Inputs.Type']").val(["default"]);
 				}

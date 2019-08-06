@@ -97,6 +97,7 @@ function generateSortFilter(editUpdate, sort) {
 			$("#" + editUpdate + "Filter").html(filterHtml);	
 		}
 	}
+	//add listeners to the (filtering) radio buttons to make dropdowns appear/change dropdown values
 	setTimeout(function () {
 		for (var i = 0; i < table.rows[0].cells.length; i++) {
 			//add listener for (filter) radio buttons
