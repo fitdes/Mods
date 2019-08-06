@@ -17,12 +17,12 @@ using System.ComponentModel.DataAnnotations;
 namespace MODS.Pages.Services.FuelData
 {
 
-	public class FuelDataViewFormModel : PageModel
+    public class FuelDataViewFormModel : PageModel
     {
         [BindProperty]
         public List<decimal> pdfData { get; set; } = new List<decimal>();
         [BindProperty]
-		[Required(ErrorMessage = "Fuel Tank Required!")]
+        [Required(ErrorMessage = "Fuel Tank Required!")]
         public string fuelTankLocation { get; set; }
 
         //hosting environment for pdfs
@@ -32,31 +32,31 @@ namespace MODS.Pages.Services.FuelData
             env = _env;
         }
 
-		//function to build table containing pdf data
+        //function to build table containing pdf data
         public string BuildHtmlTable()
         {
-			//init html string
+            //init html string
             string html = string.Empty;
 
-			//get pdf data from session
+            //get pdf data from session
             PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
 
-			//build list of table rows
+            //build list of table rows
             fuel_certificate.TableRows = BuildHTMLTableElements.Build(fuel_certificate.TableRows, fuelDataTableInputColumnNo, fuelDataTableInputHtml);
 
-			//remove last column for each row --> don't want it to be displayed
+            //remove last column for each row --> don't want it to be displayed but instead use info to highlight cell if an error is present
             foreach (List<string> row in fuel_certificate.TableRows)
             {
-				row.RemoveAt(2);
+                row.RemoveAt(2);
             }
 
-			//add header row
-			fuel_certificate.TableRows.Insert(0, new List<string>
-			{
+            //add header row
+            fuel_certificate.TableRows.Insert(0, new List<string>
+            {
                "Test", "Result"
             });
 
-			//return
+            //return
             return HtmlBuilder.BuildTable(fuel_certificate.TableRows, true);
         }
 
@@ -82,9 +82,9 @@ namespace MODS.Pages.Services.FuelData
                 using (TestEngContext context = new TestEngContext())
                 {
                     fuel.TankTypeId = context.TankType
-						.Where(x => x.TankType1 == fuelTankLocation)
-						.Single()
-						.TankTypeId;
+                        .Where(x => x.TankType1 == fuelTankLocation)
+                        .Single()
+                        .TankTypeId;
                 }
 
                 //assign form values (from table) to database entity
@@ -119,14 +119,14 @@ namespace MODS.Pages.Services.FuelData
             }
         }
 
-		//dropdowns
+        //dropdowns
         public string DropDownHTML(string target, int componentNo = 0)
         {
             return FormInputs.DropDowns(target, i: componentNo);
         }
 
-		//constants for html table inputs
-		private static int fuelDataTableInputColumnNo = 1;
-		private static string fuelDataTableInputHtml = "<input type=\"text\" title=\"###REPLACETIT###\" value=\"###REPLACE###\" size=\"6\" name=\"pdfData ###INDEX###]\" />";
-	}
+        //constants for html table inputs
+        private static int fuelDataTableInputColumnNo = 1;
+        private static string fuelDataTableInputHtml = "<input type=\"text\" title=\"###REPLACETIT###\" value=\"###REPLACE###\" size=\"6\" name=\"pdfData[###INDEX###]\" />";
+    }
 }

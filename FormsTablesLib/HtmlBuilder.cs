@@ -22,6 +22,7 @@ namespace MODS.FormsTablesLib
         private static readonly string tBodyOpen = "<tbody>";
         private static readonly string tBodyClose = "</tbody>";
         private static readonly string bodyColumnOpen = "<td>";
+        private static readonly string bodyColumnOpenError = "<td bgcolor=\"red\">";
         private static readonly string bodyColumnClose = "</td>";
         #endregion
 
@@ -48,10 +49,10 @@ namespace MODS.FormsTablesLib
                 {
                     if (!(pI.GetIndexParameters().ToList().Count > 0))
                     {
-						tableHtml += headColumnOpen;
-						//replace placeholder strings --> dynamic linq queries can't parse special characters
-						tableHtml += pI.Name.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
-						tableHtml += headColumnClose;
+                        tableHtml += headColumnOpen;
+                        //replace placeholder strings --> dynamic linq queries can't parse special characters
+                        tableHtml += pI.Name.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
+                        tableHtml += headColumnClose;
                     }
                 }
                 tableHtml += rowClose + tHeadClose + tBodyOpen;
@@ -94,7 +95,7 @@ namespace MODS.FormsTablesLib
 
             return tableHTML;
         }
-        private static string BuildRow(List<string> row, string columnType)
+        private static string BuildRow(List<string> row, string columnType, bool isValid = true)
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
@@ -106,6 +107,8 @@ namespace MODS.FormsTablesLib
             rowHTML += rowClose;
             return rowHTML;
         }
+
+
         private static string BuildColumn(string value, string columnType)
         {
             string columnHTML = null;

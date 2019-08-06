@@ -111,7 +111,6 @@ namespace MODS.Utils.FuelDataUtils
                 new PdfDataTags.BookEnd("Oxygen", "Oxygen", "ASTM D6730 mod", "Gross", 3),
                 new PdfDataTags.BookEnd("Gross Cal. Val.", "Gross Calorific Value", "ASTM D240", "Net", 4),
                 new PdfDataTags.BookEnd("Net Cal. Val.", "Net Calorific Value", "ASTM D240", "Sample", 4)
-
             };
             return bookEnds;
         }

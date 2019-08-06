@@ -178,7 +178,7 @@ hr {
 #mySidenav button {
   position: fixed;
   left: -110px;
-  transition: 0.2s ease-out;
+  transition: 0.4s ease-out;
   padding: 15px;
   padding-left: 5px;
   width: 160px !important;

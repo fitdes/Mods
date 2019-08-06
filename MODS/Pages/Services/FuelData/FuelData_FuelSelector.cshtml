@@ -1,0 +1,70 @@
+﻿@page
+@using MODS.Utils.SessionUtils;
+@using MODS.Utils.TableUtils
+@model MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel
+
+@{
+    //page for selecting fuel data for viewing
+    ViewData["Title"] = "Fuel Data Picker";
+
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/FuelData/FuelData_MainMenu");
+
+
+
+    //table
+    var (updateHtml, _) = BuildTable.Build("Fuel", "single");
+
+    int[] accessLevels = { 1, 2, 3, 4, 5 };
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+}
+
+<head>
+
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+
+
+    <!--javascript-->
+    <script src="~/js/forms/fuelData/fuelSelector.js"></script>
+    <script src="~/js/accordionMenu.js" type="text/javascript"></script>
+    <script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
+
+    <meta name="viewport" content="width=device-width" />
+    <title>FuelData_FuelSelector</title>
+</head>
+<body>
+    <div class="formHeadingDiv">Select Fuel Tank</div>
+    <hr />
+
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="formTextDiv">Fuel Tank:</div>
+        <select asp-for="FuelType.TankTypeId" class="formInput" asp-items="ViewBag.TankTypeId"></select>
+        <span asp-validation-for="FuelType.TankTypeId"></span>
+        <hr />
+        <div class="formSubmitButtonDiv">
+            <button class="formSubmitButton fB1" type="submit" id="fuelSelector_Submit" asp-page-handler="Submit">Filter</button>
+        </div>
+        <hr />
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Fuel Entries</button>
+            <div class="accordionPanelDiv">
+                <div class="tableDiv">
+                    <table id="singleTable">@Html.Raw(updateHtml)</table>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        onLoad();
+        tableListeners("single");
+    </script>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
+</body>

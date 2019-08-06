@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{text:length(3)}/{id:int}"
 @model MODS.Pages.Services.FuelData.FuelDataViewFormModel
 @using Microsoft.AspNetCore.Http;
 @using MODS.Utils.FuelDataUtils
@@ -72,11 +72,11 @@
         </div>
         <hr />
         <div class="tankType">
-			<div class="formTextDiv">Fuel Tank<span style="color: red">*</span>:</div>
+            <div class="formTextDiv">Fuel Tank<span style="color: red">*</span>:</div>
             <select class="formInput" id="tankDropDown" asp-for="fuelTankLocation">
                 @Html.Raw(Model.DropDownHTML("fuelData_tank"))
             </select>
-			<span asp-validation-for="fuelTankLocation"></span>
+            <span asp-validation-for="fuelTankLocation"></span>
         </div>
         <hr />
         <div class="formSubmitButtonDiv">
