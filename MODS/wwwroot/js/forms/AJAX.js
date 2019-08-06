@@ -368,14 +368,14 @@ function ajaxAddChart(section) {
 
 function tableFilterSort(sortFilter, editUpdate) {
     var col = null;
-	var value = null;
-	if (sortFilter == "filter") {
-		col = $("input[name='" + editUpdate + "FilterInputs']:checked").val();
-		value = $("#fS_" + editUpdate + "Select").val();
+    var value = null;
+    if (sortFilter == "filter") {
+        col = $("input[name='" + editUpdate + "FilterInputs']:checked").val();
+        value = $("#fS_" + editUpdate + "Select").val();
     }
-	else if (sortFilter == "sort") {
-		col = $("input[name='" + editUpdate + "SortInputs']:checked").val();
-		value = $("input[name='" + editUpdate + "SortOrder']:checked").val();
+    else if (sortFilter == "sort") {
+        col = $("input[name='" + editUpdate + "SortInputs']:checked").val();
+        value = $("input[name='" + editUpdate + "SortOrder']:checked").val();
     }
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
@@ -386,26 +386,26 @@ function tableFilterSort(sortFilter, editUpdate) {
         type: 'POST',
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         data: {
-			sortFilter: sortFilter,
-			column: col,
+            sortFilter: sortFilter,
+            column: col,
             value: value,
-			editUpdate: editUpdate
+            editUpdate: editUpdate
         },
         success: function (data) {
             var dataArr = $.parseJSON(data);
-			$("#" + editUpdate + "Table").html(dataArr[0]);
-			if (sortFilter.includes("sort") || sortFilter.includes("Sort")) {
-				$("#fS_" + editUpdate + "SortCurrentDiv").html(dataArr[1]);
-				if (sortFilter.includes("reset")) {
-					$("input[name='Sort_Inputs.Type']").val(["default"]);
-				}
-			}
-			else {
-				$("#fS_" + editUpdate + "FilterCurrentDiv").html(dataArr[1]);
-				if (sortFilter.includes("reset")) {
-					$("input[name='Filter_Inputs.Type']").val(["default"]);
-					filterDropDownHide(editUpdate);
-				}
+            $("#" + editUpdate + "Table").html(dataArr[0]);
+            if ((sortFilter.indexOf("sort") >= 0) || (sortFilter.indexOf("Sort") >= 0)) {
+                $("#fS_" + editUpdate + "SortCurrentDiv").html(dataArr[1]);
+                if (sortFilter.indexOf("reset") >= 0) {
+                    $("input[name='Sort_Inputs.Type']").val(["default"]);
+                }
+            }
+            else {
+                $("#fS_" + editUpdate + "FilterCurrentDiv").html(dataArr[1]);
+                if (sortFilter.indexOf("reset") >= 0) {
+                    $("input[name='Filter_Inputs.Type']").val(["default"]);
+                    filterDropDownHide(editUpdate);
+                }
             }
         },
         error: function () {
@@ -414,76 +414,76 @@ function tableFilterSort(sortFilter, editUpdate) {
     });
 };
 function tableTestRecord(value) {
-	var pathname = window.location.pathname;
-	var handler = "?handler=BuildTable";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			sortFilter: "filter",
-			column: null,
-			value: value,
-			editUpdate: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
-		},
-		success: function (data) {
-			var dataArr = $.parseJSON(data);
-			$("#singleTable").html(dataArr[0]);
-			if (dataArr[0] != null) {
-				//redo hiding --> hide table only, show message but always keep dropdown
-				$("#singleTable").prop("hidden", false);
-				$("#noDataWarning").prop("hidden", true);
-				//resize panel
-				if (document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight) {
-					document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight = document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").scrollHeight + 20 + "px";
-				}
-			}
-			else {
-				$("#singleTable").prop("hidden", true);
-				$("#noDataWarning").prop("hidden", false);
-			}
-			$("#testRecordHistoryDiv").prop("hidden", false);
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+    var pathname = window.location.pathname;
+    var handler = "?handler=BuildTable";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            sortFilter: "filter",
+            column: null,
+            value: value,
+            editUpdate: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
+        },
+        success: function (data) {
+            var dataArr = $.parseJSON(data);
+            $("#singleTable").html(dataArr[0]);
+            if (dataArr[0] != null) {
+                //redo hiding --> hide table only, show message but always keep dropdown
+                $("#singleTable").prop("hidden", false);
+                $("#noDataWarning").prop("hidden", true);
+                //resize panel
+                if (document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight) {
+                    document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").style.maxHeight = document.getElementById("engineTestRecord_testRecordHistoryAccordionPanel").scrollHeight + 20 + "px";
+                }
+            }
+            else {
+                $("#singleTable").prop("hidden", true);
+                $("#noDataWarning").prop("hidden", false);
+            }
+            $("#testRecordHistoryDiv").prop("hidden", false);
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 };
 
 function testRecordTankCheck() {
-	//get values from form
-	var locationType = $("#engineTestRecord_location_input").val();
-	var tankType = $("#engineTestRecord_tank_dropDown").val();
-	var pathname = window.location.pathname;
-	var handler = "?handler=CheckTank";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			locationType: locationType,
-			tankType: tankType
-		},
-		success: function (data) {
-			if (data) {
-				//if fuel tank has changed --> enable inputs, show div
-				$("#fuelTank_datePicker").prop("disabled", false);
-				$("#fuelTank_timePicker").prop("disabled", false);
-				$("#fuelTank_dateTimeDiv").slideDown();
-			}
-			else {
-				//otherwise --> fuel tank unchanged
-				$("#fuelTank_datePicker").prop("disabled", true);
-				$("#fuelTank_timePicker").prop("disabled", true);
-				$("#fuelTank_dateTimeDiv").slideUp();
-			}
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});
+    //get values from form
+    var locationType = $("#engineTestRecord_location_input").val();
+    var tankType = $("#engineTestRecord_tank_dropDown").val();
+    var pathname = window.location.pathname;
+    var handler = "?handler=CheckTank";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            locationType: locationType,
+            tankType: tankType
+        },
+        success: function (data) {
+            if (data) {
+                //if fuel tank has changed --> enable inputs, show div
+                $("#fuelTank_datePicker").prop("disabled", false);
+                $("#fuelTank_timePicker").prop("disabled", false);
+                $("#fuelTank_dateTimeDiv").slideDown();
+            }
+            else {
+                //otherwise --> fuel tank unchanged
+                $("#fuelTank_datePicker").prop("disabled", true);
+                $("#fuelTank_timePicker").prop("disabled", true);
+                $("#fuelTank_dateTimeDiv").slideUp();
+            }
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 };
