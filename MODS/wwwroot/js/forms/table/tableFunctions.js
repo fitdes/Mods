@@ -1,6 +1,6 @@
 ﻿//static listeners
 function tableListeners(editUpdate) {
-	if (editUpdate == "single" || editUpdate == "edit") {	//to prevent two listeners getting attached to the same event
+    if (editUpdate == "single" || editUpdate == "edit" || editUpdate == "view") {	//to prevent two listeners getting attached to the same event
 		//##### accordion menus #####
 		for (var i = 0; i <= 1; i++) {
 			var accordion = $(".accordionButton").eq(i);
@@ -11,7 +11,8 @@ function tableListeners(editUpdate) {
 	//##### submit/reset buttons #####
 	switch (editUpdate) {
 		case "edit":
-		case "update":
+	    case "update":
+	    case "view":
 			$("#fS_" + editUpdate + "FilterSubmit").on("click", function () {
 				tableFilterSort('filter', editUpdate);
 				accordionMenu(n = (editUpdate != "edit") ? 0 : 1);
@@ -88,19 +89,22 @@ function generateSortFilter(editUpdate, sort) {
 		//get value
 		var header = table.rows[0].cells[i].innerHTML;
 		if (header != "Link") {
+		    //remove % signs
+		    //header = header.replace("%", "PCT");
 			//add html and set
 			if (sort == true) {
 				sortHtml += "<label><input class=\"filterSortRadio\" name=\"" + editUpdate + "SortInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
 				$("#" + editUpdate + "Sort").html(sortHtml);
 			}
-			filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(/ /g, "") + "\" name=\"" + editUpdate + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label > <br />";
+			filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(/ /g, "") + "\" name=\"" + editUpdate + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header.replace(/^ /, "") + "</label > <br />";
 			$("#" + editUpdate + "Filter").html(filterHtml);	
 		}
 	}
 	setTimeout(function () {
 		for (var i = 0; i < table.rows[0].cells.length; i++) {
 			//add listener for (filter) radio buttons
-			var header = table.rows[0].cells[i].innerHTML;
+		    var header = table.rows[0].cells[i].innerHTML;
+		    header = header.replace("%", "PCT");
 			let j = i;
 			$("#" + editUpdate + "Filter").on("click", "#" + editUpdate + header.replace(/ /g, ""), function () {
 				filterDropDown(j, editUpdate);

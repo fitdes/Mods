@@ -289,6 +289,7 @@ namespace MODS.Utils.TableUtils
         {
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='FuelData_Selector/upd/\" + FuelTypeId.ToString() + \"'>View<a />\")",
                 HeaderName = "Link" },
+            new TableColumn { SqlColumnName = "tankTypeId", HeaderName= "Fuel_Tank" },
             new TableColumn { SqlColumnName = "fuelType1", HeaderName= "Fuel_Type" },
             new TableColumn { SqlColumnName = "fuelBlendNo", HeaderName= "Fuel_Blend_No"},
             new TableColumn { SqlColumnName = "ron", HeaderName= "RON"},
@@ -306,15 +307,15 @@ namespace MODS.Utils.TableUtils
             new TableColumn { SqlColumnName = "e150", HeaderName= "E150"},
             new TableColumn { SqlColumnName = "e180", HeaderName= "E180"},
             new TableColumn { SqlColumnName = "ibp", HeaderName= "IBP"},
-            new TableColumn { SqlColumnName = "volEvap10", HeaderName= "_10PCT_Vol_Evap"},
-            new TableColumn { SqlColumnName = "volEvap20", HeaderName= "_20PCT_Vol_Evap"},
-            new TableColumn { SqlColumnName = "volEvap30", HeaderName= "_30PCT_Vol_Evap" },
-            new TableColumn { SqlColumnName = "volEvap40", HeaderName= "_40PCT_Vol_Evap" },
-            new TableColumn { SqlColumnName = "volEvap50", HeaderName= "_50PCT_Vol_Evap" },
-            new TableColumn { SqlColumnName = "volEvap60", HeaderName= "_60PCT_Vol_Evap" },
-            new TableColumn { SqlColumnName = "volEvap70", HeaderName= "_70PCT_Vol_Evap" },
-            new TableColumn { SqlColumnName = "volEvap80", HeaderName= "_80PCT_Vol_Evap" },
-            new TableColumn { SqlColumnName = "volEvap90", HeaderName= "_90PCT_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap10", HeaderName= "_10pc_Vol_Evap"},
+            new TableColumn { SqlColumnName = "volEvap20", HeaderName= "_20pc_Vol_Evap"},
+            new TableColumn { SqlColumnName = "volEvap30", HeaderName= "_30pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap40", HeaderName= "_40pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap50", HeaderName= "_50pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap60", HeaderName= "_60pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap70", HeaderName= "_70pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap80", HeaderName= "_80pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "volEvap90", HeaderName= "_90pc_Vol_Evap" },
             new TableColumn { SqlColumnName = "fbp", HeaderName= "FBP"},
             new TableColumn { SqlColumnName = "residue", HeaderName= "Residue"},
             new TableColumn { SqlColumnName = "cetaneNo",HeaderName= "Cetane_No" },
@@ -331,6 +332,8 @@ namespace MODS.Utils.TableUtils
             new TableColumn { SqlColumnName = "CoolantType1", HeaderName = "Coolant_Type" },
             new TableColumn { SqlColumnName = "ProductCode", HeaderName = "Product_Code" }
         };
+
+        public static List<TableColumn> Type { get; internal set; }
         #endregion
 
 

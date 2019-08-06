@@ -5,7 +5,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using MODS.Utils.TableUtils;
 using MODS.Utils.TestEngDb;
+using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -51,7 +53,11 @@ namespace MODS.Pages.Services.FuelData
                 return Page();
             }
         }
-
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate, string tableType = "Fuel")
+        {
+            var (html, display) = BuildTable.Build(tableType, editUpdate, sortFilter, ConvertColumnNames.Convert2(TableColumnLists.fuelTableColumns, column), value);
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        }
 
     }
 }

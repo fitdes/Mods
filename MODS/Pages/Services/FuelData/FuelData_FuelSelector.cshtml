@@ -14,7 +14,7 @@
 
 
     //table
-    var (updateHtml, _) = BuildTable.Build("Fuel", "single");
+    var (viewHtml, _) = BuildTable.Build("Fuel", "single");
 
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
@@ -26,42 +26,57 @@
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
     <link rel="stylesheet" href="~/css/accordion.min.css" />
-
+    <link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
 
     <!--javascript-->
-    <script src="~/js/forms/fuelData/fuelSelector.js"></script>
-    <script src="~/js/accordionMenu.js" type="text/javascript"></script>
-    <script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
+    <script type="text/javascript" src="~/js/forms/fuelData/fuelSelector.js"></script>
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+    <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
+    <script type="text/javascript" src="~/js/forms/enterMenus/enterMenu.js"></script>
+    <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
 
     <meta name="viewport" content="width=device-width" />
     <title>FuelData_FuelSelector</title>
 </head>
 <body>
-    <div class="formHeadingDiv">Select Fuel Tank</div>
+    <div class="formHeadingDiv">View Fuel Data</div>
     <hr />
-
-    <form method="post" autocomplete="off" spellcheck="false">
-        <div class="formTextDiv">Fuel Tank:</div>
-        <select asp-for="FuelType.TankTypeId" class="formInput" asp-items="ViewBag.TankTypeId"></select>
-        <span asp-validation-for="FuelType.TankTypeId"></span>
-        <hr />
-        <div class="formSubmitButtonDiv">
-            <button class="formSubmitButton fB1" type="submit" id="fuelSelector_Submit" asp-page-handler="Submit">Filter</button>
-        </div>
-        <hr />
-        <div class="accordionDiv">
-            <button class="accordionButton" type="button">Fuel Entries</button>
-            <div class="accordionPanelDiv">
-                <div class="tableDiv">
-                    <table id="singleTable">@Html.Raw(updateHtml)</table>
+    <div>
+        <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
+        @*<div id="enterMenuEditDiv">*@
+        <div id="enterMenuViewDiv">
+            <form method="post">
+                <div class="accordionDiv">
+                    <button class="accordionButton" type="button">Filter Data</button>
+                    <div class="accordionPanelDiv">
+                        <div class="filterSortDiv" id="viewFilter">
+                            <div class="filterSortTextDiv">Filter By:</div>
+                            <label><input class="filterSortRadio" id="viewDefault" name="viewFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
+                        </div>
+                        <div class="filterSortDiv fS_filterValues" id="fS_view" style="display: none">
+                            <div class="filterSortTextDiv">Value:</div>
+                            <select class="filterSortSelect" id="fS_viewSelect" style="display: none"></select>
+                        </div>
+                        <div class="filterSortDiv">
+                            <div class="filterSortTextDiv">Current Filters:</div>
+                            <div id="fS_viewFilterCurrentDiv">Default</div>
+                        </div>
+                        <div class="filterSortDiv fS_buttons">
+                            <button class="filterSortButton" id="fS_viewFilterSubmit" type="button">Filter</button>
+                            <button class="filterSortButton" id="fS_viewFilterReset" type="button">Reset</button>
+                        </div>
+                    </div>
                 </div>
+            </form>
+            <div class="tableDiv">
+                <table id="viewTable">@Html.Raw(viewHtml)</table>
             </div>
         </div>
-    </form>
-
+    </div>
     <script>
         onLoad();
-        tableListeners("single");
+        tableListeners("view");
+        generateSortFilter("view", false);
     </script>
 
     @section Scripts {
