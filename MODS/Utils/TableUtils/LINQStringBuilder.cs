@@ -2,6 +2,7 @@
 using MODS.Utils.SessionUtils;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using UtilitiesExtensionsLib.Extensions;
 using UtilitiesExtensionsLib.Utilities;
@@ -119,14 +120,15 @@ namespace MODS.Utils.TableUtils
                             rowFilterValues.RemoveAt(index);
                             rowFilterValues.RemoveAt(index);
                         }
-                        rowFilters.Add(colSpace[0].Trim());
-                        rowFilters.Add(colSpace[1].Trim());
+                        for (int i = 0; i < colSpace.Length; i++)
+                        {
+                            rowFilters.Add(colSpace[i].Trim());
+                        }
                         if (value.Contains(","))
                             value = value.Replace(",", "");
                         string[] valueSpace = value.Split(" ", 2);
                         rowFilterValues.Add(valueSpace[0].Trim());
                         rowFilterValues.Add(valueSpace[1].Trim());
-
                     }
                     else
                     {
@@ -156,7 +158,10 @@ namespace MODS.Utils.TableUtils
             {
                 for (int i = 0; i < rowFilters.Count; i++)
                 {
-                    if (DateTime.TryParse(rowFilterValues[i], out DateTime dt))
+                    //test if content is correct format before trying to convert
+                    string[] dtFormatExact = { "yyyy-MM-dd HH:mm:ss", "dd/MM/yyyy HH:mm:ss" };
+                    if (DateTime.TryParseExact(rowFilterValues[i], dtFormatExact,
+                        new CultureInfo("en-US"), DateTimeStyles.None, out DateTime dt))
                     {
                         rowFilterString += rowFilters[i] + " = Convert.ToDateTime(\"" + dt + "\")";
                     }

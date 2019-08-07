@@ -290,6 +290,7 @@ namespace MODS.Utils.TableUtils
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='FuelData_Selector/upd/\" + FuelTypeId.ToString() + \"'>View<a />\")",
                 HeaderName = "Link" },
             new TableColumn { SqlColumnName = "tankTypeId", HeaderName= "Fuel_Tank" },
+            new TableColumn { SqlColumnName = "fuelTypeUpdated", HeaderName= "Date_Added" },
             new TableColumn { SqlColumnName = "fuelType1", HeaderName= "Fuel_Type" },
             new TableColumn { SqlColumnName = "fuelBlendNo", HeaderName= "Fuel_Blend_No"},
             new TableColumn { SqlColumnName = "ron", HeaderName= "RON"},
