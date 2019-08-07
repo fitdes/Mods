@@ -148,8 +148,8 @@ namespace MODS.Utils.FuelDataUtils
                     {
                         tableRow.Add(new List<string>
                     {
-                        "AFRStOx","NaN","Fail"
-                    });
+                            "AFRStOx","NaN","Fail"
+                        });
                     }
 
                     if (carbon != null && hydrogen != null && oxygen != null)
@@ -158,16 +158,16 @@ namespace MODS.Utils.FuelDataUtils
                         if ((Math.Abs(hcoSanity.Value - 100.0)) < 1)
                         {
                             tableRow.Add(new List<string>
-                {
-                    "H+C+O",Math.Round((Double)hcoSanity,2).ToString(),"Pass"
-                });
+                            {
+                                "H+C+O",Math.Round((Double)hcoSanity,2).ToString(),"Pass"
+                            });
                         }
                         else
                         {
                             tableRow.Add(new List<string>
-                {
-                    "H+C+O",Math.Round((Double)hcoSanity,2).ToString(),"Fail"
-                });
+                            {
+                                "H+C+O",Math.Round((Double)hcoSanity,2).ToString(),"Fail"
+                            });
                         }
                     }
                     else

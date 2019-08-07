@@ -64,7 +64,7 @@
 			"wwwroot/css/objects/formElements/formButtons.min.css",
 			"wwwroot/css/objects/formElements/formInputs.min.css",
 			"wwwroot/css/objects/formElements/formTextDivs.min.css",
-			"wwwroot/css/objects/formElements/formTables.min.css"
+      "wwwroot/css/objects/formElements/formTables.min.css"
 		]
 	},
 	//login/logout form elements

@@ -88,7 +88,15 @@ namespace MODS.FormsTablesLib
                 }
                 else
                 {
-                    tableHTML += BuildRow(rows[i], "body");
+                    // check whether has true value to highlight cell
+                    if (rows[i][1].Contains("Pass") || isValidate == false)
+                    {
+                        tableHTML += BuildRow(rows[i], "body");
+                    }
+                    else
+                    {
+                        tableHTML += BuildRow(rows[i], "body", false);
+                    }
                 }
             }
             tableHTML += tBodyClose;
@@ -99,17 +107,19 @@ namespace MODS.FormsTablesLib
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
+            bool firstCol = true;
             rowHTML += rowOpen;
             foreach (string s in row)
             {
-                rowHTML += BuildColumn(s, columnType);
+                rowHTML += BuildColumn(s, columnType, (firstCol ? true : isValid));
+                firstCol = false;
             }
             rowHTML += rowClose;
             return rowHTML;
         }
 
 
-        private static string BuildColumn(string value, string columnType)
+        private static string BuildColumn(string value, string columnType, bool isValid)
         {
             string columnHTML = null;
             string startTag = null;
@@ -121,7 +131,7 @@ namespace MODS.FormsTablesLib
             }
             else
             {
-                startTag = bodyColumnOpen;    //<td>
+                startTag = (isValid ? bodyColumnOpen : bodyColumnOpenError);    //<td>
                 endTag = bodyColumnClose;
             }
             columnHTML += startTag;

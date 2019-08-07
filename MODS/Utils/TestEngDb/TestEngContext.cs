@@ -63,21 +63,23 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Wis> Wis { get; set; }
         public virtual DbSet<WisLocal> WisLocal { get; set; }
 
-		public static string GetConnectionString()
-		{
-			return Startup.ConnectionString;
-		}
+        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
 
-		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-		{
-			if (!optionsBuilder.IsConfigured)
-			{
-				var con = GetConnectionString();
-				optionsBuilder.UseSqlServer(con);
-			}
-		}
+        public static string GetConnectionString()
+        {
+            return Startup.ConnectionString;
+        }
 
-		protected override void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if (!optionsBuilder.IsConfigured)
+            {
+                var con = GetConnectionString();
+                optionsBuilder.UseSqlServer(con);
+            }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.4-servicing-10062");
 
@@ -913,6 +915,14 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.FuelTypeId).HasColumnName("fuelTypeId");
 
+                entity.Property(e => e.AfrStoich)
+                    .HasColumnName("afrStoich")
+                    .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.AfrStoichOxy)
+                    .HasColumnName("afrStoichOxy")
+                    .HasColumnType("decimal(4, 2)");
+
                 entity.Property(e => e.Carbon)
                     .HasColumnName("carbon")
                     .HasColumnType("decimal(4, 2)");
@@ -976,6 +986,14 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("grossCalVal")
                     .HasColumnType("decimal(4, 2)");
 
+                entity.Property(e => e.HcRatio)
+                    .HasColumnName("hcRatio")
+                    .HasColumnType("decimal(4, 3)");
+
+                entity.Property(e => e.Hpluscpluso)
+                    .HasColumnName("hpluscpluso")
+                    .HasColumnType("decimal(5, 2)");
+
                 entity.Property(e => e.Hydrogen)
                     .HasColumnName("hydrogen")
                     .HasColumnType("decimal(4, 2)");
@@ -991,6 +1009,10 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.NetCalVal)
                     .HasColumnName("netCalVal")
                     .HasColumnType("decimal(4, 2)");
+
+                entity.Property(e => e.OcRatio)
+                    .HasColumnName("ocRatio")
+                    .HasColumnType("decimal(6, 5)");
 
                 entity.Property(e => e.Oxygen)
                     .HasColumnName("oxygen")

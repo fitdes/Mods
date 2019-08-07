@@ -10,6 +10,8 @@ namespace MODS.Utils.FuelDataUtils
         public static List<PdfDataTags.BookEnd> GenerateBookends(string fuel)
         {
             List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>();
+            //foreach (string fuelType in
+
             if (fuel == FuelGlobalNames.gas_95)
             {
                 bookEnds.AddRange(Gas_95E10());
@@ -17,6 +19,10 @@ namespace MODS.Utils.FuelDataUtils
             else if (fuel == FuelGlobalNames.gas_98)
             {
                 bookEnds.AddRange(Gas_98E0());
+            }
+            else if (fuel == FuelGlobalNames.gas_102)
+            {
+                bookEnds.AddRange(Gas_102());
             }
             else if (fuel == FuelGlobalNames.diesel)
             {
@@ -93,6 +99,40 @@ namespace MODS.Utils.FuelDataUtils
                 new PdfDataTags.BookEnd("90% Vol. Evap.", "90% Volume Evaporated", "ASTM D86", "95%", 4),
                 new PdfDataTags.BookEnd("FBP", "FBP", "ASTM D86", "Residue", 4, '\0', 210.0),
                 new PdfDataTags.BookEnd("Residue", "Residue", "ASTM D86", "Sample", 2)
+            };
+            return bookEnds;
+        }
+
+        private static List<PdfDataTags.BookEnd> Gas_102()
+        {
+            List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>
+            {
+                new PdfDataTags.BookEnd("RON", "RON", "EN ISO 5164", "MON", 4, 101.5, 102.5),
+                new PdfDataTags.BookEnd("MON", "MON", "EN ISO 5163", "Density", 3),
+                new PdfDataTags.BookEnd("Density", "15°C", "ISO 12185", "DVPE", 5),
+                new PdfDataTags.BookEnd("Sulfur", "Sulfur", "EN ISO 20846", "PIONA", 2, '\0', 10.0),
+                new PdfDataTags.BookEnd("Ethanol", "Ethanol", "ASTM D6730 mod", "MTBE", 2, 3.7, 4.1),
+                new PdfDataTags.BookEnd("Carbon", "Carbon", "ASTM D6730 mod", "Hydrogen", 4),
+                new PdfDataTags.BookEnd("Hydrogen", "Hydrogen", "ASTM D6730 mod", "OxygenASTM", 4),
+                new PdfDataTags.BookEnd("Oxygen", "OxygenASTM", "ASTM D6730 mod", "Gross", 3),
+                new PdfDataTags.BookEnd("Gross Cal. Val.", "Gross Calorific Value", "ASTM D240", "Net", 4),
+                new PdfDataTags.BookEnd("Net Cal. Val.", "Net Calorific Value", "ASTM D240", "CONFIDENTIAL", 4),
+                new PdfDataTags.BookEnd("E70", "E70", "EN ISO 3405", "E100", 3, 20.0, 48.0),
+                new PdfDataTags.BookEnd("E100", "E100", "EN ISO 3405", "E150", 3, 46.0, 71.0),
+                new PdfDataTags.BookEnd("E150", "E150", "EN ISO 3405", "E180", 3, 75.0),
+                new PdfDataTags.BookEnd("E180", "E180", "EN ISO 3405", "IBP", 3),
+                new PdfDataTags.BookEnd("IBP", "IBP", "EN ISO 3405", "10%", 3),
+                new PdfDataTags.BookEnd("10% Vol. Evap.", "10% Volume Evaporated", "EN ISO 3405", "20%", 3),
+                new PdfDataTags.BookEnd("20% Vol. Evap.", "20% Volume Evaporated", "EN ISO 3405", "30%", 3),
+                new PdfDataTags.BookEnd("30% Vol. Evap.", "30% Volume Evaporated", "EN ISO 3405", "40%", 3),
+                new PdfDataTags.BookEnd("40% Vol. Evap.", "40% Volume Evaporated", "EN ISO 3405", "50%", 3),
+                new PdfDataTags.BookEnd("50% Vol. Evap.", "50% Volume Evaporated", "EN ISO 3405", "60%", 4),
+                new PdfDataTags.BookEnd("60% Vol. Evap.", "60% Volume Evaporated", "EN ISO 3405", "70%", 4),
+                new PdfDataTags.BookEnd("70% Vol. Evap.", "70% Volume Evaporated", "EN ISO 3405", "80%", 4),
+                new PdfDataTags.BookEnd("80% Vol. Evap.", "80% Volume Evaporated", "EN ISO 3405", "90%", 4),
+                new PdfDataTags.BookEnd("90% Vol. Evap.", "90% Volume Evaporated", "EN ISO 3405", "95%", 4),
+                new PdfDataTags.BookEnd("FBP", "FBP", "EN ISO 3405", "Residue", 4, '\0', 210.0),
+                new PdfDataTags.BookEnd("Residue", "Residue", "EN ISO 3405", "Sample", 2)
             };
             return bookEnds;
         }

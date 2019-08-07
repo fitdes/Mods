@@ -1,4 +1,4 @@
-﻿@page "{text:length(3)}/{id:int}"
+﻿@page
 @model MODS.Pages.Services.FuelData.FuelDataViewFormModel
 @using Microsoft.AspNetCore.Http;
 @using MODS.Utils.FuelDataUtils
@@ -10,8 +10,6 @@
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_MainMenu");
 
-    PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-
     byte[] pdfArray;
     string base64PDF = string.Empty;
     string fileName = string.Empty;
@@ -21,7 +19,9 @@
     string pdfName = string.Empty;
     Microsoft.AspNetCore.Html.IHtmlContent tableHtml = null;
     //pdf name
-    PdfDataTags.DataAndSourceDoc pdf = null;
+    //PdfDataTags.DataAndSourceDoc pdf = null;
+
+    PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
 
     if (dataandSourceDoc != null)
     {
@@ -36,8 +36,12 @@
 
         tableHtml = Html.Raw(Model.BuildHtmlTable());
         //pdf name
-        pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-        pdfName = pdf.MetaData.FileName;
+        //pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+        pdfName = dataandSourceDoc.MetaData.FileName;
+    }
+    else
+    {
+
     }
     int[] accessLevels = { 1, 2, 3, 4, 5 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
@@ -64,7 +68,7 @@
         <hr />
         <div class="fuelDataDiv" id="fuelInfo">
             <div id="left">
-                <table>@tableHtml</table>
+                <table id="fuelData">@tableHtml</table>
             </div>
             <div id="right">
                 <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=140"></iframe>

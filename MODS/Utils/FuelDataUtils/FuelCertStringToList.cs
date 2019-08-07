@@ -6,10 +6,10 @@ using System.Text.RegularExpressions;
 
 namespace MODS.Utils.FuelDataUtils
 {
-	public class FuelCertStringToList
+    public class FuelCertStringToList
     {
         #region warning messages
-        private static readonly string analysisWarning = "-Method mismatch-";
+        private static readonly string analysisWarning = "Method: ";
         private static readonly string lowerWarning = "-Under-";
         private static readonly string upperWarning = "-Over-";
         private static readonly string NaN = "-NaN-";
@@ -34,19 +34,19 @@ namespace MODS.Utils.FuelDataUtils
                 string tempMethod = bookEnd.StrMiddle;
                 string lineTemp = string.Empty;
 
-                if (IsContained(tempMethod," zxz "))
+                if (IsContained(tempMethod, " zxz "))
                 {
                     int erCount = 0;
                     tempMethod = DataCharactersStart(bookEnd.StrMiddle, 0, bookEnd.StrMiddle.IndexOf(" zxz "));
                     if (IsContained(line, tempMethod))
                     {
                         bookEnd.StrMiddle = tempMethod;
-                        lineTemp = DataCharactersStart(line, line.IndexOf(tempMethod)+tempMethod.Count()+4,6);
+                        lineTemp = DataCharactersStart(line, line.IndexOf(tempMethod) + tempMethod.Count() + 4, 6);
                     }
                     else
                     {
                         erCount++;
-                        tempMethod = DataCharactersEnd(bookEnd.StrMiddle, bookEnd.StrMiddle.IndexOf(" zxz ")-2);
+                        tempMethod = DataCharactersEnd(bookEnd.StrMiddle, bookEnd.StrMiddle.IndexOf(" zxz ") - 2);
                         if (IsContained(line, tempMethod))
                         {
                             bookEnd.StrEnd = tempMethod;
@@ -56,15 +56,15 @@ namespace MODS.Utils.FuelDataUtils
                     }
                     if (erCount > 0)
                     {
-                        comment += analysisWarning;
+                        comment += analysisWarning + tempMethod;
                     }
                 }
                 else
                 {
                     //if (!line.Contains(tempMethod))
-                    if (!IsContained(line,tempMethod))
+                    if (!IsContained(line, tempMethod))
                     {
-                        comment += analysisWarning;
+                        comment += analysisWarning + tempMethod;
                     }
                 }
 
@@ -73,7 +73,7 @@ namespace MODS.Utils.FuelDataUtils
                 {
                     lineTemp = DataCharactersEnd(line, bookEnd);
                 }
-                
+
 
                 //EXCEPTION SECTION - pdf's are not fun to mine
                 //fuel blend number exception
@@ -183,17 +183,17 @@ namespace MODS.Utils.FuelDataUtils
                 comment += noWarning;
             }
 
-			//TableRow row = new TableRow
-			//{
-			//    Columns = new List<TableColumn>
-			//    {
-			//        new TableColumn {Value = bookEnd.Column},
-			//        new TableColumn {Value = line},
-			//        new TableColumn {Value = comment}
-			//    }
-			//};
+            //TableRow row = new TableRow
+            //{
+            //    Columns = new List<TableColumn>
+            //    {
+            //        new TableColumn {Value = bookEnd.Column},
+            //        new TableColumn {Value = line},
+            //        new TableColumn {Value = comment}
+            //    }
+            //};
 
-			return new List<string> { bookEnd.Column, line, comment };
+            return new List<string> { bookEnd.Column, line, comment };
         }
         private static string DataCharactersEnd(string s, PdfDataTags.BookEnd bookEnd, int corrFact = 1)
         {

@@ -1,6 +1,6 @@
 ﻿namespace MODS.Utils.FuelDataUtils
 {
-	public class FuelGlobalNames
+    public class FuelGlobalNames
     {
         //http session objects
         public static readonly string httpSessObj_FuelCert = "FuelData_NewCert";
@@ -18,9 +18,10 @@
         //fuel types
         public static readonly string gas_95 = "95 E10";
         public static readonly string gas_98 = "98 E0";
+        public static readonly string gas_102 = "102";
         public static readonly string diesel = "Diesel";
 
-		//pdf
-		public static readonly string pdfName = "fuelData_pdfName";
+        //pdf
+        public static readonly string pdfName = "fuelData_pdfName";
     }
 }

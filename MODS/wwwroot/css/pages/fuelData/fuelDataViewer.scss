@@ -42,8 +42,10 @@ table input {
 	width: 100%;
 	border-left: 4px;
 }
-tbody {
-	max-height: 655px !important;
+
+#fuelData tbody {
+    max-height: 655px !important;
+    overflow-y: scroll;
 }
 th, td, tr td:first-child, tr th:first-child {
     min-width: 125px;

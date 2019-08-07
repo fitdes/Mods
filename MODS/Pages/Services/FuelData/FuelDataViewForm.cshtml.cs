@@ -13,6 +13,7 @@ using UtilitiesExtensionsLib.Extensions;
 using System.Linq;
 using MODS.Utils.FormUtils;
 using System.ComponentModel.DataAnnotations;
+using System;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -72,7 +73,14 @@ namespace MODS.Pages.Services.FuelData
                 PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
                 fuel.FuelType1 = fuel_certificate.MetaData.FuelType;
                 fuel.FuelBlendNo = fuel_certificate.MetaData.FuelBlend;
-                //fuel.Date = fuel_certificate.MetaData.Date;
+                if (DateTime.TryParse(fuel_certificate.MetaData.Date, out DateTime dt))
+                {
+                    fuel.FuelTypeUpdated = dt;
+                }
+                else
+                {
+                    fuel.FuelTypeUpdated = DateTime.Now;
+                }
 
                 //pdf
                 fuel.PdfBytes = fuel_certificate.SourceFileBytes;
@@ -81,19 +89,20 @@ namespace MODS.Pages.Services.FuelData
                 //user chosen tank #
                 using (TestEngContext context = new TestEngContext())
                 {
+
                     fuel.TankTypeId = context.TankType
-                        .Where(x => x.TankType1 == fuelTankLocation)
-                        .Single()
-                        .TankTypeId;
-                }
+                    .Where(x => x.TankType1 == fuelTankLocation)
+                    .Single()
+                    .TankTypeId;
 
-                //assign form values (from table) to database entity
-                fuel = FuelPDFToParameters.Assign(fuel, pdfData);
+                    //assign form values (from table) to database entity
+                    fuel = FuelPDFToParameters.Assign(fuel, pdfData);
 
-                //save in db
-                using (TestEngContext context = new TestEngContext())
-                {
+                    //save in db
                     context.FuelType.Add(fuel);
+                    //random buggy thing
+                    //fuel.FuelTypeId = 0;
+
                     context.SaveChanges();
                 }
 
