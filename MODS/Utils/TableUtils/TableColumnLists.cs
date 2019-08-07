@@ -337,6 +337,47 @@ namespace MODS.Utils.TableUtils
         public static List<TableColumn> Type { get; internal set; }
         #endregion
 
+        #region Legacy fuel
+        public static List<TableColumn> fuelTableColumnsLegacy = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "tankTypeId", HeaderName= "Fuel_Tank" },
+            new TableColumn { SqlColumnName = "nominalGrade", HeaderName= "Fuel_Type" },
+            new TableColumn { SqlColumnName = "dropDate", HeaderName= "Date_Delivered" },
+            new TableColumn { SqlColumnName = "sampleDate", HeaderName= "Date_Sampled" },
+            new TableColumn { SqlColumnName = "ron", HeaderName= "RON" },
+            new TableColumn { SqlColumnName = "mon", HeaderName= "MON" },
+            new TableColumn { SqlColumnName = "carbon", HeaderName= "Carbon" },
+            new TableColumn { SqlColumnName = "hydrogen", HeaderName= "Hydrogen" },
+            new TableColumn { SqlColumnName = "density", HeaderName= "Density" },
+            new TableColumn { SqlColumnName = "initialBoilingPoint", HeaderName= "IBP" },
+            new TableColumn { SqlColumnName = "vapRecTemp10", HeaderName= "_10pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp20", HeaderName= "_20pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp30", HeaderName= "_30pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp40", HeaderName= "_40pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp50", HeaderName= "_50pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp60", HeaderName= "_60pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp70", HeaderName= "_70pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp80", HeaderName= "_80pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "vapRecTemp90", HeaderName= "_90pc_Vol_Evap" },
+            new TableColumn { SqlColumnName = "finalBoilingPoint", HeaderName= "FBP" },
+            new TableColumn { SqlColumnName = "vapEvapPercent70Deg", HeaderName= "E70" },
+            new TableColumn { SqlColumnName = "vapEvapPercent100Deg", HeaderName= "E100" },
+            new TableColumn { SqlColumnName = "vapEvapPercent150Deg", HeaderName= "E150" },
+            new TableColumn { SqlColumnName = "vapEvapPercent180Deg", HeaderName= "E180" },
+            new TableColumn { SqlColumnName = "recovery", HeaderName= "Recovery" },
+            new TableColumn { SqlColumnName = "residue", HeaderName= "Residue" },
+            new TableColumn { SqlColumnName = "loss", HeaderName= "Loss" },
+            new TableColumn { SqlColumnName = "oxySubcontracted", HeaderName= "Oxygen" },
+            new TableColumn { SqlColumnName = "Nitrogen", HeaderName= "Nitrogen" },
+            new TableColumn { SqlColumnName = "Ethanol", HeaderName= "Ethanol" },
+            new TableColumn { SqlColumnName = "netCalValue", HeaderName= "Net_Cal_Val" },
+            new TableColumn { SqlColumnName = "grossCalValue", HeaderName= "Gross_Cal_Val" },
+            new TableColumn { SqlColumnName = "sulphurContent", HeaderName= "Sulfur" }
+        };
+        #endregion
+
+
+
 
     }
 }

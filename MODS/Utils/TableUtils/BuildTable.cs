@@ -180,6 +180,12 @@ namespace MODS.Utils.TableUtils
                         column, value, "FuelTypeId", "DESC");
                     tableData = TableSqlQuery.Query<FuelType>(select, sort, filter);
                     break;
+                case "FuelLegacy":
+                    tableColumns = TableColumnLists.fuelTableColumnsLegacy;
+                    (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "fuelDataLegacy_selector", editUpdate, sortFilter,
+                        column, value, "SampleId", "DESC");
+                    tableData = TableSqlQuery.Query<TankMeas>(select, sort, filter);
+                    break;
                 default:
                     break;
             }

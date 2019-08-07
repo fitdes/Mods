@@ -1,0 +1,83 @@
+﻿@page
+@using MODS.Utils.SessionUtils;
+@using MODS.Utils.TableUtils
+@model MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel
+
+@{
+    //page for selecting fuel data for viewing
+    ViewData["Title"] = "Legacy Fuel Viewer";
+
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/FuelData/FuelData_MainMenu");
+
+    //table
+    var (viewHtml, _) = BuildTable.Build("FuelLegacy", "single");
+
+    int[] accessLevels = { 1, 2, 3, 4, 5 };
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+}
+
+<head>
+
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
+
+    <!--javascript-->
+    <script type="text/javascript" src="~/js/forms/fuelData/fuelSelector.js"></script>
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+    <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
+    <script type="text/javascript" src="~/js/forms/enterMenus/enterMenu.js"></script>
+    <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+
+    <meta name="viewport" content="width=device-width" />
+    <title>FuelData_FuelSelectorLegacy</title>
+</head>
+<body>
+    <div class="formHeadingDiv">View Legacy Fuel Data</div>
+    <hr />
+    <div>
+        <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
+        @*<div id="enterMenuEditDiv">*@
+        <div id="enterMenuViewDiv">
+            <form method="post">
+                <div class="accordionDiv">
+                    <button class="accordionButton" type="button">Filter Data</button>
+                    <div class="accordionPanelDiv">
+                        <div class="filterSortDiv" id="viewFilter">
+                            <div class="filterSortTextDiv">Filter By:</div>
+                            <label><input class="filterSortRadio" id="viewDefault" name="viewFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
+                        </div>
+                        <div class="filterSortDiv fS_filterValues" id="fS_view" style="display: none">
+                            <div class="filterSortTextDiv">Value:</div>
+                            <select class="filterSortSelect" id="fS_viewSelect" style="display: none"></select>
+                        </div>
+                        <div class="filterSortDiv">
+                            <div class="filterSortTextDiv">Current Filters:</div>
+                            <div id="fS_viewFilterCurrentDiv">Default</div>
+                        </div>
+                        <div class="filterSortDiv fS_buttons">
+                            <button class="filterSortButton" id="fS_viewFilterSubmit" type="button">Filter</button>
+                            <button class="filterSortButton" id="fS_viewFilterReset" type="button">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div class="tableDiv">
+                <table id="viewTable">@Html.Raw(viewHtml)</table>
+            </div>
+        </div>
+    </div>
+    <script>
+        onLoad();
+        tableListeners("view");
+        generateSortFilter("view", false);
+    </script>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
+</body>
