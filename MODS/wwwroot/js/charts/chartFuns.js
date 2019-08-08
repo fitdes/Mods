@@ -19,7 +19,7 @@ function loadDateSelectors(section) {
     }
 };
 
-function plotData(seriesId, cellNo, chartType) {
+function plotData(seriesId, cellNo, chartType) { //, plotButtonText) {
     // +1 for model variables
     var _tempSeries = seriesId[0] + "_" + seriesId[1];
     var channel = "#channelDropDown_" + _tempSeries;
@@ -36,6 +36,7 @@ function plotData(seriesId, cellNo, chartType) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
                 ajaxPlotLiveData(start, end, channel, location, chartType, seriesId, yMin, yMax)
+                //plotButtonText();
             }
             else {
                 alert("Please enter valid end date")
@@ -48,6 +49,10 @@ function plotData(seriesId, cellNo, chartType) {
     else {
         alert("Please fill in date range");
     }
+    //var loadButton = document.getElementById('plot_' + seriesId[0] + '_' + seriesId[1]);
+    //if (loadButton) {
+    //    loadButton.innerText = "Hi";
+    //}
 };
 
 function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {

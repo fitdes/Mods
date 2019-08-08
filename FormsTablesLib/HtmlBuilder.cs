@@ -221,11 +221,13 @@ namespace MODS.FormsTablesLib
                 html += $"<img class='imageIcon date' id='shareDate_{section}_{series}' src='/images/logos-icons_png/calendar.png' alt='Date' style='float:left; display:{iconDisplay};'/>";
             }
             html += $"</div>";
-            html += $"<div id ='chartPeriod_{section}_{series}' style='visibility:{divVisibility};'>";
-            html += $"<input class='dateInput globalText' type='text' id='from_{section}_{series}' size='8'>";
+            //html += $"<div id='ui-datepicker-div'>";
+            html += $"<div id='chartPeriod_{section}_{series}' style='visibility:{divVisibility};'>";
+            html += $"<input class='dateInput globalText datepicker' type='text' id='from_{section}_{series}' size='8'>";
             html += $"<text class='globalText bold'>&nbsp–&nbsp</text>";
-            html += $"<input class='dateInput globalText' type='text' id='to_{section}_{series}' size='8'>";
+            html += $"<input class='dateInput globalText datepicker' type='text' id='to_{section}_{series}' size='8'>";
             html += $"</div>";
+            //html += $"</div>";
             return html;
         }
 
@@ -249,7 +251,7 @@ namespace MODS.FormsTablesLib
             html += $"<img class='imageIcon graphType active' id='graphType_{section}_{series}_1' src='/images/logos-icons_png/line_graph.png' alt='Line' title='Line'/>";
             html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_2' src='/images/logos-icons_png/bar.png' alt='Bar' title='Bar'/>";
             // html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
-            html += $"<button class='buttonSmall plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
+            html += $"<button class='buttonLarge plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
@@ -284,7 +286,7 @@ namespace MODS.FormsTablesLib
             html += $"<div class='accordionDatacontainer'>";
             html += $"<div class='chartContainer' id='chart_{section}'>";
             html += $"<div id='chart_{section}' style='width:inherit; height:inherit;'></div>";
-            html += $"<div class='red bold' id='placeholderText' img=''>Select data</div>";
+            html += $"<div class='red bold placeholderText' id='placeholderText_{section}' img=''>Select data</div>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";

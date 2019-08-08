@@ -4,6 +4,9 @@
     var addBtn = document.getElementById("addChart");
     // plot data
     $(".plotData").on("click", function () {
+        //this.innerText = "Loading...";        unused plot button text change
+        //this.hide;
+        //this.show;
         __plotData(this);
     });
     // download series
@@ -108,6 +111,12 @@ function __plotData(button) {
     var section = chartId[0];
     var series = chartId[1];
 
+    // Change text to "Retrieving data..."
+    var loadingTextElement = document.getElementById('placeholderText_' + section);
+    if (loadingTextElement) {
+        loadingTextElement.textContent = "Retrieving data...";
+    }
+
     // Get chosen chart type    
     for (var i = 1; i < 4; i++) {
         var elID = 'graphType_' + section + '_' + series + '_' + i;
@@ -133,6 +142,7 @@ function __plotData(button) {
     var dropDown = "cellDropDown_" + section + "_" + series;
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
     plotData(chartId, cellNo + 1, chartType);
+    //plotData(chartId, cellNo + 1, chartType, function () { revertButton(button, series) });
     // Only call accordion opener if not already open
     var n = ((2 * parseInt(chartId[0])) - 1);
     var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
@@ -140,6 +150,10 @@ function __plotData(button) {
         accordionMenu(n);
     }
 };
+//Return text to normal (unused)
+function revertButton(button, series){
+    button.innerText = "Plot " + series + "/3";
+}
 
 function changeDates(iconID) {
     var dateId = findID(iconID.id);

@@ -140,7 +140,7 @@ hr {
   border-color: #1e2a63;
   transition: border 0.1s ease-in; }
 
-#placeholderText {
+.placeholderText {
   font-size: 20px;
   position: absolute;
   display: flex;

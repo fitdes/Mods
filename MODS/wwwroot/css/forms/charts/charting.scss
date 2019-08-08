@@ -191,7 +191,7 @@ hr {
     transition: border $transition ease-in
 }
 
-#placeholderText {
+.placeholderText {
     font-size: $input-field-font;
     position: absolute;
     display: flex;
