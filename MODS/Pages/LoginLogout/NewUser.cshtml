@@ -1,5 +1,6 @@
 ﻿@page
 @model MODS.Pages.LoginLogout.NewUserModel
+@using MODS.Utils.FormUtils;
 @{
 	//page to allow (admins only) to add new users
 
@@ -44,7 +45,7 @@
 		<span asp-validation-for="user.Phone"></span>
 
 		<div class="formTextDiv grey">Access Level<span style="color: red">*</span>:</div>
-		<select class="formInput" asp-for="user.AccessLevel">@Html.Raw(Model.DropDownHTML("newUser_accessLevels"))</select>
+		<select class="formInput" asp-for="user.AccessLevel">@Html.Raw(FormInputs.DropDowns("newUser_accessLevels"))</select>
 		<span asp-validation-for="user.AccessLevel"></span>
 
 		<hr />

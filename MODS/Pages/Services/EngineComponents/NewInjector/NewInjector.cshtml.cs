@@ -137,11 +137,6 @@ namespace MODS.Pages.Services.EngineComponents.NewInjector
                 context.SaveChanges();
             }
         }
-		//dropdowns
-        public string InjectorDropDown(string target)
-        {
-            return FormInputs.DropDowns(target);
-        }
 		//conditional dropdowns and autofills
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {

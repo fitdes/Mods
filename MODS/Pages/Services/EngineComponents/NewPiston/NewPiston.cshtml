@@ -1,5 +1,6 @@
 ﻿@page "{text:length(3)}/{id:int}"
 @model MODS.Pages.Services.EngineComponents.NewPiston.NewPistonModel
+@using MODS.Utils.FormUtils;
 @{
 	//form allowing users to enter new psiton data
 
@@ -36,7 +37,7 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newPiston_manufacturer_dropDown" asp-for="piston.Manufacturer">@Html.Raw(Model.PistonDropDown("newPiston_manufacturer"))</select>
+		<select class="formInput" id="newPiston_manufacturer_dropDown" asp-for="piston.Manufacturer">@Html.Raw(FormInputs.DropDowns("newPiston_manufacturer"))</select>
 		<span asp-validation-for="piston.Manufacturer"></span>
 
 		<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>

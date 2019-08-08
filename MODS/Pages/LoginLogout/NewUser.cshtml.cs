@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.Utils.FormUtils;
 using MODS.Utils.LoginLogoutUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
@@ -31,10 +30,6 @@ namespace MODS.Pages.LoginLogout
 			//access level from db
 			userEntity.AccessLevelId = c.EmployeeAccessLevel.Where(x => x.AccessLevel == user.AccessLevel).Select(x => x.AccessLevelId).Single();
 			return userEntity;
-		}
-		public string DropDownHTML(string target, int componentNo = 0)
-		{
-			return FormInputs.DropDowns(target, i: componentNo);
 		}
 		public IActionResult OnPost()
         {

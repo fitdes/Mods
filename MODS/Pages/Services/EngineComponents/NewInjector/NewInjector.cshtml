@@ -1,5 +1,6 @@
 ﻿@page "{text:length(3)}/{id:int}"
 @model MODS.Pages.Services.EngineComponents.NewInjector.NewInjectorModel
+@using MODS.Utils.FormUtils;
 @{
 	//form allowing users to enter new fuel injector data
 
@@ -44,7 +45,7 @@
 		<span asp-validation-for="inj.Type"></span>
 
 		<div class="formTextDiv">Manufacturer <span style="color: red">*</span>:</div>
-		<select class="formInput" id="newInj_manufacturer_dropDown" asp-for="inj.Manufacturer">@Html.Raw(Model.InjectorDropDown("newInj_manufacturer"))</select>
+		<select class="formInput" id="newInj_manufacturer_dropDown" asp-for="inj.Manufacturer">@Html.Raw(FormInputs.DropDowns("newInj_manufacturer"))</select>
 		<span asp-validation-for="inj.Manufacturer"></span>
 
 		<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>

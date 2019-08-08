@@ -17,6 +17,7 @@ function boostLoad(formType) {
 		$("#newBoost_manufacturerPn_input").addClass("fI_readOnly");
 	}
 }
+
 //function to manage hiding select dropdowns and showing text inputs for relevant inputs
 function boostListeners(formType) {
 	//##### conditional dropdowns #####

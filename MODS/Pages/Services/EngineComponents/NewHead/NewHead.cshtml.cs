@@ -186,11 +186,6 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
 
 			}
         }
-		//dropdowns
-		public string HeadDropDown(string target)
-		{
-			return FormInputs.DropDowns(target);
-		}
 		//conditional dropdowns
 		public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
 		{

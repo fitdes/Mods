@@ -1,5 +1,6 @@
 ﻿@page "{text:length(3)}/{id:int}"
 @model MODS.Pages.Services.EngineConfiguration.EngineConfigurationFormModel
+@using MODS.Utils.FormUtils;
 @{
     //form allowing users to enter engine configuration data
 
@@ -40,7 +41,7 @@
 				<div class="aP_left">
 
 					<div class="accordionTextDiv">Project<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="newEng.ProjectCode">@Html.Raw(Model.DropDownHTML("engineConfig_project"))</select>
+					<select class="formInput" asp-for="newEng.ProjectCode">@Html.Raw(FormInputs.DropDowns("engineConfig_project"))</select>
 					<span asp-validation-for="newEng.ProjectCode"></span>
 
 					<div class="accordionTextDiv">Engine Number<span style="color: red">*</span>:</div>
@@ -57,11 +58,11 @@
 					<span asp-validation-for="newEng.CylNo"></span>
 
 					<div class="accordionTextDiv">Engine Type<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="newEng.Type">@Html.Raw(Model.DropDownHTML("engineConfig_engineType"))</select>
+					<select class="formInput" asp-for="newEng.Type">@Html.Raw(FormInputs.DropDowns("engineConfig_engineType"))</select>
 					<span asp-validation-for="newEng.Type"></span>
 
 					<div class="accordionTextDiv">Test Cell/Location<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="newEng.Location">@Html.Raw(Model.DropDownHTML("engineConfig_location"))</select>
+					<select class="formInput" asp-for="newEng.Location">@Html.Raw(FormInputs.DropDowns("engineConfig_location"))</select>
 					<span asp-validation-for="newEng.Location"></span>
 
 				</div>
@@ -69,7 +70,7 @@
 
 					<div class="accordionTextDiv">Oil Manufacturer<span style="color: red">*</span>:</div>
 					<select class="formInput" id="engineConfig_oil_manufacturer_dropDown" asp-for="newOil.Manufacturer">
-						@Html.Raw(Model.DropDownHTML("engineConfig_oil_manufacturer"))
+						@Html.Raw(FormInputs.DropDowns("engineConfig_oil_manufacturer"))
 					</select>
 					<span asp-validation-for="newOil.Manufacturer"></span>
 
@@ -83,7 +84,7 @@
 
 					<div class="accordionTextDiv">Coolant Type<span style="color: red">*</span>:</div>
 					<select class="formInput" id="engineConfig_coolant_type_dropDown" asp-for="newCoolant.Type">
-						@Html.Raw(Model.DropDownHTML("engineConfig_coolant_type"))
+						@Html.Raw(FormInputs.DropDowns("engineConfig_coolant_type"))
 					</select>
 					<span asp-validation-for="newCoolant.Type"></span>
 
@@ -168,7 +169,7 @@
 
 						<div class="accordionTextDiv">Manufacturer<span class="engineConfig_head_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_head_manufacturer@(i)_dropDown" asp-for="@Model.newHead[i - 1].Manufacturer">
-							@Html.Raw(Model.DropDownHTML("engineConfig_head_manufacturer", componentNo: i))
+							@Html.Raw(FormInputs.DropDowns("engineConfig_head_manufacturer", i: i))
 						</select>
 						<span asp-validation-for="@Model.newHead[i - 1].Manufacturer"></span>
 
@@ -234,7 +235,7 @@
 
 						<div class="accordionTextDiv">Camshaft Type<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_cam_type@(i)_dropDown" asp-for="@Model.newCam[i - 1].Type">
-							@Html.Raw(Model.DropDownHTML("engineConfig_cam_type", componentNo: i))
+							@Html.Raw(FormInputs.DropDowns("engineConfig_cam_type", i: i))
 						</select>
 						<span asp-validation-for="@Model.newCam[i - 1].Type"></span>
 
@@ -297,7 +298,7 @@
 
 							<div class="accordionTextDiv">Manufacturer<span class="engineConfig_piston_asterisk@(i)" style="color: red">*</span>:</div>
 							<select class="formInput" id="engineConfig_piston_manufacturer@(i)_dropDown" asp-for="@Model.newPiston[i - 1].Manufacturer">
-								@Html.Raw(Model.DropDownHTML("engineConfig_piston_manufacturer", componentNo: i))
+								@Html.Raw(FormInputs.DropDowns("engineConfig_piston_manufacturer", i: i))
 							</select>
 							<span asp-validation-for="@Model.newPiston[i - 1].Manufacturer"></span>
 
@@ -343,7 +344,7 @@
 				<div class="aP_full" id="engineConfig_injector_dataContainer">
 					<div class="accordionTextDiv">Fuel Injection Type<span style="color: red">*</span>:</div>
 					<select class="formInput" id="engineConfig_injector_type_dropDown" asp-for="newInjType">
-						@Html.Raw(Model.DropDownHTML("engineConfig_injector_type"))
+						@Html.Raw(FormInputs.DropDowns("engineConfig_injector_type"))
 					</select>
 					<span asp-validation-for="newInjType"></span>
 
@@ -368,7 +369,7 @@
 
 							<div class="accordionTextDiv">Manufacturer<span class="engineConfig_injector_asterisk@(i)" style="color: red">*</span>:</div>
 							<select class="formInput" id="engineConfig_injector_manufacturer@(i)_dropDown" asp-for="@Model.newInj[i - 1].Manufacturer">
-								@Html.Raw(Model.DropDownHTML("engineConfig_injector_manufacturer", componentNo: i))
+								@Html.Raw(FormInputs.DropDowns("engineConfig_injector_manufacturer", i: i))
 							</select>
 							<span asp-validation-for="@Model.newInj[i - 1].Manufacturer"></span>
 
@@ -428,13 +429,13 @@
 
 						<div class="accordionTextDiv">Boost Unit Type<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_boost_type@(i)_dropDown" asp-for="@Model.newTurb[i - 1].BoostingType">
-							@Html.Raw(Model.DropDownHTML("engineConfig_boost_type", componentNo: i))
+							@Html.Raw(FormInputs.DropDowns("engineConfig_boost_type", i: i))
 						</select>
 						<span asp-validation-for="@Model.newTurb[i - 1].BoostingType"></span>
 
 						<div class="accordionTextDiv">Manufacturer<span class="engineConfig_boost_asterisk@(i)">*</span>:</div>
 						<select class="formInput" id="engineConfig_boost_manufacturer@(i)_dropDown" asp-for="@Model.newTurb[i - 1].Manufacturer">
-							@Html.Raw(Model.DropDownHTML("engineConfig_boost_manufacturer", componentNo: i))
+							@Html.Raw(FormInputs.DropDowns("engineConfig_boost_manufacturer", i: i))
 						</select>
 						<span asp-validation-for="@Model.newTurb[i - 1].Manufacturer"></span>
 
@@ -479,6 +480,7 @@
     <script>
 		//js scripts for loading data into form and making inputs function properly
 		engineConfigListeners();
+		//call fn with parameters
 		engineConfigLoad(@boostNo, @camNo, @headNo, @injNo, @pistonNo, '@formType');
     </script>
 

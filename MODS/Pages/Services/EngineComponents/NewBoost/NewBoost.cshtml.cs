@@ -132,11 +132,6 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
                 context.SaveChanges();
             }
         }
-		//dropdowns
-        public string TurboDropDown(string target)
-        {
-            return FormInputs.DropDowns(target);
-        }
 		//conditional dropdowns/autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {

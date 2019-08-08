@@ -1,5 +1,6 @@
 ﻿@page "{text:length(3)}/{id:int}"
 @model MODS.Pages.Services.EngineComponents.NewHead.NewHeadModel
+@using MODS.Utils.FormUtils;
 @{
 	//form allowing users to enter new head data
 
@@ -36,7 +37,7 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newHead_manufacturer_dropDown" asp-for="head.Manufacturer">@Html.Raw(Model.HeadDropDown("newHead_manufacturer"))</select>
+		<select class="formInput" id="newHead_manufacturer_dropDown" asp-for="head.Manufacturer">@Html.Raw(FormInputs.DropDowns("newHead_manufacturer"))</select>
 		<span asp-validation-for="head.Manufacturer"></span>
 
 		<div class="formTextDiv">Part Number<span style="color: red">*</span>:</div>

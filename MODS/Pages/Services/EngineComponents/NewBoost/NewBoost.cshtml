@@ -1,5 +1,6 @@
 ﻿@page "{text:length(3)}/{id:int}"
 @model MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel
+@using MODS.Utils.FormUtils;
 @{
 	//form allowing users to enter new boost unit data
 
@@ -35,11 +36,11 @@
 	<form method="post" autocomplete="off" spellcheck="false">
 
 		<div class="formTextDiv">Boost Unit Type <span style="color: red">*</span>:</div>
-		<select class="formInput" id="newBoost_type_dropDown" asp-for="turbo.BoostingType">@Html.Raw(Model.TurboDropDown("newBoost_type"))</select>
+		<select class="formInput" id="newBoost_type_dropDown" asp-for="turbo.BoostingType">@Html.Raw(FormInputs.DropDowns("newBoost_type"))</select>
 		<span asp-validation-for="turbo.BoostingType"></span>
 
 		<div class="formTextDiv">Manufacturer<span style="color: red">*</span>:</div>
-		<select class="formInput" id="newBoost_manufacturer_dropDown" asp-for="turbo.Manufacturer">@Html.Raw(Model.TurboDropDown("newBoost_manufacturer"))</select>
+		<select class="formInput" id="newBoost_manufacturer_dropDown" asp-for="turbo.Manufacturer">@Html.Raw(FormInputs.DropDowns("newBoost_manufacturer"))</select>
 		<span asp-validation-for="turbo.Manufacturer"></span>
 
 		<div class="formTextDiv">Customer Part Number<span style="color: red">*</span>:</div>

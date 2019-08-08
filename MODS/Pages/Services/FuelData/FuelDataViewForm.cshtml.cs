@@ -119,12 +119,6 @@ namespace MODS.Pages.Services.FuelData
             }
         }
 
-		//dropdowns
-        public string DropDownHTML(string target, int componentNo = 0)
-        {
-            return FormInputs.DropDowns(target, i: componentNo);
-        }
-
 		//constants for html table inputs
 		private static int fuelDataTableInputColumnNo = 1;
 		private static string fuelDataTableInputHtml = "<input type=\"text\" title=\"###REPLACETIT###\" value=\"###REPLACE###\" size=\"6\" name=\"pdfData ###INDEX###]\" />";

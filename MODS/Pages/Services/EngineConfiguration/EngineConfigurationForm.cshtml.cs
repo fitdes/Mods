@@ -250,11 +250,6 @@ namespace MODS.Pages.Services.EngineConfiguration
                 }
             }
         }
-		//function to make dropdowns (the ones which don't depend on any other values) work --> call function which retrieves dropdown options
-        public string DropDownHTML(string target, int componentNo = 0)
-        {
-            return FormInputs.DropDowns(target, i: componentNo);
-        }
         //function to update dropdown box options/autofill values based on chosen value of previous dropdown --> called using js ajax request
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {

@@ -1,5 +1,6 @@
 ﻿@page
 @model MODS.Pages.Services.EngineTestRecord.EngineTestRecordFormModel
+@using MODS.Utils.FormUtils;
 @{
 	ViewData["Title"] = "Engine Test Record Form";
 
@@ -49,12 +50,12 @@
 				<div class="aP_left">
 
 					<div class="accordionTextDiv">Project Code<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineTestRecord_project_dropDown" asp-for="eng.ProjectCode">@Html.Raw(Model.DropDownHTML("engineTestRecord_project"))</select>
+					<select class="formInput" id="engineTestRecord_project_dropDown" asp-for="eng.ProjectCode">@Html.Raw(FormInputs.DropDowns("engineTestRecord_project"))</select>
 					<span asp-validation-for="eng.ProjectCode"></span>
 
 					<!--conditional-->
 					<div class="accordionTextDiv">Engine Number<span style="color: red">*</span>: <span style="color: red">(Select Project Code First)</span></div>
-					<select class="formInput fI_readOnly" id="engineTestRecord_engNum_dropDown" asp-for="eng.EngNumb" disabled="disabled">@Html.Raw(Model.DropDownHTML("engineTestRecord_engNumb"))</select>
+					<select class="formInput fI_readOnly" id="engineTestRecord_engNum_dropDown" asp-for="eng.EngNumb" disabled="disabled">@Html.Raw(FormInputs.DropDowns("engineTestRecord_engNumb"))</select>
 					<span asp-validation-for="eng.EngNumb"></span>
 
 				</div>
@@ -117,7 +118,7 @@
 
 					<!--engineer-->
 					<div class="accordionTextDiv">Engineer<span style="color: red">*</span>:</div>
-					<select class="formInput" asp-for="testRecord.Engineer">@Html.Raw(Model.DropDownHTML("engineTestRecord_engineer"))</select>
+					<select class="formInput" asp-for="testRecord.Engineer">@Html.Raw(FormInputs.DropDowns("engineTestRecord_engineer"))</select>
 					<span asp-validation-for="testRecord.Engineer"></span>
 
 				</div>
@@ -125,7 +126,7 @@
 
 					<!--fuel tank-->
 					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineTestRecord_tank_dropDown" asp-for="fuelTank.TankType">@Html.Raw(Model.DropDownHTML("engineTestRecord_tank"))</select>
+					<select class="formInput" id="engineTestRecord_tank_dropDown" asp-for="fuelTank.TankType">@Html.Raw(FormInputs.DropDowns("engineTestRecord_tank"))</select>
 					<span asp-validation-for="fuelTank.TankType"></span>
 
 					<div id="fuelTank_dateTimeDiv" hidden="hidden">
@@ -316,7 +317,7 @@
 
 							<!--technician-->
 							<div class="accordionTextDiv">Technician<span style="color: red">*</span>:</div>
-							<select class="formInput" id="engineTestRecord_oilSampleTechnicianDropDown@(i)" asp-for="oilSamples[i - 1].Technician">@Html.Raw(Model.DropDownHTML("engineTestRecord_technician"))</select>
+							<select class="formInput" id="engineTestRecord_oilSampleTechnicianDropDown@(i)" asp-for="oilSamples[i - 1].Technician">@Html.Raw(FormInputs.DropDowns("engineTestRecord_technician"))</select>
 							<span asp-validation-for="oilSamples[i - 1].Technician"></span>
 
 						</div>
@@ -355,7 +356,7 @@
 
 					<!--technician-->
 					<div class="accordionTextDiv">Technician<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineTestRecord_oilServiceTechnicianDropDown" asp-for="oilService.Technician">@Html.Raw(Model.DropDownHTML("engineTestRecord_technician"))</select>
+					<select class="formInput" id="engineTestRecord_oilServiceTechnicianDropDown" asp-for="oilService.Technician">@Html.Raw(FormInputs.DropDowns("engineTestRecord_technician"))</select>
 					<span asp-validation-for="oilService.Technician"></span>
 
 				</div>

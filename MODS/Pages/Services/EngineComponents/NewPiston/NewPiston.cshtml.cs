@@ -184,11 +184,6 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
                 context.SaveChanges();
             }
         }
-		//dropdowns
-        public string PistonDropDown(string target)
-        {
-            return FormInputs.DropDowns(target);
-        }
 		//conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {

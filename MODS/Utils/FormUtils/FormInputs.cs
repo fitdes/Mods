@@ -115,7 +115,8 @@ namespace MODS.Utils.FormUtils
             }
             return value;
         }
-        public static string DropDowns(string target, string condition1 = null, string condition2 = null, string condition3 = null, int i = 0)
+        public static string DropDowns(string target, string condition1 = null, string condition2 = null, string condition3 = null,
+			int i = 0)
         {
             HttpContextAccessor http = new HttpContextAccessor();
             string selectedValue = null;
