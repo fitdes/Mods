@@ -129,6 +129,5 @@ namespace MODS.Pages.Services.FuelData
         //constants for html table inputs
         private static int fuelDataTableInputColumnNo = 1;
         private static string fuelDataTableInputHtml = "<input type=\"text\" title=\"###REPLACETIT###\" value=\"###REPLACE###\" size=\"6\" name=\"pdfData[###INDEX###]\" />";
-			" size=\"6\" name=\"pdfData [###INDEX###]\" />";
     }
 }

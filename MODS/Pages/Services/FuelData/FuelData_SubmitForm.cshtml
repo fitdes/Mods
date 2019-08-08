@@ -1,7 +1,8 @@
 ﻿@page
 @model MODS.Pages.Services.FuelData.FuelData_SubmitFormModel
 @using Microsoft.AspNetCore.Http;
-@using MODS.Utils.FuelDataUtils
+@using MODS.Utils.FuelDataUtils;
+@using MODS.Utils.FormUtils;
 
 @{
     //page for viewing imported fuel data
@@ -78,7 +79,7 @@
         <div class="tankType">
             <div class="formTextDiv">Fuel Tank<span style="color: red">*</span>:</div>
             <select class="formInput" id="tankDropDown" asp-for="fuelTankLocation">
-                @Html.Raw(Model.DropDownHTML("fuelData_tank"))
+                @Html.Raw(FormInputs.DropDowns("fuelData_tank"))
             </select>
             <span asp-validation-for="fuelTankLocation"></span>
         </div>

@@ -61,7 +61,7 @@ namespace MODS
                 app.UseBrowserLink();
             }
             app.UseHsts();
-            app.UseHttpsRedirection();
+            //app.UseHttpsRedirection();
 
             app.UseStaticFiles();
             app.UseSession();
