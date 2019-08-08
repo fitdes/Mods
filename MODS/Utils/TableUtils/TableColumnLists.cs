@@ -284,11 +284,24 @@ namespace MODS.Utils.TableUtils
         };
         #endregion
 
+
+
+        #region Coolant
+        public static List<TableColumn> coolantTableColumns = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCoolant/edt/\" + CoolantTypeId.ToString() + \"'>Edit<a />\")",
+                HeaderName = "Link" },
+            new TableColumn { SqlColumnName = "CoolantType1", HeaderName = "Coolant_Type" },
+            new TableColumn { SqlColumnName = "ProductCode", HeaderName = "Product_Code" }
+        };
+
+        public static List<TableColumn> Type { get; internal set; }
+        #endregion
         #region Fuel
         public static List<TableColumn> fuelTableColumns = new List<TableColumn>
         {
-            new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='FuelData_Selector/upd/\" + FuelTypeId.ToString() + \"'>View<a />\")",
-                HeaderName = "Link" },
+            //new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='FuelData_Selector/upd/\" + FuelTypeId.ToString() + \"'>View<a />\")",
+            //    HeaderName = "Link" },
             new TableColumn { SqlColumnName = "tankTypeId", HeaderName= "Fuel_Tank" },
             new TableColumn { SqlColumnName = "fuelTypeUpdated", HeaderName= "Date_Added" },
             new TableColumn { SqlColumnName = "fuelType1", HeaderName= "Fuel_Type" },
@@ -325,59 +338,52 @@ namespace MODS.Utils.TableUtils
         };
         #endregion
 
-        #region Coolant
-        public static List<TableColumn> coolantTableColumns = new List<TableColumn>
-        {
-            new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCoolant/edt/\" + CoolantTypeId.ToString() + \"'>Edit<a />\")",
-                HeaderName = "Link" },
-            new TableColumn { SqlColumnName = "CoolantType1", HeaderName = "Coolant_Type" },
-            new TableColumn { SqlColumnName = "ProductCode", HeaderName = "Product_Code" }
-        };
 
-        public static List<TableColumn> Type { get; internal set; }
-        #endregion
 
         #region Legacy fuel
         public static List<TableColumn> fuelTableColumnsLegacy = new List<TableColumn>
         {
-            new TableColumn { SqlColumnName = "tankTypeId", HeaderName= "Fuel_Tank" },
-            new TableColumn { SqlColumnName = "nominalGrade", HeaderName= "Fuel_Type" },
-            new TableColumn { SqlColumnName = "dropDate", HeaderName= "Date_Delivered" },
-            new TableColumn { SqlColumnName = "sampleDate", HeaderName= "Date_Sampled" },
-            new TableColumn { SqlColumnName = "ron", HeaderName= "RON" },
-            new TableColumn { SqlColumnName = "mon", HeaderName= "MON" },
-            new TableColumn { SqlColumnName = "carbon", HeaderName= "Carbon" },
-            new TableColumn { SqlColumnName = "hydrogen", HeaderName= "Hydrogen" },
-            new TableColumn { SqlColumnName = "density", HeaderName= "Density" },
-            new TableColumn { SqlColumnName = "initialBoilingPoint", HeaderName= "IBP" },
-            new TableColumn { SqlColumnName = "vapRecTemp10", HeaderName= "_10pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp20", HeaderName= "_20pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp30", HeaderName= "_30pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp40", HeaderName= "_40pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp50", HeaderName= "_50pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp60", HeaderName= "_60pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp70", HeaderName= "_70pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp80", HeaderName= "_80pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "vapRecTemp90", HeaderName= "_90pc_Vol_Evap" },
-            new TableColumn { SqlColumnName = "finalBoilingPoint", HeaderName= "FBP" },
-            new TableColumn { SqlColumnName = "vapEvapPercent70Deg", HeaderName= "E70" },
-            new TableColumn { SqlColumnName = "vapEvapPercent100Deg", HeaderName= "E100" },
-            new TableColumn { SqlColumnName = "vapEvapPercent150Deg", HeaderName= "E150" },
-            new TableColumn { SqlColumnName = "vapEvapPercent180Deg", HeaderName= "E180" },
-            new TableColumn { SqlColumnName = "recovery", HeaderName= "Recovery" },
-            new TableColumn { SqlColumnName = "residue", HeaderName= "Residue" },
-            new TableColumn { SqlColumnName = "loss", HeaderName= "Loss" },
-            new TableColumn { SqlColumnName = "oxySubcontracted", HeaderName= "Oxygen" },
-            new TableColumn { SqlColumnName = "Nitrogen", HeaderName= "Nitrogen" },
-            new TableColumn { SqlColumnName = "Ethanol", HeaderName= "Ethanol" },
-            new TableColumn { SqlColumnName = "netCalValue", HeaderName= "Net_Cal_Val" },
-            new TableColumn { SqlColumnName = "grossCalValue", HeaderName= "Gross_Cal_Val" },
-            new TableColumn { SqlColumnName = "sulphurContent", HeaderName= "Sulfur" }
+            ColumnMaker("tankTypeId","Fuel_Tank"),
+            ColumnMaker("nominalGrade","Fuel_Type"),
+            ColumnMaker("dropDate","Date_Delivered"),
+            ColumnMaker("sampleDate","Date_Sampled"),
+            ColumnMaker("ron","RON"),
+            ColumnMaker("mon","MON"),
+            ColumnMaker("carbon","Carbon"),
+            ColumnMaker("hydrogen","Hydrogen"),
+            ColumnMaker("density","Density"),
+            ColumnMaker("initialBoilingPoint","IBP"),
+            ColumnMaker("vapRecTemp10","_10pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp20","_20pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp30","_30pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp40","_40pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp50","_50pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp60","_60pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp70","_70pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp80","_80pc_Vol_Evap"),
+            ColumnMaker("vapRecTemp90","_90pc_Vol_Evap"),
+            ColumnMaker("finalBoilingPoint","FBP"),
+            ColumnMaker("vapEvapPercent70Deg","E70"),
+            ColumnMaker("vapEvapPercent100Deg","E100"),
+            ColumnMaker("vapEvapPercent150Deg","E150"),
+            ColumnMaker("vapEvapPercent180Deg","E180"),
+            ColumnMaker("recovery","Recovery"),
+            ColumnMaker("residue","Residue"),
+            ColumnMaker("loss","Loss"),
+            ColumnMaker("oxySubcontracted","Oxygen"),
+            ColumnMaker("Nitrogen","Nitrogen"),
+            ColumnMaker("Ethanol","Ethanol"),
+            ColumnMaker("netCalValue","Net_Cal_Val"),
+            ColumnMaker("grossCalValue","Gross_Cal_Val"),
+            ColumnMaker("sulphurContent","Sulfur")
         };
         #endregion
 
-
-
-
+        #region Column_generator
+        private static TableColumn ColumnMaker(string _SqlColumnName, string _HeaderName)
+        {
+            return new TableColumn { SqlColumnName = _SqlColumnName, HeaderName = _HeaderName };
+        }
+        #endregion
     }
 }

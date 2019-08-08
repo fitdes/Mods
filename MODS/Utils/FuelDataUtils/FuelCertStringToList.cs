@@ -10,12 +10,11 @@ namespace MODS.Utils.FuelDataUtils
     {
         #region warning messages
         private static readonly string analysisWarning = "Method: ";
-        private static readonly string lowerWarning = "-Under-";
-        private static readonly string upperWarning = "-Over-";
-        private static readonly string NaN = "-NaN-";
+        private static readonly string lowerWarning = "-Low-";
+        private static readonly string upperWarning = "-High-";
+        private static readonly string NaN = "-Non-numeric-";
         private static readonly string noWarning = "Pass";
         private static readonly string noData = "No match";
-
         #endregion
 
         public static List<string> ExtractString(string s, PdfDataTags.BookEnd bookEnd)
@@ -121,9 +120,6 @@ namespace MODS.Utils.FuelDataUtils
                 //Net Cal. Val. exceptions
                 else if (bookEnd.Column == "Net Cal. Val.")
                 {
-                    //98 E0 exception, Find "MJ/kg" and take 4 characters after
-
-
                     //if (bookEnd.StrEnd == "CONFIDENTIAL")
                     //{
                     startIndex = line.IndexOf("MJ/Kg");
@@ -144,6 +140,11 @@ namespace MODS.Utils.FuelDataUtils
                     //{
                     //    line = lineTemp;
                     //}
+                }
+                // 98 RON E0 exception
+                else if (bookEnd.Column == "Residue" & lineTemp == "ory")
+                {
+                    line = DataCharactersStart(line, (line.IndexOf("v/v") + 3), 3);
                 }
                 //catch all
                 else
@@ -237,7 +238,16 @@ namespace MODS.Utils.FuelDataUtils
 
         public static string ExtractFuelBlend(string fullText)
         {
-            PdfDataTags.BookEnd bookEnd = new PdfDataTags.BookEnd("Fuel Blend No", "Fuel Blend No:", "", "Contact:", 11);
+            PdfDataTags.BookEnd bookEnd;
+            if (fullText.Contains("Fuel Blend No:"))
+            {
+                bookEnd = new PdfDataTags.BookEnd("Fuel Blend No", "Fuel Blend No:", "", "Contact:", 11);
+            }
+            else
+            {
+                bookEnd = new PdfDataTags.BookEnd("Fuel Batch No", "Fuel Batch No:", "", "Contact:", 11);
+            }
+
             List<string> blendRow = ExtractString(fullText, bookEnd);
 
             return blendRow[1];

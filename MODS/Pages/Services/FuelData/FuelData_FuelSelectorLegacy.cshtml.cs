@@ -48,7 +48,7 @@ namespace MODS.Pages.Services.FuelData
             return Page();
             //if (ModelState.IsValid)
             //{
-            //    return new RedirectResult("/Services/FuelData/FuelDataViewForm");
+            //    return new RedirectResult("/Services/FuelData/FuelData_SubmitForm");
             //}
             //else
             //{

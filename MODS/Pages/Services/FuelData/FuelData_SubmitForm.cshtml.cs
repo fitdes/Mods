@@ -18,7 +18,7 @@ using System;
 namespace MODS.Pages.Services.FuelData
 {
 
-    public class FuelDataViewFormModel : PageModel
+    public class FuelData_SubmitFormModel : PageModel
     {
         [BindProperty]
         public List<decimal> pdfData { get; set; } = new List<decimal>();
@@ -28,7 +28,7 @@ namespace MODS.Pages.Services.FuelData
 
         //hosting environment for pdfs
         private IHostingEnvironment env;
-        public FuelDataViewFormModel(IHostingEnvironment _env)
+        public FuelData_SubmitFormModel(IHostingEnvironment _env)
         {
             env = _env;
         }

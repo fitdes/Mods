@@ -180,7 +180,6 @@ namespace MODS.Utils.FuelDataUtils
                 }
 
                 //find date and blend to show on screen
-
                 PdfDataTags.DataAndSourceDoc fuelandSource = new PdfDataTags.DataAndSourceDoc(tableRow, pdfBytes, metaData); //, Pdf_Data.Supplier);
 
                 //return fuelData;
@@ -226,22 +225,6 @@ namespace MODS.Utils.FuelDataUtils
             {
                 TableRows = new List<List<string>>()
             };
-
-            //if (thisPage == 0)
-            //{
-
-            //}
-
-            //fuel 1 = 95 RON
-            //fuel 2 = 98 RON
-            //fuel 3 = 100 RON
-            //fuel 4 = 102 RON
-            //fuel 5 = diesel
-
-            //List<BookEnd> bookEnds = new List<BookEnd>();
-            //bookEnds = PdfBookends.GenerateBookends(fuel);
-
-            //find date in first page
 
             foreach (PdfDataTags.BookEnd bookEnd in bookEnds)
             {
