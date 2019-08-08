@@ -72,7 +72,7 @@ namespace MODS.FormsTablesLib
             return tableHtml;
         }
         //build html table
-        public static string BuildTable(List<List<string>> rows, bool isValidate = false)   //call inside table tags --> id etc already applied  /// bgcolor="red"
+        public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied  /// bgcolor="red"
         {
             string tableHTML = null;
 
@@ -80,9 +80,10 @@ namespace MODS.FormsTablesLib
             {
                 if (i == 0)
                 {
-                    tableHTML += tHeadOpen;                   //<thead>
+                    tableHTML += tHeadOpen;						//<thead>
+					//build the rows in a loop
                     tableHTML += BuildRow(rows[0], "header");   //<tr><th>...</th></tr>
-                    tableHTML += tHeadClose;                  //</thead>
+                    tableHTML += tHeadClose;					//</thead>
                     tableHTML += tBodyOpen;                     //<tbody>
                 }
                 else
@@ -101,6 +102,7 @@ namespace MODS.FormsTablesLib
             rowHTML += rowOpen;
             foreach (string s in row)
             {
+				//build each column
                 rowHTML += BuildColumn(s, columnType);
             }
             rowHTML += rowClose;

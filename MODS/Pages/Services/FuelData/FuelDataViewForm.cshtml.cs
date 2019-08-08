@@ -57,7 +57,7 @@ namespace MODS.Pages.Services.FuelData
             });
 
 			//return
-            return HtmlBuilder.BuildTable(fuel_certificate.TableRows, true);
+            return HtmlBuilder.BuildTable(fuel_certificate.TableRows);
         }
 
         //save data to db on form submission
@@ -121,6 +121,7 @@ namespace MODS.Pages.Services.FuelData
 
 		//constants for html table inputs
 		private static int fuelDataTableInputColumnNo = 1;
-		private static string fuelDataTableInputHtml = "<input type=\"text\" title=\"###REPLACETIT###\" value=\"###REPLACE###\" size=\"6\" name=\"pdfData ###INDEX###]\" />";
+		private static string fuelDataTableInputHtml = "<input type=\"text\" title=\"###REPLACETIT###\" value=\"###REPLACE###\"" +
+			" size=\"6\" name=\"pdfData [###INDEX###]\" />";
 	}
 }

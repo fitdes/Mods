@@ -21,7 +21,7 @@
 	@* show different links based on user access level *@
 	@switch (accessLevel)
 	{
-		case "Admin":
+		case "TestEngineer":
 			<div class="threeTileMenuDiv TM3_twoRow">
 				<div class="threeTileMenuLinks">
 					<a class="threeTileMenuLink TM3_left TM3_row01 TM3_topLeft" style="padding-top: 75px" href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine<br>Configuration</a>
@@ -41,13 +41,11 @@
 				</div>
 			</div>
 			break;
-		case "Calib":
+		case "Technician":
 			break;
-		case "Cell":
+		case "Engineer":
 			break;
-		case "Eng":
-			break;
-		case "Tech":
+		case "Manager":
 			break;
 		default:
 			break;

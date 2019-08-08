@@ -29,8 +29,15 @@ function engineConfigListeners() {
 	});
 	//coolant
 	$("#engineConfig_coolant_type_dropDown").on("click", function () {
+		//dropDownClicks just makes sure function only runs once user has chosen a value (not on the first click to open the dropdown)
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks) {
+			//coolant ratio options depend on which coolant type is chosen
+			//run AJAX function
+			//--> gets value of conditional dropdown
+			//--> send to server
+			//--> server queries database and returns html string with new options to client
+			//--> sets html in target dropdown
 			conditionalDropDown('engineConfig_coolant', 'ratio', 'type', null, null, 0)
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);

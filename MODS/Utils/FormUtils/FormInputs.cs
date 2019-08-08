@@ -251,8 +251,10 @@ namespace MODS.Utils.FormUtils
                         goto case "boost_partNo_generic";
                     case "engineConfig_boost_serialNo":
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.boostSerialNo + i);
-                        query = context.Turbo.Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
-                            && x.TurbType.Manufacturer.Manufacturer1 == condition2 && x.TurbType.CustomerPn == condition3)
+                        query = context.Turbo
+							.Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
+								&& x.TurbType.Manufacturer.Manufacturer1 == condition2 
+								&& x.TurbType.CustomerPn == condition3)
                             .Select(x => x.TurbSn).ToList();
                         break;
                     //new boost form
