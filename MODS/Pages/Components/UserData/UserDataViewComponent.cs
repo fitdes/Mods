@@ -16,6 +16,8 @@ namespace MODS.Pages.Components.UserData
 			string userName = HttpContext.Session.GetString(LoginSessionNames.userName);
 			string name = HttpContext.Session.GetString(LoginSessionNames.name);
 			string accessLevelString = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
+			if (accessLevelString == "TestEngineer")
+				accessLevelString = "Test Engineer";
 			bool loggedIn = Convert.ToBoolean(HttpContext.Session.GetBoolean(LoginSessionNames.loggedIn));
 
 			return View("UserDataDefault", (userName, name, accessLevelString, loggedIn));	//return data to view ("view name", model type)

@@ -15,7 +15,7 @@
     //table
     var (viewHtml, _) = BuildTable.Build("Fuel", "single");
 
-    int[] accessLevels = { 1, 2, 3, 4, 5 };
+    int[] accessLevels = { 1, 2, 3 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 }
 

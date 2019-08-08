@@ -326,10 +326,10 @@ namespace MODS.Utils.FormUtils
                         break;
                     //generic employees
                     case "technician_generic":
-                        query = context.Employees.Where(x => x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
+                        query = context.Employees.Where(x => x.AccessLevelId == 3).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     case "engineer_generic":
-                        query = context.Employees.Where(x => x.AccessLevelId == 2 || x.AccessLevelId == 5).Select(x => x.FirstName + " " + x.LastName).ToList();
+                        query = context.Employees.Where(x => x.AccessLevelId == 2 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     //fuel tank
                     case "tank_generic":

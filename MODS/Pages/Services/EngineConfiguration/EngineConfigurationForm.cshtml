@@ -9,7 +9,7 @@
     //redirect to previous menu on login --> form page id messes up redirects
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
 
-    int[] accessLevels = { 1, 2, 3, 4, 5 };
+    int[] accessLevels = { 1, 2 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
     //load previously saved data on page load
