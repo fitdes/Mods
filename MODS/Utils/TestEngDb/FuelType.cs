@@ -41,6 +41,11 @@ namespace MODS.Utils.TestEngDb
         public decimal? CetaneNo { get; set; }
         public decimal? Cfpp { get; set; }
         public decimal? FameContent { get; set; }
+        public decimal? AfrStoich { get; set; }
+        public decimal? AfrStoichOxy { get; set; }
+        public decimal? HcRatio { get; set; }
+        public decimal? OcRatio { get; set; }
+        public decimal? Hpluscpluso { get; set; }
 
         public virtual TankType TankType { get; set; }
     }

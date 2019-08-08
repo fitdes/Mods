@@ -6,23 +6,23 @@ using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.EngineComponents.NewOil
 {
-	public class NewOil_EnterMenuModel : PageModel
+    public class NewOil_EnterMenuModel : PageModel
     {
-		public IActionResult OnPostCreate()
-		{
-			if (ModelState.IsValid)
-			{
-				return new RedirectResult("/Services/EngineComponents/NewOil/NewOil/new/0");
-			}
-			else
-			{
-				return Page();
-			}
-		}
-		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
-		{
-			var (html, display) = BuildTable.Build("Oil", editUpdate, sortFilter, ConvertColumnNames.Convert(column, "Oil", editUpdate), value);
-			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-		}
-	}
+        public IActionResult OnPostCreate()
+        {
+            if (ModelState.IsValid)
+            {
+                return new RedirectResult("/Services/EngineComponents/NewOil/NewOil/new/0");
+            }
+            else
+            {
+                return Page();
+            }
+        }
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        {
+            var (html, display) = BuildTable.Build("Oil", editUpdate, sortFilter, ConvertColumnNames.Convert2(TableColumnLists.oilTableColumns, column), value);
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        }
+    }
 }

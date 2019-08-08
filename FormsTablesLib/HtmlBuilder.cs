@@ -22,6 +22,7 @@ namespace MODS.FormsTablesLib
         private static readonly string tBodyOpen = "<tbody>";
         private static readonly string tBodyClose = "</tbody>";
         private static readonly string bodyColumnOpen = "<td>";
+        private static readonly string bodyColumnOpenError = "<td bgcolor=\"red\">";
         private static readonly string bodyColumnClose = "</td>";
         #endregion
 
@@ -40,39 +41,39 @@ namespace MODS.FormsTablesLib
 
         public static string BuildTable(List<dynamic> rows)
         {
-			string tableHtml = null;
-			if (rows.Count > 0)
-			{
-				tableHtml = tHeadOpen + rowOpen;
-				foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
-				{
-					if (!(pI.GetIndexParameters().ToList().Count > 0))
-					{
-						tableHtml += headColumnOpen;
-						//replace placeholder strings --> dynamic linq queries can't parse special characters
-						tableHtml += pI.Name.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
-						tableHtml += headColumnClose;
-					}
-				}
-				tableHtml += rowClose + tHeadClose + tBodyOpen;
-				foreach (dynamic d in rows)
-				{
-					tableHtml += rowOpen;
-					foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
-					{
-						if (!(pI.GetIndexParameters().ToList().Count > 0))
-						{
-							tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
-						}
-					}
-					tableHtml += rowClose;
-				}
-				tableHtml += tBodyClose;
-			}
+            string tableHtml = null;
+            if (rows.Count > 0)
+            {
+                tableHtml = tHeadOpen + rowOpen;
+                foreach (PropertyInfo pI in rows[0].GetType().GetProperties())
+                {
+                    if (!(pI.GetIndexParameters().ToList().Count > 0))
+                    {
+                        tableHtml += headColumnOpen;
+                        //replace placeholder strings --> dynamic linq queries can't parse special characters
+                        tableHtml += pI.Name.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
+                        tableHtml += headColumnClose;
+                    }
+                }
+                tableHtml += rowClose + tHeadClose + tBodyOpen;
+                foreach (dynamic d in rows)
+                {
+                    tableHtml += rowOpen;
+                    foreach (PropertyInfo pI in d.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                    {
+                        if (!(pI.GetIndexParameters().ToList().Count > 0))
+                        {
+                            tableHtml += bodyColumnOpen + d.GetType().GetProperty(pI.Name).GetValue(d, null) + bodyColumnClose;
+                        }
+                    }
+                    tableHtml += rowClose;
+                }
+                tableHtml += tBodyClose;
+            }
             return tableHtml;
         }
         //build html table
-        public static string BuildTable(List<List<string>> rows)   //call inside table tags --> id etc already applied  /// bgcolor="red"
+        public static string BuildTable(List<List<string>> rows, bool isValidate = false)   //call inside table tags --> id etc already applied  /// bgcolor="red"
         {
             string tableHTML = null;
 
@@ -80,35 +81,45 @@ namespace MODS.FormsTablesLib
             {
                 if (i == 0)
                 {
-                    tableHTML += tHeadOpen;						//<thead>
-					//build the rows in a loop
+                    tableHTML += tHeadOpen;                   //<thead>
                     tableHTML += BuildRow(rows[0], "header");   //<tr><th>...</th></tr>
-                    tableHTML += tHeadClose;					//</thead>
+                    tableHTML += tHeadClose;                  //</thead>
                     tableHTML += tBodyOpen;                     //<tbody>
                 }
                 else
                 {
-                    tableHTML += BuildRow(rows[i], "body");
+                    // check whether has true value to highlight cell
+                    if (rows[i][1].Contains("Pass") || isValidate == false)
+                    {
+                        tableHTML += BuildRow(rows[i], "body");
+                    }
+                    else
+                    {
+                        tableHTML += BuildRow(rows[i], "body", false);
+                    }
                 }
             }
             tableHTML += tBodyClose;
 
             return tableHTML;
         }
-        private static string BuildRow(List<string> row, string columnType)
+        private static string BuildRow(List<string> row, string columnType, bool isValid = true)
         {
             //columnType = "header" or "body" --> affects opening/closing tags of columns --> passed straight through to BuildColumn function
             string rowHTML = null;
+            bool firstCol = true;
             rowHTML += rowOpen;
             foreach (string s in row)
             {
-				//build each column
-                rowHTML += BuildColumn(s, columnType);
+                rowHTML += BuildColumn(s, columnType, (firstCol ? true : isValid));
+                firstCol = false;
             }
             rowHTML += rowClose;
             return rowHTML;
         }
-        private static string BuildColumn(string value, string columnType)
+
+
+        private static string BuildColumn(string value, string columnType, bool isValid)
         {
             string columnHTML = null;
             string startTag = null;
@@ -120,7 +131,7 @@ namespace MODS.FormsTablesLib
             }
             else
             {
-                startTag = bodyColumnOpen;    //<td>
+                startTag = (isValid ? bodyColumnOpen : bodyColumnOpenError);    //<td>
                 endTag = bodyColumnClose;
             }
             columnHTML += startTag;
@@ -210,22 +221,25 @@ namespace MODS.FormsTablesLib
                 html += $"<img class='imageIcon date' id='shareDate_{section}_{series}' src='/images/logos-icons_png/calendar.png' alt='Date' style='float:left; display:{iconDisplay};'/>";
             }
             html += $"</div>";
-            html += $"<div id ='chartPeriod_{section}_{series}' style='visibility:{divVisibility};'>";
-            html += $"<input class='dateInput globalText' type='text' id='from_{section}_{series}' size='8'>";
+            //html += $"<div id='ui-datepicker-div'>";
+            html += $"<div id='chartPeriod_{section}_{series}' style='visibility:{divVisibility};'>";
+            html += $"<input class='dateInput globalText datepicker' type='text' id='from_{section}_{series}' size='8'>";
             html += $"<text class='globalText bold'>&nbsp–&nbsp</text>";
-            html += $"<input class='dateInput globalText' type='text' id='to_{section}_{series}' size='8'>";
+            html += $"<input class='dateInput globalText datepicker' type='text' id='to_{section}_{series}' size='8'>";
             html += $"</div>";
+            //html += $"</div>";
             return html;
         }
 
         private static string BuildYAxisConfig(int section, int series)
         {
             string html = null;
+            string plhldr = "Auto";
             html += $"<div class='yAxis' style='display:flex;'>";
             html += $"<div class='label bold'>Y<span style='vertical-align:sub'>min</span>:</div>";
-            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
+            html += $"<input placeholder={plhldr} class='axisInput globalText' type='text' id='yMin_{section}_{series}'>";
             html += $"<div class='label bold ylabel'>Y<span style='vertical-align:sub'>max</span>:</div>";
-            html += $"<input placeholder='Edit' class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
+            html += $"<input placeholder={plhldr} class='axisInput globalText' type='text' id='yMax_{section}_{series}'>";
             html += $"</div>";
             return html;
         }
@@ -236,8 +250,8 @@ namespace MODS.FormsTablesLib
             html += $"<div class='chartOptions'>";
             html += $"<img class='imageIcon graphType active' id='graphType_{section}_{series}_1' src='/images/logos-icons_png/line_graph.png' alt='Line' title='Line'/>";
             html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_2' src='/images/logos-icons_png/bar.png' alt='Bar' title='Bar'/>";
-            html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
-            html += $"<button class='buttonSmall plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
+            // html += $"<img class='imageIcon graphType' id='graphType_{section}_{series}_3' src='/images/logos-icons_png/contour.png' alt='Contour' title='Contour [N/A]'/>";
+            html += $"<button class='buttonLarge plotData' id='plot_{section}_{series}' type='button' style='float: right;'>Plot {series}/3</button>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";
@@ -272,7 +286,7 @@ namespace MODS.FormsTablesLib
             html += $"<div class='accordionDatacontainer'>";
             html += $"<div class='chartContainer' id='chart_{section}'>";
             html += $"<div id='chart_{section}' style='width:inherit; height:inherit;'></div>";
-            html += $"<div class='red bold' id='placeholderText' img=''>Select data</div>";
+            html += $"<div class='red bold placeholderText' id='placeholderText_{section}' img=''>Select data</div>";
             html += $"</div>";
             html += $"</div>";
             html += $"</div>";

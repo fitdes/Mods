@@ -46,12 +46,12 @@ namespace MODS
             services.AddDbContext<TestEngContext>(options =>
                 options.UseSqlServer(ConfigurationRoot.GetConnectionString("TestEngContext")));
 
-			//IIS config (hosting)
-			services.Configure<IISServerOptions>(options =>
-			{
-				options.AutomaticAuthentication = false;
-			});
-		}
+            //IIS config (hosting)
+            services.Configure<IISServerOptions>(options =>
+            {
+                options.AutomaticAuthentication = false;
+            });
+        }
 
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {

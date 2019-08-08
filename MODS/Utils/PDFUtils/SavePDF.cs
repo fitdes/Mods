@@ -12,7 +12,15 @@ namespace MODS.Utils.PDFUtils
             byte[] pdfBytes = FileToByteArray.Convert(file);
             var webRoot = env.WebRootPath + "\\pdf\\";
             var fullPath = Path.Combine(webRoot, Path.GetFileName(file.FileName));
-            File.WriteAllBytes(fullPath, pdfBytes);
+            try
+            {
+                File.WriteAllBytes(fullPath, pdfBytes);
+            }
+            catch (System.Exception)
+            {
+
+            }
+
             return pdfBytes;
         }
         public static void SaveFromByteArray(byte[] pdfBytes, string pdfName, IHostingEnvironment env)
@@ -28,8 +36,14 @@ namespace MODS.Utils.PDFUtils
             var webRoot = env.WebRootPath + "\\pdf\\";
             var fullPath = Path.Combine(webRoot, Path.GetFileName(pdfName));
             //delete
-            File.Delete(fullPath);
+            try
+            {
+                File.Delete(fullPath);
+            }
+            catch (System.Exception)
+            {
+
+            }
         }
     }
-
 }

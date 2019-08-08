@@ -8,10 +8,16 @@
 	//custom layout for landing page --> based on standard layout, uses same css
 	Layout = null;
 
-	//set page title (to be displayed in header --> see layout)
-	ViewData["Title"] = "Login";
+    //set page title (to be displayed in header --> see layout)
+    ViewData["Title"] = "Login";
 
-	//check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
+    string userName = "M0064900";
+    string name = "Tom Dwyer";
+    string email = "tom.dwyer@gb.mahle.com";
+    int accessLevel = 5;
+    string accessLevelString = "Admin";
+
+    //check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
 	bool redirectBrowser = BrowserCheck.IEChromeFirefox(LoginSessionNames.browserType); //need to pass session name as class is contained in separate library
 	if (redirectBrowser == true)
 	{
@@ -58,7 +64,7 @@
 			<img id="mptLogoImage" src="~/images/logos-icons_png/mpt_logo.png" alt="mptLogoImage" />
 		</div>
 		<span id="modsTitleSpan">MAHLE Online Database System (MODS) v0.0</span>
-	</div>
+    </div>
 
 	<!-- content -->
 	<div class="bodyContent">

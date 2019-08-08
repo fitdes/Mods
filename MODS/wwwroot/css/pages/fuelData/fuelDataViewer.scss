@@ -4,7 +4,19 @@ div#nav { //prevents overflow of div
     overflow: hidden;
 }
 .fuelDataDiv {
-	width: 100%;
+    width: 100%;
+}
+#fuelInfo{
+    width: 100%;
+    display: flex;
+}
+#left {
+    width: 25%;
+    height: $pageHeight;
+}
+#right {
+    width: 75%;
+    height: $pageHeight;
 }
 #data {
 	height: 48px;
@@ -30,23 +42,23 @@ table input {
 	width: 100%;
 	border-left: 4px;
 }
-tbody {
-	max-height: 655px !important;
+
+#fuelData {
+    min-width: 285px !important;
+    max-width: 285px !important;
+}
+
+#fuelData tbody {
+    max-height: 655px !important;
+    overflow-y: scroll;
+    //min-width: 170px !important;
 }
 th, td, tr td:first-child, tr th:first-child {
-    min-width: 125px;
-    max-width: 125px;
+    min-width: 125px !important;
+    max-width: 125px !important;
 }
-#left {
-	width: 25%;
-	height: $pageHeight;
-	display: inline-block;
-}
-#right {
-	width: 75%;
-	height: $pageHeight;
-	display: inline-block;
-}
+
+
 /*#tankDropDown {
     display: table;
     margin: 0 auto;

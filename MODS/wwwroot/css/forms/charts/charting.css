@@ -27,16 +27,13 @@ hr {
   border-width: 2px;
   padding-top: 2px;
   padding-right: 5px;
-  padding-left: 5px;
+  padding-left: 0px;
   cursor: pointer; }
 
 .sideNavIcon {
   height: 20px;
   margin-right: -5px;
   float: right; }
-
-.navButton {
-  background-color: rgba(30, 42, 99, 0.8) !important; }
 
 /*chart*/
 .chartContainer {
@@ -143,7 +140,7 @@ hr {
   border-color: #1e2a63;
   transition: border 0.1s ease-in; }
 
-#placeholderText {
+.placeholderText {
   font-size: 20px;
   position: absolute;
   display: flex;
@@ -181,7 +178,7 @@ hr {
 #mySidenav button {
   position: fixed;
   left: -110px;
-  transition: 0.1s ease-out;
+  transition: 0.4s ease-out;
   padding: 15px;
   padding-left: 5px;
   width: 160px !important;
@@ -194,6 +191,12 @@ hr {
   background-color: #1e2a63;
   text-align: justify;
   text-justify: inter-word; }
+
+.navButton {
+  background-color: rgba(30, 42, 99, 0.8) !important; }
+
+.navButton :hover {
+  background-color: #1e2a63 !important; }
 
 #addChart {
   top: 100px; }
@@ -211,4 +214,8 @@ hr {
   top: 350px; }
 
 #mySidenav button:hover {
-  left: 0px; }
+  left: 0px;
+  background-color: #1e2a63 !important; }
+
+#holdPosition {
+  transition: 1s; }

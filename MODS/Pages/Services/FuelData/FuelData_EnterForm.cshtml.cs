@@ -10,7 +10,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace MODS.Pages.Services.FuelData
 {
-    public class FuelDataEnterFormModel : PageModel
+    public class FuelData_EnterFormModel : PageModel
     {
         [BindProperty] //makes accessible on page and model
         [Required]
@@ -18,7 +18,7 @@ namespace MODS.Pages.Services.FuelData
 
         //hosting environment for pdfs
         private IHostingEnvironment env;
-        public FuelDataEnterFormModel(IHostingEnvironment _env)
+        public FuelData_EnterFormModel(IHostingEnvironment _env)
         {
             env = _env;
         }
@@ -33,15 +33,18 @@ namespace MODS.Pages.Services.FuelData
                 {
                     ThisFile.CopyTo(memStream);
                     byte[] pdfBytes = memStream.ToArray();
-					//get pdf data
+                    //get pdf data
                     dataAndSourceDoc = PdfImport.ImportPdf(memStream, Path.GetFileName(ThisFile.FileName), pdfBytes);
                 }
                 //save pdf to directory (Ben) --> display on next page
                 _ = SavePDF.SaveFromFile(ThisFile, env); //ignore returned byte array --> same as above
+                SavePDF.SaveFromFile(ThisFile, env);
+
                 //store pdf (name/byte array) and data in session
                 HttpContext.Session.SetObject(FuelGlobalNames.httpSessObj_FuelCert, dataAndSourceDoc);
                 //redirect to viewer page
-                return new RedirectResult("/Services/FuelData/FuelDataViewForm");
+                return new RedirectResult("/Services/FuelData/FuelData_SubmitForm");
+
             }
             else
             {

@@ -28,19 +28,20 @@ namespace MODS.Utils.FuelDataUtils
                     //}
                     //else
                     //{
-                    //    if (s.Contains("R102"))
-                    //    {
-                    //        return 4;
-                    //    }
-                    //    else
-                    //    {
-                    if (s.Contains("Diesel"))
+                    if (s.Contains("R102"))
                     {
-                        return FuelGlobalNames.diesel;
+                        return FuelGlobalNames.gas_102;
                     }
                     else
                     {
-                        return "";
+                        if (s.Contains("Diesel"))
+                        {
+                            return FuelGlobalNames.diesel;
+                        }
+                        else
+                        {
+                            return "";
+                        }
                     }
                 }
             }

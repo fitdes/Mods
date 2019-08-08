@@ -1,0 +1,193 @@
+﻿@page
+@using UtilitiesExtensionsLib.Utilities;
+@using MODS.Utils.TestEngDb;
+@model IndexModel
+@{
+<<<<<<< HEAD
+    //index is root of site --> used here as login page for all users
+
+    //set which layout to use for this page (layouts found in "Pages/Shared" folder)
+    Layout = "_LayoutLoginLogout";
+=======
+	//index is root of site --> login page
+
+	//custom layout for landing page --> based on standard layout, uses same css
+	Layout = null;
+>>>>>>> origin/master
+
+    //set page title (to be displayed in header --> see layout)
+    ViewData["Title"] = "Login";
+
+<<<<<<< HEAD
+    //call login function in pagemodel file associated with this page (press F7) to display user info on page
+    //(string userName, string name, string email, int accessLevel, string accessLevelString) = Model.Login();
+    string userName = "M0064900";
+    string name = "Tom Dwyer";
+    string email = "tom.dwyer@gb.mahle.com";
+    int accessLevel = 5;
+    string accessLevelString = "Admin";
+
+    accessLevelString = StringConverter.AccessLevel(accessLevelString);
+
+    //check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
+    if (HttpContext.Session.GetBoolean(LoginSessionNames.safari) != true)
+    {
+        bool redirectBrowser = BrowserCheck.IEChromeFirefox(LoginSessionNames.browserType);
+        if (redirectBrowser == true)
+        {
+            <script>window.location.replace("/LoginLogout/BrowserWarning")</script>
+        }
+    }
+=======
+	//check user browser type and redirect to warning page if it isn't IE, Chrome or Firefox
+	bool redirectBrowser = BrowserCheck.IEChromeFirefox(LoginSessionNames.browserType); //need to pass session name as class is contained in separate library
+	if (redirectBrowser == true)
+	{
+		<script>window.location.replace("/LoginLogout/BrowserWarning")</script>
+	}
+
+	//get messages to display
+	List<ServiceMessage> messages = Model.GetServiceMessages();
+>>>>>>> origin/master
+}
+
+<!DOCTYPE html>
+
+<html lang="en-gb">
+
+<head>
+<<<<<<< HEAD
+    <link rel="stylesheet" href="~/css/loginLogoutFormElements.min.css" />
+</head>
+
+<body>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Username:</div>
+        <div class="loginLogoutTextDiv largeText">@userName</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Name:</div>
+        <div class="loginLogoutTextDiv largeText">@name</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Email:</div>
+        <div class="loginLogoutTextDiv largeText">@email</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Account Type:</div>
+        <div class="loginLogoutTextDiv largeText">@accessLevelString (Clearance @accessLevel)</div>
+    </div>
+    <div class="loginLogoutButtonDiv">
+        <form asp-page-handler="Submit" method="post">
+            <button class="loginLogoutButton lLB2_left" type="submit">Login</button>
+        </form>
+        <form asp-page-handler="DifferentUser" method="post">
+            <button class="loginLogoutButton lLB2_right" type="submit">Login (Different User)</button>
+        </form>
+    </div>
+</body>
+=======
+
+	<!-- metadata -->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+	<!-- favicon.ico -->
+	<link href="~/mfavicon.ico" rel="shortcut icon" type="image/x-icon" />
+
+	<!-- page title (set in html head on each page)-->
+	<title>MODS: @ViewData["Title"]</title>
+
+	<!--js-->
+	<script src="~/lib/jquery/dist/jquery.min.js" type="text/javascript"></script>
+	<script src="~/js/systemdatetime.js" type="text/javascript"></script>
+
+	<!--css-->
+	<link rel="stylesheet" href="~/css/site.min.css" type="text/css" />
+	<link rel="stylesheet" href="~/css/formElements.min.css" />
+	<link rel="stylesheet" href="~/css/objects/carousel/carousel.min.css" />
+	<link rel="stylesheet" href="~/css/pages/loginLogout/index.min.css" />
+
+</head>
+
+<body>
+
+	<!-- header -->
+	<div class="mainMenuBarDiv">
+		<div id="mptLogoDiv">
+			<img id="mptLogoImage" src="~/images/logos-icons_png/mpt_logo.png" alt="mptLogoImage" />
+		</div>
+		<span id="modsTitleSpan">MAHLE Online Database System (MODS) v0.0</span>
+	</div>
+
+	<!-- content -->
+	<div class="bodyContent">
+		<!-- news carousel (filled from db) -->
+		<div id="newsDiv">
+			<span class="loginHeadingSpan">MODS Service Updates</span>
+			<hr />
+			<span id="loginPauseScrollingSpan">Hover to Pause Scrolling</span>
+			<div class="carouselDiv">
+				<ul>
+					@for (int i = 1; i <= 10; i++)
+					{
+						<li class="carouselList@(i)">
+							@if (i - 1 < messages.Count)
+							{
+								<div class="title">@messages[i - 1].ServiceMessageTitle</div><br />
+								<div class="message">@messages[i - 1].ServiceMessage1</div><br />
+								<div class="author">Author: @(messages[i - 1].Employee.FirstName + " " + messages[i - 1].Employee.LastName)</div>
+								<div class="date">Date: @messages[i - 1].ServiceMessageUpdated.ToString()</div>
+							}
+						</li>
+					}
+				</ul>
+			</div>
+		</div>
+		<!-- login fields -->
+		<div id="loginDiv">
+			<span class="loginHeadingSpan">Login</span>
+			<hr />
+			<form method="post" autocomplete="off" spellcheck="false" asp-page-handler="Submit">
+				<span>Username (Same as Windows Login):</span><br />
+				<input class="formInput" type="text" asp-for="username" /><br />
+				<span>Password:</span><br />
+				<input class="formInput" type="password" asp-for="password" /><br />
+				<a href="/LoginLogout/Password/Reset">Reset Password</a>
+				@if (ViewData["LoginError"] != null)
+				{
+					<hr />
+					<span id="loginErrorSpan">@ViewData["LoginError"]</span>
+				}
+				<hr />
+				<button class="formLinkButton" type="submit">Login</button>
+			</form>
+		</div>
+		<!-- live data snapshot (filled from db) -->
+		@*<hr />
+			<div id="dataDiv">
+				<span class="loginHeadingSpan">Live Data Snapshot</span>
+				<hr />
+				data coming soon - just pretend there's something really useful and interesting here
+			</div>*@
+	</div>
+
+	<!-- footer -->
+	<div class="mainMenuBarDiv">
+		<span id="systemDateSpan"></span>
+		<span id="pageTitleSpan">@ViewData["Title"]</span>
+	</div>
+
+	@section scripts {
+		<!-- include ValidationScriptsPartial for client-side validation -->
+		@await Html.PartialAsync("_ValidationScriptsPartial")
+	}
+
+	<script>
+		systemDateTime();
+	</script>
+
+</body>
+
+</html>
+>>>>>>> origin/master

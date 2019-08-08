@@ -1,35 +1,48 @@
 ﻿function chartListeners() {
+    // Some constants
+    var chartContainer = document.getElementsByClassName("chartContainer");
+    var addBtn = document.getElementById("addChart");
     // plot data
     $(".plotData").on("click", function () {
+        //this.innerText = "Loading...";        unused plot button text change
+        //this.hide;
+        //this.show;
         __plotData(this);
     });
     // download series
-    $(".download").on("click", function () {
+    $(".download").off("click").on("click", function () {
         var sectionId = findID(this.id);
         AjaxDownload(sectionId[0], sectionId[1]);
     });
     // add chart
-    $("#addChart").off("click").on("click", function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+    $(".addChart").off("click").one("click", function () {
+        $(".addChart").attr("disabled", true);
+        var chartIDs = Object.keys(chartContainer);
         var section = chartIDs.length + 1;
         if (section > 99) {
             alert("No more than 99 charts allowed")
         }
         else {
             ajaxAddChart(section);
-        };        
+        };
+        $(".addChart").attr("disabled", false);
     });
     // remove chart
     $("#removeChart").off("click").on("click", function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+        var chartIDs = Object.keys(chartContainer);
         var section = chartIDs.length;
         if (section > 1) {
             removeChart("nav_" + section);
         }
         else {
-            alert("Cannot delete initial chart")
+            alert("Cannot delete first chart")
         };
     });
+    // nav tab modifiers
+    $("#navButton").on("hover", function () {
+        document.querySelector('navButton').classList.toggle('holdPosition');
+    });
+
     // change dates
     $(".date").on("click", function () {
         changeDates(this);
@@ -40,7 +53,7 @@
     });
     // resize charts and chart containers
     window.onresize = function () {
-        var chartIDs = Object.keys(document.getElementsByClassName("chartContainer"));
+        var chartIDs = Object.keys(chartContainer);
         for (var i = 0; i < chartIDs.length; i++) {
             _chart = echarts.init(document.getElementById(chartIDs[i]));
             _chart.resize();
@@ -53,6 +66,18 @@
         }
     };
 };
+
+function addChart() {
+    var chartIDs = Object.keys(chartContainer);
+    var section = chartIDs.length + 1;
+    if (section > 99) {
+        alert("No more than 99 charts allowed")
+    }
+    else {
+        ajaxAddChart(section);
+    };
+    //$("#addChart").prop("disabled", false);
+}
 
 function changePlot(icon) {
     // Get button
@@ -86,6 +111,12 @@ function __plotData(button) {
     var section = chartId[0];
     var series = chartId[1];
 
+    // Change text to "Retrieving data..."
+    var loadingTextElement = document.getElementById('placeholderText_' + section);
+    if (loadingTextElement) {
+        loadingTextElement.textContent = "Retrieving data...";
+    }
+
     // Get chosen chart type    
     for (var i = 1; i < 4; i++) {
         var elID = 'graphType_' + section + '_' + series + '_' + i;
@@ -111,6 +142,7 @@ function __plotData(button) {
     var dropDown = "cellDropDown_" + section + "_" + series;
     var cellNo = parseInt(document.getElementById(dropDown).selectedIndex, 10);
     plotData(chartId, cellNo + 1, chartType);
+    //plotData(chartId, cellNo + 1, chartType, function () { revertButton(button, series) });
     // Only call accordion opener if not already open
     var n = ((2 * parseInt(chartId[0])) - 1);
     var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
@@ -118,6 +150,10 @@ function __plotData(button) {
         accordionMenu(n);
     }
 };
+//Return text to normal (unused)
+function revertButton(button, series){
+    button.innerText = "Plot " + series + "/3";
+}
 
 function changeDates(iconID) {
     var dateId = findID(iconID.id);
