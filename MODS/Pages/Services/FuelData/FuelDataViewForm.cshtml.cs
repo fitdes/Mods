@@ -100,8 +100,6 @@ namespace MODS.Pages.Services.FuelData
 
                     //save in db
                     context.FuelType.Add(fuel);
-                    //random buggy thing
-                    //fuel.FuelTypeId = 0;
 
                     context.SaveChanges();
                 }

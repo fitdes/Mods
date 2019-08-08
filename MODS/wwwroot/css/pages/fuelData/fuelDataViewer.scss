@@ -43,14 +43,21 @@ table input {
 	border-left: 4px;
 }
 
+#fuelData {
+    min-width: 285px !important;
+    max-width: 285px !important;
+}
+
 #fuelData tbody {
     max-height: 655px !important;
     overflow-y: scroll;
+    //min-width: 170px !important;
 }
 th, td, tr td:first-child, tr th:first-child {
-    min-width: 125px;
-    max-width: 125px;
+    min-width: 125px !important;
+    max-width: 125px !important;
 }
+
 
 /*#tankDropDown {
     display: table;

@@ -107,7 +107,7 @@ namespace MODS.Utils.FuelDataUtils
         {
             List<PdfDataTags.BookEnd> bookEnds = new List<PdfDataTags.BookEnd>
             {
-                new PdfDataTags.BookEnd("RON", "RON", "EN ISO 5164", "MON", 4, 101.5, 102.5),
+                new PdfDataTags.BookEnd("RON", "RON", "EN ISO ", "MON", 4, 101.5, 102.5),
                 new PdfDataTags.BookEnd("MON", "MON", "EN ISO 5163", "Density", 3),
                 new PdfDataTags.BookEnd("Density", "15°C", "ISO 12185", "DVPE", 5),
                 new PdfDataTags.BookEnd("Sulfur", "Sulfur", "EN ISO 20846", "PIONA", 2, '\0', 10.0),

@@ -1,0 +1,98 @@
+﻿@*@page "{text:length(3)}/{id:int}"
+    @model MODS.Pages.Services.FuelData.FuelData_FuelEntryEditModel;
+    @using Microsoft.AspNetCore.Http;
+    @using MODS.Utils.FuelDataUtils
+
+    @{
+        //page for viewing imported fuel data
+        ViewData["Title"] = "Fuel Data Viewer Form";
+        ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+        HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelData/FuelData_MainMenu");
+
+        byte[] pdfArray;
+        string base64PDF = string.Empty;
+        string fileName = string.Empty;
+        string fuelType = "N/A";
+        string fuelBlend = "If you believe this is a fault please contact Test Engineering.";
+        string date = "Incompatible pdf, please choose another.";
+        string pdfName = string.Empty;
+        Microsoft.AspNetCore.Html.IHtmlContent tableHtml = null;
+        //pdf name
+        //PdfDataTags.DataAndSourceDoc pdf = null;
+
+        PdfDataTags.DataAndSourceDoc dataandSourceDoc = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+
+        if (dataandSourceDoc != null)
+        {
+            pdfArray = dataandSourceDoc.SourceFileBytes;
+
+            base64PDF = System.Convert.ToBase64String(pdfArray, 0, pdfArray.Length);
+
+            fileName = dataandSourceDoc.MetaData.FileName;
+            fuelType = dataandSourceDoc.MetaData.FuelType;
+            fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
+            date = dataandSourceDoc.MetaData.Date;
+
+            tableHtml = Html.Raw(Model.BuildHtmlTable());
+            //pdf name
+            //pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+            pdfName = dataandSourceDoc.MetaData.FileName;
+        }
+        else
+        {
+
+        }
+        int[] accessLevels = { 1, 2, 3, 4, 5 };
+        HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+    }
+
+    <head>
+        <script type="text/javascript" src="~/js/forms/fuelData/fuelListeners.js"></script>
+        <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+        <link rel="stylesheet" href="~/css/formElements.min.css" />
+        <link rel="stylesheet" href="~/css/pages/fuelData/fuelDataViewer.min.css" />
+    </head>
+
+    <body>
+        <form method="post" autocomplete="off" spellcheck="false">
+
+            <div class="fuelDataDiv" id="data">
+                <div class="formTextDiv">Date:</div>
+                <div>@date</div><br />
+                <div class="formTextDiv">Fuel Type:</div>
+                <div>@fuelType</div><br />
+                <div class="formTextDiv">Fuel Blend:</div>
+                <div>@fuelBlend</div>
+            </div>
+            <hr />
+            <div class="fuelDataDiv" id="fuelInfo">
+                <div id="left">
+                    <table id="fuelData">@tableHtml</table>
+                </div>
+                <div id="right">
+                    <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=140"></iframe>
+                </div>
+            </div>
+            <hr />
+            <div class="tankType">
+                <div class="formTextDiv">Fuel Tank<span style="color: red">*</span>:</div>
+                <select class="formInput" id="tankDropDown" asp-for="fuelTankLocation">
+                    @Html.Raw(Model.DropDownHTML("fuelData_tank"))
+                </select>
+                <span asp-validation-for="fuelTankLocation"></span>
+            </div>
+            <hr />
+            <div class="formSubmitButtonDiv">
+                <button class="formSubmitButton fB1" id="fueldata_submit" type="submit" asp-page-handler="Submit">Submit</button>
+            </div>
+
+        </form>
+        <script>
+            onLoad();
+        </script>
+        @section scripts {
+            @await Html.PartialAsync("_ValidationScriptsPartial")
+        }
+
+    </body>*@
