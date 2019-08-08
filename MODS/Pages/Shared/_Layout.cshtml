@@ -16,8 +16,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-	<!-- favicon.ico -->
-	<link href="~/mfavicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <!-- favicon.ico -->
+    <link href="~/mfavicon.ico" rel="shortcut icon" type="image/x-icon" />
 
     <!-- page title (set in html head on each page)-->
     <title>MODS: @ViewData["Title"]</title>
@@ -27,7 +27,7 @@
 
 </head>
 
-<body>
+<body ondragstart="return false;">
     <!-- view component to check user login access and redirect them if not sufficient -->
     <vc:logout-redirect></vc:logout-redirect>
 
@@ -58,9 +58,9 @@
     <!-- run any js scripts contained in a <script> block on a page after html loading is complete -->
     @RenderSection("Scripts", required: false)
 
-	<script>
+    <script>
 		systemDateTime();
-	</script>
+    </script>
 
 </body>
 
