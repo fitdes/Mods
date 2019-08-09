@@ -385,17 +385,21 @@ function tableFilterSort(sortFilter, editUpdate) {
         },
         success: function (data) {
             var dataArr = $.parseJSON(data);
-            $("#" + editUpdate + "Table").html(dataArr[0]);
+			$("#" + editUpdate + "Table").html(dataArr[0]);
+			//sort
             if ((sortFilter.indexOf("sort") >= 0) || (sortFilter.indexOf("Sort") >= 0)) {
-                $("#fS_" + editUpdate + "SortCurrentDiv").html(dataArr[1]);
+				$("#fS_" + editUpdate + "SortCurrentDiv").html(dataArr[1]);
+				//reset sort
                 if (sortFilter.indexOf("reset") >= 0) {
-                    $("input[name='Sort_Inputs.Type']").val(["default"]);
+                    $("input[name=" + editUpdate + "SortInputs]").val(["default"]);
                 }
-            }
+			}
+			//filter
             else {
-                $("#fS_" + editUpdate + "FilterCurrentDiv").html(dataArr[1]);
+				$("#fS_" + editUpdate + "FilterCurrentDiv").html(dataArr[1]);
+				//reset filter
                 if (sortFilter.indexOf("reset") >= 0) {
-                    $("input[name='Filter_Inputs.Type']").val(["default"]);
+					$("input[name=" + editUpdate + "FilterInputs]").val(["default"]);
                     filterDropDownHide(editUpdate);
                 }
             }
