@@ -358,14 +358,6 @@ function ajaxAddChart(section) {
     })
 };
 
-//        type: 'POST',
-//        url: actionpath,
-//        ContentType: "application/Json;Charset=utf-8",
-//        dataType: 'HTML',
-//        success: function (retData) {
-//            fillFuelTankDropDown(retData);
-//}
-
 function tableFilterSort(sortFilter, editUpdate) {
     var col = null;
     var value = null;
@@ -377,14 +369,14 @@ function tableFilterSort(sortFilter, editUpdate) {
         col = $("input[name='" + editUpdate + "SortInputs']:checked").val();
         value = $("input[name='" + editUpdate + "SortOrder']:checked").val();
     }
-    var pathname = window.location.pathname;
-    var handler = "?handler=BuildTable";
+	var pathname = window.location.pathname;
+	var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
     $.ajax({
         dataType: 'json',
         url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		type: 'POST',
+        headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
         data: {
             sortFilter: sortFilter,
             column: col,

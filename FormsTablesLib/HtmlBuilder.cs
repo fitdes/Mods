@@ -160,7 +160,94 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
 
-        public static string BuildChartConfigOpener(int section)
+		//table sorting and filtering HTML
+		public static string BuildTableSort (string tableType)
+		{
+			string html = null;
+			//form tags
+			html += "<form method=\"post\">";
+			//accordion tags
+			html += "<div class=\"accordionDiv\">";
+			html += "<button class=\"accordionButton\" type=\"button\">Sort Data</button>";
+			html += "<div class=\"accordionPanelDiv\">";
+			//radio buttons
+			html += $"<div class=\"filterSortDiv\" id=\"{tableType}Sort\">";
+			html += "<div class=\"filterSortTextDiv\">Sort By:</div>";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" name=\"{tableType}SortInputs\" type=\"radio\" " +
+				"value=\"default\" checked=\"checked\" />Default(Date Desc.)";
+			html += "</label>";
+			html += "<br />";
+			html += "</div>";
+			//sort order
+			html += "<div class=\"filterSortDiv\">";
+			html += "<div class=\"filterSortTextDiv\">Order:</div>";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" name=\"{tableType}SortOrder\" type=\"radio\" value=\"ASC\" checked=\"checked\" />Ascending<br />";
+			html += "</label>";
+			html += "<label>";
+			html +=	$"<input class=\"filterSortRadio\" name=\"{tableType}SortOrder\" type=\"radio\" value=\"DESC\" />Descending<br />";
+			html += "</label>";
+			html += "</div>";
+			//sort display
+			html += "<div class=\"filterSortDiv\">";
+			html += "<div class=\"filterSortTextDiv\">Current Sort:</div>";
+			html += $"<div id=\"fS_{tableType}SortCurrentDiv\">Default </div >";
+			html += "</div >";
+			//buttons
+			html += "<div class=\"filterSortDiv fS_buttons\">";
+			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}SortSubmit\" type=\"button\">Sort</button>";
+			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}SortReset\" type=\"button\">Reset</button>";
+			html += "</div>";
+			//closing tags
+			html += "</div>";
+			html += "</div>";
+			html += "</form>";
+			//return
+			return html;
+		}
+		public static string BuildTableFilter(string tableType)
+		{
+			string html = null;
+			//form
+			html += "<form method=\"post\">";
+			//accordions
+			html += "<div class=\"accordionDiv\">";
+			html += "<button class=\"accordionButton\" type=\"button\">Filter Data</button>";
+			html += "<div class=\"accordionPanelDiv\">";
+			//radio buttons
+			html += $"<div class=\"filterSortDiv\" id=\"{tableType}Filter\">";
+			html += "<div class=\"filterSortTextDiv\">Filter By:</div>";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" id=\"{tableType}Default\" name=\"{tableType}FilterInputs\" type=\"radio\" " +
+				"value=\"default\" checked=\"checked\" />No Filtering";
+			html += "</label>";
+			html += "<br />";
+			html += "</div>";
+			//value dropdown
+			html += $"<div class=\"filterSortDiv fS_filterValues\" id=\"fS_{tableType}\" style=\"display: none\">";
+			html += "<div class=\"filterSortTextDiv\">Value:</div>";
+			html += $"<select class=\"filterSortSelect\" id=\"fS_{tableType}Select\" hidden=\"hidden\"></select>";
+			html += "</div>";
+			//filter display
+			html += "<div class=\"filterSortDiv\">";
+			html += "<div class=\"filterSortTextDiv\">Current Filters:</div>";
+			html += $"<div id=\"fS_{tableType}FilterCurrentDiv\" >None</div >";
+			html += "</div >";
+			//buttons
+			html += "<div class=\"filterSortDiv fS_buttons\">";
+			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterSubmit\" type=\"button\">Filter</button>";
+			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterReset\" type=\"button\">Reset</button>";
+			html += "</div>";
+			//closing tags
+			html += "</div>";
+			html += "</div>";
+			html += "</form>";
+			//return
+			return html;
+		}
+
+		public static string BuildChartConfigOpener(int section)
         {
             int accordionMenuNum = (2 * (section - 1));
             string html = null;

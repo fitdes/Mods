@@ -51,15 +51,15 @@ namespace MODS.Utils.TableUtils
             {
                 sortCol = column;
                 sortValue = value;
-                if (sortValue.Contains(" "))
+                if (sortCol.Contains(" "))
                 {
-                    string[] sortValueSpace = sortValue.Split(" ");
-                    sortValue = sortValueSpace[0];
+                    string[] sortColSpace = sortCol.Split(" ");
+					sortCol = sortColSpace[0];
                 }
-                else if (sortValue.Contains(", "))
+                else if (sortCol.Contains(", "))
                 {
-                    string[] sortValueComma = sortValue.Split(",");
-                    sortValue = sortValueComma[0];
+                    string[] sortColComma = sortCol.Split(",");
+					sortCol = sortColComma[0];
                 }
                 if (sortCol == "default")
                 {

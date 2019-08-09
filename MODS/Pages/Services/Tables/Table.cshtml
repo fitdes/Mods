@@ -1,19 +1,21 @@
 ﻿@page "{text:length(3)}"
 @model MODS.Pages.Services.Tables.TableModel
 @using MODS.Utils.TableUtils
+@using FormsTablesLib;
 @{
 	//menu for viewing previously submitted (read only) forms
 
 	ViewData["Title"] = "Data Viewer";
 
-	string tableType = RouteData.Values["text"].ToString();
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableType);
+	string dataType = RouteData.Values["text"].ToString();
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + dataType);
 
 	int[] accessLevels = { 1, 2, 3, 4 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
 	//table
-	var (tableHtml, _) = BuildTable.Build(tableType, "single");
+	string tableType = "single";
+	var (tableHtml, _) = BuildTable.Build(dataType, tableType);
 }
 
 <head>
@@ -28,55 +30,15 @@
 </head>
 
 <body>
-	<form method="post">
-		<div class="accordionDiv">
-			<button class="accordionButton" type="button">Sort Data</button>
-			<div class="accordionPanelDiv">
-				<div class="filterSortDiv" id="singleSort">
-					<div class="filterSortTextDiv">Sort By:</div>
-					<label><input class="filterSortRadio" name="singleSortInputs" type="radio" value="default" checked="checked" />Default (Date Desc.)</label><br />
-					<!--other options generated programatically by javascript-->
-				</div>
-				<div class="filterSortDiv">
-					<div class="filterSortTextDiv">Order:</div>
-					<input class="filterSortRadio" name="singleSortOrder" type="radio" value="ASC" checked="checked" />Ascending<br />
-					<input class="filterSortRadio" name="singleSortOrder" type="radio" value="DESC" />Descending<br />
-				</div>
-				<div class="filterSortDiv">
-					<div class="filterSortTextDiv">Current Sort:</div>
-					<div id="fS_singleSortCurrentDiv">Default</div>
-				</div>
-				<div class="filterSortDiv fS_buttons">
-					<button class="filterSortButton" id="fS_singleSortSubmit" type="button">Sort</button>
-					<button class="filterSortButton" id="fS_singleSortReset" type="button">Reset</button>
-				</div>
-			</div>
-		</div>
-	</form>
-	<form method="post">
-		<div class="accordionDiv">
-			<button class="accordionButton" type="button">Filter Data</button>
-			<div class="accordionPanelDiv">
-				<div class="filterSortDiv" id="singleFilter">
-					<div class="filterSortTextDiv">Filter By:</div>
-					<label><input class="filterSortRadio" id="singleDefault" name="singleFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
-				</div>
-				<div class="filterSortDiv fS_filterValues" id="fS_single" style="display: none">
-					<div class="filterSortTextDiv">Value:</div>
-					<select class="filterSortSelect" id="fS_singleSelect" hidden="hidden"></select>
-				</div>
-				<div class="filterSortDiv">
-					<div class="filterSortTextDiv">Current Filters:</div>
-					<div id="fS_singleFilterCurrentDiv">None</div>
-				</div>
-				<div class="filterSortDiv fS_buttons">
-					<button class="filterSortButton" id="fS_singleFilterSubmit" type="button">Filter</button>
-					<button class="filterSortButton" id="fS_singleFilterReset" type="button">Reset</button>
-				</div>
-			</div>
-		</div>
-	</form>
+	<!-- table sorting -->
+	@Html.Raw(HtmlBuilder.BuildTableSort(tableType))
 
+	<!-- table filtering -->
+	@Html.Raw(HtmlBuilder.BuildTableFilter(tableType))
+
+	@Html.AntiForgeryToken()
+
+	<!-- table -->
 	<div class="tableDiv">
 		<table id="singleTable">@Html.Raw(tableHtml)</table>
 	</div>
@@ -85,9 +47,8 @@
 	<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 
 	<script>
-		var tableType = "single";
-		tableListeners(tableType);
-		generateSortFilter(tableType, true);
+		tableListeners('@tableType');
+		generateSortFilter('@tableType', true);
 	</script>
 
 	@section scripts {
