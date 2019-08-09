@@ -196,7 +196,7 @@ namespace MODS.FormsTablesLib
 			html += "</div >";
 			//buttons
 			html += "<div class=\"filterSortDiv fS_buttons\">";
-			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}SortSubmit\" type=\"button\">Sort</button>";
+			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}SortSubmit\" style=\"margin-right: 0.75%\" type=\"button\">Sort</button>";
 			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}SortReset\" type=\"button\">Reset</button>";
 			html += "</div>";
 			//closing tags
@@ -236,7 +236,7 @@ namespace MODS.FormsTablesLib
 			html += "</div >";
 			//buttons
 			html += "<div class=\"filterSortDiv fS_buttons\">";
-			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterSubmit\" type=\"button\">Filter</button>";
+			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterSubmit\" style=\"margin-right: 0.75%\" type=\"button\">Filter</button>";
 			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterReset\" type=\"button\">Reset</button>";
 			html += "</div>";
 			//closing tags
