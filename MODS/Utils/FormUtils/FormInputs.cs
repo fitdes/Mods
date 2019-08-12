@@ -76,39 +76,39 @@ namespace MODS.Utils.FormUtils
                         var engineConfig_camDescQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
                         value = engineConfig_camDescQuery?.CamTypeDesc;
                         break;
-					case "newCam_duration":
-						var newCam_camDurationQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
-						value = newCam_camDurationQuery?.CamDuration.ToString();
-						break;
-					case "newCam_maxLift":
-						var newCam_camMaxLiftQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
-						value = newCam_camMaxLiftQuery?.CamMaxLift.ToString();
-						break;
+                    case "newCam_duration":
+                        var newCam_camDurationQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
+                        value = newCam_camDurationQuery?.CamDuration.ToString();
+                        break;
+                    case "newCam_maxLift":
+                        var newCam_camMaxLiftQuery = context.CamType.Where(x => x.CamPartNo == condition1).SingleOrDefault();
+                        value = newCam_camMaxLiftQuery?.CamMaxLift.ToString();
+                        break;
                     //piston
                     case "engineConfig_piston_description":
                     case "newPiston_description":
                         var engineConfig_pistonTypeQuery = context.PistonType.Where(x => x.PistonPartNo == condition1).SingleOrDefault();
                         value = engineConfig_pistonTypeQuery?.PistonTypeDesc;
                         break;
-					//boost
+                    //boost
                     case "engineConfig_boost_manufacturerPartNo":
                     case "newBoost_manufacturerPn":
                         var engineConfig_boostManufacturerPnQuery = context.TurbType.Where(x => x.CustomerPn == condition1).FirstOrDefault();
                         value = engineConfig_boostManufacturerPnQuery?.ManufacturerPn;
                         break;
-					//inj
-					case "newInj_nozzleCount":
-						var newInj_nozzleCountQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
-						value = newInj_nozzleCountQuery?.NozzelCnt.ToString();
-						break;
-					case "newInj_qStatRefPress":
-						var newInj_qStatRefPressQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
-						value = newInj_qStatRefPressQuery?.QStatRefPress.ToString();
-						break;
-					case "newInj_maxPress":
-						var newInj_maxPressQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
-						value = newInj_maxPressQuery?.MaxPress.ToString();
-						break;
+                    //inj
+                    case "newInj_nozzleCount":
+                        var newInj_nozzleCountQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
+                        value = newInj_nozzleCountQuery?.NozzelCnt.ToString();
+                        break;
+                    case "newInj_qStatRefPress":
+                        var newInj_qStatRefPressQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
+                        value = newInj_qStatRefPressQuery?.QStatRefPress.ToString();
+                        break;
+                    case "newInj_maxPress":
+                        var newInj_maxPressQuery = context.InjType.Where(x => x.InjPartNo == condition1).SingleOrDefault();
+                        value = newInj_maxPressQuery?.MaxPress.ToString();
+                        break;
                     default:
                         break;
                 }
@@ -116,7 +116,7 @@ namespace MODS.Utils.FormUtils
             return value;
         }
         public static string DropDowns(string target, string condition1 = null, string condition2 = null, string condition3 = null,
-			int i = 0)
+            int i = 0)
         {
             HttpContextAccessor http = new HttpContextAccessor();
             string selectedValue = null;
@@ -125,10 +125,25 @@ namespace MODS.Utils.FormUtils
             {
                 switch (target)
                 {
-					//new user access levels
-					case "newUser_accessLevels":
-						query = context.EmployeeAccessLevel.Select(x => x.AccessLevel).ToList();
-						break;
+                    //test cell changelog
+                    case "testcellChangelog_engineer":
+                        goto case "testengineer_generic";
+                    case "testcellChangelog_location":
+                        goto case "engineConfig_location";
+                    case "testcellChangelog_workType":
+                        query = context.WorkType.Select(x => x.WorkType1).ToList();
+                        break;
+                    case "testcellChangelog_activity":
+                        query = context.CellActivity.Select(x => x.CellActivity1).ToList();
+                        break;
+                    case "testcellChangelog_item":
+                        int wTypeId = context.WorkType.Where(x => x.WorkType1 == condition1).Select(x => x.WorkTypeId).FirstOrDefault();
+                        query = context.CellItem.Where(x => x.WorkTypeId == wTypeId).Select(x => x.CellItem1).ToList();
+                        break;
+                    //new user access levels
+                    case "newUser_accessLevels":
+                        query = context.EmployeeAccessLevel.Select(x => x.AccessLevel).ToList();
+                        break;
                     //fuel tank dropdown
                     case "fuelData_tank":
                         goto case "tank_generic";
@@ -145,8 +160,8 @@ namespace MODS.Utils.FormUtils
                         goto case "engineer_generic";
                     case "engineTestRecord_technician":
                         goto case "technician_generic";
-					case "engineTestRecord_tank":
-						goto case "tank_generic";
+                    case "engineTestRecord_tank":
+                        goto case "tank_generic";
                     //engine config (general)
                     case "engineConfig_location":
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engLocation);
@@ -252,9 +267,9 @@ namespace MODS.Utils.FormUtils
                     case "engineConfig_boost_serialNo":
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.boostSerialNo + i);
                         query = context.Turbo
-							.Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
-								&& x.TurbType.Manufacturer.Manufacturer1 == condition2 
-								&& x.TurbType.CustomerPn == condition3)
+                            .Where(x => x.TurbType.BoostingType.BoostingType1 == condition1
+                                && x.TurbType.Manufacturer.Manufacturer1 == condition2
+                                && x.TurbType.CustomerPn == condition3)
                             .Select(x => x.TurbSn).ToList();
                         break;
                     //new boost form
@@ -266,9 +281,9 @@ namespace MODS.Utils.FormUtils
                         goto case "manufacturer_generic";
                     case "newBoost_customerPn":
                         selectedValue = http.HttpContext.Session.GetString(EngineComponentsSessionNames.boostCustomerPn);
-						goto case "boost_partNo_generic";
-					//new cam form
-					case "newCam_pn":
+                        goto case "boost_partNo_generic";
+                    //new cam form
+                    case "newCam_pn":
                         selectedValue = http.HttpContext.Session.GetString(EngineComponentsSessionNames.camPartNo);
                         goto case "cam_partNo_generic";
                     //new head form
@@ -300,12 +315,12 @@ namespace MODS.Utils.FormUtils
                     case "boost_type_generic":
                         query = context.BoostingType.Select(x => x.BoostingType1).ToList();
                         break;
-					//generic boost part no
-					case "boost_partNo_generic":
-						query = context.TurbType.Where(x => x.BoostingType.BoostingType1 == condition1
-							&& x.Manufacturer.Manufacturer1 == condition2)
-							.Select(x => x.CustomerPn).ToList();
-						break;
+                    //generic boost part no
+                    case "boost_partNo_generic":
+                        query = context.TurbType.Where(x => x.BoostingType.BoostingType1 == condition1
+                            && x.Manufacturer.Manufacturer1 == condition2)
+                            .Select(x => x.CustomerPn).ToList();
+                        break;
                     //generic cam part no
                     case "cam_partNo_generic":
                         query = context.CamType.Where(x => x.CamType1 == condition1).Select(x => x.CamPartNo).ToList();
@@ -330,6 +345,9 @@ namespace MODS.Utils.FormUtils
                         break;
                     case "engineer_generic":
                         query = context.Employees.Where(x => x.AccessLevelId == 2 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
+                        break;
+                    case "testengineer_generic":
+                        query = context.Employees.Where(x => x.AccessLevelId == 1 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     //fuel tank
                     case "tank_generic":

@@ -1,0 +1,116 @@
+﻿@page
+@model MODS.Pages.Services.TestCellRecord.TestCellRecordFormModel
+@using MODS.Utils.FormUtils;
+@{
+    ViewData["Title"] = "Test Cell Changelog";
+
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/TestCellRecord/TestCellRecordForm");
+
+    int[] accessLevels = { 1, 2, 3 };
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+
+    //table
+    string tableHtml = null;
+}
+
+<head>
+
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/charts/charting.min.css" />
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
+
+    <!--javascript-->
+    <script src="~/js/forms/testcellChangeRecord/testcellChangeRecord.js" type="text/javascript"></script>
+    <script src="~/js/forms/testcellChangeRecord/testcellChangeRecordListeners.js" type="text/javascript"></script>
+    <script src="~/js/forms/AJAX.js"></script>
+
+    <!--accordion menus-->
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <script src="~/js/accordionMenu.js" type="text/javascript"></script>
+
+    <!--date picker-->
+    <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
+
+</head>
+
+<body>
+    <form method="post" autocomplete="off" spellcheck="false">
+        @*<div class="accordionDiv">*@
+        <!--open on load-->
+        @*<button class="accordionButton" type="button">Test Cell Changelog</button>
+            <div class="accordionPanelDiv">*@
+        <div class="aP_left">
+            <div class="accordionTextDiv">Test Cell<span style="color: red">*</span>:</div>
+            <select class="formInput" id="locationDropDown" asp-for="cellChangelog.Testcell">
+                @Html.Raw(FormInputs.DropDowns("testcellChangelog_location"))
+            </select>
+            <span asp-validation-for="cellChangelog.Testcell"></span>
+        </div>
+        <div class="aP_right">
+            <div class="accordionTextDiv">Engineer<span style="color: red">*</span>:</div>
+            <select class="formInput" id="employeeDropDown" asp-for="cellChangelog.Engineer">
+                @Html.Raw(FormInputs.DropDowns("testcellChangelog_engineer"))
+            </select>
+            <span asp-validation-for="cellChangelog.Engineer"></span>
+        </div>
+        <hr />
+        <div class="workType">
+            <div class="aP_left">
+                <div class="accordionTextDiv">Type<span style="color: red">*</span>:</div>
+                <select class="formInput" id="testcellChangelog_workType_dropDown" asp-for="cellChangelog.WorkType">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_workType"))
+                </select>
+                <span asp-validation-for="cellChangelog.WorkType"></span>
+
+                <!--conditional-->
+                <div class="accordionTextDiv">Item<span style="color: red">*</span>:</div>
+                <select class="formInput" id="testcellChangelog_item_dropDown" asp-for="cellChangelog.Item">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_item"))
+                </select>
+                <span asp-validation-for="cellChangelog.Item"></span>
+
+                <div class="accordionTextDiv">Activity<span style="color: red">*</span>:</div>
+                <select class="formInput" id="locationDropDown" asp-for="cellChangelog.Activity">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_activity"))
+                </select>
+                <span asp-validation-for="cellChangelog.Activity"></span>
+            </div>
+
+            @* Add hidden div with disabled inputs for PID values *@
+            <div class="aP_right" id="pidInputs">
+                @*style="visibility:hidden">*@
+
+                <div class="accordionTextDiv">P<span style="color: red">*</span>:</div>
+                <input class="dateInput globalText" type="text" name="derivative" value="" disabled="disabled" />
+
+                <div class="accordionTextDiv">I<span style="color: red">*</span>:</div>
+                <input class="dateInput globalText" type="text" name="integral" value="" disabled="disabled" />
+
+                <div class="accordionTextDiv">D<span style="color: red">*</span>:</div>
+                <input class="dateInput globalText" type="text" name="derivative" value="" disabled="disabled" />
+
+            </div>
+        </div>
+        <hr />
+        <div class="accordionTextDiv">Details<span style="color: red">*</span>:</div>
+        <input type="text" style='height:50px' class="freeText" name="description" value="" />
+        <hr />
+        @*</div>
+            </div>*@
+        <div class="formSubmitButtonDiv">
+            <button class="formSubmitButton fB1" id="cellRecord_submit" type="submit" asp-page-handler="Submit">Submit</button>
+        </div>
+    </form>
+
+    <script>
+        testcellChangeRecordLoad();
+        testcellChangeRecordListeners();
+    </script>
+
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
+
+</body>

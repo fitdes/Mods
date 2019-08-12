@@ -18,8 +18,11 @@ $threeTileMenuPanelWidth: 33.33%;
 	height: $threeTileMenuSingleRowHeight;
 }
 .TM3_twoRow {
-	height: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
+	height: (2*$threeTileMenuSingleRowHeight);
 }
 .TM3_threeRow {
-	height: $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight + $threeTileMenuSingleRowHeight;
+	height: (3*$threeTileMenuSingleRowHeight);
+}
+.TM3_fourRow {
+    height: (4*$threeTileMenuSingleRowHeight);
 }

@@ -1,14 +1,32 @@
 ﻿.aP_left {
-	width: 50%;
-	float: left;
+    width: 50%;
+    float: left;
 }
+
 .aP_right {
-	width: 50%;
-	margin-left: 50%;
+    width: 50%;
+    margin-left: 50%;
 }
+
 .aP_full {
-	width: 100%;
+    width: 100%;
 }
-.aP_left, .aP_right, .aP_full {
-	overflow: hidden;
+
+.aP_left, .aP_right, .aP_full{ //, .aP_left_third, .aP_mid_third, .aP_right_third {
+    overflow: hidden;
 }
+
+/*.aP_left_third {
+    width: 33% !important;
+    float: left;
+}
+
+.aP_mid_third {
+    width: 33% !important;
+    margin-left: 33%;
+}
+
+.aP_right_third {
+    width: 33% !important;
+    margin-left: 66%;
+}*/
