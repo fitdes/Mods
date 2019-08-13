@@ -19,15 +19,15 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
         {
             List<TableColumn> columns = new List<TableColumn>();
-            if (editUpdate == "edit")
+            if (tableName == "edit")
                 columns = TableColumnLists.camEditTableColumns;
             else
                 columns = TableColumnLists.camUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Cam", editUpdate, sortFilter, ConvertColumnNames.Convert2(columns, column), value);
+            var (html, display) = BuildTable.Build("Cam", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), value);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

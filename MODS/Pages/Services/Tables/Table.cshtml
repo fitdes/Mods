@@ -7,15 +7,15 @@
 
 	ViewData["Title"] = "Data Viewer";
 
-	string dataType = RouteData.Values["text"].ToString();
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + dataType);
+	string tableType = RouteData.Values["text"].ToString();
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableType);
 
 	int[] accessLevels = { 1, 2, 3, 4 };
 	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 
-	//table
-	string tableType = "single";
-	var (tableHtml, _) = BuildTable.Build(dataType, tableType);
+	//build tables on initial page load
+	string tableName = "single";
+	var (tableHtml, _) = BuildTable.Build(tableType, tableName);
 }
 
 <head>
@@ -30,25 +30,20 @@
 </head>
 
 <body>
-	<!-- table sorting -->
-	@Html.Raw(HtmlBuilder.BuildTableSort(tableType))
-
 	<!-- table filtering -->
-	@Html.Raw(HtmlBuilder.BuildTableFilter(tableType))
+	@Html.Raw(HtmlBuilder.BuildTableFilter(tableName))
 
+	<!-- ajax request validation -->
 	@Html.AntiForgeryToken()
 
 	<!-- table -->
 	<div class="tableDiv">
-		<table id="singleTable">@Html.Raw(tableHtml)</table>
+		<table id="@(tableName + "Table")" title="Sort Table by Clicking on Column Headers">@Html.Raw(tableHtml)</table>
 	</div>
 
-	<hr />
-	<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
-
 	<script>
-		tableListeners('@tableType');
-		generateSortFilter('@tableType', true);
+		tableListeners('@tableName');
+		generateSortFilter('@tableName', true);
 	</script>
 
 	@section scripts {

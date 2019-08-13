@@ -87,7 +87,9 @@
 			$("#required_div").prop("hidden", false);
 			//show test record div and open it
 			$("#testRecordDiv").prop("hidden", false);
-			accordionMenu(1);
+			if (!($("#engineTestRecord_testRecordAccordionPanel").height() > 0)) {
+				accordionMenu(1);
+			}
 			setTimeout(function () {
 				if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
 					engineTestRecordCylNo();
@@ -112,6 +114,23 @@
 			else {
 				$("#oilSamplesWarning").prop("hidden", true);
 			}
+			//change warning value
+			var warningVal;
+			switch ($(this).val()) {
+				case "Test Records Only":
+					warningVal = "Test Record History"
+					break;
+				case "Engine Health Checks":
+					warningVal = "Engine Health Check History"
+					break;
+				case "Oil Samples":
+					warningVal = "Oil Sample History"
+					break;
+				default:
+					warningVal = $(this).val() + "History";
+					break;
+			}
+			$("#testRecordTableType").text(warningVal);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});

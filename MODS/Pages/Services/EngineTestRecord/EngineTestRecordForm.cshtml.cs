@@ -188,7 +188,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 		}
 
 		//table builder function
-		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
 		{
 			//testRecord specific --> get engId from engNumb for query
 			column = "EngId";
@@ -197,7 +197,7 @@ namespace MODS.Pages.Services.EngineTestRecord
 				value = context.Eng.Where(x => x.EngNumb == value).OrderByDescending(x => x.EngUpdated).Single().EngId.ToString();
 			}
 			//continue as normal
-			var (html, display) = BuildTable.Build("TestRecord", editUpdate, sortFilter, column, value);
+			var (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, value);
 			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
 		}
 
