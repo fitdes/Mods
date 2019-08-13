@@ -58,81 +58,84 @@
 			healthChecksInputs(true);
 		}
 	});
+
 	// ##### engine config form #####
 	$("input[name='hardwareChangeCheck']:radio").on("click", function () {
 		if ($(this).val() == "yes") {
 			redirectEngineConfig();
 		}
 	});
+
 	// ##### dropdowns and autofills #####
 	$("#engineTestRecord_project_dropDown").on("click", function () {
+		//keep dropDownClicks on this dropdown --> only trigger once user has chosen a project, including if they choose the same as the default
+		//change doesn't fire
 		var dropDownClicks = $(this).data("dropDownClicks");
 		if (dropDownClicks) {
 			conditionalDropDown('engineTestRecord', 'engNum', 'project', null, null, 0)
+			setTimeout(function () { $("#engineTestRecord_engNum_dropDown").trigger("click"); }, 100);
 		}
 		$(this).data("dropDownClicks", !dropDownClicks);
 	});
+
 	$("#engineTestRecord_engNum_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
-			//engine data autofills
-			conditionalAutoFill('engineTestRecord', 'engType', 'engNum', 0, false, false);
-			conditionalAutoFill('engineTestRecord', 'cylNum', 'engNum', 0, false, false);
-			//test record autofill
-			conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
-			conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
-			//form submit button and associated text etc.
-			$("#engineTestRecord_submit_div").prop("hidden", false);
-			$("#submit_hr").prop("hidden", false);
-			$("#required_div").prop("hidden", false);
-			//show test record div and open it
-			$("#testRecordDiv").prop("hidden", false);
-			if (!($("#engineTestRecord_testRecordAccordionPanel").height() > 0)) {
-				accordionMenu(1);
-			}
-			setTimeout(function () {
-				if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
-					engineTestRecordCylNo();
-				}
-				//re-disable location input
-				$("#engineTestRecord_location_input").prop("disabled", true);
-			}, 500);
-			//test record history table --> unhide container and send ajax call
-			$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
-			$("#oilSamplesWarning").prop("hidden", true);
-			tableTestRecord($(this).val());
+		//engine data autofills
+		conditionalAutoFill('engineTestRecord', 'engType', 'engNum', 0, false, false);
+		conditionalAutoFill('engineTestRecord', 'cylNum', 'engNum', 0, false, false);
+		//test record autofills
+		conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
+		conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
+		//build tank dropdown with correct selected value
+		testRecordLoadTank($(this).val());
+		//form submit button and associated text etc.
+		$("#engineTestRecord_submit_div").prop("hidden", false);
+		$("#submit_hr").prop("hidden", false);
+		$("#required_div").prop("hidden", false);
+		//show test record div and open it
+		$("#testRecordDiv").prop("hidden", false);
+		if (!($("#engineTestRecord_testRecordAccordionPanel").height() > 0)) {
+			accordionMenu(1);
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+		//test record history table --> unhide container and send ajax call
+		$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
+		$("#oilSamplesWarning").prop("hidden", true);
+		tableTestRecord($(this).val());
+		setTimeout(function () {
+			if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
+				//hide/show health check inputs based on number of cylinders
+				engineTestRecordCylNo();
+			}
+			//re-disable location input --> enabled for tank type check (ajax)
+			$("#engineTestRecord_location_input").prop("disabled", true);
+		}, 500);
 	});
+
 	$("#engineTestRecord_testRecordHistoryDropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
-			tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
-			if ($(this).val() == "Oil Samples") {
-				$("#oilSamplesWarning").prop("hidden", false);
-			}
-			else {
-				$("#oilSamplesWarning").prop("hidden", true);
-			}
-			//change warning value
-			var warningVal;
-			switch ($(this).val()) {
-				case "Test Records Only":
-					warningVal = "Test Record History"
-					break;
-				case "Engine Health Checks":
-					warningVal = "Engine Health Check History"
-					break;
-				case "Oil Samples":
-					warningVal = "Oil Sample History"
-					break;
-				default:
-					warningVal = $(this).val() + "History";
-					break;
-			}
-			$("#testRecordTableType").text(warningVal);
+		tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
+		//hide or show oil samples warning
+		if ($(this).val() == "Oil Samples") {
+			$("#oilSamplesWarning").prop("hidden", false);
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+		else {
+			$("#oilSamplesWarning").prop("hidden", true);
+		}
+		//change warning value
+		var warningVal;
+		switch ($(this).val()) {
+			case "Test Records Only":
+				warningVal = "Test Record History"
+				break;
+			case "Engine Health Checks":
+				warningVal = "Engine Health Check History"
+				break;
+			case "Oil Samples":
+				warningVal = "Oil Sample History"
+				break;
+			default:
+				warningVal = $(this).val() + "History";
+				break;
+		}
+		$("#testRecordTableType").text(warningVal);
 	});
 	// ##### number of oil samples #####
 	$("input[name='noOilSamples']:radio").on("change", function () {
@@ -140,12 +143,8 @@
 	});
 
 	// ##### fuel tank #####
-	$("#engineTestRecord_tank_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
-			testRecordTankCheck();
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+	$("#engineTestRecord_tank_dropDown").on("change", function () {
+		testRecordCheckTank();
 	});
 
 	// ##### submit button #####

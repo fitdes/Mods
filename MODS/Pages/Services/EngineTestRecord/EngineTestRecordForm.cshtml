@@ -126,7 +126,7 @@
 
 					<!--fuel tank-->
 					<div class="accordionTextDiv">Fuel Tank (Start of Test)<span style="color: red">*</span>:</div>
-					<select class="formInput" id="engineTestRecord_tank_dropDown" asp-for="fuelTank.TankType">@Html.Raw(FormInputs.DropDowns("engineTestRecord_tank"))</select>
+					<select class="formInput" id="engineTestRecord_tank_dropDown" asp-for="fuelTank.TankType"></select>
 					<span asp-validation-for="fuelTank.TankType"></span>
 
 					<div id="fuelTank_dateTimeDiv" hidden="hidden">

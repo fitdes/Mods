@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 using MODS.Utils.EngineTestRecordUtils;
 using MODS.Utils.FormUtils;
 using MODS.Utils.SessionUtils;
@@ -116,6 +117,24 @@ namespace MODS.Pages.Services.EngineTestRecord
             }
         }
 
+		//function to get tank and store in session --> for dropdown
+		public JsonResult OnPostLoadTank (string engNum)
+		{
+			string tankType = null;
+			using (TestEngContext context = new TestEngContext())
+			{
+				var locationType = context.Eng
+					.Where(x => x.EngNumb == engNum)
+					.Select(x => x.LocationType)
+					.FirstOrDefault();
+
+				tankType = context.Tank
+					.Where(x => x.LocationType == locationType)
+					.Select(x => x.TankType.TankType1)
+					.FirstOrDefault();
+			}
+			return new JsonResult(tankType);
+		}
 		//function to check chosen tank against existing tank for cell/location --> called via AJAX
 		public JsonResult OnPostCheckTank(string locationType, string tankType)
 		{

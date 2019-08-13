@@ -501,10 +501,36 @@ function tableTestRecord(value) {
     });
 };
 
-function testRecordTankCheck() {
-    //get values from form
+function testRecordLoadTank(engNum) {
+	//build dropdown
+	conditionalDropDown("engineTestRecord", "tank");
+	//get value
+	var pathname = window.location.pathname;
+	var handler = "?handler=LoadTank";
+	var actionpath = pathname + handler;
+	$.ajax({
+		dataType: 'json',
+		url: actionpath,
+		type: 'POST',
+		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+		data: {
+			engNum: engNum
+		},
+		success: function (data) {
+			//select value
+			$("#engineTestRecord_tank_dropDown").val(data).change();
+		},
+		error: function () {
+			alert("AJAX Request Failed");
+		}
+	});	
+}
+
+function testRecordCheckTank() {
+	//get values
     var locationType = $("#engineTestRecord_location_input").val();
-    var tankType = $("#engineTestRecord_tank_dropDown").val();
+	var tankType = $("#engineTestRecord_tank_dropDown").val();
+	//tank dropdown
     var pathname = window.location.pathname;
     var handler = "?handler=CheckTank";
     var actionpath = pathname + handler;
