@@ -7,6 +7,7 @@ namespace MODS.Utils.TestEngDb
     {
         public Employees()
         {
+            CellChangelog = new HashSet<CellChangelog>();
             EmployeePasswordResets = new HashSet<EmployeePasswordResets>();
             Eng = new HashSet<Eng>();
             Oil = new HashSet<Oil>();
@@ -27,6 +28,7 @@ namespace MODS.Utils.TestEngDb
         public int? ProjectId { get; set; }
 
         public virtual Project Project { get; set; }
+        public virtual ICollection<CellChangelog> CellChangelog { get; set; }
         public virtual ICollection<EmployeePasswordResets> EmployeePasswordResets { get; set; }
         public virtual ICollection<Eng> Eng { get; set; }
         public virtual ICollection<Oil> Oil { get; set; }

@@ -3,48 +3,58 @@
 $borderFade: border 0.1s ease-in;
 $borderWidth: 2px;
 
+
 .formInput {
-	width: 30%;
-	height: 30px;
-	font-size: 20px;
-	box-sizing: border-box;
-	background-color: $mahleBlueTransparent1;
-	border-width: $borderWidth;
-	border-style: solid;
-	border-color: transparent;
-	transition: $borderFade, $backgroundFade;
-	outline: none;
+    width: 30%;
+    height: 30px;
+    font-size: 20px;
+    box-sizing: border-box;
+    background-color: $mahleBlueTransparent1;
+    border-width: $borderWidth;
+    border-style: solid;
+    border-color: transparent;
+    transition: $borderFade, $backgroundFade;
+    outline: none;
 }
+
+.thirdWide {
+    width: 50% !important;
+}
+
 .formInput:focus {
-	background-color: white;
-	border-width: $borderWidth;
-	border-style: solid;
-	border-color: $mahleBlue;
-	transition: $borderFade, $backgroundFade;
+    background-color: white;
+    border-width: $borderWidth;
+    border-style: solid;
+    border-color: $mahleBlue;
+    transition: $borderFade, $backgroundFade;
 }
 /* textarea */
 textarea.formInput {
-	resize: none;
-	height: 200px;
+    resize: none;
+    height: 200px;
+}
+.fullWidth {
+    width: 100% !important;
 }
 /* readonly inputs */
 .fI_readOnly {
-	color: grey;
-	background-color: lightgrey;
+    color: grey;
+    background-color: lightgrey;
 }
+
 .fI_readOnly:focus {
-	background-color: lightgrey;
-	border-width: $borderWidth;
-	border-style: solid;
-	border-color: transparent;
+    background-color: lightgrey;
+    border-width: $borderWidth;
+    border-style: solid;
+    border-color: transparent;
 }
 /* file */
 .formFileInput {
-	padding-top: 2.5px;
-	padding-bottom: 2.5px;
+    padding-top: 2.5px;
+    padding-bottom: 2.5px;
 }
 /* pdf */
 .formPdfInput {
-	width: 60%;
-	height: 500px;
+    width: 60%;
+    height: 500px;
 }

@@ -21,6 +21,9 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Cam> Cam { get; set; }
         public virtual DbSet<CamConfig> CamConfig { get; set; }
         public virtual DbSet<CamType> CamType { get; set; }
+        public virtual DbSet<CellActivity> CellActivity { get; set; }
+        public virtual DbSet<CellChangelog> CellChangelog { get; set; }
+        public virtual DbSet<CellItem> CellItem { get; set; }
         public virtual DbSet<ChannelName> ChannelName { get; set; }
         public virtual DbSet<Coolant> Coolant { get; set; }
         public virtual DbSet<CoolantType> CoolantType { get; set; }
@@ -43,10 +46,12 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<LiveData> LiveData { get; set; }
         public virtual DbSet<LocationType> LocationType { get; set; }
         public virtual DbSet<Manufacturer> Manufacturer { get; set; }
+        public virtual DbSet<MetaData> MetaData { get; set; }
         public virtual DbSet<NormNames> NormNames { get; set; }
         public virtual DbSet<Oil> Oil { get; set; }
         public virtual DbSet<OilMeas> OilMeas { get; set; }
         public virtual DbSet<OilType> OilType { get; set; }
+        public virtual DbSet<Pid> Pid { get; set; }
         public virtual DbSet<Piston> Piston { get; set; }
         public virtual DbSet<PistonConfig> PistonConfig { get; set; }
         public virtual DbSet<PistonMeas> PistonMeas { get; set; }
@@ -62,8 +67,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Turbo> Turbo { get; set; }
         public virtual DbSet<Wis> Wis { get; set; }
         public virtual DbSet<WisLocal> WisLocal { get; set; }
-
-        // Unable to generate entity type for table 'dbo._metaData'. Please see the warning messages.
+        public virtual DbSet<WorkType> WorkType { get; set; }
 
         public static string GetConnectionString()
         {
@@ -302,6 +306,100 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("camTypeDesc")
                     .HasMaxLength(50)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<CellActivity>(entity =>
+            {
+                entity.ToTable("cellActivity");
+
+                entity.Property(e => e.CellActivityId).HasColumnName("cellActivityId");
+
+                entity.Property(e => e.CellActivity1)
+                    .IsRequired()
+                    .HasColumnName("cellActivity")
+                    .HasMaxLength(50);
+            });
+
+            modelBuilder.Entity<CellChangelog>(entity =>
+            {
+                entity.ToTable("cellChangelog");
+
+                entity.Property(e => e.CellChangelogId).HasColumnName("cellChangelogId");
+
+                entity.Property(e => e.CellActivityId).HasColumnName("cellActivityId");
+
+                entity.Property(e => e.CellItemId).HasColumnName("cellItemId");
+
+                entity.Property(e => e.Description)
+                    .IsRequired()
+                    .HasColumnName("description");
+
+                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
+
+                entity.Property(e => e.LocationTypeId).HasColumnName("locationTypeId");
+
+                entity.Property(e => e.PidId).HasColumnName("pidId");
+
+                entity.Property(e => e.Time)
+                    .HasColumnName("time")
+                    .HasColumnType("smalldatetime");
+
+                entity.Property(e => e.WorkTypeId).HasColumnName("workTypeId");
+
+                entity.HasOne(d => d.CellActivity)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.CellActivityId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_cellActivity");
+
+                entity.HasOne(d => d.CellItem)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.CellItemId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_cellItem");
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_employees");
+
+                entity.HasOne(d => d.LocationType)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.LocationTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_locationType");
+
+                entity.HasOne(d => d.Pid)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.PidId)
+                    .HasConstraintName("FK_cellChangelog_pid");
+
+                entity.HasOne(d => d.WorkType)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.WorkTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_workType");
+            });
+
+            modelBuilder.Entity<CellItem>(entity =>
+            {
+                entity.ToTable("cellItem");
+
+                entity.Property(e => e.CellItemId).HasColumnName("cellItemId");
+
+                entity.Property(e => e.CellItem1)
+                    .IsRequired()
+                    .HasColumnName("cellItem")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.WorkTypeId).HasColumnName("workTypeId");
+
+                entity.HasOne(d => d.WorkType)
+                    .WithMany(p => p.CellItem)
+                    .HasForeignKey(d => d.WorkTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellItem_workType");
             });
 
             modelBuilder.Entity<ChannelName>(entity =>
@@ -1929,6 +2027,61 @@ namespace MODS.Utils.TestEngDb
                     .IsUnicode(false);
             });
 
+            modelBuilder.Entity<MetaData>(entity =>
+            {
+                entity.ToTable("_metaData");
+
+                entity.Property(e => e.MetaDataId).HasColumnName("metaDataId");
+
+                entity.Property(e => e.Proj1).HasMaxLength(50);
+
+                entity.Property(e => e.Proj10).HasMaxLength(50);
+
+                entity.Property(e => e.Proj11).HasMaxLength(50);
+
+                entity.Property(e => e.Proj12).HasMaxLength(50);
+
+                entity.Property(e => e.Proj2).HasMaxLength(50);
+
+                entity.Property(e => e.Proj3).HasMaxLength(50);
+
+                entity.Property(e => e.Proj4).HasMaxLength(50);
+
+                entity.Property(e => e.Proj5).HasMaxLength(50);
+
+                entity.Property(e => e.Proj6).HasMaxLength(50);
+
+                entity.Property(e => e.Proj7).HasMaxLength(50);
+
+                entity.Property(e => e.Proj8).HasMaxLength(50);
+
+                entity.Property(e => e.Proj9).HasMaxLength(50);
+
+                entity.Property(e => e.Size1).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size10).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size11).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size12).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size2).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size3).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size4).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size5).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size6).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size7).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size8).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.Size9).HasColumnType("decimal(18, 4)");
+            });
+
             modelBuilder.Entity<NormNames>(entity =>
             {
                 entity.HasKey(e => e.NormNameId);
@@ -2131,6 +2284,25 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("oilRange")
                     .HasMaxLength(50)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<Pid>(entity =>
+            {
+                entity.ToTable("pid");
+
+                entity.Property(e => e.PidId).HasColumnName("pidId");
+
+                entity.Property(e => e.Derivative)
+                    .HasColumnName("derivative")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.Integral)
+                    .HasColumnName("integral")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.Proportional)
+                    .HasColumnName("proportional")
+                    .HasColumnType("decimal(18, 5)");
             });
 
             modelBuilder.Entity<Piston>(entity =>
@@ -2938,6 +3110,18 @@ namespace MODS.Utils.TestEngDb
                     .IsUnicode(false);
 
                 entity.Property(e => e.WisTestNo).HasColumnName("wisTestNo");
+            });
+
+            modelBuilder.Entity<WorkType>(entity =>
+            {
+                entity.ToTable("workType");
+
+                entity.Property(e => e.WorkTypeId).HasColumnName("workTypeId");
+
+                entity.Property(e => e.WorkType1)
+                    .IsRequired()
+                    .HasColumnName("workType")
+                    .HasMaxLength(50);
             });
         }
     }

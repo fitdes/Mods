@@ -11,3 +11,18 @@
 
 .aP_left, .aP_right, .aP_full {
   overflow: hidden; }
+
+/*.aP_left_third {
+    width: 33% !important;
+    float: left;
+}
+
+.aP_mid_third {
+    width: 33% !important;
+    margin-left: 33%;
+}
+
+.aP_right_third {
+    width: 33% !important;
+    margin-left: 66%;
+}*/

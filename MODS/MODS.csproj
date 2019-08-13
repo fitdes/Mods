@@ -5,13 +5,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="wwwroot\css\forms\fuelcertificate\**" />
     <Compile Remove="wwwroot\js\charting\**" />
-    <Content Remove="wwwroot\css\forms\fuelcertificate\**" />
     <Content Remove="wwwroot\js\charting\**" />
-    <EmbeddedResource Remove="wwwroot\css\forms\fuelcertificate\**" />
     <EmbeddedResource Remove="wwwroot\js\charting\**" />
-    <None Remove="wwwroot\css\forms\fuelcertificate\**" />
     <None Remove="wwwroot\js\charting\**" />
   </ItemGroup>
 
@@ -35,7 +31,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BuildBundlerMinifier" Version="2.9.406" />
     <PackageReference Include="Chart.js" Version="2.8.0" />
     <PackageReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
