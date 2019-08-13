@@ -33,43 +33,24 @@
 }
 
 function injListeners(formType) {
-	//##### conditional dropdowns #####
-	$("#newInj_type_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+	if (formType == "edt") {
+		//##### conditional dropdowns #####
+		$("#newInj_type_dropDown").on("click", function () {
 			conditionalDropDown('newInj', 'pn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () {
-				conditionalAutoFill('newInj', 'nozzleCount', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'qStatRefPress', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'maxPress', 'pn', 0, false, false);
-			}, 100);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
-	$("#newInj_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+			setTimeout(function () { $("#newInj_pn_dropDown").trigger("click"); }, 100);
+		});
+		$("#newInj_manufacturer_dropDown").on("click", function () {
 			conditionalDropDown('newInj', 'pn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () {
-				conditionalAutoFill('newInj', 'nozzleCount', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'qStatRefPress', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'maxPress', 'pn', 0, false, false);
-			}, 100);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
-
-	//conditional autofills
-	$("#newInj_pn_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+			setTimeout(function () { $("#newInj_pn_dropDown").trigger("click"); }, 100);
+		});
+		//conditional autofills
+		$("#newInj_pn_dropDown").on("click", function () {
 			conditionalAutoFill('newInj', 'nozzleCount', 'pn', 0, false, false);
 			conditionalAutoFill('newInj', 'qStatRefPress', 'pn', 0, false, false);
 			conditionalAutoFill('newInj', 'maxPress', 'pn', 0, false, false);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
-
+		});
+	}
+	
 	//##### form submission #####
 	$("#engineComponentSubmit").on("click", function () {
 		$("#newInj_type_dropDown").prop("disabled", false);

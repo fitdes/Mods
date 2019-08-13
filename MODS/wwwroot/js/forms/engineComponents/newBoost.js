@@ -24,6 +24,7 @@ function boostListeners(formType) {
 		//##### conditional dropdowns #####
 		$("#newBoost_type_dropDown").on("click", function () {
 			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
+			//trigger listener for other dropdown after a short delay (to allow the DOM values to update)
 			setTimeout(function () { ("#newBoost_customerPn_dropDown").trigger("click"); }, 100);
 		});
 		$("#newBoost_manufacturer_dropDown").on("click", function () {

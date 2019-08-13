@@ -73,24 +73,17 @@ function pistonListeners(formType) {
 		}
 	});
 
-	//##### conditional dropdowns #####
-	$("#newPiston_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+	if (formType == "edt") {
+		//##### conditional dropdowns #####
+		$("#newPiston_manufacturer_dropDown").on("click", function () {
 			conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false); }, 100);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
-
-	//##### autofills #####
-	$("#newPiston_pn_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+			setTimeout(function () { $("#newPiston_pn_dropDown").trigger("click"); }, 100);
+		});
+		//##### autofills #####
+		$("#newPiston_pn_dropDown").on("click", function () {
 			conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
+		});
+	}
 
 	//##### form submission #####
 	$("#engineComponentSubmit").on("click", function () { $("#newPiston_manufacturer_dropDown").prop("disabled", false); });
