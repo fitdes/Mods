@@ -14,6 +14,7 @@ namespace MODS.Utils.TestEngDb
         public string CellItem1 { get; set; }
         public int WorkTypeId { get; set; }
 
+        public virtual WorkType WorkType { get; set; }
         public virtual ICollection<CellChangelog> CellChangelog { get; set; }
     }
 }

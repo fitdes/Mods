@@ -51,6 +51,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Oil> Oil { get; set; }
         public virtual DbSet<OilMeas> OilMeas { get; set; }
         public virtual DbSet<OilType> OilType { get; set; }
+        public virtual DbSet<Pid> Pid { get; set; }
         public virtual DbSet<Piston> Piston { get; set; }
         public virtual DbSet<PistonConfig> PistonConfig { get; set; }
         public virtual DbSet<PistonMeas> PistonMeas { get; set; }
@@ -337,6 +338,8 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.LocationTypeId).HasColumnName("locationTypeId");
 
+                entity.Property(e => e.PidId).HasColumnName("pidId");
+
                 entity.Property(e => e.WorkTypeId).HasColumnName("workTypeId");
 
                 entity.HasOne(d => d.CellActivity)
@@ -363,6 +366,11 @@ namespace MODS.Utils.TestEngDb
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_locationType");
 
+                entity.HasOne(d => d.Pid)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.PidId)
+                    .HasConstraintName("FK_cellChangelog_pid");
+
                 entity.HasOne(d => d.WorkType)
                     .WithMany(p => p.CellChangelog)
                     .HasForeignKey(d => d.WorkTypeId)
@@ -382,6 +390,12 @@ namespace MODS.Utils.TestEngDb
                     .HasMaxLength(50);
 
                 entity.Property(e => e.WorkTypeId).HasColumnName("workTypeId");
+
+                entity.HasOne(d => d.WorkType)
+                    .WithMany(p => p.CellItem)
+                    .HasForeignKey(d => d.WorkTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellItem_workType");
             });
 
             modelBuilder.Entity<ChannelName>(entity =>
@@ -2266,6 +2280,25 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("oilRange")
                     .HasMaxLength(50)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<Pid>(entity =>
+            {
+                entity.ToTable("pid");
+
+                entity.Property(e => e.PidId).HasColumnName("pidId");
+
+                entity.Property(e => e.Derivative)
+                    .HasColumnName("derivative")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.Integral)
+                    .HasColumnName("integral")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.Proportional)
+                    .HasColumnName("proportional")
+                    .HasColumnType("decimal(18, 5)");
             });
 
             modelBuilder.Entity<Piston>(entity =>
