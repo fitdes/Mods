@@ -16,6 +16,9 @@
   transition: border 0.1s ease-in, background-color 0.1s ease-in;
   outline: none; }
 
+.thirdWide {
+  width: 50% !important; }
+
 .formInput:focus {
   background-color: white;
   border-width: 2px;

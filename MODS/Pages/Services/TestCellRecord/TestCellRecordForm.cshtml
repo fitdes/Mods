@@ -17,8 +17,7 @@
 
     <!--styling-->
     <link rel="stylesheet" href="~/css/formElements.min.css" />
-    <link rel="stylesheet" href="~/css/pages/charts/charting.min.css" />
-    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
+
 
     <!--javascript-->
     <script src="~/js/forms/testcellChangeRecord/testcellChangeRecord.js" type="text/javascript"></script>
@@ -50,7 +49,7 @@
         </div>
         <div class="aP_right">
             <div class="accordionTextDiv">Engineer<span style="color: red">*</span>:</div>
-            <select class="formInput" id="employeeDropDown" asp-for="cellChangelog.Engineer">
+            <select class="formInput thirdWide" id="employeeDropDown" asp-for="cellChangelog.Engineer">
                 @Html.Raw(FormInputs.DropDowns("testcellChangelog_engineer"))
             </select>
             <span asp-validation-for="cellChangelog.Engineer"></span>
@@ -58,21 +57,21 @@
         <hr />
         <div class="workType">
             <div class="aP_left">
-                <div class="accordionTextDiv">Type<span style="color: red">*</span>:</div>
-                <select class="formInput" id="testcellChangelog_workType_dropDown" asp-for="cellChangelog.WorkType">
+                <div class="accordionTextDiv">Work Area<span style="color: red">*</span>:</div>
+                <select class="formInput thirdWide" id="testcellChangelog_workType_dropDown" asp-for="cellChangelog.WorkType">
                     @Html.Raw(FormInputs.DropDowns("testcellChangelog_workType"))
                 </select>
                 <span asp-validation-for="cellChangelog.WorkType"></span>
 
                 <!--conditional-->
                 <div class="accordionTextDiv">Item<span style="color: red">*</span>:</div>
-                <select class="formInput" id="testcellChangelog_item_dropDown" asp-for="cellChangelog.Item">
+                <select class="formInput thirdWide" id="testcellChangelog_item_dropDown" asp-for="cellChangelog.Item">
                     @Html.Raw(FormInputs.DropDowns("testcellChangelog_item"))
                 </select>
                 <span asp-validation-for="cellChangelog.Item"></span>
 
                 <div class="accordionTextDiv">Activity<span style="color: red">*</span>:</div>
-                <select class="formInput" id="locationDropDown" asp-for="cellChangelog.Activity">
+                <select class="formInput thirdWide" id="locationDropDown" asp-for="cellChangelog.Activity">
                     @Html.Raw(FormInputs.DropDowns("testcellChangelog_activity"))
                 </select>
                 <span asp-validation-for="cellChangelog.Activity"></span>
@@ -82,19 +81,19 @@
             <div class="aP_right" id="pidInputs">
                 @*style="visibility:hidden">*@
 
-                <div class="accordionTextDiv">P<span style="color: red">*</span>:</div>
-                <input class="dateInput globalText" type="text" name="derivative" value="" disabled="disabled" />
+                <div class="formTextDiv">P<span style="color: red">*</span>:</div>
+                <input class="formInput" type="text" name="derivative" value="" disabled="disabled" />
 
-                <div class="accordionTextDiv">I<span style="color: red">*</span>:</div>
-                <input class="dateInput globalText" type="text" name="integral" value="" disabled="disabled" />
+                <div class="formTextDiv">I<span style="color: red">*</span>:</div>
+                <input class="formInput" type="text" name="integral" value="" disabled="disabled" />
 
-                <div class="accordionTextDiv">D<span style="color: red">*</span>:</div>
-                <input class="dateInput globalText" type="text" name="derivative" value="" disabled="disabled" />
+                <div class="formTextDiv">D<span style="color: red">*</span>:</div>
+                <input class="formInput" type="text" name="derivative" value="" disabled="disabled" />
 
             </div>
         </div>
         <hr />
-        <div class="accordionTextDiv">Details<span style="color: red">*</span>:</div>
+        <div class="loginLogoutTextDiv grey">Details<span style="color: red">*</span>:</div>
         <input type="text" style='height:50px' class="freeText" name="description" value="" />
         <hr />
         @*</div>

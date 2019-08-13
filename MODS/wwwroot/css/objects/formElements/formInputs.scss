@@ -17,6 +17,10 @@ $borderWidth: 2px;
     outline: none;
 }
 
+.thirdWide {
+    width: 50% !important;
+}
+
 .formInput:focus {
     background-color: white;
     border-width: $borderWidth;

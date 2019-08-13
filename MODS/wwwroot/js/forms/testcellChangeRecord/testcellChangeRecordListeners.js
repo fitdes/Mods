@@ -1,12 +1,12 @@
 ﻿function testcellChangeRecordListeners() {
 	//##### item listener #####
-    $('#testcellChangelog_workType_dropDown').on("click", function () {
-        var dropDownClicks = $(this).data("dropDownClicks");
-        if (dropDownClicks) {
+    $('#testcellChangelog_workType_dropDown').on("change", function () {
+     //   var dropDownClicks = $(this).data("dropDownClicks");
+   //     if (dropDownClicks) {
             conditionalDropDown('testcellChangelog', 'item', 'workType', null, null, 0)
             displayPIDinputs()
-        };
-        $(this).data("dropDownClicks", !dropDownClicks);
+   //     };
+     //   $(this).data("dropDownClicks", !dropDownClicks);
     });
 
     
