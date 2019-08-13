@@ -1,5 +1,16 @@
 ﻿//listeners for form
 function engineConfigListeners() {
+	//##### add focus event to all dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
+	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
+		}
+	});
+
 	//##### capacity #####
 	//cylinder no --> capacity and number of injectors/pistons
 	$("#engineConfigCylNumInput").on("change", function () {
@@ -13,25 +24,15 @@ function engineConfigListeners() {
 
 	//##### conditional dropdowns #####
 	//oil
-	$("#engineConfig_oil_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
-			conditionalDropDown('engineConfig_oil', 'range', 'manufacturer', null, null, 0)
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+	$("#engineConfig_oil_manufacturer_dropDown").on("change", function () {
+		conditionalDropDown('engineConfig_oil', 'range', 'manufacturer', null, null, 0)
+		setTimeout(function () { $("#engineConfig_oil_range_dropDown").trigger("change"); }, 100);
 	});
-	$("#engineConfig_oil_range_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
-			conditionalDropDown('engineConfig_oil', 'grade', 'manufacturer', 'range', null, 0)
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+	$("#engineConfig_oil_range_dropDown").on("change", function () {
+		conditionalDropDown('engineConfig_oil', 'grade', 'manufacturer', 'range', null, 0)
 	});
 	//coolant
-	$("#engineConfig_coolant_type_dropDown").on("click", function () {
-		//dropDownClicks just makes sure function only runs once user has chosen a value (not on the first click to open the dropdown)
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
+	$("#engineConfig_coolant_type_dropDown").on("change", function () {
 			//coolant ratio options depend on which coolant type is chosen
 			//run AJAX function
 			//--> gets value of conditional dropdown
@@ -39,87 +40,53 @@ function engineConfigListeners() {
 			//--> server queries database and returns html string with new options to client
 			//--> sets html in target dropdown
 			conditionalDropDown('engineConfig_coolant', 'ratio', 'type', null, null, 0)
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
 	});
 	//head
 	for (var i = 1; i <= 4; i++) {
 		let j = i;
-		$("#engineConfig_head_manufacturer" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");	//odd-numbered clicks (i.e. exit click) only --> copy to all
-			if (dropDownClicks) {
-				//clear description first
-				$("#engineConfig_head_description" + j + "_input").val("");
-				//part no dropdown based on manufacturer value
-				conditionalDropDown('engineConfig_head', 'partNo', 'manufacturer', null, null, j);
-				//enable description textbox and get value based on part no (with setTimeout delay to allow part no to update)
-				$("#engineConfig_head_description" + j + "_input").prop("disabled", false);	//#####CLICKS HERE TOO#####
-				setTimeout(function () { conditionalAutoFill('engineConfig_head', 'description', 'partNo', j, false, false); }, 500);
-				//clear and disable serial no dropdown
-				$("#engineConfig_head_serialNo" + j + "_dropDown").html("");
-				$("#engineConfig_head_serialNo" + j + "_dropDown").prop("disabled", true);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);	//clicks
+		$("#engineConfig_head_manufacturer" + j + "_dropDown").on("change", function () {
+			//clear description first
+			$("#engineConfig_head_description" + j + "_input").val("");
+			//part no dropdown based on manufacturer value
+			conditionalDropDown('engineConfig_head', 'partNo', 'manufacturer', null, null, j);
+			//description and serial no
+			setTimeout(function () { $("#engineConfig_head_partNo" + j + "_dropDown").trigger("change"); }, 100);
 		});
-		$("#engineConfig_head_partNo" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_head', 'serialNo', 'manufacturer', 'partNo', null, j);
-				conditionalAutoFill('engineConfig_head', 'description', 'partNo', j, false, false);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_head_partNo" + j + "_dropDown").on("change", function () {
+			conditionalDropDown('engineConfig_head', 'serialNo', 'manufacturer', 'partNo', null, j);
+			conditionalAutoFill('engineConfig_head', 'description', 'partNo', j, false, false);
 		});
 	}
 	//cam
 	for (var i = 1; i <= 4; i++) {
 		let j = i;
-		$("#engineConfig_cam_type" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_cam', 'partNo', 'type', null, null, j);
-				$("#engineConfig_cam_description" + j + "_input").prop("disabled", false);
-				setTimeout(function () { conditionalAutoFill('engineConfig_cam', 'description', 'partNo', j, false, false); }, 500);
-				$("#engineConfig_cam_serialNo" + j + "_dropDown").html("");
-				$("#engineConfig_cam_serialNo" + j + "_dropDown").prop("disabled", true);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_cam_type" + j + "_dropDown").on("change", function () {
+			$("#engineConfig_cam_description" + j + "_input").val("");
+			conditionalDropDown('engineConfig_cam', 'partNo', 'type', null, null, j);
+			setTimeout(function () { $("#engineConfig_cam_partNo" + j + "_dropDown").trigger("change"); }, 100);
 		});
-		$("#engineConfig_cam_partNo" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_cam', 'serialNo', 'type', 'partNo', null, j);
-				conditionalAutoFill('engineConfig_cam', 'description', 'partNo', j, false, false);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_cam_partNo" + j + "_dropDown").on("change", function () {
+			conditionalDropDown('engineConfig_cam', 'serialNo', 'type', 'partNo', null, j);
+			conditionalAutoFill('engineConfig_cam', 'description', 'partNo', j, false, false);
 		});
 	}
 	//piston
 	for (var i = 1; i <= 12; i++) {
 		let j = i;
-		$("#engineConfig_piston_manufacturer" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_piston', 'partNo', 'manufacturer', null, null, j);
-				$("#engineConfig_piston_description" + j + "_input").prop("disabled", false);
-				setTimeout(function () { conditionalAutoFill('engineConfig_piston', 'description', 'partNo', j, false, false); }, 500);
-				$("#engineConfig_piston_serialNo" + j + "_dropDown").html("");
-				$("#engineConfig_piston_serialNo" + j + "_dropDown").prop("disabled", true);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_piston_manufacturer" + j + "_dropDown").on("change", function () {
+			$("#engineConfig_piston_description" + j + "_input").val("");
+			conditionalDropDown('engineConfig_piston', 'partNo', 'manufacturer', null, null, j);
+			setTimeout(function () { $("#engineConfig_piston_partNo" + j + "_dropDown").trigger("change"); }, 100);
 		});
-		$("#engineConfig_piston_partNo" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_piston', 'serialNo', 'manufacturer', 'partNo', null, j);
-				setTimeout(function () { conditionalAutoFill('engineConfig_piston', 'description', 'partNo', j, false, false); }, 500);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_piston_partNo" + j + "_dropDown").on("change", function () {
+			conditionalDropDown('engineConfig_piston', 'serialNo', 'manufacturer', 'partNo', null, j);
+			conditionalAutoFill('engineConfig_piston', 'description', 'partNo', j, false, false);
 		});
 	}
 	//injector
-	$("#engineConfig_injector_type_dropDown").on("click", function () {
+	$("#engineConfig_injector_type_dropDown").on("change", function () {
 		var injNo = $("#engineConfigCylNumInput").val() * $("input:radio[name='Injector_ConfigData.PerCylinder']:checked").val();
-		for (var i = 1; i <= injNo; i++) {	//change 24 to injector no
+		for (var i = 1; i <= injNo; i++) {
 			let j = i;
 			$("#engineConfig_injector_manufacturer" + j + "_dropDown").prop("disabled", false);
 			$("#engineConfig_injector_partNo" + j + "_dropDown").html("");
@@ -130,55 +97,28 @@ function engineConfigListeners() {
 	});
 	for (var i = 1; i <= 24; i++) {
 		let j = i;
-		$("#engineConfig_injector_manufacturer" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_injector', 'partNo', 'type', 'manufacturer', null, j);
-				$("#engineConfig_injector_serialNo" + j + "_dropDown").html("");
-				$("#engineConfig_injector_serialNo" + j + "_dropDown").prop("disabled", true);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_injector_manufacturer" + j + "_dropDown").on("change", function () {
+			conditionalDropDown('engineConfig_injector', 'partNo', 'type', 'manufacturer', null, j);
+			setTimeout(function () { $("#engineConfig_injector_partNo" + j + "_dropDown").trigger("change"); }, 100);
 		});
-		$("#engineConfig_injector_partNo" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_injector', 'serialNo', 'type', 'manufacturer', 'partNo', j);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_injector_partNo" + j + "_dropDown").on("change", function () {
+			conditionalDropDown('engineConfig_injector', 'serialNo', 'type', 'manufacturer', 'partNo', j);
 		});
 	}
 	//boost
 	for (var i = 1; i <= 4; i++) {
 		let j = i;
-		$("#engineConfig_boost_type" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_boost', 'customerPartNo', 'type', 'manufacturer', null, j);
-				$("#engineConfig_boost_manufacturerPartNo" + j + "_input").prop("disabled", false);
-				setTimeout(function () { conditionalAutoFill('engineConfig_boost', 'manufacturerPartNo', 'customerPartNo', j, false, false); }, 500);
-				$("#engineConfig_boost_serialNo" + j + "_dropDown").html("");
-				$("#engineConfig_boost_serialNo" + j + "_dropDown").prop("disabled", true);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_boost_type" + j + "_dropDown").on("change", function () {
+			$("#engineConfig_boost_manufacturerPartNo" + j + "_input").val("");
+			conditionalDropDown('engineConfig_boost', 'customerPartNo', 'type', 'manufacturer', null, j);
+			setTimeout(function () { $("#engineConfig_boost_customerPartNo" + j + "_dropDown").trigger("change"); }, 100);
 		});
-		$("#engineConfig_boost_manufacturer" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_boost', 'customerPartNo', 'type', 'manufacturer', null, j);
-				$("#engineConfig_boost_manufacturerPartNo" + j + "_input").prop("disabled", false);
-				setTimeout(function () { conditionalAutoFill('engineConfig_boost', 'manufacturerPartNo', 'customerPartNo', j, false, false); }, 500);
-				$("#engineConfig_boost_serialNo" + j + "_dropDown").html("");
-				$("#engineConfig_boost_serialNo" + j + "_dropDown").prop("disabled", true);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_boost_manufacturer" + j + "_dropDown").on("change", function () {
+			$("#engineConfig_boost_type" + j + "_dropDown").trigger("change");
 		});
-		$("#engineConfig_boost_customerPartNo" + j + "_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalDropDown('engineConfig_boost', 'serialNo', 'type', 'manufacturer', 'customerPartNo', j);
-				setTimeout(function () { conditionalAutoFill('engineConfig_boost', 'manufacturerPartNo', 'customerPartNo', j, false, false); }, 500);
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		$("#engineConfig_boost_customerPartNo" + j + "_dropDown").on("change", function () {
+			conditionalDropDown('engineConfig_boost', 'serialNo', 'type', 'manufacturer', 'customerPartNo', j);
+			setTimeout(function () { conditionalAutoFill('engineConfig_boost', 'manufacturerPartNo', 'customerPartNo', j, false, false); }, 100);
 		});
 	}
 
