@@ -13,6 +13,7 @@ namespace MODS.Utils.TestEngDb
         public int CellActivityId { get; set; }
         public string Description { get; set; }
         public int? PidId { get; set; }
+        public DateTime Time { get; set; }
 
         public virtual CellActivity CellActivity { get; set; }
         public virtual CellItem CellItem { get; set; }

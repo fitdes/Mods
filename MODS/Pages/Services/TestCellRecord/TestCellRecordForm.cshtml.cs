@@ -71,6 +71,7 @@ namespace MODS.Pages.Services.TestCellRecord
                     .Where(x => x.CellActivity1 == cellChangelog.Activity)
                     .Single()
                     .CellActivityId,
+                    Time = DateTime.Now,
                     Description = cellChangelog.Description,
                     PidId = pidId
                 };
