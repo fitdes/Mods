@@ -379,6 +379,22 @@ namespace MODS.Utils.TableUtils
         };
         #endregion
 
+        #region Legacy fuel
+        public static List<TableColumn> testCellChangelog = new List<TableColumn>
+        {
+            ColumnMaker("time","Date"),
+            ColumnMaker("locationType.locationType1","Test_Cell"),
+            ColumnMaker("(Employee.LastName + \", \" + Employee.FirstName)","Engineer"),
+            ColumnMaker("workType.workType1","Work_Type"),
+            ColumnMaker("cellItem.cellItem1","Cell_Item"),
+            ColumnMaker("cellActivity.cellActivity1","Activity"),
+            ColumnMaker("pid.proportional","Proportional_Term"),
+            ColumnMaker("pid.integral","Integral_Term"),
+            ColumnMaker("pid.derivative","Derivative_Term"),
+            ColumnMaker("description","Description")
+        };
+        #endregion
+
         #region Column_generator
         private static TableColumn ColumnMaker(string _SqlColumnName, string _HeaderName)
         {

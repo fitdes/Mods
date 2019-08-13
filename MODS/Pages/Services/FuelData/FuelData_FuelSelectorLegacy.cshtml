@@ -38,28 +38,26 @@
     <title>FuelData_FuelSelectorLegacy</title>
 </head>
 <body>
-	<div class="formHeadingDiv">View Legacy Fuel Data</div>
-	<hr />
-	<div>
-		<!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
-		@*<div id="enterMenuEditDiv">*@
-		<div id="enterMenuViewDiv">
-			@Html.Raw(HtmlBuilder.BuildTableFilter("view"))
-			<div class="tableDiv">
-				<table id="viewTable">@Html.Raw(viewHtml)</table>
-			</div>
-		</div>
-	</div>
+    <div>
+        <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
+        @*<div id="enterMenuEditDiv">*@
+        <div id="enterMenuViewDiv">
+            @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
+            <div class="tableDiv">
+                <table id="viewTable">@Html.Raw(viewHtml)</table>
+            </div>
+        </div>
+    </div>
 
-	@Html.AntiForgeryToken()
+    @Html.AntiForgeryToken()
 
-	<script>
+    <script>
 		onLoad();
 		tableListeners("view");
 		generateSortFilter("view", false);
-	</script>
+    </script>
 
-	@section Scripts {
-		@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-	}
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
 </body>

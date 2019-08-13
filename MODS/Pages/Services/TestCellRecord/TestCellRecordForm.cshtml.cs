@@ -36,7 +36,7 @@ namespace MODS.Pages.Services.TestCellRecord
                 if (context.WorkType
                     .Where(x => x.WorkType1 == cellChangelog.WorkType)
                     .Single()
-                    .WorkTypeId == '1')
+                    .WorkTypeId == 1)
                 {
                     Pid pid = new Pid
                     {

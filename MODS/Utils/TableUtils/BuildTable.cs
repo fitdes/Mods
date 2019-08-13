@@ -186,6 +186,12 @@ namespace MODS.Utils.TableUtils
                         column, value, "SampleId", "DESC");
                     tableData = TableSqlQuery.Query<TankMeas>(select, sort, filter);
                     break;
+                case "CellChangelog":
+                    tableColumns = TableColumnLists.testCellChangelog;
+                    (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "testCellChangelog", editUpdate, sortFilter,
+                        column, value, "Time", "DESC");
+                    tableData = TableSqlQuery.Query<CellChangelog>(select, sort, filter);
+                    break;
                 default:
                     break;
             }
