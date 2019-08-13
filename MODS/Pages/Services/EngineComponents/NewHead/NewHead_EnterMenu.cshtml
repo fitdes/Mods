@@ -2,6 +2,7 @@
 @model MODS.Pages.Services.EngineComponents.NewHead.NewHead_EnterMenuModel
 @using MODS.Utils.SessionUtils;
 @using MODS.Utils.TableUtils;
+@using MODS.FormsTablesLib;
 @{
 	ViewData["Title"] = "New Cylinder Head (Data Entry Menu)";
 
@@ -48,30 +49,7 @@
 		</div>
 		<div id="enterMenuUpdateDiv" style="display: none">
 			<div class="formTextDiv">Choose Cylinder Head to Update:</div>
-			<!-- table filtering (accordion menu) -->
-			<form method="post">
-				<div class="accordionDiv">
-					<button class="accordionButton" type="button">Filter Data</button>
-					<div class="accordionPanelDiv">
-						<div class="filterSortDiv" id="updateFilter">
-							<div class="filterSortTextDiv">Filter By:</div>
-							<label><input class="filterSortRadio" id="updateDefault" name="updateFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
-						</div>
-						<div class="filterSortDiv fS_filterValues" id="fS_update" style="display: none">
-							<div class="filterSortTextDiv">Value:</div>
-							<select class="filterSortSelect" id="fS_updateSelect" style="display: none"></select>
-						</div>
-						<div class="filterSortDiv">
-							<div class="filterSortTextDiv">Current Filters:</div>
-							<div id="fS_updateFilterCurrentDiv">Default</div>
-						</div>
-						<div class="filterSortDiv fS_buttons">
-							<button class="filterSortButton" id="fS_updateFilterSubmit" type="button">Filter</button>
-							<button class="filterSortButton" id="fS_updateFilterReset" type="button">Reset</button>
-						</div>
-					</div>
-				</div>
-			</form>
+			@Html.Raw(HtmlBuilder.BuildTableFilter("update"))
 			<div class="tableDiv">
 				<table id="updateTable">@Html.Raw(updateHtml)</table>
 			</div>
@@ -85,35 +63,15 @@
 		</div>
 		<div id="enterMenuEditDiv" style="display: none">
 			<div class="formTextDiv">Choose Cylinder Head to Edit:</div>
-			<form method="post">
-				<div class="accordionDiv">
-					<button class="accordionButton" type="button">Filter Data</button>
-					<div class="accordionPanelDiv">
-						<div class="filterSortDiv" id="editFilter">
-							<div class="filterSortTextDiv">Filter By:</div>
-							<label><input class="filterSortRadio" id="editDefault" name="editFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
-						</div>
-						<div class="filterSortDiv fS_filterValues" id="fS_edit" style="display: none">
-							<div class="filterSortTextDiv">Value:</div>
-							<select class="filterSortSelect" id="fS_editSelect" style="display: none"></select>
-						</div>
-						<div class="filterSortDiv">
-							<div class="filterSortTextDiv">Current Filters:</div>
-							<div id="fS_editFilterCurrentDiv">Default</div>
-						</div>
-						<div class="filterSortDiv fS_buttons">
-							<button class="filterSortButton" id="fS_editFilterSubmit" type="button">Filter</button>
-							<button class="filterSortButton" id="fS_editFilterReset" type="button">Reset</button>
-						</div>
-					</div>
-				</div>
-			</form>
+			@Html.Raw(HtmlBuilder.BuildTableFilter("edit"))
 			<div class="tableDiv">
 				<table id="editTable">@Html.Raw(editHtml)</table>
 			</div>
 			<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>
 	</div>
+
+	@Html.AntiForgeryToken()
 
 	<script>
 		enterMenuListeners();

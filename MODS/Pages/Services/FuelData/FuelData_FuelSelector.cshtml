@@ -1,6 +1,7 @@
 ﻿@page
 @using MODS.Utils.SessionUtils;
-@using MODS.Utils.TableUtils
+@using MODS.Utils.TableUtils;
+@using MODS.FormsTablesLib;
 @model MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel
 
 @{
@@ -44,34 +45,15 @@
         <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
         @*<div id="enterMenuEditDiv">*@
         <div id="enterMenuViewDiv">
-            <form method="post">
-                <div class="accordionDiv">
-                    <button class="accordionButton" type="button">Filter Data</button>
-                    <div class="accordionPanelDiv">
-                        <div class="filterSortDiv" id="viewFilter">
-                            <div class="filterSortTextDiv">Filter By:</div>
-                            <label><input class="filterSortRadio" id="viewDefault" name="viewFilterInputs" type="radio" value="default" checked="checked" />No Filtering</label><br />
-                        </div>
-                        <div class="filterSortDiv fS_filterValues" id="fS_view" style="display: none">
-                            <div class="filterSortTextDiv">Value:</div>
-                            <select class="filterSortSelect" id="fS_viewSelect" style="display: none"></select>
-                        </div>
-                        <div class="filterSortDiv">
-                            <div class="filterSortTextDiv">Current Filters:</div>
-                            <div id="fS_viewFilterCurrentDiv">Default</div>
-                        </div>
-                        <div class="filterSortDiv fS_buttons">
-                            <button class="filterSortButton" id="fS_viewFilterSubmit" type="button">Filter</button>
-                            <button class="filterSortButton" id="fS_viewFilterReset" type="button">Reset</button>
-                        </div>
-                    </div>
-                </div>
-            </form>
+            @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
             <div class="tableDiv">
                 <table id="viewTable">@Html.Raw(viewHtml)</table>
             </div>
         </div>
     </div>
+
+	@Html.AntiForgeryToken()
+
     <script>
         onLoad();
         tableListeners("view");
