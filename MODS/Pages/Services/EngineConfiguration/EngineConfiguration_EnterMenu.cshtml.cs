@@ -21,15 +21,16 @@ namespace MODS.Pages.Services.EngineConfiguration
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
         {
+			//get the right list of table columns depending on which table
             List<TableColumn> columns = new List<TableColumn>();
-            if (editUpdate == "edit")
+            if (tableName == "edit")
                 columns = TableColumnLists.engEditTableColumns;
             else
                 columns = TableColumnLists.engUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Eng", editUpdate, sortFilter, ConvertColumnNames.Convert2(columns, column), value);
+            var (html, display) = BuildTable.Build("Eng", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), value);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

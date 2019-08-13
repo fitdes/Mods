@@ -30,30 +30,30 @@
 	}
 }
 function camListeners(formType) {
-	//##### conditional dropdowns #####
-	$("#newCam_type_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newCam', 'pn', 'type', null, null, 0);
-			setTimeout(function () {
-				conditionalAutoFill('newCam', 'description', 'pn', 0, false, false);
-				conditionalAutoFill('newCam', 'duration', 'pn', 0, false, false);
-				conditionalAutoFill('newCam', 'maxLift', 'pn', 0, false, false);
-			}, 100);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
 	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
+		}
+	});
+	if (formType == "edt") {
+		//##### conditional dropdowns #####
+		$("#newCam_type_dropDown").on("change", function () {
+			conditionalDropDown('newCam', 'pn', 'type', null, null, 0);
+			setTimeout(function () { $("#newCam_pn_dropDown").trigger("change") }, 100);
+		});
 
-	//##### autofills #####
-	$("#newCam_pn_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+		//##### autofills #####
+		$("#newCam_pn_dropDown").on("change", function () {
 			conditionalAutoFill('newCam', 'description', 'pn', 0, false, false);
 			conditionalAutoFill('newCam', 'duration', 'pn', 0, false, false);
 			conditionalAutoFill('newCam', 'maxLift', 'pn', 0, false, false);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
+		});
+	}
 
 	//##### form submission #####
 	$("#engineComponentSubmit").on("click", function () { $("#newCam_type_dropDown").prop("disabled", false);});

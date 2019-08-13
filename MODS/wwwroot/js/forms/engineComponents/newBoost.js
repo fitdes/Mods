@@ -20,33 +20,30 @@ function boostLoad(formType) {
 
 //function to manage hiding select dropdowns and showing text inputs for relevant inputs
 function boostListeners(formType) {
-	//##### conditional dropdowns #####
-	$("#newBoost_type_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false); }, 100);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
 	});
-	$("#newBoost_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () { conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false); }, 100);
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
 	});
-
-	//##### conditional autofill #####
-	//manufacturer pn
 	if (formType == "edt") {
-		$("#newBoost_customerPn_dropDown").on("click", function () {
-			var dropDownClicks = $(this).data("dropDownClicks");
-			if (dropDownClicks) {
-				conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false)
-			}
-			$(this).data("dropDownClicks", !dropDownClicks);
+		//##### conditional dropdowns #####
+		$("#newBoost_type_dropDown").on("change", function () {
+			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
+			//trigger listener for other dropdown after a short delay (to allow the DOM values to update)
+			setTimeout(function () { ("#newBoost_customerPn_dropDown").trigger("change"); }, 100);
+		});
+		$("#newBoost_manufacturer_dropDown").on("change", function () {
+			conditionalDropDown('newBoost', 'customerPn', 'type', 'manufacturer', null, 0);
+			setTimeout(function () { ("#newBoost_customerPn_dropDown").trigger("change"); }, 100);
+		});
+		//##### conditional autofill #####
+		$("#newBoost_customerPn_dropDown").on("change", function () {
+			conditionalAutoFill('newBoost', 'manufacturerPn', 'customerPn', 0, false, false);
 		});
 	}
 

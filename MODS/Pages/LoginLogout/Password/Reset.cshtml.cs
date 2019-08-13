@@ -18,7 +18,7 @@ namespace MODS.Pages.LoginLogout.Password
 		//get user data from sql db based on email entered to inlcude in email message
 		public (string userName, string name, int userId) GetUserInfo()
 		{
-			using (var context = new TestEngContext())
+			using (TestEngContext context = new TestEngContext())
 			{
 				var resetUser = context.Employees.Where(x => x.InternalEmail == email).SingleOrDefault();
 				if (resetUser != null)
@@ -57,10 +57,10 @@ namespace MODS.Pages.LoginLogout.Password
 		public void SendEmail(string userName, string name, string link)
 		{
 			var mailBody = $"Hello {userName}/{name}," + Environment.NewLine + Environment.NewLine +
-				"You recently requested a password reset for your MODS account." + Environment.NewLine +
+				"You recently requested a password reset for your MODS account." + Environment.NewLine + Environment.NewLine +
 				"Follow the link below to reset your password:" + Environment.NewLine + Environment.NewLine +
 				$"{link}" + Environment.NewLine + Environment.NewLine +
-				"If you have been sent multiple password reset links, use only the most recent one." + Environment.NewLine +
+				"If you have been sent multiple password reset links, use only the most recent one." + Environment.NewLine + Environment.NewLine +
 				"Password reset links expire 1 day (24 hours) after the request is made." + Environment.NewLine + Environment.NewLine +
 				"If you didn't request this password reset, ignore this message." + Environment.NewLine + Environment.NewLine +
 				"Please don't reply to this message as this inbox is not monitored.";

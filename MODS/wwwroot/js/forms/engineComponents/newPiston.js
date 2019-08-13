@@ -73,24 +73,28 @@ function pistonListeners(formType) {
 		}
 	});
 
-	//##### conditional dropdowns #####
-	$("#newPiston_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false); }, 100);
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
+	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
 	});
 
-	//##### autofills #####
-	$("#newPiston_pn_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+	if (formType == "edt") {
+		//##### conditional dropdowns #####
+		$("#newPiston_manufacturer_dropDown").on("change", function () {
+			conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
+			setTimeout(function () { $("#newPiston_pn_dropDown").trigger("change"); }, 100);
+		});
+		//##### autofills #####
+		$("#newPiston_pn_dropDown").on("change", function () {
 			conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
+		});
+	}
 
 	//##### form submission #####
 	$("#engineComponentSubmit").on("click", function () { $("#newPiston_manufacturer_dropDown").prop("disabled", false); });

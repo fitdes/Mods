@@ -1,6 +1,6 @@
 ﻿//static listeners
-function tableListeners(editUpdate) {
-    if (editUpdate == "single" || editUpdate == "edit" || editUpdate == "view") {	//to prevent two listeners getting attached to the same event
+function tableListeners(tableName) {
+    if (tableName == "single" || tableName == "edit" || tableName == "view") {	//to prevent two listeners getting attached to the same event
 		//##### accordion menus #####
 		for (var i = 0; i <= 1; i++) {
 			var accordion = $(".accordionButton").eq(i);
@@ -9,42 +9,42 @@ function tableListeners(editUpdate) {
 		}
 	}
 	//##### submit/reset buttons #####
-	switch (editUpdate) {
+	switch (tableName) {
 		case "edit":
 	    case "update":
 	    case "view":
-			$("#fS_" + editUpdate + "FilterSubmit").on("click", function () {
-				tableFilterSort('filter', editUpdate);
-				accordionMenu(n = (editUpdate != "edit") ? 0 : 1);
+			$("#fS_" + tableName + "FilterSubmit").on("click", function () {
+				tableFilterSort('filter', tableName);
+				accordionMenu(n = (tableName != "edit") ? 0 : 1);
 			});
-			$("#fS_" + editUpdate + "FilterReset").on("click", function () {
-				tableFilterSort('resetFilter', editUpdate);
-				accordionMenu(n = (editUpdate != "edit") ? 0 : 1);
+			$("#fS_" + tableName + "FilterReset").on("click", function () {
+				tableFilterSort('resetFilter', tableName);
+				accordionMenu(n = (tableName != "edit") ? 0 : 1);
 			});
 			break;
 		case "single":
 		default:
-			$("#fS_" + editUpdate + "SortSubmit").on("click", function () {
-				tableFilterSort('sort', editUpdate);
+			$("#fS_" + tableName + "SortSubmit").on("click", function () {
+				tableFilterSort('sort', tableName);
 				accordionMenu(0);
 			});
-			$("#fS_" + editUpdate + "SortReset").on("click", function () {
-				tableFilterSort('resetSort', editUpdate);
+			$("#fS_" + tableName + "SortReset").on("click", function () {
+				tableFilterSort('resetSort', tableName);
 				accordionMenu(0);
 			});
-			$("#fS_" + editUpdate + "FilterSubmit").on("click", function () {
-				tableFilterSort('filter', editUpdate);
+			$("#fS_" + tableName + "FilterSubmit").on("click", function () {
+				tableFilterSort('filter', tableName);
 				accordionMenu(1);
 			});
-			$("#fS_" + editUpdate + "FilterReset").on("click", function () {
-				tableFilterSort('resetFilter', editUpdate);
+			$("#fS_" + tableName + "FilterReset").on("click", function () {
+				tableFilterSort('resetFilter', tableName);
 				accordionMenu(1);
 			});
 			break;
 	}
 	//##### filter radio buttons #####
-	$("#" + editUpdate + "Filter").on("click", "#" + editUpdate + "Default", function () {
-		filterDropDownHide(editUpdate);
+	$("#" + tableName + "Filter").on("click", "#" + tableName + "Default", function () {
+		filterDropDownHide(tableName);
 	});
 }
 
@@ -74,17 +74,17 @@ function tableListenersOilCoolant() {
 };
 
 //function to generate sort/filter options
-function generateSortFilter(editUpdate, sort) {
+function generateSortFilter(tableName, sort) {
 	if (sort === undefined) {
 		sort = false;
 	}
 	//get table element
-	var table = $("#" + editUpdate + "Table")[0];
+	var table = $("#" + tableName + "Table")[0];
 	//get sort and filter div inner html
 	if (sort == true) {
-		var sortHtml = $("#" + editUpdate + "Sort").html();
+		var sortHtml = $("#" + tableName + "Sort").html();
 	}
-	var filterHtml = $("#" + editUpdate + "Filter").html();
+	var filterHtml = $("#" + tableName + "Filter").html();
 	for (var i = 0; i < table.rows[0].cells.length; i++) {
 		//get value
 		var header = table.rows[0].cells[i].innerHTML;
@@ -93,11 +93,11 @@ function generateSortFilter(editUpdate, sort) {
 		    //header = header.replace("%", "PCT");
 			//add html and set
 			if (sort == true) {
-				sortHtml += "<label><input class=\"filterSortRadio\" name=\"" + editUpdate + "SortInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
-				$("#" + editUpdate + "Sort").html(sortHtml);
+				sortHtml += "<label><input class=\"filterSortRadio\" name=\"" + tableName + "SortInputs\" type=\"radio\" value=\"" + header + "\" />" + header + "</label><br />";
+				$("#" + tableName + "Sort").html(sortHtml);
 			}
-			filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + editUpdate + header.replace(/ /g, "") + "\" name=\"" + editUpdate + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header.replace(/^ /, "") + "</label > <br />";
-			$("#" + editUpdate + "Filter").html(filterHtml);	
+			filterHtml += "<label><input class=\"filterSortRadio\" id=\"" + tableName + header.replace(/ /g, "") + "\" name=\"" + tableName + "FilterInputs\" type=\"radio\" value=\"" + header + "\" />" + header.replace(/^ /, "") + "</label > <br />";
+			$("#" + tableName + "Filter").html(filterHtml);	
 		}
 	}
 	//add listeners to the (filtering) radio buttons to make dropdowns appear/change dropdown values
@@ -107,19 +107,34 @@ function generateSortFilter(editUpdate, sort) {
 		    var header = table.rows[0].cells[i].innerHTML;
 		    header = header.replace("%", "PCT");
 			let j = i;
-			$("#" + editUpdate + "Filter").on("click", "#" + editUpdate + header.replace(/ /g, ""), function () {
-				filterDropDown(j, editUpdate);
+			$("#" + tableName + "Filter").on("click", "#" + tableName + header.replace(/ /g, ""), function () {
+				filterDropDown(j, tableName);
 			});
 		}
 	}, 1000);
+
+	//add listeners to the table headers such that you can sort table by clicking on them
+	addHeaderListeners(tableName, "ASC");
+}
+
+//add table listeners
+function addHeaderListeners(tableName) {
+	var table = $("#" + tableName + "Table")[0];
+	for (var i = 0; i < table.rows[0].cells.length; i++) {
+		let j = i;
+		$(table.rows[0].cells[j]).on("click", function () {
+			//sort the table
+			tableFilterSort('sort', tableName, $(this).html());
+		});
+	}
 }
 
 //function to show filter dropdown
-function filterDropDown(columnNo, editUpdate) {
+function filterDropDown(columnNo, tableName) {
 	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
-	var container = document.getElementById('fS_' + editUpdate);
-	var dropdown = document.getElementById('fS_' + editUpdate + 'Select');
-	var table = document.getElementById(editUpdate + 'Table');
+	var container = document.getElementById('fS_' + tableName);
+	var dropdown = document.getElementById('fS_' + tableName + 'Select');
+	var table = document.getElementById(tableName + 'Table');
 	//if hidden, unhide div containing dropdowns
 	if (container.style.display == 'none') {
 		container.style.display = 'inline-block';
@@ -154,8 +169,8 @@ function filterDropDown(columnNo, editUpdate) {
 		dropdown.add(valueOption);
 	}
 }
-function filterDropDownHide(editUpdate) {
-	var container = document.getElementById("fS_" + editUpdate);
+function filterDropDownHide(tableName) {
+	var container = document.getElementById("fS_" + tableName);
 	if (container.style.display != 'none') {
 		container.style.display = 'none';
 	}

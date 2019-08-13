@@ -85,24 +85,29 @@ function headListeners(formType) {
 		}
 	});
 
-	//##### conditional dropdowns #####
-	$("#newHead_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0, false, false); }, 100);
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
+	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
 	});
 
-	//##### autofills #####
-	$("#newHead_pn_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+	if (formType == "edt") {
+		//##### conditional dropdowns #####
+		$("#newHead_manufacturer_dropDown").on("change", function () {
+			conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
+			setTimeout(function () { $("#newHead_pn_dropDown").trigger("change"); }, 100);
+		});
+
+		//##### autofills #####
+		$("#newHead_pn_dropDown").on("change", function () {
 			conditionalAutoFill('newHead', 'description', 'pn', 0, false, false);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
+		});
+	}
 
 	//##### form submission #####
 	$("#engineComponentSubmit").on("click", function () { $("#newHead_manufacturer_dropDown").prop("disabled", false); });

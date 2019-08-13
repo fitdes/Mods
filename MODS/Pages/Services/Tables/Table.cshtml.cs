@@ -8,7 +8,7 @@ namespace MODS.Pages.Services.Tables
 {
 	public class TableModel : PageModel
     {
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
         {
 			//case statement
 			string dataType = RouteData.Values["text"].ToString();
@@ -22,7 +22,7 @@ namespace MODS.Pages.Services.Tables
 				default:
 					break;
 			}
-            var (html, display) = BuildTable.Build(dataType, editUpdate, sortFilter, ConvertColumnNames.Convert2(columns, column), value);
+            var (html, display) = BuildTable.Build(dataType, tableName, sortFilter, ConvertColumnNames.Convert(columns, column), value);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

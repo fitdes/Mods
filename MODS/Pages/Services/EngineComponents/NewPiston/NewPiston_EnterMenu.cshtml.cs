@@ -19,15 +19,15 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
         {
             List<TableColumn> columns = new List<TableColumn>();
-            if (editUpdate == "edit")
+            if (tableName == "edit")
                 columns = TableColumnLists.pistonEditTableColumns;
             else
                 columns = TableColumnLists.pistonUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Piston", editUpdate, sortFilter, ConvertColumnNames.Convert2(columns, column), value);
+            var (html, display) = BuildTable.Build("Piston", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), value);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

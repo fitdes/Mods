@@ -51,7 +51,7 @@
 			<div class="formTextDiv">Choose Camshaft to Update:</div>
 			@Html.Raw(HtmlBuilder.BuildTableFilter("update"))
 			<div class="tableDiv">
-				<table id="updateTable">@Html.Raw(updateHtml)</table>
+				<table id="updateTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(updateHtml)</table>
 			</div>
 		</div>
 	</div>
@@ -65,7 +65,7 @@
 			<div class="formTextDiv">Choose Camshaft to Edit:</div>
 			@Html.Raw(HtmlBuilder.BuildTableFilter("edit"))
 			<div class="tableDiv">
-				<table id="editTable">@Html.Raw(editHtml)</table>
+				<table id="editTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(editHtml)</table>
 			</div>
 			<div class="formTextDiv">Use Arrow Keys to Scroll Left/Right:</div>
 		</div>

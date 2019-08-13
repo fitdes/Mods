@@ -7,7 +7,7 @@ namespace MODS.Utils.TableUtils
     public static class ConvertColumnNames
     {
         //can just copy values and header names from column lists
-        public static string Convert2(List<TableColumn> columns, string headerName)
+        public static string Convert(List<TableColumn> columns, string headerName)
         {
             //get column name from list using header name (use string replace to match values)
             if (headerName != null)
@@ -24,6 +24,12 @@ namespace MODS.Utils.TableUtils
                         .Replace("(", "")
                         .Replace(")", ""))
                     .FirstOrDefault();
+
+				if (columnName == null)
+				{
+					//columns with no specific column name as header name is the same
+					columnName = headerName;
+				}
 
                 //remove string text
                 while (columnName.Contains("\""))

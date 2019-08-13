@@ -19,15 +19,15 @@ namespace MODS.Pages.Services.EngineComponents.NewInjector
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
         {
             List<TableColumn> columns = new List<TableColumn>();
-            if (editUpdate == "edit")
+            if (tableName == "edit")
                 columns = TableColumnLists.injectorEditTableColumns;
             else
                 columns = TableColumnLists.injectorUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Injector", editUpdate, sortFilter, ConvertColumnNames.Convert2(columns, column), value);
+            var (html, display) = BuildTable.Build("Injector", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), value);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

@@ -19,9 +19,9 @@ namespace MODS.Pages.Services.EngineComponents.NewCoolant
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string editUpdate)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
         {
-            var (html, display) = BuildTable.Build("Coolant", editUpdate, sortFilter, ConvertColumnNames.Convert2(TableColumnLists.coolantTableColumns, column), value);
+            var (html, display) = BuildTable.Build("Coolant", tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.coolantTableColumns, column), value);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

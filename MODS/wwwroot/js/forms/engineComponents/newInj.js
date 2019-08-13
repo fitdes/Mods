@@ -33,43 +33,34 @@
 }
 
 function injListeners(formType) {
-	//##### conditional dropdowns #####
-	$("#newInj_type_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newInj', 'pn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () {
-				conditionalAutoFill('newInj', 'nozzleCount', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'qStatRefPress', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'maxPress', 'pn', 0, false, false);
-			}, 100);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
 	});
-	$("#newInj_manufacturer_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
-			conditionalDropDown('newInj', 'pn', 'type', 'manufacturer', null, 0);
-			setTimeout(function () {
-				conditionalAutoFill('newInj', 'nozzleCount', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'qStatRefPress', 'pn', 0, false, false);
-				conditionalAutoFill('newInj', 'maxPress', 'pn', 0, false, false);
-			}, 100);
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
 	});
-
-	//conditional autofills
-	$("#newInj_pn_dropDown").on("click", function () {
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks && formType == "edt") {
+	if (formType == "edt") {
+		//##### conditional dropdowns #####
+		$("#newInj_type_dropDown").on("change", function () {
+			conditionalDropDown('newInj', 'pn', 'type', 'manufacturer', null, 0);
+			setTimeout(function () { $("#newInj_pn_dropDown").trigger("change"); }, 100);
+		});
+		$("#newInj_manufacturer_dropDown").on("change", function () {
+			conditionalDropDown('newInj', 'pn', 'type', 'manufacturer', null, 0);
+			setTimeout(function () { $("#newInj_pn_dropDown").trigger("change"); }, 100);
+		});
+		//conditional autofills
+		$("#newInj_pn_dropDown").on("change", function () {
 			conditionalAutoFill('newInj', 'nozzleCount', 'pn', 0, false, false);
 			conditionalAutoFill('newInj', 'qStatRefPress', 'pn', 0, false, false);
 			conditionalAutoFill('newInj', 'maxPress', 'pn', 0, false, false);
-		}
-		$(this).data("dropDownClicks", !dropDownClicks);
-	});
-
+		});
+	}
+	
 	//##### form submission #####
 	$("#engineComponentSubmit").on("click", function () {
 		$("#newInj_type_dropDown").prop("disabled", false);
