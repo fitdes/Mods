@@ -73,14 +73,25 @@ function pistonListeners(formType) {
 		}
 	});
 
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
+	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
+		}
+	});
+
 	if (formType == "edt") {
 		//##### conditional dropdowns #####
-		$("#newPiston_manufacturer_dropDown").on("click", function () {
+		$("#newPiston_manufacturer_dropDown").on("change", function () {
 			conditionalDropDown('newPiston', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { $("#newPiston_pn_dropDown").trigger("click"); }, 100);
+			setTimeout(function () { $("#newPiston_pn_dropDown").trigger("change"); }, 100);
 		});
 		//##### autofills #####
-		$("#newPiston_pn_dropDown").on("click", function () {
+		$("#newPiston_pn_dropDown").on("change", function () {
 			conditionalAutoFill('newPiston', 'description', 'pn', 0, false, false);
 		});
 	}

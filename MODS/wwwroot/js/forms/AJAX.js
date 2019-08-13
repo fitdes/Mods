@@ -518,7 +518,7 @@ function testRecordLoadTank(engNum) {
 		},
 		success: function (data) {
 			//select value
-			$("#engineTestRecord_tank_dropDown").val(data).change();
+			$("#engineTestRecord_tank_dropDown option[value=" + data + "]").prop("selected", true);
 		},
 		error: function () {
 			alert("AJAX Request Failed");

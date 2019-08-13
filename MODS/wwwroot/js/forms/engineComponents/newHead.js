@@ -85,15 +85,26 @@ function headListeners(formType) {
 		}
 	});
 
+	//##### add focus event to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
+	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
+		}
+	});
+
 	if (formType == "edt") {
 		//##### conditional dropdowns #####
-		$("#newHead_manufacturer_dropDown").on("click", function () {
+		$("#newHead_manufacturer_dropDown").on("change", function () {
 			conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
-			setTimeout(function () { $("#newHead_pn_dropDown").trigger("click"); }, 100);
+			setTimeout(function () { $("#newHead_pn_dropDown").trigger("change"); }, 100);
 		});
 
 		//##### autofills #####
-		$("#newHead_pn_dropDown").on("click", function () {
+		$("#newHead_pn_dropDown").on("change", function () {
 			conditionalAutoFill('newHead', 'description', 'pn', 0, false, false);
 		});
 	}

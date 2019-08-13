@@ -66,19 +66,24 @@
 		}
 	});
 
-	// ##### dropdowns and autofills #####
-	$("#engineTestRecord_project_dropDown").on("click", function () {
-		//keep dropDownClicks on this dropdown --> only trigger once user has chosen a project, including if they choose the same as the default
-		//change doesn't fire
-		var dropDownClicks = $(this).data("dropDownClicks");
-		if (dropDownClicks) {
-			conditionalDropDown('engineTestRecord', 'engNum', 'project', null, null, 0)
-			setTimeout(function () { $("#engineTestRecord_engNum_dropDown").trigger("click"); }, 100);
+	//##### add focus/focusout events to dropdowns #####
+	$("select.formInput").on("focus", function () {
+		$(this).data("previousValue", $(this).val());
+		$(this).prop("selectedIndex", -1);
+	});
+	$("select.formInput").on("focusout", function () {
+		if ($(this).prop("selectedIndex") == -1) {
+			$(this).val($(this).data("previousValue"));
 		}
-		$(this).data("dropDownClicks", !dropDownClicks);
 	});
 
-	$("#engineTestRecord_engNum_dropDown").on("click", function () {
+	// ##### dropdowns and autofills #####
+	$("#engineTestRecord_project_dropDown").on("change", function () {
+		conditionalDropDown('engineTestRecord', 'engNum', 'project', null, null, 0)
+		setTimeout(function () { $("#engineTestRecord_engNum_dropDown").trigger("change"); }, 100);
+	});
+
+	$("#engineTestRecord_engNum_dropDown").on("change", function () {
 		//engine data autofills
 		conditionalAutoFill('engineTestRecord', 'engType', 'engNum', 0, false, false);
 		conditionalAutoFill('engineTestRecord', 'cylNum', 'engNum', 0, false, false);
@@ -110,7 +115,7 @@
 		}, 500);
 	});
 
-	$("#engineTestRecord_testRecordHistoryDropDown").on("click", function () {
+	$("#engineTestRecord_testRecordHistoryDropDown").on("change", function () {
 		tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
 		//hide or show oil samples warning
 		if ($(this).val() == "Oil Samples") {
