@@ -23,6 +23,17 @@ namespace MODS.Pages.Services.TestCellRecord
         public TestCellChangelog cellChangelog { get; set; }
         public TestCellChangelogPID cellChangelogPID { get; set; }
 
+        //private IHttpContextAccessor _accessor;
+
+        //public TestCellRecordFormModel(IHttpContextAccessor httpContextAccessor)
+        //{
+        //    _accessor = httpContextAccessor;
+        //}
+
+        public void OnGet()
+        {
+            //    string ClientIPAddress = _accessor.HttpContext.Connection.RemoteIpAddress.ToString();
+        }
 
         public void SaveData()
         {
@@ -36,7 +47,7 @@ namespace MODS.Pages.Services.TestCellRecord
                 if (context.WorkType
                     .Where(x => x.WorkType1 == cellChangelog.WorkType)
                     .Single()
-                    .WorkTypeId == '1')
+                    .WorkTypeId == 1)
                 {
                     Pid pid = new Pid
                     {
@@ -85,6 +96,8 @@ namespace MODS.Pages.Services.TestCellRecord
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
+
+
 
         //form submission handler
         public IActionResult OnPostSubmit()

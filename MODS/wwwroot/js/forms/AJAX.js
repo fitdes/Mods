@@ -447,10 +447,11 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             else {
 				$("#fS_" + tableName + "FilterCurrentDiv").html(dataArr[1]);
 				//reset filter
-                if (sortFilter.indexOf("reset") >= 0) {
+				if (sortFilter.indexOf("reset") >= 0) {
 					$("input[name=" + tableName + "FilterInputs]").val(["default"]);
                     filterDropDownHide(tableName);
-                }
+				}
+				addHeaderListeners(tableName);
             }
         },
         error: function () {

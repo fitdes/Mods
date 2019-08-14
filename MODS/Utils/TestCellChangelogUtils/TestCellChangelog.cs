@@ -19,7 +19,7 @@ namespace MODS.Utils.TestCellChangelogUtils
         [Required(ErrorMessage = "Activity Required!")]
         public string Activity { get; set; }
         [Required(ErrorMessage = "Description Required!")]
-        [RegularExpression(@"^[A-Za-z0-9 ,]{7,}$", ErrorMessage = "Please include more detail!")]
+        [StringLength(1000, ErrorMessage = "{0} length must be between {2} and {1} characters.", MinimumLength = 5)]
         public string Description { get; set; }
     };
 }

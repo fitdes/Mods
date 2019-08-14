@@ -1,7 +1,6 @@
 ﻿@page
 @model MODS.Pages.Services.FuelData.FuelData_MainMenuModel
 @{
-    //service main menu/landing page
 
     ViewData["Title"] = "Fuel Data (Main Menu)";
 
@@ -9,9 +8,6 @@
 
     int[] accessLevels = { 1, 2, 3 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
-
-    //reset form session storage variables
-    //Model.ClearFormSession();
 }
 
 <head>
