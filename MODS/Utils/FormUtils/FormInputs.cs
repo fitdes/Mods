@@ -347,6 +347,7 @@ namespace MODS.Utils.FormUtils
                         query = context.Employees.Where(x => x.AccessLevelId == 2 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     case "testengineer_generic":
+                        selectedValue = http.HttpContext.Session.GetString(LoginSessionNames.name);
                         query = context.Employees.Where(x => x.AccessLevelId == 1 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     //fuel tank
