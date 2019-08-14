@@ -18,12 +18,18 @@ namespace MODS.Utils.FormUtils
             try
             {
                 string[] ip = condition1.Split('.');
-                string cellId = ip[ip.Length - 1];
 
-                // dev
-                if (cellId.Length == 1)
+                string cellId = string.Empty;
+
+                // check if on testcell network
+                if (ip[0] == "10" && ip[1] == "147" && ip[2] == "210" && Convert.ToInt16(ip[3]) < 130)
                 {
-                    cellId = "999";
+                    cellId = ip[ip.Length - 1];
+                }
+                // dev
+                else
+                {
+                    cellId = "0";
                 }
 
                 if (cellId.Length > 1)
@@ -43,7 +49,7 @@ namespace MODS.Utils.FormUtils
                 }
                 else
                 {
-                    selectedValue = "Cell07";
+                    selectedValue = "Cell99";
                 }
             }
             catch (Exception)
