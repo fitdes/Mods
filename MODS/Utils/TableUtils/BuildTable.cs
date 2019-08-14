@@ -21,14 +21,14 @@ namespace MODS.Utils.TableUtils
                 case "Eng":
                     if (tableName == "edit")
                     {
-						//get list of columns for the table
+                        //get list of columns for the table
                         tableColumns = TableColumnLists.engEditTableColumns;
-						//build linq sql queries
+                        //build linq sql queries
                         (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "engineConfig_enterMenu", tableName, sortFilter,
                             column, value, "engUpdated", "DESC");
-						//get table data from database using linq queries
+                        //get table data from database using linq queries
                         tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
-						//then build into html table and return (below)
+                        //then build into html table and return (below)
                     }
                     else if (tableName == "update")
                     {
@@ -192,7 +192,7 @@ namespace MODS.Utils.TableUtils
                     break;
                 case "CellChangelog":
                     tableColumns = TableColumnLists.testCellChangelog;
-                    (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "testCellChangelog", editUpdate, sortFilter,
+                    (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "testCellChangelog", tableName, sortFilter,
                         column, value, "Time", "DESC");
                     tableData = TableSqlQuery.Query<CellChangelog>(select, sort, filter);
                     break;

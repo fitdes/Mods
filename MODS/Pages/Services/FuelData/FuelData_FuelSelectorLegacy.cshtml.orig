@@ -1,0 +1,82 @@
+﻿@page
+@using MODS.Utils.SessionUtils;
+@using MODS.Utils.TableUtils;
+@using MODS.FormsTablesLib;
+@model MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel
+
+@{
+    //page for selecting fuel data for viewing
+    ViewData["Title"] = "Legacy Fuel Viewer";
+
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/FuelData/FuelData_MainMenu");
+
+    //table
+    var (viewHtml, _) = BuildTable.Build("FuelLegacy", "single");
+
+    int[] accessLevels = { 1, 2, 3 };
+    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+}
+
+<head>
+
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
+
+    <!--javascript-->
+    <script type="text/javascript" src="~/js/forms/fuelData/fuelSelector.js"></script>
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+    <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
+    <script type="text/javascript" src="~/js/forms/enterMenus/enterMenu.js"></script>
+    <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+
+    <meta name="viewport" content="width=device-width" />
+    <title>FuelData_FuelSelectorLegacy</title>
+</head>
+<body>
+<<<<<<< HEAD
+    <div>
+        <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
+        @*<div id="enterMenuEditDiv">*@
+        <div id="enterMenuViewDiv">
+            @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
+            <div class="tableDiv">
+                <table id="viewTable">@Html.Raw(viewHtml)</table>
+            </div>
+        </div>
+    </div>
+
+    @Html.AntiForgeryToken()
+
+    <script>
+=======
+	<div class="formHeadingDiv">View Legacy Fuel Data</div>
+	<hr />
+	<div>
+		<!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
+		@*<div id="enterMenuEditDiv">*@
+		<div id="enterMenuViewDiv">
+			@Html.Raw(HtmlBuilder.BuildTableFilter("view"))
+			<div class="tableDiv">
+				<table id="viewTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(viewHtml)</table>
+			</div>
+		</div>
+	</div>
+
+	@Html.AntiForgeryToken()
+
+	<script>
+>>>>>>> origin/Ben's_Branch
+		onLoad();
+		tableListeners("view");
+		generateSortFilter("view", false);
+    </script>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
+</body>
