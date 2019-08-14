@@ -13,7 +13,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 		//oil
 		//
 		conditionalDropDown('engineConfig_oil', 'range', 'manufacturer', null, null, 0);
-		setTimeout(function () { conditionalDropDown('engineConfig_oil', 'grade', 'manufacturer', 'range', null, 0) }, 1000);
+		setTimeout(function () { conditionalDropDown('engineConfig_oil', 'grade', 'manufacturer', 'range', null, 0) }, 100);
 		//
 		//coolant
 		//
@@ -31,7 +31,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 				setTimeout(function () {
 					conditionalDropDown('engineConfig_head', 'serialNo', 'manufacturer', 'partNo', null, j);
 					conditionalAutoFill('engineConfig_head', 'description', 'partNo', j);
-				}, 1000);
+				}, 200);
 			}
 			//css/disable inputs
 			componentNo('engineConfig_head', headNo, true);
@@ -52,7 +52,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 				setTimeout(function () {
 					conditionalDropDown('engineConfig_cam', 'serialNo', 'type', 'partNo', null, j);
 					conditionalAutoFill('engineConfig_cam', 'description', 'partNo', j);
-				}, 1000);
+				}, 200);
 			}
 			componentNo('engineConfig_cam', camNo, true);
 		} else {
@@ -70,7 +70,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 				setTimeout(function () {
 					conditionalDropDown('engineConfig_piston', 'serialNo', 'manufacturer', 'partNo', null, j);
 					conditionalAutoFill('engineConfig_piston', 'description', 'partNo', j);
-				}, 1000);
+				}, 200);
 			}
 			componentNo('engineConfig_piston', pistonNo, true);
 		} else {
@@ -87,7 +87,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 				conditionalDropDown('engineConfig_injector', 'partNo', 'type', 'manufacturer', null, j);
 				setTimeout(function () {
 					conditionalDropDown('engineConfig_injector', 'serialNo', 'type', 'manufacturer', 'partNo', j);
-				}, 1000);
+				}, 200);
 			}
 			componentNo('engineConfig_injector', injectorNo, true);
 		} else {
@@ -105,7 +105,7 @@ function engineConfigLoad(boostNo, camNo, headNo, injectorNo, pistonNo, formType
 				setTimeout(function () {
 					conditionalDropDown('engineConfig_boost', 'serialNo', 'type', 'manufacturer', 'customerPartNo', j);
 					conditionalAutoFill('engineConfig_boost', 'manufacturerPartNo', 'customerPartNo', j);
-				}, 1000);
+				}, 200);
 			}
 			componentNo('engineConfig_boost', boostNo, true);
 		} else {
