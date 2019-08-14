@@ -10,11 +10,11 @@ function displayPIDinputs() {
     if (typeDdown.value === "PID Tuning") {
         //$("#pidInputs").slideDown();
         document.getElementById('pidInputs').style.visibility = 'visible';
-        //$("#pidInputs :input").prop("disabled", false);
+        $("#pidInputs :input").prop("disabled", false);
     }
     else {
         //$("#pidInputs").slideUp();
         document.getElementById('pidInputs').style.visibility = 'hidden';
-        //   $("#pidInputs :input").prop("disabled", true);
+           $("#pidInputs :input").prop("disabled", true);
     }
 };

@@ -23,6 +23,17 @@ namespace MODS.Pages.Services.TestCellRecord
         public TestCellChangelog cellChangelog { get; set; }
         public TestCellChangelogPID cellChangelogPID { get; set; }
 
+        //private IHttpContextAccessor _accessor;
+
+        //public TestCellRecordFormModel(IHttpContextAccessor httpContextAccessor)
+        //{
+        //    _accessor = httpContextAccessor;
+        //}
+
+        public void OnGet()
+        {
+            //    string ClientIPAddress = _accessor.HttpContext.Connection.RemoteIpAddress.ToString();
+        }
 
         public void SaveData()
         {

@@ -5,12 +5,18 @@
     ViewData["Title"] = "Test Cell Changelog";
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/TestCellRecord/TestCellRecordForm");
-
+    @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
     int[] accessLevels = { 1, 2, 3 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
     //string userName = HttpContext.Session.GetString(LoginSessionNames.name);
     //string testing = "";
+    string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
 
+
+
+
+
+    string testing = "";
 }
 
 <head>
@@ -39,7 +45,7 @@
         <div class="aP_left">
             <div class="accordionTextDiv">Test Cell<span style="color: red">*</span>:</div>
             <select class="formInput thirdWide" id="locationDropDown" asp-for="cellChangelog.Testcell">
-                @Html.Raw(FormInputs.DropDowns("testcellChangelog_location"))
+                @Html.Raw(FormInputs.DropDowns("testcellChangelog_location", clientIp))
             </select>
             <span asp-validation-for="cellChangelog.Testcell"></span>
         </div>

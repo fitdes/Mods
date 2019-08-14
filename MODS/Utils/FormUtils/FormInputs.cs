@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using MODS.FormsTablesLib;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TestEngDb;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -127,9 +128,16 @@ namespace MODS.Utils.FormUtils
                 {
                     //test cell changelog
                     case "testcellChangelog_engineer":
+                        selectedValue = http.HttpContext.Session.GetString(LoginSessionNames.name);
                         goto case "testengineer_generic";
                     case "testcellChangelog_location":
-                        goto case "engineConfig_location";
+                        // Gets the current cell
+                        if (condition1 != null)
+                        {
+                            selectedValue = IPDetector.thisCell(context, condition1);
+                        }
+                        query = context.LocationType.Select(x => x.LocationType1).ToList();
+                        break;
                     case "testcellChangelog_workType":
                         query = context.WorkType.Select(x => x.WorkType1).ToList();
                         break;
@@ -347,7 +355,6 @@ namespace MODS.Utils.FormUtils
                         query = context.Employees.Where(x => x.AccessLevelId == 2 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     case "testengineer_generic":
-                        selectedValue = http.HttpContext.Session.GetString(LoginSessionNames.name);
                         query = context.Employees.Where(x => x.AccessLevelId == 1 || x.AccessLevelId == 1).Select(x => x.FirstName + " " + x.LastName).ToList();
                         break;
                     //fuel tank
