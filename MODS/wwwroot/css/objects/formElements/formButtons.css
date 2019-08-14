@@ -4,6 +4,9 @@
 /* border radius */
 /* bottom margin */
 /* shadow */
+button {
+  border: 0px solid black; }
+
 /* button styling */
 .formSubmitButtonDiv {
   width: 100%;
@@ -18,11 +21,10 @@
   color: white;
   background-color: #1e2a63;
   transition: background-color 0.1s ease-in;
-  border: none;
   border-radius: 4px;
   float: left; }
 
-.formSubmitButton:hover {
+.formSubmitButton:hover, .formLinkButton:hover {
   background-color: grey;
   transition: background-color 0.1s ease-in; }
 
@@ -59,11 +61,4 @@
   color: white;
   background-color: #1e2a63;
   transition: background-color 0.1s ease-in;
-  border: none;
-  border-radius: 4px;
-  outline: none;
-  cursor: pointer; }
-
-.formLinkButton:hover {
-  background-color: grey;
-  transition: background-color 0.1s ease-in; }
+  border-radius: 4px; }

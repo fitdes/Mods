@@ -1,27 +1,15 @@
 ﻿[
   {
-    "outputFile": "wwwroot/css/forms/charts/charting.css",
-    "inputFile": "wwwroot/css/forms/charts/charting.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/datePicker/datePicker.css",
-    "inputFile": "wwwroot/css/objects/datePicker/datePicker.scss"
+    "outputFile": "wwwroot/css/pages/charts/charting.css",
+    "inputFile": "wwwroot/css/pages/charts/charting.scss"
   },
   {
     "outputFile": "wwwroot/css/_scssGlobals.css",
     "inputFile": "wwwroot/css/_scssGlobals.scss"
   },
   {
-    "outputFile": "wwwroot/css/layouts/main/menuBars.css",
-    "inputFile": "wwwroot/css/layouts/main/menuBars.scss"
-  },
-  {
     "outputFile": "wwwroot/css/layouts/main/menuBar.css",
     "inputFile": "wwwroot/css/layouts/main/menuBar.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/layouts/main_layout.css",
-    "inputFile": "wwwroot/css/layouts/main_layout.scss"
   },
   {
     "outputFile": "wwwroot/css/layouts/main/menuBarImages.css",
@@ -56,38 +44,6 @@
     "inputFile": "wwwroot/css/layouts/loginLogout/menuBarSpans.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenu.css",
-    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenu.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.css",
-    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuImages.css",
-    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuImages.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.css",
-    "inputFile": "wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenu.css",
-    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenu.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuImages.css",
-    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuImages.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.css",
-    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.css",
-    "inputFile": "wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.scss"
-  },
-  {
     "outputFile": "wwwroot/css/objects/accordion/accordionButtons.css",
     "inputFile": "wwwroot/css/objects/accordion/accordionButtons.scss"
   },
@@ -100,32 +56,32 @@
     "inputFile": "wwwroot/css/objects/accordion/accordionPanels.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/accordion/accordionText.css",
-    "inputFile": "wwwroot/css/objects/accordion/accordionText.scss"
+    "outputFile": "wwwroot/css/objects/accordion/accordionTextDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/accordionTextDivs.scss"
   },
   {
     "outputFile": "wwwroot/css/objects/accordion/accordion.css",
     "inputFile": "wwwroot/css/objects/accordion/accordion.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionDivs.css",
-    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionDivs.scss"
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionDivs.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionsTextDivs.css",
-    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionsTextDivs.scss"
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionTextDivs.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionTextDivs.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionSelects.css",
-    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionSelects.scss"
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionSelects.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionSelects.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.css",
-    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordions/filterSortAccordionButtons.scss"
+    "outputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionButtons.css",
+    "inputFile": "wwwroot/css/objects/accordion/filterSortAccordion/filterSortAccordionButtons.scss"
   },
   {
-    "outputFile": "wwwroot/css/objects/formElements/formSubmitButtons.css",
-    "inputFile": "wwwroot/css/objects/formElements/formSubmitButtons.scss"
+    "outputFile": "wwwroot/css/objects/formElements/formButtons.css",
+    "inputFile": "wwwroot/css/objects/formElements/formButtons.scss"
   },
   {
     "outputFile": "wwwroot/css/objects/formElements/formInputs.css",
@@ -202,5 +158,21 @@
   {
     "outputFile": "wwwroot/css/objects/carousel/carousel.css",
     "inputFile": "wwwroot/css/objects/carousel/carousel.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/tileMenu/tileMenu.css",
+    "inputFile": "wwwroot/css/objects/tileMenu/tileMenu.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/tileMenu/tileMenuImages.css",
+    "inputFile": "wwwroot/css/objects/tileMenu/tileMenuImages.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/tileMenu/tileMenuLinks.css",
+    "inputFile": "wwwroot/css/objects/tileMenu/tileMenuLinks.scss"
+  },
+  {
+    "outputFile": "wwwroot/css/objects/tileMenu/tileMenuPositions.css",
+    "inputFile": "wwwroot/css/objects/tileMenu/tileMenuPositions.scss"
   }
 ]

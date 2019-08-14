@@ -1,0 +1,27 @@
+﻿@import "../../_scssGlobals.scss";
+
+$tileMenuTileHeight: 250px;
+
+.bodyContent {
+	padding: 0;
+	background-color: rgba(255, 255, 255, 0);
+}
+/* remove shadow from bodyContent - added to rows individaully instead */
+.bodyContent:before {
+	box-shadow: 0 0 0 0 black;
+}
+
+.tileMenuRowDiv {
+	position: relative;
+	height: $tileMenuTileHeight;
+	margin: auto;
+	background-color: $backgroundGrey;
+	font-size: 40px;
+}
+
+/*row widths - 100%, 50%, 33.33% */
+@for $i from 1 through 3 {
+	.columns#{$i} {
+		width: (100% * ($i / 3));
+	}
+}
