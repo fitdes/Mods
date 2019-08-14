@@ -71,22 +71,85 @@
                 </select>
                 <span asp-validation-for="cellChangelog.Activity"></span>
             </div>
-
             @* Add hidden div with disabled inputs for PID values *@
-            <div class="aP_right" id="pidInputs">
+            <div class="aP_right">
+                <div class="aP_left">
+                    @*<div id="blanks">
+                            <div class="blank" style="visibility:hidden"> blank </div>
+                            <input class="formInput thirdWide puma" type="text" value="" disabled="disabled" style="visibility:hidden" />
 
-                <div class="formTextDiv">P<span style="color: red">*</span>:</div>
-                <input class="formInput" type="text" asp-for="cellChangelogPID.pidP" value="" disabled="disabled" />
-                <span asp-validation-for="cellChangelogPID.pidP"></span>
+                            <div class="blank" style="visibility:hidden"> blank </div>
+                            <input class="formInput thirdWide puma" type="text" value="" disabled="disabled" style="visibility:hidden" />
 
-                <div class="formTextDiv">I<span style="color: red">*</span>:</div>
-                <input class="formInput" type="text" asp-for="cellChangelogPID.pidI" value="" disabled="disabled" />
-                <span asp-validation-for="cellChangelogPID.pidI"></span>
+                            <div class="blank" style="visibility:hidden"> blank </div>
+                            <input class="formInput thirdWide puma" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        </div>*@
+                    <div id="pidInputs" style="overflow:hidden">
+                        <div class="formTextDiv">P<span style="color: red">*</span>:</div>
+                        <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidP" value="" />
+                        <span asp-validation-for="cellChangelogPID.pidP"></span>
 
-                <div class="formTextDiv">D<span style="color: red">*</span>:</div>
-                <input class="formInput" type="text" asp-for="cellChangelogPID.pidD" value="" disabled="disabled" />
-                <span asp-validation-for="cellChangelogPID.pidD"></span>
+                        <div class="formTextDiv">I<span style="color: red">*</span>:</div>
+                        <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidI" value="" />
+                        <span asp-validation-for="cellChangelogPID.pidI"></span>
 
+                        <div class="formTextDiv">D<span style="color: red">*</span>:</div>
+                        <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidD" value="" />
+                        <span asp-validation-for="cellChangelogPID.pidD"></span>
+                    </div>
+                </div>
+                <div class="aP_right">
+                    <div class="aP_left" id="pumaInputs" style="overflow:hidden">
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput thirdWide puma" type="text" value="" disabled="disabled" style="visibility:hidden" />
+
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput thirdWide puma" type="text" value="" disabled="disabled" style="visibility:hidden" />
+
+                        <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                        <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    </div>
+                    <div class="aP_right">
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                    </div>
+                </div>
+            </div>
+            <div id="pumaXInputs" style="overflow:hidden">
+                <hr />
+                <div class="aP_left">
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                </div>
+                <div class="aP_right">
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                    <div class="formTextDiv">D-T<span style="color: red">*</span>:</div>
+                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                    <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                </div>
             </div>
         </div>
         <hr />

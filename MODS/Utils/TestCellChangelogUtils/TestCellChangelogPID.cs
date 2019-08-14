@@ -18,5 +18,8 @@ namespace MODS.Utils.TestCellChangelogUtils
         [Required(ErrorMessage = "Derivative Term Required!")]
         [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
         public decimal pidD { get; set; }
+        [Required(ErrorMessage = "Derivative Time Term Required!")]
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal pidT1 { get; set; }
     }
 }

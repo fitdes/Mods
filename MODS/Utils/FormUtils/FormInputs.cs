@@ -146,7 +146,7 @@ namespace MODS.Utils.FormUtils
                         break;
                     case "testcellChangelog_item":
                         int wTypeId = context.WorkType.Where(x => x.WorkType1 == condition1).Select(x => x.WorkTypeId).FirstOrDefault();
-                        query = context.CellItem.Where(x => x.WorkTypeId == wTypeId).Select(x => x.CellItem1).ToList();
+                        query = context.CellItem.Where(x => x.WorkTypeId == wTypeId).OrderBy(x => x.CellItem1).Select(x => x.CellItem1).ToList();
                         break;
                     //new user access levels
                     case "newUser_accessLevels":

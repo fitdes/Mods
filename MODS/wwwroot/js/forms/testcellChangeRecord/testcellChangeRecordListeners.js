@@ -1,9 +1,11 @@
 ﻿function testcellChangeRecordListeners() {
     //##### item listener #####
-
     $('#testcellChangelog_workType_dropDown').on("change", function () {
         conditionalDropDown('testcellChangelog', 'item', 'workType', null, null, 0)
-        displayPIDinputs()
+        displayPIDinputs();
+    });
+    $('#locationDropDown').on("change", function () {
+        displayPIDinputs();
     });
 };
 
