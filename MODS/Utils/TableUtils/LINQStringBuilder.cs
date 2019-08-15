@@ -12,12 +12,12 @@ namespace MODS.Utils.TableUtils
     public static class LINQStringBuilder
     {
         public static (string, string, string, string) BuildAll(List<TableColumn> rows, string siteArea, string editUpdate, string sortFilter,
-            string column, string value, string defaultSortColumn, string defaultSortValue)
+            string column, string[] values, string defaultSortColumn, string defaultSortValue)
         {
             string select = Select(rows);
-            string sort = Sort(siteArea, editUpdate, sortFilter, column, value, defaultSortColumn, defaultSortValue);
-            string filter = Filter(siteArea, editUpdate, sortFilter, column, value);
-            string display = Display(siteArea, editUpdate, sortFilter, column, value);
+            string sort = Sort(siteArea, editUpdate, sortFilter, column, values, defaultSortColumn, defaultSortValue);
+            string filter = Filter(siteArea, editUpdate, sortFilter, column, values);
+            string display = Display(siteArea, editUpdate, sortFilter, column, values);
             return (select, sort, filter, display);
         }
         private static string Select(List<TableColumn> rows)
@@ -34,7 +34,7 @@ namespace MODS.Utils.TableUtils
             select += ")";
             return select;
         }
-        private static string Sort(string siteArea, string editUpdate, string sortFilter, string column, string value,
+        private static string Sort(string siteArea, string editUpdate, string sortFilter, string column, string[] values,
             string defaultSortCol, string defaultSortValue)
         {
             HttpContextAccessor http = new HttpContextAccessor();
@@ -50,7 +50,7 @@ namespace MODS.Utils.TableUtils
             if (sortFilter == "sort")
             {
                 sortCol = column;
-                sortValue = value;
+                sortValue = values[0];
                 if (sortCol.Contains(" "))
                 {
                     string[] sortColSpace = sortCol.Split(" ");
@@ -85,7 +85,7 @@ namespace MODS.Utils.TableUtils
             sortString = sortCol + " " + sortValue;
             return sortString;
         }
-        private static string Filter(string siteArea, string editUpdate, string sortFilter, string column, string value)
+        private static string Filter(string siteArea, string editUpdate, string sortFilter, string column, string[] values)
         {
             HttpContextAccessor http = new HttpContextAccessor();
             List<string> rowFilters = new List<string>();
@@ -124,9 +124,9 @@ namespace MODS.Utils.TableUtils
                         {
                             rowFilters.Add(colSpace[i].Trim());
                         }
-                        if (value.Contains(","))
-                            value = value.Replace(",", "");
-                        string[] valueSpace = value.Split(" ", 2);
+                        if (values.Contains(","))
+                            values[0] = values[0].Replace(",", "");
+                        string[] valueSpace = values[0].Split(" ", 2);
                         rowFilterValues.Add(valueSpace[0].Trim());
                         rowFilterValues.Add(valueSpace[1].Trim());
                     }
@@ -139,13 +139,19 @@ namespace MODS.Utils.TableUtils
                             rowFilterValues.RemoveAt(index);
                         }
                         rowFilters.Add(column);
-                        rowFilterValues.Add(value);
+                        rowFilterValues.Add(values[0]);
                     }
                     http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow, rowFilters);
                     http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues, rowFilterValues);
                 }
             }
-            if (defaultFilter || rowFilters == null || rowFilters.Count == 0 || sortFilter == "resetFilter")
+			else if (sortFilter == "filterByRange")
+			{
+				//"WHERE column BETWEEN value1 AND value2"
+				//or "WHERE column < value1 AND column > value2"
+				//https://stackoverflow.com/questions/18824823/greater-than-and-less-than-equals-to-in-sql
+			}
+			if (defaultFilter || rowFilters == null || rowFilters.Count == 0 || sortFilter == "resetFilter")
             {
                 rowFilterString = "1 = 1";
                 if (sortFilter == "resetFilter")
@@ -175,7 +181,7 @@ namespace MODS.Utils.TableUtils
             }
             return rowFilterString;
         }
-        private static string Display(string siteArea, string editUpdate, string sortFilter, string column, string value)
+        private static string Display(string siteArea, string editUpdate, string sortFilter, string column, string[] values)
         {
             HttpContextAccessor http = new HttpContextAccessor();
             List<string> displayCols = new List<string>();
@@ -200,7 +206,10 @@ namespace MODS.Utils.TableUtils
                     }
                 }
                 displayCols.Add(column);
-                displayValues.Add(value);
+				if (values != null)
+					displayValues.Add(values[0]);
+				else
+					displayValues.Add(null);
                 for (int i = 0; i < displayCols.Count; i++)
                 {
                     displayString += StringConverter.Col(displayCols[i]) + "/" + displayValues[i];

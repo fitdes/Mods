@@ -11,9 +11,9 @@ namespace MODS.Pages.Services.TestCellRecord
 {
     public class TestCellRecordForm_ViewerModel : PageModel
     {
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName, string tableType = "CellChangelog")
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName, string tableType = "CellChangelog")
         {
-            var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.testCellChangelog, column), value);
+            var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.testCellChangelog, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

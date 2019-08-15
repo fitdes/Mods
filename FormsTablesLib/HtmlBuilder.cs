@@ -179,10 +179,31 @@ namespace MODS.FormsTablesLib
 			html += "</label>";
 			html += "<br />";
 			html += "</div>";
+			//filter by value or range
+			html += $"<div class=\"filterSortDiv\" id=\"fS_{tableType}ValueOrRange\" style=\"display: none\">";
+			html += "<div class=\"filterSortTextDiv\">Filter Type:</div>";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" id=\"{tableType}ValueRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+				"value=\"value\" checked=\"checked\" />Value";
+			html += "</label>";
+			html += "<br />";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" id=\"{tableType}RangeRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+				"value=\"range\" />Range";
+			html += "</label>";
+			html += "</div>";
+			//value selection
+			html += $"<div class=\"filterSortDiv fS_filterValues\" id=\"fS_{tableType}ValueSelection\" style=\"display: none\">";
+			//range slider (uses jQuery UI)
+			html += $"<div id=\"fS_{tableType}Range\">";
+			html += $"<div class=\"filterSortTextDiv\" id=\"fS_{tableType}RangeValue\" style=\"padding-bottom: 8px\"></div>";
+			html += $"<div class=\"formSlider\" id=\"fS_{tableType}RangeSlider\"></div>";
+			html += "</div>";
 			//value dropdown
-			html += $"<div class=\"filterSortDiv fS_filterValues\" id=\"fS_{tableType}\" style=\"display: none\">";
+			html += $"<div id=\"fS_{tableType}Value\">";
 			html += "<div class=\"filterSortTextDiv\">Value:</div>";
-			html += $"<select class=\"filterSortSelect\" id=\"fS_{tableType}Select\" hidden=\"hidden\"></select>";
+			html += $"<select class=\"filterSortSelect\" id=\"fS_{tableType}Select\"></select>";
+			html += "</div>";
 			html += "</div>";
 			//filter display
 			html += "<div class=\"filterSortDiv\">";

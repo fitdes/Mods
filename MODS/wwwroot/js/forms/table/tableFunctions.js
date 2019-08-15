@@ -1,5 +1,27 @@
 ﻿//static listeners
 function tableListeners(tableName) {
+	//##### slider #####
+	$("#fS_" + tableName + "RangeSlider").slider({
+		range: true,
+		min: 0,
+		max: 500,
+		values: [100, 400],
+		value: 250,
+		slide: function (event, ui) {
+			$("#fS_" + tableName + "RangeValue").html("Value Range: " + ui.values[0] + " to " + ui.values[1]);
+		}
+	});
+	//set initial slider display values
+	$("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
+		$("#fS_" + tableName + "RangeSlider").slider("values", 1));
+
+	//##### filter by value or range radio buttons #####
+	$("input[type=radio][name=" + tableName + "ValueOrRangeInputs]").on("change", function () {
+		var columnNo = $("input[type=radio][name=" + tableName + "FilterInputs]")
+			.index($("input[type=radio][name=" + tableName + "FilterInputs]").filter(":checked")) - 1;
+		filterDropDown(columnNo, tableName)
+	});
+
     if (tableName == "single" || tableName == "edit" || tableName == "view") {	//to prevent two listeners getting attached to the same event
 		//##### accordion menus #####
 		for (var i = 0; i <= 1; i++) {
@@ -9,39 +31,14 @@ function tableListeners(tableName) {
 		}
 	}
 	//##### submit/reset buttons #####
-	switch (tableName) {
-		case "edit":
-	    case "update":
-	    case "view":
-			$("#fS_" + tableName + "FilterSubmit").on("click", function () {
-				tableFilterSort('filter', tableName);
-				accordionMenu(n = (tableName != "edit") ? 0 : 1);
-			});
-			$("#fS_" + tableName + "FilterReset").on("click", function () {
-				tableFilterSort('resetFilter', tableName);
-				accordionMenu(n = (tableName != "edit") ? 0 : 1);
-			});
-			break;
-		case "single":
-		default:
-			$("#fS_" + tableName + "SortSubmit").on("click", function () {
-				tableFilterSort('sort', tableName);
-				accordionMenu(0);
-			});
-			$("#fS_" + tableName + "SortReset").on("click", function () {
-				tableFilterSort('resetSort', tableName);
-				accordionMenu(0);
-			});
-			$("#fS_" + tableName + "FilterSubmit").on("click", function () {
-				tableFilterSort('filter', tableName);
-				accordionMenu(1);
-			});
-			$("#fS_" + tableName + "FilterReset").on("click", function () {
-				tableFilterSort('resetFilter', tableName);
-				accordionMenu(1);
-			});
-			break;
-	}
+	$("#fS_" + tableName + "FilterSubmit").on("click", function () {
+		tableFilterSort('filter', tableName);
+		accordionMenu(0);
+	});
+	$("#fS_" + tableName + "FilterReset").on("click", function () {
+		tableFilterSort('resetFilter', tableName);
+		accordionMenu(0);
+	});
 	//##### filter radio buttons #####
 	$("#" + tableName + "Filter").on("click", "#" + tableName + "Default", function () {
 		filterDropDownHide(tableName);
@@ -108,6 +105,11 @@ function generateSortFilter(tableName, sort) {
 		    header = header.replace("%", "PCT");
 			let j = i;
 			$("#" + tableName + "Filter").on("click", "#" + tableName + header.replace(/ /g, ""), function () {
+				//filter by range check (value is/is not a number)
+				var allowFilterByRange = filterByRange(j, tableName);
+				//if filtering by range is allowed, show an option to do so
+				filterType(tableName, allowFilterByRange);
+				//filter values
 				filterDropDown(j, tableName);
 			});
 		}
@@ -129,51 +131,114 @@ function addHeaderListeners(tableName) {
 	}
 }
 
-//function to show filter dropdown
+function filterType(tableName, allowFilterByRange) {
+	var container = $("#fS_" + tableName + "ValueOrRange")[0];
+	//hide/unhide container
+	if (allowFilterByRange) {
+		$(container).show();
+	}
+	else {
+		$("input[type=radio][name=" + tableName + "ValueOrRangeInputs]")
+			.filter("[value=value]").prop("checked", true);
+		$(container).hide();
+	}
+}
+
+//function to show filter value dropdown or range selector
 function filterDropDown(columnNo, tableName) {
-	//set dom elements based on table type --> try to use ids already listed here instead of adding more cases --> css will also apply
-	var container = document.getElementById('fS_' + tableName);
-	var dropdown = document.getElementById('fS_' + tableName + 'Select');
-	var table = document.getElementById(tableName + 'Table');
-	//if hidden, unhide div containing dropdowns
-	if (container.style.display == 'none') {
-		container.style.display = 'inline-block';
-	}
-	//if hidden, unhide dropdown box itself
-	if (dropdown.style.display != 'inline-block') {
-		dropdown.style.display = 'inline-block';
-	}
-	//clear old options from dropdown
-	for (var x = dropdown.options.length - 1; x >= 0; x--) {
-		dropdown.remove(x)
-	}
-	//add new options to dropdown (from table) --> value selected by user is sent to server when form is submitted, used to build sql query for table
-	var options = [];
-	var i = 0;
-	for (var r = 1, n = table.rows.length; r < n; r++) {	//start at row 1 to avoid header row (0)
-		var value = table.rows[r].cells[columnNo].innerHTML;
-		//check if value is already displayed
-		if (arrayContains(options, value) != true) {
-			//if not, add to array
-			options[i] = value;
-			i++;
+	//get html elements
+	var filterType = $("input[type=radio][name=" + tableName + "ValueOrRangeInputs]:checked").val();
+	var table = $("#" + tableName + 'Table')[0];
+	var container = $("#fS_" + tableName + "ValueSelection")[0];
+	var valueContainer = $("#fS_" + tableName + "Value")[0];
+	var rangeContainer = $("#fS_" + tableName + "Range")[0];
+	//show container
+	$(container).show();
+	//value
+	if (filterType == "value") {
+		//hide range div
+		$(rangeContainer).hide();
+		//unhide value div
+		$(valueContainer).show();
+		//clear old dropdown options
+		var dropdown = $("#fS_" + tableName + "Select")[0];
+		for (var x = dropdown.options.length - 1; x >= 0; x--) {
+			dropdown.remove(x)
 		}
+		//add new options to dropdown (from table)
+		var options = [];
+		var i = 0;
+		for (var r = 1, n = table.rows.length; r < n; r++) {
+			var value = table.rows[r].cells[columnNo].innerHTML;
+			//check if value is already displayed
+			if (arrayContains(options, value) != true) {
+				//if not, add to array
+				options[i] = value;
+				i++;
+			}
+		}
+		//sort array in numerical/alphabetical order
+		options.sort(naturalCompare);
+		for (var u = 0; u < options.length; u++) {
+			//create dropdown option
+			var valueOption = document.createElement('option');
+			valueOption.text = options[u];
+			valueOption.value = options[u];
+			dropdown.add(valueOption);
+		}
+		//remove submit button event listener and add a new one
+		$("#fS_" + tableName + "FilterSubmit").off("click");
+		$("#fS_" + tableName + "FilterSubmit").on("click", function () {
+			tableFilterSort('filter', tableName);
+			accordionMenu(0);
+		});
 	}
-	//sort array in numerical/alphabetical order
-	options.sort(naturalCompare);
-	for (var u = 0; u < options.length; u++) {
-		//create dropdown option
-		var valueOption = document.createElement('option');
-		valueOption.text = options[u];
-		valueOption.value = options[u];
-		dropdown.add(valueOption);
+	//range
+	else if (filterType == "range") {
+		//hide value div
+		$(valueContainer).hide();
+		//show range div
+		$(rangeContainer).show();
+		//set slider values based on table column values
+		//get values
+		var options = [];
+		var i = 0;
+		for (var r = 1, n = table.rows.length; r < n; r++) {
+			var value = table.rows[r].cells[columnNo].innerHTML;
+			if (arrayContains(options, value) != true) {
+				options[i] = value;
+				i++;
+			}
+		}
+		//sort
+		options.sort(naturalCompare);
+		//get largest and smallest values
+		var minVal = options[0];
+		var maxVal = options[options.length - 1];
+		//change slider min and max values
+		$("#fS_" + tableName + "RangeSlider").slider("option", "min", Number(minVal));
+		$("#fS_" + tableName + "RangeSlider").slider("option", "max", Number(maxVal));
+		$("#fS_" + tableName + "RangeSlider").slider("option", "values", [Number(minVal), Number(maxVal)]);
+		//set initial slider display value
+		$("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
+			$("#fS_" + tableName + "RangeSlider").slider("values", 1));
+		//submit button listener
+		$("#fS_" + tableName + "FilterSubmit").off("click");
+		$("#fS_" + tableName + "FilterSubmit").on("click", function () {
+			tableFilterSort('filterByRange', tableName);
+			accordionMenu(0);
+		});
 	}
 }
 function filterDropDownHide(tableName) {
-	var container = document.getElementById("fS_" + tableName);
-	if (container.style.display != 'none') {
-		container.style.display = 'none';
-	}
+	var container = $("#fS_" + tableName + "ValueSelection")[0];
+	var valueOrRangeDiv = $("#fS_" + tableName + "ValueOrRange")[0];
+	var valueDiv = $("#fS_" + tableName + "Value")[0];
+	var rangeDiv = $("#fS_" + tableName + "Range")[0];
+	$(container).hide();
+	$(valueOrRangeDiv).hide();
+	$(valueDiv).hide();
+	$(rangeDiv).hide();
 }
 
 //filtering functions
@@ -197,4 +262,17 @@ function naturalCompare(a, b) { //sort arrays of numbers or strings using regula
 		if (nn) return nn;
 	}
 	return ax.length - bx.length;
+}
+
+//filtering by a range of values
+function filterByRange(columnNo, tableName) {
+	var allowFilterByRange = false;
+	//get first value from column and check if it's a number --> either allow or disallow sorting by range
+	var table = $("#" + tableName + "Table")[0];
+	var firstCol = $(table.rows[1].cells[columnNo])[0];
+	var firstColumnVal = $(firstCol).html();
+	if (!isNaN(firstColumnVal)) {
+		allowFilterByRange = true;
+	}
+	return allowFilterByRange;
 }

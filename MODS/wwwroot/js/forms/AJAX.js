@@ -388,15 +388,20 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
 	}
 	//generic ajax call
     var col = null;
-    var value = null;
+	var values = new Array();
     if (sortFilter == "filter") {
         col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-        value = $("#fS_" + tableName + "Select").val();
-    }
+        values.puch($("#fS_" + tableName + "Select").val());
+	}
+	else if (sortFilter == "filterByRange") {
+		col = $("input[name='" + tableName + "FilterInputs']:checked").val();
+		values.push($("#fS_" + tableName + "RangeSlider").slider("values", 0));
+		values.push($("#fS_" + tableName + "RangeSlider").slider("values", 1));
+	}
 	else if (sortFilter == "sort") {
 		col = newSortColumn;
-		value = newSortOrder;
-    }
+		values.push(newSortOrder);
+	}
 	var pathname = window.location.pathname;
 	var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
@@ -407,8 +412,8 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
         headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
         data: {
             sortFilter: sortFilter,
-            column: col,
-            value: value,
+			column: col,
+			values: values,
             tableName: tableName
         },
 		success: function (data) {
@@ -425,7 +430,7 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
 				for (var i = 0; i < table.rows[0].cells.length; i++) {
 					let j = i;
 					if ($(table.rows[0].cells[j]).html() == col) {
-						if (value == "ASC") {
+						if (values == "ASC") {
 							//up arrow
 							$(table.rows[0].cells[j]).removeClass("sortDesc");
 							$(table.rows[0].cells[j]).addClass("sortAsc");
@@ -460,10 +465,11 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
 	});
 	//store values
 	$(this).data("sortColumn", col);
-	$(this).data("sortOrder", value);
+	$(this).data("sortOrder", values);
 };
 
 function tableTestRecord(value) {
+	var values = [value];
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
@@ -475,7 +481,7 @@ function tableTestRecord(value) {
         data: {
             sortFilter: "filter",
             column: null,
-            value: value,
+			values: JSON.stringify(values),
             tableName: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
         },
         success: function (data) {
