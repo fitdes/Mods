@@ -391,7 +391,7 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
 	var values = new Array();
     if (sortFilter == "filter") {
         col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-        values.puch($("#fS_" + tableName + "Select").val());
+        values.push($("#fS_" + tableName + "Select").val());
 	}
 	else if (sortFilter == "filterByRange") {
 		col = $("input[name='" + tableName + "FilterInputs']:checked").val();
@@ -417,9 +417,10 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             tableName: tableName
         },
 		success: function (data) {
-			//new table data
+			//set new table data as table html
             var dataArr = $.parseJSON(data);
 			$("#" + tableName + "Table").html(dataArr[0]);
+
 			//sort
             if ((sortFilter.indexOf("sort") >= 0) || (sortFilter.indexOf("Sort") >= 0)) {
 				$("#fS_" + tableName + "SortCurrentDiv").html(dataArr[1]);
@@ -448,6 +449,7 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
 					}
 				}
 			}
+
 			//filter
             else {
 				$("#fS_" + tableName + "FilterCurrentDiv").html(dataArr[1]);
@@ -463,7 +465,7 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             alert("AJAX Request Failed");
         }
 	});
-	//store values
+	//store sort values
 	$(this).data("sortColumn", col);
 	$(this).data("sortOrder", values);
 };

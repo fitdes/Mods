@@ -17,18 +17,24 @@ namespace MODS.Utils.TableUtils
             string select = Select(rows);
             string sort = Sort(siteArea, editUpdate, sortFilter, column, values, defaultSortColumn, defaultSortValue);
             string filter = Filter(siteArea, editUpdate, sortFilter, column, values);
-            string display = Display(siteArea, editUpdate, sortFilter, column, values);
+			string display = null;
+			if (sortFilter != null && sortFilter.ToLower().Contains("filter"))
+			{
+				display = Display(siteArea, editUpdate);	//only need to build a new display string if filtering
+			}
+				
             return (select, sort, filter, display);
         }
         private static string Select(List<TableColumn> rows)
         {
             string select = "new(";
-            foreach (TableColumn t in rows)
+			//loop through all columns in column list and build select string using sql column values and alias/header names
+            foreach (TableColumn tC in rows)
             {
-                select += t.SqlColumnName;
-                if (t.HeaderName != null)
-                    select += " as " + t.HeaderName;
-                if (t != rows.Last())
+                select += tC.SqlColumnName;
+                if (tC.HeaderName != null)
+                    select += " as " + tC.HeaderName;
+                if (tC != rows.Last())
                     select += ", ";
             }
             select += ")";
@@ -37,199 +43,232 @@ namespace MODS.Utils.TableUtils
         private static string Sort(string siteArea, string editUpdate, string sortFilter, string column, string[] values,
             string defaultSortCol, string defaultSortValue)
         {
-            HttpContextAccessor http = new HttpContextAccessor();
-            string sortCol = null;
-            string sortValue = null;
-            string sessionSortCol = http.HttpContext.Session.GetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
-            string sessionSortValue = http.HttpContext.Session.GetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
-            if (sessionSortCol != null)
-                sortCol = sessionSortCol;
-            if (sessionSortValue != null)
-                sortValue = sessionSortValue;
-            string sortString = null;
+			//init values
+			string sortString = null;
+			HttpContextAccessor http = new HttpContextAccessor();
+            string currentSortColumn = null;
+            string currentSortValue = null;
+
+			//get previous values from session
+            string previousSortColumn = http.HttpContext.Session.GetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
+            string previousSortValue = http.HttpContext.Session.GetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
+
+			//set previous sort as new if exists
+			if (previousSortColumn != null)
+			{
+				currentSortColumn = previousSortColumn;
+				currentSortValue = previousSortValue;
+			}                
+            
+			//if sorting
             if (sortFilter == "sort")
             {
-                sortCol = column;
-                sortValue = values[0];
-                if (sortCol.Contains(" "))
+				//set sort column/value as values sent from client (ie chosen by user)
+                currentSortColumn = column;
+                currentSortValue = values[0];
+
+				//check if column name contains a space or comma and remove it
+				string[] sortColSplit = null;
+				if (currentSortColumn.Contains(" "))
                 {
-                    string[] sortColSpace = sortCol.Split(" ");
-					sortCol = sortColSpace[0];
+					sortColSplit = currentSortColumn.Split(" ");
+					currentSortColumn = sortColSplit[0];
                 }
-                else if (sortCol.Contains(", "))
+                else if (currentSortColumn.Contains(", "))
                 {
-                    string[] sortColComma = sortCol.Split(",");
-					sortCol = sortColComma[0];
+                    sortColSplit = currentSortColumn.Split(",");
+					currentSortColumn = sortColSplit[0];
                 }
-                if (sortCol == "default")
-                {
-                    http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
-                    http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
-                }
-                else
-                {
-                    http.HttpContext.Session.SetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn, sortCol);
-                    http.HttpContext.Session.SetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue, sortValue);
-                }
+
+				//store current sort column and value in session for future table building
+                http.HttpContext.Session.SetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn, currentSortColumn);
+                http.HttpContext.Session.SetString(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue, currentSortValue);
             }
-            if (sortCol == null || sortFilter == "resetSort")
+
+			//if resetting or if there is no sort applied at all
+            if (currentSortColumn == null || sortFilter == "resetSort")
             {
-                sortCol = defaultSortCol;
-                sortValue = defaultSortValue;
+				//set sort column and value as the default for this table
+                currentSortColumn = defaultSortCol;
+                currentSortValue = defaultSortValue;
+
+				//remove previous sort values from session if resetting
                 if (sortFilter == "resetSort")
                 {
                     http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumn);
                     http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.sortColumnValue);
                 }
             }
-            sortString = sortCol + " " + sortValue;
+
+			//build and return sort LINQ query string
+            sortString = currentSortColumn + " " + currentSortValue;
             return sortString;
         }
         private static string Filter(string siteArea, string editUpdate, string sortFilter, string column, string[] values)
         {
-            HttpContextAccessor http = new HttpContextAccessor();
-            List<string> rowFilters = new List<string>();
-            List<string> sessionRowFilters = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
-            List<string> rowFilterValues = new List<string>();
-            List<string> sessionRowFilterValues = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
-            if (sessionRowFilters != null)
-                rowFilters = sessionRowFilters;
-            if (sessionRowFilterValues != null)
-                rowFilterValues = sessionRowFilterValues;
-            string rowFilterString = null;
-            bool defaultFilter = false;
-            if (sortFilter == "filter")
+			//init values
+			string filterString = null;
+			bool defaultFilter = false;	//flag for using default filter (WHERE 1 = 1)
+			HttpContextAccessor http = new HttpContextAccessor();
+            List<string> currentFilterColumns = new List<string>();
+            List<string[]> currentFilterValues = new List<string[]>();	//store values as string arrays such that we can store ranges of values
+
+			//get previous filter values from session
+			List<string> previousFilterColumns = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
+			List<string[]> previousFilterValues = http.HttpContext.Session.GetObject<List<string[]>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
+
+			//add previous filters to current filter list (if they exist)
+            if (previousFilterColumns != null)
+			{
+				currentFilterColumns = previousFilterColumns;
+				currentFilterValues = previousFilterValues;
+			}
+
+			//if filtering by single value/range of values
+            if (sortFilter == "filter" || sortFilter == "filterByRange")
             {
+				//if filter column is default (if user selected "no filtering" option)
                 if (column == "default")
                 {
+					//set default filter flag and remove all previous filters
                     defaultFilter = true;
                     http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
                     http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
                 }
+				//otherwise, if filtering by an actual column
                 else
                 {
+					//check if column contains a space --> corresponds to multiple SQL columns so apply multiple filters
+					//single value columns only
                     if (column.Contains(' '))
                     {
-                        //ADD MORE TOM
-                        string[] colSpace = column.Split(" ");
-                        if (rowFilters.Contains(colSpace[0]))
+						//split up column value
+                        string[] columnSplit = column.Split(" ");
+						//if a filter has already been applied on this column, remove it so it can be replaced with the new one
+                        if (currentFilterColumns.Contains(columnSplit[0]))
                         {
-                            int index = rowFilters.FindIndex(a => a == colSpace[0]);
-                            rowFilters.RemoveAt(index);
-                            rowFilters.RemoveAt(index); //repeat to move second/split filter too
-                            rowFilterValues.RemoveAt(index);
-                            rowFilterValues.RemoveAt(index);
+                            int index = currentFilterColumns.FindIndex(a => a == columnSplit[0]);
+							//if column has been split, there will be 2 filters applied, so remove both of them
+                            currentFilterColumns.RemoveAt(index);
+                            currentFilterColumns.RemoveAt(index);
+							//don't forget to remove values from the value list either
+                            currentFilterValues.RemoveAt(index);
+                            currentFilterValues.RemoveAt(index);
                         }
-                        for (int i = 0; i < colSpace.Length; i++)
+						//finally add split columns to list of filters to be applied
+                        for (int i = 0; i < columnSplit.Length; i++)
                         {
-                            rowFilters.Add(colSpace[i].Trim());
+                            currentFilterColumns.Add(columnSplit[i].Trim());
                         }
-                        if (values.Contains(","))
-                            values[0] = values[0].Replace(",", "");
-                        string[] valueSpace = values[0].Split(" ", 2);
-                        rowFilterValues.Add(valueSpace[0].Trim());
-                        rowFilterValues.Add(valueSpace[1].Trim());
+
+						//split values and add to the list of filter values
+						string[] valueSplit = values[0].Split(" ", 2);
+						for (int i = 0; i < valueSplit.Length; i++)
+						{
+							if (valueSplit[i].Contains(","))
+							{
+								valueSplit[i] = valueSplit[i].Replace(",", "");
+							}
+							currentFilterValues.Add(new[] { valueSplit[i].Trim() });
+						}
                     }
+					//if column values has no spaces (ie corresponds to only one SQL column)
                     else
                     {
-                        if (rowFilters.Contains(column))
+						//check that a filter has already been applied to this column --> remove it if it has
+                        if (currentFilterColumns.Contains(column))
                         {
-                            int index = rowFilters.FindIndex(a => a == column);
-                            rowFilters.RemoveAt(index);
-                            rowFilterValues.RemoveAt(index);
+                            int index = currentFilterColumns.FindIndex(a => a == column);
+                            currentFilterColumns.RemoveAt(index);
+                            currentFilterValues.RemoveAt(index);
                         }
-                        rowFilters.Add(column);
-                        rowFilterValues.Add(values[0]);
+						//add column and value to list of filters to be applied
+                        currentFilterColumns.Add(column);
+                        currentFilterValues.Add(values);
                     }
-                    http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow, rowFilters);
-                    http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues, rowFilterValues);
+
+					//finally store the new list of filters in the session for the future
+                    http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow, currentFilterColumns);
+                    http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues, currentFilterValues);
                 }
             }
-			else if (sortFilter == "filterByRange")
-			{
-				//"WHERE column BETWEEN value1 AND value2"
-				//or "WHERE column < value1 AND column > value2"
-				//https://stackoverflow.com/questions/18824823/greater-than-and-less-than-equals-to-in-sql
-			}
-			if (defaultFilter || rowFilters == null || rowFilters.Count == 0 || sortFilter == "resetFilter")
+
+			//if either the default filter has been applied, if no filtering is applied, or if filtering is being reset
+			if (defaultFilter || currentFilterColumns == null || currentFilterColumns.Count == 0 || sortFilter == "resetFilter")
             {
-                rowFilterString = "1 = 1";
+				//set default filter string (WHERE 1 = 1)
+                filterString = "1 = 1";
+
+				//if resetting filtering, remove filters from session
                 if (sortFilter == "resetFilter")
                 {
                     http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
                     http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
                 }
             }
+			//otherwise, if applying value filters
             else
             {
-                for (int i = 0; i < rowFilters.Count; i++)
+				//loop through filters and build filter string
+                for (int i = 0; i < currentFilterColumns.Count; i++)
                 {
-                    //test if content is correct format before trying to convert
+                    //if value is a date --> convert and add to string
                     string[] dtFormatExact = { "yyyy-MM-dd HH:mm:ss", "dd/MM/yyyy HH:mm:ss" };
-                    if (DateTime.TryParseExact(rowFilterValues[i], dtFormatExact,
+                    if (DateTime.TryParseExact(currentFilterValues[i][0], dtFormatExact,
                         new CultureInfo("en-US"), DateTimeStyles.None, out DateTime dt))
                     {
-                        rowFilterString += rowFilters[i] + " = Convert.ToDateTime(\"" + dt + "\")";
+                        filterString += currentFilterColumns[i] + " = Convert.ToDateTime(\"" + dt + "\")";
                     }
+					//otherwise
                     else
                     {
-                        rowFilterString += rowFilters[i] + " = \"" + rowFilterValues[i] + "\"";
+						//filter by single value
+						if (currentFilterValues[i].Length == 1)
+						{
+							filterString += currentFilterColumns[i] + " = \"" + currentFilterValues[i][0] + "\"";
+						}
+                        //filter by range of values
+						else
+						{
+							filterString += currentFilterColumns[i] + " > \"" + currentFilterValues[i][0] + "\"";
+							filterString += " AND ";
+							filterString += currentFilterColumns[i] + " < \"" + currentFilterValues[i][1] + "\"";
+						}
                     }
-                    if (i < rowFilters.Count - 1)
-                        rowFilterString += " AND ";
+                    if (i < currentFilterColumns.Count - 1)
+                        filterString += " AND ";
                 }
             }
-            return rowFilterString;
+			//return completed LINQ query string
+            return filterString;
         }
-        private static string Display(string siteArea, string editUpdate, string sortFilter, string column, string[] values)
+        private static string Display(string siteArea, string editUpdate)
         {
-            HttpContextAccessor http = new HttpContextAccessor();
-            List<string> displayCols = new List<string>();
-            List<string> displayValues = new List<string>();
-            List<string> sessionCols = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayColumns);
-            List<string> sessionValues = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayValues);
-            string displayString = null;
-            if (sortFilter != "none" && sortFilter != "resetSort" && sortFilter != "resetFilter")
+			//display string only built for filtering, not sorting
+
+			//init values
+			string displayString = null;
+			HttpContextAccessor http = new HttpContextAccessor();
+
+			//retrieve filter values from session (updated with new values, this function gets called after filter builder fn)
+            List<string> columns = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
+            List<string[]> values = http.HttpContext.Session.GetObject<List<string[]>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
+            
+			//build string
+            for (int i = 0; i < columns.Count; i++)
             {
-                if (sortFilter == "filter")
-                {
-                    if (sessionCols != null)
-                    {
-                        displayCols = sessionCols;
-                        displayValues = sessionValues;
-                    }
-                    if (displayCols.Contains(column))
-                    {
-                        int index = displayCols.FindIndex(x => x == column);
-                        displayCols.RemoveAt(index);
-                        displayValues.RemoveAt(index);
-                    }
-                }
-                displayCols.Add(column);
-				if (values != null)
-					displayValues.Add(values[0]);
-				else
-					displayValues.Add(null);
-                for (int i = 0; i < displayCols.Count; i++)
-                {
-                    displayString += StringConverter.Col(displayCols[i]) + "/" + displayValues[i];
-                    if (i < (displayCols.Count - 1))
-                        displayString += "<br />";
-                }
-                if (sortFilter == "filter")
-                {
-                    http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayColumns, displayCols);
-                    http.HttpContext.Session.SetObject(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayValues, displayValues);
-                }
+				displayString += columns[i] + "/";
+				displayString += values[i][0];
+				//range
+				if (values[i].Length > 1)
+				{
+					displayString += " to " + values[i][1];
+				}
+                if (i < (columns.Count - 1))
+                    displayString += "<br />";
             }
-            else if (sortFilter == "resetSort" || sortFilter == "resetFilter")
-            {
-                if (sortFilter == "resetFilter")
-                    sortFilter = "filter";
-                http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayColumns);
-                http.HttpContext.Session.Remove(siteArea + "_" + editUpdate + "_" + sortFilter + DataViewerSessionNames.displayValues);
-                displayString = "None";
-            }
+
+			//return
             return displayString;
         }
     }

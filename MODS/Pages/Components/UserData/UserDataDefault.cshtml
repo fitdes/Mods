@@ -1,5 +1,4 @@
 ﻿@model (string userName, string name, string accessLevelString, bool loggedin)
-@using UtilitiesExtensionsLib.Utilities;
 @{ 
 	//view component used to display user data on every page
 	//included in _Layout
@@ -10,8 +9,6 @@
 	//why isn't it just part of the layout itself? --> layout (partial) pages can't have server-side functions (so can't access session storage to get
 	//user data), but view components can, so use a vc instead
 
-	string accessLevel = StringConverter.AccessLevel(Model.accessLevelString);
-
 	if (!Model.loggedin == true)
 	{
 		<div id="userdatapanel_notloggedin">Not Logged In!</div>
@@ -20,6 +17,6 @@
 	else
 	{
 		<div id="userdatapanel_name">@Model.userName/@Model.name</div>
-		<div id="userdatapanel_access">@accessLevel</div>
+		<div id="userdatapanel_access">@Model.accessLevelString</div>
 	}
 }
