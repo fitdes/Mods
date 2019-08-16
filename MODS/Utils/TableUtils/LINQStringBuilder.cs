@@ -229,9 +229,9 @@ namespace MODS.Utils.TableUtils
                         //filter by range of values
 						else
 						{
-							filterString += currentFilterColumns[i] + " > \"" + currentFilterValues[i][0] + "\"";
+							filterString += currentFilterColumns[i] + " >= \"" + currentFilterValues[i][0] + "\"";
 							filterString += " AND ";
-							filterString += currentFilterColumns[i] + " < \"" + currentFilterValues[i][1] + "\"";
+							filterString += currentFilterColumns[i] + " <= \"" + currentFilterValues[i][1] + "\"";
 						}
                     }
                     if (i < currentFilterColumns.Count - 1)
