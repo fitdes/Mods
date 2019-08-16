@@ -1,96 +1,53 @@
 ﻿function testcellChangeRecordLoad() {
     //pre-load Item list
     conditionalDropDown('testcellChangelog', 'item', 'workType', null, null, 0);
-    onLoadPIDinputs();
+    displayPIDinputs();
 };
 
-function onLoadPIDinputs() {
-    displayPIDinputs(true)
-};
+//function onLoadPIDinputs() {
+//    displayPIDinputs()
+//};
 
 // ##### display PID inputs #####
-function displayPIDinputs(firstLoad) {
+function displayPIDinputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
+
     if (typeDdown.value === "PID Tuning") {
-        pidInputs(true, firstLoad);
-        var locDdown = document.getElementById('locationDropDown').value;
-        if (locDdown === "Cell01" || locDdown === "Cell02" || locDdown === "Cell09" || locDdown === "Cell10") {
-            pumaInputs(true, firstLoad);
-        }
-        else {
-            pumaInputs(false, firstLoad);
-        }
+        pidInputs(true);
+        
     }
     else {
-        pidInputs(false, firstLoad);
-        pumaInputs(false, firstLoad);
+        pidInputs(false);
+        
     }
 };
 
-function pidInputs(enabled, firstLoad) {
+function pidInputs(enabled) {
     if (enabled) {
         $("#pidInputs :input").prop("disabled", false);
-        if (firstLoad) {
-            document.getElementById('pidInputs').style.visibility = 'visible';
-            //document.getElementById('blanks').style.visibility = 'hidden';
-           // document.getElementById('blanks').style.display = 'none';
+        $("#pidInputs").slideDown(200);
+        var locDdown = document.getElementById('locationDropDown').value;
+        if (locDdown === "Cell01" || locDdown === "Cell02" || locDdown === "Cell09" || locDdown === "Cell10") {
+            setTimeout(function () { pumaInputs(true) }, 200);
         }
         else {
-            //document.getElementById('pidInputs').style.visibility = 'visible';
-            //$("#blanks").slideUp("slow");
-            $("#pidInputs").slideDown("slow");
-        };
+            pumaInputs(false);
+        }
     }
     else {
         $("#pidInputs :input").prop("disabled", true);
-        //document.getElementById('pidInputs').style.visibility = 'hidden';
-        setTimeout(function () { $("#pidInputs").slideUp("slow") }, 10);
-         //$("#blanks").slideDown("slow");
+        $("#pidInputs").slideUp(200);
+        pumaInputs(false);
     };
 };
 
-function pumaInputs(enabled, firstLoad) {
+function pumaInputs(enabled) {
     if (enabled) {
-        if (firstLoad) {
-            //document.getElementById('pumaInputs').style.visibility = 'visible';
-            //document.getElementById('pumaXInputs').style.display = 'inline';
-            $("#pumaInputs").show();
-            $("#pumaXInputs").show();
-        }
-        else {
-            //setTimeout(function () { $("#pumaInputs").hide().slideDown("slow") }, 100);
-            //setTimeout(function () { $("#pumaXInputs").hide().slideDown("slow") }, 250);
-            //setTimeout(function () { document.getElementById('pumaInputs').style.visibility = 'visible' }, 200);
-
-      ////      $("#pumaInputs").slideDown("slow", function () { $("#pumaXInputs").slideDown("slow") }).delay(500);
-           // if (document.getElementById('pumaInputs').display == 'none') {
-                $("#pumaInputs").css('display', 'none');
-                $("#pumaXInputs").css('display', 'none');
-                $("#pumaInputs").slideDown("slow");
-                $("#pumaXInputs").slideDown("slow");
-                $("#pumaInputs").css('display', 'block');
-                $("#pumaXInputs").css('display', 'block');
-            //}
-            //document.getElementById('pumaInputs').style.visibility = 'visible' ;
-            //setTimeout(function () { $("#pumaXInputs").slideDown("slow") }, 250);
-            //setTimeout(function () { document.getElementById('pumaInputs').style.visibility = 'visible' }, 200);
-        };
+        $("#pumaInputs").slideDown(200);
         $("#pumaInputs :input").prop("disabled", false);
-        $("#pumaXInputs :input").prop("disabled", false);
-    ////    $("#pumaXInputs :input").prop("disabled", false);
     }
     else {
-        if (firstLoad) {
-            //document.getElementById('pumaInputs').style.visibility = 'hidden';
-            //document.getElementById('pumaXInputs').style.display = 'none';
-            $("#pumaInputs").hide();
-            $("#pumaXInputs").hide();
-        }
-        else {
-            $("#pumaInputs").slideUp("slow");
-            $("#pumaXInputs").slideUp("slow");
-        };
+        $("#pumaInputs").slideUp(200);
         $("#pumaInputs :input").prop("disabled", true);
-        $("#pumaXInputs :input").prop("disabled", true);
     };
 };
