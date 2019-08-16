@@ -17,7 +17,7 @@ namespace MODS.Utils.TableUtils
             string sort = Sort(siteArea, editUpdate, sortFilter, column, values, defaultSortColumn, defaultSortValue);
             string filter = Filter(siteArea, editUpdate, sortFilter, column, values);
 			string display = null;
-			if (sortFilter != null && sortFilter.ToLower().Contains("filter"))
+			if (sortFilter != null && sortFilter.ToLower().Contains("filter") && !sortFilter.ToLower().Contains("reset"))
 			{
 				display = Display(siteArea, editUpdate, rows);	//only need to build a new display string if filtering
 			}

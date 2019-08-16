@@ -26,9 +26,9 @@
 .formSlider {
 	width: 80%;
 	font-size: 20px;
-	outline: none;
-	padding-bottom: 0px;
-	margin-bottom: 0px;
+	outline: none !important;
+	padding-bottom: 0px !important;
+	margin-bottom: 0px !important;
 }
 
 .ui-slider-handle {
