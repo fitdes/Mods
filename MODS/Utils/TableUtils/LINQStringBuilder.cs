@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using UtilitiesExtensionsLib.Extensions;
-using UtilitiesExtensionsLib.Utilities;
 
 namespace MODS.Utils.TableUtils
 {
@@ -20,7 +19,7 @@ namespace MODS.Utils.TableUtils
 			string display = null;
 			if (sortFilter != null && sortFilter.ToLower().Contains("filter"))
 			{
-				display = Display(siteArea, editUpdate);	//only need to build a new display string if filtering
+				display = Display(siteArea, editUpdate, rows);	//only need to build a new display string if filtering
 			}
 				
             return (select, sort, filter, display);
@@ -242,7 +241,7 @@ namespace MODS.Utils.TableUtils
 			//return completed LINQ query string
             return filterString;
         }
-        private static string Display(string siteArea, string editUpdate)
+        private static string Display(string siteArea, string editUpdate, List<TableColumn> rows)
         {
 			//display string only built for filtering, not sorting
 
@@ -253,10 +252,27 @@ namespace MODS.Utils.TableUtils
 			//retrieve filter values from session (updated with new values, this function gets called after filter builder fn)
             List<string> columns = http.HttpContext.Session.GetObject<List<string>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRow);
             List<string[]> values = http.HttpContext.Session.GetObject<List<string[]>>(siteArea + "_" + editUpdate + DataViewerSessionNames.filterRowValues);
-            
+
 			//build string
             for (int i = 0; i < columns.Count; i++)
             {
+				//convert column names using column lists
+				for (int j = 0; j < rows.Count; j++)
+				{
+					if (rows[j].SqlColumnName.Contains(columns[i]))
+					{
+						if (rows[j].HeaderName != null)
+						{
+							columns[i] = rows[j].HeaderName
+							.Replace("_", " ")
+							.Replace("oBRK", "(")
+							.Replace("cBRK", ")")
+							.Replace("PCT", "%")
+							.Replace("QST", "?");
+						}	
+					}
+				}
+
 				displayString += columns[i] + "/";
 				displayString += values[i][0];
 				//range
