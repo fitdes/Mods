@@ -174,9 +174,5 @@
   {
     "outputFile": "wwwroot/css/objects/tileMenu/tileMenuPositions.css",
     "inputFile": "wwwroot/css/objects/tileMenu/tileMenuPositions.scss"
-  },
-  {
-    "outputFile": "wwwroot/css/pages/testcellChangelog/testcellChangelog.css",
-    "inputFile": "wwwroot/css/pages/testcellChangelog/testcellChangelog.scss"
   }
 ]

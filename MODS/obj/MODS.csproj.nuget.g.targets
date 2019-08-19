@@ -14,6 +14,5 @@
     <Import Project="C:\Program Files\dotnet\sdk\NuGetFallbackFolder\microsoft.aspnetcore.mvc.razor.viewcompilation\2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.ViewCompilation.targets" Condition="Exists('C:\Program Files\dotnet\sdk\NuGetFallbackFolder\microsoft.aspnetcore.mvc.razor.viewcompilation\2.2.0\build\netstandard2.0\Microsoft.AspNetCore.Mvc.Razor.ViewCompilation.targets')" />
     <Import Project="C:\Program Files\dotnet\sdk\NuGetFallbackFolder\microsoft.aspnetcore.app\2.2.0\build\netcoreapp2.2\Microsoft.AspNetCore.App.targets" Condition="Exists('C:\Program Files\dotnet\sdk\NuGetFallbackFolder\microsoft.aspnetcore.app\2.2.0\build\netcoreapp2.2\Microsoft.AspNetCore.App.targets')" />
     <Import Project="$(NuGetPackageRoot)buildwebcompiler\1.12.405\build\BuildWebCompiler.targets" Condition="Exists('$(NuGetPackageRoot)buildwebcompiler\1.12.405\build\BuildWebCompiler.targets')" />
-    <Import Project="$(NuGetPackageRoot)buildbundlerminifier\2.9.406\build\BuildBundlerMinifier.targets" Condition="Exists('$(NuGetPackageRoot)buildbundlerminifier\2.9.406\build\BuildBundlerMinifier.targets')" />
   </ImportGroup>
 </Project>
