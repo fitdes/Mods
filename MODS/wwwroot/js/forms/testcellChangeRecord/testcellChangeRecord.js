@@ -4,21 +4,15 @@
     displayPIDinputs();
 };
 
-//function onLoadPIDinputs() {
-//    displayPIDinputs()
-//};
-
 // ##### display PID inputs #####
 function displayPIDinputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
 
     if (typeDdown.value === "PID Tuning") {
-        pidInputs(true);
-        
+        pidInputs(true);        
     }
     else {
-        pidInputs(false);
-        
+        pidInputs(false);        
     }
 };
 
@@ -28,7 +22,7 @@ function pidInputs(enabled) {
         $("#pidInputs").slideDown(150);
         var locDdown = document.getElementById('locationDropDown').value;
         if (locDdown === "Cell01" || locDdown === "Cell02" || locDdown === "Cell09" || locDdown === "Cell10") {
-            setTimeout(function () { pumaInputs(true) }, 201);
+            pumaInputs(true);
         }
         else {
             pumaInputs(false);
@@ -42,12 +36,26 @@ function pidInputs(enabled) {
 };
 
 function pumaInputs(enabled) {
+    var dTermText = document.getElementById('cellChangelogPID_pidD');
+    var iTermText = document.getElementById('cellChangelogPID_pidI');
     if (enabled) {
-        $("#pumaInputs").slideDown(150);
+        dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
+        iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
+        $("#pumaDInput").slideDown(150, function () {
+            setTimeout(function () {
+                $("#pumaInputs").slideDown(150)
+            }, 151)
+        }
+        );
         $("#pumaInputs :input").prop("disabled", false);
     }
     else {
         $("#pumaInputs").slideUp(150);
+        $("#pumaDInput").slideUp(150);
         $("#pumaInputs :input").prop("disabled", true);
+        setTimeout(function () {
+            dTermText.innerHTML = 'D<span style="color: red">*</span>:';
+            iTermText.innerHTML = 'I<span style="color: red">*</span>:';
+        }, 150);
     };
 };

@@ -72,13 +72,18 @@
                         <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidP" value="" />
                         <span asp-validation-for="cellChangelogPID.pidP"></span>
 
-                        <div class="formTextDiv">I<span style="color: red">*</span>:</div>
+                        <div class="formTextDiv" id="cellChangelogPID_pidI">I<span style="color: red">*</span>:</div>
                         <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidI" value="" />
                         <span asp-validation-for="cellChangelogPID.pidI"></span>
 
-                        <div class="formTextDiv">D<span style="color: red">*</span>:</div>
+                        <div class="formTextDiv" id="cellChangelogPID_pidD">D<span style="color: red">*</span>:</div>
                         <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidD" value="" />
                         <span asp-validation-for="cellChangelogPID.pidD"></span>
+                        <div id="pumaDInput">
+                            <div class="formTextDiv">T1 [s]<span style="color: red">*</span>:</div>
+                            <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                            <span asp-validation-for="cellChangelogPID.pidT1"></span>
+                        </div>
                     </div>
                 </div>
                 <div class="aP_right">
@@ -95,7 +100,7 @@
                 <div class="aP_left">
                     <div class="aP_left">
                         <div class="formTextDiv red">
-                            AVL PUMA PID Inputs
+                            AVL PUMA PID Properties
                         </div>
                     </div>
                     <div class="aP_right">
