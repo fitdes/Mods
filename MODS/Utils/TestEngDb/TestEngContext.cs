@@ -2296,12 +2296,48 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("derivative")
                     .HasColumnType("decimal(18, 5)");
 
+                entity.Property(e => e.DerivativeT)
+                    .HasColumnName("derivativeT")
+                    .HasColumnType("decimal(18, 5)");
+
                 entity.Property(e => e.Integral)
                     .HasColumnName("integral")
                     .HasColumnType("decimal(18, 5)");
 
                 entity.Property(e => e.Proportional)
                     .HasColumnName("proportional")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.XMax1)
+                    .HasColumnName("xMax1")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.XMax2)
+                    .HasColumnName("xMax2")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.XMin1)
+                    .HasColumnName("xMin1")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.XMin2)
+                    .HasColumnName("xMin2")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.YMax1)
+                    .HasColumnName("yMax1")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.YMax2)
+                    .HasColumnName("yMax2")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.YMin1)
+                    .HasColumnName("yMin1")
+                    .HasColumnType("decimal(18, 5)");
+
+                entity.Property(e => e.YMin2)
+                    .HasColumnName("yMin2")
                     .HasColumnType("decimal(18, 5)");
             });
 

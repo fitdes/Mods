@@ -55,7 +55,15 @@ namespace MODS.Pages.Services.TestCellRecord
                     // if Puma
                     if (pumaArray.Contains(locationId))
                     {
-
+                        pid.DerivativeT = cellChangelogPID.pidT1;
+                        pid.XMin1 = cellChangelogPID.xMin1;
+                        pid.XMax1 = cellChangelogPID.xMax1;
+                        pid.YMin1 = cellChangelogPID.yMin1;
+                        pid.YMax1 = cellChangelogPID.yMax1;
+                        pid.XMin2 = cellChangelogPID.xMin2;
+                        pid.XMax2 = cellChangelogPID.xMax2;
+                        pid.YMin2 = cellChangelogPID.yMin2;
+                        pid.YMax2 = cellChangelogPID.yMax2;
                     }
                     context.Pid.Add(pid);
                     context.SaveChanges();
