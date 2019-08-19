@@ -7,7 +7,7 @@ function tableListeners(tableName) {
 		max: 500,
 		values: [100, 400],
 		value: 250,
-		step: 0.1,
+		step: 0.01,
 		slide: function (event, ui) {
 			$("#fS_" + tableName + "RangeValue").html("Value Range: " + ui.values[0] + " to " + ui.values[1]);
 		}
