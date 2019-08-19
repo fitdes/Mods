@@ -1,6 +1,6 @@
 ﻿@import "tileMenu.scss";
 
-@for $i from 1 through 3 {
+@for $i from 1 through $horizontalMax {
 	.columns#{$i} .tileMenuLink {
 		width: (100% / $i);
 	}

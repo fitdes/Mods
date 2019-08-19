@@ -1,6 +1,7 @@
 ﻿@import "../../_scssGlobals.scss";
 
 $tileMenuTileHeight: 250px;
+$horizontalMax: 3;
 
 .bodyContent {
 	padding: 0;
@@ -20,9 +21,9 @@ $tileMenuTileHeight: 250px;
 }
 
 /*row widths - 100%, 50%, 33.33% */
-@for $i from 1 through 3 {
+@for $i from 1 through $horizontalMax {
 	.columns#{$i} {
-		width: (100% * ($i / 3));
+		width: (100% * ($i / $horizontalMax));
 	}
 }
 

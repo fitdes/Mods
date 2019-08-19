@@ -7,7 +7,7 @@
 	overflow: hidden;
 }
 
-@for $i from 1 through 3 {
+@for $i from 1 through $horizontalMax {
 	.columns#{$i} .tileMenuImageDiv {
 		width: (100% / $i);
 	}

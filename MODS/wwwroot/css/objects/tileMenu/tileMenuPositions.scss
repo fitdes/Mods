@@ -1,7 +1,7 @@
 ﻿@import "tileMenu.scss";
 
 /* column postions */
-@for $i from 1 through 3 {
+@for $i from 1 through $horizontalMax {
 	@for $j from 1 through $i {
 		.columns#{$i} .tileMenuImageDiv:nth-of-type(#{$j}), .columns#{$i} .tileMenuLink:nth-of-type(#{$j}) {
 			left: (($j - 1) * (100% / $i));
@@ -53,6 +53,6 @@
 .tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuLink:last-of-type,
 .tileMenuDiv .tileMenuRowDiv:last-of-type,
 .tileMenuDiv .tileMenuRowDiv:last-of-type:before,
-.T, .T:before, .T .tileMenuImageDiv:last-of-type img, .T .tileMenuImageDiv:last-of-type, .T .tileMenuLink:last-of-type {
+.T, .T:before, .T .tileMenuImageDiv:last-of-type img, .T .tileMenuImageDiv:last-of-type, .T .tileMenuLink:last-of-type /* t for tom */ {
 	border-bottom-right-radius: $commonBorderRadius;
 }

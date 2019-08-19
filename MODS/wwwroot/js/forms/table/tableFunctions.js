@@ -220,10 +220,13 @@ function filterDropDown(columnNo, tableName) {
 		$("#fS_" + tableName + "RangeSlider").slider("option", "min", Number(minVal));
 		$("#fS_" + tableName + "RangeSlider").slider("option", "max", Number(maxVal));
 		$("#fS_" + tableName + "RangeSlider").slider("option", "values", [Number(minVal), Number(maxVal)]);
+		//change slider increments based on values in column
+		$("#fS_" + tableName + "RangeSlider").slider("option", "step",
+			(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
 		//set initial slider display value
 		$("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
 			$("#fS_" + tableName + "RangeSlider").slider("values", 1));
-		//submit button listener
+		//remove old submit button listener and add a new one instead
 		$("#fS_" + tableName + "FilterSubmit").off("click");
 		$("#fS_" + tableName + "FilterSubmit").on("click", function () {
 			tableFilterSort('filterByRange', tableName);
@@ -276,4 +279,10 @@ function filterByRange(columnNo, tableName) {
 		allowFilterByRange = true;
 	}
 	return allowFilterByRange;
+}
+
+//decimal places
+Number.prototype.noDecimalPlaces = function () {
+	if (Math.floor(this.valueOf()) === this.valueOf()) return 0;
+	return this.toString().split(".")[1].length || 0;
 }
