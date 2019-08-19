@@ -35,7 +35,11 @@ namespace MODS.Pages.Services.TestCellRecord
                 //engineer name
                 string[] name = cellChangelog.Engineer.Split(new[] { ' ' }, 2);
                 int? pidId = null;
-
+                int locationId = context.LocationType
+                    .Where(x => x.LocationType1 == cellChangelog.Testcell)
+                    .Single()
+                    .LocationTypeId;
+                int[] pumaArray = { 1, 2, 9, 10, 13 };
                 //PID values if used
                 if (context.WorkType
                     .Where(x => x.WorkType1 == cellChangelog.WorkType)
@@ -49,7 +53,7 @@ namespace MODS.Pages.Services.TestCellRecord
                         Derivative = cellChangelogPID.pidD
                     };
                     // if Puma
-                    if (true)
+                    if (pumaArray.Contains(locationId))
                     {
 
                     }
@@ -60,10 +64,7 @@ namespace MODS.Pages.Services.TestCellRecord
 
                 CellChangelog cellChangelogSubmit = new CellChangelog
                 {
-                    LocationTypeId = context.LocationType
-                    .Where(x => x.LocationType1 == cellChangelog.Testcell)
-                    .Single()
-                    .LocationTypeId,
+                    LocationTypeId = locationId,
                     EmployeeId = context.Employees
                     .Where(x => x.FirstName == name[0] && x.LastName == name[1])
                     .Single().
