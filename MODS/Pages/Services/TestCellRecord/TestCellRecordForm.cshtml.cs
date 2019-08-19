@@ -23,16 +23,9 @@ namespace MODS.Pages.Services.TestCellRecord
         public TestCellChangelog cellChangelog { get; set; }
         public TestCellChangelogPID cellChangelogPID { get; set; }
 
-        //private IHttpContextAccessor _accessor;
-
-        //public TestCellRecordFormModel(IHttpContextAccessor httpContextAccessor)
-        //{
-        //    _accessor = httpContextAccessor;
-        //}
-
         public void OnGet()
         {
-            //    string ClientIPAddress = _accessor.HttpContext.Connection.RemoteIpAddress.ToString();
+
         }
 
         public void SaveData()
@@ -55,6 +48,11 @@ namespace MODS.Pages.Services.TestCellRecord
                         Integral = cellChangelogPID.pidI,
                         Derivative = cellChangelogPID.pidD
                     };
+                    // if Puma
+                    if (true)
+                    {
+
+                    }
                     context.Pid.Add(pid);
                     context.SaveChanges();
                     pidId = pid.PidId;

@@ -21,6 +21,21 @@ namespace MODS.Utils.TestCellChangelogUtils
         [Required(ErrorMessage = "Derivative Time Term Required!")]
         [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
         public decimal pidT1 { get; set; }
-
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal xMin1 { get; set; }
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal xMax1 { get; set; }
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal yMin1 { get; set; }
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal yMax1 { get; set; }
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal xMin2 { get; set; }
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal xMax2 { get; set; }
+        [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal yMin2 { get; set; }
+        [RegularExpression(@"^$|^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
+        public decimal yMax2 { get; set; }
     }
 }

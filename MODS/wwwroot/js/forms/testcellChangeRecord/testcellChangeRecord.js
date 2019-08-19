@@ -25,10 +25,10 @@ function displayPIDinputs() {
 function pidInputs(enabled) {
     if (enabled) {
         $("#pidInputs :input").prop("disabled", false);
-        $("#pidInputs").slideDown(200);
+        $("#pidInputs").slideDown(150);
         var locDdown = document.getElementById('locationDropDown').value;
         if (locDdown === "Cell01" || locDdown === "Cell02" || locDdown === "Cell09" || locDdown === "Cell10") {
-            setTimeout(function () { pumaInputs(true) }, 200);
+            setTimeout(function () { pumaInputs(true) }, 201);
         }
         else {
             pumaInputs(false);
@@ -36,18 +36,18 @@ function pidInputs(enabled) {
     }
     else {
         $("#pidInputs :input").prop("disabled", true);
-        $("#pidInputs").slideUp(200);
+        $("#pidInputs").slideUp(150);
         pumaInputs(false);
     };
 };
 
 function pumaInputs(enabled) {
     if (enabled) {
-        $("#pumaInputs").slideDown(200);
+        $("#pumaInputs").slideDown(150);
         $("#pumaInputs :input").prop("disabled", false);
     }
     else {
-        $("#pumaInputs").slideUp(200);
+        $("#pumaInputs").slideUp(150);
         $("#pumaInputs :input").prop("disabled", true);
     };
 };
