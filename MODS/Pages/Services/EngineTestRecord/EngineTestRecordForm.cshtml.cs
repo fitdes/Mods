@@ -207,16 +207,19 @@ namespace MODS.Pages.Services.EngineTestRecord
 		}
 
 		//table builder function
-		public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
+		public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
 		{
 			//testRecord specific --> get engId from engNumb for query
 			column = "EngId";
 			using (TestEngContext context = new TestEngContext())
 			{
-				value = context.Eng.Where(x => x.EngNumb == value).OrderByDescending(x => x.EngUpdated).Single().EngId.ToString();
+				values[0] = context.Eng
+					.Where(x => x.EngNumb == values[0])
+					.OrderByDescending(x => x.EngUpdated)
+					.Single().EngId.ToString();
 			}
 			//continue as normal
-			var (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, value);
+			var (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, values);
 			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
 		}
 

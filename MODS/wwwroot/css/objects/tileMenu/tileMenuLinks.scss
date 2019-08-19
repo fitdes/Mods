@@ -1,9 +1,14 @@
-﻿@import 'threeTileMenu.scss';
+﻿@import "tileMenu.scss";
 
-.threeTileMenuLink {
+@for $i from 1 through $horizontalMax {
+	.columns#{$i} .tileMenuLink {
+		width: (100% / $i);
+	}
+}
+
+.tileMenuLink {
 	position: absolute;
-	width: $threeTileMenuPanelWidth;
-	height: $threeTileMenuSingleRowHeight;
+	height: $tileMenuTileHeight;
 	display: inline-block;
 	box-sizing: border-box;
 	text-align: center;
@@ -15,8 +20,15 @@
 	transition: $backgroundFade;
 	z-index: 10;
 }
-.threeTileMenuLink:hover, .threeTileMenuLink:active {
+.tileMenuLink:hover, .tileMenuLink:active {
 	color: rgba(255, 255, 255, 1);
 	background-color: $mahleBlueTransparent7;
 	transition: $backgroundFade;
+}
+
+/* text padding */
+@for $j from 1 through 5 {
+	.textRows#{$j} {
+		padding-top: (100px - (25 * ($j - 1))) !important;
+	}
 }

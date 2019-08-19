@@ -19,7 +19,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string value, string tableName)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
         {
             List<TableColumn> columns = new List<TableColumn>();
             if (tableName == "edit")
@@ -27,7 +27,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
             else
                 columns = TableColumnLists.turboUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Turbo", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), value);
+            var (html, display) = BuildTable.Build("Turbo", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

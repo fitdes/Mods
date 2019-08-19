@@ -1,0 +1,14 @@
+﻿@import "tileMenu.scss";
+
+.tileMenuImageDiv {
+	position: absolute;
+	height: $tileMenuTileHeight;
+	opacity: 0.7;
+	overflow: hidden;
+}
+
+@for $i from 1 through $horizontalMax {
+	.columns#{$i} .tileMenuImageDiv {
+		width: (100% / $i);
+	}
+}

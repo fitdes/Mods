@@ -5,23 +5,29 @@
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/TestCellRecord/TestCellRecordForm_MainMenu");
 
-    int[] accessLevels = { 1, 2, 3 };
+    int[] accessLevels = { 1 };
     HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
 }
 
 <head>
-    <link rel="stylesheet" href="~/css/twoTileMenu.min.css" />
+    <link rel="stylesheet" href="~/css/tileMenu.min.css" />
 
 </head>
 <body>
-    <div class="twoTileMenuDiv">
-        <div class="twoTileMenuLinksDiv">
-            <a class="twoTileMenuLink TM2_Left" style="padding-top: 75px" href="/Services/TestCellRecord/TestCellRecordForm">New<br />Changelog</a>
-            <a class="twoTileMenuLink TM2_Right" style="padding-top: 75px" href="/Services/TestCellRecord/TestCellRecordForm_Viewer">View<br />Changelogs</a>
-        </div>
-        <div class="twoTileMenuImagesDiv">
-            <div class="twoTileMenuImageDiv TM2_Left"><img src="~/images/web_sources/log-book_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
-            <div class="twoTileMenuImageDiv TM2_Right"><img src="~/images/web_sources/servers_640x.jpg" style="filter: blur(0.5px); transform: scale(1.005)" /></div>
-        </div>
-    </div>
+	<div class="tileMenuDiv">
+		<div class="tileMenuRowDiv columns2">
+			<div class="tileMenuLinkContainer">
+				<a class="tileMenuLink textRows2" href="/Services/TestCellRecord/TestCellRecordForm">New<br />Changelog</a>
+				<a class="tileMenuLink textRows2" style="padding-top: 75px" href="/Services/TestCellRecord/TestCellRecordForm_Viewer">View<br />Changelogs</a>
+			</div>
+			<div class="tileMenuImageContainer">
+				<div class="tileMenuImageDiv">
+					<img src="~/images/web_sources/log-book_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+				</div>
+				<div class="tileMenuImageDiv">
+					<img src="~/images/web_sources/servers_640x.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+				</div>
+			</div>
+		</div>
+	</div>
 </body>

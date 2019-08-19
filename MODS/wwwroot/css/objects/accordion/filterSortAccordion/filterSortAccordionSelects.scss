@@ -22,3 +22,16 @@
 	border-color: $mahleBlue;
 	transition: $backgroundFade
 }
+
+.formSlider {
+	width: 80%;
+	font-size: 20px;
+	outline: none !important;
+	padding-bottom: 0px !important;
+	margin-bottom: 0px !important;
+}
+
+.ui-slider-handle {
+	background-color: $mahleBlue !important;
+	outline-color: $mahleBlue !important;
+}

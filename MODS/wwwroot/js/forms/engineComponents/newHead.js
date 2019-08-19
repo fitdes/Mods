@@ -3,7 +3,7 @@
 		$("#newHead_description_input").prop("readonly", true);
 		$("#newHead_description_input").addClass("fI_readOnly");
 		conditionalDropDown('newHead', 'pn', 'manufacturer', null, null, 0);
-		setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0, false, false); }, 200);
+		setTimeout(function () { conditionalAutoFill('newHead', 'description', 'pn', 0, false, false); }, 100);
 		if (cylNo > 0) {
 			$("input:radio[name='headMeasCheck'][value='yes']").prop("checked", true);
 			$("#newHeadCylNoInput").prop("disabled", false);

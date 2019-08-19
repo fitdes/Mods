@@ -24,3 +24,14 @@
   border-style: solid;
   border-color: #1e2a63;
   transition: background-color 0.1s ease-in; }
+
+.formSlider {
+  width: 80%;
+  font-size: 20px;
+  outline: none !important;
+  padding-bottom: 0px !important;
+  margin-bottom: 0px !important; }
+
+.ui-slider-handle {
+  background-color: #1e2a63 !important;
+  outline-color: #1e2a63 !important; }

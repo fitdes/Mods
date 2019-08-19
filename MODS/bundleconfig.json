@@ -22,24 +22,14 @@
 			"wwwroot/css/layouts/loginLogout/bodyContent.min.css"
 		]
 	},
-	//three tile menus
+	//tile menus
 	{
-		"outputFileName": "wwwroot/css/threeTileMenu.min.css",
+		"outputFileName": "wwwroot/css/tileMenu.min.css",
 		"inputFiles": [
-			"wwwroot/css/objects/threeTileMenu/threeTileMenu.min.css",
-			"wwwroot/css/objects/threeTileMenu/threeTileMenuLinks.min.css",
-			"wwwroot/css/objects/threeTileMenu/threeTileMenuImages.min.css",
-			"wwwroot/css/objects/threeTileMenu/threeTileMenuPositions.min.css"
-		]
-	},
-	//two tile menus
-	{
-		"outputFileName": "wwwroot/css/twoTileMenu.min.css",
-		"inputFiles": [
-			"wwwroot/css/objects/twoTileMenu/twoTileMenu.min.css",
-			"wwwroot/css/objects/twoTileMenu/twoTileMenuLinks.min.css",
-			"wwwroot/css/objects/twoTileMenu/twoTileMenuImages.min.css",
-			"wwwroot/css/objects/twoTileMenu/twoTileMenuPositions.min.css"
+			"wwwroot/css/objects/tileMenu/tileMenu.min.css",
+			"wwwroot/css/objects/tileMenu/tileMenuLinks.min.css",
+			"wwwroot/css/objects/tileMenu/tileMenuImages.min.css",
+			"wwwroot/css/objects/tileMenu/tileMenuPositions.min.css"
 		]
 	},
 	//accordions & table filtering/sorting (always used together)
@@ -64,7 +54,7 @@
 			"wwwroot/css/objects/formElements/formButtons.min.css",
 			"wwwroot/css/objects/formElements/formInputs.min.css",
 			"wwwroot/css/objects/formElements/formTextDivs.min.css",
-      "wwwroot/css/objects/formElements/formTables.min.css"
+			"wwwroot/css/objects/formElements/formTables.min.css"
 		]
 	},
 	//login/logout form elements

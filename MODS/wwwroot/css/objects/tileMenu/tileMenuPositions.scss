@@ -1,0 +1,58 @@
+﻿@import "tileMenu.scss";
+
+/* column postions */
+@for $i from 1 through $horizontalMax {
+	@for $j from 1 through $i {
+		.columns#{$i} .tileMenuImageDiv:nth-of-type(#{$j}), .columns#{$i} .tileMenuLink:nth-of-type(#{$j}) {
+			left: (($j - 1) * (100% / $i));
+		}
+	}
+}
+
+/* shadows */
+.tileMenuRowDiv:before {
+	box-shadow: $boxShadow;
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	z-index: -1;
+}
+
+/* rounded corners */
+/* top left */
+.tileMenuDiv .tileMenuRowDiv:first-of-type .tileMenuImageDiv:first-of-type img,
+.tileMenuDiv .tileMenuRowDiv:first-of-type .tileMenuImageDiv:first-of-type,
+.tileMenuDiv .tileMenuRowDiv:first-of-type .tileMenuLink:first-of-type,
+.tileMenuDiv .tileMenuRowDiv:first-of-type,
+.tileMenuDiv .tileMenuRowDiv:first-of-type:before {
+	border-top-left-radius: $commonBorderRadius;
+}
+/* top right */
+.tileMenuDiv .tileMenuRowDiv:first-of-type .tileMenuImageDiv:last-of-type img,
+.tileMenuDiv .tileMenuRowDiv:first-of-type .tileMenuImageDiv:last-of-type,
+.tileMenuDiv .tileMenuRowDiv:first-of-type .tileMenuLink:last-of-type,
+.tileMenuDiv .tileMenuRowDiv:first-of-type,
+.tileMenuDiv .tileMenuRowDiv:first-of-type:before {
+	border-top-right-radius: $commonBorderRadius;
+}
+/* bottom left */
+.tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuImageDiv:first-of-type img,
+.tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuImageDiv:first-of-type,
+.tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuLink:first-of-type,
+.tileMenuDiv .tileMenuRowDiv:last-of-type,
+.tileMenuDiv .tileMenuRowDiv:last-of-type:before,
+.T, .T:before, .T .tileMenuImageDiv:first-of-type img, .T .tileMenuImageDiv:first-of-type, .T .tileMenuLink:first-of-type {
+	border-bottom-left-radius: $commonBorderRadius;
+}
+/* bottom right */
+.tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuImageDiv:last-of-type img,
+.tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuImageDiv:last-of-type,
+.tileMenuDiv .tileMenuRowDiv:last-of-type .tileMenuLink:last-of-type,
+.tileMenuDiv .tileMenuRowDiv:last-of-type,
+.tileMenuDiv .tileMenuRowDiv:last-of-type:before,
+.T, .T:before, .T .tileMenuImageDiv:last-of-type img, .T .tileMenuImageDiv:last-of-type, .T .tileMenuLink:last-of-type /* t for tom */ {
+	border-bottom-right-radius: $commonBorderRadius;
+}
