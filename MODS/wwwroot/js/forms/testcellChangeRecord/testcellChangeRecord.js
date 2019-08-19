@@ -41,7 +41,7 @@ function pumaInputs(enabled) {
     if (enabled) {
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
-        $("#pumaDInput").slideDown(150, function () {
+        $("#pumaDInput").slideDown(250, function () {
             setTimeout(function () {
                 $("#pumaInputs").slideDown(150)
             }, 151)
