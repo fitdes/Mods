@@ -213,7 +213,10 @@ namespace MODS.Pages.Services.EngineTestRecord
 			column = "EngId";
 			using (TestEngContext context = new TestEngContext())
 			{
-				values[0] = context.Eng.Where(x => x.EngNumb == values[0]).OrderByDescending(x => x.EngUpdated).Single().EngId.ToString();
+				values[0] = context.Eng
+					.Where(x => x.EngNumb == values[0])
+					.OrderByDescending(x => x.EngUpdated)
+					.Single().EngId.ToString();
 			}
 			//continue as normal
 			var (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, values);

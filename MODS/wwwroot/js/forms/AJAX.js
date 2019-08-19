@@ -471,7 +471,8 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
 };
 
 function tableTestRecord(value) {
-	var values = [value];
+	var values = new Array();
+	values.push(value);
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
@@ -482,8 +483,8 @@ function tableTestRecord(value) {
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         data: {
             sortFilter: "filter",
-            column: null,
-			values: JSON.stringify(values),
+			column: null,
+			values: values,
             tableName: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
         },
         success: function (data) {

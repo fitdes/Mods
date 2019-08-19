@@ -47,7 +47,7 @@ namespace MODS.Utils.TableUtils
                     break;
                 case "TestRecord":
                     //test record specific --> hardcode filter/where string as it's the same every time
-                    filter = "EngId = \"" + values + "\"";
+                    filter = "EngId = \"" + values[0] + "\"";
                     if (tableName == "Test Records Only")  //use editUpdate input (unused for test record) as tableType --> changes what data gets loaded
                     {
                         //change editUpdate
