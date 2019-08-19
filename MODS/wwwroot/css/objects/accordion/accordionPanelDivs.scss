@@ -1,4 +1,6 @@
-﻿.aP_left {
+﻿$thirdWidthPercent: 33%;
+
+.aP_left {
     width: 50%;
     float: left;
 }
@@ -12,21 +14,21 @@
     width: 100%;
 }
 
-.aP_left, .aP_right, .aP_full{ //, .aP_left_third, .aP_mid_third, .aP_right_third {
+.aP_left, .aP_right, .aP_full, .aP_left_third, .aP_mid_third, .aP_right_third {
     overflow: hidden;
 }
 
-/*.aP_left_third {
-    width: 33% !important;
+.aP_left_third {
+    width: $thirdWidthPercent;
     float: left;
+    vertical-align: top;
 }
 
 .aP_mid_third {
-    width: 33% !important;
-    margin-left: 33%;
+    width: $thirdWidthPercent;
+    float: left;
 }
 
 .aP_right_third {
-    width: 33% !important;
-    margin-left: 66%;
-}*/
+    width: $thirdWidthPercent;
+}

@@ -49,7 +49,7 @@ namespace MODS.Utils.FormUtils
                 }
                 else
                 {
-                    selectedValue = "Cell99";
+                    selectedValue = "Cell01";
                 }
             }
             catch (Exception)

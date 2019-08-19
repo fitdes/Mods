@@ -1,4 +1,0 @@
-﻿table tr td:first-child, table tr th:first-child {
-  border-left: none;
-  min-width: 160px !important;
-  max-width: 160px !important; }

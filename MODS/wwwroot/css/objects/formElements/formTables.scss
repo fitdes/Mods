@@ -20,14 +20,18 @@ table:not(.ui-datepicker-calendar) tr:first-child th {
 table:not(.ui-datepicker-calendar) tr:last-child td {
 	border-bottom: none;
 }
-table:not(.ui-datepicker-calendar) tr td:first-child, table:not(.ui-datepicker-calendar) tr th:first-child {
-	border-left: none;
-	min-width: 75px;
-	max-width: 75px;
+table:not(.ui-datepicker-calendar, .cellChangeTable) tr td:first-child, table:not(.ui-datepicker-calendar, .cellChangeTable) tr th:first-child {
+    border-left: none;
+    min-width: 75px;
+    max-width: 75px;
+}
+/* Cell changelog table last column (comments) exception */
+table.cellChangeTable tr td:last-child, table.cellChangeTable th:last-child {
+    min-width: 1200px !important;
 }
 
 table:not(.ui-datepicker-calendar) tr td:last-child, table:not(.ui-datepicker-calendar) tr th:last-child {
-	border-right: none;
+    border-right: none;
 }
 table:not(.ui-datepicker-calendar) th {
 	padding-top: 10px;
@@ -38,15 +42,15 @@ table:not(.ui-datepicker-calendar) th {
 	font-weight: normal;
 	line-height: 20px;
 	flex: 1 auto;
-	min-width: 160px;
-	max-width: 160px;
+	min-width: 170px;
+	max-width: 170px;
 }
 table:not(.ui-datepicker-calendar) td {
 	padding-top: 5px;
 	padding-bottom: 5px;
 	flex: 1 auto;
-	min-width: 160px;
-	max-width: 160px;
+	min-width: 170px;
+	max-width: 170px;
 	word-wrap: break-word;
 }
 table:not(.ui-datepicker-calendar) tr {

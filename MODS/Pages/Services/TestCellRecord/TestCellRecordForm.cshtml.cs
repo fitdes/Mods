@@ -23,16 +23,9 @@ namespace MODS.Pages.Services.TestCellRecord
         public TestCellChangelog cellChangelog { get; set; }
         public TestCellChangelogPID cellChangelogPID { get; set; }
 
-        //private IHttpContextAccessor _accessor;
-
-        //public TestCellRecordFormModel(IHttpContextAccessor httpContextAccessor)
-        //{
-        //    _accessor = httpContextAccessor;
-        //}
-
         public void OnGet()
         {
-            //    string ClientIPAddress = _accessor.HttpContext.Connection.RemoteIpAddress.ToString();
+
         }
 
         public void SaveData()
@@ -42,7 +35,11 @@ namespace MODS.Pages.Services.TestCellRecord
                 //engineer name
                 string[] name = cellChangelog.Engineer.Split(new[] { ' ' }, 2);
                 int? pidId = null;
-
+                int locationId = context.LocationType
+                    .Where(x => x.LocationType1 == cellChangelog.Testcell)
+                    .Single()
+                    .LocationTypeId;
+                int[] pumaArray = { 1, 2, 9, 10, 13 };
                 //PID values if used
                 if (context.WorkType
                     .Where(x => x.WorkType1 == cellChangelog.WorkType)
@@ -55,6 +52,19 @@ namespace MODS.Pages.Services.TestCellRecord
                         Integral = cellChangelogPID.pidI,
                         Derivative = cellChangelogPID.pidD
                     };
+                    // if Puma
+                    if (pumaArray.Contains(locationId))
+                    {
+                        pid.DerivativeT = cellChangelogPID.pidT1;
+                        pid.XMin1 = cellChangelogPID.xMin1;
+                        pid.XMax1 = cellChangelogPID.xMax1;
+                        pid.YMin1 = cellChangelogPID.yMin1;
+                        pid.YMax1 = cellChangelogPID.yMax1;
+                        pid.XMin2 = cellChangelogPID.xMin2;
+                        pid.XMax2 = cellChangelogPID.xMax2;
+                        pid.YMin2 = cellChangelogPID.yMin2;
+                        pid.YMax2 = cellChangelogPID.yMax2;
+                    }
                     context.Pid.Add(pid);
                     context.SaveChanges();
                     pidId = pid.PidId;
@@ -62,10 +72,7 @@ namespace MODS.Pages.Services.TestCellRecord
 
                 CellChangelog cellChangelogSubmit = new CellChangelog
                 {
-                    LocationTypeId = context.LocationType
-                    .Where(x => x.LocationType1 == cellChangelog.Testcell)
-                    .Single()
-                    .LocationTypeId,
+                    LocationTypeId = locationId,
                     EmployeeId = context.Employees
                     .Where(x => x.FirstName == name[0] && x.LastName == name[1])
                     .Single().
