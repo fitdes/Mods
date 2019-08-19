@@ -54,6 +54,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Pages\Services\OilSampleData\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 
