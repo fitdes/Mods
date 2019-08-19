@@ -11,6 +11,8 @@ using UtilitiesExtensionsLib.Utilities;
 using System.Collections.Generic;
 using Newtonsoft.Json;
 using Microsoft.EntityFrameworkCore;
+using System.Data.SqlClient;
+using System;
 
 namespace MODS.Pages
 {
@@ -133,15 +135,43 @@ namespace MODS.Pages
 		}
 		public List<ServiceMessage> GetServiceMessages()
 		{
-			using (var context = new TestEngContext())
+			List<ServiceMessage> messages = new List<ServiceMessage>();
+			try
 			{
-				//take (up to) 10 most recent messages
-				List<ServiceMessage> messages = context.ServiceMessage
-					.Include(x => x.Employee)
-					.OrderByDescending(x => x.ServiceMessageUpdated)
-					.Take(10).ToList();
-				return messages;
+				//put inside try catch to avoid sql database issues
+				using (var context = new TestEngContext())
+				{
+					//take (up to) 10 most recent messages
+					 messages = context.ServiceMessage
+						.Include(x => x.Employee)
+						.OrderByDescending(x => x.ServiceMessageUpdated)
+						.Take(10).ToList();
+				}
 			}
+			catch (SqlException e)
+			{
+				ServiceMessage errorMessage = new ServiceMessage
+				{
+					ServiceMessageTitle = "##### SQL Database Error #####",
+					ServiceMessage1 = e.ErrorCode + ": " + e.Message + "<br />" + "<br />" + 
+						"<span style=\"color: red\">" +
+						"Please contact support:" + "<br />" + 
+						"Tom Dwyer" + "<br />" + "tom.dwyer@gb.mahle.com" +
+						"</span>",
+					Employee = new Employees
+					{
+						FirstName = "#####",
+						LastName = "#####"
+					},
+					ServiceMessageUpdated = DateTime.Now
+				};
+				//fill messages with error
+				for (int i = 0; i < 10; i++)
+				{
+					messages.Add(errorMessage);
+				}
+			}
+			return messages;
 		}
 	}
 }

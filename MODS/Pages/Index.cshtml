@@ -71,11 +71,11 @@
 				<ul>
 					@for (int i = 1; i <= 10; i++)
 					{
-						<li class="carouselList@(i)">
+						<li class="carouselList@(i)" style="overflow: hidden">
 							@if (i - 1 < messages.Count)
 							{
 								<div class="title">@messages[i - 1].ServiceMessageTitle</div><br />
-								<div class="message">@messages[i - 1].ServiceMessage1</div><br />
+								<div class="message">@Html.Raw(messages[i - 1].ServiceMessage1)</div><br />
 								<div class="author">Author: @(messages[i - 1].Employee.FirstName + " " + messages[i - 1].Employee.LastName)</div>
 								<div class="date">Date: @messages[i - 1].ServiceMessageUpdated.ToString()</div>
 							}
