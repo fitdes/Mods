@@ -1,17 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Http;
-using UtilitiesExtensionsLib.Extensions;
-using MODS.Utils.SessionUtils;
 
 namespace MODS.Pages.Components.LogoutRedirect
 {
 	public class LogoutRedirectViewComponent : ViewComponent
 	{
 		public LogoutRedirectViewComponent() { }
-		public IViewComponentResult Invoke()
+		public IViewComponentResult Invoke(int[] accessLevels)
 		{
-			//access level array (contains permitted access levels for that page) set and stored in session at top of each page
-			int[] accessLevels = HttpContext.Session.GetObject<int[]>(LoginSessionNames.accessLevels);
+			if (accessLevels == null)
+				accessLevels = new int[] { 0 };
 			return View("LogoutRedirectDefault", accessLevels);
 		}
 	}

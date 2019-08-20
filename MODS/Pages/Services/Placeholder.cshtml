@@ -5,8 +5,8 @@
 
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/Placeholder");
 
-	int[] accessLevels = { 1, 2, 3, 4 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+	
 }
 
 <head>

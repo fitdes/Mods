@@ -29,7 +29,7 @@
 
 <body ondragstart="return false;">
     <!-- view component to check user login access and redirect them if not sufficient -->
-    <vc:logout-redirect></vc:logout-redirect>
+    <vc:logout-redirect access-levels="@((int[])ViewData["AccessLevels"])"></vc:logout-redirect>
 
     <!-- header -->
     <div class="mainMenuBarDiv">

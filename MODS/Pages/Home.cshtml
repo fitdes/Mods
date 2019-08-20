@@ -1,16 +1,15 @@
 ﻿@page
 @model MODS.Pages.HomeModel
 @{
-    //page title
-    ViewData["Title"] = "HomePage";
-    //page address (for redirects)
-    HttpContext.Session.SetString(GlobalSessionNames.page, "/Home");
-    //access levels --> redirect view component included as part of layout
-    int[] accessLevels = { 1, 2, 3, 4 };
-    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	//page title
+	ViewData["Title"] = "HomePage";
+	//page address (for redirects)
+	HttpContext.Session.SetString(GlobalSessionNames.page, "/Home");
+	//access levels --> redirect view component included as part of layout
+	ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 
-    //get user access level
-    string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
+	//get user access level
+	string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
 }
 
 <head>
