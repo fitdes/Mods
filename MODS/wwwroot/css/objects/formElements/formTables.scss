@@ -2,7 +2,6 @@
 
 /* table - note that :not(.class) selector is used to avoid applying to datepicker elements */
 table:not(.ui-datepicker-calendar) {
-	border: 2px solid rgb(30, 42, 99);
 	border-collapse: collapse;
 	margin: auto;
 	table-layout: fixed;

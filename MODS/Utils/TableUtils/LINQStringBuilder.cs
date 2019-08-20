@@ -30,11 +30,23 @@ namespace MODS.Utils.TableUtils
 			//loop through all columns in column list and build select string using sql column values and alias/header names
             foreach (TableColumn tC in rows)
             {
+				//build query string
                 select += tC.SqlColumnName;
-                if (tC.HeaderName != null)
-                    select += " as " + tC.HeaderName;
+				if (tC.HeaderName != null)
+				{
+					//remove punctuation from header names to avoid breaking LINQ queries, replace with placeholders
+					tC.HeaderName = tC.HeaderName
+						.Replace(" ", "_")
+						.Replace("(", "oBRK")
+						.Replace(")", "cBRK")
+						.Replace("%", "PCT")
+						.Replace("?", "QST");
+					select += " as " + tC.HeaderName;
+				}
                 if (tC != rows.Last())
-                    select += ", ";
+				{
+					select += ", ";
+				}
             }
             select += ")";
             return select;
