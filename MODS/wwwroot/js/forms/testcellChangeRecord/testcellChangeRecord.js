@@ -9,10 +9,10 @@ function displayPIDinputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
 
     if (typeDdown.value === "PID Tuning") {
-        pidInputs(true);        
+        pidInputs(true);
     }
     else {
-        pidInputs(false);        
+        pidInputs(false);
     }
 };
 
@@ -41,21 +41,54 @@ function pumaInputs(enabled) {
     if (enabled) {
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
-        $("#pumaDInput").slideDown(250, function () {
-            setTimeout(function () {
-                $("#pumaInputs").slideDown(150)
-            }, 151)
-        }
-        );
-        $("#pumaInputs :input").prop("disabled", false);
+        //$("#pumaDInput").slideDown(250, function () {
+        //    setTimeout(function () {
+        //        $("#pumaInputs").slideDown(150)
+        //    }, 151));
+
+        setTimeout(function () {
+            pumaSlideDown(".pumaSection1")
+        }, 1);
+        setTimeout(function () {
+            pumaSlideDown(".pumaSection2")
+        }, 162);
+        setTimeout(function () {
+            pumaSlideDown(".pumaSection3")
+        }, 352);
+
+
+        //$(".pumaSection").each(function (i) {
+        //    //setTimeout(function () {
+        //    //    $(this).slideDown(150)
+        //    //}, 100);
+        //    var $pumaDiv = $(this);
+        //    setTimeout(function () {
+        //        $($pumaDiv).slideDown(150);
+        //    }
+        //    , 750);
+        //});
+        $(".puma :input").prop("disabled", false);
     }
     else {
-        $("#pumaInputs").slideUp(150);
-        $("#pumaDInput").slideUp(150);
-        $("#pumaInputs :input").prop("disabled", true);
+        $(".pumaSection1").slideUp(150);
+        pumaSlideUp(".pumaSection2");
+        pumaSlideUp(".pumaSection3");
+        //$(".pumaSection").each(function (i) {
+        //    $(this).slideUp(150);
+        $(".puma :input").prop("disabled", true);
+        //});
+        // Revert I and D labels
         setTimeout(function () {
-            dTermText.innerHTML = 'D<span style="color: red">*</span>:';
             iTermText.innerHTML = 'I<span style="color: red">*</span>:';
+            dTermText.innerHTML = 'D<span style="color: red">*</span>:';
         }, 150);
     };
+};
+
+function pumaSlideDown(section) {
+    $(section).slideDown(150); //(150, function(){        pumaSlideDown(".pumaSection2")    });
+};
+
+function pumaSlideUp(section) {
+    $(section).slideUp(150); //, function () {        pumaSlideUp(".pumaSection2")    });
 };
