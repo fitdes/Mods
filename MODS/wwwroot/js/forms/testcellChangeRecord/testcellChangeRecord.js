@@ -45,17 +45,26 @@ function pumaInputs(enabled) {
         //    setTimeout(function () {
         //        $("#pumaInputs").slideDown(150)
         //    }, 151));
-
+        var timeout = 1;
+        var timoutAdd = 151;
+        setTimeout(function () {
+            pumaSlideDown(".pumaSection")
+        }, timeout);
         setTimeout(function () {
             pumaSlideDown(".pumaSection1")
-        }, 1);
+        }, timeout);
+        timeout = timeout + timoutAdd;
         setTimeout(function () {
             pumaSlideDown(".pumaSection2")
-        }, 162);
+        }, timeout);
+        timeout = timeout + timoutAdd;
         setTimeout(function () {
             pumaSlideDown(".pumaSection3")
-        }, 352);
-
+        }, timeout);
+        timeout = timeout + timoutAdd;
+        setTimeout(function () {
+            pumaSlideDown(".pumaSection4")
+        }, timeout);
 
         //$(".pumaSection").each(function (i) {
         //    //setTimeout(function () {
@@ -70,9 +79,11 @@ function pumaInputs(enabled) {
         $(".puma :input").prop("disabled", false);
     }
     else {
-        $(".pumaSection1").slideUp(150);
+        pumaSlideUp(".pumaSection");
+        pumaSlideUp(".pumaSection1");
         pumaSlideUp(".pumaSection2");
         pumaSlideUp(".pumaSection3");
+        pumaSlideUp(".pumaSection4");
         //$(".pumaSection").each(function (i) {
         //    $(this).slideUp(150);
         $(".puma :input").prop("disabled", true);
@@ -86,9 +97,11 @@ function pumaInputs(enabled) {
 };
 
 function pumaSlideDown(section) {
-    $(section).slideDown(150); //(150, function(){        pumaSlideDown(".pumaSection2")    });
+    clearTimeout([section]);
+    $(section).stop(true, true).slideDown(100, "swing"); //(150, function(){        pumaSlideDown(".pumaSection2")    });
 };
 
 function pumaSlideUp(section) {
-    $(section).slideUp(150); //, function () {        pumaSlideUp(".pumaSection2")    });
+    clearTimeout([section]);
+    $(section).stop(true, true).slideUp(100); //, function () {        pumaSlideUp(".pumaSection2")    });
 };

@@ -66,22 +66,31 @@
                     <span asp-validation-for="cellChangelog.Activity"></span>
                 </div>
                 <div class="aP_right">
-                    <div id="pidInputs">
+                    <div class="aP_left">
+
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                    </div>
+                    <div class="aP_right" id="pidInputs">
                         <div class="formTextDiv">P<span style="color: red">*</span>:</div>
-                        <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidP" value="" />
+                        <input class="formInput wide90" type="text" asp-for="cellChangelogPID.pidP" value="" />
                         <span asp-validation-for="cellChangelogPID.pidP"></span>
 
                         <div class="formTextDiv" id="cellChangelogPID_pidI">I<span style="color: red">*</span>:</div>
-                        <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidI" value="" />
+                        <input class="formInput wide90" type="text" asp-for="cellChangelogPID.pidI" value="" />
                         <span asp-validation-for="cellChangelogPID.pidI"></span>
 
                         <div class="formTextDiv" id="cellChangelogPID_pidD">D<span style="color: red">*</span>:</div>
-                        <input class="formInput thirdWide" type="text" asp-for="cellChangelogPID.pidD" value="" />
+                        <input class="formInput wide90" type="text" asp-for="cellChangelogPID.pidD" value="" />
                         <span asp-validation-for="cellChangelogPID.pidD"></span>
 
                         <div class="pumaSection1 puma">
                             <div class="formTextDiv">T1 [s]<span style="color: red">*</span>:</div>
-                            <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
+                            <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.pidT1" value="" disabled="disabled" />
                             <span asp-validation-for="cellChangelogPID.pidT1"></span>
                         </div>
                     </div>
@@ -89,32 +98,48 @@
             </div>
             @* Add hidden div with disabled inputs for PID values *@
             <div class="aP_right">
-                <div class="aP_left pumaSection2 puma">
-                    <div class="formTextDiv">x-min 1:</div>
-                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.xMin1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.xMin1"></span>
-                    <div class="formTextDiv">x-max 1:</div>
-                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.xMax1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.xMax1"></span>
-                    <div class="formTextDiv">y-min 1:</div>
-                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.yMin1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.yMin1"></span>
-                    <div class="formTextDiv">y-max 1:</div>
-                    <input class="formInput thirdWide puma" type="text" asp-for="cellChangelogPID.yMax1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.yMax1"></span>
+                <div class="aP_left">
+                    <div class="aP_left puma pumaSection2 wide90">
+                        <div class="accordionTextDiv">P switch<span style="color: red">*</span>:</div>
+                        <select class="formInput wide90" id="testcellChangelog_workType_dropDown" asp-for="cellChangelog.WorkType">
+                            @Html.Raw(FormInputs.DropDowns("testcellChangelog_workType"))
+                        </select>
+                        <span asp-validation-for="cellChangelog.WorkType"></span>
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="accordionTextDiv">D switch<span style="color: red">*</span>:</div>
+                        <select class="formInput wide90" id="testcellChangelog_workType_dropDown" asp-for="cellChangelog.WorkType">
+                            @Html.Raw(FormInputs.DropDowns("testcellChangelog_workType"))
+                        </select>
+                        <span asp-validation-for="cellChangelog.WorkType"></span>
+                    </div>
+                    <div class="aP_right wide5">
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank pumaSection" style="visibility:hidden"> blank </div>
+                        <input class="formInput pumaSection" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                    </div>
                 </div>
                 <div class="aP_right">
-                    <div class="aP_left">
-                        <div class="blank" style="visibility:hidden"> blank </div>
-                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
-                        <div class="blank" style="visibility:hidden"> blank </div>
-                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
-                        <div class="blank" style="visibility:hidden"> blank </div>
-                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
-                        <div class="blank pumaSection1" style="visibility:hidden"> blank </div>
-                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                    <div class="aP_left pumaSection3 puma">
+                        <div class="formTextDiv">x-min 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMin1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.xMin1"></span>
+                        <div class="formTextDiv">x-max 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMax1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.xMax1"></span>
+                        <div class="formTextDiv">y-min 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMin1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.yMin1"></span>
+                        <div class="formTextDiv">y-max 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMax1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.yMax1"></span>
                     </div>
-                    <div class="aP_right pumaSection3 puma">
+                    <div class="aP_right pumaSection4 puma">
                         <div class="formTextDiv">x-min 2:</div>
                         <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMin2" value="" disabled="disabled" />
                         <span asp-validation-for="cellChangelogPID.xMin2"></span>
