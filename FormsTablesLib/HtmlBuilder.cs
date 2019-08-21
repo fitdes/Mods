@@ -189,7 +189,17 @@ namespace MODS.FormsTablesLib
 			html += "<br />";
 			html += "<label>";
 			html += $"<input class=\"filterSortRadio\" id=\"{tableType}RangeRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
-				"value=\"range\" />Range";
+				"value=\"range\" />Range of Values";
+			html += "</label>";
+			html += "<br />";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" id=\"{tableType}GreaterThanRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+				"value=\"range\" />Greater Than (Value)";
+			html += "</label>";
+			html += "<br />";
+			html += "<label>";
+			html += $"<input class=\"filterSortRadio\" id=\"{tableType}LessThanRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+				"value=\"range\" />Less Than (Value)";
 			html += "</label>";
 			html += "</div>";
 			//value selection
@@ -205,6 +215,10 @@ namespace MODS.FormsTablesLib
 			html += $"<select class=\"filterSortSelect\" id=\"fS_{tableType}Select\"></select>";
 			html += "</div>";
 			html += "</div>";
+			//greater than
+			
+			//less than
+
 			//filter display
 			html += "<div class=\"filterSortDiv\">";
 			html += "<div class=\"filterSortTextDiv\">Current Filters:</div>";
