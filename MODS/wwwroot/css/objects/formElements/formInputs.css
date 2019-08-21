@@ -22,8 +22,11 @@
 .wide90 {
   width: 90% !important; }
 
-.wide5 {
-  width: 5% !important; }
+.wide98 {
+  width: 98% !important; }
+
+.wide1 {
+  width: 1% !important; }
 
 .formInput:focus {
   background-color: white;

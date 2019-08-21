@@ -4,6 +4,25 @@
     displayPIDinputs();
 };
 
+var t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+
+// ##### display software I/O values #####
+function displayIODetails() {
+    var typeDdown = document.getElementById('testcellChangelog_item_dropDown');
+    if (typeDdown.value === "Cell Controller") {
+        ioInputs(true);
+    }
+    else {
+        ioInputs(false);
+    }
+}
+
+function pidInputs(enabled) {
+    if (enabled) { }
+    else { }
+}
+
+
 // ##### display PID inputs #####
 function displayPIDinputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
@@ -34,30 +53,23 @@ function pidInputs(enabled) {
     };
 };
 
-var t1 = 0, t2 = 0, t3 = 0, t4 = 0;
-function pumaInputs(enabled) {    
+
+function pumaInputs(enabled) {
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
     if (enabled) {
-        dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
-        iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
+
         var timeout = 1;
         var timoutAdd = 151;
-        t1 = setTimeout(function () {
-            pumaSlideDown(".pumaSection1")
-        }, timeout);
+        t1 = slideDownTimeout(".pumaSection1", timeout);
         timeout = timeout + timoutAdd;
-        t2 = setTimeout(function () {
-            pumaSlideDown(".pumaSection2")
-        }, timeout);
+        t2 = slideDownTimeout(".pumaSection2", timeout);
         timeout = timeout + timoutAdd;
-        t3 = setTimeout(function () {
-            pumaSlideDown(".pumaSection3")
-        }, timeout);
+        t3 = slideDownTimeout(".pumaSection3", timeout);
         timeout = timeout + timoutAdd;
-        t4 = setTimeout(function () {
-            pumaSlideDown(".pumaSection4")
-        }, timeout);
+        t4 = slideDownTimeout(".pumaSection4", timeout);
+        dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
+        iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
         $(".puma :input").prop("disabled", false);
     }
     else {
@@ -73,17 +85,21 @@ function pumaInputs(enabled) {
         pumaSlideUp(".pumaSection4");
         $(".puma :input").prop("disabled", true);
         // Revert I and D labels
-        setTimeout(function () {
-            iTermText.innerHTML = 'I<span style="color: red">*</span>:';
-            dTermText.innerHTML = 'D<span style="color: red">*</span>:';
-        }, 150);
+        iTermText.innerHTML = 'I<span style="color: red">*</span>:';
+        dTermText.innerHTML = 'D<span style="color: red">*</span>:';
     };
 };
 
-function pumaSlideDown(section) {
-    $(section).stop().slideDown(100, "swing");
+//function pumaSlideDown(section) {
+//    $(section).slideDown(100, "swing");
+//};
+function slideDownTimeout(section, timeout) {
+    var uid = setTimeout(function () {
+        $(section).slideDown(80, "swing");
+    }, timeout);
+    return uid;
 };
 
 function pumaSlideUp(section) {
-    $(section).stop().slideUp(100, "swing");
+    $(section).slideUp(80, "swing");
 };
