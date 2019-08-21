@@ -18,10 +18,8 @@ namespace MODS.Utils.TestCellChangelogUtils
         [Required(ErrorMessage = "Derivative Term Required!")]
         [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
         public decimal pidD { get; set; }
-        [Required(ErrorMessage = "Select P Switch!")]
-        public string pSwitch { get; set; }
-        [Required(ErrorMessage = "Select D Switch!")]
-        public string dSwitch { get; set; }
+        public string pSwitch { get; set; } = "default";
+        public string dSwitch { get; set; } = "default";
         [Required(ErrorMessage = "Derivative Time Term Required!")]
         [RegularExpression(@"^[0-9]+([.][0-9]{1,5})?$", ErrorMessage = errorMessage)]
         public decimal? pidT1 { get; set; } = 0;

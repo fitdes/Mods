@@ -7,7 +7,6 @@
 // ##### display PID inputs #####
 function displayPIDinputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
-
     if (typeDdown.value === "PID Tuning") {
         pidInputs(true);
     }
@@ -34,6 +33,7 @@ function pidInputs(enabled) {
         pumaInputs(false);
     };
 };
+
 var t1 = 0, t2 = 0, t3 = 0, t4 = 0;
 function pumaInputs(enabled) {    
     var dTermText = document.getElementById('cellChangelogPID_pidD');
@@ -71,10 +71,7 @@ function pumaInputs(enabled) {
         pumaSlideUp(".pumaSection2");
         pumaSlideUp(".pumaSection3");
         pumaSlideUp(".pumaSection4");
-        //$(".pumaSection").each(function (i) {
-        //    $(this).slideUp(150);
         $(".puma :input").prop("disabled", true);
-        //});
         // Revert I and D labels
         setTimeout(function () {
             iTermText.innerHTML = 'I<span style="color: red">*</span>:';
@@ -84,9 +81,9 @@ function pumaInputs(enabled) {
 };
 
 function pumaSlideDown(section) {
-    $(section).stop().slideDown(100, "swing"); //(150, function(){        pumaSlideDown(".pumaSection2")    });
+    $(section).stop().slideDown(100, "swing");
 };
 
 function pumaSlideUp(section) {
-    $(section).stop().slideUp(100, "swing"); //, function () {        pumaSlideUp(".pumaSection2")    });
+    $(section).stop().slideUp(100, "swing");
 };
