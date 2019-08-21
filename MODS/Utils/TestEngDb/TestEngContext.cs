@@ -52,6 +52,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<OilMeas> OilMeas { get; set; }
         public virtual DbSet<OilType> OilType { get; set; }
         public virtual DbSet<Pid> Pid { get; set; }
+        public virtual DbSet<PidSwitch> PidSwitch { get; set; }
         public virtual DbSet<Piston> Piston { get; set; }
         public virtual DbSet<PistonConfig> PistonConfig { get; set; }
         public virtual DbSet<PistonMeas> PistonMeas { get; set; }
@@ -85,7 +86,7 @@ namespace MODS.Utils.TestEngDb
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.HasAnnotation("ProductVersion", "2.2.4-servicing-10062");
+            modelBuilder.HasAnnotation("ProductVersion", "2.2.6-servicing-10079");
 
             modelBuilder.Entity<AveData>(entity =>
             {
@@ -2304,6 +2305,10 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("integral")
                     .HasColumnType("decimal(18, 5)");
 
+                entity.Property(e => e.PidDswitchId).HasColumnName("pidDSwitchId");
+
+                entity.Property(e => e.PidPswitchId).HasColumnName("pidPSwitchId");
+
                 entity.Property(e => e.Proportional)
                     .HasColumnName("proportional")
                     .HasColumnType("decimal(18, 5)");
@@ -2339,6 +2344,29 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.YMin2)
                     .HasColumnName("yMin2")
                     .HasColumnType("decimal(18, 5)");
+
+                entity.HasOne(d => d.PidDswitch)
+                    .WithMany(p => p.PidPidDswitch)
+                    .HasForeignKey(d => d.PidDswitchId)
+                    .HasConstraintName("FK_pid_pidSwitch1");
+
+                entity.HasOne(d => d.PidPswitch)
+                    .WithMany(p => p.PidPidPswitch)
+                    .HasForeignKey(d => d.PidPswitchId)
+                    .HasConstraintName("FK_pid_pidSwitch");
+            });
+
+            modelBuilder.Entity<PidSwitch>(entity =>
+            {
+                entity.ToTable("pidSwitch");
+
+                entity.Property(e => e.PidSwitchId).HasColumnName("pidSwitchId");
+
+                entity.Property(e => e.PidSwitch1)
+                    .IsRequired()
+                    .HasColumnName("pidSwitch")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
             });
 
             modelBuilder.Entity<Piston>(entity =>

@@ -34,7 +34,7 @@ function pidInputs(enabled) {
         pumaInputs(false);
     };
 };
-var t0 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+var t1 = 0, t2 = 0, t3 = 0, t4 = 0;
 function pumaInputs(enabled) {    
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
@@ -43,9 +43,6 @@ function pumaInputs(enabled) {
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
         var timeout = 1;
         var timoutAdd = 151;
-        t0 = setTimeout(function () {
-            pumaSlideDown(".pumaSection")
-        }, timeout);
         t1 = setTimeout(function () {
             pumaSlideDown(".pumaSection1")
         }, timeout);
@@ -64,14 +61,12 @@ function pumaInputs(enabled) {
         $(".puma :input").prop("disabled", false);
     }
     else {
-        if (t0) {
-            clearTimeout(t0);
+        if (t1) {
             clearTimeout(t1);
             clearTimeout(t2);
             clearTimeout(t3);
             clearTimeout(t4);
         };
-        pumaSlideUp(".pumaSection");
         pumaSlideUp(".pumaSection1");
         pumaSlideUp(".pumaSection2");
         pumaSlideUp(".pumaSection3");

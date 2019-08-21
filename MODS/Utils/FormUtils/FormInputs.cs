@@ -148,6 +148,14 @@ namespace MODS.Utils.FormUtils
                         int wTypeId = context.WorkType.Where(x => x.WorkType1 == condition1).Select(x => x.WorkTypeId).FirstOrDefault();
                         query = context.CellItem.Where(x => x.WorkTypeId == wTypeId).OrderBy(x => x.CellItem1).Select(x => x.CellItem1).ToList();
                         break;
+                    case "testcellChangelog_pSwitch":
+                        int pSw = 3;
+                        query = context.PidSwitch.Where(x => x.PidSwitchId != pSw).OrderBy(x => x.PidSwitchId).Select(x => x.PidSwitch1).ToList();
+                        break;
+                    case "testcellChangelog_dSwitch":
+                        int dSw = 2;
+                        query = context.PidSwitch.Where(x => x.PidSwitchId != dSw).OrderBy(x => x.PidSwitchId).Select(x => x.PidSwitch1).ToList();
+                        break;
                     //new user access levels
                     case "newUser_accessLevels":
                         query = context.EmployeeAccessLevel.Select(x => x.AccessLevel).ToList();

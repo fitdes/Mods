@@ -388,14 +388,25 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("pid.proportional","Proportional Term"),
             ColumnMaker("pid.integral","Integral Term"),
             ColumnMaker("pid.derivative","Derivative Term"),
+            ColumnMaker("pid.derivativeT","Derivative Time Term"),
+            ColumnMaker("pid.xMin1", "xMin1"),
+            ColumnMaker("pid.xMax1", "xMax1"),
+            ColumnMaker("pid.yMin1", "yMin1"),
+            ColumnMaker("pid.yMax1", "yMax1"),
+            ColumnMaker("pid.xMin2", "xMin2"),
+            ColumnMaker("pid.xMax2", "xMax2"),
+            ColumnMaker("pid.yMin2", "yMin2"),
+            ColumnMaker("pid.yMax2", "yMax2"),
+            ColumnMaker("pid.pidPSwitch.pidSwitch1","P Switch"),
+            ColumnMaker("pid.pidDSwitch.pidSwitch1","D Switch"),
             ColumnMaker("description","Description")
         };
         #endregion
 
         #region Column generator
-        private static TableColumn ColumnMaker(string  SqlColumnName, string  HeaderName)
+        private static TableColumn ColumnMaker(string SqlColumnName, string HeaderName)
         {
-            return new TableColumn { SqlColumnName =  SqlColumnName, HeaderName =  HeaderName };
+            return new TableColumn { SqlColumnName = SqlColumnName, HeaderName = HeaderName };
         }
         #endregion
     }

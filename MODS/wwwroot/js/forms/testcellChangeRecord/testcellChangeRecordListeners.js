@@ -9,7 +9,7 @@
     });
 };
 
-
+//// code below from Ben to allow proper selection of drop-down value
 //    $('#testcellChangelog_workType_dropDown').on("focus", function () {
 //        //$('#testcellChangelog_workType_dropDown').on("change", function () {
 //        $(this).data("previousValue", $(this).val());

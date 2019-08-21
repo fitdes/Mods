@@ -64,6 +64,14 @@ namespace MODS.Pages.Services.TestCellRecord
                         pid.XMax2 = cellChangelogPID.xMax2;
                         pid.YMin2 = cellChangelogPID.yMin2;
                         pid.YMax2 = cellChangelogPID.yMax2;
+                        pid.PidPswitchId = context.PidSwitch
+                    .Where(x => x.PidSwitch1 == cellChangelogPID.pSwitch)
+                    .Single()
+                    .PidSwitchId;
+                        pid.PidDswitchId = context.PidSwitch
+                    .Where(x => x.PidSwitch1 == cellChangelogPID.dSwitch)
+                    .Single()
+                    .PidSwitchId;
                     }
                     context.Pid.Add(pid);
                     context.SaveChanges();

@@ -23,7 +23,11 @@ namespace MODS.Utils.TestEngDb
         public decimal? XMax2 { get; set; }
         public decimal? YMin2 { get; set; }
         public decimal? YMax2 { get; set; }
+        public int? PidPswitchId { get; set; }
+        public int? PidDswitchId { get; set; }
 
+        public virtual PidSwitch PidDswitch { get; set; }
+        public virtual PidSwitch PidPswitch { get; set; }
         public virtual ICollection<CellChangelog> CellChangelog { get; set; }
     }
 }
