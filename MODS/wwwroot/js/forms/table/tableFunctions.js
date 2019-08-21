@@ -167,10 +167,14 @@ function filterDropDown(columnNo, tableName) {
 			dropdown.remove(x)
 		}
 		//add new options to dropdown (from table)
+		var rows = $(table).find("> tbody > tr");
+		//var firstCol2 = $(rows[0].cells[columnNo])[0];
+		//var firstColVal2 = $(firstCol2).html();
 		var options = [];
 		var i = 0;
-		for (var r = 1, n = table.rows.length; r < n; r++) {
-			var value = table.rows[r].cells[columnNo].innerHTML;
+		for (var r = 1, n = rows.length; r < n; r++) {
+			var cell = $(rows[r].cells[columnNo])[0];
+			var value = $(cell).html();
 			//check if value is already displayed
 			if (arrayContains(options, value) != true) {
 				//if not, add to array
@@ -202,11 +206,15 @@ function filterDropDown(columnNo, tableName) {
 		$(rangeContainer).show();
 		//set slider values based on table column values
 		//get values
+		var rows = $(table).find("> tbody > tr");
 		var options = [];
 		var i = 0;
-		for (var r = 1, n = table.rows.length; r < n; r++) {
-			var value = table.rows[r].cells[columnNo].innerHTML;
+		for (var r = 1, n = rows.length; r < n; r++) {
+			var cell = $(rows[r].cells[columnNo])[0];
+			var value = $(cell).html();
+			//check if value is already displayed
 			if (arrayContains(options, value) != true) {
+				//if not, add to array
 				options[i] = value;
 				i++;
 			}
@@ -222,7 +230,7 @@ function filterDropDown(columnNo, tableName) {
 		$("#fS_" + tableName + "RangeSlider").slider("option", "values", [Number(minVal), Number(maxVal)]);
 		//change slider increments based on values in column
 		$("#fS_" + tableName + "RangeSlider").slider("option", "step",
-			(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
+			(1 / (1 * Math.pow(10, minVal.indexOf(".") >= 0 ? minVal.split(".")[1].length : 0))));
 		//set initial slider display value
 		$("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
 			$("#fS_" + tableName + "RangeSlider").slider("values", 1));
@@ -273,9 +281,12 @@ function filterByRange(columnNo, tableName) {
 	var allowFilterByRange = false;
 	//get first value from column and check if it's a number --> either allow or disallow sorting by range
 	var table = $("#" + tableName + "Table")[0];
-	var firstCol = $(table.rows[1].cells[columnNo])[0];
-	var firstColumnVal = $(firstCol).html();
-	if (!isNaN(firstColumnVal)) {
+	var rows = $(table).find("> tbody > tr");
+	var firstCol2 = $(rows[0].cells[columnNo])[0];
+	var firstColVal2 = $(firstCol2).html();
+	//var firstCol = $(table.rows[1].cells[columnNo])[0];
+	//var firstColumnVal = $(firstCol).html();
+	if (!isNaN(Number(firstColVal2))) {
 		allowFilterByRange = true;
 	}
 	return allowFilterByRange;

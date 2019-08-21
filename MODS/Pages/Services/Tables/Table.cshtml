@@ -10,8 +10,8 @@
 	string tableType = RouteData.Values["text"].ToString();
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableType);
 
-	int[] accessLevels = { 1, 2, 3, 4 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+	
 
 	//build tables on initial page load
 	string tableName = "single";

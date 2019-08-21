@@ -8,8 +8,8 @@
 
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/NewCam/NewCam_EnterMenu");
 
-	int[] accessLevels = { 1, 2 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2 };
+	
 
 	//table
 	var (editHtml, _) = BuildTable.Build("Cam", "edit");

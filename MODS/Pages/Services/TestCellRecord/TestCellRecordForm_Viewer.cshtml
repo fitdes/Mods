@@ -14,8 +14,8 @@
     //table
     var (viewHtml, _) = BuildTable.Build("CellChangelog", "single");
 
-    int[] accessLevels = { 1 };
-    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+    ViewData["AccessLevels"] = new int[] { 1 };
+    
 }
 
 

@@ -2,14 +2,13 @@
 @model MODS.Pages.Services.Charting.DashModel
 @using Microsoft.AspNetCore.Http;
 @{
-    ViewData["Title"] = "Chart Demo";
+	ViewData["Title"] = "Chart Demo";
 
-    HttpContext.Session.SetString("page", "/Services/Charting/Dash");
+	HttpContext.Session.SetString("page", "/Services/Charting/Dash");
 
-    int[] accessLevels = { 1, 2, 3, 4 };
-    HttpContext.Session.SetObject("loginData_accessLevels", accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 
-    //retrieve data
+	//retrieve data
 }
 
 <head>

@@ -10,8 +10,8 @@
 
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineConfiguration/EngineConfiguration_EnterMenu");
 
-	int[] accessLevels = { 1, 2 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2 };
+	
 
 	//clear data on back
 	ClearSession.Form("engineConfig");
