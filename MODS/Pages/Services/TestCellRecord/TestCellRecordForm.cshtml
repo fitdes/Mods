@@ -7,7 +7,7 @@
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/TestCellRecord/TestCellRecordForm");
     @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
     ViewData["AccessLevels"] = new int[] { 1 };
-    
+
 
     string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
 }
@@ -120,8 +120,8 @@
                         <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
                         <div class="blank" style="visibility:hidden"> blank </div>
                         <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
-                        <div class="blank pumaSection" style="visibility:hidden"> blank </div>
-                        <input class="formInput pumaSection" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                        <div class="blank" style="visibility:hidden"> blank </div>
+                        <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
                     </div>
                 </div>
                 <div class="aP_right">

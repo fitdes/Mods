@@ -19,7 +19,7 @@ function displayPIDinputs() {
 function pidInputs(enabled) {
     if (enabled) {
         $("#pidInputs :input").prop("disabled", false);
-        $("#pidInputs").slideDown(150);
+        $("#pidInputs").stop().slideDown(150);
         var locDdown = document.getElementById('locationDropDown').value;
         if (locDdown === "Cell01" || locDdown === "Cell02" || locDdown === "Cell09" || locDdown === "Cell10") {
             pumaInputs(true);
@@ -30,55 +30,47 @@ function pidInputs(enabled) {
     }
     else {
         $("#pidInputs :input").prop("disabled", true);
-        $("#pidInputs").slideUp(150);
+        $("#pidInputs").stop().slideUp(150);
         pumaInputs(false);
     };
 };
-
-function pumaInputs(enabled) {
+var t0 = 0, t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+function pumaInputs(enabled) {    
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
     if (enabled) {
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
-        //$("#pumaDInput").slideDown(250, function () {
-        //    setTimeout(function () {
-        //        $("#pumaInputs").slideDown(150)
-        //    }, 151));
         var timeout = 1;
         var timoutAdd = 151;
-        setTimeout(function () {
+        t0 = setTimeout(function () {
             pumaSlideDown(".pumaSection")
         }, timeout);
-        setTimeout(function () {
+        t1 = setTimeout(function () {
             pumaSlideDown(".pumaSection1")
         }, timeout);
         timeout = timeout + timoutAdd;
-        setTimeout(function () {
+        t2 = setTimeout(function () {
             pumaSlideDown(".pumaSection2")
         }, timeout);
         timeout = timeout + timoutAdd;
-        setTimeout(function () {
+        t3 = setTimeout(function () {
             pumaSlideDown(".pumaSection3")
         }, timeout);
         timeout = timeout + timoutAdd;
-        setTimeout(function () {
+        t4 = setTimeout(function () {
             pumaSlideDown(".pumaSection4")
         }, timeout);
-
-        //$(".pumaSection").each(function (i) {
-        //    //setTimeout(function () {
-        //    //    $(this).slideDown(150)
-        //    //}, 100);
-        //    var $pumaDiv = $(this);
-        //    setTimeout(function () {
-        //        $($pumaDiv).slideDown(150);
-        //    }
-        //    , 750);
-        //});
         $(".puma :input").prop("disabled", false);
     }
     else {
+        if (t0) {
+            clearTimeout(t0);
+            clearTimeout(t1);
+            clearTimeout(t2);
+            clearTimeout(t3);
+            clearTimeout(t4);
+        };
         pumaSlideUp(".pumaSection");
         pumaSlideUp(".pumaSection1");
         pumaSlideUp(".pumaSection2");
@@ -97,11 +89,9 @@ function pumaInputs(enabled) {
 };
 
 function pumaSlideDown(section) {
-    clearTimeout([section]);
-    $(section).stop(true, true).slideDown(100, "swing"); //(150, function(){        pumaSlideDown(".pumaSection2")    });
+    $(section).stop().slideDown(100, "swing"); //(150, function(){        pumaSlideDown(".pumaSection2")    });
 };
 
 function pumaSlideUp(section) {
-    clearTimeout([section]);
-    $(section).stop(true, true).slideUp(100); //, function () {        pumaSlideUp(".pumaSection2")    });
+    $(section).stop().slideUp(100, "swing"); //, function () {        pumaSlideUp(".pumaSection2")    });
 };
