@@ -7,6 +7,11 @@
     $('#locationDropDown').on("change", function () {
         displayPIDinputs();
     });
+    $('#testcellChangelog_item_dropDown').on("change", function () {
+        if ($('#testcellChangelog_workType_dropDown').children("option").filter(":selected").text() == "Software") {
+            displayIODetails();
+        }
+    });
 };
 
 //// code below from Ben to allow proper selection of drop-down value

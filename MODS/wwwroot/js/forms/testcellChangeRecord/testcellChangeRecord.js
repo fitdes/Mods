@@ -15,15 +15,33 @@ function displayIODetails() {
         ioInputs(true);
     }
     else {
+        if (true) {
+
+        }
         ioInputs(false);
     }
-}
+};
 
-function pidInputs(enabled) {
-    if (enabled) { }
-    else { }
-}
+function ioInputs(enabled) {
+    var pSwitchLabel = document.getElementById('testcellChangelog_pSwitch');
+    var dSwitchLabel = document.getElementById('testcellChangelog_dSwitch');
+    var slideDivs = [".variableDropDowns"];
+    if (enabled) {
+        for (var i = 0; i < slideDivs.length; i++) {
+            timeoutArray.push(slideDownTimeout(slideDivs[i]));
+        }
+        pSwitchLabel.innerHTML = "I/O:";
+        dSwitchLabel.innerHTML = "Channel number:";
+        $(".variableDropDowns :input").prop("disabled", false);
+        // Populate dropdowns
+    }
+    else {
+        clearTimesAndSlideUp(slideDivs);
 
+        $(".variableDropDowns :input").prop("disabled", true);
+        // Populate dropdowns
+    }
+};
 
 // ##### display PID inputs #####
 function displayPIDinputs() {
@@ -55,33 +73,24 @@ function pidInputs(enabled) {
     };
 };
 
-
 function pumaInputs(enabled) {
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
-    var pumaSections = [".pumaSection1", ".pumaSection2", ".pumaSection3", ".pumaSection4"];
+    var pSwitchLabel = document.getElementById('testcellChangelog_pSwitch');
+    var dSwitchLabel = document.getElementById('testcellChangelog_dSwitch');
+    var slideDivs = [".pumaSection1", ".pumaSection2", ".variableDropDowns", ".pumaSection4"];
     if (enabled) {
         var timeout = 1;
         var timoutAdd = 151;
-        for (var i = 0; i < pumaSections.length; i++) {
-            timeoutArray.push(slideDownTimeout(pumaSections[i], timeout));
+        for (var i = 0; i < slideDivs.length; i++) {
+            timeoutArray.push(slideDownTimeout(slideDivs[i], timeout));
             
             timeout = timeout + timoutAdd;// Needed to prevent jerky movements
         }
-
-        //timeoutArray.push(slideDownTimeout(".pumaSection1", timeout));
-        ////t1 = slideDownTimeout(".pumaSection1", timeout);
-        //timeout = timeout + timoutAdd;
-        //timeoutArray.push(slideDownTimeout(".pumaSection2", timeout));
-        ////t2 = slideDownTimeout(".pumaSection2", timeout);
-        //timeout = timeout + timoutAdd;
-        //timeoutArray.push(slideDownTimeout(".pumaSection3", timeout));
-        ////t3 = slideDownTimeout(".pumaSection3", timeout);
-        //timeout = timeout + timoutAdd;
-        //timeoutArray.push(slideDownTimeout(".pumaSection4", timeout));
-        //t4 = slideDownTimeout(".pumaSection4", timeout);
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
+        pSwitchLabel.innerHTML = "P switch:";
+        dSwitchLabel.innerHTML = "D switch:";
         $(".puma :input").prop("disabled", false);
     }
     else {
@@ -91,13 +100,9 @@ function pumaInputs(enabled) {
                 clearTimeout(timeoutArray[i]);
             }
         };
-        for (var i = 0; i < pumaSections.length; i++) {
-            pumaSlideUp(pumaSections[i]);
+        for (var i = 0; i < slideDivs.length; i++) {
+            defaultSlideUp(slideDivs[i]);
         }
-        //pumaSlideUp(".pumaSection1");
-        //pumaSlideUp(".pumaSection2");
-        //pumaSlideUp(".pumaSection3");
-        //pumaSlideUp(".pumaSection4");
         $(".puma :input").prop("disabled", true);
         // Revert I and D labels
         iTermText.innerHTML = 'I<span style="color: red">*</span>:';
@@ -106,12 +111,28 @@ function pumaInputs(enabled) {
 };
 
 function slideDownTimeout(section, timeout) {
+    if (!timeout) {
+        timeout = 0;
+    }
     var uid = setTimeout(function () {
         $(section).slideDown(80, "swing");
     }, timeout);
     return uid;
 };
 
-function pumaSlideUp(section) {
+function clearTimesAndSlideUp(slideDivs) {
+    if (timeoutArray) {
+        for (var i = 0; i < timeoutArray.length; i++) {
+            clearTimeout(timeoutArray[i]);
+        }
+    };
+    if (slideDivs) {
+        for (var i = 0; i < slideDivs.length; i++) {
+            defaultSlideUp(slideDivs[i]);
+        }
+    }
+};
+
+function defaultSlideUp(section) {
     $(section).slideUp(80, "swing");
 };
