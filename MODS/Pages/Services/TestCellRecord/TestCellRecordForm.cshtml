@@ -101,9 +101,9 @@
             @* Add hidden div with disabled inputs for PID values *@
             <div class="aP_right">
                 <div class="aP_left">
-                    <div class="aP_left puma pumaSection3 wide90">
+                    <div class="aP_left puma pumaSection3 wide98">
                         <div class="accordionTextDiv">P switch:</div>
-                        <select class="formInput wide90" id="testcellChangelog_pSwitch_dropDown" asp-for="cellChangelogPID.pSwitch">
+                        <select class="formInput fullWidth" id="testcellChangelog_pSwitch_dropDown" asp-for="cellChangelogPID.pSwitch">
                             @Html.Raw(FormInputs.DropDowns("testcellChangelog_pSwitch"))
                         </select>
                         <span asp-validation-for="cellChangelogPID.pSwitch"></span>
@@ -112,7 +112,7 @@
                         <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
 
                         <div class="accordionTextDiv">D switch:</div>
-                        <select class="formInput wide90" id="testcellChangelog_dSwitch_dropDown" asp-for="cellChangelogPID.dSwitch">
+                        <select class="formInput fullWidth" id="testcellChangelog_dSwitch_dropDown" asp-for="cellChangelogPID.dSwitch">
                             @Html.Raw(FormInputs.DropDowns("testcellChangelog_dSwitch"))
                         </select>
                         <span asp-validation-for="cellChangelogPID.dSwitch"></span>

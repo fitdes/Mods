@@ -4,7 +4,9 @@
     displayPIDinputs();
 };
 
-var t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+// For making aesthetic moves
+//var t1 = 0, t2 = 0, t3 = 0, t4 = 0;
+var timeoutArray = [];
 
 // ##### display software I/O values #####
 function displayIODetails() {
@@ -57,32 +59,45 @@ function pidInputs(enabled) {
 function pumaInputs(enabled) {
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
+    var pumaSections = [".pumaSection1", ".pumaSection2", ".pumaSection3", ".pumaSection4"];
     if (enabled) {
-
         var timeout = 1;
         var timoutAdd = 151;
-        t1 = slideDownTimeout(".pumaSection1", timeout);
-        timeout = timeout + timoutAdd;
-        t2 = slideDownTimeout(".pumaSection2", timeout);
-        timeout = timeout + timoutAdd;
-        t3 = slideDownTimeout(".pumaSection3", timeout);
-        timeout = timeout + timoutAdd;
-        t4 = slideDownTimeout(".pumaSection4", timeout);
+        for (var i = 0; i < pumaSections.length; i++) {
+            timeoutArray.push(slideDownTimeout(pumaSections[i], timeout));
+            
+            timeout = timeout + timoutAdd;// Needed to prevent jerky movements
+        }
+
+        //timeoutArray.push(slideDownTimeout(".pumaSection1", timeout));
+        ////t1 = slideDownTimeout(".pumaSection1", timeout);
+        //timeout = timeout + timoutAdd;
+        //timeoutArray.push(slideDownTimeout(".pumaSection2", timeout));
+        ////t2 = slideDownTimeout(".pumaSection2", timeout);
+        //timeout = timeout + timoutAdd;
+        //timeoutArray.push(slideDownTimeout(".pumaSection3", timeout));
+        ////t3 = slideDownTimeout(".pumaSection3", timeout);
+        //timeout = timeout + timoutAdd;
+        //timeoutArray.push(slideDownTimeout(".pumaSection4", timeout));
+        //t4 = slideDownTimeout(".pumaSection4", timeout);
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
         $(".puma :input").prop("disabled", false);
     }
     else {
-        if (t1) {
-            clearTimeout(t1);
-            clearTimeout(t2);
-            clearTimeout(t3);
-            clearTimeout(t4);
+        // Clears timeouts for sliders
+        if (timeoutArray) {
+            for (var i = 0; i < timeoutArray.length; i++) {
+                clearTimeout(timeoutArray[i]);
+            }
         };
-        pumaSlideUp(".pumaSection1");
-        pumaSlideUp(".pumaSection2");
-        pumaSlideUp(".pumaSection3");
-        pumaSlideUp(".pumaSection4");
+        for (var i = 0; i < pumaSections.length; i++) {
+            pumaSlideUp(pumaSections[i]);
+        }
+        //pumaSlideUp(".pumaSection1");
+        //pumaSlideUp(".pumaSection2");
+        //pumaSlideUp(".pumaSection3");
+        //pumaSlideUp(".pumaSection4");
         $(".puma :input").prop("disabled", true);
         // Revert I and D labels
         iTermText.innerHTML = 'I<span style="color: red">*</span>:';
@@ -90,9 +105,6 @@ function pumaInputs(enabled) {
     };
 };
 
-//function pumaSlideDown(section) {
-//    $(section).slideDown(100, "swing");
-//};
 function slideDownTimeout(section, timeout) {
     var uid = setTimeout(function () {
         $(section).slideDown(80, "swing");
