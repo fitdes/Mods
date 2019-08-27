@@ -8,6 +8,7 @@ namespace MODS.Utils.TestEngDb
         public ChannelName()
         {
             AveData = new HashSet<AveData>();
+            CellChangeController = new HashSet<CellChangeController>();
         }
 
         public int ChannelNameId { get; set; }
@@ -16,5 +17,6 @@ namespace MODS.Utils.TestEngDb
         public DateTime? ChannelNameUpdated { get; set; }
 
         public virtual ICollection<AveData> AveData { get; set; }
+        public virtual ICollection<CellChangeController> CellChangeController { get; set; }
     }
 }

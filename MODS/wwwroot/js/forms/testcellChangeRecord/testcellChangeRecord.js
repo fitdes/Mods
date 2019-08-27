@@ -27,6 +27,8 @@ function ioInputs(enabled) {
     var dSwitchLabel = document.getElementById('testcellChangelog_dSwitch');
     var slideDivs = [".variableDropDowns"];
     if (enabled) {
+        conditionalDropDown('testcellChangelog', 'pSwitch', 'item', null, null, 0);
+        conditionalDropDown('testcellChangelog', 'dSwitch', 'item', null, null, 0);
         for (var i = 0; i < slideDivs.length; i++) {
             timeoutArray.push(slideDownTimeout(slideDivs[i]));
         }

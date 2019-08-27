@@ -98,8 +98,8 @@ namespace MODS.Pages.Services.TestCellRecord
                     .Single()
                     .CellActivityId,
                     Time = DateTime.Now,
-                    Description = cellChangelog.Description,
-                    PidId = pidId
+                    Description = cellChangelog.Description
+                    //PidId = pidId
                 };
                 context.CellChangelog.Add(cellChangelogSubmit);
                 context.SaveChanges();
@@ -111,8 +111,6 @@ namespace MODS.Pages.Services.TestCellRecord
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
-
-
 
         //form submission handler
         public IActionResult OnPostSubmit()

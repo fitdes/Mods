@@ -376,7 +376,7 @@ namespace MODS.Utils.TableUtils
         };
         #endregion
 
-        #region Legacy fuel
+        #region Testcell changelog
         public static List<TableColumn> testCellChangelog = new List<TableColumn>
         {
             ColumnMaker("time","Date"),
@@ -384,22 +384,22 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("(Employee.LastName + \", \" + Employee.FirstName)","Engineer"),
             ColumnMaker("workType.workType1","Work Type"),
             ColumnMaker("cellItem.cellItem1","Cell Item"),
-            ColumnMaker("cellActivity.cellActivity1","Activity"),
-            ColumnMaker("pid.proportional","Proportional Term"),
-            ColumnMaker("pid.integral","Integral Term"),
-            ColumnMaker("pid.derivative","Derivative Term"),
-            ColumnMaker("pid.derivativeT","Derivative Time Term"),
-            ColumnMaker("pid.xMin1", "xMin1"),
-            ColumnMaker("pid.xMax1", "xMax1"),
-            ColumnMaker("pid.yMin1", "yMin1"),
-            ColumnMaker("pid.yMax1", "yMax1"),
-            ColumnMaker("pid.xMin2", "xMin2"),
-            ColumnMaker("pid.xMax2", "xMax2"),
-            ColumnMaker("pid.yMin2", "yMin2"),
-            ColumnMaker("pid.yMax2", "yMax2"),
-            ColumnMaker("pid.pidPSwitch.pidSwitch1","P Switch"),
-            ColumnMaker("pid.pidDSwitch.pidSwitch1","D Switch"),
-            ColumnMaker("description","Description")
+            ColumnMaker("cellActivity.cellActivity1","Activity") //,
+           // ColumnMaker("pid.proportional","Proportional Term"),
+           // ColumnMaker("pid.integral","Integral Term"),
+          //  ColumnMaker("pid.derivative","Derivative Term"),
+           // ColumnMaker("pid.derivativeT","Derivative Time Term"),
+            //ColumnMaker("pid.xMin1", "xMin1"),
+            //ColumnMaker("pid.xMax1", "xMax1"),
+            //ColumnMaker("pid.yMin1", "yMin1"),
+            //ColumnMaker("pid.yMax1", "yMax1"),
+            //ColumnMaker("pid.xMin2", "xMin2"),
+            //ColumnMaker("pid.xMax2", "xMax2"),
+            //ColumnMaker("pid.yMin2", "yMin2"),
+            //ColumnMaker("pid.yMax2", "yMax2"),
+            //ColumnMaker("pid.pidPSwitch.pidSwitch1","P Switch"),
+            //ColumnMaker("pid.pidDSwitch.pidSwitch1","D Switch"),
+            //ColumnMaker("description","Description")
         };
         #endregion
 
