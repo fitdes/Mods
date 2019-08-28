@@ -11,6 +11,6 @@ namespace MODS.Utils.TestCellChangelogUtils
         public string ChannelType { get; set; } = "default";
         public int? ChannelNumber { get; set; } = 0;
         public string ChannelName { get; set; }
-
+        public string NewChannelName { get; set; } = null;
     }
 }
