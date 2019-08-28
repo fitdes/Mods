@@ -21,6 +21,7 @@ namespace MODS.Pages.Services.TestCellRecord
     {
         //cell changelog
         public TestCellChangelog cellChangelog { get; set; }
+
         public TestCellChangelogPID cellChangelogPID { get; set; }
 
         public void OnGet()
@@ -34,63 +35,50 @@ namespace MODS.Pages.Services.TestCellRecord
             {
                 //engineer name
                 string[] name = cellChangelog.Engineer.Split(new[] { ' ' }, 2);
-                int? pidId = null;
+                int cellChangeId = 0;
                 int locationId = context.LocationType
                     .Where(x => x.LocationType1 == cellChangelog.Testcell)
                     .Single()
                     .LocationTypeId;
                 int[] pumaArray = { 1, 2, 9, 10, 13 };
-                //PID values if used
-                if (context.WorkType
-                    .Where(x => x.WorkType1 == cellChangelog.WorkType)
+                bool isPuma = pumaArray.Contains(locationId) ? true : false;
+
+
+
+                //Specific details if available
+                if (context.CellWorkType
+                    .Where(x => x.CellWorkType1 == cellChangelog.WorkType)
                     .Single()
-                    .WorkTypeId == 1)
+                    .CellWorkTypeId == 1)
                 {
-                    Pid pid = new Pid
-                    {
-                        Proportional = cellChangelogPID.pidP,
-                        Integral = cellChangelogPID.pidI,
-                        Derivative = cellChangelogPID.pidD
-                    };
-                    // if Puma
-                    if (pumaArray.Contains(locationId))
-                    {
-                        pid.DerivativeT = cellChangelogPID.pidT1;
-                        pid.XMin1 = cellChangelogPID.xMin1;
-                        pid.XMax1 = cellChangelogPID.xMax1;
-                        pid.YMin1 = cellChangelogPID.yMin1;
-                        pid.YMax1 = cellChangelogPID.yMax1;
-                        pid.XMin2 = cellChangelogPID.xMin2;
-                        pid.XMax2 = cellChangelogPID.xMax2;
-                        pid.YMin2 = cellChangelogPID.yMin2;
-                        pid.YMax2 = cellChangelogPID.yMax2;
-                        pid.PidPswitchId = context.PidSwitch
-                    .Where(x => x.PidSwitch1 == cellChangelogPID.pSwitch)
+                    cellChangeId = SubmitTable.SubmitPIDValues(cellChangelogPID, context, isPuma);
+                }
+                else if (context.CellComponentId
+                    .Where(x => x.CellComponent == cellChangelog.Component)
                     .Single()
-                    .PidSwitchId;
-                        pid.PidDswitchId = context.PidSwitch
-                    .Where(x => x.PidSwitch1 == cellChangelogPID.dSwitch)
-                    .Single()
-                    .PidSwitchId;
-                    }
-                    context.Pid.Add(pid);
-                    context.SaveChanges();
-                    pidId = pid.PidId;
+                    .CellComponentId1 == 14)
+                {
+                    cellChangeId = SubmitTable.SubmitPIDValues(cellChangelogPID, context, isPuma);
+                }
+                else
+                {
+                    cellChangeId = SubmitTable.GetCellChangeId(context, 1);
                 }
 
-                CellChangelog cellChangelogSubmit = new CellChangelog
+
+                CellChangelogV3 cellChangelogSubmit = new CellChangelogV3
                 {
                     LocationTypeId = locationId,
                     EmployeeId = context.Employees
                     .Where(x => x.FirstName == name[0] && x.LastName == name[1])
                     .Single().
                     EmployeeId,
-                    WorkTypeId = context.WorkType
+                    CellWorkTypeId = context.WorkType
                     .Where(x => x.WorkType1 == cellChangelog.WorkType)
                     .Single()
                     .WorkTypeId,
-                    CellItemId = context.CellItem
-                    .Where(x => x.CellItem1 == cellChangelog.Item)
+                    CellComponentId = context.CellItem
+                    .Where(x => x.CellItem1 == cellChangelog.Component)
                     .Single()
                     .CellItemId,
                     CellActivityId = context.CellActivity
@@ -98,10 +86,10 @@ namespace MODS.Pages.Services.TestCellRecord
                     .Single()
                     .CellActivityId,
                     Time = DateTime.Now,
-                    Description = cellChangelog.Description
-                    //PidId = pidId
+                    Description = cellChangelog.Description,
+                    CellChangeId = cellChangeId
                 };
-                context.CellChangelog.Add(cellChangelogSubmit);
+                context.CellChangelogV3.Add(cellChangelogSubmit);
                 context.SaveChanges();
             }
         }

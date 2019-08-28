@@ -28,10 +28,12 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<CellChangeType> CellChangeType { get; set; }
         public virtual DbSet<CellChangelog> CellChangelog { get; set; }
         public virtual DbSet<CellChangelogV3> CellChangelogV3 { get; set; }
+        public virtual DbSet<CellComponentId> CellComponentId { get; set; }
         public virtual DbSet<CellItem> CellItem { get; set; }
+        public virtual DbSet<CellWorkType> CellWorkType { get; set; }
         public virtual DbSet<ChannelCompatibility> ChannelCompatibility { get; set; }
+        public virtual DbSet<ChannelDescription> ChannelDescription { get; set; }
         public virtual DbSet<ChannelName> ChannelName { get; set; }
-        public virtual DbSet<ChannelTypeV2> ChannelTypeV2 { get; set; }
         public virtual DbSet<ChannelTypes> ChannelTypes { get; set; }
         public virtual DbSet<Coolant> Coolant { get; set; }
         public virtual DbSet<CoolantType> CoolantType { get; set; }
@@ -352,9 +354,9 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CellChangeId).HasColumnName("cellChangeId");
 
-                entity.Property(e => e.ChannelNameId).HasColumnName("channelNameId");
+                entity.Property(e => e.ChannelDescriptionId).HasColumnName("channelDescriptionId");
 
-                entity.Property(e => e.ChannelTypeId).HasColumnName("channelTypeId");
+                entity.Property(e => e.ChannelNameId).HasColumnName("channelNameId");
 
                 entity.HasOne(d => d.CellChange)
                     .WithMany(p => p.CellChangeController)
@@ -362,17 +364,17 @@ namespace MODS.Utils.TestEngDb
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangeController_cellChange");
 
+                entity.HasOne(d => d.ChannelDescription)
+                    .WithMany(p => p.CellChangeController)
+                    .HasForeignKey(d => d.ChannelDescriptionId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangeController_channelTypev2");
+
                 entity.HasOne(d => d.ChannelName)
                     .WithMany(p => p.CellChangeController)
                     .HasForeignKey(d => d.ChannelNameId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangeController_channelName");
-
-                entity.HasOne(d => d.ChannelType)
-                    .WithMany(p => p.CellChangeController)
-                    .HasForeignKey(d => d.ChannelTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChangeController_channelTypev2");
             });
 
             modelBuilder.Entity<CellChangePid>(entity =>
@@ -549,11 +551,63 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("time")
                     .HasColumnType("smalldatetime");
 
+                entity.HasOne(d => d.CellActivity)
+                    .WithMany(p => p.CellChangelogV3)
+                    .HasForeignKey(d => d.CellActivityId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_v3_cellActivity");
+
                 entity.HasOne(d => d.CellChange)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.CellChangeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelogv3_cellChange");
+
+                entity.HasOne(d => d.CellComponent)
+                    .WithMany(p => p.CellChangelogV3)
+                    .HasForeignKey(d => d.CellComponentId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_v3_cellComponentId");
+
+                entity.HasOne(d => d.CellWorkType)
+                    .WithMany(p => p.CellChangelogV3)
+                    .HasForeignKey(d => d.CellWorkTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_v3_cellWorkType");
+
+                entity.HasOne(d => d.CellWorkTypeNavigation)
+                    .WithMany(p => p.CellChangelogV3)
+                    .HasForeignKey(d => d.CellWorkTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_v3_workType");
+
+                entity.HasOne(d => d.Employee)
+                    .WithMany(p => p.CellChangelogV3)
+                    .HasForeignKey(d => d.EmployeeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_v3_employees");
+
+                entity.HasOne(d => d.LocationType)
+                    .WithMany(p => p.CellChangelogV3)
+                    .HasForeignKey(d => d.LocationTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChangelog_v3_locationType");
+            });
+
+            modelBuilder.Entity<CellComponentId>(entity =>
+            {
+                entity.HasKey(e => e.CellComponentId1);
+
+                entity.ToTable("cellComponentId");
+
+                entity.Property(e => e.CellComponentId1).HasColumnName("cellComponentId");
+
+                entity.Property(e => e.CellComponent)
+                    .IsRequired()
+                    .HasColumnName("cellComponent")
+                    .HasMaxLength(50);
+
+                entity.Property(e => e.CellWorkTypeId).HasColumnName("cellWorkTypeId");
             });
 
             modelBuilder.Entity<CellItem>(entity =>
@@ -576,6 +630,18 @@ namespace MODS.Utils.TestEngDb
                     .HasConstraintName("FK_cellItem_workType");
             });
 
+            modelBuilder.Entity<CellWorkType>(entity =>
+            {
+                entity.ToTable("cellWorkType");
+
+                entity.Property(e => e.CellWorkTypeId).HasColumnName("cellWorkTypeId");
+
+                entity.Property(e => e.CellWorkType1)
+                    .IsRequired()
+                    .HasColumnName("cellWorkType")
+                    .HasMaxLength(50);
+            });
+
             modelBuilder.Entity<ChannelCompatibility>(entity =>
             {
                 entity.ToTable("channelCompatibility");
@@ -587,6 +653,31 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.IsDsg).HasColumnName("isDSG");
 
                 entity.Property(e => e.IsPuma).HasColumnName("isPUMA");
+            });
+
+            modelBuilder.Entity<ChannelDescription>(entity =>
+            {
+                entity.ToTable("channelDescription");
+
+                entity.Property(e => e.ChannelDescriptionId).HasColumnName("channelDescriptionId");
+
+                entity.Property(e => e.ChannelCompatibilityId).HasColumnName("channelCompatibilityId");
+
+                entity.Property(e => e.ChannelNumber).HasColumnName("channelNumber");
+
+                entity.Property(e => e.ChannelTypesId).HasColumnName("channelTypesId");
+
+                entity.HasOne(d => d.ChannelCompatibility)
+                    .WithMany(p => p.ChannelDescription)
+                    .HasForeignKey(d => d.ChannelCompatibilityId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_channelTypev2_channelCompatibility");
+
+                entity.HasOne(d => d.ChannelTypes)
+                    .WithMany(p => p.ChannelDescription)
+                    .HasForeignKey(d => d.ChannelTypesId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_channelType_channelTypes");
             });
 
             modelBuilder.Entity<ChannelName>(entity =>
@@ -607,43 +698,13 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.NormName).HasColumnName("normName");
             });
 
-            modelBuilder.Entity<ChannelTypeV2>(entity =>
-            {
-                entity.HasKey(e => e.ChannelTypeId)
-                    .HasName("PK_channelTypev2");
-
-                entity.ToTable("channelType_v2");
-
-                entity.Property(e => e.ChannelTypeId).HasColumnName("channelTypeId");
-
-                entity.Property(e => e.ChannelCompatibilityId).HasColumnName("channelCompatibilityId");
-
-                entity.Property(e => e.ChannelNumber).HasColumnName("channelNumber");
-
-                entity.Property(e => e.ChannelType)
-                    .IsRequired()
-                    .HasColumnName("channelType")
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
-
-                entity.Property(e => e.ChannelTypesId).HasColumnName("channelTypesId");
-
-                entity.HasOne(d => d.ChannelCompatibility)
-                    .WithMany(p => p.ChannelTypeV2)
-                    .HasForeignKey(d => d.ChannelCompatibilityId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_channelTypev2_channelCompatibility");
-
-                entity.HasOne(d => d.ChannelTypes)
-                    .WithMany(p => p.ChannelTypeV2)
-                    .HasForeignKey(d => d.ChannelTypesId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_channelTypev2_channelTypes");
-            });
-
             modelBuilder.Entity<ChannelTypes>(entity =>
             {
                 entity.ToTable("channelTypes");
+
+                entity.HasIndex(e => e.ChannelTypes1)
+                    .HasName("UQ__channelT__A263381CC67FE518")
+                    .IsUnique();
 
                 entity.Property(e => e.ChannelTypesId).HasColumnName("channelTypesId");
 

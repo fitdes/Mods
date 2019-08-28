@@ -14,8 +14,8 @@ namespace MODS.Utils.TestCellChangelogUtils
         public string Engineer { get; set; }
         [Required(ErrorMessage = "Work Type Required!")]
         public string WorkType { get; set; }
-        [Required(ErrorMessage = "Cell Item Required!")]
-        public string Item { get; set; }
+        [Required(ErrorMessage = "Component Required!")]
+        public string Component { get; set; }
         [Required(ErrorMessage = "Activity Required!")]
         public string Activity { get; set; }
         [Required(ErrorMessage = "Description Required!")]

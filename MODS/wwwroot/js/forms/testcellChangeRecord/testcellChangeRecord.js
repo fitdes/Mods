@@ -23,24 +23,21 @@ function displayIODetails() {
 };
 
 function ioInputs(enabled) {
-    var pSwitchLabel = document.getElementById('testcellChangelog_pSwitch');
-    var dSwitchLabel = document.getElementById('testcellChangelog_dSwitch');
-    var slideDivs = [".variableDropDowns"];
+    var descriptionSection = document.getElementById('pidDescription');
+    var slideDivs = ["#cellControllerDescription"];
     if (enabled) {
-        conditionalDropDown('testcellChangelog', 'pSwitch', 'item', null, null, 0);
-        conditionalDropDown('testcellChangelog', 'dSwitch', 'item', null, null, 0);
-        for (var i = 0; i < slideDivs.length; i++) {
-            timeoutArray.push(slideDownTimeout(slideDivs[i]));
-        }
-        pSwitchLabel.innerHTML = "I/O:";
-        dSwitchLabel.innerHTML = "Channel number:";
-        $(".variableDropDowns :input").prop("disabled", false);
+        //for (var i = 0; i < slideDivs.length; i++) {
+        //    timeoutArray.push(slideDownTimeout(slideDivs[i]));
+        //}
+        $("#cellControllerDescription").stop().slideDown(150);
+
+        $(".cellControllerDropDowns :input").prop("disabled", false);
         // Populate dropdowns
     }
     else {
         clearTimesAndSlideUp(slideDivs);
 
-        $(".variableDropDowns :input").prop("disabled", true);
+        $(".cellControllerDropDowns :input").prop("disabled", true);
         // Populate dropdowns
     }
 };
@@ -57,9 +54,10 @@ function displayPIDinputs() {
 };
 
 function pidInputs(enabled) {
+    ioInputs(!enabled);
     if (enabled) {
-        $("#pidInputs :input").prop("disabled", false);
-        $("#pidInputs").stop().slideDown(150);
+        $("#pidDescription :input").prop("disabled", false);
+        $("#pidDescription").stop().slideDown(150);
         var locDdown = document.getElementById('locationDropDown').value;
         if (locDdown === "Cell01" || locDdown === "Cell02" || locDdown === "Cell09" || locDdown === "Cell10") {
             pumaInputs(true);
@@ -69,8 +67,8 @@ function pidInputs(enabled) {
         }
     }
     else {
-        $("#pidInputs :input").prop("disabled", true);
-        $("#pidInputs").stop().slideUp(150);
+        $("#pidDescription :input").prop("disabled", true);
+        $("#pidDescription").stop().slideUp(150);
         pumaInputs(false);
     };
 };
@@ -78,21 +76,17 @@ function pidInputs(enabled) {
 function pumaInputs(enabled) {
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
-    var pSwitchLabel = document.getElementById('testcellChangelog_pSwitch');
-    var dSwitchLabel = document.getElementById('testcellChangelog_dSwitch');
     var slideDivs = [".pumaSection1", ".pumaSection2", ".variableDropDowns", ".pumaSection4"];
     if (enabled) {
         var timeout = 1;
         var timoutAdd = 151;
         for (var i = 0; i < slideDivs.length; i++) {
             timeoutArray.push(slideDownTimeout(slideDivs[i], timeout));
-            
+
             timeout = timeout + timoutAdd;// Needed to prevent jerky movements
         }
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
-        pSwitchLabel.innerHTML = "P switch:";
-        dSwitchLabel.innerHTML = "D switch:";
         $(".puma :input").prop("disabled", false);
     }
     else {

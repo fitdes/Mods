@@ -12,6 +12,7 @@
             displayIODetails();
         }
     });
+
 };
 
 //// code below from Ben to allow proper selection of drop-down value
