@@ -2,13 +2,16 @@
 @model MODS.Pages.LoginLogout.NewUserModel
 @using MODS.Utils.FormUtils;
 @{
-	//page to allow (admins only) to add new users
+    //page to allow (admins only) to add new users
 
-	ViewData["Title"] = "New User Form";
+    ViewData["Title"] = "New User Form";
 
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
+    ViewData["AccessLevels"] = new int[] { 1 };
 
-	ViewData["AccessLevels"] = new int[] { 1 };
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
+
+    // if redirected show reason
+    string retryMessage = HttpContext.Session.GetString(GlobalSessionNames.redirectMessage);
 }
 
 <head>
@@ -16,54 +19,56 @@
 </head>
 
 <body>
+    <form autocomplete="off" spellcheck="false" method="post">
+        <div class="formTextDiv red">
+            @retryMessage
+        </div>
+        <div class="formTextDiv grey">First Name<span style="color: red">*</span>:</div>
+        <input class="formInput" asp-for="user.FirstName" />
+        <span asp-validation-for="user.FirstName"></span>
 
-	<form autocomplete="off" spellcheck="false" method="post">
+        <div class="formTextDiv grey">Last Name<span style="color: red">*</span>:</div>
+        <input class="formInput" asp-for="user.LastName" />
+        <span asp-validation-for="user.LastName"></span>
 
-		<div class="formTextDiv grey">First Name<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="user.FirstName" />
-		<span asp-validation-for="user.FirstName"></span>
+        <div class="formTextDiv grey">Username<span style="color: red">*</span>:</div>
+        <input class="formInput" asp-for="user.Username" />
+        <span asp-validation-for="user.Username"></span>
 
-		<div class="formTextDiv grey">Last Name<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="user.LastName" />
-		<span asp-validation-for="user.LastName"></span>
+        <div class="formTextDiv grey">Job Title:</div>
+        <input class="formInput" asp-for="user.Title" />
+        <span asp-validation-for="user.Title"></span>
 
-		<div class="formTextDiv grey">Username<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="user.Username" />
-		<span asp-validation-for="user.Username"></span>
+        <div class="formTextDiv grey">(Internal) Email<span style="color: red">*</span>:</div>
+        <input class="formInput" asp-for="user.Email" />
+        <span asp-validation-for="user.Email"></span>
 
-		<div class="formTextDiv grey">Job Title:</div>
-		<input class="formInput" asp-for="user.Title" />
-		<span asp-validation-for="user.Title"></span>
+        <div class="formTextDiv grey">(Internal) Phone #:</div>
+        <input class="formInput" asp-for="user.Phone" />
+        <span asp-validation-for="user.Phone"></span>
 
-		<div class="formTextDiv grey">(Internal) Email<span style="color: red">*</span>:</div>
-		<input class="formInput" asp-for="user.Email" />
-		<span asp-validation-for="user.Email"></span>
+        <div class="formTextDiv grey">Access Level<span style="color: red">*</span>:</div>
+        <select class="formInput" asp-for="user.AccessLevel">@Html.Raw(FormInputs.DropDowns("newUser_accessLevels"))</select>
+        <span asp-validation-for="user.AccessLevel"></span>
 
-		<div class="formTextDiv grey">(Internal) Phone #:</div>
-		<input class="formInput" asp-for="user.Phone" />
-		<span asp-validation-for="user.Phone"></span>
+        <hr />
 
-		<div class="formTextDiv grey">Access Level<span style="color: red">*</span>:</div>
-		<select class="formInput" asp-for="user.AccessLevel">@Html.Raw(FormInputs.DropDowns("newUser_accessLevels"))</select>
-		<span asp-validation-for="user.AccessLevel"></span>
+        <div class="formTextDiv red">
+            Password will be automatically set to "password".<br />
+            User will be prompted to change on first login.
+        </div>
 
-		<hr />
+        <hr />
 
-		<div class="formTextDiv red">
-			Password will be automatically set to "password".<br />
-			User will be prompted to change on first login.
-		</div>
+        <div class="formSubmitButtonDiv">
+            <button class="formSubmitButton fB1">Submit</button>
+        </div>
 
-		<hr />
+    </form>
 
-		<div class="formSubmitButtonDiv">
-			<button class="formSubmitButton fB1">Submit</button>
-		</div>
 
-	</form>
-
-	@section scripts {
-		@await Html.PartialAsync("_ValidationScriptsPartial")
-	}
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
 
 </body>
