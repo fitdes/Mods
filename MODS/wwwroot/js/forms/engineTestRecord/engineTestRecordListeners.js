@@ -91,7 +91,9 @@
 		conditionalAutoFill('engineTestRecord', 'emsCal', 'engNum', 0, false);
 		conditionalAutoFill('engineTestRecord', 'location', 'engNum', 0, false, false);
 		//build tank dropdown with correct selected value
-		testRecordLoadTank($(this).val());
+		if ($(this).val()) {
+			testRecordLoadTank($(this).val());
+		}
 		//form submit button and associated text etc.
 		$("#engineTestRecord_submit_div").prop("hidden", false);
 		$("#submit_hr").prop("hidden", false);
@@ -104,7 +106,9 @@
 		//test record history table --> unhide container and send ajax call
 		$("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
 		$("#oilSamplesWarning").prop("hidden", true);
-		tableTestRecord($(this).val());
+		if ($(this).val()) {
+			tableTestRecord($(this).val());
+		}
 		setTimeout(function () {
 			if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
 				//hide/show health check inputs based on number of cylinders

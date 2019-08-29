@@ -9,8 +9,8 @@
 
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
-	int[] accessLevels = { 1, 2 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2 };
+	
 }
 
 <head>

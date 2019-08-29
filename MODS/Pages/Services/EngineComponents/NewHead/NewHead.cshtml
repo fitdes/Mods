@@ -8,8 +8,8 @@
 
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/NewHead/NewHead_EnterMenu");
 
-	int[] accessLevels = { 1, 2 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2 };
+	
 
 	string formType = null;
 	int cylNo = 0;

@@ -179,7 +179,7 @@ namespace MODS.FormsTablesLib
 			html += "</label>";
 			html += "<br />";
 			html += "</div>";
-			//filter by value or range
+			//filter by value or range or less/greater than a given value
 			html += $"<div class=\"filterSortDiv\" id=\"fS_{tableType}ValueOrRange\" style=\"display: none\">";
 			html += "<div class=\"filterSortTextDiv\">Filter Type:</div>";
 			html += "<label>";

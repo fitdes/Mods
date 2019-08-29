@@ -15,8 +15,8 @@
     //table
     var (viewHtml, _) = BuildTable.Build("FuelLegacy", "single");
 
-    int[] accessLevels = { 1, 2, 3 };
-    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
+    
 }
 
 <head>

@@ -5,9 +5,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Pages\Services\OilSampleData\**" />
     <Compile Remove="wwwroot\js\charting\**" />
+    <Content Remove="Pages\Services\OilSampleData\**" />
     <Content Remove="wwwroot\js\charting\**" />
+    <EmbeddedResource Remove="Pages\Services\OilSampleData\**" />
     <EmbeddedResource Remove="wwwroot\js\charting\**" />
+    <None Remove="Pages\Services\OilSampleData\**" />
     <None Remove="wwwroot\js\charting\**" />
   </ItemGroup>
 
@@ -31,7 +35,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="BuildWebCompiler" Version="1.12.405" />
     <PackageReference Include="Chart.js" Version="2.8.0" />
     <PackageReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
@@ -55,7 +58,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Pages\Services\OilSampleData\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

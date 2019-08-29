@@ -7,8 +7,8 @@
 
 	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineConfiguration/EngineConfiguration_MainMenu");
 
-	int[] accessLevels = { 1, 2 };
-	HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+	ViewData["AccessLevels"] = new int[] { 1, 2 };
+	
 
 	//reset form session storage variables
 	ClearSession.Form("engineConfig");
