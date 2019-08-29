@@ -6,10 +6,9 @@
 
     ViewData["Title"] = "New User Form";
 
-    HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
+    ViewData["AccessLevels"] = new int[] { 1 };
 
-    int[] accessLevels = { 1 };
-    HttpContext.Session.SetObject(LoginSessionNames.accessLevels, accessLevels);
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/LoginLogout/NewUser");
 
     // if redirected show reason
     string retryMessage = HttpContext.Session.GetString(GlobalSessionNames.redirectMessage);
