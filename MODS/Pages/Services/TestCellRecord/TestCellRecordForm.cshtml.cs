@@ -52,13 +52,23 @@ namespace MODS.Pages.Services.TestCellRecord
                 //Get name into database if doesn't exist
                 if (cellChangelogController.NewChannelName != null)
                 {
-                    ChannelName channelName = new ChannelName
+                    if (!context.ChannelName
+                        .Any(x => x.ChannelName1 == cellChangelogController.NewChannelName))
                     {
-                        ChannelName1 = cellChangelogController.NewChannelName,
-                        NormName = cellChangelogChannelName.IsNorm,
-                        ChannelNameUpdated = DateTime.Now
-                        // ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
-                    };
+                        ChannelName channelName = new ChannelName
+                        {
+                            ChannelName1 = cellChangelogController.NewChannelName,
+                            ChannelNameUpdated = DateTime.Now
+                        };
+                        if (isPuma)
+                        {
+                            channelName.NormName = cellChangelogController.isNorm;
+                        }
+                    }
+                    else
+                    {
+                        HttpContext.Session.SetString(FormSubmitSessionNames.minorError, "Channel name already exists - new channel not added. For channel modifications please use the channel edit service.");
+                    }
                 }
 
                 //Specific details if available

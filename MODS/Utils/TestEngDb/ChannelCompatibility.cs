@@ -7,7 +7,7 @@ namespace MODS.Utils.TestEngDb
     {
         public ChannelCompatibility()
         {
-            ChannelDescription = new HashSet<ChannelDescription>();
+            Channels = new HashSet<Channels>();
         }
 
         public int ChannelCompatibilityId { get; set; }
@@ -15,6 +15,6 @@ namespace MODS.Utils.TestEngDb
         public short IsCadet { get; set; }
         public short IsDsg { get; set; }
 
-        public virtual ICollection<ChannelDescription> ChannelDescription { get; set; }
+        public virtual ICollection<Channels> Channels { get; set; }
     }
 }
