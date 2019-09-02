@@ -283,57 +283,99 @@ function AjaxDownload(section, range) {
         }
         else {
             // download all data
-
-            //ajax call vars
-            var pathname = window.location.pathname;
-            var handler = "?handler=ExportAllData";
-            var actionpath = pathname + handler;
-            // export visible
-            var myChart = echarts.init(document.getElementById('chart_' + section));
-            var axis = myChart.getModel().option.xAxis[0];
-            if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
-                // Find min and max start time from input boxes
-                var date_from = $("#from_" + section + "_1").val();
-                var date_to = $("#to_" + section + "_1").val();
-            }
-            else {
-                //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
-                var date_from = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
-                var date_to = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
-            };
-            var dropDown = "cellDropDown_" + section + "_1";
-            var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
+            ajaxDownloadAll(section, range);
         };
-        //ajaxType = 'POST';
-        //ajaxUrl = actionpath;
-        //ajaxData = new Object();
-        //ajaxData.locID = locID_dd;
-        //ajaxData.from = date_from;
-        //ajaxData.to = date_to;
-        //ajaxDataType = 'JSON';
-        //ajaxSuccessFun = downloadDataset;
-        //ajaxErrorMessage = null;
-        //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun);
+        //    //ajax call vars
+        //    var pathname = window.location.pathname;
+        //    var handler = "?handler=ExportAllData";
+        //    var actionpath = pathname + handler;
+        //    // export visible
+        //    var myChart = echarts.init(document.getElementById('chart_' + section));
+        //    var axis = myChart.getModel().option.xAxis[0];
+        //    if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
+        //        // Find min and max start time from input boxes
+        //        var date_from = $("#from_" + section + "_1").val();
+        //        var date_to = $("#to_" + section + "_1").val();
+        //    }
+        //    else {
+        //        //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
+        //        var date_from = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
+        //        var date_to = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
+        //    };
+        //    var dropDown = "cellDropDown_" + section + "_1";
+        //    var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
+        //};
+        ////ajaxType = 'POST';
+        ////ajaxUrl = actionpath;
+        ////ajaxData = new Object();
+        ////ajaxData.locID = locID_dd;
+        ////ajaxData.from = date_from;
+        ////ajaxData.to = date_to;
+        ////ajaxDataType = 'JSON';
+        ////ajaxSuccessFun = downloadDataset;
+        ////ajaxErrorMessage = null;
+        ////CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun);
 
-        $.ajax({
-            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-            type: 'POST',
-            url: actionpath,
-            data: {
-                locID: locID_dd,
-                from: date_from,
-                to: date_to
-            },
-            ContentType: "application/Json;Charset=utf-8",
-            dataType: 'json',
-            success: function (retData) {
-                downloadDataset(retData);
-            },
-            error: function () {
-                alert("AJAX request failed. Contact support");
-            }
-        })
+        //$.ajax({
+        //    headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        //    type: 'POST',
+        //    url: actionpath,
+        //    data: {
+        //        locID: locID_dd,
+        //        from: date_from,
+        //        to: date_to
+        //    },
+        //    ContentType: "application/Json;Charset=utf-8",
+        //    dataType: 'json',
+        //    success: function (retData) {
+        //        downloadDataset(retData);
+        //    },
+        //    error: function () {
+        //        alert("AJAX request failed. Contact support");
+        //    }
+        //});
     };
+};
+
+function ajaxDownloadAll(section, range) {
+    // download all data
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=ExportAllData";
+    var actionpath = pathname + handler;
+    // export visible
+    var myChart = echarts.init(document.getElementById('chart_' + section));
+    var axis = myChart.getModel().option.xAxis[0];
+    if (axis.rangeStart === 'undefined' || axis.rangeStart === null) {
+        // Find min and max start time from input boxes
+        var date_from = $("#from_" + section + "_1").val();
+        var date_to = $("#to_" + section + "_1").val();
+    }
+    else {
+        //https://stackoverflow.com/questions/42503988/echarts-datazoom-event-does-not-return-timestamp-but-only-percentages
+        var date_from = moment(axis.rangeStart).format('DD/MM/YYYY HH:mm');
+        var date_to = moment(axis.rangeEnd).format('DD/MM/YYYY HH:mm');
+    };
+    var dropDown = "cellDropDown_" + section + "_1";
+    var locID_dd = parseInt(document.getElementById(dropDown).selectedIndex, 10) + 1;
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+            locID: locID_dd,
+            from: date_from,
+            to: date_to
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'json',
+        success: function (retData) {
+            downloadDataset(retData);
+        },
+        error: function () {
+            alert("AJAX request failed. Contact support");
+        }
+    });
 };
 
 function ajaxAddChart(section) {
@@ -359,120 +401,120 @@ function ajaxAddChart(section) {
 };
 
 function tableFilterSort(sortFilter, tableName, newSortColumn) {
-	//sort column
-	if (newSortColumn === undefined) {
-		newSortColumn = "default";
-	}
-	var previousSortColumn = $(this).data("sortColumn");
-	//sort order
-	var newSortOrder;
-	var previousSortOrder = $(this).data("sortOrder");
-	//if column has changed --> sort ASC by default
-	if (previousSortColumn !== undefined && previousSortColumn != newSortColumn) {
-		newSortOrder = "ASC";
-	}
-	else {
-		//if sorting for first time (undefined)
-		if (previousSortOrder === undefined) {
-			newSortOrder = "ASC";
-		}
-		else {
-			//alternate
-			if (previousSortOrder == "ASC") {
-				newSortOrder = "DESC";
-			}
-			else {
-				newSortOrder = "ASC";
-			}
-		}
-	}
-	//generic ajax call
+    //sort column
+    if (newSortColumn === undefined) {
+        newSortColumn = "default";
+    }
+    var previousSortColumn = $(this).data("sortColumn");
+    //sort order
+    var newSortOrder;
+    var previousSortOrder = $(this).data("sortOrder");
+    //if column has changed --> sort ASC by default
+    if (previousSortColumn !== undefined && previousSortColumn != newSortColumn) {
+        newSortOrder = "ASC";
+    }
+    else {
+        //if sorting for first time (undefined)
+        if (previousSortOrder === undefined) {
+            newSortOrder = "ASC";
+        }
+        else {
+            //alternate
+            if (previousSortOrder == "ASC") {
+                newSortOrder = "DESC";
+            }
+            else {
+                newSortOrder = "ASC";
+            }
+        }
+    }
+    //generic ajax call
     var col = null;
-	var values = new Array();
+    var values = new Array();
     if (sortFilter == "filter") {
         col = $("input[name='" + tableName + "FilterInputs']:checked").val();
         values.push($("#fS_" + tableName + "Select").val());
-	}
-	else if (sortFilter == "filterByRange") {
-		col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-		values.push($("#fS_" + tableName + "RangeSlider").slider("values", 0));
-		values.push($("#fS_" + tableName + "RangeSlider").slider("values", 1));
-	}
-	else if (sortFilter == "sort") {
-		col = newSortColumn;
-		values.push(newSortOrder);
-	}
-	var pathname = window.location.pathname;
-	var handler = "?handler=BuildTable";
+    }
+    else if (sortFilter == "filterByRange") {
+        col = $("input[name='" + tableName + "FilterInputs']:checked").val();
+        values.push($("#fS_" + tableName + "RangeSlider").slider("values", 0));
+        values.push($("#fS_" + tableName + "RangeSlider").slider("values", 1));
+    }
+    else if (sortFilter == "sort") {
+        col = newSortColumn;
+        values.push(newSortOrder);
+    }
+    var pathname = window.location.pathname;
+    var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
     $.ajax({
         dataType: 'json',
         url: actionpath,
-		type: 'POST',
+        type: 'POST',
         headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
         data: {
             sortFilter: sortFilter,
-			column: col,
-			values: values,
+            column: col,
+            values: values,
             tableName: tableName
         },
-		success: function (data) {
-			//set new table data as table html
+        success: function (data) {
+            //set new table data as table html
             var dataArr = $.parseJSON(data);
-			$("#" + tableName + "Table").html(dataArr[0]);
+            $("#" + tableName + "Table").html(dataArr[0]);
 
-			//sort
+            //sort
             if ((sortFilter.indexOf("sort") >= 0) || (sortFilter.indexOf("Sort") >= 0)) {
-				$("#fS_" + tableName + "SortCurrentDiv").html(dataArr[1]);
-				//re-add header listeners
-				addHeaderListeners(tableName);
-				//add/remove sort arrow
-				var table = $("#" + tableName + "Table")[0];
-				for (var i = 0; i < table.rows[0].cells.length; i++) {
-					let j = i;
-					if ($(table.rows[0].cells[j]).html() == col) {
-						if (values == "ASC") {
-							//up arrow
-							$(table.rows[0].cells[j]).removeClass("sortDesc");
-							$(table.rows[0].cells[j]).addClass("sortAsc");
-						}
-						else {
-							//down arrow
-							$(table.rows[0].cells[j]).removeClass("sortAsc");
-							$(table.rows[0].cells[j]).addClass("sortDesc");
-						}
-					}
-					else {
-						//remove all
-						$(table.rows[0].cells[j]).removeClass("sortAsc");
-						$(table.rows[0].cells[j]).removeClass("sortDesc");
-					}
-				}
-			}
+                $("#fS_" + tableName + "SortCurrentDiv").html(dataArr[1]);
+                //re-add header listeners
+                addHeaderListeners(tableName);
+                //add/remove sort arrow
+                var table = $("#" + tableName + "Table")[0];
+                for (var i = 0; i < table.rows[0].cells.length; i++) {
+                    let j = i;
+                    if ($(table.rows[0].cells[j]).html() == col) {
+                        if (values == "ASC") {
+                            //up arrow
+                            $(table.rows[0].cells[j]).removeClass("sortDesc");
+                            $(table.rows[0].cells[j]).addClass("sortAsc");
+                        }
+                        else {
+                            //down arrow
+                            $(table.rows[0].cells[j]).removeClass("sortAsc");
+                            $(table.rows[0].cells[j]).addClass("sortDesc");
+                        }
+                    }
+                    else {
+                        //remove all
+                        $(table.rows[0].cells[j]).removeClass("sortAsc");
+                        $(table.rows[0].cells[j]).removeClass("sortDesc");
+                    }
+                }
+            }
 
-			//filter
+                //filter
             else {
-				$("#fS_" + tableName + "FilterCurrentDiv").html(dataArr[1]);
-				//reset filter
-				if (sortFilter.indexOf("reset") >= 0) {
-					$("input[name=" + tableName + "FilterInputs]").val(["default"]);
+                $("#fS_" + tableName + "FilterCurrentDiv").html(dataArr[1]);
+                //reset filter
+                if (sortFilter.indexOf("reset") >= 0) {
+                    $("input[name=" + tableName + "FilterInputs]").val(["default"]);
                     filterDropDownHide(tableName);
-				}
-				addHeaderListeners(tableName);
+                }
+                addHeaderListeners(tableName);
             }
         },
         error: function () {
             alert("AJAX Request Failed");
         }
-	});
-	//store sort values
-	$(this).data("sortColumn", col);
-	$(this).data("sortOrder", values);
+    });
+    //store sort values
+    $(this).data("sortColumn", col);
+    $(this).data("sortOrder", values);
 };
 
 function tableTestRecord(value) {
-	var values = new Array();
-	values.push(value);
+    var values = new Array();
+    values.push(value);
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
@@ -483,8 +525,8 @@ function tableTestRecord(value) {
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         data: {
             sortFilter: "filter",
-			column: null,
-			values: values,
+            column: null,
+            values: values,
             tableName: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
         },
         success: function (data) {
@@ -512,35 +554,35 @@ function tableTestRecord(value) {
 };
 
 function testRecordLoadTank(engNum) {
-	//build dropdown
-	conditionalDropDown("engineTestRecord", "tank");
-	//get value
-	var pathname = window.location.pathname;
-	var handler = "?handler=LoadTank";
-	var actionpath = pathname + handler;
-	$.ajax({
-		dataType: 'json',
-		url: actionpath,
-		type: 'POST',
-		headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-		data: {
-			engNum: engNum
-		},
-		success: function (data) {
-			//select value
-			$("#engineTestRecord_tank_dropDown option[value=" + data + "]").prop("selected", true);
-		},
-		error: function () {
-			alert("AJAX Request Failed");
-		}
-	});	
+    //build dropdown
+    conditionalDropDown("engineTestRecord", "tank");
+    //get value
+    var pathname = window.location.pathname;
+    var handler = "?handler=LoadTank";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            engNum: engNum
+        },
+        success: function (data) {
+            //select value
+            $("#engineTestRecord_tank_dropDown option[value=" + data + "]").prop("selected", true);
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
 }
 
 function testRecordCheckTank() {
-	//get values
+    //get values
     var locationType = $("#engineTestRecord_location_input").val();
-	var tankType = $("#engineTestRecord_tank_dropDown").val();
-	//tank dropdown
+    var tankType = $("#engineTestRecord_tank_dropDown").val();
+    //tank dropdown
     var pathname = window.location.pathname;
     var handler = "?handler=CheckTank";
     var actionpath = pathname + handler;
