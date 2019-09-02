@@ -54,7 +54,7 @@ namespace MODS.Utils.TestCellChangelogUtils
             int cellChangeType = 2;
             int cellChangeId = GetCellChangeId(context, cellChangeType);
 
-            #region This is combined with statement below
+            #region Combined with statement below
             //int tempChanNameId = context.ChannelName
             //    .Where(x => x.ChannelName1 == cellChangelogController.ChannelName)
             //    .Single()
@@ -64,8 +64,7 @@ namespace MODS.Utils.TestCellChangelogUtils
             CellChangeController cellChangeController = new CellChangeController
             {
                 CellChangeId = cellChangeId,
-
-                #region This is combined with statement below
+                #region Combined with statement below
                 //ChannelsId = context.Channels
                 //.Where(x => x.ChannelNameId == tempChanNameId)
                 //.Single()
@@ -79,6 +78,8 @@ namespace MODS.Utils.TestCellChangelogUtils
                 .Single()
                 .ChannelsId
             };
+            context.CellChangeController.Add(cellChangeController);
+            context.SaveChanges();
 
             return cellChangeId;
         }

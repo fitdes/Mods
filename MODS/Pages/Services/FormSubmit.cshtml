@@ -1,18 +1,20 @@
 ﻿@page
 @model MODS.Pages.FormSubmitModel
 @{
-	Layout = "_LayoutLoginlogout";
-	ViewData["Title"] = "Submission Successful";
+    Layout = "_LayoutLoginlogout";
+    ViewData["Title"] = "Submission Successful";
 
-	(string formType, string heading1, string heading2, string value1, string value2) = Model.SubmitData();
+    (string formType, string heading1, string heading2, string value1, string value2) = Model.SubmitData();
 
-	//no redirect on this page --> to avoid having someone start a form, leave to go and get some info to fill it in...
-	//...come back to submit and get redirected and lose all their data
+    //no redirect on this page --> to avoid having someone start a form, leave to go and get some info to fill it in...
+    //...come back to submit and get redirected and lose all their data
 
-	//new component forms --> no redirect buttons, instructions to close + return to form instead
-	bool newComponent = false;
-	newComponent = Request.Cookies["subFormCookie"] != null ? true : false;
-	Response.Cookies.Delete("subFormCookie");
+    //new component forms --> no redirect buttons, instructions to close + return to form instead
+    bool newComponent = false;
+    newComponent = Request.Cookies["subFormCookie"] != null ? true : false;
+    Response.Cookies.Delete("subFormCookie");
+
+    string retryMessage = HttpContext.Session.GetString(FormSubmitSessionNames.minorError);
 }
 
 <head>
@@ -20,45 +22,48 @@
 </head>
 
 <body>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv largeText center">Form Submitted Successfully!</div>
-	</div>
-	<hr />
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv grey">Form Type:</div>
-		<div class="loginLogoutTextDiv largeText">@formType</div>
-	</div>
-	<div class="loginLogoutDiv">
-		<div class="loginLogoutTextDiv grey">@heading1</div>
-		<div class="loginLogoutTextDiv largeText">@value1</div>
-	</div>
-	@if (heading2 != null)
-	{
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutTextDiv grey">@heading2</div>
-			<div class="loginLogoutTextDiv largeText">@value2</div>
-		</div>
-	}
-	<hr />
-	@if (newComponent)
-	{
-		<div class="loginLogoutDiv">
-			<div class="loginLogoutTextDiv grey">
-				New Component Data Submitted.
-				Close this tab/window and return to parent form.<br />
-				New component will be selectable using dropdown boxes.
-			</div>
-		</div>
-	}
-	else
-	{
-		<div class="loginLogoutButtonDiv">
-			<form asp-page-handler="HomePage" method="post">
-				<button class="loginLogoutButton lLB2_left" type="submit">Home Page</button>
-			</form>
-			<form asp-page-handler="PreviousPage" method="post">
-				<button class="loginLogoutButton lLB2_right" type="submit">Previous Page/Menu</button>
-			</form>
-		</div>
-	}
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv largeText center">Form Submitted Successfully!</div>
+    </div>
+    <hr />
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">Form Type:</div>
+        <div class="loginLogoutTextDiv largeText">@formType</div>
+    </div>
+    <div class="loginLogoutDiv">
+        <div class="loginLogoutTextDiv grey">@heading1</div>
+        <div class="loginLogoutTextDiv largeText">@value1</div>
+    </div>
+    @if (heading2 != null)
+    {
+        <div class="loginLogoutDiv">
+            <div class="loginLogoutTextDiv grey">@heading2</div>
+            <div class="loginLogoutTextDiv largeText">@value2</div>
+        </div>
+    }
+    <hr />
+    @if (newComponent)
+    {
+        <div class="loginLogoutDiv">
+            <div class="loginLogoutTextDiv grey">
+                New Component Data Submitted.
+                Close this tab/window and return to parent form.<br />
+                New component will be selectable using dropdown boxes.
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="formTextDiv red">
+            @retryMessage
+        </div>
+        <div class="loginLogoutButtonDiv">
+            <form asp-page-handler="HomePage" method="post">
+                <button class="loginLogoutButton lLB2_left" type="submit">Home Page</button>
+            </form>
+            <form asp-page-handler="PreviousPage" method="post">
+                <button class="loginLogoutButton lLB2_right" type="submit">Previous Page/Menu</button>
+            </form>
+        </div>
+    }
 </body>
