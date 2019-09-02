@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MODS.Utils.TestCellChangelogUtils
 {
-    public class TestCellChangelogController
+    public class InternalTestCellChangelogController
     {
         public string ChannelType { get; set; } = "default";
         public int? ChannelNumber { get; set; } = 0;

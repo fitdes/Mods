@@ -20,13 +20,13 @@ namespace MODS.Pages.Services.TestCellRecord
     public class TestCellRecordFormModel : PageModel
     {
         //cell changelog
-        public TestCellChangelog cellChangelog { get; set; }
+        public InternalTestCellChangelog cellChangelog { get; set; }
 
-        public TestCellChangelogPID cellChangelogPID { get; set; }
+        public InternalTestCellChangelogPID cellChangelogPID { get; set; }
 
-        public TestCellChangelogController cellChangelogController { get; set; }
+        public InternalTestCellChangelogController cellChangelogController { get; set; }
 
-        public TestCellChangelogChannelName cellChangelogChannelName { get; set; }
+        public InternalTestCellChangelogChannelName cellChangelogChannelName { get; set; }
 
         public void OnGet()
         {
@@ -49,7 +49,7 @@ namespace MODS.Pages.Services.TestCellRecord
                 int[] pumaArray = { 1, 2, 9, 10, 13 };
                 bool isPuma = pumaArray.Contains(locationId) ? true : false;
 
-                //Get name into database if doesn't exist
+                // submit channel name into database if doesn't exist
                 if (cellChangelogController.NewChannelName != null)
                 {
                     if (!context.ChannelName
@@ -77,20 +77,19 @@ namespace MODS.Pages.Services.TestCellRecord
                     .Single()
                     .CellWorkTypeId == 1)
                 {
-                    cellChangeId = SubmitTable.SubmitPIDValues(cellChangelogPID, context, isPuma);
+                    cellChangeId = SubmitEFTable.SubmitPIDValues(cellChangelogPID, context, isPuma);
                 }
                 else if (context.CellComponentId
                     .Where(x => x.CellComponent == cellChangelog.Component)
                     .Single()
                     .CellComponentId1 == 14)
                 {
-                    cellChangeId = SubmitTable.SubmitControllerValues(cellChangelogController, context, isPuma);
+                    cellChangeId = SubmitEFTable.SubmitControllerValues(cellChangelogController, context, isPuma);
                 }
                 else
                 {
-                    cellChangeId = SubmitTable.GetCellChangeId(context, 1);
+                    cellChangeId = SubmitEFTable.GetCellChangeId(context, 1);
                 }
-
 
                 CellChangelogV3 cellChangelogSubmit = new CellChangelogV3
                 {

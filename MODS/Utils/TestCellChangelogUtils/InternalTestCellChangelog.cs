@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MODS.Utils.TestCellChangelogUtils
 {
-    public class TestCellChangelog
+    public class InternalTestCellChangelog
     {
         [Required(ErrorMessage = "Test Cell Required!")]
         public string Testcell { get; set; }

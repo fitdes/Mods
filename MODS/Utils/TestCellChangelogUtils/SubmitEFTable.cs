@@ -6,9 +6,9 @@ using MODS.Utils.TestEngDb;
 
 namespace MODS.Utils.TestCellChangelogUtils
 {
-    public static class SubmitTable
+    public static class SubmitEFTable
     {
-        public static int SubmitPIDValues(TestCellChangelogPID cellChangelogPID, TestEngContext context, bool isPuma)
+        public static int SubmitPIDValues(InternalTestCellChangelogPID cellChangelogPID, TestEngContext context, bool isPuma)
         {
             //get cellChangeId
             int cellChangeType = 3;
@@ -48,30 +48,36 @@ namespace MODS.Utils.TestCellChangelogUtils
             return cellChangeId;
         }
 
-        public static int SubmitControllerValues(TestCellChangelogController cellChangelogController, TestEngContext context, bool isPuma)
+        public static int SubmitControllerValues(InternalTestCellChangelogController cellChangelogController, TestEngContext context, bool isPuma)
         {
             //get cellChangeId
             int cellChangeType = 2;
             int cellChangeId = GetCellChangeId(context, cellChangeType);
 
-
+            #region This is combined with statement below
+            //int tempChanNameId = context.ChannelName
+            //    .Where(x => x.ChannelName1 == cellChangelogController.ChannelName)
+            //    .Single()
+            //    .ChannelNameId;
+            #endregion
 
             CellChangeController cellChangeController = new CellChangeController
             {
                 CellChangeId = cellChangeId,
-                ChannelNameId = context.ChannelName
-                .Where(x => x.ChannelName1 == cellChangelogController.ChannelName)
+
+                #region This is combined with statement below
+                //ChannelsId = context.Channels
+                //.Where(x => x.ChannelNameId == tempChanNameId)
+                //.Single()
+                //.ChannelsId
+                #endregion
+                ChannelsId = context.Channels
+                .Where(x => x.ChannelNameId == context.ChannelName
+                .Where(y => y.ChannelName1 == cellChangelogController.ChannelName)
                 .Single()
-                .ChannelNameId
-            
-                //ChannelDescriptionId = context.ChannelDescription
-                //.Where(x => x.)
-
-
-
-                //                public string ChannelType { get; set; } = "default";
-                //public int? ChannelNumber { get; set; } = 0;
-                //public string ChannelName { get; set; }
+                .ChannelNameId)
+                .Single()
+                .ChannelsId
             };
 
             return cellChangeId;

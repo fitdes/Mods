@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MODS.Utils.TestCellChangelogUtils
 {
-    public class TestCellChangelogPID
+    public class InternalTestCellChangelogPID
     {
         private const string errorMessage = "Must be a number with up to five (5) decimal places";
         [Required(ErrorMessage = "Proportional Term Required!")]
