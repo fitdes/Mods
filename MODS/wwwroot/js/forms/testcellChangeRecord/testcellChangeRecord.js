@@ -1,7 +1,7 @@
 ﻿function testcellChangeRecordLoad() {
     //pre-load Item list
     conditionalDropDown('testcellChangelog', 'item', 'workType', null, null, 0);
-    displayPIDinputs();
+    displayInputs();
 };
 
 // For making aesthetic moves
@@ -39,22 +39,27 @@ function ioInputs(enabled) {
 
         $(".cellControllerDropDowns :input").prop("disabled", true);
         // Populate dropdowns
-    }
+    };
 };
 
 // ##### display PID inputs #####
-function displayPIDinputs() {
+function displayInputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
     if (typeDdown.value === "PID Tuning") {
         pidInputs(true);
     }
+    else if (typeDdown.value === "Software") {
+        displayIODetails();
+        pidInputs(false);
+    }
     else {
         pidInputs(false);
+        displayIODetails();
     }
 };
 
 function pidInputs(enabled) {
-    ioInputs(!enabled);
+  //  ioInputs(!enabled);
     if (enabled) {
         $("#pidDescription :input").prop("disabled", false);
         $("#pidDescription").stop().slideDown(150);

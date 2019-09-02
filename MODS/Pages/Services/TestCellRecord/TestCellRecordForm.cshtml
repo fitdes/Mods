@@ -66,23 +66,7 @@
             <span asp-validation-for="cellChangelog.Activity"></span>
         </div>
         <hr />
-        <div class="aP_full cellControllerDropDowns" id="cellControllerDescription" style="display:none">
-            <div class="aP_left">
-                <div class="accordionTextDiv" id="testcellChangelog_pSwitch">I/O:</div>
-                <select class="formInput wide90" id="testcellChangelog_pSwitch_dropDown" asp-for="cellChangelogPID.pSwitch">
-                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_pSwitch"))
-                </select>
-                <span asp-validation-for="cellChangelogPID.pSwitch"></span>
-            </div>
-            <div class="aP_right">
-                <div class="accordionTextDiv" id="testcellChangelog_dSwitch">Channel number:</div>
-                <select class="formInput wide90" id="testcellChangelog_dSwitch_dropDown" asp-for="cellChangelogPID.dSwitch">
-                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_dSwitch"))
-                </select>
-                <span asp-validation-for="cellChangelogPID.dSwitch"></span>
-            </div>
-            <hr />
-        </div>
+        <!--#region PID-->
         <div class="aP_full" id="pidDescription">
             <div class="aP_left">
                 <div class="aP_left">
@@ -110,10 +94,10 @@
                         @Html.Raw(FormInputs.DropDowns("testcellChangelog_pSwitch"))
                     </select>
                     <span asp-validation-for="cellChangelogPID.pSwitch"></span>
-                    @* ## blank row for a buffer ## *@
+                    @* ## blank spacer row ## *@
                     <div class="blank" style="visibility:hidden"> blank </div>
                     <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
-                    @* ## blank row for a buffer ## *@
+                    @* ## blank spacer row ## *@
                     <div class="accordionTextDiv" id="testcellChangelog_dSwitch">D switch:</div>
                     <select class="formInput wide90" id="testcellChangelog_dSwitch_dropDown" asp-for="cellChangelogPID.dSwitch">
                         @Html.Raw(FormInputs.DropDowns("testcellChangelog_dSwitch"))
@@ -122,38 +106,73 @@
                 </div>
             </div>
             @* Add hidden div with disabled inputs for PID values *@
-            <div class="aP_right pumaSection4">
-                <div class="aP_left puma">
-                    <div class="formTextDiv">x-min 1:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMin1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.xMin1"></span>
-                    <div class="formTextDiv">x-max 1:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMax1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.xMax1"></span>
-                    <div class="formTextDiv">y-min 1:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMin1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.yMin1"></span>
-                    <div class="formTextDiv">y-max 1:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMax1" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.yMax1"></span>
+            <div class="aP_right">
+                <div class="aP_left_third wide1">
+                    <!--#region blank spacer rows -->
+                    <div class="blank" style="visibility:hidden"> blank </div>
+                    <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                    <div class="blank" style="visibility:hidden"> blank </div>
+                    <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                    <div class="blank" style="visibility:hidden"> blank </div>
+                    <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
+
+                    <!--#endregion-->
                 </div>
-                <div class="aP_right puma">
-                    <div class="formTextDiv">x-min 2:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMin2" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.xMin2"></span>
-                    <div class="formTextDiv">x-max 2:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMax2" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.xMax2"></span>
-                    <div class="formTextDiv">y-min 2:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMin2" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.yMin2"></span>
-                    <div class="formTextDiv">y-max 2:</div>
-                    <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMax2" value="" disabled="disabled" />
-                    <span asp-validation-for="cellChangelogPID.yMax2"></span>
+                <div class="pumaSection4">
+                    <div class="aP_mid_third puma">
+                        <div class="formTextDiv">x-min 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMin1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.xMin1"></span>
+                        <div class="formTextDiv">x-max 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMax1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.xMax1"></span>
+                        <div class="formTextDiv">y-min 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMin1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.yMin1"></span>
+                        <div class="formTextDiv">y-max 1:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMax1" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.yMax1"></span>
+                    </div>
+                    <div class="aP_right_third puma">
+                        <div class="formTextDiv">x-min 2:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMin2" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.xMin2"></span>
+                        <div class="formTextDiv">x-max 2:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.xMax2" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.xMax2"></span>
+                        <div class="formTextDiv">y-min 2:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMin2" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.yMin2"></span>
+                        <div class="formTextDiv">y-max 2:</div>
+                        <input class="formInput wide90 puma" type="text" asp-for="cellChangelogPID.yMax2" value="" disabled="disabled" />
+                        <span asp-validation-for="cellChangelogPID.yMax2"></span>
+                    </div>
                 </div>
+
             </div>
             <hr class="aP_full" />
         </div>
+        <!--#endregion-->
+        <!--#region IO-->
+        <div class="aP_full cellControllerDropDowns" id="cellControllerDescription" style="display:none">
+            <div class="aP_left">
+                <div class="accordionTextDiv" id="testcellChangelog_pSwitch">I/O:</div>
+                <select class="formInput wide90" id="testcellChangelog_pSwitch_dropDown" asp-for="cellChangelogPID.pSwitch">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_pSwitch"))
+                </select>
+                <span asp-validation-for="cellChangelogPID.pSwitch"></span>
+            </div>
+            <div class="aP_right">
+                <div class="accordionTextDiv" id="testcellChangelog_dSwitch">Channel number:</div>
+                <select class="formInput wide90" id="testcellChangelog_dSwitch_dropDown" asp-for="cellChangelogPID.dSwitch">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_dSwitch"))
+                </select>
+                <span asp-validation-for="cellChangelogPID.dSwitch"></span>
+            </div>
+            <hr />
+        </div>
+        <!--#endregion-->
+        <!--#region details-->
         <div class="aP_full">
             <div class="formTextDiv">Details<span style="color: red">*</span>:</div>
             <textarea asp-for="cellChangelog.Description" class="formInput fullWidth" id="cellRecord_Description" data-val-required="Cell Change Description Required!"></textarea>
@@ -161,6 +180,8 @@
         </div>
         <div class="accordionTextDiv" id="required_div"><span style="color: red">*</span> Denotes Required Field</div>
         <hr />
+        <!--#endregion-->
+
         <div class="formSubmitButtonDiv">
             <button class="formSubmitButton fB1" id="cellRecord_submit" type="submit" asp-page-handler="Submit">Submit</button>
         </div>

@@ -2,10 +2,10 @@
     //##### item listener #####
     $('#testcellChangelog_workType_dropDown').on("change", function () {
         conditionalDropDown('testcellChangelog', 'item', 'workType', null, null, 0)
-        displayPIDinputs();
+        displayInputs();
     });
     $('#locationDropDown').on("change", function () {
-        displayPIDinputs();
+        displayInputs();
     });
     $('#testcellChangelog_item_dropDown').on("change", function () {
         if ($('#testcellChangelog_workType_dropDown').children("option").filter(":selected").text() == "Software") {
