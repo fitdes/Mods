@@ -125,12 +125,6 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.AveFileId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_aveData_aveFile");
-
-                entity.HasOne(d => d.ChannelName)
-                    .WithMany(p => p.AveData)
-                    .HasForeignKey(d => d.ChannelNameId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_aveData_channelName");
             });
 
             modelBuilder.Entity<AveFile>(entity =>
@@ -662,7 +656,12 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("channelNameUpdated")
                     .HasColumnType("smalldatetime");
 
-                entity.Property(e => e.NormName).HasColumnName("normName");
+                entity.Property(e => e.NormNameId).HasColumnName("normNameId");
+
+                entity.HasOne(d => d.NormName)
+                    .WithMany(p => p.ChannelName)
+                    .HasForeignKey(d => d.NormNameId)
+                    .HasConstraintName("FK_channelName_normNames");
             });
 
             modelBuilder.Entity<ChannelTypes>(entity =>

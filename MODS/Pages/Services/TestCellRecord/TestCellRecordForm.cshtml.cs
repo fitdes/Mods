@@ -28,6 +28,8 @@ namespace MODS.Pages.Services.TestCellRecord
 
         public InternalTestCellChangelogChannelName cellChangelogChannelName { get; set; }
 
+        public NormNames normNames { get; set; }
+
         public void OnGet()
         {
 
@@ -58,12 +60,9 @@ namespace MODS.Pages.Services.TestCellRecord
                         ChannelName channelName = new ChannelName
                         {
                             ChannelName1 = cellChangelogController.NewChannelName,
-                            ChannelNameUpdated = DateTime.Now
+                            ChannelNameUpdated = DateTime.Now,
+                            NormNameId = cellChangelogController.NormNamesId
                         };
-                        if (isPuma)
-                        {
-                            channelName.NormName = cellChangelogController.isNorm;
-                        }
                     }
                     else
                     {

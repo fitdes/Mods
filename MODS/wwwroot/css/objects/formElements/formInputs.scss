@@ -17,6 +17,10 @@ $borderWidth: 2px;
     outline: none;
 }
 
+.quarterWide{
+    width: 35% !important;
+}
+
 .thirdWide {
     width: 50% !important;
 }
@@ -52,6 +56,11 @@ textarea.formInput {
 .fullWidth {
     width: 100% !important;
 }
+textarea.single {
+    resize: none;
+    height: 30px;    
+}
+
 /* readonly inputs */
 .fI_readOnly {
     color: grey;

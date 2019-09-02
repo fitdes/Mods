@@ -108,14 +108,13 @@
             @* Add hidden div with disabled inputs for PID values *@
             <div class="aP_right">
                 <div class="aP_left_third wide1">
-                    <!--#region blank spacer rows -->
+                    <!--#region blank spacer rows-->
                     <div class="blank" style="visibility:hidden"> blank </div>
                     <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
                     <div class="blank" style="visibility:hidden"> blank </div>
                     <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
                     <div class="blank" style="visibility:hidden"> blank </div>
                     <input class="formInput" type="text" value="" disabled="disabled" style="visibility:hidden" />
-
                     <!--#endregion-->
                 </div>
                 <div class="pumaSection4">
@@ -155,19 +154,48 @@
         <!--#endregion-->
         <!--#region IO-->
         <div class="aP_full cellControllerDropDowns" id="cellControllerDescription" style="display:none">
-            <div class="aP_left">
-                <div class="accordionTextDiv" id="testcellChangelog_pSwitch">I/O:</div>
-                <select class="formInput wide90" id="testcellChangelog_pSwitch_dropDown" asp-for="cellChangelogPID.pSwitch">
-                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_pSwitch"))
+            <div class="aP_left_third">
+                <div class="accordionTextDiv" id="testcellChangelog_chanType">Channel Type:</div>
+                <select class="formInput wide90" id="testcellChangelog_chanType_dropDown" asp-for="cellChangelogController.ChannelType">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_chanType"))
                 </select>
-                <span asp-validation-for="cellChangelogPID.pSwitch"></span>
+                <span asp-validation-for="cellChangelogController.ChannelType"></span>
+
+                <div class="accordionTextDiv" id="testcellChangelog_chanNum">Channel Number:</div>
+                <select class="formInput wide90" id="testcellChangelog_chanNum_dropDown" asp-for="cellChangelogController.ChannelNumber">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_chanNum"))
+                </select>
+                <span asp-validation-for="cellChangelogController.ChannelNumber"></span>
+
+                <div class="accordionTextDiv" id="testcellChangelog_chanName">Channel Name:</div>
+                <select class="formInput wide90" id="testcellChangelog_chanName_dropDown" asp-for="cellChangelogController.ChannelName">
+                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_chanName"))
+                </select>
+                <span asp-validation-for="cellChangelogController.ChannelName"></span>
             </div>
-            <div class="aP_right">
-                <div class="accordionTextDiv" id="testcellChangelog_dSwitch">Channel number:</div>
-                <select class="formInput wide90" id="testcellChangelog_dSwitch_dropDown" asp-for="cellChangelogPID.dSwitch">
-                    @Html.Raw(FormInputs.DropDowns("testcellChangelog_dSwitch"))
+            <div class="aP_mid_third">
+                <!--#region blank spacer rows -->
+                <div class="blank" style="visibility:hidden"> blank </div>
+                <input class="formInput wide90" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                <div class="blank" style="visibility:hidden"> blank </div>
+                <input class="formInput wide90" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                <!--#endregion-->
+                <div class="formTextDiv">New Channel:</div>
+                <textarea asp-for="cellChangelog.Description" class="formInput single wide90" id="cellRecord_NormName"></textarea>
+                <span asp-validation-for="cellChangelog.Description"></span>
+            </div>
+            <div class="aP_right_third">
+                <!--#region blank spacer rows -->
+                <div class="blank" style="visibility:hidden"> blank </div>
+                <input class="formInput wide90" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                <div class="blank" style="visibility:hidden"> blank </div>
+                <input class="formInput wide90" type="text" value="" disabled="disabled" style="visibility:hidden" />
+                <!--#endregion-->
+                <div class="accordionTextDiv" id="testcellChangelog_normName">Norm Name Entry (if valid):</div>
+                <select class="formInput wide90" id="testcellChangelog_normName_dropDown" asp-for="normNames.NormName">
+                    @*@Html.Raw(FormInputs.DropDowns("testcellChangelog_normName"))*@
                 </select>
-                <span asp-validation-for="cellChangelogPID.dSwitch"></span>
+                <span asp-validation-for="normNames.NormName"></span>
             </div>
             <hr />
         </div>

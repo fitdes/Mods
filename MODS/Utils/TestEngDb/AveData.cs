@@ -13,6 +13,5 @@ namespace MODS.Utils.TestEngDb
         public TimeSpan AveTime { get; set; }
 
         public virtual AveFile AveFile { get; set; }
-        public virtual ChannelName ChannelName { get; set; }
     }
 }

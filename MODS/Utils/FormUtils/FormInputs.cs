@@ -126,6 +126,7 @@ namespace MODS.Utils.FormUtils
             {
                 switch (target)
                 {
+                    #region Test Cell Changelog
                     //test cell changelog
                     case "testcellChangelog_engineer":
                         selectedValue = http.HttpContext.Session.GetString(LoginSessionNames.name);
@@ -149,28 +150,44 @@ namespace MODS.Utils.FormUtils
                         query = context.CellItem.Where(x => x.WorkTypeId == wTypeId).OrderBy(x => x.CellItem1).Select(x => x.CellItem1).ToList();
                         break;
                     case "testcellChangelog_pSwitch":
-                        if (condition1 == "Cell Controller")
-                        {
-
-                        }
-                        else
-                        {
-                            int pSw = 3;
-                            query = context.PidSwitch.Where(x => x.PidSwitchId != pSw).OrderBy(x => x.PidSwitchId).Select(x => x.PidSwitch1).ToList();
-                        }
-
+                        int pSw = 3;
+                        query = context.PidSwitch.Where(x => x.PidSwitchId != pSw).OrderBy(x => x.PidSwitchId).Select(x => x.PidSwitch1).ToList();
                         break;
                     case "testcellChangelog_dSwitch":
-                        if (condition1 == "Cell Controller")
-                        {
-
-                        }
-                        else
-                        {
-                            int dSw = 2;
-                            query = context.PidSwitch.Where(x => x.PidSwitchId != dSw).OrderBy(x => x.PidSwitchId).Select(x => x.PidSwitch1).ToList();
-                        }
+                        int dSw = 2;
+                        query = context.PidSwitch.Where(x => x.PidSwitchId != dSw).OrderBy(x => x.PidSwitchId).Select(x => x.PidSwitch1).ToList();
                         break;
+                    case "testcellChangelog_chanType":
+                        query = context.ChannelTypes.Select(x => x.ChannelTypes1).ToList();
+                        break;
+                    case "testcellChangelog_chanNum":
+                        List<int> _nums = Enumerable.Range(1, 2000).ToList();
+                        //query = new List<string>
+                        //{
+                        query = _nums.ConvertAll<string>(x => x.ToString());
+                        //};
+                        break;
+                    case "testcellChangelog_chanName":
+                        //List<string> _query = context.ChannelName
+                        //    .Select(x => x.ChannelName1)
+                        //    .ToList();
+                        //_query.AddRange(context.NormNames
+                        //    .Select(y => y.NormName)
+                        //    .ToList());
+
+                        //query = _query.Sort();
+
+                        query = context.ChannelName
+                            .Select(x => x.ChannelName1)
+                            .ToList();
+                        query.AddRange(context.NormNames
+                            .Select(y => y.NormName)
+                            .ToList());
+                        query.Sort();
+
+                        break;
+
+                    #endregion
                     //new user access levels
                     case "newUser_accessLevels":
                         query = context.EmployeeAccessLevel.Select(x => x.AccessLevel).ToList();

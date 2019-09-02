@@ -16,6 +16,9 @@
   transition: border 0.1s ease-in, background-color 0.1s ease-in;
   outline: none; }
 
+.quarterWide {
+  width: 35% !important; }
+
 .thirdWide {
   width: 50% !important; }
 
@@ -45,6 +48,10 @@ textarea.formInput {
 
 .fullWidth {
   width: 100% !important; }
+
+textarea.single {
+  resize: none;
+  height: 30px; }
 
 /* readonly inputs */
 .fI_readOnly {
