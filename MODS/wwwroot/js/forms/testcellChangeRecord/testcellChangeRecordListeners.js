@@ -12,8 +12,23 @@
             displayIODetails();
         }
     });
-
+    $('#testcellChangelog_chanName_dropDown').on("change", function () {
+        // call Ajax to set Normname and new channel box properties
+        checkChannelType();
+        //ajaxChannelNames($('#testcellChangelog_chanName_dropDown').children("option").filter(":selected").text());
+    });
+    // Initialise
+    checkChannelType();
 };
+
+function checkChannelType() {
+    ajaxChannelNames($('#testcellChangelog_chanName_dropDown').children("option").filter(":selected").text());
+};
+
+
+
+
+
 
 //// code below from Ben to allow proper selection of drop-down value
 //    $('#testcellChangelog_workType_dropDown').on("focus", function () {

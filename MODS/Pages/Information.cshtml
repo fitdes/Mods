@@ -23,28 +23,37 @@
 
 <body>
 
+
     <div class="formHeadingDiv">Site Information</div>
-    <hr />
-    <div class="aP_left">
-        <div class="formTextDiv">
-            MAHLE Online Database System (MODS)<br />
-            Version 0.0 (Pre-Release)<br />
-            Designers: Ben Brook (don't @@ me)/Tom Dwyer (don't @@ him either)
+    <div style="display:flex;">
+        <div style="width:40%; float:left">
+            <hr />
+            <div class="formTextDiv">
+                MAHLE Online Database System (MODS)<br />
+                Version 0.0 (Pre-Release)<br />
+                Designers: Ben Brook (don't @@ me)/Tom Dwyer (don't @@ him either)
+            </div>
+            <hr />
+            <div class="formTextDiv">
+                <a href="/Sitemap">Sitemap</a><br />
+                <a href="mailto:tom.dwyer@gb.mahle.com?Subject=MODS%20Feedback">Contact</a>
+            </div>
+            <hr />
         </div>
-        <hr />
-        <div class="formTextDiv">
-            <a href="/Sitemap">Sitemap</a><br />
-            <a href="mailto:benjamin.brook@gb.mahle.com?Subject=MODS%20Feedback">Contact</a>
-        </div>
-        <hr />
-        <div class="formTextDiv">
-            &copy; MAHLE Powertrain Limited (Northampton, UK), @DateTime.Now.Year
-        </div>
-    </div>
-    <div class="aP_right">
-        @*<video controls="controls" class="quarterWide">
+        <div style="float:right; width:60%">
+            <div class="formTextDiv">
+                Building of MODS
+            </div>
+            <video controls="controls" style="width:100%">
                 <source src="~/images/videos/Clip_480_5sec_6mbps_h264.mp4" type="video/mp4" />
                 Your browser doesn't support the video.
-            </video>*@
+            </video>
+        </div>
     </div>
+    <div class="formTextDiv">
+        &copy; MAHLE Powertrain Limited (Northampton, UK), @DateTime.Now.Year
+    </div>
+
+
+
 </body>

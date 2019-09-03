@@ -179,11 +179,13 @@ namespace MODS.Utils.FormUtils
 
                         query = context.ChannelName
                             .Select(x => x.ChannelName1)
+                            .Where(x => x != null)
                             .ToList();
                         query.AddRange(context.NormNames
                             .Select(y => y.NormName)
                             .ToList());
                         query.Sort();
+                        query.Add("Other: Add Channel");
 
                         break;
 

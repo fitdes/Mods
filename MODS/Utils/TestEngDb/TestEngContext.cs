@@ -94,6 +94,20 @@ namespace MODS.Utils.TestEngDb
             }
         }
 
+        //public static string GetConnectionString()
+        //{
+        //    return Startup.ConnectionString;
+        //}
+
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    if (!optionsBuilder.IsConfigured)
+        //    {
+        //        var con = GetConnectionString();
+        //        optionsBuilder.UseSqlServer(con);
+        //    }
+        //}
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.6-servicing-10079");

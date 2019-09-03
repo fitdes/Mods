@@ -400,6 +400,28 @@ function ajaxAddChart(section) {
     })
 };
 
+function ajaxChannelNames(chanName) {
+    var pathname = window.location.pathname;
+    var handler = "?handler=IsNorm";
+    var actionpath = pathname + handler;
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+            chanName: chanName
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'HTML',
+        success: function (retData) {
+            chanNameBoxes(retData);
+        },
+        error: function () {
+            alert("AJAX request failed. Contact support");
+        }
+    })
+};
+
 function tableFilterSort(sortFilter, tableName, newSortColumn) {
     //sort column
     if (newSortColumn === undefined) {

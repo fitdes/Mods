@@ -1,46 +1,52 @@
 ﻿@page
 @model MODS.Pages.SitemapModel
 @{
-	ViewData["Title"] = "Sitemap";
+    ViewData["Title"] = "Sitemap";
 
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Sitemap");
-	ViewData["Page"] = "/Sitemap";
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Sitemap");
+    ViewData["Page"] = "/Sitemap";
+
+    //access levels --> redirect view component included as part of layout
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+
+    //get user access level
+    string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/formElements.min.css" />
-	<link rel="stylesheet" href="~/css/pages/information/siteMap.min.css" />
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/information/siteMap.min.css" />
 </head>
 
 <body>
-	<div class="formHeadingDiv">Sitemap:</div>
-	<hr />
-	<div class="formTextDiv">
-		<ul class="siteMapLevel1Div">
-			<li>
-				<a href="/Index">Login</a><br />
-				<ul class="siteMapLevel2Div">
-					<li>
-						<a href="/Home">Home Page</a><br />
-						<ul class="siteMapLevel3Div">
-							<li>
-								Services<br />
-								<ul class="siteMapLevel4Div">
-									<li><a href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine Configuration</a></li>
-									<li><a href="/Services/EngineComponents/EngineComponents_MainMenu">Engine Components</a></li>
-									<li><a href="/Services/FuelData/FuelData_MainMenu">Fuel Data</a></li>
-									<li><a href="/Services/Charting/Dash">Data Charts</a></li>
-									<li><a href="/Services/EngineTestRecord/EngineTestRecordForm">Engine Test Records</a></li>
-									<li><a href="/Services/TestCellRecord/TestCellRecordForm_MainMenu">Test Cell Records</a></li>
-									<!-- add other services as they come online, make sure to list access -->
-								</ul>
-							</li>
-						</ul>
-					</li>
-					<li><a href="/Information">Information</a></li>
-					<li><a href="/Sitemap">Sitemap</a></li>
-				</ul>
-			</li>
-		</ul>
-	</div>
+    <div class="formHeadingDiv">Sitemap:</div>
+    <hr />
+    <div class="formTextDiv">
+        <ul class="siteMapLevel1Div">
+            <li>
+                <a href="/Index">Login</a><br />
+                <ul class="siteMapLevel2Div">
+                    <li>
+                        <a href="/Home">Home Page</a><br />
+                        <ul class="siteMapLevel3Div">
+                            <li>
+                                Services<br />
+                                <ul class="siteMapLevel4Div">
+                                    <li><a href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine Configuration</a></li>
+                                    <li><a href="/Services/EngineComponents/EngineComponents_MainMenu">Engine Components</a></li>
+                                    <li><a href="/Services/FuelData/FuelData_MainMenu">Fuel Data</a></li>
+                                    <li><a href="/Services/Charting/Dash">Data Charts</a></li>
+                                    <li><a href="/Services/EngineTestRecord/EngineTestRecordForm">Engine Test Records</a></li>
+                                    <li><a href="/Services/TestCellRecord/TestCellRecordForm_MainMenu">Test Cell Records</a></li>
+                                    <!-- add other services as they come online, make sure to list access -->
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="/Information">Information</a></li>
+                    <li><a href="/Sitemap">Sitemap</a></li>
+                </ul>
+            </li>
+        </ul>
+    </div>
 </body>

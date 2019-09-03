@@ -54,7 +54,7 @@ function displayInputs() {
     }
     else {
         pidInputs(false);
-        displayIODetails();
+        ioInputs(false);
     }
 };
 
@@ -136,4 +136,21 @@ function clearTimesAndSlideUp(slideDivs) {
 
 function defaultSlideUp(section) {
     $(section).slideUp(80, "swing");
+};
+
+function chanNameBoxes(isNorm) {
+    var nameType = document.getElementById('testcellChangelog_normNameFlag');
+    var newName = document.getElementById('testcellChangelog_newChannel');
+    if (isNorm === "true") {
+        nameType.innerHTML = 'MAHLE Standard';
+        newName.style.visibility = "hidden";
+    }
+    else if (isNorm.indexOf("other") !== -1) {
+        nameType.innerHTML = 'Please Enter Channel →';
+        newName.style.visibility = "visible";
+    }
+    else {
+        nameType.innerHTML = 'Uncontrolled / Temporary';
+        newName.style.visibility = "hidden";
+    };
 };
