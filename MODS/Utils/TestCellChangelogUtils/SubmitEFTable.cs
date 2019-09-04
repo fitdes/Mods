@@ -97,36 +97,37 @@ namespace MODS.Utils.TestCellChangelogUtils
             return cellChangeId;
         }
 
-        public static (int chanId, int table) NewChannelName(TestEngContext context, string newChannelName)
+        public static (int chanNameId, int nameTable) NewChannelName(TestEngContext context, string ddChannelName, string newChannelName)
         {
             // to return channelNameId for input into channels table
-            int chanId = 0;
-            int table = 0;
+            int chanNameId = 0;
+            int nameTable = 0; // 1 = mahle channel name; 2 = uncontrolled name
+
+            // check if new channel name is blank
+            string _channelName = newChannelName != null ? newChannelName : ddChannelName;
 
             // submit channel name into database if doesn't exist
-            if (newChannelName != null)
+            if (_channelName != null)
             {
                 // Check existence in MahleName list
                 int mahleNameId = context.NormNames
-                    .Where(x => x.NormName == newChannelName)
-                    .Select(y => y.NormNameId)
-                    .DefaultIfEmpty(0)
-                    .First();
+                .Where(x => x.NormName == _channelName)
+                .Select(y => y.NormNameId)
+                .DefaultIfEmpty(0)
+                .First();
                 if (mahleNameId > 0)
                 {
-                    table = 1;
+                    nameTable = newChannelName != null ? 1 : 0;
                     // Check if in uncontrolled list
                     int? channelNameId = context.ChannelName
                     .Where(x => x.NormNameId == mahleNameId)
-                    .Select(y => y.NormNameId)
+                    .Select(y => y.ChannelNameId)
                     .DefaultIfEmpty(0)
                     .First();
 
                     if (channelNameId > 0)
                     {
-                        //return (int)channelNameId;
-                        chanId = (int)channelNameId;
-                        table = 2;
+                        chanNameId = (int)channelNameId;
                     }
                     else
                     {
@@ -138,49 +139,44 @@ namespace MODS.Utils.TestCellChangelogUtils
                         };
                         context.ChannelName.Add(channelName);
                         context.SaveChanges();
-                        //return channelName.ChannelNameId;
-                        chanId = channelName.ChannelNameId;
+                        chanNameId = channelName.ChannelNameId;
                     }
                 }
                 else
                 {
-                    // not in Mahle name db then check or add to uncontrolled list
+                    //// not in Mahle name db then check or add to uncontrolled list
                     int channelNameId = context.ChannelName
-                        .Where(x => x.ChannelName1 == newChannelName)
+                        .Where(x => x.ChannelName1 == _channelName)
                         .Select(y => y.ChannelNameId)
                         .DefaultIfEmpty(0)
                         .First();
                     if (channelNameId > 0)
                     {
                         //return channelNameId;
-                        chanId = channelNameId;
-                        table = 2;
+                        chanNameId = channelNameId;
+                        nameTable = newChannelName != null ? 2 : 0;
                     }
                     else
                     {
                         // create entry and return channelNameId
                         ChannelName channelName = new ChannelName
                         {
-                            ChannelName1 = newChannelName,
+                            ChannelName1 = _channelName,
                             ChannelNameUpdated = DateTime.Now
                         };
                         context.ChannelName.Add(channelName);
                         context.SaveChanges();
                         //return channelName.ChannelNameId;
-                        chanId = channelName.ChannelNameId;
+                        chanNameId = channelName.ChannelNameId;
                     }
                 }
             }
             else
             {
                 // Channel name from list
-
-                // to do - find where listed and post back info
-
-
-                chanId = -1; // null
+                chanNameId = -1; // null
             }
-            return (chanId, table);
+            return (chanNameId, nameTable);
         }
 
         public static int SubmitChannel(TestEngContext context, int channelNameId, int channelNum, int channelType)
@@ -204,7 +200,7 @@ namespace MODS.Utils.TestCellChangelogUtils
                 {
                     ChannelNumber = channelNum,
                     ChannelTypesId = channelType,
-                    ChannelCompatibilityId = 0,
+                    ChannelCompatibilityId = 1,
                     ChannelNameId = channelNameId
                 };
                 context.Channels.Add(channels);

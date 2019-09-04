@@ -10,9 +10,10 @@ namespace MODS.Utils.TestCellChangelogUtils
     {
         public string ChannelType { get; set; } = "default";
         public int ChannelNumber { get; set; } = 0;
+        public string ChannelName { get; set; }
         private const string errorMessage = "Must be a name with between 2 and 30 characters including underscores";
         [RegularExpression(@"^[a-zA-Z_]\w{1,30}$", ErrorMessage = errorMessage)]
-        public string ChannelName { get; set; } = null;
+        public string NewChannelName { get; set; } = null;
         public int? NormNamesId { get; set; } = 0;
     }
 }

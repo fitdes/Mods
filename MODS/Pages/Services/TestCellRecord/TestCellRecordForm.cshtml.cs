@@ -26,8 +26,6 @@ namespace MODS.Pages.Services.TestCellRecord
 
         public InternalTestCellChangelogController cellChangelogController { get; set; }
 
-
-
         public NormNames normNames { get; set; }
 
         public void OnGet()
@@ -57,16 +55,16 @@ namespace MODS.Pages.Services.TestCellRecord
                 if (context.CellWorkType
                 .Where(x => x.CellWorkType1 == cellChangelog.WorkType)
                 .Single()
-                .CellWorkTypeId == 1)
+                .CellWorkTypeId == 1) // 1 = CellWorkTypeId SQL entry ID for PID modification
                 {
                     cellChangeId = SubmitEFTable.SubmitPIDValues(cellChangelogPID, context, isPuma);
                 }
                 else if (context.CellComponentId
                 .Where(x => x.CellComponent == cellChangelog.Component)
                 .Single()
-                .CellComponentId1 == 14)
+                .CellComponentId1 == 14) // 14 == CellComponentId1 SQL entry ID for Cell Controller modification                
                 {
-                    (int channelNameId, int tableId) = SubmitEFTable.NewChannelName(context, cellChangelogController.ChannelName);
+                    (int channelNameId, int tableId) = SubmitEFTable.NewChannelName(context, cellChangelogController.ChannelName, cellChangelogController.NewChannelName);
 
                     if (tableId == 1)
                     {

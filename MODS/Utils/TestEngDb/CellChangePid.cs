@@ -23,5 +23,7 @@ namespace MODS.Utils.TestEngDb
         public int CellChangeId { get; set; }
 
         public virtual CellChange CellChange { get; set; }
+        public virtual PidSwitch PidDswitch { get; set; }
+        public virtual PidSwitch PidPswitch { get; set; }
     }
 }

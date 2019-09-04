@@ -94,20 +94,6 @@ namespace MODS.Utils.TestEngDb
             }
         }
 
-        //public static string GetConnectionString()
-        //{
-        //    return Startup.ConnectionString;
-        //}
-
-        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        //{
-        //    if (!optionsBuilder.IsConfigured)
-        //    {
-        //        var con = GetConnectionString();
-        //        optionsBuilder.UseSqlServer(con);
-        //    }
-        //}
-
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.HasAnnotation("ProductVersion", "2.2.6-servicing-10079");
@@ -446,6 +432,16 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.CellChangeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangePID_cellChange");
+
+                entity.HasOne(d => d.PidDswitch)
+                    .WithMany(p => p.CellChangePidPidDswitch)
+                    .HasForeignKey(d => d.PidDswitchId)
+                    .HasConstraintName("FK_cellChangePID_pidSwitch1");
+
+                entity.HasOne(d => d.PidPswitch)
+                    .WithMany(p => p.CellChangePidPidPswitch)
+                    .HasForeignKey(d => d.PidPswitchId)
+                    .HasConstraintName("FK_cellChangePID_pidSwitch");
             });
 
             modelBuilder.Entity<CellChangeType>(entity =>
@@ -662,8 +658,8 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.ChannelNameId).HasColumnName("channelNameId");
 
                 entity.Property(e => e.ChannelName1)
-                    .IsRequired()
                     .HasColumnName("channelName")
+                    .HasMaxLength(50)
                     .IsUnicode(false);
 
                 entity.Property(e => e.ChannelNameUpdated)

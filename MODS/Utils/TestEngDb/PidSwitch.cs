@@ -7,6 +7,8 @@ namespace MODS.Utils.TestEngDb
     {
         public PidSwitch()
         {
+            CellChangePidPidDswitch = new HashSet<CellChangePid>();
+            CellChangePidPidPswitch = new HashSet<CellChangePid>();
             PidPidDswitch = new HashSet<Pid>();
             PidPidPswitch = new HashSet<Pid>();
         }
@@ -14,6 +16,8 @@ namespace MODS.Utils.TestEngDb
         public int PidSwitchId { get; set; }
         public string PidSwitch1 { get; set; }
 
+        public virtual ICollection<CellChangePid> CellChangePidPidDswitch { get; set; }
+        public virtual ICollection<CellChangePid> CellChangePidPidPswitch { get; set; }
         public virtual ICollection<Pid> PidPidDswitch { get; set; }
         public virtual ICollection<Pid> PidPidPswitch { get; set; }
     }
