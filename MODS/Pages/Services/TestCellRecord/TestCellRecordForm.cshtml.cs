@@ -37,10 +37,6 @@ namespace MODS.Pages.Services.TestCellRecord
         {
             using (TestEngContext context = new TestEngContext())
             {
-                int cellChangeId = 0;
-
-                //int channelNameId;
-
                 string[] name = _cellChangelog.Engineer.Split(new[] { ' ' }, 2);
 
                 int locationId = context.LocationType
@@ -51,20 +47,25 @@ namespace MODS.Pages.Services.TestCellRecord
                 int[] pumaArray = { 1, 2, 9, 10, 13 };
                 bool isPuma = pumaArray.Contains(locationId) ? true : false;
 
+                int? cellChangePIDId;
+                int? cellChangeChannelsId;
+
+                //int channelNameId;
+
                 //Specific details if available
                 if (context.CellWorkType
                 .Where(x => x.CellWorkType1 == _cellChangelog.WorkType)
                 .Single()
                 .CellWorkTypeId == 1) // 1 = CellWorkTypeId SQL entry ID for PID modification
                 {
-                    cellChangeId = SubmitEFTable.SubmitPIDValues(_cellChangelogPID, context, isPuma);
+                    cellChangePIDId = SubmitEFTable.SubmitPIDValues(_cellChangelogPID, context, isPuma);
                 }
                 else if (context.CellComponent
                 .Where(x => x.CellComponent1 == _cellChangelog.Component)
                 .Single()
                 .CellComponentId == 14) // 14 == CellComponentId1 SQL entry ID for Cell Controller modification                
                 {
-                    (int channelNameId, int tableId) = SubmitEFTable.NewChannelName(context, _cellChangelogController.ChannelName, _cellChangelogController.NewChannelName);
+                    (cellChangeChannelsId, int tableId) = SubmitEFTable.NewChannelName(context, _cellChangelogController.ChannelName, _cellChangelogController.NewChannelName);
 
                     if (tableId == 1)
                     {
@@ -87,16 +88,15 @@ namespace MODS.Pages.Services.TestCellRecord
 
                         int channelsId = SubmitEFTable.SubmitChannel(context, channelNameId, _cellChangelogController.ChannelNumber, channelTypeId);
 
-                        cellChangeId = SubmitEFTable.SubmitControllerValues(context, channelsId);
+                        //todo cellChangeId = SubmitEFTable.SubmitControllerValues(context, channelsId);
                     }
                 }
                 else
                 {
                     // Unspecific cell change
-                    cellChangeId = SubmitEFTable.GetCellChangeId(context, 1);
+                    //todo cellChangeId = SubmitEFTable.GetCellChangeId(context, 1);
                 }
-
-                CellChangelogV3 cellChangelogSubmit = new CellChangelogV3
+                CellChangelogV3 cellChangelog = new CellChangelogV3
                 {
                     LocationTypeId = locationId,
                     EmployeeId = context.Employees
@@ -117,9 +117,9 @@ namespace MODS.Pages.Services.TestCellRecord
                 .CellActivityId,
                     Time = DateTime.Now,
                     Description = _cellChangelog.Description//,
-                    //CellChangeId = cellChangeId
+                                                            //CellChangeId = cellChangeId
                 };
-                context.CellChangelogV3.Add(cellChangelogSubmit);
+                context.CellChangelogV3.Add(cellChangelog);
                 context.SaveChanges();
             }
         }

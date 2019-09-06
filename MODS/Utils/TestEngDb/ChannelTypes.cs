@@ -7,13 +7,13 @@ namespace MODS.Utils.TestEngDb
     {
         public ChannelTypes()
         {
-            Channels = new HashSet<Channels>();
+            CellChangeChannels = new HashSet<CellChangeChannels>();
         }
 
         public int ChannelTypesId { get; set; }
         public string ChannelTypes1 { get; set; }
         public short? InputOutput { get; set; }
 
-        public virtual ICollection<Channels> Channels { get; set; }
+        public virtual ICollection<CellChangeChannels> CellChangeChannels { get; set; }
     }
 }

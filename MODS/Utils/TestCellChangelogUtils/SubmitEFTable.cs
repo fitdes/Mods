@@ -21,7 +21,7 @@ namespace MODS.Utils.TestCellChangelogUtils
                 Proportional = cellChangelogPID.pidP,
                 Integral = cellChangelogPID.pidI,
                 Derivative = cellChangelogPID.pidD,
-                CellChangeId = cellChangeId
+                //todo CellChangeId = cellChangeId
             };
             if (isPuma)
             {
@@ -74,7 +74,7 @@ namespace MODS.Utils.TestCellChangelogUtils
                 #endregion
                 ChannelsId = channelsId
             };
-            context.CellChangeController.Add(cellChangeController);
+            //todo context.CellChangeController.Add(cellChangeController);
             context.SaveChanges();
 
             return cellChangeId;
@@ -182,31 +182,31 @@ namespace MODS.Utils.TestCellChangelogUtils
         public static int SubmitChannel(TestEngContext context, int channelNameId, int channelNum, int channelType)
         {
             // Check existence in channels list
-            int channelsId = context.Channels
-                .Where(x => x.ChannelNameId == channelNameId)
-                .Select(y => y.ChannelsId)
-                .DefaultIfEmpty(0)
-                .First();
-
-            if (channelsId > 0)
-            {
-                // Already exists, return value
-                return channelsId;
-            }
-            else
-            {
-                // Create new entry
-                Channels channels = new Channels
-                {
-                    ChannelNumber = channelNum,
-                    ChannelTypesId = channelType,
-                    ChannelCompatibilityId = 1,
-                    ChannelNameId = channelNameId
-                };
-                context.Channels.Add(channels);
-                context.SaveChanges();
-                return channels.ChannelsId;
-            }
+            //todo   //int channelsId = context.Channels
+            //    .Where(x => x.ChannelNameId == channelNameId)
+            //    .Select(y => y.ChannelsId)
+            //    .DefaultIfEmpty(0)
+            //    .First();
+            return 1;
+            //todo         //if (channelsId > 0)
+            //{
+            //    // Already exists, return value
+            //    return channelsId;
+            //}
+            //else
+            //{
+            //    // Create new entry
+            //    Channels channels = new Channels
+            //    {
+            //        ChannelNumber = channelNum,
+            //        ChannelTypesId = channelType,
+            //        ChannelCompatibilityId = 1,
+            //        ChannelNameId = channelNameId
+            //    };
+            //    context.Channels.Add(channels);
+            //    context.SaveChanges();
+            //    return channels.ChannelsId;
+            //}
         }
     }
 }

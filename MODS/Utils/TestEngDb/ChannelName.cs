@@ -7,7 +7,7 @@ namespace MODS.Utils.TestEngDb
     {
         public ChannelName()
         {
-            Channels = new HashSet<Channels>();
+            CellChangeChannels = new HashSet<CellChangeChannels>();
         }
 
         public int ChannelNameId { get; set; }
@@ -16,6 +16,6 @@ namespace MODS.Utils.TestEngDb
         public DateTime ChannelNameUpdated { get; set; }
 
         public virtual NormNames NormName { get; set; }
-        public virtual ICollection<Channels> Channels { get; set; }
+        public virtual ICollection<CellChangeChannels> CellChangeChannels { get; set; }
     }
 }

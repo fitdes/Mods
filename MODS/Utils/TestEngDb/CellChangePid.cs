@@ -7,7 +7,7 @@ namespace MODS.Utils.TestEngDb
     {
         public CellChangePid()
         {
-            CellChange = new HashSet<CellChange>();
+            CellChangelogV3 = new HashSet<CellChangelogV3>();
         }
 
         public int CellChangePidid { get; set; }
@@ -25,10 +25,9 @@ namespace MODS.Utils.TestEngDb
         public decimal? YMax2 { get; set; }
         public int? PidPswitchId { get; set; }
         public int? PidDswitchId { get; set; }
-        public int CellChangeId { get; set; }
 
         public virtual PidSwitch PidDswitch { get; set; }
         public virtual PidSwitch PidPswitch { get; set; }
-        public virtual ICollection<CellChange> CellChange { get; set; }
+        public virtual ICollection<CellChangelogV3> CellChangelogV3 { get; set; }
     }
 }
