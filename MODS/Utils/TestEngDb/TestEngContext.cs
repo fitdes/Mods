@@ -28,7 +28,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<CellChangeType> CellChangeType { get; set; }
         public virtual DbSet<CellChangelog> CellChangelog { get; set; }
         public virtual DbSet<CellChangelogV3> CellChangelogV3 { get; set; }
-        public virtual DbSet<CellComponentId> CellComponentId { get; set; }
+        public virtual DbSet<CellComponent> CellComponent { get; set; }
         public virtual DbSet<CellItem> CellItem { get; set; }
         public virtual DbSet<CellWorkType> CellWorkType { get; set; }
         public virtual DbSet<ChannelCompatibility> ChannelCompatibility { get; set; }
@@ -327,17 +327,34 @@ namespace MODS.Utils.TestEngDb
 
             modelBuilder.Entity<CellChange>(entity =>
             {
+                entity.HasKey(e => e.CellChangelogId);
+
                 entity.ToTable("cellChange");
 
-                entity.Property(e => e.CellChangeId).HasColumnName("cellChangeId");
+                entity.Property(e => e.CellChangelogId)
+                    .HasColumnName("cellChangelogId")
+                    .ValueGeneratedNever();
 
-                entity.Property(e => e.CellChangeTypeId).HasColumnName("cellChangeTypeId");
+                entity.Property(e => e.CellChangeControllerId).HasColumnName("cellChangeControllerId");
 
-                entity.HasOne(d => d.CellChangeType)
+                entity.Property(e => e.CellChangePidid).HasColumnName("cellChangePIDId");
+
+                entity.HasOne(d => d.CellChangeController)
                     .WithMany(p => p.CellChange)
-                    .HasForeignKey(d => d.CellChangeTypeId)
+                    .HasForeignKey(d => d.CellChangeControllerId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChange_cellChangeType");
+                    .HasConstraintName("FK_cellChange_cellChangeController");
+
+                entity.HasOne(d => d.CellChangePid)
+                    .WithMany(p => p.CellChange)
+                    .HasForeignKey(d => d.CellChangePidid)
+                    .HasConstraintName("FK_cellChange_cellChangePID");
+
+                entity.HasOne(d => d.CellChangelog)
+                    .WithOne(p => p.CellChange)
+                    .HasForeignKey<CellChange>(d => d.CellChangelogId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_cellChange_cellChangelog_v3");
             });
 
             modelBuilder.Entity<CellChangeController>(entity =>
@@ -350,12 +367,6 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.ChannelsId).HasColumnName("channelsId");
 
-                entity.HasOne(d => d.CellChange)
-                    .WithMany(p => p.CellChangeController)
-                    .HasForeignKey(d => d.CellChangeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChangeController_cellChange");
-
                 entity.HasOne(d => d.Channels)
                     .WithMany(p => p.CellChangeController)
                     .HasForeignKey(d => d.ChannelsId)
@@ -365,13 +376,9 @@ namespace MODS.Utils.TestEngDb
 
             modelBuilder.Entity<CellChangePid>(entity =>
             {
-                entity.HasKey(e => e.PidId);
-
                 entity.ToTable("cellChangePID");
 
-                entity.Property(e => e.PidId)
-                    .HasColumnName("pidId")
-                    .ValueGeneratedNever();
+                entity.Property(e => e.CellChangePidid).HasColumnName("cellChangePIDId");
 
                 entity.Property(e => e.CellChangeId).HasColumnName("cellChangeId");
 
@@ -426,12 +433,6 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.YMin2)
                     .HasColumnName("yMin2")
                     .HasColumnType("decimal(18, 5)");
-
-                entity.HasOne(d => d.CellChange)
-                    .WithMany(p => p.CellChangePid)
-                    .HasForeignKey(d => d.CellChangeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChangePID_cellChange");
 
                 entity.HasOne(d => d.PidDswitch)
                     .WithMany(p => p.CellChangePidPidDswitch)
@@ -529,8 +530,6 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CellActivityId).HasColumnName("cellActivityId");
 
-                entity.Property(e => e.CellChangeId).HasColumnName("cellChangeId");
-
                 entity.Property(e => e.CellComponentId).HasColumnName("cellComponentId");
 
                 entity.Property(e => e.CellWorkTypeId).HasColumnName("cellWorkTypeId");
@@ -553,17 +552,11 @@ namespace MODS.Utils.TestEngDb
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_cellActivity");
 
-                entity.HasOne(d => d.CellChange)
-                    .WithMany(p => p.CellChangelogV3)
-                    .HasForeignKey(d => d.CellChangeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChangelogv3_cellChange");
-
                 entity.HasOne(d => d.CellComponent)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.CellComponentId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChangelog_v3_cellComponentId");
+                    .HasConstraintName("FK_cellChangelog_v3_cellComponent");
 
                 entity.HasOne(d => d.CellWorkType)
                     .WithMany(p => p.CellChangelogV3)
@@ -590,15 +583,13 @@ namespace MODS.Utils.TestEngDb
                     .HasConstraintName("FK_cellChangelog_v3_locationType");
             });
 
-            modelBuilder.Entity<CellComponentId>(entity =>
+            modelBuilder.Entity<CellComponent>(entity =>
             {
-                entity.HasKey(e => e.CellComponentId1);
+                entity.ToTable("cellComponent");
 
-                entity.ToTable("cellComponentId");
+                entity.Property(e => e.CellComponentId).HasColumnName("cellComponentId");
 
-                entity.Property(e => e.CellComponentId1).HasColumnName("cellComponentId");
-
-                entity.Property(e => e.CellComponent)
+                entity.Property(e => e.CellComponent1)
                     .IsRequired()
                     .HasColumnName("cellComponent")
                     .HasMaxLength(50);

@@ -20,13 +20,13 @@ namespace MODS.Pages.Services.TestCellRecord
     public class TestCellRecordFormModel : PageModel
     {
         //cell changelog
-        public InternalTestCellChangelog cellChangelog { get; set; }
+        public InternalTestCellChangelog _cellChangelog { get; set; }
 
-        public InternalTestCellChangelogPID cellChangelogPID { get; set; }
+        public InternalTestCellChangelogPID _cellChangelogPID { get; set; }
 
-        public InternalTestCellChangelogController cellChangelogController { get; set; }
+        public InternalTestCellChangelogController _cellChangelogController { get; set; }
 
-        public NormNames normNames { get; set; }
+        public NormNames _normNames { get; set; }
 
         public void OnGet()
         {
@@ -41,10 +41,10 @@ namespace MODS.Pages.Services.TestCellRecord
 
                 //int channelNameId;
 
-                string[] name = cellChangelog.Engineer.Split(new[] { ' ' }, 2);
+                string[] name = _cellChangelog.Engineer.Split(new[] { ' ' }, 2);
 
                 int locationId = context.LocationType
-                .Where(x => x.LocationType1 == cellChangelog.Testcell)
+                .Where(x => x.LocationType1 == _cellChangelog.Testcell)
                 .Single()
                 .LocationTypeId;
 
@@ -53,18 +53,18 @@ namespace MODS.Pages.Services.TestCellRecord
 
                 //Specific details if available
                 if (context.CellWorkType
-                .Where(x => x.CellWorkType1 == cellChangelog.WorkType)
+                .Where(x => x.CellWorkType1 == _cellChangelog.WorkType)
                 .Single()
                 .CellWorkTypeId == 1) // 1 = CellWorkTypeId SQL entry ID for PID modification
                 {
-                    cellChangeId = SubmitEFTable.SubmitPIDValues(cellChangelogPID, context, isPuma);
+                    cellChangeId = SubmitEFTable.SubmitPIDValues(_cellChangelogPID, context, isPuma);
                 }
-                else if (context.CellComponentId
-                .Where(x => x.CellComponent == cellChangelog.Component)
+                else if (context.CellComponent
+                .Where(x => x.CellComponent1 == _cellChangelog.Component)
                 .Single()
-                .CellComponentId1 == 14) // 14 == CellComponentId1 SQL entry ID for Cell Controller modification                
+                .CellComponentId == 14) // 14 == CellComponentId1 SQL entry ID for Cell Controller modification                
                 {
-                    (int channelNameId, int tableId) = SubmitEFTable.NewChannelName(context, cellChangelogController.ChannelName, cellChangelogController.NewChannelName);
+                    (int channelNameId, int tableId) = SubmitEFTable.NewChannelName(context, _cellChangelogController.ChannelName, _cellChangelogController.NewChannelName);
 
                     if (tableId == 1)
                     {
@@ -81,11 +81,11 @@ namespace MODS.Pages.Services.TestCellRecord
                     if (channelNameId > 0)
                     {
                         int channelTypeId = context.ChannelTypes
-                        .Where(x => x.ChannelTypes1 == cellChangelogController.ChannelType)
+                        .Where(x => x.ChannelTypes1 == _cellChangelogController.ChannelType)
                         .Single()
                         .ChannelTypesId;
 
-                        int channelsId = SubmitEFTable.SubmitChannel(context, channelNameId, cellChangelogController.ChannelNumber, channelTypeId);
+                        int channelsId = SubmitEFTable.SubmitChannel(context, channelNameId, _cellChangelogController.ChannelNumber, channelTypeId);
 
                         cellChangeId = SubmitEFTable.SubmitControllerValues(context, channelsId);
                     }
@@ -104,20 +104,20 @@ namespace MODS.Pages.Services.TestCellRecord
                 .Single()
                 .EmployeeId,
                     CellWorkTypeId = context.WorkType
-                .Where(x => x.WorkType1 == cellChangelog.WorkType)
+                .Where(x => x.WorkType1 == _cellChangelog.WorkType)
                 .Single()
                 .WorkTypeId,
                     CellComponentId = context.CellItem
-                .Where(x => x.CellItem1 == cellChangelog.Component)
+                .Where(x => x.CellItem1 == _cellChangelog.Component)
                 .Single()
                 .CellItemId,
                     CellActivityId = context.CellActivity
-                .Where(x => x.CellActivity1 == cellChangelog.Activity)
+                .Where(x => x.CellActivity1 == _cellChangelog.Activity)
                 .Single()
                 .CellActivityId,
                     Time = DateTime.Now,
-                    Description = cellChangelog.Description,
-                    CellChangeId = cellChangeId
+                    Description = _cellChangelog.Description//,
+                    //CellChangeId = cellChangeId
                 };
                 context.CellChangelogV3.Add(cellChangelogSubmit);
                 context.SaveChanges();
@@ -157,8 +157,8 @@ namespace MODS.Pages.Services.TestCellRecord
                 HttpContext.Session.SetString(FormSubmitSessionNames.formType, "Test Cell Changelog Form");
                 HttpContext.Session.SetString(FormSubmitSessionNames.heading1, "Test Cell:");
                 HttpContext.Session.SetString(FormSubmitSessionNames.heading2, "Work Area:");
-                HttpContext.Session.SetString(FormSubmitSessionNames.value1, cellChangelog.Testcell);
-                HttpContext.Session.SetString(FormSubmitSessionNames.value2, cellChangelog.WorkType);
+                HttpContext.Session.SetString(FormSubmitSessionNames.value1, _cellChangelog.Testcell);
+                HttpContext.Session.SetString(FormSubmitSessionNames.value2, _cellChangelog.WorkType);
                 HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/TestCellRecord/TestCellRecordForm");
                 //redirect
                 return new RedirectResult("/Services/FormSubmit");

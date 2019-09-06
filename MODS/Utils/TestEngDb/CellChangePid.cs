@@ -5,7 +5,12 @@ namespace MODS.Utils.TestEngDb
 {
     public partial class CellChangePid
     {
-        public int PidId { get; set; }
+        public CellChangePid()
+        {
+            CellChange = new HashSet<CellChange>();
+        }
+
+        public int CellChangePidid { get; set; }
         public decimal Proportional { get; set; }
         public decimal Integral { get; set; }
         public decimal Derivative { get; set; }
@@ -22,8 +27,8 @@ namespace MODS.Utils.TestEngDb
         public int? PidDswitchId { get; set; }
         public int CellChangeId { get; set; }
 
-        public virtual CellChange CellChange { get; set; }
         public virtual PidSwitch PidDswitch { get; set; }
         public virtual PidSwitch PidPswitch { get; set; }
+        public virtual ICollection<CellChange> CellChange { get; set; }
     }
 }

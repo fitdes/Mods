@@ -13,7 +13,7 @@ namespace MODS.Utils.TestCellChangelogUtils
         public static int SubmitPIDValues(InternalTestCellChangelogPID cellChangelogPID, TestEngContext context, bool isPuma)
         {
             //get cellChangeId
-            int cellChangeType = 3;
+            int cellChangeType = 2;
             int cellChangeId = GetCellChangeId(context, cellChangeType);
 
             CellChangePid pid = new CellChangePid
@@ -53,7 +53,7 @@ namespace MODS.Utils.TestCellChangelogUtils
         public static int SubmitControllerValues(TestEngContext context, int channelsId)
         {
             //get cellChangeId
-            int cellChangeType = 2;
+            int cellChangeType = 3;
             int cellChangeId = GetCellChangeId(context, cellChangeType);
 
             #region Combined with statement below
@@ -84,16 +84,16 @@ namespace MODS.Utils.TestCellChangelogUtils
         {
             int cellChangeId = 0;
             //Create cellChangeId
-            CellChange cellChange = new CellChange
-            {
-                CellChangeTypeId = context.CellChangeType
-                .Where(x => x.CellChangeTypeId == cellChangeType)
-                .Single()
-                .CellChangeTypeId
-            };
-            context.CellChange.Add(cellChange);
-            context.SaveChanges();
-            cellChangeId = cellChange.CellChangeId;
+            //CellChange cellChange = new CellChange
+            //{
+            //    CellChangeTypeId = context.CellChangeType
+            //    .Where(x => x.CellChangeTypeId == cellChangeType)
+            //    .Single()
+            //    .CellChangeTypeId
+            //};
+            //context.CellChange.Add(cellChange);
+            //context.SaveChanges();
+            //cellChangeId = cellChange.CellChangeId;
             return cellChangeId;
         }
 
@@ -104,7 +104,7 @@ namespace MODS.Utils.TestCellChangelogUtils
             int nameTable = 0; // 1 = mahle channel name; 2 = uncontrolled name
 
             // check if new channel name is blank
-            string _channelName = newChannelName != null ? newChannelName : ddChannelName;
+            string _channelName = newChannelName ?? ddChannelName;
 
             // submit channel name into database if doesn't exist
             if (_channelName != null)

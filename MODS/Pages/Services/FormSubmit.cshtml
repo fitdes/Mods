@@ -25,6 +25,9 @@
     <div class="loginLogoutDiv">
         <div class="loginLogoutTextDiv largeText center">Form Submitted Successfully!</div>
     </div>
+    <div class="formTextDiv red">
+        @retryMessage
+    </div>
     <hr />
     <div class="loginLogoutDiv">
         <div class="loginLogoutTextDiv grey">Form Type:</div>
@@ -54,9 +57,7 @@
     }
     else
     {
-        <div class="formTextDiv red">
-            @retryMessage
-        </div>
+
         <div class="loginLogoutButtonDiv">
             <form asp-page-handler="HomePage" method="post">
                 <button class="loginLogoutButton lLB2_left" type="submit">Home Page</button>
