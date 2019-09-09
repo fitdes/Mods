@@ -31,7 +31,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<CellItem> CellItem { get; set; }
         public virtual DbSet<CellWorkType> CellWorkType { get; set; }
         public virtual DbSet<ChannelCompatibility> ChannelCompatibility { get; set; }
-        public virtual DbSet<ChannelName> ChannelName { get; set; }
+        public virtual DbSet<ChannelNames> ChannelNames { get; set; }
         public virtual DbSet<ChannelTypes> ChannelTypes { get; set; }
         public virtual DbSet<Coolant> Coolant { get; set; }
         public virtual DbSet<CoolantType> CoolantType { get; set; }
@@ -337,23 +337,31 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.ChannelTypesId).HasColumnName("channelTypesId");
 
+                entity.Property(e => e.NormNameId).HasColumnName("normNameId");
+
+                entity.Property(e => e.Updated)
+                    .HasColumnName("updated")
+                    .HasColumnType("smalldatetime");
+
                 entity.HasOne(d => d.ChannelCompatibility)
                     .WithMany(p => p.CellChangeChannels)
                     .HasForeignKey(d => d.ChannelCompatibilityId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_channels_channelCompatibility");
 
                 entity.HasOne(d => d.ChannelName)
                     .WithMany(p => p.CellChangeChannels)
                     .HasForeignKey(d => d.ChannelNameId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_channels_channelName");
+                    .HasConstraintName("FK_cellChangeChannels_channelNames");
 
                 entity.HasOne(d => d.ChannelTypes)
                     .WithMany(p => p.CellChangeChannels)
                     .HasForeignKey(d => d.ChannelTypesId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_channels_channelTypes");
+
+                entity.HasOne(d => d.NormName)
+                    .WithMany(p => p.CellChangeChannels)
+                    .HasForeignKey(d => d.NormNameId)
+                    .HasConstraintName("FK_cellChangeChannels_normNames");
             });
 
             modelBuilder.Entity<CellChangePid>(entity =>
@@ -636,27 +644,23 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.IsPuma).HasColumnName("isPUMA");
             });
 
-            modelBuilder.Entity<ChannelName>(entity =>
+            modelBuilder.Entity<ChannelNames>(entity =>
             {
-                entity.ToTable("channelName");
+                entity.HasKey(e => e.ChannelNameId);
+
+                entity.ToTable("channelNames");
 
                 entity.Property(e => e.ChannelNameId).HasColumnName("channelNameId");
 
-                entity.Property(e => e.ChannelName1)
+                entity.Property(e => e.ChannelName)
+                    .IsRequired()
                     .HasColumnName("channelName")
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.ChannelNameUpdated)
-                    .HasColumnName("channelNameUpdated")
+                entity.Property(e => e.Updated)
+                    .HasColumnName("updated")
                     .HasColumnType("smalldatetime");
-
-                entity.Property(e => e.NormNameId).HasColumnName("normNameId");
-
-                entity.HasOne(d => d.NormName)
-                    .WithMany(p => p.ChannelName)
-                    .HasForeignKey(d => d.NormNameId)
-                    .HasConstraintName("FK_channelName_normNames");
             });
 
             modelBuilder.Entity<ChannelTypes>(entity =>
@@ -2341,16 +2345,22 @@ namespace MODS.Utils.TestEngDb
 
             modelBuilder.Entity<NormNames>(entity =>
             {
-                entity.HasKey(e => e.NormNameId);
+                entity.HasKey(e => e.NormNameId)
+                    .HasName("PK_normNames_1");
 
                 entity.ToTable("normNames");
 
                 entity.Property(e => e.NormNameId).HasColumnName("normNameId");
 
                 entity.Property(e => e.NormName)
+                    .IsRequired()
                     .HasColumnName("normName")
                     .HasMaxLength(50)
                     .IsUnicode(false);
+
+                entity.Property(e => e.Updated)
+                    .HasColumnName("updated")
+                    .HasColumnType("smalldatetime");
             });
 
             modelBuilder.Entity<Oil>(entity =>

@@ -47,8 +47,9 @@ namespace MODS.Pages.Services.TestCellRecord
                 int[] pumaArray = { 1, 2, 9, 10, 13 };
                 bool isPuma = pumaArray.Contains(locationId) ? true : false;
 
-                int? cellChangePIDId;
-                int? cellChangeChannelsId;
+                int? cellChangePIDId = null;
+                int? cellChangeChannelsId = null;
+                int tableId;
 
                 //int channelNameId;
 
@@ -58,15 +59,22 @@ namespace MODS.Pages.Services.TestCellRecord
                 .Single()
                 .CellWorkTypeId == 1) // 1 = CellWorkTypeId SQL entry ID for PID modification
                 {
-                    cellChangePIDId = SubmitEFTable.SubmitPIDValues(_cellChangelogPID, context, isPuma);
+                    cellChangePIDId = SubmitEFTable.PID(_cellChangelogPID, context, isPuma);
                 }
                 else if (context.CellComponent
                 .Where(x => x.CellComponent1 == _cellChangelog.Component)
                 .Single()
                 .CellComponentId == 14) // 14 == CellComponentId1 SQL entry ID for Cell Controller modification                
                 {
-                    (cellChangeChannelsId, int tableId) = SubmitEFTable.NewChannelName(context, _cellChangelogController.ChannelName, _cellChangelogController.NewChannelName);
+                    int channelTypeId = context.ChannelTypes
+                        .Where(x => x.ChannelTypes1 == _cellChangelogController.ChannelType)
+                        .Single()
+                        .ChannelTypesId;
 
+                    // Pass string from userform dd and text box (may be null)
+                    (cellChangeChannelsId, tableId) = SubmitEFTable.Channels(context, _cellChangelogController.ChannelName, _cellChangelogController.NewChannelName, _cellChangelogController.ChannelNumber, channelTypeId);
+
+                    // indicates name exists if table != 0
                     if (tableId == 1)
                     {
                         HttpContext.Session.SetString(FormSubmitSessionNames.minorError, "Mahle channel name already exists - new channel not added.");
@@ -75,27 +83,13 @@ namespace MODS.Pages.Services.TestCellRecord
                     {
                         HttpContext.Session.SetString(FormSubmitSessionNames.minorError, "Channel name already exists - new channel not added.");
                     }
-                    else
+                    else if (tableId == -1)
                     {
-
-                    }
-                    if (channelNameId > 0)
-                    {
-                        int channelTypeId = context.ChannelTypes
-                        .Where(x => x.ChannelTypes1 == _cellChangelogController.ChannelType)
-                        .Single()
-                        .ChannelTypesId;
-
-                        int channelsId = SubmitEFTable.SubmitChannel(context, channelNameId, _cellChangelogController.ChannelNumber, channelTypeId);
-
-                        //todo cellChangeId = SubmitEFTable.SubmitControllerValues(context, channelsId);
+                        HttpContext.Session.SetString(FormSubmitSessionNames.minorError, "Error adding new channel, please contact admins.");
                     }
                 }
-                else
-                {
-                    // Unspecific cell change
-                    //todo cellChangeId = SubmitEFTable.GetCellChangeId(context, 1);
-                }
+
+                // submit change with available details
                 CellChangelogV3 cellChangelog = new CellChangelogV3
                 {
                     LocationTypeId = locationId,
@@ -116,8 +110,9 @@ namespace MODS.Pages.Services.TestCellRecord
                 .Single()
                 .CellActivityId,
                     Time = DateTime.Now,
-                    Description = _cellChangelog.Description//,
-                                                            //CellChangeId = cellChangeId
+                    Description = _cellChangelog.Description,
+                    CellChangePidid = cellChangePIDId,
+                    CellChangeChannelsId = cellChangeChannelsId
                 };
                 context.CellChangelogV3.Add(cellChangelog);
                 context.SaveChanges();

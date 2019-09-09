@@ -11,14 +11,17 @@ namespace MODS.Utils.TestEngDb
         }
 
         public int CellChangeChannelsId { get; set; }
-        public int ChannelNumber { get; set; }
-        public int ChannelTypesId { get; set; }
-        public int ChannelCompatibilityId { get; set; }
-        public int ChannelNameId { get; set; }
+        public int? ChannelNumber { get; set; }
+        public int? ChannelTypesId { get; set; }
+        public int? ChannelCompatibilityId { get; set; }
+        public int? ChannelNameId { get; set; }
+        public int? NormNameId { get; set; }
+        public DateTime? Updated { get; set; }
 
         public virtual ChannelCompatibility ChannelCompatibility { get; set; }
-        public virtual ChannelName ChannelName { get; set; }
+        public virtual ChannelNames ChannelName { get; set; }
         public virtual ChannelTypes ChannelTypes { get; set; }
+        public virtual NormNames NormName { get; set; }
         public virtual ICollection<CellChangelogV3> CellChangelogV3 { get; set; }
     }
 }

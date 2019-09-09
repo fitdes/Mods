@@ -7,12 +7,13 @@ namespace MODS.Utils.TestEngDb
     {
         public NormNames()
         {
-            ChannelName = new HashSet<ChannelName>();
+            CellChangeChannels = new HashSet<CellChangeChannels>();
         }
 
         public int NormNameId { get; set; }
         public string NormName { get; set; }
+        public DateTime? Updated { get; set; }
 
-        public virtual ICollection<ChannelName> ChannelName { get; set; }
+        public virtual ICollection<CellChangeChannels> CellChangeChannels { get; set; }
     }
 }

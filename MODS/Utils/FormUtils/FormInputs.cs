@@ -168,17 +168,8 @@ namespace MODS.Utils.FormUtils
                         //};
                         break;
                     case "testcellChangelog_chanName":
-                        //List<string> _query = context.ChannelName
-                        //    .Select(x => x.ChannelName1)
-                        //    .ToList();
-                        //_query.AddRange(context.NormNames
-                        //    .Select(y => y.NormName)
-                        //    .ToList());
-
-                        //query = _query.Sort();
-
-                        query = context.ChannelName
-                            .Select(x => x.ChannelName1)
+                        query = context.ChannelNames
+                          .Select(x => x.ChannelName)
                             .Where(x => x != null)
                             .ToList();
                         query.AddRange(context.NormNames
@@ -186,9 +177,7 @@ namespace MODS.Utils.FormUtils
                             .ToList());
                         query.Sort();
                         query.Add("Other: Add Channel");
-
                         break;
-
                     #endregion
                     //new user access levels
                     case "newUser_accessLevels":
