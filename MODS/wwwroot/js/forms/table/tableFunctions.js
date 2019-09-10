@@ -123,9 +123,11 @@ function generateSortFilter(tableName, sort) {
 //add table listeners
 function addHeaderListeners(tableName) {
     var table = $("#" + tableName + "Table")[0];
-    for (var i = 0; i < table.rows[0].cells.length; i++) {
+    var ieCells = table.getElementsByTagName('TH');
+    //for (var i = 0; i < table.rows[0].cells.length; i++) {
+    for (var i = 0; i < ieCells.length; i++) {
         let j = i;
-        $(table.rows[0].cells[j]).on("click", function () {
+        $(ieCells[j]).on("click", function () {
             //sort the table
             tableFilterSort('sort', tableName, $(this).html());
         });
@@ -222,7 +224,8 @@ function filterDropDown(columnNo, tableName) {
         $("#fS_" + tableName + "RangeSlider").slider("option", "values", [Number(minVal), Number(maxVal)]);
         //change slider increments based on values in column
         $("#fS_" + tableName + "RangeSlider").slider("option", "step",
-			(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
+		//	(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
+        	(1 / (1 * Math.pow(10, minVal.indexOf(".")>=0 ? minVal.split(".")[1].length : 0))));
         //set initial slider display value
         $("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
 			$("#fS_" + tableName + "RangeSlider").slider("values", 1));
@@ -270,14 +273,28 @@ function naturalCompare(a, b) { //sort arrays of numbers or strings using regula
 
 //filtering by a range of values
 function filterByRange(columnNo, tableName) {
-    var allowFilterByRange = false;
+    var allowFilterByRange = true;
     //get first value from column and check if it's a number --> either allow or disallow sorting by range
     var table = $("#" + tableName + "Table")[0];
-    var firstCol = $(table.rows[1].cells[columnNo])[0];
-    var firstColumnVal = $(firstCol).html();
-    if (!isNaN(firstColumnVal)) {
-        allowFilterByRange = true;
-    }
+
+    // Toms Bit
+    var rowCount = table.rows.length;
+    for (var i = 1; i < rowCount; i++) {
+        j = i;
+        var firstCol = $(table.rows[j].cells[columnNo])[0];
+        var firstColumnVal = $(firstCol).html();
+        if (isNaN(firstColumnVal)) {
+            allowFilterByRange = false;
+            break;
+        }
+    };
+    // Toms Bit
+
+    //var firstCol = $(table.rows[1].cells[columnNo])[0];
+    //var firstColumnVal = $(firstCol).html();
+    //if (!Number.isNaN(firstColumnVal)) {
+    //    allowFilterByRange = true;
+    //}
     return allowFilterByRange;
 }
 

@@ -58,6 +58,5 @@ namespace MODS.Pages.Services.FuelData
             var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
-
     }
 }
