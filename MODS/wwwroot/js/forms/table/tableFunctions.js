@@ -83,9 +83,12 @@ function generateSortFilter(tableName, sort) {
 		var sortHtml = $("#" + tableName + "Sort").html();
 	}
 	var filterHtml = $("#" + tableName + "Filter").html();
-	for (var i = 0; i < table.rows[0].cells.length; i++) {
+	var rows = $("#" + tableName + " tr");
+    //for (var i = 0; i < rows.length; i++) { // LOOK HERE TOM
+	var ieCells = table.getElementsByTagName('TH');
+	for (var i = 0, n = rows.length; i < n; r++) {
 		//get value
-		var header = table.rows[0].cells[i].innerHTML;
+	    var header = ieCells[i].innerHTML;
 		if (header != "Link") {
 		    //remove % signs
 		    //header = header.replace("%", "PCT");
@@ -100,9 +103,9 @@ function generateSortFilter(tableName, sort) {
 	}
 	//add listeners to the (filtering) radio buttons to make dropdowns appear/change dropdown values
 	setTimeout(function () {
-		for (var i = 0; i < table.rows[0].cells.length; i++) {
+	    for (var i = 0; i < ieCells.length; i++) {
 			//add listener for (filter) radio buttons
-		    var header = table.rows[0].cells[i].innerHTML;
+	        var header = ieCells[i].innerHTML;
 		    header = header.replace("%", "PCT");
 			let j = i;
 			$("#" + tableName + "Filter").on("click", "#" + tableName + header.replace(/ /g, ""), function () {
@@ -122,14 +125,18 @@ function generateSortFilter(tableName, sort) {
 
 //add table listeners
 function addHeaderListeners(tableName) {
-	var table = $("#" + tableName + "Table")[0];
-	for (var i = 0; i < table.rows[0].cells.length; i++) {
-		let j = i;
-		$(table.rows[0].cells[j]).on("click", function () {
-			//sort the table
-			tableFilterSort('sort', tableName, $(this).html());
-		});
-	}
+    var table = $("#" + tableName + "Table")[0];
+    //var cellCount = 
+    //var _cells = table.rows[0].cells.length;
+    var ieCells = table.getElementsByTagName('TH');
+    for (var i = 0; i < ieCells.length; i++) {
+        let j = i;
+        $(ieCells[j]).on("click", function () {
+        //$(table.rows[0].cells[j]).on("click", function () {
+            //sort the table
+            tableFilterSort('sort', tableName, $(this).html());
+        });
+    }
 }
 
 function filterType(tableName, allowFilterByRange) {

@@ -492,25 +492,38 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
                 addHeaderListeners(tableName);
                 //add/remove sort arrow
                 var table = $("#" + tableName + "Table")[0];
-                for (var i = 0; i < table.rows[0].cells.length; i++) {
+
+                var ieCells = table.getElementsByTagName('TH');
+                //for (var i = 0; i < table.rows[0].cells.length; i++) {
+                for (var i = 0; i < ieCells.length; i++) {
                     let j = i;
-                    if ($(table.rows[0].cells[j]).html() == col) {
+                    //if ($(table.rows[0].cells[j]).html() == col) {
+                    if ($(ieCells[j]).html() == col) {
                         if (values == "ASC") {
                             //up arrow
-                            $(table.rows[0].cells[j]).removeClass("sortDesc");
-                            $(table.rows[0].cells[j]).addClass("sortAsc");
+                            $(ieCells[j]).removeClass("sortDesc");
+                            $(ieCells[j]).addClass("sortAsc");
                         }
                         else {
                             //down arrow
-                            $(table.rows[0].cells[j]).removeClass("sortAsc");
-                            $(table.rows[0].cells[j]).addClass("sortDesc");
+                            $(ieCells[j]).removeClass("sortAsc");
+                            $(ieCells[j]).addClass("sortDesc");
                         }
                     }
                     else {
                         //remove all
-                        $(table.rows[0].cells[j]).removeClass("sortAsc");
-                        $(table.rows[0].cells[j]).removeClass("sortDesc");
+                        $(ieCells[j]).removeClass("sortAsc");
+                        $(ieCells[j]).removeClass("sortDesc");
                     }
+                //var ieCells = table.getElementsByTagName('TH');
+                //for (var i = 0; i < ieCells.length; i++) {
+                //    let j = i;
+                //    $(ieCells[j]).on("click", function () {
+                //        //$(table.rows[0].cells[j]).on("click", function () {
+                //        //sort the table
+                //        tableFilterSort('sort', tableName, $(this).html());
+                //    });
+                //}     
                 }
             }
 
