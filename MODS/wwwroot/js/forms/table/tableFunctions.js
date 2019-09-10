@@ -25,12 +25,13 @@ function tableListeners(tableName) {
 
     if (tableName == "single" || tableName == "edit" || tableName == "view") {	//to prevent two listeners getting attached to the same event
         //##### accordion menus #####
-        for (var i = 0; i <= 1; i++) {
-            var accordion = $(".accordionButton").eq(i);
-            let j = i;
+        //for (var i = 0; i <= 1; i++) {
+            var j = 0;
+            var accordion = $(".accordionButton").eq(j);
+            //let j = i;
             $(accordion).on("click", function () { accordionMenu(j) });
-        }
-    }
+      //  };
+    };
     //##### submit/reset buttons #####
     $("#fS_" + tableName + "FilterSubmit").on("click", function () {
         tableFilterSort('filter', tableName);
@@ -44,18 +45,19 @@ function tableListeners(tableName) {
     $("#" + tableName + "Filter").on("click", "#" + tableName + "Default", function () {
         filterDropDownHide(tableName);
     });
-}
+};
 
 function tableListenersOilCoolant() {
     $("#editButton").on("click", function () {
         showEditOnly();
     });
 
-    for (var i = 0; i <= 1; i++) {
-        var accordion = $(".accordionButton").eq(i);
-        let j = i;
+   // for (var i = 0; i <= 1; i++) {
+    var j = 0;
+    var accordion = $(".accordionButton").eq(j);
+        //let j = i;
         $(accordion).on("click", function () { accordionMenu(j) });
-    }
+   // }
 
     $("#fS_editFilterSubmit").on("click", function () {
         tableFilterSort('filter', "edit");
@@ -100,6 +102,13 @@ function generateSortFilter(tableName, sort) {
     }
     //add listeners to the (filtering) radio buttons to make dropdowns appear/change dropdown values
     setTimeout(function () {
+
+// encapsulates js:ie fuckwittery
+        var ieCells = table.getElementsByTagName('TH');
+        var funcs = [];
+        for (var i = 0; i < ieCells.length; i++) {
+            funcs[i] = log.bind(this, i);
+        }
         for (var i = 0; i < table.rows[0].cells.length; i++) {
             //add listener for (filter) radio buttons
             var header = table.rows[0].cells[i].innerHTML;
@@ -118,7 +127,7 @@ function generateSortFilter(tableName, sort) {
 
     //add listeners to the table headers such that you can sort table by clicking on them
     addHeaderListeners(tableName, "ASC");
-}
+};
 
 //add table listeners
 function addHeaderListeners(tableName) {
@@ -132,7 +141,7 @@ function addHeaderListeners(tableName) {
             tableFilterSort('sort', tableName, $(this).html());
         });
     }
-}
+};
 
 function filterType(tableName, allowFilterByRange) {
     var container = $("#fS_" + tableName + "ValueOrRange")[0];
@@ -145,7 +154,7 @@ function filterType(tableName, allowFilterByRange) {
 			.filter("[value=value]").prop("checked", true);
         $(container).hide();
     }
-}
+};
 
 //function to show filter value dropdown or range selector
 function filterDropDown(columnNo, tableName) {
@@ -225,7 +234,7 @@ function filterDropDown(columnNo, tableName) {
         //change slider increments based on values in column
         $("#fS_" + tableName + "RangeSlider").slider("option", "step",
 		//	(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
-        	(1 / (1 * Math.pow(10, minVal.indexOf(".")>=0 ? minVal.split(".")[1].length : 0))));
+        	(1 / (1 * Math.pow(10, minVal.indexOf(".") >= 0 ? minVal.split(".")[1].length : 0))));
         //set initial slider display value
         $("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
 			$("#fS_" + tableName + "RangeSlider").slider("values", 1));
@@ -236,7 +245,7 @@ function filterDropDown(columnNo, tableName) {
             accordionMenu(0);
         });
     }
-}
+};
 function filterDropDownHide(tableName) {
     var container = $("#fS_" + tableName + "ValueSelection")[0];
     var valueOrRangeDiv = $("#fS_" + tableName + "ValueOrRange")[0];
@@ -246,7 +255,7 @@ function filterDropDownHide(tableName) {
     $(valueOrRangeDiv).hide();
     $(valueDiv).hide();
     $(rangeDiv).hide();
-}
+};
 
 //filtering functions
 function arrayContains(array, value) {
@@ -257,7 +266,7 @@ function arrayContains(array, value) {
         }
     }
     return false;
-}
+};
 function naturalCompare(a, b) { //sort arrays of numbers or strings using regular expressions --> no, i don't know how it works either
     var ax = [], bx = [];
     a.replace(/(\d+)|(\D+)/g, function (_, $1, $2) { ax.push([$1 || Infinity, $2 || ""]) });
@@ -269,7 +278,7 @@ function naturalCompare(a, b) { //sort arrays of numbers or strings using regula
         if (nn) return nn;
     }
     return ax.length - bx.length;
-}
+};
 
 //filtering by a range of values
 function filterByRange(columnNo, tableName) {
@@ -280,7 +289,7 @@ function filterByRange(columnNo, tableName) {
     // Toms Bit
     var rowCount = table.rows.length;
     for (var i = 1; i < rowCount; i++) {
-        j = i;
+        let j = i;
         var firstCol = $(table.rows[j].cells[columnNo])[0];
         var firstColumnVal = $(firstCol).html();
         if (isNaN(firstColumnVal)) {
@@ -296,10 +305,10 @@ function filterByRange(columnNo, tableName) {
     //    allowFilterByRange = true;
     //}
     return allowFilterByRange;
-}
+};
 
 //decimal places
 Number.prototype.noDecimalPlaces = function () {
     if (Math.floor(this.valueOf()) === this.valueOf()) return 0;
     return this.toString().split(".")[1].length || 0;
-}
+};
