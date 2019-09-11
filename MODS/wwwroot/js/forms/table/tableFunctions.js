@@ -26,11 +26,11 @@ function tableListeners(tableName) {
     if (tableName == "single" || tableName == "edit" || tableName == "view") {	//to prevent two listeners getting attached to the same event
         //##### accordion menus #####
         //for (var i = 0; i <= 1; i++) {
-            var j = 0;
-            var accordion = $(".accordionButton").eq(j);
-            //let j = i;
-            $(accordion).on("click", function () { accordionMenu(j) });
-      //  };
+        var j = 0;
+        var accordion = $(".accordionButton").eq(j);
+        //let j = i;
+        $(accordion).on("click", function () { accordionMenu(j) });
+        //  };
     };
     //##### submit/reset buttons #####
     $("#fS_" + tableName + "FilterSubmit").on("click", function () {
@@ -52,12 +52,12 @@ function tableListenersOilCoolant() {
         showEditOnly();
     });
 
-   // for (var i = 0; i <= 1; i++) {
+    // for (var i = 0; i <= 1; i++) {
     var j = 0;
     var accordion = $(".accordionButton").eq(j);
-        //let j = i;
-        $(accordion).on("click", function () { accordionMenu(j) });
-   // }
+    //let j = i;
+    $(accordion).on("click", function () { accordionMenu(j) });
+    // }
 
     $("#fS_editFilterSubmit").on("click", function () {
         tableFilterSort('filter', "edit");
@@ -103,26 +103,46 @@ function generateSortFilter(tableName, sort) {
     //add listeners to the (filtering) radio buttons to make dropdowns appear/change dropdown values
     setTimeout(function () {
 
-// encapsulates js:ie fuckwittery
+        // encapsulates js:ie fuckwittery
         var ieCells = table.getElementsByTagName('TH');
         var funcs = [];
-        for (var i = 0; i < ieCells.length; i++) {
-            funcs[i] = log.bind(this, i);
-        }
-        for (var i = 0; i < table.rows[0].cells.length; i++) {
-            //add listener for (filter) radio buttons
-            var header = table.rows[0].cells[i].innerHTML;
-            header = header.replace("%", "PCT");
-            let j = i;
-            $("#" + tableName + "Filter").on("click", "#" + tableName + header.replace(/ /g, ""), function () {
-                //filter by range check (value is/is not a number)
-                var allowFilterByRange = filterByRange(j, tableName);
-                //if filtering by range is allowed, show an option to do so
-                filterType(tableName, allowFilterByRange);
-                //filter values
-                filterDropDown(j, tableName);
-            });
-        }
+
+        for (var loc_i = 0; loc_i < ieCells.length; loc_i++) {
+            (function (i) {
+                funcs[i] = function () {
+                    var header = ieCells[i].innerHTML;
+                    header = header.replace("%", "PCT");
+                    $("#" + tableName + "Filter").on("click", "#" + tableName + header.replace(/ /g, ""), function () {
+                        //filter by range check (value is/is not a number)
+                        var allowFilterByRange = filterByRange(i, tableName);
+                        //if filtering by range is allowed, show an option to do so
+                        filterType(tableName, allowFilterByRange);
+                        //filter values
+                        filterDropDown(i, tableName);
+                    });
+                }
+            })(loc_i);
+        };
+
+        for (var j = 0; j < ieCells.length; j++) {
+            funcs[j]();
+        };
+
+        //for (var i = 0; i < table.rows[0].cells.length; i++) {
+        //    //add listener for (filter) radio buttons
+        //    var header = table.rows[0].cells[i].innerHTML;
+        //    header = header.replace("%", "PCT");
+        //    let j = i;
+        //    $("#" + tableName + "Filter").on("click", "#" + tableName + header.replace(/ /g, ""), function () {
+        //        //filter by range check (value is/is not a number)
+        //        var allowFilterByRange = filterByRange(j, tableName);
+        //        //if filtering by range is allowed, show an option to do so
+        //        filterType(tableName, allowFilterByRange);
+        //        //filter values
+        //        filterDropDown(j, tableName);
+        //    });
+        //} 
+
     }, 1000);
 
     //add listeners to the table headers such that you can sort table by clicking on them
@@ -133,14 +153,30 @@ function generateSortFilter(tableName, sort) {
 function addHeaderListeners(tableName) {
     var table = $("#" + tableName + "Table")[0];
     var ieCells = table.getElementsByTagName('TH');
-    //for (var i = 0; i < table.rows[0].cells.length; i++) {
-    for (var i = 0; i < ieCells.length; i++) {
-        let j = i;
-        $(ieCells[j]).on("click", function () {
-            //sort the table
-            tableFilterSort('sort', tableName, $(this).html());
-        });
-    }
+    var funcs = [];
+
+    for (var loc_i = 0; loc_i < ieCells.length; loc_i++) {
+        (function (i) {
+            funcs[i] = function () {
+                $(ieCells[i]).on("click", function () {
+                    //sort the table
+                    tableFilterSort('sort', tableName, $(this).html());
+                });
+            }
+        })(loc_i);
+    };
+
+    //for (var i = 0; i < ieCells.length; i++) {
+    //    let j = i;
+    //    $(ieCells[j]).on("click", function () {
+    //        //sort the table
+    //        tableFilterSort('sort', tableName, $(this).html());
+    //    });
+    //}
+
+    for (var j = 0; j < ieCells.length; j++) {
+        funcs[j]();
+    };
 };
 
 function filterType(tableName, allowFilterByRange) {
@@ -288,14 +324,32 @@ function filterByRange(columnNo, tableName) {
 
     // Toms Bit
     var rowCount = table.rows.length;
-    for (var i = 1; i < rowCount; i++) {
-        let j = i;
-        var firstCol = $(table.rows[j].cells[columnNo])[0];
-        var firstColumnVal = $(firstCol).html();
-        if (isNaN(firstColumnVal)) {
-            allowFilterByRange = false;
-            break;
-        }
+    var funcs = [];
+
+    for (var loc_i = 0; loc_i < rowCount; loc_i++) {
+        (function (i) {
+            funcs[i] = function () {
+                var firstCol = $(table.rows[i].cells[columnNo])[0];
+                var firstColumnVal = $(firstCol).html();
+                if (isNaN(firstColumnVal)) {
+                    allowFilterByRange = false;
+                    //break
+                }
+            }
+        })(loc_i);
+    };
+
+    //for (var i = 1; i < rowCount; i++) {
+    //    let j = i;
+    //    var firstCol = $(table.rows[j].cells[columnNo])[0];
+    //    var firstColumnVal = $(firstCol).html();
+    //    if (isNaN(firstColumnVal)) {
+    //        allowFilterByRange = false;
+    //        break;
+    //    }
+    //};
+    for (var j = 0; j < rowCount; j++) {
+        funcs[j]();
     };
     // Toms Bit
 

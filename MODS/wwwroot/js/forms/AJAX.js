@@ -493,26 +493,34 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
                 //add/remove sort arrow
                 var table = $("#" + tableName + "Table")[0];
                 var ieCells = table.getElementsByTagName('TH');
-                    for (var i = 0; i < ieCells.length; i++) {
-                    let j = i;
-                    if ($(ieCells[j]).html() == col) {
-                        if (values == "ASC") {
-                            //up arrow
-                            $(ieCells[j]).removeClass("sortDesc");
-                            $(ieCells[j]).addClass("sortAsc");
+                var funcs = [];
+
+                for (var loc_i = 0; loc_i < ieCells.length; loc_i++) {
+                    (function (i) {
+                        funcs[i] = function () {
+                            if ($(ieCells[i]).html() == col) {
+                                if (values == "ASC") {
+                                    //up arrow
+                                    $(ieCells[i]).removeClass("sortDesc");
+                                    $(ieCells[i]).addClass("sortAsc");
+                                }
+                                else {
+                                    //down arrow
+                                    $(ieCells[i]).removeClass("sortAsc");
+                                    $(ieCells[i]).addClass("sortDesc");
+                                }
+                            }
+                            else {
+                                //remove all
+                                $(ieCells[i]).removeClass("sortAsc");
+                                $(ieCells[i]).removeClass("sortDesc");
+                            }
                         }
-                        else {
-                            //down arrow
-                            $(ieCells[j]).removeClass("sortAsc");
-                            $(ieCells[j]).addClass("sortDesc");
-                        }
-                    }
-                    else {
-                        //remove all
-                        $(ieCells[j]).removeClass("sortAsc");
-                        $(ieCells[j]).removeClass("sortDesc");
-                    }
-                }
+                    })(loc_i);
+                };
+                for (var j = 0; j < ieCells.length; j++) {
+                    funcs[j]();
+                };
             }
                 //filter
             else {
