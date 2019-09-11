@@ -202,6 +202,14 @@ function filterDropDown(columnNo, tableName) {
     var rangeContainer = $("#fS_" + tableName + "Range")[0];
     //show container
     $(container).show();
+
+    // Not working on test cell PC's
+    ////hide value div
+    //$(valueContainer).show();
+    ////show range div
+    //$(rangeContainer).show();
+
+
     //value
     if (filterType == "value") {
         //hide range div
@@ -269,11 +277,11 @@ function filterDropDown(columnNo, tableName) {
         $("#fS_" + tableName + "RangeSlider").slider("option", "values", [Number(minVal), Number(maxVal)]);
         //change slider increments based on values in column
         $("#fS_" + tableName + "RangeSlider").slider("option", "step",
-		//	(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
+    	//	(1 / (1 * Math.pow(10, minVal.includes(".") ? minVal.split(".")[1].length : 0))));
         	(1 / (1 * Math.pow(10, minVal.indexOf(".") >= 0 ? minVal.split(".")[1].length : 0))));
         //set initial slider display value
         $("#fS_" + tableName + "RangeValue").html("Value Range: " + $("#fS_" + tableName + "RangeSlider").slider("values", 0) + " to " +
-			$("#fS_" + tableName + "RangeSlider").slider("values", 1));
+    		$("#fS_" + tableName + "RangeSlider").slider("values", 1));
         //remove old submit button listener and add a new one instead
         $("#fS_" + tableName + "FilterSubmit").off("click");
         $("#fS_" + tableName + "FilterSubmit").on("click", function () {
@@ -281,6 +289,9 @@ function filterDropDown(columnNo, tableName) {
             accordionMenu(0);
         });
     }
+
+
+
 };
 function filterDropDownHide(tableName) {
     var container = $("#fS_" + tableName + "ValueSelection")[0];
@@ -319,45 +330,19 @@ function naturalCompare(a, b) { //sort arrays of numbers or strings using regula
 //filtering by a range of values
 function filterByRange(columnNo, tableName) {
     var allowFilterByRange = true;
-    //get first value from column and check if it's a number --> either allow or disallow sorting by range
+    // check if column contains anything but numbers --> either allow or disallow sorting by range
     var table = $("#" + tableName + "Table")[0];
-
-    // Toms Bit
-    var rowCount = table.rows.length;
-    var funcs = [];
-
-    for (var loc_i = 0; loc_i < rowCount; loc_i++) {
-        (function (i) {
-            funcs[i] = function () {
-                var firstCol = $(table.rows[i].cells[columnNo])[0];
-                var firstColumnVal = $(firstCol).html();
-                if (isNaN(firstColumnVal)) {
-                    allowFilterByRange = false;
-                    //break
-                }
-            }
-        })(loc_i);
+    var rows = $(table).find("> tbody > tr");
+    var rowCount = rows.length;
+    for (var i = 1; i < rowCount; i++) {
+        var j = i;
+        var firstCol = $(rows[j].cells[columnNo])[0];
+        var firstColumnVal = $(firstCol).html();
+        if (isNaN(firstColumnVal)) {
+            allowFilterByRange = false;
+            break;
+        }
     };
-
-    //for (var i = 1; i < rowCount; i++) {
-    //    let j = i;
-    //    var firstCol = $(table.rows[j].cells[columnNo])[0];
-    //    var firstColumnVal = $(firstCol).html();
-    //    if (isNaN(firstColumnVal)) {
-    //        allowFilterByRange = false;
-    //        break;
-    //    }
-    //};
-    for (var j = 0; j < rowCount; j++) {
-        funcs[j]();
-    };
-    // Toms Bit
-
-    //var firstCol = $(table.rows[1].cells[columnNo])[0];
-    //var firstColumnVal = $(firstCol).html();
-    //if (!Number.isNaN(firstColumnVal)) {
-    //    allowFilterByRange = true;
-    //}
     return allowFilterByRange;
 };
 

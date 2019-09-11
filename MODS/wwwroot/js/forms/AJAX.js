@@ -471,6 +471,7 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
     var actionpath = pathname + handler;
     $.ajax({
         dataType: 'json',
+        cache: false,
         url: actionpath,
         type: 'POST',
         headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
