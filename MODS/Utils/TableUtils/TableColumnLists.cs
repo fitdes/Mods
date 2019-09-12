@@ -404,7 +404,6 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("cellChangePID.yMax2", "yMax2"),
             ColumnMaker("cellChangePID.pidPSwitch.pidSwitch1","P Switch"),
             ColumnMaker("cellChangePID.pidDSwitch.pidSwitch1","D Switch"),
-            ColumnMaker("time","Date Added"),
             ColumnMaker("description","Description")
         };
         #endregion

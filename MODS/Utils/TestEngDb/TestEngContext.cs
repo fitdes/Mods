@@ -453,58 +453,53 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CellActivityId).HasColumnName("cellActivityId");
 
-                entity.Property(e => e.CellItemId).HasColumnName("cellItemId");
+                entity.Property(e => e.CellChangeChannelsId).HasColumnName("cellChangeChannelsId");
 
-                entity.Property(e => e.Description)
-                    .IsRequired()
-                    .HasColumnName("description");
+                entity.Property(e => e.CellChangePidid).HasColumnName("cellChangePIDId");
+
+                entity.Property(e => e.CellComponentId).HasColumnName("cellComponentId");
+
+                entity.Property(e => e.CellWorkTypeId).HasColumnName("cellWorkTypeId");
+
+                entity.Property(e => e.Description).HasColumnName("description");
 
                 entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
 
                 entity.Property(e => e.LocationTypeId).HasColumnName("locationTypeId");
 
-                entity.Property(e => e.PidId).HasColumnName("pidId");
-
                 entity.Property(e => e.Time)
                     .HasColumnName("time")
                     .HasColumnType("smalldatetime");
 
-                entity.Property(e => e.WorkTypeId).HasColumnName("workTypeId");
-
                 entity.HasOne(d => d.CellActivity)
                     .WithMany(p => p.CellChangelog)
                     .HasForeignKey(d => d.CellActivityId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_cellActivity");
 
-                entity.HasOne(d => d.CellItem)
+                entity.HasOne(d => d.CellChangePid)
                     .WithMany(p => p.CellChangelog)
-                    .HasForeignKey(d => d.CellItemId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasForeignKey(d => d.CellChangePidid)
+                    .HasConstraintName("FK_cellChangelog_pid");
+
+                entity.HasOne(d => d.CellComponent)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.CellComponentId)
                     .HasConstraintName("FK_cellChangelog_cellItem");
+
+                entity.HasOne(d => d.CellWorkType)
+                    .WithMany(p => p.CellChangelog)
+                    .HasForeignKey(d => d.CellWorkTypeId)
+                    .HasConstraintName("FK_cellChangelog_workType");
 
                 entity.HasOne(d => d.Employee)
                     .WithMany(p => p.CellChangelog)
                     .HasForeignKey(d => d.EmployeeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_employees");
 
                 entity.HasOne(d => d.LocationType)
                     .WithMany(p => p.CellChangelog)
                     .HasForeignKey(d => d.LocationTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_locationType");
-
-                entity.HasOne(d => d.Pid)
-                    .WithMany(p => p.CellChangelog)
-                    .HasForeignKey(d => d.PidId)
-                    .HasConstraintName("FK_cellChangelog_pid");
-
-                entity.HasOne(d => d.WorkType)
-                    .WithMany(p => p.CellChangelog)
-                    .HasForeignKey(d => d.WorkTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_cellChangelog_workType");
             });
 
             modelBuilder.Entity<CellChangelogV3>(entity =>
@@ -526,9 +521,7 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.CellWorkTypeId).HasColumnName("cellWorkTypeId");
 
-                entity.Property(e => e.Description)
-                    .IsRequired()
-                    .HasColumnName("description");
+                entity.Property(e => e.Description).HasColumnName("description");
 
                 entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
 
@@ -541,7 +534,6 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.CellActivity)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.CellActivityId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_cellActivity");
 
                 entity.HasOne(d => d.CellChangeChannels)
@@ -557,31 +549,26 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.CellComponent)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.CellComponentId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_cellComponent");
 
                 entity.HasOne(d => d.CellWorkType)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.CellWorkTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_cellWorkType");
 
                 entity.HasOne(d => d.CellWorkTypeNavigation)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.CellWorkTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_workType");
 
                 entity.HasOne(d => d.Employee)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.EmployeeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_employees");
 
                 entity.HasOne(d => d.LocationType)
                     .WithMany(p => p.CellChangelogV3)
                     .HasForeignKey(d => d.LocationTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_cellChangelog_v3_locationType");
             });
 
@@ -744,6 +731,10 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.DynoId).HasColumnName("dynoId");
 
+                entity.Property(e => e.DynoServiced)
+                    .HasColumnName("dynoServiced")
+                    .HasColumnType("smalldatetime");
+
                 entity.Property(e => e.DynoTypeId).HasColumnName("dynoTypeId");
 
                 entity.Property(e => e.DynoUpdated)
@@ -752,18 +743,6 @@ namespace MODS.Utils.TestEngDb
                     .HasDefaultValueSql("(getdate())");
 
                 entity.Property(e => e.LocationTypeId).HasColumnName("locationTypeId");
-
-                entity.HasOne(d => d.DynoType)
-                    .WithMany(p => p.Dyno)
-                    .HasForeignKey(d => d.DynoTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_dyno_dynoTypeId");
-
-                entity.HasOne(d => d.LocationType)
-                    .WithMany(p => p.Dyno)
-                    .HasForeignKey(d => d.LocationTypeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK_dyno_locationType");
             });
 
             modelBuilder.Entity<DynoTypeId>(entity =>

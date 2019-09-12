@@ -5,11 +5,6 @@ namespace MODS.Utils.TestEngDb
 {
     public partial class DynoTypeId
     {
-        public DynoTypeId()
-        {
-            Dyno = new HashSet<Dyno>();
-        }
-
         public int DynoTypeId1 { get; set; }
         public string DynoSn { get; set; }
         public string DynoManufacturer { get; set; }
@@ -18,7 +13,5 @@ namespace MODS.Utils.TestEngDb
         public int DynoMaxPower { get; set; }
         public int DynoMaxPowerSpeed { get; set; }
         public int DynoMaxSpeed { get; set; }
-
-        public virtual ICollection<Dyno> Dyno { get; set; }
     }
 }
