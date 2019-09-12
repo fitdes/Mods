@@ -202,14 +202,6 @@ function filterDropDown(columnNo, tableName) {
     var rangeContainer = $("#fS_" + tableName + "Range")[0];
     //show container
     $(container).show();
-
-    // Not working on test cell PC's
-    ////hide value div
-    //$(valueContainer).show();
-    ////show range div
-    //$(rangeContainer).show();
-
-
     //value
     if (filterType == "value") {
         //hide range div
@@ -219,13 +211,15 @@ function filterDropDown(columnNo, tableName) {
         //clear old dropdown options
         var dropdown = $("#fS_" + tableName + "Select")[0];
         for (var x = dropdown.options.length - 1; x >= 0; x--) {
-            dropdown.remove(x)
+            dropdown.remove(x);     // best way to clear dropdown?
         }
         //add new options to dropdown (from table)
         var options = [];
         var i = 0;
-        for (var r = 1, n = table.rows.length; r < n; r++) {
-            var value = table.rows[r].cells[columnNo].innerHTML;
+        var rows = $(table).find("> tbody > tr");
+        var rowCount = rows.length;
+        for (var r = 0, n = rowCount; r < n; r++) {
+            var value = rows[r].cells[columnNo].innerHTML;
             //check if value is already displayed
             if (arrayContains(options, value) != true) {
                 //if not, add to array
