@@ -11,6 +11,10 @@
   color: red;
   font-size: 20px; }
 
+.formSectionTitleDiv {
+  color: #1e2a63;
+  font-size: 20px; }
+
 .formTextDiv a {
   color: blue;
   transition: color 0.1s ease-out; }

@@ -32,13 +32,10 @@ function ioInputs(enabled) {
         $("#cellControllerDescription").stop().slideDown(150);
 
         $(".cellControllerDropDowns :input").prop("disabled", false);
-        // Populate dropdowns
     }
     else {
         clearTimesAndSlideUp(slideDivs);
-
         $(".cellControllerDropDowns :input").prop("disabled", true);
-        // Populate dropdowns
     };
 };
 
@@ -47,6 +44,7 @@ function displayInputs() {
     var typeDdown = document.getElementById('testcellChangelog_workType_dropDown');
     if (typeDdown.value === "PID Tuning") {
         pidInputs(true);
+        ioInputs(false);
     }
     else if (typeDdown.value === "Software") {
         displayIODetails();
