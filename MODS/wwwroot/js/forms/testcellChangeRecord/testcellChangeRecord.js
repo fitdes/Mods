@@ -79,15 +79,17 @@ function pidInputs(enabled) {
 function pumaInputs(enabled) {
     var dTermText = document.getElementById('cellChangelogPID_pidD');
     var iTermText = document.getElementById('cellChangelogPID_pidI');
-    var slideDivs = [".pumaSection1", ".pumaSection2", ".variableDropDowns", ".pumaSection4"];
+    var slideDivs = [".pumaSection4", ".pumaSection2", ".variableDropDowns"];
     if (enabled) {
-        var timeout = 1;
-        var timoutAdd = 151;
-        for (var i = 0; i < slideDivs.length; i++) {
-            timeoutArray.push(slideDownTimeout(slideDivs[i], timeout));
+        setTimeout(function () { // needed else will be ignored
+            var timeout = 1;
+            var timoutAdd = 151;
+            for (var i = 0; i < slideDivs.length; i++) {
+                timeoutArray.push(slideDownTimeout(slideDivs[i], timeout));
 
-            timeout = timeout + timoutAdd;// Needed to prevent jerky movements
-        }
+                timeout = timeout + timoutAdd;// Needed to prevent jerky movements
+            }
+        }, 150);
         dTermText.innerHTML = 'Td/T1<span style="color: red">*</span>:';
         iTermText.innerHTML = 'Ti [s]<span style="color: red">*</span>:';
         $(".puma :input").prop("disabled", false);

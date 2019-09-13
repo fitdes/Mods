@@ -6,22 +6,19 @@
 
 @{
     //page for selecting fuel data for viewing
-    ViewData["Title"] = "Fuel Data Picker";
+    ViewData["Title"] = "Fuel Data Viewer";
 
     ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/FuelData/FuelData_MainMenu");
 
-
     //table
     var (viewHtml, _) = BuildTable.Build("Fuel", "single");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
-
 }
 
 <head>
-
     <!--styling-->
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
@@ -43,8 +40,6 @@
     <title>FuelData_FuelSelector</title>
 </head>
 <body>
-    <div class="formHeadingDiv">View Fuel Data</div>
-    <hr />
     <div>
         <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
         @*<div id="enterMenuEditDiv">*@

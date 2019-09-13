@@ -6,7 +6,7 @@ using static MODS.Pages.Services.Charting.DashModel;
 
 namespace MODS.Tools
 {
-	public class ChartLinqQueries
+    public class ChartLinqQueries
     {
         public static List<ChartData> GetDataBetween(TestEngContext context, string column, string locID, string from, string to)
         {
@@ -39,7 +39,6 @@ namespace MODS.Tools
                              .Select(d => d)
                              .OrderBy(d => d.Time)
                              .ToList();
-
             return _SqlResult;
         }
     }
