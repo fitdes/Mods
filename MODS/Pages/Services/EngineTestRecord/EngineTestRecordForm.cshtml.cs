@@ -14,14 +14,14 @@ using System.Linq;
 
 namespace MODS.Pages.Services.EngineTestRecord
 {
-	[BindProperties]
+    [BindProperties]
     public class EngineTestRecordFormModel : PageModel
     {
         //project/engine selection
         public TestRecord_Eng eng { get; set; }
         //test record
         public TestRecord_TestRecord testRecord { get; set; }
-		public TestRecord_FuelTank fuelTank { get; set; }
+        public TestRecord_FuelTank fuelTank { get; set; }
         //oil sample
         public List<TestRecord_OilSample> oilSamples { get; set; } = new List<TestRecord_OilSample>();
         //oil service
@@ -34,52 +34,52 @@ namespace MODS.Pages.Services.EngineTestRecord
         {
             using (TestEngContext context = new TestEngContext())
             {
-				//get eng id and oil id based on engine number
-				int engId = context.Eng
-					.Where(x => x.EngNumb == eng.EngNumb)
-					.OrderByDescending(x => x.EngUpdated)
-					.FirstOrDefault()
-					.EngId;
+                //get eng id and oil id based on engine number
+                int engId = context.Eng
+                    .Where(x => x.EngNumb == eng.EngNumb)
+                    .OrderByDescending(x => x.EngUpdated)
+                    .FirstOrDefault()
+                    .EngId;
                 int oilId = context.Oil
-					.Where(x => x.EngId == engId)
-					.OrderByDescending(x => x.OilUpdated)
-					.Single()
-					.OilId;
+                    .Where(x => x.EngId == engId)
+                    .OrderByDescending(x => x.OilUpdated)
+                    .Single()
+                    .OilId;
                 //save data to relevant tables (if relevant)
                 //test record
-				//assign form values to ef entity
+                //assign form values to ef entity
                 TestRecord testRecordEntity = TestRecord_Assign.TestRecord(testRecord, context);
-				//add engine id
-				testRecordEntity.EngId = engId;
-				//add test record to db
+                //add engine id
+                testRecordEntity.EngId = engId;
+                //add test record to db
                 context.TestRecord.Add(testRecordEntity);
-				//save to db
+                //save to db
                 context.SaveChanges();
-				//get new test record id for saving other entities
+                //get new test record id for saving other entities
                 int testRecordId = testRecordEntity.TestRecordId;
 
-				//fuel tank (if tank has changed --> date and time inputs disabled hence default values)
-				if (fuelTank.Date != "default" && fuelTank.Time != "default")
-				{
-					ChangeTank(fuelTank);
-				}
+                //fuel tank (if tank has changed --> date and time inputs disabled hence default values)
+                if (fuelTank.Date != "default" && fuelTank.Time != "default")
+                {
+                    ChangeTank(fuelTank);
+                }
 
                 //health checks
-				if (healthCheck.TestNo != 0)
-				{
-					EngHealth healthCheckEntity = TestRecord_Assign.HealthCheck(healthCheck, cylData, context);
-					healthCheckEntity.TestRecordId = testRecordId;
-					context.EngHealth.Add(healthCheckEntity);
-					context.SaveChanges();
-				}
+                if (healthCheck.TestNo != 0)
+                {
+                    EngHealth healthCheckEntity = TestRecord_Assign.HealthCheck(healthCheck, cylData, context);
+                    healthCheckEntity.TestRecordId = testRecordId;
+                    context.EngHealth.Add(healthCheckEntity);
+                    context.SaveChanges();
+                }
                 //oil service
                 if (oilService.TestNo != 0)
                 {
                     Oil oilServiceEntity = TestRecord_Assign.OilService(oilService, oilId, context);
-					oilServiceEntity.TestRecordId = testRecordId;
-					oilServiceEntity.OilCellHours = testRecord.CellHours;
-					//do not add oil to db --> editing existing entry
-					context.SaveChanges();
+                    oilServiceEntity.TestRecordId = testRecordId;
+                    oilServiceEntity.OilCellHours = testRecord.CellHours;
+                    //do not add oil to db --> editing existing entry
+                    context.SaveChanges();
                 }
                 //oil sample/meas
                 if (oilSamples.Count > 0)
@@ -87,7 +87,7 @@ namespace MODS.Pages.Services.EngineTestRecord
                     List<OilMeas> oilSampleEntities = TestRecord_Assign.OilSample(oilSamples, context);
                     foreach (OilMeas o in oilSampleEntities)
                     {
-						o.TestRecordId = testRecordId;
+                        o.TestRecordId = testRecordId;
                         o.OilMeasCellHours = testRecord.CellHours;
                         o.OilId = oilId;
                         context.OilMeas.Add(o);
@@ -97,139 +97,147 @@ namespace MODS.Pages.Services.EngineTestRecord
             }
         }
 
-		//conditional dropdowns and autofills --> AJAX
+        //conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
 
-		//function to open engine config form (with relevant engine) in new tab if user clicks button
+        //function to open engine config form (with relevant engine) in new tab if user clicks button
         public JsonResult OnPostEngineConfigurationForm(string formEngNum)
         {
             //use engine no to get engine id for form
             using (TestEngContext context = new TestEngContext())
             {
                 var engId = context.Eng.Where(x => x.EngNumb == formEngNum).Single().EngId;
-				//set cookie for submission page
-				Response.Cookies.Append("subFormCookie", "true");
-				//return to browser for redirect
-				return new JsonResult(engId);
+                //set cookie for submission page
+                Response.Cookies.Append("subFormCookie", "true");
+                //return to browser for redirect
+                return new JsonResult(engId);
             }
         }
 
-		//function to get tank and store in session --> for dropdown
-		public JsonResult OnPostLoadTank (string engNum)
-		{
-			string tankType = null;
-			using (TestEngContext context = new TestEngContext())
-			{
-				var locationType = context.Eng
-					.Where(x => x.EngNumb == engNum)
-					.Select(x => x.LocationType)
-					.FirstOrDefault();
+        //function to get tank and store in session --> for dropdown
+        public JsonResult OnPostLoadTank(string engNum)
+        {
+            string tankType = null;
+            using (TestEngContext context = new TestEngContext())
+            {
+                var locationType = context.Eng
+                    .Where(x => x.EngNumb == engNum)
+                    .Select(x => x.LocationType)
+                    .FirstOrDefault();
 
-				tankType = context.Tank
-					.Where(x => x.LocationType == locationType)
-					.Select(x => x.TankType.TankType1)
-					.FirstOrDefault();
-			}
-			return new JsonResult(tankType);
-		}
-		//function to check chosen tank against existing tank for cell/location --> called via AJAX
-		public JsonResult OnPostCheckTank(string locationType, string tankType)
-		{
-			//init
-			bool changed = false;
+                tankType = context.Tank
+                    .Where(x => x.LocationType == locationType)
+                    .Select(x => x.TankType.TankType1)
+                    .FirstOrDefault();
+            }
+            return new JsonResult(tankType);
+        }
+        //function to check chosen tank against existing tank for cell/location --> called via AJAX
+        public JsonResult OnPostCheckTank(string locationType, string tankType)
+        {
+            //init
+            bool changed = false;
 
-			//query db
-			using (TestEngContext context = new TestEngContext())
-			{
-				//location id
-				var locationTypeId = context.LocationType
-					.Where(x => x.LocationType1 == locationType)
-					.Single()
-					.LocationTypeId;
-				//tank id
-				var tankTypeId = context.TankType
-					.Where(x => x.TankType1 == tankType)
-					.Single()
-					.TankTypeId;
-				//tank
-				var tank = context.Tank
-					.Where(x => x.LocationTypeId == locationTypeId)
-					.OrderByDescending(x => x.FuelUpdated)
-					.FirstOrDefault();
-				//check if tank has changed
-				if (tank != null)
-				{
-					if (tank.TankTypeId != tankTypeId)
-					{
-						changed = true;
-					}
-				}
-				else
-				{
-					//if no tank entry exists for location --> make a new one by default
-					changed = true;
-				}
-			}
-			return new JsonResult(changed);
-		}
-		//function to change tank used for location in db to new value selected by user
-		public void ChangeTank(TestRecord_FuelTank fuelTank)
-		{
-			//concatenate date and time into correct format for db
-			DateTime fuelUpdated = Convert.ToDateTime(fuelTank.Date + " " + fuelTank.Time);
+            //query db
+            using (TestEngContext context = new TestEngContext())
+            {
+                //location id
+                var locationTypeId = context.LocationType
+                    .Where(x => x.LocationType1 == locationType)
+                    .Single()
+                    .LocationTypeId;
+                //tank id
+                var tankTypeId = context.TankType
+                    .Where(x => x.TankType1 == tankType)
+                    .Single()
+                    .TankTypeId;
+                //tank
+                var tank = context.Tank
+                    .Where(x => x.LocationTypeId == locationTypeId)
+                    .OrderByDescending(x => x.FuelUpdated)
+                    .FirstOrDefault();
+                //check if tank has changed
+                if (tank != null)
+                {
+                    if (tank.TankTypeId != tankTypeId)
+                    {
+                        changed = true;
+                    }
+                }
+                else
+                {
+                    //if no tank entry exists for location --> make a new one by default
+                    changed = true;
+                }
+            }
+            return new JsonResult(changed);
+        }
+        //function to change tank used for location in db to new value selected by user
+        public void ChangeTank(TestRecord_FuelTank fuelTank)
+        {
+            //concatenate date and time into correct format for db
+            DateTime fuelUpdated = Convert.ToDateTime(fuelTank.Date + " " + fuelTank.Time);
 
-			using (TestEngContext context = new TestEngContext())
-			{
-				//location id
-				var locationTypeId = context.LocationType
-					.Where(x => x.LocationType1 == fuelTank.LocationType)
-					.Single()
-					.LocationTypeId;
-				//tank id
-				var tankTypeId = context.TankType
-					.Where(x => x.TankType1 == fuelTank.TankType)
-					.Single()
-					.TankTypeId;
-				//create new tank entry
-				var tank = new Tank
-				{
-					LocationTypeId = locationTypeId,
-					TankTypeId = tankTypeId,
-					FuelUpdated = fuelUpdated
-				};
-				//add to db and save
-				context.Add(tank);
-				context.SaveChanges();
-			}
-		}
+            using (TestEngContext context = new TestEngContext())
+            {
+                //location id
+                var locationTypeId = context.LocationType
+                    .Where(x => x.LocationType1 == fuelTank.LocationType)
+                    .Single()
+                    .LocationTypeId;
+                //tank id
+                var tankTypeId = context.TankType
+                    .Where(x => x.TankType1 == fuelTank.TankType)
+                    .Single()
+                    .TankTypeId;
+                //create new tank entry
+                var tank = new Tank
+                {
+                    LocationTypeId = locationTypeId,
+                    TankTypeId = tankTypeId,
+                    FuelUpdated = fuelUpdated
+                };
+                //add to db and save
+                context.Add(tank);
+                context.SaveChanges();
+            }
+        }
 
-		//table builder function
-		public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
-		{
-			string html = null, display = null;
-			if (values[0] != null)
-			{
-				//testRecord specific --> get engId from engNumb for query
-				column = "EngId";
-				using (TestEngContext context = new TestEngContext())
-				{
-					values[0] = context.Eng
-						.Where(x => x.EngNumb == values[0])
-						.OrderByDescending(x => x.EngUpdated)
-						.Single().EngId.ToString();
-				}
-				//continue as normal
-				(html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, values);
-				
-			}
-			return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-		}
+        //table builder function
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
+        {
+            string html = null, display = null;
+            if (values[0] != null)
+            {
+                //testRecord specific --> get engId from engNumb for query
+                column = "EngId";
+                using (TestEngContext context = new TestEngContext())
+                {
+                    // account for more than one entry of the same engine #
+                    values[0] = context.Eng
+                        .Where(x => x.EngNumb == values[0])
+                        .OrderBy(x => x.EngUpdated)
+                        .Last()
+                        .EngId.ToString();
 
-		//form submission handler
-		public IActionResult OnPostSubmit()
+
+                    //values[0] = context.Eng
+                    //    .Where(x => x.EngNumb == values[0])
+                    //    .OrderByDescending(x => x.EngUpdated)
+                    //    .Single().EngId.ToString();
+                }
+                //continue as normal
+                (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, values);
+
+            }
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        }
+
+        //form submission handler
+        public IActionResult OnPostSubmit()
         {
             if (ModelState.IsValid)
             {
@@ -249,5 +257,5 @@ namespace MODS.Pages.Services.EngineTestRecord
                 return Page();
             }
         }
-	}
+    }
 }
