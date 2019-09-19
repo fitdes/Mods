@@ -13,9 +13,9 @@ namespace MODS.Pages.Services.FuelData
 {
     public class FuelData_FuelSelectorModel : PageModel
     {
-        private readonly MODS.Utils.TestEngDb.TestEngContext _context;
+        private readonly TestEngContext _context;
 
-        public FuelData_FuelSelectorModel(MODS.Utils.TestEngDb.TestEngContext context)
+        public FuelData_FuelSelectorModel(TestEngContext context)
         {
             _context = context;
         }

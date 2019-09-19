@@ -1,0 +1,24 @@
+﻿@page
+@model MODS.Pages.Services.Testing.FeatureTestsModel
+@{
+
+}
+
+
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>FeatureTests</title>
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data" autocomplete="off">
+        <hr />
+        <div class="formSubmitButtonDiv">
+            <button class="formSubmitButton fB1" type="submit" asp-page-handler="Submit">Submit</button>
+        </div>
+        <hr />
+    </form>
+
+    @section Scripts {
+        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    }
+</body>
