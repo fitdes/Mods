@@ -222,16 +222,9 @@ namespace MODS.Pages.Services.EngineTestRecord
                         .OrderBy(x => x.EngUpdated)
                         .Last()
                         .EngId.ToString();
-
-
-                    //values[0] = context.Eng
-                    //    .Where(x => x.EngNumb == values[0])
-                    //    .OrderByDescending(x => x.EngUpdated)
-                    //    .Single().EngId.ToString();
                 }
                 //continue as normal
                 (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, values);
-
             }
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
