@@ -4,9 +4,6 @@
     var addBtn = document.getElementById("addChart");
     // plot data
     $(".plotData").on("click", function () {
-        //this.innerText = "Loading...";        unused plot button text change
-        //this.hide;
-        //this.show;
         __plotData(this);
     });
     // download series
@@ -76,7 +73,6 @@ function addChart() {
     else {
         ajaxAddChart(section);
     };
-    //$("#addChart").prop("disabled", false);
 }
 
 function changePlot(icon) {

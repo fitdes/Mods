@@ -1,0 +1,90 @@
+﻿@page
+@model MODS.Pages.Services.Charting.ResidencyPlotModel
+@using Microsoft.AspNetCore.Http;
+@using MODS.Utils.FormUtils;
+@using FormsTablesLib;
+@{
+    ViewData["Title"] = "Residency Plot";
+
+    HttpContext.Session.SetString("page", "/Services/Charting/ResidencyPlot");
+
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+
+}
+
+<head>
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
+    <link rel="stylesheet" href="~/css/pages/charts/charting.css" />
+
+    <!-- accordions -->
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+
+    <!--general js-->
+    <script type="text/javascript" src="~/js/charts/resPlotListeners.js"></script>
+    <script type="text/javascript" src="~/js/charts/resPlotFuns.js"></script>
+
+    <!--charting-->
+    <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
+
+    <!--date picker-->
+    <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
+
+    <!--AJAX-->
+    <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+
+    <title>Residency Plot</title>
+</head>
+
+<body>
+    <form method="post">
+
+        <div class="aP_left">
+            <div class="accordionTextDiv">Component:</div>
+            <select class="formInput thirdWide filterInput" id="residencyPlot_component_dropDown">
+                @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
+            </select>
+
+            <div class="accordionTextDiv">Location:</div>
+            <select class="formInput thirdWide filterInput" id="residencyPlot_location_dropDown">
+                @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.CellDropDownHTML()))
+            </select>
+
+            <div class="accordionTextDiv" id="residencyPlot_filter_1">
+                Engine Id:
+            </div>
+            <select class="formInput thirdWide" id="residencyPlot_componentId_dropDown" asp-for="_internalResidency.EngId">
+                @*@Html.Raw(FormInputs.DropDowns("testcellChangelog_engId"))*@
+            </select>
+            <span asp-validation-for="_internalResidency.EngId"></span>
+        </div>
+
+        <div class="accordionTextDiv aP_right">
+            Filtering
+
+            <div class="formSubmitButtonDiv">
+                <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
+            </div>
+        </div>
+
+
+
+
+        <div class="chartContainer aP_full" style="height:500px;">
+            <hr />
+            <div id="resChart" style="width:inherit; height:inherit;"></div>
+        </div>
+
+    </form>
+
+    <script>
+        resPlotListeners();
+
+    </script>
+
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial") @*security feature to tell server data are as expected*@
+    }
+</body>

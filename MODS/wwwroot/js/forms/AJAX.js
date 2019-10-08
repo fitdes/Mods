@@ -237,19 +237,6 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
 
-    //ajaxType = 'POST';
-    //ajaxUrl = actionpath;
-    //ajaxData = new Object();
-    //ajaxData.column = column_dd;
-    //ajaxData.locID = locID_dd;
-    //ajaxData.plotType = chartType;
-    //ajaxData.from = date_from;
-    //ajaxData.to = date_to;
-    //ajaxDataType = 'JSON';
-    //ajaxSuccessFun = plotChart;
-    //ajaxSuccessFunArgs = [column_dd, chartType, seriesNo, yMin, yMax];
-    //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun, ajaxSuccessFunArgs);
-
     ////ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
@@ -266,6 +253,32 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
         dataType: 'json',
         success: function (retData) {
             plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax);
+        },
+        error: function () {
+            alert("AJAX request failed. Contact support");
+        }
+    })
+};
+
+function ajaxPlotHeatMap(locationId, engId) {
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=BindChartData";
+    var actionpath = pathname + handler;
+
+    ////ajax call
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+            cellId: locationId,
+            engId: engId
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'json',
+        success: function (retData) {
+            plotHeatMap(retData);
         },
         error: function () {
             alert("AJAX request failed. Contact support");

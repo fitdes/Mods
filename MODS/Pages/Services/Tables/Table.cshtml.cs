@@ -19,7 +19,6 @@ namespace MODS.Pages.Services.Tables
                 case "Eng":
                     columns = TableColumnLists.engTableColumns;
                     break;
-
                 default:
                     break;
             }

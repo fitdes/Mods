@@ -178,7 +178,84 @@ namespace MODS.Utils.FormUtils
                         query.Sort();
                         query.Add("Other: Add Channel");
                         break;
+
+                    case "testcellChangelog_engId":
+                        query = context.Eng
+                            .Select(x => x.EngId.ToString())
+                            .ToList();
+                        break;
                     #endregion
+                    #region Residency Plot
+                    case "residencyPlot_componentId":
+
+                        string dbTable;
+                        switch (condition1)
+                        {
+                            case "Cam":
+                                dbTable = "cam";
+                                //List<string> engQuery = context.Eng
+                                //    .Where(x => x.LocationTypeId == Convert.ToInt16(condition2))
+                                //    .Select(x => x.EngId.ToString())
+                                //    .ToList();
+
+                                query = (from a in context.Eng
+                                         join b in context.CamConfig on a.EngId equals b.EngId
+                                         join c in context.Cam on b.CamId1 equals c.CamId
+                                         where a.LocationTypeId == Convert.ToInt16(condition2)
+                                         select c.CamId.ToString()).ToList();
+
+                                //List<string> camConfigQuery = context.CamConfig
+                                //    .Where(x=>x.EngId == engQuery)
+                                //query = context.Cam
+                                //    .Where(x => x.LocationTypeId == Convert.ToInt16(condition2))
+                                //    .Where(context.Cam => )
+                                //    .Select(x => x.EngId.ToString())
+                                //    .ToList();
+                                break;
+                            case "Engine":
+                                dbTable = "Eng";
+                                query = context.Eng
+                                    .Where(x => x.LocationTypeId == Convert.ToInt16(condition2))
+                                    .Select(x => x.EngNumb.ToString())
+                                    .ToList();
+                                break;
+                            case "Injector":
+                                dbTable = "inj";
+                                break;
+                            case "Head":
+                                dbTable = "head";
+                                break;
+                            case "Piston":
+                                dbTable = "piston";
+                                break;
+                            case "Dyno":
+                                dbTable = "dyno";
+                                break;
+                            case "Turbo":
+                                dbTable = "turbo";
+                                break;
+                            default:
+                                dbTable = null;
+                                break;
+                        }
+                        if (dbTable != null)
+                        {
+                            //query = context.
+                            //    .Where(x => x.LocationTypeId == Convert.ToInt16(condition2))
+                            //    .Select(x => x.EngId.ToString())
+                            //    .ToList();
+                            //query = context.Eng
+                            //    .Where(x => x.LocationTypeId == Convert.ToInt16(condition2))
+                            //    .Select(x => x.EngId.ToString())
+                            //    .ToList();
+                        }
+                        else
+                        {
+
+                        }
+                        break;
+                    #endregion
+
                     //new user access levels
                     case "newUser_accessLevels":
                         query = context.EmployeeAccessLevel.Select(x => x.AccessLevel).ToList();

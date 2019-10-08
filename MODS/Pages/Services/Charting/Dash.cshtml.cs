@@ -155,10 +155,16 @@ namespace MODS.Pages.Services.Charting
             public string Location { get; set; }
         }
 
-        public class ChartDataGeneric
+        public class SpeedGroupData
         {
-            public string Name { get; set; }
+            public string Speeds { get; set; }
             public string Value { get; set; }
+        }
+
+        public class ResidencyData
+        {
+            public string TorqueBand { get; set; }
+            public List<SpeedGroupData> Entry { get; set; }
         }
 
         public string BuildChartConfigOpener(int section)

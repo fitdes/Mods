@@ -23,7 +23,7 @@ namespace MODS.Pages.Services.Testing
         public IActionResult OnPostSubmit()
         {
 
-            ChartLinqQueries.GetResidencyData(_context, "7", "30");
+            ChartLinqQueries.GetResidencyData(_context, 7, 30);
             return Page();
         }
     }

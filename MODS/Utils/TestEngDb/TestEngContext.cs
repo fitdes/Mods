@@ -1987,6 +1987,14 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.DynoBrgFtTemp)
+                    .HasColumnName("DynoBrgFt_Temp")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.DynoBrgRrTemp)
+                    .HasColumnName("DynoBrgRr_Temp")
+                    .HasColumnType("decimal(18, 4)");
+
                 entity.Property(e => e.DynoCltInPress)
                     .HasColumnName("Dyno_CltInPress")
                     .HasColumnType("decimal(18, 4)")
