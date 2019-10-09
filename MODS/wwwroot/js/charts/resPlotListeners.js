@@ -3,7 +3,8 @@
     ajaxPlotHeatMap(7, 30);
 
     // first load
-    conditionalDropDown('residencyPlot', 'componentId', 'component', 'location', null, 0);
+    idDropDown();
+    idText();
 
     // plot data
     $(".plotData").on("click", function () {
@@ -16,13 +17,22 @@
         _chart.resize();
     }
 
-    //// select ID depending on component
-    //$("#residencyPlot_component_dropDown").on("change", function () {
-    //    conditionalDropDown('residencyPlot', 'componentId', 'component', 'location', null, 0);
-    //})
+    // select ID depending on component
+    $("#residencyPlot_component_dropDown").on("change", function () {
+        idText();
+    })
 
     // select engine which has existed
     $(".filterInput").on("change", function () {
-        conditionalDropDown('residencyPlot', 'componentId', 'component', 'location', null, 0);
+        idDropDown();
     })
-}
+};
+
+function idDropDown() {
+    conditionalDropDown('residencyPlot', 'componentId', 'component', 'location', null, 0);
+};
+
+function idText() {
+    var filt1 = document.getElementById('residencyPlot_filter_1');
+    filt1.innerHTML = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text() + ' Number:';
+};

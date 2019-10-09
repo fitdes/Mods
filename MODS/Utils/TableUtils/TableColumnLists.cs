@@ -4,6 +4,41 @@ namespace MODS.Utils.TableUtils
 {
     public static class TableColumnLists
     {
+        public static List<TableColumn> VariableColumns(string table)
+        {
+            List<TableColumn> columns = new List<TableColumn>();
+            switch (table)
+            {
+                case "eng":
+                    columns.AddRange(engTableColumns);
+                    break;
+                case "turbo":
+                    columns.AddRange(turboColumns);
+                    break;
+                case "cam":
+                    columns.AddRange(camColumns);
+                    break;
+                case "head":
+                    columns.AddRange(headColumns);
+                    break;
+                case "piston":
+                    columns.AddRange(pistonColumns);
+                    break;
+                case "injector":
+                    columns.AddRange(injectorColumns);
+                    break;
+                default:
+
+                    break;
+            }
+            columns.Insert(0, new TableColumn
+            {
+                SqlColumnName = "(\"<a class='formTableLink' href='EngineConfigurationForm/upd/\" + EngId.ToString() + \"'>Update<a />\")",
+                HeaderName = "Plot"
+            });
+            return columns;
+        }
+
         #region Eng
         public static List<TableColumn> engTableColumns = new List<TableColumn>
         {
@@ -167,6 +202,15 @@ namespace MODS.Utils.TableUtils
         #endregion
 
         #region Turbo
+        public static List<TableColumn> turboColumns = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "TurbType.BoostingType.BoostingType1", HeaderName = "Boosting Type" },
+            new TableColumn { SqlColumnName = "TurbType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+            new TableColumn { SqlColumnName = "TurbType.CustomerPn", HeaderName = "Customer Part No" },
+            new TableColumn { SqlColumnName = "TurbType.ManufacturerPn", HeaderName = "Manufacturer Part No" },
+            new TableColumn { SqlColumnName = "TurbSn", HeaderName = "Serial No" },
+            new TableColumn { SqlColumnName = "TurbAdded", HeaderName = "Date Updated" }
+        };
         public static List<TableColumn> turboEditTableColumns = new List<TableColumn>
         {
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewBoost/edt/\" + TurbId.ToString() + \"'>Edit<a />\")",
@@ -190,6 +234,14 @@ namespace MODS.Utils.TableUtils
         #endregion
 
         #region Cam
+        public static List<TableColumn> camColumns = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "CamType.CamType1", HeaderName = "Cam Type" },
+            new TableColumn { SqlColumnName = "CamType.CamTypeDesc", HeaderName = "Description" },
+            new TableColumn { SqlColumnName = "CamType.CamPartNo", HeaderName = "Part No" },
+            new TableColumn { SqlColumnName = "CamSn", HeaderName = "Serial No" },
+            new TableColumn { SqlColumnName = "CamAdded", HeaderName = "Date Updated" }
+        };
         public static List<TableColumn> camEditTableColumns = new List<TableColumn>
         {
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewCam/edt/\" + CamId.ToString() + \"'>Edit<a />\")",
@@ -211,6 +263,14 @@ namespace MODS.Utils.TableUtils
         #endregion
 
         #region Head
+        public static List<TableColumn> headColumns = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "HeadType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+            new TableColumn { SqlColumnName = "HeadType.HeadTypeDesc", HeaderName = "Description" },
+            new TableColumn { SqlColumnName = "HeadType.HeadPartNo", HeaderName = "Part No" },
+            new TableColumn { SqlColumnName = "HeadSn", HeaderName = "Serial No" },
+            new TableColumn { SqlColumnName = "HeadAdded", HeaderName = "Date Updated" }
+        };
         public static List<TableColumn> headEditTableColumns = new List<TableColumn>
         {
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewHead/edt/\" + HeadId.ToString() + \"'>Edit<a />\")",
@@ -232,6 +292,14 @@ namespace MODS.Utils.TableUtils
         #endregion
 
         #region Piston
+        public static List<TableColumn> pistonColumns = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "PistonType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+            new TableColumn { SqlColumnName = "PistonType.PistonTypeDesc", HeaderName = "Description" },
+            new TableColumn { SqlColumnName = "PistonType.PistonPartNo", HeaderName = "Part No" },
+            new TableColumn { SqlColumnName = "PistonSn", HeaderName = "Serial No" },
+            new TableColumn { SqlColumnName = "PistonAdded", HeaderName = "Date Updated" }
+        };
         public static List<TableColumn> pistonEditTableColumns = new List<TableColumn>
         {
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewPiston/edt/\" + PistonId.ToString() + \"'>Edit<a />\")",
@@ -253,6 +321,14 @@ namespace MODS.Utils.TableUtils
         #endregion
 
         #region Injector
+        public static List<TableColumn> injectorColumns = new List<TableColumn>
+        {
+            new TableColumn { SqlColumnName = "InjType.Manufacturer.Manufacturer1", HeaderName = "Manufacturer" },
+            new TableColumn { SqlColumnName = "InjType.InjType1", HeaderName = "Injector Type" },
+            new TableColumn { SqlColumnName = "InjType.InjPartNo", HeaderName = "Part No" },
+            new TableColumn { SqlColumnName = "InjSn", HeaderName = "Serial No" },
+            new TableColumn { SqlColumnName = "InjAdded", HeaderName = "Date Updated" }
+        };
         public static List<TableColumn> injectorEditTableColumns = new List<TableColumn>
         {
             new TableColumn { SqlColumnName = "(\"<a class='formTableLink' href='NewInjector/edt/\" + InjId.ToString() + \"'>Edit<a />\")",

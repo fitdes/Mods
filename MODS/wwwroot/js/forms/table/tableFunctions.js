@@ -165,15 +165,6 @@ function addHeaderListeners(tableName) {
             }
         })(loc_i);
     };
-
-    //for (var i = 0; i < ieCells.length; i++) {
-    //    let j = i;
-    //    $(ieCells[j]).on("click", function () {
-    //        //sort the table
-    //        tableFilterSort('sort', tableName, $(this).html());
-    //    });
-    //}
-
     for (var j = 0; j < ieCells.length; j++) {
         funcs[j]();
     };

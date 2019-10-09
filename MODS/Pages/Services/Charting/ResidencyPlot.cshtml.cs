@@ -43,6 +43,24 @@ namespace MODS.Pages.Services.Charting
             return new JsonResult(JsonConvert.SerializeObject(residencyData, Formatting.None));
         }
 
+        //table
+        public string BuildMyTable(string tableType = "eng")
+        {
+            var (viewHtml, _) = BuildTable.Build(tableType, "single");
+            return viewHtml;
+        }
+
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName, string tableType)
+        {
+            List<TableColumn> columns = new List<TableColumn>();
+            tableName = "eng";
+            // dynamically retrieve column names depending on table used
+            columns = TableColumnLists.VariableColumns(tableName);
+
+            var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        }
+
         //conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {
