@@ -50,14 +50,14 @@ namespace MODS.Pages.Services.Charting
             return viewHtml;
         }
 
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName, string tableType)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName)
         {
             List<TableColumn> columns = new List<TableColumn>();
             tableName = "eng";
             // dynamically retrieve column names depending on table used
             columns = TableColumnLists.VariableColumns(tableName);
 
-            var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = BuildTable.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
 

@@ -19,9 +19,9 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
         {
-            var (html, display) = BuildTable.Build("Oil", tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.oilTableColumns, column), values);
+            var (html, display) = BuildTable.Build("Oil", tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.oilTableColumns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

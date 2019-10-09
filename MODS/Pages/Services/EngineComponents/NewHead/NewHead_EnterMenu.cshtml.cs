@@ -19,15 +19,15 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
         {
             List<TableColumn> columns = new List<TableColumn>();
-            if (tableName == "edit")
+            if (tableType == "edit")
                 columns = TableColumnLists.headEditTableColumns;
             else
                 columns = TableColumnLists.headUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Head", tableName, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = BuildTable.Build("Head", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

@@ -435,7 +435,7 @@ function ajaxChannelNames(chanName) {
     })
 };
 
-function tableFilterSort(sortFilter, tableName, newSortColumn) {
+function tableFilterSort(sortFilter, tableType, newSortColumn) {
     //sort column
     if (newSortColumn === undefined) {
         newSortColumn = "default";
@@ -467,13 +467,13 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
     var col = null;
     var values = new Array();
     if (sortFilter == "filter") {
-        col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-        values.push($("#fS_" + tableName + "Select").val());
+        col = $("input[name='" + tableType + "FilterInputs']:checked").val();
+        values.push($("#fS_" + tableType + "Select").val());
     }
     else if (sortFilter == "filterByRange") {
-        col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-        values.push($("#fS_" + tableName + "RangeSlider").slider("values", 0));
-        values.push($("#fS_" + tableName + "RangeSlider").slider("values", 1));
+        col = $("input[name='" + tableType + "FilterInputs']:checked").val();
+        values.push($("#fS_" + tableType + "RangeSlider").slider("values", 0));
+        values.push($("#fS_" + tableType + "RangeSlider").slider("values", 1));
     }
     else if (sortFilter == "sort") {
         col = newSortColumn;
@@ -492,20 +492,20 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             sortFilter: sortFilter,
             column: col,
             values: values,
-            tableName: tableName
+            tableType: tableType
         },
         success: function (data) {
             //set new table data as table html
             var dataArr = $.parseJSON(data);
-            $("#" + tableName + "Table").html(dataArr[0]);
+            $("#" + tableType + "Table").html(dataArr[0]);
 
             //sort
             if ((sortFilter.indexOf("sort") >= 0) || (sortFilter.indexOf("Sort") >= 0)) {
-                $("#fS_" + tableName + "SortCurrentDiv").html(dataArr[1]);
+                $("#fS_" + tableType + "SortCurrentDiv").html(dataArr[1]);
                 //re-add header listeners
-                addHeaderListeners(tableName);
+                addHeaderListeners(tableType);
                 //add/remove sort arrow
-                var table = $("#" + tableName + "Table")[0];
+                var table = $("#" + tableType + "Table")[0];
                 var ieCells = table.getElementsByTagName('TH');
                 var funcs = [];
 
@@ -538,13 +538,13 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             }
                 //filter
             else {
-                $("#fS_" + tableName + "FilterCurrentDiv").html(dataArr[1]);
+                $("#fS_" + tableType + "FilterCurrentDiv").html(dataArr[1]);
                 //reset filter
                 if (sortFilter.indexOf("reset") >= 0) {
-                    $("input[name=" + tableName + "FilterInputs]").val(["default"]);
-                    filterDropDownHide(tableName);
+                    $("input[name=" + tableType + "FilterInputs]").val(["default"]);
+                    filterDropDownHide(tableType);
                 }
-                addHeaderListeners(tableName);
+                addHeaderListeners(tableType);
             }
         },
         error: function () {
@@ -571,7 +571,7 @@ function tableTestRecord(value) {
             sortFilter: "filter",
             column: null,
             values: values,
-            tableName: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
+            tableType: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
         },
         success: function (data) {
             var dataArr = $.parseJSON(data);

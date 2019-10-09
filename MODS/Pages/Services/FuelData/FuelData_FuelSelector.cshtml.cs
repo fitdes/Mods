@@ -53,9 +53,9 @@ namespace MODS.Pages.Services.FuelData
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName, string tableType = "Fuel")
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "Fuel")
         {
-            var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumns, column), values);
+            var (html, display) = BuildTable.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }
