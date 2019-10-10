@@ -58,6 +58,8 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<NormNames> NormNames { get; set; }
         public virtual DbSet<Oil> Oil { get; set; }
         public virtual DbSet<OilMeas> OilMeas { get; set; }
+        public virtual DbSet<OilSample> OilSample { get; set; }
+        public virtual DbSet<OilSampleElements> OilSampleElements { get; set; }
         public virtual DbSet<OilType> OilType { get; set; }
         public virtual DbSet<Pid> Pid { get; set; }
         public virtual DbSet<PidSwitch> PidSwitch { get; set; }
@@ -1987,6 +1989,14 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnType("decimal(18, 4)")
                     .HasDefaultValueSql("((0))");
 
+                entity.Property(e => e.DynoBrgFtTemp)
+                    .HasColumnName("DynoBrgFt_Temp")
+                    .HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.DynoBrgRrTemp)
+                    .HasColumnName("DynoBrgRr_Temp")
+                    .HasColumnType("decimal(18, 4)");
+
                 entity.Property(e => e.DynoCltInPress)
                     .HasColumnName("Dyno_CltInPress")
                     .HasColumnType("decimal(18, 4)")
@@ -2404,41 +2414,13 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.OilMeasId).HasColumnName("oilMeasId");
 
-                entity.Property(e => e.Ag).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Al).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.B).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Ba).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.C).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Ca).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Cr).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Cu).HasColumnType("decimal(10, 5)");
-
                 entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
 
-                entity.Property(e => e.Fe).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.H).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.K).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Li).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Mg).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Mn).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Mo).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Na).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Ni).HasColumnType("decimal(10, 5)");
+                entity.Property(e => e.OilBottleCode)
+                    .IsRequired()
+                    .HasColumnName("oilBottleCode")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
 
                 entity.Property(e => e.OilId).HasColumnName("oilId");
 
@@ -2446,13 +2428,7 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("oilMeasCellHours")
                     .HasColumnType("decimal(18, 2)");
 
-                entity.Property(e => e.OilMeasNo).HasColumnName("oilMeasNo");
-
                 entity.Property(e => e.OilMeasTestNo).HasColumnName("oilMeasTestNo");
-
-                entity.Property(e => e.OilMeasTimeTaken)
-                    .HasColumnName("oilMeasTimeTaken")
-                    .HasColumnType("decimal(4, 1)");
 
                 entity.Property(e => e.OilMeasType)
                     .IsRequired()
@@ -2460,36 +2436,16 @@ namespace MODS.Utils.TestEngDb
                     .HasMaxLength(50)
                     .IsUnicode(false);
 
-                entity.Property(e => e.OilMeasUpdated)
-                    .HasColumnName("oilMeasUpdated")
+                entity.Property(e => e.OilSampleAnalysed)
+                    .HasColumnName("oilSampleAnalysed")
+                    .HasColumnType("smalldatetime");
+
+                entity.Property(e => e.OilSampleTaken)
+                    .HasColumnName("oilSampleTaken")
                     .HasColumnType("smalldatetime")
                     .HasDefaultValueSql("(getdate())");
 
-                entity.Property(e => e.P).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Pb).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Sb)
-                    .HasColumnName("SB")
-                    .HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Si).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Sn).HasColumnType("decimal(10, 5)");
-
                 entity.Property(e => e.TestRecordId).HasColumnName("testRecordId");
-
-                entity.Property(e => e.Ti).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.V).HasColumnType("decimal(10, 5)");
-
-                entity.Property(e => e.Zn).HasColumnType("decimal(10, 5)");
-
-                entity.HasOne(d => d.Employee)
-                    .WithMany(p => p.OilMeas)
-                    .HasForeignKey(d => d.EmployeeId)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
-                    .HasConstraintName("FK__oilMeas__employe__3FBD003E");
 
                 entity.HasOne(d => d.Oil)
                     .WithMany(p => p.OilMeas)
@@ -2502,6 +2458,41 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.TestRecordId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK__oilMeas__testRecord");
+            });
+
+            modelBuilder.Entity<OilSample>(entity =>
+            {
+                entity.Property(e => e.OilSampleId).HasColumnName("OilSampleID");
+
+                entity.Property(e => e.ElementsId).HasColumnName("ElementsID");
+
+                entity.Property(e => e.OilMeasId).HasColumnName("oilMeasId");
+
+                entity.Property(e => e.OilsampleValue).HasColumnType("decimal(18, 5)");
+
+                entity.HasOne(d => d.Elements)
+                    .WithMany(p => p.OilSample)
+                    .HasForeignKey(d => d.ElementsId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_OilSample_OilSampleElements");
+
+                entity.HasOne(d => d.OilMeas)
+                    .WithMany(p => p.OilSample)
+                    .HasForeignKey(d => d.OilMeasId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_OilSample_oilMeas");
+            });
+
+            modelBuilder.Entity<OilSampleElements>(entity =>
+            {
+                entity.HasKey(e => e.ElementsId)
+                    .HasName("PK_Elements");
+
+                entity.Property(e => e.ElementsId).HasColumnName("ElementsID");
+
+                entity.Property(e => e.ElementsName)
+                    .IsRequired()
+                    .HasMaxLength(10);
             });
 
             modelBuilder.Entity<OilType>(entity =>
