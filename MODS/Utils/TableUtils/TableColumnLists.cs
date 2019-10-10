@@ -10,12 +10,14 @@ namespace MODS.Utils.TableUtils
             switch (table)
             {
                 case "eng":
+                case "Engine":
                     columns.AddRange(engTableColumns);
                     break;
                 case "turbo":
                     columns.AddRange(turboColumns);
                     break;
                 case "cam":
+                case "Cam":
                     columns.AddRange(camColumns);
                     break;
                 case "head":
@@ -31,11 +33,11 @@ namespace MODS.Utils.TableUtils
 
                     break;
             }
-            columns.Insert(0, new TableColumn
-            {
-                SqlColumnName = "(\"<a class='formTableLink' href='EngineConfigurationForm/upd/\" + EngId.ToString() + \"'>Update<a />\")",
-                HeaderName = "Plot"
-            });
+            //columns.Insert(0, new TableColumn
+            //{
+            //    SqlColumnName = "(\"<a class='formTableLink' href='EngineConfigurationForm/upd/\" + EngId.ToString() + \"'>Update<a />\")",
+            //    HeaderName = "Plot"
+            //});
             return columns;
         }
 

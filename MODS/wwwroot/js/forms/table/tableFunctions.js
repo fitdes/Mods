@@ -85,6 +85,7 @@ function generateSortFilter(tableType, sort) {
         var sortHtml = $("#" + tableType + "Sort").html();
     }
     var filterHtml = $("#" + tableType + "Filter").html();
+    if (table.rows.length > 0) {    
     for (var i = 0; i < table.rows[0].cells.length; i++) {
         //get value
         var header = table.rows[0].cells[i].innerHTML;
@@ -147,6 +148,7 @@ function generateSortFilter(tableType, sort) {
 
     //add listeners to the table headers such that you can sort table by clicking on them
     addHeaderListeners(tableType, "ASC");
+}
 };
 
 //add table listeners

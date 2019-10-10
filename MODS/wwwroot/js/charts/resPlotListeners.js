@@ -34,5 +34,11 @@ function idDropDown() {
 
 function idText() {
     var filt1 = document.getElementById('residencyPlot_filter_1');
-    filt1.innerHTML = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text() + ' Number:';
+    var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
+    filt1.innerHTML = compSelection + ' Number:';
+    componentTable(compSelection);
+};
+
+function componentTable(compSelection) {
+    AjaxBuildTable(compSelection);
 };

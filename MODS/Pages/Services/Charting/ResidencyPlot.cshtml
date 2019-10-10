@@ -8,7 +8,7 @@
 
     HttpContext.Session.SetString("page", "/Services/Charting/ResidencyPlot");
 
-    var (viewHtml, _) = BuildTable.Build("Eng", "single");
+    //var (viewHtml, _) = BuildTable.Build("Eng", "single");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 }
@@ -77,7 +77,7 @@
         @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
 
         <div class="tableDiv">
-            <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(viewHtml)</table>
+            <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers"></table>
         </div>
     </div>
 

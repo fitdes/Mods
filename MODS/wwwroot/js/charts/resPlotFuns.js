@@ -135,3 +135,8 @@ function plotHeatMap(dataFeed) {
     // Plot relevant chart series
     myChart.setOption(option);
 };
+
+function showTable(html) {
+    document.getElementById('viewTable').innerHTML = html;
+
+};

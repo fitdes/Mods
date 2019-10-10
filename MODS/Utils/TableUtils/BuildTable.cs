@@ -19,6 +19,7 @@ namespace MODS.Utils.TableUtils
             switch (tableName)
             {
                 case "Eng":
+                case "Engine":
                     if (tableType == "edit")
                     {
                         //get list of columns for the table
@@ -116,6 +117,13 @@ namespace MODS.Utils.TableUtils
                             column, values, "camTypeId", "DESC");
                         tableData = TableSqlQuery.Query<CamType>(select, sort, filter);
                     }
+                    else
+                    {
+                        tableColumns = TableColumnLists.VariableColumns("cam");
+                        (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
+                            column, values, "CamAdded", "DESC");
+                        tableData = TableSqlQuery.Query<Cam>(select, sort, filter);
+                    }
                     break;
                 case "Head":
                     if (tableType == "edit")
@@ -196,6 +204,8 @@ namespace MODS.Utils.TableUtils
                     (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "CellChangelogV3", tableType, sortFilter,
                         column, values, "Time", "DESC");
                     tableData = TableSqlQuery.Query<CellChangelogV3>(select, sort, filter);
+                    break;
+                case "Dyno":
                     break;
                 default:
                     break;

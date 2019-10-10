@@ -44,21 +44,21 @@ namespace MODS.Pages.Services.Charting
         }
 
         //table
-        public string BuildMyTable(string tableType = "eng")
+        public JsonResult BuildMyTable(string tableType = "eng")
         {
-            var (viewHtml, _) = BuildTable.Build(tableType, "single");
-            return viewHtml;
+            var (html, display) = BuildTable.Build(tableType, "single");
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
 
         public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName)
         {
             List<TableColumn> columns = new List<TableColumn>();
-            tableName = "eng";
+            //tableName = "eng";
             // dynamically retrieve column names depending on table used
             columns = TableColumnLists.VariableColumns(tableName);
 
             var (html, display) = BuildTable.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+            return new JsonResult(html);
         }
 
         //conditional dropdowns and autofills --> AJAX

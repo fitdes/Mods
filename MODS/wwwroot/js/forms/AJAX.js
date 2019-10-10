@@ -1,4 +1,31 @@
-﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
+﻿function AjaxBuildTable(tableName) {
+    if (tableName === undefined) {
+        tableName = "Eng";
+    }
+    var pathname = window.location.pathname;
+    var handler = "?handler=BuildTable";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        cache: false,
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
+        data: {
+            tableName: tableName
+        },
+        success: function (retData) {
+            showTable(retData);
+            generateSortFilter("view", false);
+        },
+    
+        error: function(){
+            alert("Table build failed");
+    }
+    });
+};
+
+function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
     //default values (default parameter values not supported in IE because it's ECMA Script 2015)
     if (input === undefined) {
         input = false;

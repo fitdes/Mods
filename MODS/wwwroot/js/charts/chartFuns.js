@@ -284,11 +284,10 @@ function appendChart(html, section) {
     div.id = 'nav_' + section;
     div.innerHTML = html;
     document.getElementById('container').appendChild(div);
-    newSectionConfig(section);    
+    newSectionConfig(section);
 };
 
 function removeChart(elementId) {
     var element = document.getElementById(elementId);
     element.parentNode.removeChild(element);
 };
-
