@@ -12,7 +12,6 @@ namespace MODS.Utils.TestEngDb
             EmployeePasswordResets = new HashSet<EmployeePasswordResets>();
             Eng = new HashSet<Eng>();
             Oil = new HashSet<Oil>();
-            OilMeas = new HashSet<OilMeas>();
             ServiceMessage = new HashSet<ServiceMessage>();
             TestRecord = new HashSet<TestRecord>();
         }
@@ -34,7 +33,6 @@ namespace MODS.Utils.TestEngDb
         public virtual ICollection<EmployeePasswordResets> EmployeePasswordResets { get; set; }
         public virtual ICollection<Eng> Eng { get; set; }
         public virtual ICollection<Oil> Oil { get; set; }
-        public virtual ICollection<OilMeas> OilMeas { get; set; }
         public virtual ICollection<ServiceMessage> ServiceMessage { get; set; }
         public virtual ICollection<TestRecord> TestRecord { get; set; }
     }

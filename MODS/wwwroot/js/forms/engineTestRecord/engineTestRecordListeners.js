@@ -22,6 +22,7 @@
 		});
 	});
 
+
 	//##### accordion menus #####
 	for (var i = 0; i <= 6; i++) {
 		var accordion = $(".accordionButton").eq(i);

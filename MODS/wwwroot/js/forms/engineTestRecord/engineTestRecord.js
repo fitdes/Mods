@@ -73,31 +73,49 @@ function healthChecksInputs(hide) {
 	//individual/per-cylinder inputs enabled/disabled in cylNo function above
 }
 function noOilSamples(number) {
-	for (var i = 1; i <= 2; i++) {
-		if (i <= number) {
-			//div
-			$("#engineTestRecord_oilSampleDiv" + i).prop("hidden", false);
-			//inputs
-			$("#engineTestRecord_oilSampleNoInput" + i).prop("disabled", false);
-			$("#engineTestRecord_oilSampleTypeDropDown" + i).prop("disabled", false);
-			$("#engineTestRecord_oilSampleTimeInput" + i).prop("disabled", false);
-			$("#engineTestRecord_oilSampleTestNoInput" + i).prop("disabled", false);
-			$("#engineTestRecord_oilSampleTechnicianDropDown" + i).prop("disabled", false);
-			//hr
-			if (i == 2) {
-				$("#engineTestRecord_oilSampleHr").prop("hidden", false);
-			}
-		} else {
-			$("#engineTestRecord_oilSampleDiv" + i).prop("hidden", true);
-			$("#engineTestRecord_oilSampleNoInput" + i).prop("disabled", true);
-			$("#engineTestRecord_oilSampleTypeDropDown" + i).prop("disabled", true);
-			$("#engineTestRecord_oilSampleTimeInput" + i).prop("disabled", true);
-			$("#engineTestRecord_oilSampleTestNoInput" + i).prop("disabled", true);
-			$("#engineTestRecord_oilSampleTechnicianDropDown" + i).prop("disabled", true);
-			$("#engineTestRecord_oilSampleHr").prop("hidden", true);
-		}
-	}
-	if (document.getElementById("engineTestRecord_oilSampleAccordionPanel").style.maxHeight) {
-		document.getElementById("engineTestRecord_oilSampleAccordionPanel").style.maxHeight = document.getElementById("engineTestRecord_oilSampleAccordionPanel").scrollHeight + 20 + "px";
-	}
+    for (var i = 1; i <= 2; i++) {
+        if (i <= number) {
+            //div
+            $("#engineTestRecord_oilSampleDiv" + i).prop("hidden", false);
+            //inputs
+            $("#engineTestRecord_oilSampleNoInput" + i).prop("disabled", false);
+            $("#engineTestRecord_oilSampleTypeDropDown" + i).prop("disabled", false);
+            $("#engineTestRecord_oilSampleTimeInput" + i).prop("disabled", false);
+            $("#engineTestRecord_oilSampleTestNoInput" + i).prop("disabled", false);
+            $("#engineTestRecord_oilSampleTechnicianDropDown" + i).prop("disabled", false);
+            //add time
+            oilSampleTime(i);
+            //hr
+            if (i == 2) {
+                $("#engineTestRecord_oilSampleHr").prop("hidden", false);
+            }
+        } else {
+            $("#engineTestRecord_oilSampleDiv" + i).prop("hidden", true);
+            $("#engineTestRecord_oilSampleNoInput" + i).prop("disabled", true);
+            $("#engineTestRecord_oilSampleTypeDropDown" + i).prop("disabled", true);
+            $("#engineTestRecord_oilSampleTimeInput" + i).prop("disabled", true);
+            $("#engineTestRecord_oilSampleTestNoInput" + i).prop("disabled", true);
+            $("#engineTestRecord_oilSampleTechnicianDropDown" + i).prop("disabled", true);
+            $("#engineTestRecord_oilSampleHr").prop("hidden", true);
+        }
+    }
+    if (document.getElementById("engineTestRecord_oilSampleAccordionPanel").style.maxHeight) {
+        document.getElementById("engineTestRecord_oilSampleAccordionPanel").style.maxHeight = document.getElementById("engineTestRecord_oilSampleAccordionPanel").scrollHeight + 20 + "px";
+    }
+}
+
+function oilSampleTime(i) {
+    $(function () {
+        $("#engineTestRecord_oilSampleTimeInput"+i).timepicker({
+            timeFormat: 'HH:mm:ss',
+            interval: 30,
+            minTime: '0',
+            maxTime: '23:59',
+            defaultTime: 'now',
+            startTime: '0',
+            dynamic: false,
+            dropdown: true,
+            scrollbar: true
+        });
+    });
 }
