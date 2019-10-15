@@ -1,16 +1,19 @@
 ﻿@page
 @model MODS.Pages.DashboardModel
 @{
-    Layout = null;
+    //page title
+    ViewData["Title"] = "Dashboard";
+    //page address (for redirects)
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Dashboard");
+    //access levels --> redirect view component included as part of layout
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+
+    //get user access level
+    string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
 }
 
-<!DOCTYPE html>
-
-<html>
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <title>Dashboard</title>
+
 </head>
 <body>
 </body>
-</html>
