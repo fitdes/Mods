@@ -10,5 +10,7 @@ namespace MODS.Utils.TestEngDb
         public DateTime DynoUpdated { get; set; }
         public int LocationTypeId { get; set; }
         public DateTime? DynoServiced { get; set; }
+
+        public virtual DynoTypeId DynoType { get; set; }
     }
 }

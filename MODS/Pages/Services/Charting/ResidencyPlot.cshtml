@@ -46,7 +46,6 @@
 </head>
 
 <body>
-
     <div class="aP_left">
         <div class="accordionTextDiv">Component:</div>
         <select class="formInput thirdWide filterInput" id="residencyPlot_component_dropDown">
@@ -67,7 +66,6 @@
 
     <div class="accordionTextDiv aP_right">
         Filtering
-
         <div class="formSubmitButtonDiv">
             <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
         </div>
@@ -75,12 +73,10 @@
 
     <div class="selectionTable aP_full" id="enterMenuViewDiv">
         @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
-
         <div class="tableDiv">
             <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers"></table>
         </div>
     </div>
-
 
     <div class="chartContainer aP_full" style="height:500px;">
         <hr />

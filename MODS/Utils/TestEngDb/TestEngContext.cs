@@ -745,6 +745,12 @@ namespace MODS.Utils.TestEngDb
                     .HasDefaultValueSql("(getdate())");
 
                 entity.Property(e => e.LocationTypeId).HasColumnName("locationTypeId");
+
+                entity.HasOne(d => d.DynoType)
+                    .WithMany(p => p.Dyno)
+                    .HasForeignKey(d => d.DynoTypeId)
+                    .OnDelete(DeleteBehavior.ClientSetNull)
+                    .HasConstraintName("FK_dyno_dynoTypeId");
             });
 
             modelBuilder.Entity<DynoTypeId>(entity =>

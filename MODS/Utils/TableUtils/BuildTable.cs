@@ -19,6 +19,7 @@ namespace MODS.Utils.TableUtils
             switch (tableName)
             {
                 case "Eng":
+                case "eng":
                 case "Engine":
                     if (tableType == "edit")
                     {
@@ -102,6 +103,7 @@ namespace MODS.Utils.TableUtils
                         tableData = TableSqlQuery.Query<TurbType>(select, sort, filter);
                     }
                     break;
+                case "cam":
                 case "Cam":
                     if (tableType == "edit")
                     {
@@ -126,6 +128,7 @@ namespace MODS.Utils.TableUtils
                     }
                     break;
                 case "Head":
+                case "hea":
                     if (tableType == "edit")
                     {
                         tableColumns = TableColumnLists.headEditTableColumns;
@@ -139,6 +142,13 @@ namespace MODS.Utils.TableUtils
                         (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newHead_enterMenu", tableType, sortFilter,
                             column, values, "headTypeId", "DESC");
                         tableData = TableSqlQuery.Query<HeadType>(select, sort, filter);
+                    }
+                    else
+                    {
+                        tableColumns = TableColumnLists.engTableColumns;
+                        (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
+                            column, values, "headTypeId", "DESC");
+                        tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
                     }
                     break;
                 case "Piston":
@@ -206,6 +216,11 @@ namespace MODS.Utils.TableUtils
                     tableData = TableSqlQuery.Query<CellChangelogV3>(select, sort, filter);
                     break;
                 case "Dyno":
+                case "dyn":
+                    tableColumns = TableColumnLists.dynoColumns;
+                    (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
+                        column, values, "dynoUpdated", "DESC");
+                    tableData = TableSqlQuery.Query<Dyno>(select, sort, filter);
                     break;
                 default:
                     break;

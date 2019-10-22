@@ -58,7 +58,8 @@ namespace MODS.Pages.Services.Charting
             columns = TableColumnLists.VariableColumns(tableName);
 
             var (html, display) = BuildTable.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
-            return new JsonResult(html);
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+            //            return new JsonResult(html);
         }
 
         //conditional dropdowns and autofills --> AJAX

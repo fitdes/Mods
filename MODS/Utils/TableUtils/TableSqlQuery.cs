@@ -12,6 +12,9 @@ namespace MODS.Utils.TableUtils
         {
             using (TestEngContext context = new TestEngContext())
             {
+                // If this falls over then check:
+                // 1. The class for the correct naming of tables as they aren't always identical to those in the database (e.g. DynoTypeId --> DynoType in the Dyno class)
+                // 2. Headers don't start with a number. Lead with a space if there is a number
                 var list = context.Set<T>()
                     .Where(filter)
                     .OrderBy(sort)

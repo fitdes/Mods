@@ -25,6 +25,7 @@
     });
 };
 
+
 function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
     //default values (default parameter values not supported in IE because it's ECMA Script 2015)
     if (input === undefined) {
@@ -490,6 +491,19 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
             }
         }
     }
+    
+    // get the table data type from the last 3 letters of the class name
+    // This is to tell the residency plot table generator which data to retrieve
+    var tblCls = document.getElementById("viewTable").className;
+    var len = tblCls.length;
+    var tblNm;
+    if (len > 5) {
+        if (tblCls.substring(tblCls.length - 4, (tblCls.length - 3)) === ' ') {
+            tblNm = tblCls.substring(tblCls.length - 3, tblCls.length)
+        }
+        else tblNm = null;
+    }
+
     //generic ajax call
     var col = null;
     var values = new Array();
@@ -519,10 +533,13 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
             sortFilter: sortFilter,
             column: col,
             values: values,
-            tableType: tableType
+            tableType: tableType,
+            tableName: tblNm
         },
         success: function (data) {
             //set new table data as table html
+            //data = data.replace('"', '');
+
             var dataArr = $.parseJSON(data);
             $("#" + tableType + "Table").html(dataArr[0]);
 

@@ -138,5 +138,4 @@ function plotHeatMap(dataFeed) {
 
 function showTable(html) {
     document.getElementById('viewTable').innerHTML = html;
-
 };
