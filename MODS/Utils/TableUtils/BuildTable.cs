@@ -102,6 +102,13 @@ namespace MODS.Utils.TableUtils
                             column, values, "turbTypeId", "DESC");
                         tableData = TableSqlQuery.Query<TurbType>(select, sort, filter);
                     }
+                    else
+                    {
+                        tableColumns = TableColumnLists.VariableColumns("tur");
+                        (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
+                            column, values, "turbAdded", "DESC");
+                        tableData = TableSqlQuery.Query<Turbo>(select, sort, filter);
+                    }
                     break;
                 case "cam":
                 case "Cam":
@@ -145,13 +152,14 @@ namespace MODS.Utils.TableUtils
                     }
                     else
                     {
-                        tableColumns = TableColumnLists.engTableColumns;
+                        tableColumns = TableColumnLists.VariableColumns("hea");
                         (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
                             column, values, "headTypeId", "DESC");
-                        tableData = TableSqlQuery.Query<Eng>(select, sort, filter);
+                        tableData = TableSqlQuery.Query<Head>(select, sort, filter);
                     }
                     break;
                 case "Piston":
+                case "pis":
                     if (tableType == "edit")
                     {
                         tableColumns = TableColumnLists.pistonEditTableColumns;
@@ -166,8 +174,16 @@ namespace MODS.Utils.TableUtils
                             column, values, "pistonTypeId", "DESC");
                         tableData = TableSqlQuery.Query<PistonType>(select, sort, filter);
                     }
+                    else
+                    {
+                        tableColumns = TableColumnLists.VariableColumns("pis");
+                        (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
+                            column, values, "pistonAdded", "DESC");
+                        tableData = TableSqlQuery.Query<Piston>(select, sort, filter);
+                    }
                     break;
                 case "Injector":
+                case "inj":
                     if (tableType == "edit")
                     {
                         tableColumns = TableColumnLists.injectorEditTableColumns;
@@ -181,6 +197,13 @@ namespace MODS.Utils.TableUtils
                         (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newInjector_enterMenu", tableType, sortFilter,
                             column, values, "injTypeId", "DESC");
                         tableData = TableSqlQuery.Query<InjType>(select, sort, filter);
+                    }
+                    else
+                    {
+                        tableColumns = TableColumnLists.VariableColumns("inj");
+                        (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "dataViewer", tableType, sortFilter,
+                            column, values, "injTypeId", "DESC");
+                        tableData = TableSqlQuery.Query<Inj>(select, sort, filter);
                     }
                     break;
                 case "Oil":

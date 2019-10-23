@@ -1,5 +1,5 @@
 ﻿using System.Collections.Generic;
-using MODS.Utils.TestEngDb;
+
 
 namespace MODS.Utils.TableUtils
 {
@@ -18,6 +18,7 @@ namespace MODS.Utils.TableUtils
                     columns.AddRange(dynoColumns);
                     break;
                 case "turbo":
+                case "tur":
                     columns.AddRange(turboColumns);
                     break;
                 case "cam":
@@ -29,20 +30,17 @@ namespace MODS.Utils.TableUtils
                     columns.AddRange(headColumns);
                     break;
                 case "piston":
+                case "pis":
                     columns.AddRange(pistonColumns);
                     break;
                 case "injector":
+                case "inj":
                     columns.AddRange(injectorColumns);
                     break;
                 default:
 
                     break;
             }
-            //columns.Insert(0, new TableColumn
-            //{
-            //    SqlColumnName = "(\"<a class='formTableLink' href='EngineConfigurationForm/upd/\" + EngId.ToString() + \"'>Update<a />\")",
-            //     "Plot"
-            //});
             return columns;
         }
 

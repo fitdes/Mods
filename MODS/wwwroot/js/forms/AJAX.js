@@ -15,6 +15,8 @@
             tableName: tableName
         },
         success: function (retData) {
+            storeData(retData);
+
             showTable(retData);
             generateSortFilter("view", false);
         },
@@ -494,16 +496,17 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
     
     // get the table data type from the last 3 letters of the class name
     // This is to tell the residency plot table generator which data to retrieve
-    var tblCls = document.getElementById("viewTable").className;
-    var len = tblCls.length;
-    var tblNm;
-    if (len > 5) {
-        if (tblCls.substring(tblCls.length - 4, (tblCls.length - 3)) === ' ') {
-            tblNm = tblCls.substring(tblCls.length - 3, tblCls.length)
+    var tblEl = document.getElementById("viewTable");
+    var tblNm = null;
+    if (tblEl !== null) {
+        var tblCls = document.getElementById("viewTable").className;
+        var len = tblCls.length;
+        if (len > 5) {
+            if (tblCls.substring(tblCls.length - 4, (tblCls.length - 3)) === ' ') {
+                tblNm = tblCls.substring(tblCls.length - 3, tblCls.length)
+            }
         }
-        else tblNm = null;
     }
-
     //generic ajax call
     var col = null;
     var values = new Array();
