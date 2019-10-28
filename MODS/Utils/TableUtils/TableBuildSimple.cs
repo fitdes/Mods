@@ -7,7 +7,7 @@ using MODS.Utils.TestEngDb;
 
 namespace MODS.Utils.TableUtils
 {
-    public class BuildSimpleTable
+    public class TableBuildSimple
     {
         // Creates list from tableName to pull SQL data and return as Json-friendly array
         public static List<dynamic> JsonResult(string tableName = null)
@@ -22,34 +22,10 @@ namespace MODS.Utils.TableUtils
                 {
                     tableName = tableName.Substring(0, 3).ToLower();
                 }
-
                 rows = TableColumnLists.VariableColumns(tableName);
+
+                // Create SQL select statement
                 string select = LINQStringBuilder.BuildSelect(rows);
-
-
-                // **** testing using string to define Type
-
-                // https://stackoverflow.com/questions/11107536/convert-string-to-type-in-c-sharp
-
-                //string typeDefinition = $"TestEngDb.TestEngContext, {tableName}";
-                //var objectType = Type.GetType(typeDefinition);
-                //dynamic instantiatedObject = Activator.CreateInstance(objectType) as TestEngContext;
-
-                //var instanceOfClass = new TestEngContext();
-                //Type type = typeof(TestEngContext).GetNestedType(tableName);
-
-                // https://stackoverflow.com/questions/52721697/dynamically-get-a-dbsett-by-entity-class-name
-                //Type type = Type.GetType(tableName);
-
-                //using (TestEngContext context = new TestEngContext())
-                //{
-
-                //    var tableSet = context.Set(type);
-
-                //}
-                //tableData = TableSqlQuery.QueryBasic<type>(select);
-
-                // **** testing using string to define Type
 
                 tableData = SqlQuery(tableName, select);
             }

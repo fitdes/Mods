@@ -62,14 +62,17 @@ namespace MODS.Pages.Services.Charting
             //            return new JsonResult(html);
         }
 
-        //public JsonResult OnPostGetTable(string tableName)
-        //{
-        //    // Get desired columns and table name from tableName argument
+        public JsonResult OnPostGetTable(string tableName)
+        {
+            // Get desired columns and table name from tableName argument
 
-        //    // Get array of data from database
+            // Get array of data from database
 
-        //    var tableData =
-        //}
+            var tableData = TableBuildSimple.JsonResult(tableName);
+            //return new JsonResult(JsonConvert.SerializeObject(tableData, Formatting.None));
+            return new JsonResult(tableData);
+
+        }
 
         //conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)

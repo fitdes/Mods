@@ -44,5 +44,5 @@ function idText() {
 };
 
 function componentTable(compSelection) {
-    AjaxBuildTable(compSelection);
+    GetTableData(compSelection);
 };
