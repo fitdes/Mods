@@ -50,18 +50,19 @@
 </head>
 
 <body>
-    <div class="accordionTextDiv aP_left">
-        <div class="accordionTextDiv">Component:</div>
-        <select class="formInput thirdWide filterInput" id="residencyPlot_component_dropDown">
-            @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
-        </select>
+    <div>
+        <div class="accordionTextDiv aP_left_third">
+            <div class="accordionTextDiv">Component:</div>
+            <select class="formInput thirdWide filterInput" id="residencyPlot_component_dropDown">
+                @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
+            </select>
 
-        @*<div class="accordionTextDiv">Location:</div>
+            <div class="accordionTextDiv">Location:</div>
             <select class="formInput thirdWide filterInput" id="residencyPlot_location_dropDown">
                 @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.CellDropDownHTML()))
-            </select>*@
+            </select>
+        </div>
     </div>
-
 
 
     @*<div class="accordionTextDiv" id="residencyPlot_filter_1">
@@ -71,12 +72,12 @@
         <span asp-validation-for="_internalResidency.EngId"></span>*@
     @*</div>*@
 
-    <div class="accordionTextDiv aP_right">
-        Filtering
-        @*<div class="formSubmitButtonDiv">
-                <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
-            </div>*@
-    </div>
+    @*<div class="accordionTextDiv aP_right">
+            Filtering
+            <div class="formSubmitButtonDiv">
+                    <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
+                </div>
+        </div>*@
 
     <hr />
 

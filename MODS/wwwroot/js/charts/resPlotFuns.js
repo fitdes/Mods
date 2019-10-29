@@ -56,7 +56,6 @@ function plotHeatMap(dataFeed) {
     var myArrayLength = myArray.length;
     var funcs = [];
 
-
     for (var _i = 0; _i < myArray.length; _i++) {
         (function (i) {
             funcs[i] = function () {
