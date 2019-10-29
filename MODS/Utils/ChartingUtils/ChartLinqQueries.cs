@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic.Core;
 using MODS.Utils.TestEngDb;
 using static MODS.Pages.Services.Charting.DashModel;
 
@@ -42,37 +43,48 @@ namespace MODS.Tools
             return _SqlResult;
         }
 
-        public static List<ResidencyData> GetResidencyData(TestEngContext context, int locID, int engID)
+        public static List<ResidencyData> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
 
             int _locId = Convert.ToInt16(locID);
-            int _engId = Convert.ToInt16(engID);
+            int _itemId = Convert.ToInt16(itemID);
 
-            // SQL query - semi-optimised...
-            var query = (from a in context.LiveData
-                         join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
-                         join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
-                         where a.LocationTypeId == _locId
-                         && a.EngSpeed > 50
-                         && c.EngId == _engId
-                         && c.EngUpdated < a.Time
-                         group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
-                         orderby torqueGroup.Key
-                         select new
-                         {
-                             Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-                             //Torque = $"{100 * torqueGroup.Key}",
-                             Speeds = from d in torqueGroup
-                                      group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
-                                      orderby speed.Key
-                                      select new
-                                      {
-                                          Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
-                                          //Speed = $"{500 * speed.Key}",
-                                          Minutes = speed.Count()
-                                      }
-                         }).ToList();
+            List<dynamic> query = new List<dynamic>();
+
+            //if (tableName == "eng") //https://www.c-sharpcorner.com/article/stored-procedure-with-linq-to-sql/
+            //{
+            //    query = EngSelect(context, locID, itemID);
+            //}
+
+            switch (tableName)
+            {
+                case "eng":
+                    query = EngSelect(context, locID, itemID);
+                    break;
+                case "cam":
+                    query = CamSelect(context, locID, itemID);
+                    break;
+                //case "dyn":
+                //    variContext = context.Dyno;
+                //    break;
+                //case "tur":
+                //    tableData = TableSqlQuery.QueryBasic<Turbo>(select);
+                //    break;
+
+                //case "hea":
+                //    tableData = TableSqlQuery.QueryBasic<Head>(select);
+                //    break;
+                //case "pis":
+                //    tableData = TableSqlQuery.QueryBasic<Piston>(select);
+                //    break;
+                //case "inj":
+                //    tableData = TableSqlQuery.QueryBasic<Inj>(select);
+                //    break;
+                default:
+                    query = CamSelect(context, locID, itemID);
+                    break;
+            }
 
             // Parse SQL result
             foreach (var _torqueGroup in query)
@@ -100,8 +112,161 @@ namespace MODS.Tools
                     torqueBracket
                     );
             }
-
             return resData;
+        }
+
+        private static List<dynamic> EngSelect(TestEngContext context, int locId, int itemId)
+        {
+            var query = (from a in context.LiveData
+                         join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                         join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                         //where a.LocationTypeId == locId
+                         where a.EngSpeed > 50
+                         && c.EngId == itemId
+                         && c.EngUpdated < a.Time
+                         group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                         orderby torqueGroup.Key
+                         select new
+                         {
+                             Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                             Speeds = from d in torqueGroup
+                                      group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                      orderby speed.Key
+                                      select new
+                                      {
+                                          Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                          Minutes = speed.Count()
+                                      }
+                         }).ToDynamicList();
+            return query;
+        }
+
+        private static List<dynamic> CamSelect(TestEngContext context, int locId, int itemId)
+        {
+            var query1 = (from a in context.LiveData
+                          join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                          join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                          join d in context.CamConfig on c.EngId equals d.EngId
+                          join e in context.Cam on d.CamId1 equals e.CamId
+                          where a.EngSpeed > 50
+                          && e.CamId == itemId
+                          && c.EngUpdated < a.Time
+                          group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                          orderby torqueGroup.Key
+                          select new
+                          {
+                              Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                              Speeds = from d in torqueGroup
+                                       group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                       orderby speed.Key
+                                       select new
+                                       {
+                                           Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                           Minutes = speed.Count()
+                                       }
+                          }).ToList();
+
+            var query2 = (from a in context.LiveData
+                          join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                          join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                          join d in context.CamConfig on c.EngId equals d.EngId
+                          join e in context.Cam on d.CamId2 equals e.CamId
+                          where a.EngSpeed > 50
+                          && e.CamId == itemId
+                          && c.EngUpdated < a.Time
+                          group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                          orderby torqueGroup.Key
+                          select new
+                          {
+                              Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                              Speeds = from d in torqueGroup
+                                       group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                       orderby speed.Key
+                                       select new
+                                       {
+                                           Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                           Minutes = speed.Count()
+                                       }
+                          }).ToList();
+
+            var query3 = (from a in context.LiveData
+                          join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                          join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                          join d in context.CamConfig on c.EngId equals d.EngId
+                          join e in context.Cam on d.CamId3 equals e.CamId
+                          where a.EngSpeed > 50
+                          && e.CamId == itemId
+                          && c.EngUpdated < a.Time
+                          group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                          orderby torqueGroup.Key
+                          select new
+                          {
+                              Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                              Speeds = from d in torqueGroup
+                                       group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                       orderby speed.Key
+                                       select new
+                                       {
+                                           Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                           Minutes = speed.Count()
+                                       }
+                          }).ToList();
+
+            var query4 = (from a in context.LiveData
+                          join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                          join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                          join d in context.CamConfig on c.EngId equals d.EngId
+                          join e in context.Cam on d.CamId4 equals e.CamId
+                          where a.EngSpeed > 50
+                          && e.CamId == itemId
+                          && c.EngUpdated < a.Time
+                          group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                          orderby torqueGroup.Key
+                          select new
+                          {
+                              Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                              Speeds = from d in torqueGroup
+                                       group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                       orderby speed.Key
+                                       select new
+                                       {
+                                           Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                           Minutes = speed.Count()
+                                       }
+                          }).ToList();
+
+            var query = query1.Union(query2).Union(query3).Union(query4).ToDynamicList();
+
+            return query;
+        }
+
+        private static List<dynamic> DynSelect(TestEngContext context, int locId, int itemId)
+        {
+            var query = (from a in context.LiveData
+                         join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                         join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+
+                         join d in context.CamConfig on c.EngId equals d.EngId
+                         join e in context.Cam on d.CamId4 equals e.CamId
+
+                         where a.EngSpeed > 50
+                         && c.EngId == itemId
+                         && c.EngUpdated < a.Time
+                         group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                         orderby torqueGroup.Key
+                         select new
+                         {
+                             Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                             Speeds = from d in torqueGroup
+                                      group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                      orderby speed.Key
+                                      select new
+                                      {
+                                          Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                          Minutes = speed.Count()
+                                      }
+                         }).ToDynamicList();
+            return query;
         }
     }
 }

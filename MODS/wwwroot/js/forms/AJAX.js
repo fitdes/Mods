@@ -290,32 +290,6 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     })
 };
 
-function ajaxPlotHeatMap(locationId, engId) {
-    //ajax call vars
-    var pathname = window.location.pathname;
-    var handler = "?handler=BindChartData";
-    var actionpath = pathname + handler;
-
-    ////ajax call
-    $.ajax({
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        type: 'POST',
-        url: actionpath,
-        data: {
-            cellId: locationId,
-            engId: engId
-        },
-        ContentType: "application/Json;Charset=utf-8",
-        dataType: 'json',
-        success: function (retData) {
-            plotHeatMap(retData);
-        },
-        error: function () {
-            alert("AJAX request failed. Contact support");
-        }
-    })
-};
-
 function AjaxDownload(section, range) {
     if (typeof window.chartData === 'undefined' || window.chartData === null) {
         alert('Plot some data first')

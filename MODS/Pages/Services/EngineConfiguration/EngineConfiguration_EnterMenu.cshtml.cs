@@ -30,7 +30,7 @@ namespace MODS.Pages.Services.EngineConfiguration
             else
                 columns = TableColumnLists.engUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Eng", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build("Eng", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

@@ -7,9 +7,9 @@ namespace MODS.Utils.TestEngDb
     {
         public int CamConfigId { get; set; }
         public int EngId { get; set; }
-        public int CamId1 { get; set; }
+        public int? CamId1 { get; set; }
         public string CamLoc1 { get; set; }
-        public decimal Mop1 { get; set; }
+        public decimal? Mop1 { get; set; }
         public int? CamId2 { get; set; }
         public string CamLoc2 { get; set; }
         public decimal? Mop2 { get; set; }

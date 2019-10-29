@@ -12,8 +12,8 @@
 	
 
 	//table
-	var (editHtml, _) = BuildTable.Build("Piston", "edit");
-	var (updateHtml, _) = BuildTable.Build("Piston", "update");
+	var (editHtml, _) = TableBuild.Build("Piston", "edit");
+	var (updateHtml, _) = TableBuild.Build("Piston", "update");
 
 	ClearSession.Form("newPiston");
 }

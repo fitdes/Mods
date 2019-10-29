@@ -27,7 +27,7 @@ namespace MODS.Pages.Services.EngineComponents.NewInjector
             else
                 columns = TableColumnLists.injectorUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Injector", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build("Injector", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

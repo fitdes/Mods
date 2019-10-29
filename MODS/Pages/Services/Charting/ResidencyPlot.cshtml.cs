@@ -22,20 +22,17 @@ namespace MODS.Pages.Services.Charting
     public class ResidencyPlotModel : PageModel
     {
         //  private readonly TestEngContext _context = new TestEngContext();
-        public InternalResidencyPlotClass _internalResidency = new InternalResidencyPlotClass();
+        //public InternalResidencyPlotClass _internalResidency = new InternalResidencyPlotClass();
 
         //residency plot
         public InternalTestCellChangelog _cellChangelog { get; set; }
 
-        public IActionResult OnPostBindChartData(int cellId, int engId)
+        public IActionResult OnPostBindChartData(int cellId, int itemId, string componentName)
         {
-            //string _cellId = _internalResidency.Location;
-            //string _engId = _internalResidency.EngId;
-
             List<ResidencyData> residencyData = new List<ResidencyData>();
             using (TestEngContext context = new TestEngContext())
             {
-                residencyData = ChartLinqQueries.GetResidencyData(context, cellId, engId);
+                residencyData = ChartLinqQueries.GetResidencyData(context, cellId, itemId, componentName);
             }
 
             var resdata = JsonConvert.SerializeObject(residencyData, Formatting.None);
@@ -46,7 +43,7 @@ namespace MODS.Pages.Services.Charting
         //table
         public JsonResult BuildMyTable(string tableType = "eng")
         {
-            var (html, display) = BuildTable.Build(tableType, "single");
+            var (html, display) = TableBuild.Build(tableType, "single");
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
 
@@ -57,7 +54,7 @@ namespace MODS.Pages.Services.Charting
             // dynamically retrieve column names depending on table used
             columns = TableColumnLists.VariableColumns(tableName);
 
-            var (html, display) = BuildTable.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
             //            return new JsonResult(html);
         }

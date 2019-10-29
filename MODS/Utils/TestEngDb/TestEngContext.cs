@@ -52,6 +52,8 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<InjConfig> InjConfig { get; set; }
         public virtual DbSet<InjType> InjType { get; set; }
         public virtual DbSet<LiveData> LiveData { get; set; }
+        public virtual DbSet<LiveData1> LiveData1 { get; set; }
+        public virtual DbSet<LiveDataChannelNames> LiveDataChannelNames { get; set; }
         public virtual DbSet<LocationType> LocationType { get; set; }
         public virtual DbSet<Manufacturer> Manufacturer { get; set; }
         public virtual DbSet<MetaData> MetaData { get; set; }
@@ -209,7 +211,6 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.CamId4).HasColumnName("camId4");
 
                 entity.Property(e => e.CamLoc1)
-                    .IsRequired()
                     .HasColumnName("camLoc1")
                     .HasMaxLength(50)
                     .IsUnicode(false);
@@ -250,7 +251,6 @@ namespace MODS.Utils.TestEngDb
                 entity.HasOne(d => d.CamId1Navigation)
                     .WithMany(p => p.CamConfigCamId1Navigation)
                     .HasForeignKey(d => d.CamId1)
-                    .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_camConfig_cam");
 
                 entity.HasOne(d => d.CamId2Navigation)
@@ -2256,6 +2256,48 @@ namespace MODS.Utils.TestEngDb
                     .WithMany(p => p.LiveData)
                     .HasForeignKey(d => d.LocationTypeId)
                     .HasConstraintName("FK_liveData_locationType");
+            });
+
+            modelBuilder.Entity<LiveData1>(entity =>
+            {
+                entity.HasKey(e => e.LiveDataId);
+
+                entity.ToTable("liveData1");
+
+                entity.Property(e => e.LiveDataId).HasColumnName("liveDataId");
+
+                entity.Property(e => e.ChannelValue).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.LiveDataChannelId).HasColumnName("liveDataChannelId");
+
+                entity.Property(e => e.LocationTypeId).HasColumnName("locationTypeId");
+
+                entity.Property(e => e.Time).HasColumnType("smalldatetime");
+
+                entity.HasOne(d => d.LiveDataChannel)
+                    .WithMany(p => p.LiveData1)
+                    .HasForeignKey(d => d.LiveDataChannelId)
+                    .HasConstraintName("FK_liveData1_liveDataChannelNames");
+
+                entity.HasOne(d => d.LocationType)
+                    .WithMany(p => p.LiveData1)
+                    .HasForeignKey(d => d.LocationTypeId)
+                    .HasConstraintName("FK_liveData1_locationType");
+            });
+
+            modelBuilder.Entity<LiveDataChannelNames>(entity =>
+            {
+                entity.HasKey(e => e.LiveDataChannelId)
+                    .HasName("PK_liveDataChannelNames_1");
+
+                entity.ToTable("liveDataChannelNames");
+
+                entity.Property(e => e.LiveDataChannelId).HasColumnName("liveDataChannelId");
+
+                entity.Property(e => e.LiveDataChannelName)
+                    .HasColumnName("liveDataChannelName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
             });
 
             modelBuilder.Entity<LocationType>(entity =>

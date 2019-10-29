@@ -1,13 +1,45 @@
-﻿function plotData() {
+﻿function plotData(itemId) {
     var locationDD = parseInt(document.getElementById('residencyPlot_location_dropDown').selectedIndex, 10);
     var locationId = locationDD + 1;
 
-    var engDd = document.getElementById('residencyPlot_engId_dropDown');
-    var engId = parseInt(engDd.options[engDd.selectedIndex].text, 10);
+  //  var componentDD = document.getElementById('residencyPlot_component_dropDown');
+  //  var componentId = componentDD.options[componentDD.selectedIndex].text;
+
+    //var filt1 = document.getElementById('residencyPlot_filter_1');
+    var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
+    // set table class name
+    var componentName = compSelection.substring(0, 3).toLowerCase();
 
     var i = 'hi';
 
-    ajaxPlotHeatMap(locationId, engId);
+    ajaxPlotHeatMap(locationId, itemId, componentName);
+};
+
+function ajaxPlotHeatMap(locationId, itemId, componentName) {
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=BindChartData";
+    var actionpath = pathname + handler;
+
+    ////ajax call
+    $.ajax({
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        type: 'POST',
+        url: actionpath,
+        data: {
+            cellId: locationId,
+            itemId: itemId,
+            componentName: componentName
+        },
+        ContentType: "application/Json;Charset=utf-8",
+        dataType: 'json',
+        success: function (retData) {
+            plotHeatMap(retData);
+        },
+        error: function () {
+            alert("AJAX request failed. Contact support");
+        }
+    })
 };
 
 function plotHeatMap(dataFeed) {

@@ -27,7 +27,7 @@ namespace MODS.Pages.Services.EngineComponents.NewBoost
             else
                 columns = TableColumnLists.turboUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Turbo", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build("Turbo", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

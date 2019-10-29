@@ -27,7 +27,7 @@ namespace MODS.Pages.Services.EngineComponents.NewPiston
             else
                 columns = TableColumnLists.pistonUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Piston", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build("Piston", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

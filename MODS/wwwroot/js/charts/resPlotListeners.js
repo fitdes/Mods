@@ -1,6 +1,6 @@
 ﻿function resPlotListeners() {
     // debug
-    ajaxPlotHeatMap(7, 30);
+    ajaxPlotHeatMap(7, 30, 'eng');
 
     //
 
@@ -35,11 +35,11 @@ function idDropDown() {
 };
 
 function idText() {
-    var filt1 = document.getElementById('residencyPlot_filter_1');
+    //var filt1 = document.getElementById('residencyPlot_filter_1');
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
     document.getElementById("viewTable").className = 'cellChangeTable ' + compSelection.substring(0, 3).toLowerCase();
-    filt1.innerHTML = compSelection + ' Number:';
+    //filt1.innerHTML = compSelection + ' Number:';
     componentTable(compSelection);
 };
 

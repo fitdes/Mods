@@ -57,7 +57,7 @@ namespace MODS.Pages.Services.FuelData
         }
         public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "FuelLegacy")
         {
-            var (html, display) = BuildTable.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumnsLegacy, column), values);
+            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumnsLegacy, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

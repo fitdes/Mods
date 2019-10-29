@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace MODS.Utils.TableUtils
 {
-    public static class BuildTable
+    public static class TableBuild
     {
         public static (string, string) Build(string tableName, string tableType, string sortFilter = null, string column = null, string[] values = null)
         {

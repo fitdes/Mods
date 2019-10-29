@@ -1,6 +1,10 @@
 ﻿// Takes json from Sql simple query and parses into table html
 // Adds on click handles to rows
-// Replaces 'safe' characters in headers to normal
+
+// To do:
+// Add function to plot clicked row
+// Add function to sort by clicked header
+// Use header character converter in appropriate place
 
 function JsonToHtmlTable(json, elementId) {
     // Set element
@@ -19,7 +23,7 @@ function JsonToHtmlTable(json, elementId) {
         for (var colIndex = 0; colIndex < cols.length; colIndex++) {
             var val = json[i][cols[colIndex]];
 
-            if (val == null) val = "";
+            if (val == null) val = '';
             row.append($('<td/>').html(val));
         }
         // Add row to table
@@ -28,25 +32,11 @@ function JsonToHtmlTable(json, elementId) {
     AddClickHandlers(tabEl);
 }
 
-// To do: inject header normalisation code somewhere suitable
-// Add function to plot clicked row
-// Add function to sort by clicked header
-//////if (rows[j].HeaderName != null) { // from LINQStringBuilder
-//////    columns[i] = rows[j].HeaderName
-//////    .Replace("_", " ")
-//////    .Replace("oBRK", "(")
-//////    .Replace("cBRK", ")")
-//////    .Replace("PCT", "%")
-//////    .Replace("QST", "?");
-//////}
-
 function Headers(json, elementId) {
     var columns = [];
     var header = $('<tr/>');
-
     for (var i = 0; i < json.length; i++) {
         var row = json[i];
-
         for (var k in row) {            
             if ($.inArray(k, columns) == -1) {
                 // k = ReplaceHeaderCharacters(k);
@@ -60,7 +50,7 @@ function Headers(json, elementId) {
     return columns;
 }
 
-function ReplaceHeaderCharacters(header) {
+function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
     if (header !== null) {
         header = header.replace(/_/g, ' ');
         header = header.replace(/oBRK/g, '(');
@@ -73,19 +63,22 @@ function ReplaceHeaderCharacters(header) {
 
 function AddClickHandlers(tabEl) {
     var rows = tabEl.rows;
+    // Header sort click handler
     var headCells = rows[0].getElementsByTagName('th');
     for (var i = 0; i < headCells.length; i++) {
         headCells[i].onclick = function () {
             return function () {
                 var id = this.innerHTML;
-                alert("id:" + id);
+                alert('Header:' + id);
             };
         }(headCells[i]);
     }
+    // Row plot click handler
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function(){ return function(){
             var id = this.cells[0].innerHTML;
-            alert("id:" + id);
+            plotData(id);
+            //alert('Id: ' + id);
         };
         }(rows[i]);
     }

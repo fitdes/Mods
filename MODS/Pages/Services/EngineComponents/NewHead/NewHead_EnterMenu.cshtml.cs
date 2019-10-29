@@ -27,7 +27,7 @@ namespace MODS.Pages.Services.EngineComponents.NewHead
             else
                 columns = TableColumnLists.headUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Head", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build("Head", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

@@ -7,35 +7,36 @@ namespace MODS.Utils.TableUtils
     {
         public static List<TableColumn> VariableColumns(string table)
         {
+            // Primarily used for generating residency plot columns
             List<TableColumn> columns = new List<TableColumn>();
             switch (table)
             {
                 case "eng":
                 case "Engine":
-                    columns.AddRange(engTableColumns);
+                    columns.AddRange(engResTableColumns);
                     break;
                 case "dyn":
-                    columns.AddRange(dynoColumns);
+                    columns.AddRange(dynoResColumns);
                     break;
                 case "turbo":
                 case "tur":
-                    columns.AddRange(turboColumns);
+                    columns.AddRange(turboResColumns);
                     break;
                 case "cam":
                 case "Cam":
-                    columns.AddRange(camColumns);
+                    columns.AddRange(camResColumns);
                     break;
                 case "head":
                 case "hea":
-                    columns.AddRange(headColumns);
+                    columns.AddRange(headResColumns);
                     break;
                 case "piston":
                 case "pis":
-                    columns.AddRange(pistonColumns);
+                    columns.AddRange(pistonResColumns);
                     break;
                 case "injector":
                 case "inj":
-                    columns.AddRange(injectorColumns);
+                    columns.AddRange(injectorResColumns);
                     break;
                 default:
 
@@ -99,6 +100,27 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("(Employee.LastName + \", \" + Employee.FirstName)", "Author" ),
             ColumnMaker("EngUpdated", "Date Updated" )
         };
+        public static List<TableColumn> engResTableColumns = new List<TableColumn>
+        {
+            ColumnMaker("engId", "Id" ),
+            ColumnMaker("EngNumb", "Engine Number" ),
+            ColumnMaker("EngDesc", "Description" ),
+			//can concatenate multiple column values together (with strings) in a single value --> add brackets around value, always specify a header name
+			ColumnMaker("(Project.ProjectCode + \" \" + Project.EngineType)", "Project Code" ),
+            ColumnMaker("LocationType.LocationType1", "Location" ),
+            ColumnMaker("(Employee.LastName + \", \" + Employee.FirstName)", "Author" ),
+            ColumnMaker("EngUpdated", "Date Updated" ),
+            ColumnMaker("EngType.EngType1", "Engine Type" ),
+            ColumnMaker("CylNo", "Cylinder Number" ),
+            ColumnMaker("Capacity" ),
+            ColumnMaker("Bore" ),
+            ColumnMaker("Stroke" ),
+            ColumnMaker("CrankOffset", "Crank Offset" ),
+            ColumnMaker("CrankThrow", "Crank Throw" ),
+            ColumnMaker("RodLength", "Rod Length" ),
+            ColumnMaker("Cr", "Compression Ratio" )
+        };
+
         #endregion
 
         #region TestRecord
@@ -248,6 +270,16 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("CustomerPn", "Customer Part No" ),
             ColumnMaker("ManufacturerPn", "Manufacturer Part No" )
         };
+        public static List<TableColumn> turboResColumns = new List<TableColumn>
+        {
+            ColumnMaker("turbId", "Id"),
+            ColumnMaker("TurbType.BoostingType.BoostingType1", "Boosting Type" ),
+            ColumnMaker("TurbType.Manufacturer.Manufacturer1", "Manufacturer" ),
+            ColumnMaker("TurbType.CustomerPn", "Customer Part No" ),
+            ColumnMaker("TurbType.ManufacturerPn", "Manufacturer Part No" ),
+            ColumnMaker("TurbSn", "Serial No" ),
+            ColumnMaker("TurbAdded", "Date Updated" )
+        };
         #endregion
 
         #region Cam
@@ -276,6 +308,15 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("CamType1", "Cam Type" ),
             ColumnMaker("CamTypeDesc", "Description" ),
             ColumnMaker("CamPartNo", "Part No" )
+        };
+        public static List<TableColumn> camResColumns = new List<TableColumn>
+        {
+            ColumnMaker("CamId","Id"),
+            ColumnMaker("CamType.CamType1", "Cam Type" ),
+            ColumnMaker("CamType.CamTypeDesc", "Description" ),
+            ColumnMaker("CamType.CamPartNo", "Part No" ),
+            ColumnMaker("CamSn", "Serial No" ),
+            ColumnMaker("CamAdded", "Date Updated" )
         };
         #endregion
 
@@ -306,6 +347,15 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("HeadTypeDesc", "Description" ),
             ColumnMaker("HeadPartNo", "Part No" )
         };
+        public static List<TableColumn> headResColumns = new List<TableColumn>
+        {
+            ColumnMaker("headId", "Id" ),
+            ColumnMaker("HeadType.Manufacturer.Manufacturer1", "Manufacturer" ),
+            ColumnMaker("HeadType.HeadTypeDesc", "Description" ),
+            ColumnMaker("HeadType.HeadPartNo", "Part No" ),
+            ColumnMaker("HeadSn", "Serial No" ),
+            ColumnMaker("HeadAdded", "Date Updated" )
+        };
         #endregion
 
         #region Piston
@@ -335,6 +385,15 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("PistonTypeDesc", "Description" ),
             ColumnMaker("PistonPartNo", "Part No" )
         };
+        public static List<TableColumn> pistonResColumns = new List<TableColumn>
+        {
+            ColumnMaker("pistonId", "Id"),
+            ColumnMaker("PistonType.Manufacturer.Manufacturer1", "Manufacturer" ),
+            ColumnMaker("PistonType.PistonTypeDesc", "Description" ),
+            ColumnMaker("PistonType.PistonPartNo", "Part No" ),
+            ColumnMaker("PistonSn", "Serial No" ),
+            ColumnMaker("PistonAdded", "Date Updated" )
+        };
         #endregion
 
         #region Injector
@@ -363,6 +422,15 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("Manufacturer.Manufacturer1", "Manufacturer" ),
             ColumnMaker("InjType1", "Injector Type" ),
             ColumnMaker("InjPartNo", "Part No" )
+        };
+        public static List<TableColumn> injectorResColumns = new List<TableColumn>
+        {
+            ColumnMaker("injId", "Id" ),
+            ColumnMaker("InjType.Manufacturer.Manufacturer1", "Manufacturer" ),
+            ColumnMaker("InjType.InjType1", "Injector Type" ),
+            ColumnMaker("InjType.InjPartNo", "Part No" ),
+            ColumnMaker("InjSn", "Serial No" ),
+            ColumnMaker("InjAdded", "Date Updated" )
         };
         #endregion
 
@@ -474,6 +542,19 @@ namespace MODS.Utils.TableUtils
         #region Dyno
         public static List<TableColumn> dynoColumns = new List<TableColumn>
         {
+            ColumnMaker("dynoUpdated","Dyno Updated"),
+            ColumnMaker("locationTypeId","Location"),
+            ColumnMaker("dynoServiced","Serviced"),
+            ColumnMaker("DynoType.dynoSn","Dyno Serial Num"),
+            ColumnMaker("DynoType.dynoManufacturer","Manufacturer"),
+            ColumnMaker("DynoType.dynoModel", "Model"),
+            ColumnMaker("DynoType.dynoMaxPower","Max Power"),
+            ColumnMaker("DynoType.dynoMaxPowerSpeed","Max Power Speed"),
+            ColumnMaker("DynoType.dynoMaxSpeed","Max Speed")
+        };
+        public static List<TableColumn> dynoResColumns = new List<TableColumn>
+        {
+            ColumnMaker("dynoId","Id"),
             ColumnMaker("dynoUpdated","Dyno Updated"),
             ColumnMaker("locationTypeId","Location"),
             ColumnMaker("dynoServiced","Serviced"),

@@ -27,7 +27,7 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
             else
                 columns = TableColumnLists.camUpdateTableColumns;
 
-            var (html, display) = BuildTable.Build("Cam", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build("Cam", tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }
