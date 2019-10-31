@@ -77,6 +77,7 @@ function AddClickHandlers(tabEl) {
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function(){ return function(){
             var id = this.cells[0].innerHTML;
+            
             plotData(id);
             //alert('Id: ' + id);
         };

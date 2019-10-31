@@ -165,7 +165,10 @@ namespace MODS.Pages.Services.Charting
         {
             public string TorqueBand { get; set; }
             public List<SpeedGroupData> Entry { get; set; }
+            public int? EngId { get; set; } = null;
         }
+
+
 
         public string BuildChartConfigOpener(int section)
         {
