@@ -45,8 +45,42 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
 function plotHeatMap(dataFeed) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
 
-    // Process data
+    // Process data - can be multiple datasets
     var myArray = jQuery.parseJSON(dataFeed);
+
+    // Group individual results
+    if (typeof window.chartData === 'undefined' || window.chartData === null) {
+        window.chartData = new Object();
+    }
+    
+    for (var l = 0; l < myArray.length; l++) {
+        //    (function (l) {
+        //      funcs[l] = function () {
+        window.chartData[l + 1] = myArray[l]; // Start from one, zero'th array being the sum of all
+        window.chartData[0] = $.extend(window.chartData[0], myArray[l]);
+        //                for (var m = 0; m < myArray[l].Entry.length; m++) 
+        {
+            // Continue here on Monday 4/11/19
+
+        }
+    };
+
+    //for (var _l = 0; _l < myArray.length; _l++) {
+    //    (function (l) {
+    //        funcs[l] = function () {
+    //            window.chartData['series_'[l]] = myArray[l];
+    //            //                for (var m = 0; m < myArray[l].Entry.length; m++) 
+    //            {
+    //                // Continue here on Monday 4/11/19
+                    
+    //            }
+    //        }
+    //    })(_l);
+    //};
+    //for (var n = 0; n < myArray.length; n++) {
+    //    funcs[n]();
+    //};
+
     var xAxisArray = [];
     var yAxisArray = [];
     var seriesArray = [];
@@ -169,4 +203,11 @@ function plotHeatMap(dataFeed) {
 
 function showTable(html) {
     document.getElementById('viewTable').innerHTML = html;
+};
+
+function mergeResults(obj1, obj2) {
+    var obj3 = {};
+    for (var attrname in obj1) { obj3[attrname] = obj1[attrname]; }
+    for (var attrname in obj2) { obj3[attrname] = obj2[attrname]; }
+    return obj3;
 };

@@ -22,14 +22,15 @@ namespace MODS.Pages.Services.Charting
     public class ResidencyPlotModel : PageModel
     {
         //  private readonly TestEngContext _context = new TestEngContext();
-        //public InternalResidencyPlotClass _internalResidency = new InternalResidencyPlotClass();
+        //  public InternalResidencyPlotClass _internalResidency = new InternalResidencyPlotClass();
 
         //residency plot
         public InternalTestCellChangelog _cellChangelog { get; set; }
 
+        // Called from ajaxPlotHeatMap, collects data from row click handler
         public IActionResult OnPostBindChartData(int cellId, int itemId, string componentName)
         {
-            List<ResidencyData> residencyData = new List<ResidencyData>();
+            List<EngLinkedResidencySqlResult> residencyData = new List<EngLinkedResidencySqlResult>();
             using (TestEngContext context = new TestEngContext())
             {
                 residencyData = ChartLinqQueries.GetResidencyData(context, cellId, itemId, componentName);

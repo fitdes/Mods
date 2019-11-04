@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using MODS.Pages.Services.Charting;
+using MODS.Tools;
 using MODS.Utils.TestEngDb;
 using static MODS.Pages.Services.Charting.DashModel;
 
@@ -62,7 +63,13 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             foreach (CompIdEngIdDates result in _compConfigIds)
             {
                 sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
+
+                // ### debugging
+                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, 36, result.Start, result.End));
+                // ### debugging
             }
+
+
 
             //var query = (from a in context.LiveData
             //             join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId

@@ -19,7 +19,7 @@ namespace MODS.Pages.Services.Charting
 
     public class EngLinkedResidencySqlResult
     {
-        public List<ResidencySqlResult> ResidencySqlResult { get; set; }
+        public IEnumerable<ResidencySqlResult> ResidencySqlResult { get; set; }
         public int EngineId { get; set; }
     }
 

@@ -45,7 +45,7 @@ namespace MODS.Tools
             return _SqlResult;
         }
 
-        public static List<ResidencyData> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
+        public static List<EngLinkedResidencySqlResult> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
 
@@ -92,6 +92,9 @@ namespace MODS.Tools
                     break;
             }
 
+            // Add sum of results in preparation of multiple engines being used on a component
+            queryNew = ToJson.CombineJsonStrucs(queryNew);
+
             // Parse SQL result
             foreach (var _torqueGroup in query)
             {
@@ -118,7 +121,8 @@ namespace MODS.Tools
                     torqueBracket
                     );
             }
-            return resData;
+            //return resData;
+            return queryNew;
         }
 
         private static List<dynamic> EngSelect(TestEngContext context, int locId, int itemId)
