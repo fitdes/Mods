@@ -59,29 +59,28 @@ namespace MODS.Tools
                         //    Torque = _torque
                         //});
 
-                        summed = summed.ResidencySqlResult.Concat(new ResidencySqlResult
+                        summed.ResidencySqlResult.Add(new ResidencySqlResult
                         {
                             Torque = _torque
                         });
-
-
                     }
 
                     // Get location of torque to put values into
-                    int n_t = summed.ResidencySqlResult.ToList().FindIndex(a => a.Torque == _torque);
+                    //                    int n_t = summed.ResidencySqlResult.ToList().FindIndex(a => a.Torque == _torque);
+                    int n_t = summed.ResidencySqlResult.FindIndex(a => a.Torque == _torque);
                     foreach (Speeds speeds_group in torque_group.Speeds)
                     {
                         // Check if speed already exists
-                        if (summed.ResidencySqlResult.ToList()[0].Speeds.Any(a => a.Speed == speeds_group.Speed))
+                        if (summed.ResidencySqlResult[0].Speeds.Any(a => a.Speed == speeds_group.Speed))
                         {
                             // Increment speed minutes value
-                            int n_s = summed.ResidencySqlResult.ToList()[0].Speeds.ToList().FindIndex(a => a.Speed == speeds_group.Speed);
+                            int n_s = summed.ResidencySqlResult[0].Speeds.ToList().FindIndex(a => a.Speed == speeds_group.Speed);
                             summed.ResidencySqlResult.ToList()[0].Speeds.ToList()[n_s].Minutes += speeds_group.Minutes;
                         }
                         else
                         {
                             // Add the missing speed value and first minute count
-                            summed.ResidencySqlResult.ToList()[n_t].Speeds.ToList().Add(new Speeds
+                            summed.ResidencySqlResult[n_t].Speeds.Add(new Speeds
                             {
                                 Minutes = speeds_group.Minutes,
                                 Speed = speeds_group.Speed

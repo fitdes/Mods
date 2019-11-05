@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using MODS.Utils.TestEngDb;
+using System.Data.EntityClient;
+using Microsoft.EntityFrameworkCore;
+using System.Linq;
 using MODS.Utils.ChartingUtils;
 using static MODS.Pages.Services.Charting.DashModel;
 using MODS.Pages.Services.Charting;
@@ -52,19 +55,20 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                                               && c.EngUpdated < a.Time
                                               && a.Time > start
                                               && a.Time < end
-                                              group a by Math.Floor(Convert.ToDouble(a.EngTorqueObs / 100)) into torqueGroup
+                                              group a by (Convert.ToInt16(a.EngTorqueObs / 100)) into torqueGroup
                                               orderby torqueGroup.Key
                                               select new ResidencySqlResult
                                               {
                                                   Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-                                                  Speeds = from d in torqueGroup
-                                                           group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
-                                                           orderby speed.Key
-                                                           select new Speeds
-                                                           {
-                                                               Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
-                                                               Minutes = speed.Count()
-                                                           }
+
+                                                  //Speeds = from d in torqueGroup
+                                                  //         group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
+                                                  //         orderby speed.Key
+                                                  //         select new Speeds
+                                                  //         {
+                                                  //             Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
+                                                  //             Minutes = speed.Count()
+                                                  //         }
                                               }).ToList();
 
             EngLinkedResidencySqlResult result = new EngLinkedResidencySqlResult
