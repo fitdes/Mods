@@ -108,7 +108,7 @@ namespace MODS.Tools
             }
 
             // Add sum of results in preparation of multiple engines being used on a component
-            queryNew = ToJson.CombineJsonStrucs(queryNew);
+            queryNew = JsonFuns.CombineJsonStrucs(queryNew);
 
             // Parse SQL result
             foreach (var _torqueGroup in query)

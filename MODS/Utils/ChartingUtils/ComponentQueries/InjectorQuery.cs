@@ -66,6 +66,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
                 // ### debugging
                 sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, 36, result.Start, result.End));
+                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
                 // ### debugging
             }
 
