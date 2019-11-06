@@ -60,7 +60,7 @@ namespace MODS.Tools
             return chartDatas;
         }
 
-        public static List<EngLinkedResidencySqlResult> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
+        public static List<ResFinToJson> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
 
@@ -71,6 +71,7 @@ namespace MODS.Tools
 
             // new SqlQuery to respond with individual time frames when multiple instances occur e.g. turbo on two seperate engines
             List<EngLinkedResidencySqlResult> queryNew = new List<EngLinkedResidencySqlResult>();
+
 
             //if (tableName == "eng") //https://www.c-sharpcorner.com/article/stored-procedure-with-linq-to-sql/
             //{
@@ -108,36 +109,38 @@ namespace MODS.Tools
             }
 
             // Add sum of results in preparation of multiple engines being used on a component
-            queryNew = JsonFuns.CombineJsonStrucs(queryNew);
+            List<ResFinToJson> resFinToJsons = JsonFuns.CombineJsonStrucs(queryNew);
 
-            // Parse SQL result
-            foreach (var _torqueGroup in query)
-            {
-                List<SpeedGroupData> _speeds = new List<SpeedGroupData>();
-                foreach (var SpeedRes in _torqueGroup.Speeds)
-                {
-                    _speeds.Add(
-                        new SpeedGroupData
-                        {
-                            Speeds = SpeedRes.Speed.ToString(),
-                            Value = SpeedRes.Minutes.ToString()
-                        }
-                    );
-                }
 
-                ResidencyData torqueBracket = new ResidencyData
-                {
-                    TorqueBand = _torqueGroup.Torque.ToString(),
-                    Entry = _speeds
-                };
+            //// Parse SQL result
+            //foreach (var _torqueGroup in query)
+            //{
+            //    List<SpeedGroupData> _speeds = new List<SpeedGroupData>();
+            //    foreach (var SpeedRes in _torqueGroup.Speeds)
+            //    {
+            //        _speeds.Add(
+            //            new SpeedGroupData
+            //            {
+            //                Speeds = SpeedRes.Speed.ToString(),
+            //                Value = SpeedRes.Minutes.ToString()
+            //            }
+            //        );
+            //    }
 
-                // Add to output
-                resData.Add(
-                    torqueBracket
-                    );
-            }
+            //    ResidencyData torqueBracket = new ResidencyData
+            //    {
+            //        TorqueBand = _torqueGroup.Torque.ToString(),
+            //        Entry = _speeds
+            //    };
+
+            //    // Add to output
+            //    resData.Add(
+            //        torqueBracket
+            //        );
+            //}
+
             //return resData;
-            return queryNew;
+            return resFinToJsons;
         }
 
         private static List<dynamic> EngSelect(TestEngContext context, int locId, int itemId)
