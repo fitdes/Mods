@@ -34,7 +34,7 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotHeatMap(retData);
+            plotHeatMap(retData, 0);
         },
         error: function () {
             alert("AJAX request failed. Contact support");
@@ -42,22 +42,27 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
     })
 };
 
-function plotHeatMap(dataFeed) {
+function plotHeatMap(dataFeed,engSeries) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
 
-    // Process data - can be multiple datasets
-    var myArray = jQuery.parseJSON(dataFeed);
+    if (typeof engSeries === 'undefined' || engSeries === null) {
+        engSeries = 0;
+    }
 
-    // Group individual results
+    // Process data - can be multiple datasets
+    var resArrays = jQuery.parseJSON(dataFeed);
+
     if (typeof window.chartData === 'undefined' || window.chartData === null) {
         window.chartData = new Object();
     }
     
-    for (var l = 0; l < myArray.length; l++) {
+
+    // Group individual results
+    for (var l = 0; l < resArrays.length; l++) {
         //    (function (l) {
         //      funcs[l] = function () {
-        window.chartData[l + 1] = myArray[l]; // Start from one, zero'th array being the sum of all
-        window.chartData[0] = $.extend(window.chartData[0], myArray[l]);
+        window.chartData[l] = resArrays[l]; // Start from one, zero'th array being the sum of all
+        
         //                for (var m = 0; m < myArray[l].Entry.length; m++) 
         {
             // Continue here on Monday 4/11/19
@@ -81,22 +86,27 @@ function plotHeatMap(dataFeed) {
     //    funcs[n]();
     //};
 
+    chartArray = window.chartData[engSeries].ResSqlRes;
+    var engNum = window.chartData[engSeries].EngineId;
+
+    var titleText = "Engine " + engNum + " Residency Plot";
+
     var xAxisArray = [];
     var yAxisArray = [];
     var seriesArray = [];
     var minutesArray = [];
     var maxVal = 0;
 
-    var myArrayLength = myArray.length;
+    var myArrayLength = chartArray.length;
     var funcs = [];
 
-    for (var _i = 0; _i < myArray.length; _i++) {
+    for (var _i = 0; _i < chartArray.length; _i++) {
         (function (i) {
             funcs[i] = function () {
-                for (var j = 0; j < myArray[i].Entry.length; j++) {
+                for (var j = 0; j < chartArray[i].Speeds.length; j++) {
                     // good for output ===== seriesArray.push({x: myArray[i].Entry[j].Speeds, y: myArray[i].TorqueBand, z: myArray[i].Entry[j].Value});
-                    seriesArray.push([myArray[i].Entry[j].Speeds, myArray[i].TorqueBand, parseInt(myArray[i].Entry[j].Value)]);
-                    minutesArray.push(parseInt(myArray[i].Entry[j].Value));
+                    seriesArray.push([chartArray[i].Speeds[j].Speed, chartArray[i].Torque, parseInt(chartArray[i].Speeds[j].Minutes)]);
+                    minutesArray.push(parseInt(chartArray[i].Speeds[j].Minutes));
                     if (seriesArray[seriesArray.length-1][2] > maxVal) {
                         maxVal = seriesArray[seriesArray.length - 1][2];
                     };
@@ -104,19 +114,19 @@ function plotHeatMap(dataFeed) {
             }
         })(_i);
     };
-    for (var k = 0; k < myArray.length; k++) {
+    for (var k = 0; k < chartArray.length; k++) {
         funcs[k]();
     };
 
-    if (myChart) {
-        myChart.dispose()
+    if (chartHandle) {
+        chartHandle.dispose()
     };
     var chartId = "resChart";
-    var myChart = echarts.init(document.getElementById(chartId));
+    var chartHandle = echarts.init(document.getElementById(chartId));
     
     var option = {
         title: {
-            text: 'Residency Plot',
+            text: titleText,
             x: 'center',
             align: 'right'
         },
@@ -198,7 +208,7 @@ function plotHeatMap(dataFeed) {
         }]
     };
     // Plot relevant chart series
-    myChart.setOption(option);
+    chartHandle.setOption(option);
 };
 
 function showTable(html) {

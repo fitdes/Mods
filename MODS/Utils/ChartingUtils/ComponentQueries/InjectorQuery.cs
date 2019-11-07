@@ -32,7 +32,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             // Find other injector configs that used same engine - this is used to prevent counting a period if the engine used a different assembly
             foreach (CompIdEngIdDates result in _compConfigIds)
             {
-                int _i = 0;
                 List<DateTime> _newCompConfig = context.InjConfig
                     .Where(a => a.EngId == result.EngId)
                     .Select(a => a.InjConfigUpdated)

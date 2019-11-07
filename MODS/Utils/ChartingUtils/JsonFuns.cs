@@ -14,14 +14,11 @@ namespace MODS.Tools
             StringWriter sw = new StringWriter();
             JsonTextWriter writer = new JsonTextWriter(sw);
 
-            // {
             writer.WriteStartObject();
 
-            // "name" : "Jerry"
             writer.WritePropertyName("Label");
             writer.WriteValue(d.Label);
 
-            // "likes": ["Comedy", "Superman"]
             writer.WritePropertyName("Value");
             writer.WriteStartArray();
             foreach (char value in d.Value)
@@ -30,14 +27,15 @@ namespace MODS.Tools
             }
             writer.WriteEndArray();
 
-            // }
             writer.WriteEndObject();
 
             return sw.ToString();
         }
 
-        public static List<ResFinToJson> CombineJsonStrucs(List<EngLinkedResidencySqlResult> results)
+        public static List<ResFinToJson> CombineResJsonStrucs(List<EngLinkedResidencySqlResult> results)
         {
+            const int global = 0;
+
             List<ResFinToJson> summed = new List<ResFinToJson>
             {
                 new ResFinToJson
@@ -47,7 +45,7 @@ namespace MODS.Tools
             };
 
             // Initiate summed entry
-            summed[0].ResSqlRes = new List<ResSqlRes>();
+            summed[global].ResSqlRes = new List<ResSqlRes>();
 
             foreach (EngLinkedResidencySqlResult eng_item in results)
             {
@@ -56,43 +54,46 @@ namespace MODS.Tools
                 {
                     string _torque = torque_group.Torque;
                     // Check if torque cat exists, if not then add and find index
-                    if (!summed[0].ResSqlRes.Any(a => a.Torque == _torque))
+                    if (!summed[global].ResSqlRes.Any(a => a.Torque == _torque))
                     {
                         // Add missing torque value
-                        summed[0].ResSqlRes.Add(new ResSqlRes
+                        summed[global].ResSqlRes.Add(new ResSqlRes
                         {
                             Torque = _torque
                         });
                     }
                     // Get location of torque to put values into
-                    int n_t = summed[0].ResSqlRes.FindIndex(a => a.Torque == _torque);
-                    foreach (Speeds speeds_group in torque_group.Speeds)
+                    int n_t = summed[global].ResSqlRes.FindIndex(a => a.Torque == _torque);
+
+                    List<Speeds> speedsList = torque_group.Speeds.ToList();
+
+                    foreach (Speeds speed in speedsList)
                     {
                         int n_s = -1;
-                        if (summed[0].ResSqlRes[0].Speeds != null)
+
+                        // Make a new Speed list if empty or find if exists
+                        if (summed[global].ResSqlRes[n_t].Speeds == null)
                         {
-                            n_s = summed[0].ResSqlRes[0].Speeds.FindIndex(a => a.Speed == speeds_group.Speed);
+                            summed[global].ResSqlRes[n_t].Speeds = new List<Speeds>();
                         }
                         else
                         {
-                            
+                            n_s = summed[global].ResSqlRes[n_t].Speeds.FindIndex(a => a.Speed == speed.Speed);
                         }
 
                         // Check if speed already exists
                         if (n_s > -1)
                         {
                             // Increment speed minutes value
-                            //int n_s = summed[0].ResSqlRes[0].Speeds.FindIndex(a => a.Speed == speeds_group.Speed);
-                            summed[0].ResSqlRes[0].Speeds[n_s].Minutes += speeds_group.Minutes;
+                            summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes += speed.Minutes;
                         }
                         else
                         {
-                            summed[0].ResSqlRes[n_t].Speeds = new List<Speeds>();
                             // Add the missing speed value and first minute count
-                            summed[0].ResSqlRes[n_t].Speeds.Add(new Speeds
+                            summed[global].ResSqlRes[n_t].Speeds.Add(new Speeds
                             {
-                                Minutes = speeds_group.Minutes,
-                                Speed = speeds_group.Speed
+                                Minutes = speed.Minutes,
+                                Speed = speed.Speed
                             });
                         }
                     }
@@ -109,13 +110,13 @@ namespace MODS.Tools
                     });
                 };
 
+                // Append result
                 summed.Add(new ResFinToJson
                 {
                     ResSqlRes = resSqlRes,
                     EngineId = eng_item.EngineId
                 });
             }
-
             return summed;
         }
     }

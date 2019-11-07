@@ -109,7 +109,7 @@ namespace MODS.Tools
             }
 
             // Add sum of results in preparation of multiple engines being used on a component
-            List<ResFinToJson> resFinToJsons = JsonFuns.CombineJsonStrucs(queryNew);
+            List<ResFinToJson> resFinToJsons = JsonFuns.CombineResJsonStrucs(queryNew);
 
 
             //// Parse SQL result
