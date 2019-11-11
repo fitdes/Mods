@@ -21,6 +21,7 @@ namespace MODS.Tools
             DateTime _from = Convert.ToDateTime(from);
             DateTime _to = Convert.ToDateTime(to).AddDays(1);
             int _locId = Convert.ToInt16(locID);
+
             List<ChartData> chartDatas = context.LiveData1
                 .Where(d => d.Time >= _from && d.Time <= _to && d.LocationTypeId == _locId && d.LiveDataChannelId == chanId)
                 .Select(d => new ChartData

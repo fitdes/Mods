@@ -29,35 +29,7 @@ namespace MODS.Tools
                 }
             };
 
-            //List<Speeds> defSpeed = new List<Speeds>();
-            //for (int i = 0; i < spds + 1; i++)
-            //{
-            //    int _min = spdLo + (i * spdStep);
-            //    int _max = spdLo + ((i + 1) * (spdStep));
-            //    defSpeed.Add(new Speeds()
-            //    {
-            //        SpeedMin = _min,
-            //        SpeedMax = _max,
-            //        SpeedBracket = $"{_min} <> {_max}",
-            //        Minutes = 0
-            //    });
-            //};
-
-            for (int i = 0; i < trqs + 1; i++)
-            {
-                int _min = trqLo + (i * trqStep);
-                int _max = trqLo + ((i + 1) * (trqStep));
-
-                summed[global].ResSqlRes.Add(new ResSqlRes
-                {
-                    TorqueMin = _min,
-                    TorqueMax = _max,
-                    TorqueBracket = $"{_min} <> {_max}",
-                    //Speeds = new List<Speeds>(defSpeed)
-                    //Speeds = defSpeed.ToArray().ToList()
-                    Speeds = SpeedPlaceholder(spdLo, spdHi, spds, spdStep)
-                });
-            }
+            summed[global].ResSqlRes = ResResults(trqLo, trqStep, trqs, spdLo, spdHi, spds, spdStep);
 
             // Create empty organised entries for the additional engines
             for (int i = 0; i < results.Count; i++)
@@ -65,56 +37,21 @@ namespace MODS.Tools
                 summed.Add(new ResFinToJson
                 {
                     EngineId = results[i].EngineId,
-                    //ResSqlRes = summed[0].ResSqlRes.ToList()
-                    ResSqlRes = new List<ResSqlRes>(summed[0].ResSqlRes)
+                    ResSqlRes = new List<ResSqlRes>(ResResults(trqLo, trqStep, trqs, spdLo, spdHi, spds, spdStep))
                 });
             }
-
-            // Initiate summed entry
-            //  summed[global].ResSqlRes = new List<ResSqlRes>();
 
             int mergeCounter = 0;
             // Pull out data for each engine and add to summed structure
             foreach (EngLinkedResidencySqlResult eng_item in results)
             {
                 mergeCounter += 1;
-                // Create blank entry for converting input data to standard
-                //List<ResSqlRes> resSqlRes = new List<ResSqlRes>();
-
                 // Each torque grouping
                 foreach (ResidencySqlResult torque_group in eng_item.ResidencySqlResult)
                 {
-                    //// Convert SQL results to standard
-                    //resSqlRes.Add(new ResSqlRes
-                    //{
-                    //    TorqueBracket = torque_group.TorqueBracket,
-                    //    TorqueMin = torque_group.TorqueMin,
-                    //    TorqueMax = torque_group.TorqueMax,
-                    //    Speeds = torque_group.Speeds.ToList()
-                    //});
-
-                    //// Append result
-                    //summed.Add(new ResFinToJson
-                    //{
-                    //    ResSqlRes = resSqlRes,
-                    //    EngineId = eng_item.EngineId
-                    //});
-
                     string _torque = torque_group.TorqueBracket;
                     int _torqMin = torque_group.TorqueMin;
                     int _torqMax = torque_group.TorqueMax;
-
-                    // Check if torque cat exists, if not then add and find index
-                    //if (!summed[global].ResSqlRes.Any(a => a.TorqueBracket == _torque))
-                    //{
-                    //    // Add missing torque value
-                    //    summed[global].ResSqlRes.Add(new ResSqlRes
-                    //    {
-                    //        TorqueBracket = _torque,
-                    //        TorqueMin = _torqMin,
-                    //        TorqueMax = _torqMax
-                    //    });
-                    //}
 
                     // Get location of torque to put values into
                     int n_t = summed[global].ResSqlRes.FindIndex(a => a.TorqueBracket == _torque);
@@ -123,36 +60,12 @@ namespace MODS.Tools
 
                     foreach (Speeds speed in speedsList)
                     {
-                        //int n_s = -1;
 
-                        //// Make a new Speed list if empty or find if exists
-                        //if (summed[global].ResSqlRes[n_t].Speeds == null)
-                        //{
-                        //    summed[global].ResSqlRes[n_t].Speeds = new List<Speeds>();
-                        //}
-                        //else
-                        //{
                         int n_s = summed[global].ResSqlRes[n_t].Speeds.FindIndex(a => a.SpeedBracket == speed.SpeedBracket);
-                        //}
 
-                        // Check if speed already exists
-                        //if (n_s > -1)
-                        //{
                         // Increment speed minutes value
-                        summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes += speed.Minutes;
+                        summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes = summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes > 0 ? summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes += speed.Minutes : speed.Minutes;
                         summed[global + mergeCounter].ResSqlRes[n_t].Speeds[n_s].Minutes = speed.Minutes;
-                        //}
-                        //else
-                        //{
-                        //    // Add the missing speed value and first minute count
-                        //    summed[global].ResSqlRes[n_t].Speeds.Add(new Speeds
-                        //    {
-                        //        Minutes = speed.Minutes,
-                        //        SpeedBracket = speed.SpeedBracket,
-                        //        SpeedMin = speed.SpeedMin,
-                        //        SpeedMax = speed.SpeedMax
-                        //    });
-                        //}
                     }
                 }
             }
@@ -210,6 +123,26 @@ namespace MODS.Tools
                 });
             };
             return defSpeed;
+        }
+
+        private static List<ResSqlRes> ResResults(int trqLo, int trqStep, int trqs, int spdLo, int spdHi, int spds, int spdStep)
+        {
+            List<ResSqlRes> _returnList = new List<ResSqlRes>();
+
+            for (int i = 0; i < trqs + 1; i++)
+            {
+                int _min = trqLo + (i * trqStep);
+                int _max = trqLo + ((i + 1) * (trqStep));
+
+                _returnList.Add(new ResSqlRes
+                {
+                    TorqueMin = _min,
+                    TorqueMax = _max,
+                    TorqueBracket = $"{_min} <> {_max}",
+                    Speeds = SpeedPlaceholder(spdLo, spdHi, spds, spdStep)
+                });
+            }
+            return _returnList;
         }
     }
 }

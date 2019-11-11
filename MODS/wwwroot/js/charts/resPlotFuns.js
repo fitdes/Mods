@@ -100,10 +100,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     for (var k = 0; k < chartArray.length; k++) {
         funcs[k]();
     };
-
-    // Generate engine select buttons
-    // generateButtonHtml(chartArray.length);
-
+    
     if (chartHandle) {
         chartHandle.dispose()
     };

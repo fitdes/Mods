@@ -51,12 +51,6 @@ namespace MODS.Pages.Services.Charting
 
         #endregion
 
-        #region On Get method
-
-        #endregion
-
-        #region to plot
-
         protected void ChannelSelection(object sender, EventArgs e)
         {
 
@@ -105,7 +99,6 @@ namespace MODS.Pages.Services.Charting
             public string DistroDesc { get; set; }
             public string Status { get; set; }
         }
-        #endregion
 
         public string ChannelDropDownHTML()
         {
