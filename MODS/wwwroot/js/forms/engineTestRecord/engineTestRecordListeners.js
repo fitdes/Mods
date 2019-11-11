@@ -29,6 +29,7 @@
 		let j = i;
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}
+
 	//##### checkboxes #####
 	$("input[name='oilSampleCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
@@ -40,6 +41,7 @@
 			noOilSamples(0);
 		}
 	});
+
 	$("input[name='oilServiceCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
 			oilServiceInputs(false);

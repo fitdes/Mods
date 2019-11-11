@@ -1,6 +1,6 @@
 ﻿function resPlotListeners() {
     // debug
-    ajaxPlotHeatMap(7, 30, 'eng');
+    //ajaxPlotHeatMap(7, 30, 'eng');
 
     //
 

@@ -2,10 +2,6 @@
     var locationDD = parseInt(document.getElementById('residencyPlot_location_dropDown').selectedIndex, 10);
     var locationId = locationDD + 1;
 
-  //  var componentDD = document.getElementById('residencyPlot_component_dropDown');
-  //  var componentId = componentDD.options[componentDD.selectedIndex].text;
-
-    //var filt1 = document.getElementById('residencyPlot_filter_1');
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
     var componentName = compSelection.substring(0, 3).toLowerCase();
@@ -34,7 +30,8 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotHeatMap(retData, 0);
+            plotHeatMap(0, retData, 1);
+
         },
         error: function () {
             alert("AJAX request failed. Contact support");
@@ -42,54 +39,39 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
     })
 };
 
-function plotHeatMap(dataFeed,engSeries) {
+function plotHeatMap(engSeries, dataFeed, newSeries) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
 
     if (typeof engSeries === 'undefined' || engSeries === null) {
         engSeries = 0;
     }
 
-    // Process data - can be multiple datasets
-    var resArrays = jQuery.parseJSON(dataFeed);
-
-    if (typeof window.chartData === 'undefined' || window.chartData === null) {
+    // Full refresh
+    if (typeof window.chartData === 'undefined' || window.chartData === null || newSeries === 1) {
         window.chartData = new Object();
+        // Process data - can be multiple datasets
+        var resArrays = jQuery.parseJSON(dataFeed);
+
+        // Group individual results
+        for (var l = 0; l < resArrays.length; l++) {
+            window.chartData[l] = resArrays[l]; // Start from one, zero'th array being the sum of all
+        };
+
+        // Generate buttons
+        generateButtonHtml(resArrays.length);
     }
-    
-
-    // Group individual results
-    for (var l = 0; l < resArrays.length; l++) {
-        //    (function (l) {
-        //      funcs[l] = function () {
-        window.chartData[l] = resArrays[l]; // Start from one, zero'th array being the sum of all
-        
-        //                for (var m = 0; m < myArray[l].Entry.length; m++) 
-        {
-            // Continue here on Monday 4/11/19
-
-        }
-    };
-
-    //for (var _l = 0; _l < myArray.length; _l++) {
-    //    (function (l) {
-    //        funcs[l] = function () {
-    //            window.chartData['series_'[l]] = myArray[l];
-    //            //                for (var m = 0; m < myArray[l].Entry.length; m++) 
-    //            {
-    //                // Continue here on Monday 4/11/19
-                    
-    //            }
-    //        }
-    //    })(_l);
-    //};
-    //for (var n = 0; n < myArray.length; n++) {
-    //    funcs[n]();
-    //};
 
     chartArray = window.chartData[engSeries].ResSqlRes;
     var engNum = window.chartData[engSeries].EngineId;
 
-    var titleText = "Engine " + engNum + " Residency Plot";
+    var titleText;
+    if (engNum == '0') {
+        titleText = "All " + window.chartData.length + " Engines";
+        
+    }
+    else {
+        titleText = "Engine " + engNum + " Residency Plot";
+    }
 
     var xAxisArray = [];
     var yAxisArray = [];
@@ -100,14 +82,15 @@ function plotHeatMap(dataFeed,engSeries) {
     var myArrayLength = chartArray.length;
     var funcs = [];
 
+    // Put data in plottable array
     for (var _i = 0; _i < chartArray.length; _i++) {
         (function (i) {
             funcs[i] = function () {
                 for (var j = 0; j < chartArray[i].Speeds.length; j++) {
                     // good for output ===== seriesArray.push({x: myArray[i].Entry[j].Speeds, y: myArray[i].TorqueBand, z: myArray[i].Entry[j].Value});
-                    seriesArray.push([chartArray[i].Speeds[j].Speed, chartArray[i].Torque, parseInt(chartArray[i].Speeds[j].Minutes)]);
+                    seriesArray.push([chartArray[i].Speeds[j].SpeedBracket, chartArray[i].TorqueBracket, parseInt(chartArray[i].Speeds[j].Minutes)]);
                     minutesArray.push(parseInt(chartArray[i].Speeds[j].Minutes));
-                    if (seriesArray[seriesArray.length-1][2] > maxVal) {
+                    if (seriesArray[seriesArray.length - 1][2] > maxVal) {
                         maxVal = seriesArray[seriesArray.length - 1][2];
                     };
                 }
@@ -118,12 +101,15 @@ function plotHeatMap(dataFeed,engSeries) {
         funcs[k]();
     };
 
+    // Generate engine select buttons
+    // generateButtonHtml(chartArray.length);
+
     if (chartHandle) {
         chartHandle.dispose()
     };
     var chartId = "resChart";
     var chartHandle = echarts.init(document.getElementById(chartId));
-    
+
     var option = {
         title: {
             text: titleText,
@@ -158,7 +144,7 @@ function plotHeatMap(dataFeed,engSeries) {
             nameTextStyle: {
                 fontSize: 14
             },
-            name: 'Speed (RPM)',
+            name: 'Speed Range (RPM)',
             nameLocation: 'middle',
             nameGap: 65
         },
@@ -170,7 +156,7 @@ function plotHeatMap(dataFeed,engSeries) {
             nameTextStyle: {
                 fontSize: 14
             },
-            name: 'Torque (Nm)',
+            name: 'Torque Range (Nm)',
             nameLocation: 'middle',
             nameGap: 105
         },
@@ -213,11 +199,4 @@ function plotHeatMap(dataFeed,engSeries) {
 
 function showTable(html) {
     document.getElementById('viewTable').innerHTML = html;
-};
-
-function mergeResults(obj1, obj2) {
-    var obj3 = {};
-    for (var attrname in obj1) { obj3[attrname] = obj1[attrname]; }
-    for (var attrname in obj2) { obj3[attrname] = obj2[attrname]; }
-    return obj3;
 };

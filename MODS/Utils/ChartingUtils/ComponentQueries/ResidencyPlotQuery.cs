@@ -41,10 +41,12 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
         public static EngLinkedResidencySqlResult GenericSelect(TestEngContext context, int engId, DateTime start, DateTime? end)
         {
+            // Fill in Time as now if blank
             end = end == null ? DateTime.Now : end;
 
             List<ResidencySqlResult> response = new List<ResidencySqlResult>();
 
+            // Main SQL query
             response = (from a in context.LiveData
                         join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
                         join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
@@ -57,17 +59,22 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                         orderby torqueGroup.Key
                         select new ResidencySqlResult
                         {
-                            Torque = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                            TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                            TorqueMin = 100 * torqueGroup.Key,
+                            TorqueMax = 100 + (100 * torqueGroup.Key),
                             Speeds = from d in torqueGroup
-                                     group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speed
-                                     orderby speed.Key
+                                     group d by (Math.Floor(Convert.ToDouble(d.EngSpeed / 500))) into speedGroup
+                                     orderby speedGroup.Key
                                      select new Speeds
                                      {
-                                         Speed = $"{500 * speed.Key} <> {500 + (500 * speed.Key)}",
-                                         Minutes = speed.Count()
+                                         SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
+                                         SpeedMin = 500 * (int)speedGroup.Key,
+                                         SpeedMax = 500 + (500 * (int)speedGroup.Key),
+                                         Minutes = speedGroup.Count()
                                      }
                         }).ToList();
 
+            // Put into final structure
             EngLinkedResidencySqlResult result = new EngLinkedResidencySqlResult
             {
                 ResidencySqlResult = response,

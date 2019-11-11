@@ -212,6 +212,9 @@ namespace MODS.Utils.TableUtils
                         column, values, "oilTypeId", "DESC");
                     tableData = TableSqlQuery.Query<OilType>(select, sort, filter);
                     break;
+                case "OilSample":
+
+                    break;
                 case "Coolant":
                     tableColumns = TableColumnLists.coolantTableColumns;
                     (select, sort, filter, display) = LINQStringBuilder.BuildAll(tableColumns, "newCoolant_enterMenu", tableType, sortFilter,

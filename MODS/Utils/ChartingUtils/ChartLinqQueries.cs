@@ -72,12 +72,6 @@ namespace MODS.Tools
             // new SqlQuery to respond with individual time frames when multiple instances occur e.g. turbo on two seperate engines
             List<EngLinkedResidencySqlResult> queryNew = new List<EngLinkedResidencySqlResult>();
 
-
-            //if (tableName == "eng") //https://www.c-sharpcorner.com/article/stored-procedure-with-linq-to-sql/
-            //{
-            //    query = EngSelect(context, locID, itemID);
-            //}
-
             switch (tableName)
             {
                 case "eng":
@@ -110,34 +104,6 @@ namespace MODS.Tools
 
             // Add sum of results in preparation of multiple engines being used on a component
             List<ResFinToJson> resFinToJsons = JsonFuns.CombineResJsonStrucs(queryNew);
-
-
-            //// Parse SQL result
-            //foreach (var _torqueGroup in query)
-            //{
-            //    List<SpeedGroupData> _speeds = new List<SpeedGroupData>();
-            //    foreach (var SpeedRes in _torqueGroup.Speeds)
-            //    {
-            //        _speeds.Add(
-            //            new SpeedGroupData
-            //            {
-            //                Speeds = SpeedRes.Speed.ToString(),
-            //                Value = SpeedRes.Minutes.ToString()
-            //            }
-            //        );
-            //    }
-
-            //    ResidencyData torqueBracket = new ResidencyData
-            //    {
-            //        TorqueBand = _torqueGroup.Torque.ToString(),
-            //        Entry = _speeds
-            //    };
-
-            //    // Add to output
-            //    resData.Add(
-            //        torqueBracket
-            //        );
-            //}
 
             //return resData;
             return resFinToJsons;

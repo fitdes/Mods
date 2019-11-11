@@ -580,9 +580,11 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
 function tableTestRecord(value) {
     var values = new Array();
     values.push(value);
+
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
+
     $.ajax({
         dataType: 'json',
         url: actionpath,

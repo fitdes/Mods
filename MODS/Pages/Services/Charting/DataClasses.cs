@@ -31,26 +31,27 @@ namespace MODS.Pages.Services.Charting
 
     public class ResidencySqlResult
     {
-        public string Torque { get; set; }
+        public string TorqueBracket { get; set; }
+        public int TorqueMin { get; set; }
+        public int TorqueMax { get; set; }
         public IEnumerable<Speeds> Speeds { get; set; }
     }
 
     public class ResSqlRes
     {
-        public string Torque { get; set; }
+        public string TorqueBracket { get; set; }
+        public int TorqueMin { get; set; }
+        public int TorqueMax { get; set; }
         public List<Speeds> Speeds { get; set; }
     }
 
     public class Speeds
     {
-        public string Speed { get; set; }
-        public int Minutes { get; set; }
+        public string SpeedBracket { get; set; }
+        public int SpeedMin { get; set; }
+        public int SpeedMax { get; set; }
+        public int? Minutes { get; set; }
     }
 
-    public class Speedy : Speeds
-    {
-        public double SqdLo { get; set; }
-        public double SqlHi { get; set; }
-    }
     #endregion
 }

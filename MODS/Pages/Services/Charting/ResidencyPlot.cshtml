@@ -26,6 +26,7 @@
     <!--general js-->
     <script type="text/javascript" src="~/js/charts/resPlotListeners.js"></script>
     <script type="text/javascript" src="~/js/charts/resPlotFuns.js"></script>
+    <script type="text/javascript" src="~/js/charts/resPlotButtons.js"></script>
     <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
 
     <!-- ref jQuery ui scripts for slider inputs -->
@@ -62,7 +63,13 @@
                 @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.CellDropDownHTML()))
             </select>
         </div>
+        <div class="formSubmitButtonDiv">
+
+        </div><div class="formSubmitButtonDiv">
+
+        </div>
     </div>
+
 
 
     @*<div class="accordionTextDiv" id="residencyPlot_filter_1">
@@ -82,9 +89,18 @@
     <hr />
 
     <div class="selectionTable aP_full" id="enterMenuViewDiv">
-        @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
-        <div class="tableDiv">
-            <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers"></table>
+        @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
+        <div class="accordionDiv">
+            <div class="tableDiv">
+                <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers"></table>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="accordionTextDiv">Select Engine:</div>
+        <div class="formSubmitButtonDiv" id="engSelect">
+
         </div>
     </div>
 
