@@ -46,6 +46,11 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             List<ResidencySqlResult> response = new List<ResidencySqlResult>();
 
+            string engineSerial = context.Eng
+                .Where(a => a.EngId == engId)
+                .Select(a => a.EngNumb)
+                .FirstOrDefault();
+
             // Main SQL query
             response = (from a in context.LiveData
                         join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
@@ -78,7 +83,8 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             EngLinkedResidencySqlResult result = new EngLinkedResidencySqlResult
             {
                 ResidencySqlResult = response,
-                EngineId = engId
+                EngineId = engId,
+                EngineSerial = engineSerial
             };
 
             return result;

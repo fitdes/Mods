@@ -96,14 +96,13 @@ namespace MODS.Tools
                 case "pis":
                     queryNew = ComponentQueries.PisSelect(context, locID, itemID);
                     break;
-
                 default:
                     queryNew = ComponentQueries.EngSelect(context, locID, itemID);
                     break;
             }
 
             // Add sum of results in preparation of multiple engines being used on a component
-            List<ResFinToJson> resFinToJsons = JsonFuns.CombineResJsonStrucs(queryNew);
+            List<ResFinToJson> resFinToJsons = MergeResData.CombineResJsonStrucs(queryNew);
 
             //return resData;
             return resFinToJsons;

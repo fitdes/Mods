@@ -28,12 +28,14 @@ namespace MODS.Pages.Services.Charting
     {
         public List<ResidencySqlResult> ResidencySqlResult { get; set; }
         public int EngineId { get; set; }
+        public string EngineSerial { get; set; }
     }
 
     public class ResFinToJson
     {
         public List<ResSqlRes> ResSqlRes { get; set; }
         public int EngineId { get; set; }
+        public string EngineSerial { get; set; }
     }
 
     public class ResidencySqlResult

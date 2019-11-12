@@ -1,4 +1,4 @@
-﻿function generateButtonHtml(buttons) {
+﻿function generateButtonHtml(buttonLabels, engineCount) {
 
     var engSelEl = document.getElementById("engSelect");
 
@@ -6,7 +6,9 @@
 
     var funcs = [];
 
-    for (var _i = 0; _i < buttons; _i++) {
+   // var engineCount = buttonLabels.count;
+
+    for (var _i = 0; _i < engineCount; _i++) {
         (function (i) {
             funcs[i] = function () {
                 if (i == 0) {
@@ -14,16 +16,16 @@
                     var ButText = 'Plot All';
                 }
                 else {
-                    var ButText = "Plot Eng "
+                    var ButText = "Plot Eng " + buttonLabels[i];
                 };
                 // html = html + "<button class='accordionButton' type='button' onclick='accordionMenu(" {accordionMenuNum}" )'>Chart {section} Config</button>"
 
-                $(engSelEl).append("<button class='formSubmitButton' type='button' onclick='plotHeatMap(" + i + " )'>" + ButText + i + "</button>");
+                $(engSelEl).append("<button class='formSubmitButton' type='button' onclick='plotHeatMap(" + i + " )'>" + ButText + "</button>");
             }
         })(_i);
     };
-    for (var j = 0; j < buttons; j++) {
-        if (buttons > 0) {
+    for (var j = 0; j < engineCount; j++) {
+        if (engineCount > 0) {
             funcs[j]();
         }
     };

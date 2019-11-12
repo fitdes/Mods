@@ -2,7 +2,6 @@
 // Adds on click handles to rows
 
 // To do:
-// Add function to plot clicked row
 // Add function to sort by clicked header
 // Use header character converter in appropriate place
 
@@ -30,6 +29,8 @@ function JsonToHtmlTable(json, elementId) {
         $(tabEl).append(row);
     }
     AddClickHandlers(tabEl);
+    var engSelEl = document.getElementById("engSelect");
+    $(engSelEl).empty();
 }
 
 function Headers(json, elementId) {
@@ -39,7 +40,6 @@ function Headers(json, elementId) {
         var row = json[i];
         for (var k in row) {            
             if ($.inArray(k, columns) == -1) {
-                // k = ReplaceHeaderCharacters(k);
                 columns.push(k);
                 // Creating the header
                 header.append($('<th/>').html(k));
@@ -75,8 +75,6 @@ function AddClickHandlers(tabEl) {
     }
     // Row plot click handler
     for (i = 1; i < rows.length; i++) {
-        //rows[i].style.backgroundColor = "";
-        //rows[i].classList.remove('selected');
         rows[i].onclick = function () {
             return function () {
 
@@ -94,10 +92,7 @@ function AddClickHandlers(tabEl) {
                 // Post waiting message
             var engMesEl = document.getElementById("engMessage");
             $(engMesEl).empty();
-            $(engMesEl).append("Please wait...");
-
-
-            
+            $(engMesEl).append("Please wait...");            
             plotData(id);
         };
         }(rows[i]);

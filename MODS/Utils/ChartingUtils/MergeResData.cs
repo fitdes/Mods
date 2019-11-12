@@ -7,7 +7,7 @@ using System.Linq;
 
 namespace MODS.Tools
 {
-    public static class JsonFuns
+    public static class MergeResData
     {
         public static List<ResFinToJson> CombineResJsonStrucs(List<EngLinkedResidencySqlResult> results)
         {
@@ -37,6 +37,7 @@ namespace MODS.Tools
                 summed.Add(new ResFinToJson
                 {
                     EngineId = results[i].EngineId,
+                    EngineSerial = results[i].EngineSerial,
                     ResSqlRes = new List<ResSqlRes>(ResResults(trqLo, trqStep, trqs, spdLo, spdHi, spds, spdStep))
                 });
             }

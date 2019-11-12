@@ -48,57 +48,74 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         engSeries = 0;
     }
 
+    var engineCount;
+
     // Full refresh
     if (typeof window.chartData === 'undefined' || window.chartData === null || newSeries === 1) {
         window.chartData = new Object();
+
         // Process data - can be multiple datasets
         var resArrays = jQuery.parseJSON(dataFeed);
 
-        engines = resArrays.length;
+        engineCount = resArrays.length;
+
+        var buttonLabels = new Object();
 
         // Group individual results
         for (var l = 0; l < resArrays.length; l++) {
             window.chartData[l] = resArrays[l]; // Start from one, zero'th array being the sum of all
+            buttonLabels[l] = resArrays[l].EngineSerial;
         };
 
         var engMesEl = document.getElementById("engMessage");
         $(engMesEl).empty();
-       
 
         // Generate buttons
         if (resArrays.length > 2) {
             document.getElementById("engSelect").removeAttribute("hidden");
-           // document.getElementById("engineSelect").innerHTML = "";
-            generateButtonHtml(resArrays.length);
-            //$(engMesEl).empty();
+            
+
+            generateButtonHtml(buttonLabels, engineCount);
+            
             $(engMesEl).append("Select engine:");
         }
         else {
             document.getElementById("engSelect").setAttribute("hidden");
         }
-        
     }
 
     chartArray = window.chartData[engSeries].ResSqlRes;
     var engNum = window.chartData[engSeries].EngineId;
-
-    var titleText;
-    if (engNum == '0') {
-        if (engines > 2) {
-            titleText = (engines - 1) + " Engines";
+    if (engSeries == 0) {
+        if (engineCount > 1) {
+            var engSerial = window.chartData[1].EngineSerial;
         }
-        else
-        {
-            if (engines == 1) {
-                titleText = (engines - 1) + " Engines";
-            }
         else {
-            titleText = (engines - 1) + " Engine";
-        }       }
+            var engSerial = "no data available"
+        }
         
     }
     else {
-        titleText = "Engine " + engNum + " Residency Plot";
+        var engSerial = window.chartData[engSeries].EngineSerial;
+    }
+    
+
+    var titleText;
+    if (engNum == '0') {
+        if (engineCount > 2) {
+            titleText = (engineCount - 1) + " Engines";
+        }
+        else {
+            if (engineCount == 1) {
+                titleText = (engineCount - 1) + " Engines";
+            }
+            else {
+                titleText = "Engine " + engSerial;
+            }
+        }
+    }
+    else {
+        titleText = "Engine " + engSerial;
     }
 
     var xAxisArray = [];
@@ -128,7 +145,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     for (var k = 0; k < chartArray.length; k++) {
         funcs[k]();
     };
-    
+
     var chartId = "resChart";
     if (chartHandle) {
         chartHandle.dispose()
@@ -198,7 +215,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 //color: ['#5b5bd9', '#4fbdbd', '#5db337', '#d9d95b', '#ed5a5a']
                 //color: ['#94ade3', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
                 //color: ['#c4d7ff', '#aac3fa', '#79d9cc', '#73d19c', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
-                color: ['#c4d7ff', '#6998ff', '#63cfc0', '#5bcfb0', '#73d19c', '#5db337', '#abab26', '#9e2121']
+                color: ['#c4d7ff', '#82a9ff', '#5bbdaf', '#4cb582', '#73d19c', '#5db337', '#abab26', '#9e2121']
                 //color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
             }
         },
