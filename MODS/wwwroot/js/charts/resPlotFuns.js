@@ -17,7 +17,9 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
 
-    ////ajax call
+    var engines;
+
+    //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         type: 'POST',
@@ -52,13 +54,29 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         // Process data - can be multiple datasets
         var resArrays = jQuery.parseJSON(dataFeed);
 
+        engines = resArrays.length;
+
         // Group individual results
         for (var l = 0; l < resArrays.length; l++) {
             window.chartData[l] = resArrays[l]; // Start from one, zero'th array being the sum of all
         };
 
+        var engMesEl = document.getElementById("engMessage");
+        $(engMesEl).empty();
+       
+
         // Generate buttons
-        generateButtonHtml(resArrays.length);
+        if (resArrays.length > 2) {
+            document.getElementById("engSelect").removeAttribute("hidden");
+           // document.getElementById("engineSelect").innerHTML = "";
+            generateButtonHtml(resArrays.length);
+            //$(engMesEl).empty();
+            $(engMesEl).append("Select engine:");
+        }
+        else {
+            document.getElementById("engSelect").setAttribute("hidden");
+        }
+        
     }
 
     chartArray = window.chartData[engSeries].ResSqlRes;
@@ -66,7 +84,17 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
     var titleText;
     if (engNum == '0') {
-        titleText = "All " + window.chartData.length + " Engines";
+        if (engines > 2) {
+            titleText = (engines - 1) + " Engines";
+        }
+        else
+        {
+            if (engines == 1) {
+                titleText = (engines - 1) + " Engines";
+            }
+        else {
+            titleText = (engines - 1) + " Engine";
+        }       }
         
     }
     else {
@@ -101,10 +129,10 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         funcs[k]();
     };
     
+    var chartId = "resChart";
     if (chartHandle) {
         chartHandle.dispose()
     };
-    var chartId = "resChart";
     var chartHandle = echarts.init(document.getElementById(chartId));
 
     var option = {
@@ -169,7 +197,8 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 //color: ['#8ac470', '#d9d95b', '#ed5a5a']
                 //color: ['#5b5bd9', '#4fbdbd', '#5db337', '#d9d95b', '#ed5a5a']
                 //color: ['#94ade3', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
-                color: ['#aac3fa', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
+                //color: ['#c4d7ff', '#aac3fa', '#79d9cc', '#73d19c', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
+                color: ['#c4d7ff', '#6998ff', '#63cfc0', '#5bcfb0', '#73d19c', '#5db337', '#abab26', '#9e2121']
                 //color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
             }
         },

@@ -17,6 +17,13 @@ namespace MODS.Pages.Services.Charting
         public DateTime? End { get; set; }
     }
 
+    public class DynoDetailsExtended
+    {
+        public int LocationTypeId { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+    }
+
     public class EngLinkedResidencySqlResult
     {
         public List<ResidencySqlResult> ResidencySqlResult { get; set; }

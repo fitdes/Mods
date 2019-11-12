@@ -92,14 +92,14 @@
         @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
         <div class="accordionDiv">
             <div class="tableDiv">
-                <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers"></table>
+                <table class="tableDiv" id="viewTable" title="Sort Table by Clicking on Column Headers"></table>
             </div>
         </div>
     </div>
 
-    <div>
-        <div class="accordionTextDiv">Select Engine:</div>
-        <div class="formSubmitButtonDiv" id="engSelect">
+    <div id="engineSelect">
+        <div class="accordionTextDiv" id="engMessage"></div>
+        <div class="formSubmitButtonDiv" id="engSelect" hidden>
 
         </div>
     </div>
