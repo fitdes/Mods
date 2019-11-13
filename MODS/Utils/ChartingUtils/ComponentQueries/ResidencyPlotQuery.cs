@@ -15,7 +15,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
     {
         public static List<dynamic> GenericSelect(TestEngContext context, int engId)
         {
-
             var query = (from a in context.LiveData
                          join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
                          join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
@@ -53,13 +52,16 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             // Main SQL query
             response = (from a in context.LiveData
-                        join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
-                        join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
                         where a.EngSpeed > 50
-                        && c.EngId == engId
-                        && c.EngUpdated < a.Time
                         && a.Time > start
                         && a.Time < end
+                        join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                        join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                        //where a.EngSpeed > 50
+                        where c.EngId == engId
+                        && c.EngUpdated < a.Time
+                        //&& a.Time > start
+                        //&& a.Time < end
                         group a by (Convert.ToInt16(a.EngTorqueObs / 100)) into torqueGroup
                         orderby torqueGroup.Key
                         select new ResidencySqlResult

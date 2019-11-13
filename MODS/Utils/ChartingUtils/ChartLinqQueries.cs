@@ -41,7 +41,6 @@ namespace MODS.Tools
 
         public static List<ChartData> GetDataBetweenGlobal(TestEngContext context, string locID, string from, string to)
         {
-            TestEngContext testEngContext = new TestEngContext();
             DateTime _from = Convert.ToDateTime(from);
             DateTime _to = Convert.ToDateTime(to).AddDays(1);
             int _locId = Convert.ToInt16(locID);
@@ -61,6 +60,13 @@ namespace MODS.Tools
             return chartDatas;
         }
 
+        public static List<dynamic> OilData(TestEngContext context)
+        {
+            int oilMeasId = 1;
+            // var query = context.OilSample
+            return new List<dynamic>();
+        }
+
         public static List<ResFinToJson> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
@@ -76,28 +82,28 @@ namespace MODS.Tools
             switch (tableName)
             {
                 case "eng":
-                    queryNew = ComponentQueries.EngSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.EngSelect(context, locID, itemID);
                     break;
                 case "cam":
-                    queryNew = ComponentQueries.CamSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.CamSelect(context, locID, itemID);
                     break;
                 case "dyn":
-                    queryNew = ComponentQueries.DynSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.DynSelect(context, locID, itemID);
                     break;
                 case "hea":
-                    queryNew = ComponentQueries.HeaSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.HeaSelect(context, locID, itemID);
                     break;
                 case "inj":
-                    queryNew = ComponentQueries.InjSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.InjSelect(context, locID, itemID);
                     break;
                 case "tur":
-                    queryNew = ComponentQueries.TurSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.TurSelect(context, locID, itemID);
                     break;
                 case "pis":
-                    queryNew = ComponentQueries.PisSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.PisSelect(context, locID, itemID);
                     break;
                 default:
-                    queryNew = ComponentQueries.EngSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.EngSelect(context, locID, itemID);
                     break;
             }
 

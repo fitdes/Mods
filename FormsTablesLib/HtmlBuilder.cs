@@ -393,7 +393,8 @@ namespace MODS.FormsTablesLib
                 "Injector",
                 "Cam",
                 "Head",
-                "Piston"
+                "Piston",
+                "Oil"
             };
             options.Sort();
             return options;

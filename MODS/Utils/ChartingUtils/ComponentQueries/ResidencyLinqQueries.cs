@@ -9,7 +9,7 @@ using static MODS.Pages.Services.Charting.DashModel;
 
 namespace MODS.Utils.ChartingUtils.ComponentQueries
 {
-    public class ComponentQueries
+    public class ResidencyLinqQueries
     {
         public static List<EngLinkedResidencySqlResult> InjSelect(TestEngContext context, int locId, int itemId)
         {
@@ -325,6 +325,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             return SharedGetCode(context, _compConfigIds);
         }
+
 
         private static List<EngLinkedResidencySqlResult> SharedGetCode(TestEngContext context, List<CompIdEngIdDates> _compConfigIds)
         {

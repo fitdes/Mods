@@ -13,14 +13,14 @@
             funcs[i] = function () {
                 if (i == 0) {
                     i = '';
-                    var ButText = 'Plot All';
+                    var BtnText = 'Plot All';
                 }
                 else {
-                    var ButText = "Plot Eng " + buttonLabels[i];
+                    var BtnText = "Plot Eng " + buttonLabels[i];
                 };
                 // html = html + "<button class='accordionButton' type='button' onclick='accordionMenu(" {accordionMenuNum}" )'>Chart {section} Config</button>"
 
-                $(engSelEl).append("<button class='formSubmitButton' type='button' onclick='plotHeatMap(" + i + " )'>" + ButText + "</button>");
+                $(engSelEl).append("<button class='formSubmitButton' type='button' onclick='plotHeatMap(" + i + " )'>" + BtnText + "</button>");
             }
         })(_i);
     };

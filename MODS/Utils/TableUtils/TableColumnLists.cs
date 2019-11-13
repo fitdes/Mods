@@ -38,6 +38,9 @@ namespace MODS.Utils.TableUtils
                 case "inj":
                     columns.AddRange(injectorResColumns);
                     break;
+                case "oil":
+                    columns.AddRange(oilSampleColumns);
+                    break;
                 default:
 
                     break;
@@ -443,6 +446,14 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("OilRange", "Oil Range" ),
             ColumnMaker("OilGrade", "Oil Grade" )
         };
+
+        public static List<TableColumn> oilSampleColumns = new List<TableColumn>
+        {
+            ColumnMaker("OilMeasID","Oil Measure Id"),
+            ColumnMaker("ElementsId", "Element Id"),
+            ColumnMaker("OilsampleValue", "Value")
+        };
+
         #endregion
 
         #region Coolant

@@ -1,4 +1,6 @@
-﻿function plotData(itemId) {
+﻿// Various functionality for the residency plot
+
+function plotData(itemId) {
     var locationDD = parseInt(document.getElementById('residencyPlot_location_dropDown').selectedIndex, 10);
     var locationId = locationDD + 1;
 
@@ -41,14 +43,15 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
     })
 };
 
+// Stores count of series
+var engineCount;
+
 function plotHeatMap(engSeries, dataFeed, newSeries) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
 
     if (typeof engSeries === 'undefined' || engSeries === null) {
         engSeries = 0;
     }
-
-    var engineCount;
 
     // Full refresh
     if (typeof window.chartData === 'undefined' || window.chartData === null || newSeries === 1) {
@@ -69,6 +72,8 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
         var engMesEl = document.getElementById("engMessage");
         $(engMesEl).empty();
+
+        document.getElementById("chartSection").removeAttribute("hidden");
 
         // Generate buttons
         if (resArrays.length > 2) {
@@ -92,8 +97,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         }
         else {
             var engSerial = "no data available"
-        }
-        
+        }        
     }
     else {
         var engSerial = window.chartData[engSeries].EngineSerial;
@@ -127,7 +131,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     var myArrayLength = chartArray.length;
     var funcs = [];
 
-    // Put data in plottable array
+    // Put data in plotable array
     for (var _i = 0; _i < chartArray.length; _i++) {
         (function (i) {
             funcs[i] = function () {
@@ -142,6 +146,11 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
             }
         })(_i);
     };
+
+    // Store data for download
+    window.seriesArray = new Object();
+    window.seriesArray = seriesArray;
+
     for (var k = 0; k < chartArray.length; k++) {
         funcs[k]();
     };
@@ -215,7 +224,9 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 //color: ['#5b5bd9', '#4fbdbd', '#5db337', '#d9d95b', '#ed5a5a']
                 //color: ['#94ade3', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
                 //color: ['#c4d7ff', '#aac3fa', '#79d9cc', '#73d19c', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
-                color: ['#c4d7ff', '#82a9ff', '#5bbdaf', '#4cb582', '#73d19c', '#5db337', '#abab26', '#9e2121']
+                //color: ['#c4d7ff', '#82a9ff', '#5bbdaf', '#4cb582', '#73d19c', '#5db337', '#abab26', '#9e2121']
+                //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#4cb582', '#48c27d', '#5db337', '#abab26', '#9e2121']
+                color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
                 //color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
             }
         },
@@ -242,4 +253,38 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
 function showTable(html) {
     document.getElementById('viewTable').innerHTML = html;
+};
+
+function downloadDataset() {
+    var csvContent = '';
+    var row = "Speed Range (rpm),Torque Range (Nm),Duration (minutes)";
+    csvContent += row + '\r\n';
+    for (var i = 0; i < window.seriesArray.length; i++) {
+        csvContent += window.seriesArray[i] + '\r\n';
+    }
+    if (csvContent == '') {
+        alert("Invalid data");
+        return;
+    }
+    downloadCsv(csvContent);
+};
+
+function downloadCsv(csvContent) {
+    var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    var fileName = "ChartData.csv";
+    if (navigator.msSaveBlob) { // IE 10+
+        navigator.msSaveBlob(blob, fileName)
+    } else {
+        var link = document.createElement("a");
+        if (link.download !== undefined) { // feature detection
+            // Browsers that support HTML5 download attribute
+            var url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", fileName);
+            link.style = "visibility:hidden";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    };
 };

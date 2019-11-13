@@ -29,8 +29,6 @@ function JsonToHtmlTable(json, elementId) {
         $(tabEl).append(row);
     }
     AddClickHandlers(tabEl);
-    var engSelEl = document.getElementById("engSelect");
-    $(engSelEl).empty();
 }
 
 function Headers(json, elementId) {
@@ -50,6 +48,10 @@ function Headers(json, elementId) {
     return columns;
 }
 
+function EFHeaders(json, elementId) {
+
+}
+
 function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
     if (header !== null) {
         header = header.replace(/_/g, ' ');
@@ -61,40 +63,5 @@ function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
     }
 }
 
-function AddClickHandlers(tabEl) {
-    var rows = tabEl.rows;
-    // Header sort click handler
-    var headCells = rows[0].getElementsByTagName('th');
-    for (var i = 0; i < headCells.length; i++) {
-        headCells[i].onclick = function () {
-            return function () {
-                var id = this.innerHTML;
-                alert('Header:' + id);
-            };
-        }(headCells[i]);
-    }
-    // Row plot click handler
-    for (i = 1; i < rows.length; i++) {
-        rows[i].onclick = function () {
-            return function () {
 
-            var rowsNotSelected = tabEl.getElementsByTagName('tr');
-            for (var row = 0; row < rowsNotSelected.length; row++) {
-                rowsNotSelected[row].style.backgroundColor = "";
-                rowsNotSelected[row].classList.remove('selected');
-            }
 
-            this.style.backgroundColor = "lightblue";
-            this.className += " selected";
-
-            var id = this.cells[0].innerHTML;
-
-                // Post waiting message
-            var engMesEl = document.getElementById("engMessage");
-            $(engMesEl).empty();
-            $(engMesEl).append("Please wait...");            
-            plotData(id);
-        };
-        }(rows[i]);
-    }
-}
