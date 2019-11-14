@@ -136,7 +136,7 @@ namespace MODS.Utils.TableUtils
 			new TableColumn { SqlColumnName = "OilMeas.First().OilMeasNo", HeaderName = "Sample 1 No" },
             new TableColumn { SqlColumnName = "OilMeas.First().OilMeasType", HeaderName = "Sample 1 Type" },
             new TableColumn { SqlColumnName = "OilMeas.First().OilMeasTestNo", HeaderName = "Sample 1 Test No" },
-            new TableColumn { SqlColumnName = "OilMeas.First().OilMeasUpdated", HeaderName = "Sample 1 Date" },
+            new TableColumn { SqlColumnName = "OilMeas.First().OilSampleTaken", HeaderName = "Sample 1 Date" },
             new TableColumn { SqlColumnName = "(OilMeas.First().Employee.LastName + \", \" + OilMeas.First().Employee.FirstName)",
                 HeaderName = "Sample 1 Author" },
             new TableColumn { SqlColumnName = "OilMeas.First().OilMeasCellHours", HeaderName = "Sample 1 Cell Hours (Hours)" },
@@ -144,10 +144,10 @@ namespace MODS.Utils.TableUtils
 			//add conditional check first for second oil sample
 			//can use ToList()[n] to access nth element of list of entities --> make sure to check whether n exists before accessing it
 			//if you want an empty cell where a value doesn't exist, but type is not nullable --> convert to string and use empty string or null
-			new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilMeasNo.ToString() : \"\"", HeaderName = "Sample 2 No" },
+			new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilId.ToString() : \"\"", HeaderName = "Sample 2 No" },
             new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilMeasType : \"\"", HeaderName = "Sample 2 Type" },
             new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilMeasTestNo.ToString() : \"\"", HeaderName = "Sample 2 Test No" },
-            new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilMeasUpdated.ToString() : \"\"", HeaderName = "Sample 2 Date" },
+            new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilSampleTaken.ToString() : \"\"", HeaderName = "Sample 2 Date" },
 			//use .Skip(n) to get nth element in ICollection --> brings through related entities while ToList()[n] doesn't
 			//--> avoid using as much as possible because it's very very slow --> only use when accessing related tables/entities
 			new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? (OilMeas.Skip(1).First().Employee.LastName + \", \" + " +
@@ -156,6 +156,17 @@ namespace MODS.Utils.TableUtils
                 HeaderName = "Sample 2 Cell Hours (Hours)" },
             new TableColumn { SqlColumnName = "OilMeas.Count > 1 ? OilMeas.ToList()[1].OilMeasTimeTaken.ToString() : \"\"",
                 HeaderName = "Sample 2 Time Taken (Hours)" }
+        };
+        public static List<TableColumn> testRecordOilSamplesColumnsQR = new List<TableColumn> {
+			//cell hours
+            ColumnMaker("OilMeas.First().OilId","Oil Id"),
+            ColumnMaker("OilMeas.First().OilMeasType","Meas Type"),
+            ColumnMaker("OilMeas.First().OilMeasTestNo","Test No"),
+            ColumnMaker("OilMeas.First().OilSampleTaken","Date Taken"),
+            ColumnMaker("OilMeas.First().OilSampleAnalysed","Date Analysed"),
+            ColumnMaker("OilMeas.First().OilBottleCode","QR Code"),
+            ColumnMaker("OilMeas.First().OilMeasCellHours","Cell Hours (Hours)"),
+            ColumnMaker("OilMeas.First().employeeId","Employee ID")
         };
         public static List<TableColumn> testRecordOilServiceColumns = new List<TableColumn> {
             new TableColumn { SqlColumnName = "Oil.First().OilTestNo", HeaderName = "Test No" },

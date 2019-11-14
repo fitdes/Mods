@@ -118,7 +118,7 @@ namespace MODS.Utils.TableUtils
         private static string Filter(string siteArea, string editUpdate, string sortFilter, string column, string[] values)
         {
 			//init values
-			string filterString = null;
+			 string filterString = null;
 			bool defaultFilter = false;	//flag for using default filter (WHERE 1 = 1)
 			HttpContextAccessor http = new HttpContextAccessor();
             List<string> currentFilterColumns = new List<string>();

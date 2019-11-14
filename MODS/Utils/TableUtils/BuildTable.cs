@@ -69,11 +69,13 @@ namespace MODS.Utils.TableUtils
                     else if (tableName == "Oil Samples")
                     {
                         tableName = "single";
-                        tableColumns = TableColumnLists.testRecordOilSamplesColumns;
-                        (select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", tableName, sortFilter,
-                            column, values, "OilMeas.First().OilMeasUpdated", "ASC");
-                        filter += " AND OilMeas.Count > 0";
-                        tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
+                        tableColumns = TableColumnLists.testRecordOilSamplesColumnsQR;
+                        //(select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", tableName, sortFilter,
+                        //    column, values, "OilMeas.First().OilSampleTaken", "ASC");
+                        //filter += " AND OilMeas.Count > 0";
+                        //tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
+                        tableData = TableSqlQuery.OilSampleQuery(values);
+                        return (HtmlBuilder.BuildOilSampleTable(tableData), display);
                     }
                     else
                     {
