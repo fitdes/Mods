@@ -77,12 +77,9 @@ namespace MODS.Pages.Services.Charting
                     var tableData = TableBuildSimple.OilSelect(c, 1, null);
                     return new JsonResult(tableData);
                 }
-
             }
             //var tableData = tableData
             //return new JsonResult(JsonConvert.SerializeObject(tableData, Formatting.None));
-
-
         }
 
         //conditional dropdowns and autofills --> AJAX

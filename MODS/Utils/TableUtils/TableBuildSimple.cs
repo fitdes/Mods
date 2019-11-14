@@ -8,13 +8,17 @@ using MODS.Utils.TestEngDb;
 
 namespace MODS.Utils.TableUtils
 {
+    public class OilData
+    {
+        public string Channel { get; set; }
+        public string Value { get; set; }
+    }
+
     public class TableBuildSimple
     {
         // Pulls data from new (correct) table layout, using Oil sample data as first example
-        public static List<dynamic> OilSelect(TestEngContext context, int locId, int? engId)
+        public static List<OilData> OilSelect(TestEngContext context, int locId, int? engId)
         {
-            List<dynamic> OilSelections = new List<dynamic>();
-
             if (engId == null)
             {
                 engId = 30;
@@ -56,6 +60,7 @@ namespace MODS.Utils.TableUtils
             // Get OilMeas Id's from testRecId field
             List<int> oilMeasIds = new List<int>();
 
+            // Debugging
             oilMeasIds.Add(1);
 
             foreach (int testRecId in testRecIds)
@@ -66,96 +71,58 @@ namespace MODS.Utils.TableUtils
                     .FirstOrDefault());
             }
 
+            List<List<OilData>> OilResults = new List<List<OilData>>();
 
             foreach (int oilMeasId in oilMeasIds)
             {
-                //var query = (from a in context.OilSample
-                //             where a.OilMeasId == oilMeasId
-                //             join b in context.OilSampleElements on a.ElementsId equals b.ElementsId
-                //             join c in context.OilMeas on a.OilMeasId equals c.OilMeasId
-                //             select new
-                //             {
-                //                 c.OilMeasId,
-                //                 c.OilId,
-                //                 c.OilBottleCode,
-                //                 c.OilMeasType,
-                //                 c.OilSampleTaken,
-                //                 c.OilSampleAnalysed,
-                //                 c.OilMeasCellHours,
-                //                 c.OilMeasTestNo,
-                //                 c.TestRecordId,
-                //                 Channel = b.ElementsName.Trim(),
-                //                 Value = a.OilsampleValue,
-
-                //             }).ToList();
+                List<OilData> _newResult = new List<OilData>();
 
                 var query = (from a in context.OilSample
                              where a.OilMeasId == oilMeasId
                              join b in context.OilSampleElements on a.ElementsId equals b.ElementsId
-                             select new
+                             select new OilData
                              {
-                                 Channel = b.ElementsName.Trim(),
-                                 Value = a.OilsampleValue,
-
+                                 Channel = b.ElementsName.Trim().ToString(),
+                                 Value = a.OilsampleValue.ToString()
                              }).ToList();
 
                 var query2 = (from a in context.OilSample
                               join b in context.OilMeas on a.OilMeasId equals b.OilMeasId
+                              where a.OilMeasId == oilMeasId
                               select new
                               {
-                                  b.OilMeasId,
-                                  b.OilId,
-                                  b.OilBottleCode,
-                                  b.OilMeasType,
-                                  b.OilSampleTaken,
-                                  b.OilSampleAnalysed,
-                                  b.OilMeasCellHours,
-                                  b.OilMeasTestNo,
-                                  b.TestRecordId,
+                                  OilMeasId = b.OilMeasId.ToString(),
+                                  OilId = b.OilId.ToString(),
+                                  OilBottleCode = b.OilBottleCode.ToString(),
+                                  OilMeasType = b.OilMeasType.ToString(),
+                                  OilSampleTaken = b.OilSampleTaken.ToString(),
+                                  OilSampleAnalysed = b.OilSampleAnalysed.ToString(),
+                                  OilMeasCellHours = b.OilMeasCellHours.ToString(),
+                                  OilMeasTestNo = b.OilMeasTestNo.ToString(),
+                                  TestRecordId = b.TestRecordId.ToString()
                               }).FirstOrDefault();
 
-                foreach (var _chan in query2)
+                foreach (OilData item in query)
                 {
-
+                    _newResult.Add(new OilData
+                    {
+                        Channel = item.Channel,
+                        Value = item.Value
+                    });
                 }
 
-                //  query.Append(query2);
-
-                //var query = (from a in context.OilMeas
-                //             where a.OilMeasId == oilMeasId
-                //             join b in context.OilSample on a.OilMeasId equals b.OilMeasId
-                //             join c in context.OilSampleElements on b.ElementsId equals c.ElementsId
-                //             select new
-                //             {
-                //                 a.OilMeasId,
-                //                 a.OilId,
-                //                 a.OilBottleCode,
-                //                 a.OilMeasType,
-                //                 a.OilSampleTaken,
-                //                 a.OilSampleAnalysed,
-                //                 a.OilMeasCellHours,
-                //                 a.OilMeasTestNo,
-                //                 a.TestRecordId,
-                //                 Values = (from d in context.OilSampleElements
-                //                           select new
-                //                           {
-                //                               Channel = context.OilSampleElements.Where(e => e.ElementsId == b.ElementsId).Select(f => f.ElementsName).FirstOrDefault(),
-                //                               Value = context.OilSample.Where(g => g.ElementsId == b.ElementsId).Select(h => h.OilsampleValue).FirstOrDefault()
-
-                //                           }).ToList()
-                //             }).ToList();
-                OilSelections.Add(query);
-
-                //var query = context.OilSample
-                //    .Where(a=>a.OilMeasId==oilMeasId)
-                //    .Select(a => new
-                //    {
-                //        Channel = context.OilSampleElements.Where(b=>b.ElementsId == a.ElementsId).Select(a=>a.ElementsName).FirstOrDefault(),
-                //        Value = context.OilSample.Where(c)
-                //    })
+                // Combining into a single structure
+                foreach (var prop in query2.GetType().GetProperties(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public))
+                {
+                    _newResult.Add(new OilData
+                    {
+                        Channel = prop.Name,
+                        Value = prop.GetValue(query2, null).ToString()
+                    });
+                }
+                OilResults.Add(_newResult);
             }
-
-            return OilSelections;
+            return OilResults[0];
         }
 
         // Creates list from tableName to pull SQL data and return as Json-friendly array
