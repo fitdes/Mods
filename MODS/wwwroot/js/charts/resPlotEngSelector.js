@@ -1,13 +1,9 @@
-﻿function generateButtonHtml(buttonLabels, engineCount) {
-
+﻿function generateEngSelector(engineOptions, engineCount) {
     var engSelEl = document.getElementById("engSelect");
-
     $(engSelEl).empty();
-
+    var ddString;
+    ddstring = "<select class='formInput thirdWide filterInput' id='residencyPlot_engine_dd'>";
     var funcs = [];
-
-   // var engineCount = buttonLabels.count;
-
     for (var _i = 0; _i < engineCount; _i++) {
         (function (i) {
             funcs[i] = function () {
@@ -16,11 +12,9 @@
                     var BtnText = 'Plot All';
                 }
                 else {
-                    var BtnText = "Plot Eng " + buttonLabels[i];
-                };
-                // html = html + "<button class='accordionButton' type='button' onclick='accordionMenu(" {accordionMenuNum}" )'>Chart {section} Config</button>"
-
-                $(engSelEl).append("<button class='formSubmitButton' type='button' onclick='plotHeatMap(" + i + " )'>" + BtnText + "</button>");
+                    var BtnText = "Plot Eng " + engineOptions[i];
+                };                
+                ddstring = ddstring + "<option>" + BtnText + "</option>";
             }
         })(_i);
     };
@@ -29,4 +23,6 @@
             funcs[j]();
         }
     };
+    ddstring = ddstring + "</select>";
+    $(engSelEl).append(ddstring);
 }

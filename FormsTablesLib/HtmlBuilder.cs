@@ -376,6 +376,7 @@ namespace MODS.FormsTablesLib
         {
             // creates drop-down Test Cell list for input into BuildDropdown function
             List<string> list = new List<string>();
+
             for (int i = 1; i < cellCount + 1; i++)
             {
                 list.Add(($"Test Cell " + i.ToString()));
@@ -393,8 +394,7 @@ namespace MODS.FormsTablesLib
                 "Injector",
                 "Cam",
                 "Head",
-                "Piston",
-                "Oil"
+                "Piston"
             };
             options.Sort();
             return options;

@@ -70,21 +70,12 @@ function TableSort(tabEl, col) {
                     shouldSwitch = true;
                     break;
                 }
-
-                //if (x.innerHTML.toLowerCase() > y.innerHTML.toLowerCase()) {
-                //    shouldSwitch = true;
-                //    break;
-                //}
             }
             else {
                 if (CustomSort(yInner, xInner)) {
                     shouldSwitch = true;
                     break;
                 }
-                //if (x.innerHTML.toLowerCase() < y.innerHTML.toLowerCase()) {
-                //    shouldSwitch = true;
-                //    break;
-                //}
             }
         }
         if (shouldSwitch) {
@@ -96,8 +87,9 @@ function TableSort(tabEl, col) {
     colSortOrder = (colSortOrder === col) ? -1 : col;
 }
 
+
+// Determines order of strings and numbers
 function CustomSort(a, b) {
-    // Determines order of strings and numbers
     if (isDecimal(a) && isDecimal(b)) {
         if ((a - b) > 0) {
             return true;
@@ -109,27 +101,31 @@ function CustomSort(a, b) {
         }
     }
 }
-
+// solution for checking if a string is a number
 function isDecimal(n) {
     if (n == "") {
         return false;
     }
-
     var strCheck = "0123456789";
     var strDecCheck = "0123456789.";
     var i;
-
-    for (i in n) {
-        if (strCheck.indexOf(n[i]) > -1) {
-            return true;
-        }
-        else {
-            if (strDecCheck.indexOf(n[i]) > -1) {
-                return true;
+    var funcs = [];
+    var isDec = true;
+    for (var _i = 0; _i < n.length; _i++) {
+        (function (i) {
+            funcs[i] = function () {
+                if (strCheck.indexOf(n[i]) > -1) { }
+                else {
+                    if (strDecCheck.indexOf(n[i]) > -1) { }
+                    else {
+                        isDec = false;
+                    }
+                }
             }
-            else {
-                return false;
-            }
-        }
+        })(_i);
+    };
+    for (var j = 0; j < n.length; j++) {
+        funcs[j]();
     }
+    return isDec;
 }

@@ -65,19 +65,10 @@ namespace MODS.Pages.Services.Charting
             // Get desired columns and table name from tableName argument
 
             // Get array of data from database
-            if (tableName != "Oil")
-            {
-                var tableData = TableBuildSimple.JsonResult(tableName);
-                return new JsonResult(tableData);
-            }
-            else
-            {
-                using (TestEngContext c = new TestEngContext())
-                {
-                    var tableData = TableBuildSimple.OilSelect(c, 1, null);
-                    return new JsonResult(tableData);
-                }
-            }
+
+            var tableData = TableBuildSimple.JsonResult(tableName);
+            return new JsonResult(tableData);
+
             //var tableData = tableData
             //return new JsonResult(JsonConvert.SerializeObject(tableData, Formatting.None));
         }

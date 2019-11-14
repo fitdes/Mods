@@ -201,7 +201,7 @@ namespace MODS.Utils.FormUtils
                                 query = (from a in context.Eng
                                          join b in context.CamConfig on a.EngId equals b.EngId
                                          join c in context.Cam on b.CamId1 equals c.CamId
-                                         where a.LocationTypeId == Convert.ToInt16(condition2)
+                                         //where a.LocationTypeId == Convert.ToInt16(condition2)
                                          select c.CamId.ToString()).ToList();
 
                                 //List<string> camConfigQuery = context.CamConfig

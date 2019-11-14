@@ -75,19 +75,21 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
         document.getElementById("chartSection").removeAttribute("hidden");
 
-        // Generate buttons
+        // Generate engine options
         if (resArrays.length > 2) {
             document.getElementById("engSelect").removeAttribute("hidden");
-            
-
-            generateButtonHtml(buttonLabels, engineCount);
-            
+            generateEngSelector(buttonLabels, engineCount);
             $(engMesEl).append("Select engine:");
+            // Add listener to dropdown
+            $("#residencyPlot_engine_dd").on("change", function () {
+                var id = document.getElementById('residencyPlot_engine_dd').selectedIndex;
+                plotHeatMap(id);
+            })
         }
         else {
             document.getElementById("engSelect").setAttribute("hidden");
         }
-    }
+    } // end of full refresh
 
     chartArray = window.chartData[engSeries].ResSqlRes;
     var engNum = window.chartData[engSeries].EngineId;
@@ -97,12 +99,12 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         }
         else {
             var engSerial = "no data available"
-        }        
+        }
     }
     else {
         var engSerial = window.chartData[engSeries].EngineSerial;
     }
-    
+
 
     var titleText;
     if (engNum == '0') {
@@ -226,7 +228,8 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 //color: ['#c4d7ff', '#aac3fa', '#79d9cc', '#73d19c', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
                 //color: ['#c4d7ff', '#82a9ff', '#5bbdaf', '#4cb582', '#73d19c', '#5db337', '#abab26', '#9e2121']
                 //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#4cb582', '#48c27d', '#5db337', '#abab26', '#9e2121']
-                color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
+                //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
+                color: ['#9cbcff', '#82a9ff', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
                 //color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
             }
         },
