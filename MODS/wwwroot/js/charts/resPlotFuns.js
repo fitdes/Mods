@@ -123,6 +123,8 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         titleText = "Engine " + engSerial;
     }
+    titleText = titleText + " (minutes)"
+
 
     var xAxisArray = [];
     var yAxisArray = [];
