@@ -4,6 +4,7 @@
 	position: relative;
 	width: $contentWidth;
 	min-width: $contentMinWidth;
+    max-width: $contentMaxWidth;
 	margin: auto;
 	margin-bottom: $commonMarginBottom;
 	background-color: white;
