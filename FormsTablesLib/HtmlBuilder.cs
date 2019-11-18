@@ -72,6 +72,33 @@ namespace MODS.FormsTablesLib
             }
             return tableHtml;
         }
+        public static string BuildOilSampleTable(List<dynamic> rows)
+        {
+            string tableHtml = null;
+            if (rows.Count > 0)
+            {
+                tableHtml = tHeadOpen + rowOpen;
+                foreach (var kvp in rows[0])
+                {
+                    tableHtml += headColumnOpen;
+                    //replace placeholder strings --> dynamic linq queries can't parse special characters
+                    tableHtml += kvp.Key.Replace("_", " ").Replace("oBRK", "(").Replace("cBRK", ")").Replace("PCT", "%").Replace("QST", "?");
+                    tableHtml += headColumnClose;
+                }
+                tableHtml += rowClose + tHeadClose + tBodyOpen;
+                foreach (dynamic d in rows)
+                {
+                    tableHtml += rowOpen;
+                    foreach (var kvp in d)
+                    {
+                        tableHtml += bodyColumnOpen + kvp.Value + bodyColumnClose;
+                    }
+                    tableHtml += rowClose;
+                }
+                tableHtml += tBodyClose;
+            }
+            return tableHtml;
+        }
         //build html table
         public static string BuildTable(List<List<string>> rows, bool isValidate = false)   //call inside table tags --> id etc already applied  /// bgcolor="red"
         {

@@ -234,6 +234,17 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("OilMeas.Count > 1 ? OilMeas.ToList()[1].OilMeasTimeTaken.ToString() : \"\"",
                  "Sample 2 Time Taken (Hours)" )
         };
+        public static List<TableColumn> testRecordOilSamplesColumnsQR = new List<TableColumn> {
+			//cell hours
+            ColumnMaker("OilMeas.First().OilId","Oil Id"),
+            ColumnMaker("OilMeas.First().OilMeasType","Meas Type"),
+            ColumnMaker("OilMeas.First().OilMeasTestNo","Test No"),
+            ColumnMaker("OilMeas.First().OilSampleTaken","Date Taken"),
+            ColumnMaker("OilMeas.First().OilSampleAnalysed","Date Analysed"),
+            ColumnMaker("OilMeas.First().OilBottleCode","QR Code"),
+            ColumnMaker("OilMeas.First().OilMeasCellHours","Cell Hours (Hours)"),
+            ColumnMaker("OilMeas.First().employeeId","Employee ID")
+        };
         public static List<TableColumn> testRecordOilServiceColumns = new List<TableColumn> {
             ColumnMaker("Oil.First().OilTestNo", "Test No" ),
             ColumnMaker("Oil.First().OilAdded", "Quantity Added (g)" ),

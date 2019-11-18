@@ -229,6 +229,11 @@ namespace MODS.Pages.Services.EngineTestRecord
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
 
+        public void OnPostExportTable()
+        {
+
+        }
+
         //form submission handler
         public IActionResult OnPostSubmit()
         {

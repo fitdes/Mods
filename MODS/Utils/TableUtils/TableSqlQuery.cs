@@ -3,6 +3,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
+using System.Data;
+using System.Dynamic;
 
 namespace MODS.Utils.TableUtils
 {
@@ -34,6 +36,107 @@ namespace MODS.Utils.TableUtils
                     .ToDynamicList();
                 return list;
             }
+        }
+
+        public static List<dynamic> OilSampleQuery(string[] values)
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                int engId = Convert.ToInt16(values[0]);
+
+                DateTime start = context.Eng
+                    .Where(a => a.EngId == engId)
+                    .Select(a => a.EngUpdated)
+                    .FirstOrDefault();
+
+                int engLoc = context.Eng
+                    .Where(a => a.EngId == engId)
+                    .Select(a => a.LocationTypeId)
+                    .FirstOrDefault();
+
+                List<DateTime> _endlist = context.Eng
+                    .Where(a => a.LocationTypeId == engLoc)
+                    .Select(a => a.EngUpdated)
+                    .ToList();
+
+                int i = 0;
+                DateTime end = DateTime.Now;
+                foreach (var _end in _endlist)
+                {
+                    if (_end == start)
+                    {
+                        i = 1;
+                    }
+                    else if (i == 1)
+                    {
+                        end = _end.AddDays(-1);
+                        break;
+                    }
+                }
+
+                List<int> testRecIds = context.TestRecord
+                .Where(a => a.EngId == engId)
+                .Select(a => a.TestRecordId)
+                .ToList();
+
+                var query = (from a in context.OilSample
+                             join b in context.OilSampleElements on a.ElementsId equals b.ElementsId
+                             join c in context.OilMeas on a.OilMeasId equals c.OilMeasId
+                             where start < c.OilSampleTaken && c.OilSampleTaken < end //&& testRecIds.Contains(c.TestRecordId)
+                             select (new 
+                             {
+                                 c.OilMeasId,
+                                 c.OilId,
+                                 c.OilBottleCode,
+                                 c.OilMeasType,
+                                 c.OilSampleTaken,
+                                 c.OilSampleAnalysed,
+                                 c.OilMeasCellHours,
+                                 c.OilMeasTestNo,
+                                 c.TestRecordId,
+                                 b.ElementsName,
+                                 a.OilsampleValue
+                             })
+                             );
+
+                var groupqry = (from q in query
+                               group q by q.OilMeasId);
+
+                List<dynamic> results = new List<dynamic>();
+
+                foreach (var group in groupqry)
+                {
+                    var grp = group.ToList();
+                    var dict = new Dictionary<string, object>();
+                    
+                    dict.Add("Oil ID", grp[0].OilId);
+                    dict.Add("Test Record ID", grp[0].TestRecordId);
+                    dict.Add("Oil Test No", grp[0].OilMeasTestNo);
+                    dict.Add("Bottle Code", grp[0].OilBottleCode);
+                    dict.Add("Meas Type", grp[0].OilMeasType);
+                    dict.Add("Date Taken", grp[0].OilSampleTaken);
+                    dict.Add("Date Analysed", grp[0].OilSampleAnalysed);
+                    dict.Add("Cell Hours", grp[0].OilMeasCellHours);
+
+                    foreach (var row in grp)
+                    {
+                        dict.Add(row.ElementsName.ToString(), row.OilsampleValue);
+                    }
+
+                    results.Add(dict);
+                }
+
+                return results;
+            }
+        }
+        private static void AddProperty(ExpandoObject expando, string propertyName, object propertyValue)
+        {
+            // ExpandoObject supports IDictionary so we can extend it like this
+            var expandoDict = expando as IDictionary<string, object>;
+            if (expandoDict.ContainsKey(propertyName))
+                expandoDict[propertyName] = propertyValue;
+            else
+                expandoDict.Add(propertyName, propertyValue);
         }
     }
 }
