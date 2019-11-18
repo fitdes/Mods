@@ -82,7 +82,7 @@ namespace MODS.Utils.TableUtils
                 var query = (from a in context.OilSample
                              join b in context.OilSampleElements on a.ElementsId equals b.ElementsId
                              join c in context.OilMeas on a.OilMeasId equals c.OilMeasId
-                             where start < c.OilSampleTaken && c.OilSampleTaken < end //&& testRecIds.Contains(c.TestRecordId)
+                             where start < c.OilSampleTaken && c.OilSampleTaken < end && testRecIds.Contains(c.TestRecordId)
                              select (new 
                              {
                                  c.OilMeasId,
