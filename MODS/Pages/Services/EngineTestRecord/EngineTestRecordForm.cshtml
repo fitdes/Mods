@@ -372,6 +372,7 @@
                     <option>Oil Service</option>
                 </select>
                 <span id="oilSamplesWarning" style="color: red" hidden="hidden">Each Test Record can have up to 2 Oil Samples associated with it!</span>
+                <button id="exportbtn" class="buttonLarge" type="button">ExportTest</button>
                 <hr />
                 <div class="tableDiv">
                     <table id="singleTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(tableHtml)</table>
@@ -391,6 +392,7 @@
     <script>
 		engineTestRecordLoad();
 		engineTestRecordListeners();
+		callMe();
     </script>
 
     @section scripts {

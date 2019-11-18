@@ -26,6 +26,7 @@ namespace MODS.Pages.Services.Charting
 
         //residency plot
         public InternalTestCellChangelog _cellChangelog { get; set; }
+        
 
         // Called from ajaxPlotHeatMap, collects data from row click handler
         public IActionResult OnPostBindChartData(int cellId, int itemId, string componentName)

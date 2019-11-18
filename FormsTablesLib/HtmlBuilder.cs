@@ -165,6 +165,7 @@ namespace MODS.FormsTablesLib
         {
             string html = null;
             //form
+
             html += "<form method=\"post\">";
             //accordions
             html += "<div class=\"accordionDiv\">";

@@ -645,6 +645,10 @@ function testRecordLoadTank(engNum) {
     });
 }
 
+function callMe() {
+    var i = 1;
+}
+
 function testRecordCheckTank() {
     //get values
     var locationType = $("#engineTestRecord_location_input").val();

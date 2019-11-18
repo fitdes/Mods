@@ -159,8 +159,14 @@
 		testRecordCheckTank();
 	});
 
+    // ## download data
+	$("#exportbtn").on("click", function () {
+	    callMe();
+	});
+
 	// ##### submit button #####
 	$("#engineTestRecord_submit").on("click", function () {
 		$("#engineTestRecord_location_input").prop("disabled", false);
 	});
 }
+
