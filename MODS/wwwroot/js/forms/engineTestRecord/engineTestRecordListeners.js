@@ -155,7 +155,13 @@
 	// ##### fuel tank #####
 	$("#engineTestRecord_tank_dropDown").on("change", function () {
 		testRecordCheckTank();
-	});
+    });
+
+    // ##### download data #####
+    $("#exportbtn").on("click", function () {
+
+        tableDownload();
+    });
 
 	// ##### submit button #####
 	$("#engineTestRecord_submit").on("click", function () {
