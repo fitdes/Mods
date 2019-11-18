@@ -6,8 +6,7 @@ function storeData(dataFeed) {
 }
 
 // AJAX call to BuildSimpleTable
-function GetTableData(tableName) {
-    
+function GetTableData(tableName) {    
     var pathname = window.location.pathname;
     var handler = "?handler=GetTable";
     var actionpath = pathname + handler;
@@ -23,11 +22,8 @@ function GetTableData(tableName) {
         },
         success: function (retData) {
             JsonToHtmlTable(retData, elementId);
-
-            //showTable(retData);
-            //generateSortFilter("view", false);
+            AddClickHandlers(elementId);
         },
-
         error: function () {
             alert("Table build failed");
         }

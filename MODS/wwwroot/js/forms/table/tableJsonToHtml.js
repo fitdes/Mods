@@ -2,33 +2,28 @@
 // Adds on click handles to rows
 
 // To do:
-// Add function to sort by clicked header
+// Add class to header to add arrow depending on sort direction
 // Use header character converter in appropriate place
 
 function JsonToHtmlTable(json, elementId) {
     // Set element
     var tabEl = document.getElementById(elementId);
-
     // Clear current contents
     tabEl.innerHTML = '';
-
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
     // Get column names
     var cols = Headers(json, tabEl);
-
     // Parsing the JSON data
     for (var i = 0; i < json.length; i++) {
         var row = $('<tr/>');
         for (var colIndex = 0; colIndex < cols.length; colIndex++) {
             var val = json[i][cols[colIndex]];
-
             if (val == null) val = '';
             row.append($('<td/>').html(val));
         }
         // Add row to table
         $(tabEl).append(row);
     }
-    AddClickHandlers(tabEl);
 }
 
 function Headers(json, elementId) {
@@ -46,10 +41,6 @@ function Headers(json, elementId) {
     }
     $(elementId).append(header);
     return columns;
-}
-
-function EFHeaders(json, elementId) {
-
 }
 
 function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs

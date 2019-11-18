@@ -94,6 +94,7 @@
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="accordionDiv">
+                @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
                 <div class="tableDiv" style="max-height:400px;">
                     <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
                 </div>
@@ -104,8 +105,6 @@
             <div class="accordionTextDiv" id="engMessage"></div>
             <div class="formSubmitButtonDiv aP_left_third" id="engSelect">
                 @*  <select class="formInput thirdWide filterInput" id="residency_plot_engine_select"></select>*@
-
-
             </div>
         </div>
         <div>
@@ -116,9 +115,7 @@
                 <button class='formSubmitButton fB1' type="button" onclick='downloadDataset()' style="height:50px">Download data</button>
             </div>
         </div>
-
         @Html.AntiForgeryToken()
-
     </form>
 
     <script>

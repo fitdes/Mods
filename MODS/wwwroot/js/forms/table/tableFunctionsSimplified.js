@@ -1,43 +1,50 @@
 ﻿// Various features to allow interaction with html tables
 
+// #1. Click headers to sort column
+// #2. Generate sort fields - WIP 18/11/19
+// #3. Call function on row click
+
 // Store variables to recall sort order here:
 var colSortOrder;
 
-// Puts functions onto the headers for sorting and the rows for a custom event - in this case plotting residency data
-function AddClickHandlers(tabEl) {
+// Header and Row click handlers
+// rowClickFun used to define row-click action
+function AddClickHandlers(elementId) {
+    // Set element
+    var tabEl = document.getElementById(elementId);
     var rows = tabEl.rows;
-    // Header sort click handler
+    // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
     for (var i = 0; i < headCells.length; i++) {
+        // Add filter fields from header names
+        //// Determine contents of column (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal)
+
+        //// Generate interface to select and cumulatively filter
+
         headCells[i].onclick = function () {
             return function () {
-                var id = this.innerHTML;
+                
                 var col = this.cellIndex;
-                //    alert('Header:' + id);
+                
                 TableSort(tabEl, col);
             };
         }(headCells[i]);
     }
-    // Row plot click handler
+    // Row click handler (plotData)
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function () {
             return function () {
-
                 var rowsNotSelected = tabEl.getElementsByTagName('tr');
                 for (var row = 0; row < rowsNotSelected.length; row++) {
                     rowsNotSelected[row].style.backgroundColor = "";
                     rowsNotSelected[row].classList.remove('selected');
                 }
-
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
-
                 var id = this.cells[0].innerHTML;
-
                 // Clear buttons
                 var engSelEl = document.getElementById("engSelect");
                 $(engSelEl).empty();
-
                 // Post waiting message
                 var engMesEl = document.getElementById("engMessage");
                 $(engMesEl).empty();
@@ -87,7 +94,6 @@ function TableSort(tabEl, col) {
     colSortOrder = (colSortOrder === col) ? -1 : col;
 }
 
-
 // Determines order of strings and numbers
 function CustomSort(a, b) {
     if (isDecimal(a) && isDecimal(b)) {
@@ -101,31 +107,13 @@ function CustomSort(a, b) {
         }
     }
 }
-// solution for checking if a string is a number
-function isDecimal(n) {
-    if (n == "") {
+
+// Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
+function isDecimal(obj) {
+    if (obj == "") {
         return false;
     }
-    var strCheck = "0123456789";
-    var strDecCheck = "0123456789.";
-    var i;
-    var funcs = [];
-    var isDec = true;
-    for (var _i = 0; _i < n.length; _i++) {
-        (function (i) {
-            funcs[i] = function () {
-                if (strCheck.indexOf(n[i]) > -1) { }
-                else {
-                    if (strDecCheck.indexOf(n[i]) > -1) { }
-                    else {
-                        isDec = false;
-                    }
-                }
-            }
-        })(_i);
-    };
-    for (var j = 0; j < n.length; j++) {
-        funcs[j]();
-    }
-    return isDec;
+    var realStringObj = obj && obj.toString();
+    obj = obj.replace(/,/,".");
+    return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }
