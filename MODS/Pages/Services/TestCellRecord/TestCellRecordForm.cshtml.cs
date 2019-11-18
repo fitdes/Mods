@@ -51,7 +51,10 @@ namespace MODS.Pages.Services.TestCellRecord
                 int? cellChangeChannelsId = null;
                 int tableId;
 
-                //int channelNameId;
+                int cellWorkTypeId = context.WorkType
+                .Where(x => x.WorkType1 == _cellChangelog.WorkType)
+                .Single()
+                .WorkTypeId;
 
                 //Specific details if available
                 if (context.CellWorkType
@@ -62,8 +65,8 @@ namespace MODS.Pages.Services.TestCellRecord
                     cellChangePIDId = SubmitEFTable.PID(_cellChangelogPID, context, isPuma);
                 }
                 else if (context.CellComponent
-                .Where(x => x.CellComponent1 == _cellChangelog.Component)
-                .Single()
+                .Where(x => x.CellComponent1 == _cellChangelog.Component && x.CellWorkTypeId == cellWorkTypeId)
+                .FirstOrDefault()
                 .CellComponentId == 14) // 14 == CellComponentId1 SQL entry ID for Cell Controller modification                
                 {
                     int channelTypeId = context.ChannelTypes
@@ -97,14 +100,11 @@ namespace MODS.Pages.Services.TestCellRecord
                 .Where(x => x.FirstName == name[0] && x.LastName == name[1])
                 .Single()
                 .EmployeeId,
-                    CellWorkTypeId = context.WorkType
-                .Where(x => x.WorkType1 == _cellChangelog.WorkType)
+                    CellWorkTypeId = cellWorkTypeId,
+                    CellComponentId = context.CellComponent
+                .Where(x => x.CellComponent1 == _cellChangelog.Component && x.CellWorkTypeId == cellWorkTypeId)
                 .Single()
-                .WorkTypeId,
-                    CellComponentId = context.CellItem
-                .Where(x => x.CellItem1 == _cellChangelog.Component)
-                .Single()
-                .CellItemId,
+                .CellComponentId,
                     CellActivityId = context.CellActivity
                 .Where(x => x.CellActivity1 == _cellChangelog.Activity)
                 .Single()
