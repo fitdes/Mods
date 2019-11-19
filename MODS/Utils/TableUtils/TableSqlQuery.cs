@@ -84,7 +84,7 @@ namespace MODS.Utils.TableUtils
                              join c in context.OilMeas on a.OilMeasId equals c.OilMeasId
                              join d in context.Employees on c.EmployeeId equals d.EmployeeId
                              where start < c.OilSampleTaken && c.OilSampleTaken < end && testRecIds.Contains(c.TestRecordId)
-                             select (new 
+                             select (new
                              {
                                  c.OilMeasId,
                                  c.OilId,
@@ -103,7 +103,7 @@ namespace MODS.Utils.TableUtils
                              );
 
                 var groupqry = (from q in query
-                               group q by q.OilMeasId);
+                                group q by q.OilMeasId);
 
                 List<dynamic> results = new List<dynamic>();
 
@@ -124,7 +124,7 @@ namespace MODS.Utils.TableUtils
 
                     foreach (var row in grp)
                     {
-                        dict.Add(row.ElementsName.ToString(), row.OilsampleValue);
+                        dict.Add(row.ElementsName.ToString().Trim(), row.OilsampleValue);
                     }
 
                     results.Add(dict);
