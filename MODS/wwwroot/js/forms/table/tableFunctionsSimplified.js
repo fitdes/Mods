@@ -1,8 +1,10 @@
 ﻿// Various features to allow interaction with html tables
 
-// #1. Click headers to sort column
-// #2. Generate sort fields - WIP 18/11/19
-// #3. Call function on row click
+// - Click headers to sort column
+// - Generate sort fields - WIP 18/11/19
+// - Call function on row click
+// - Determine if column contains decimals/integers or any strings (sorting using range / selector)
+// - Determine if value is decimal/integer or string
 
 // Store variables to recall sort order here:
 var colSortOrder;
@@ -15,6 +17,15 @@ function AddClickHandlers(elementId) {
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
+
+    // test - create window object to retrieve later
+    testobj = "this is a string";
+    window.tableTest = new Object();
+    window.tableTest[elementId] = testobj;
+
+    window.tableSort = new Object();
+
+
     for (var i = 0; i < headCells.length; i++) {
         // Add filter fields from header names
         //// Determine contents of column (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal)
@@ -53,6 +64,11 @@ function AddClickHandlers(elementId) {
             };
         }(rows[i]);
     }
+}
+
+function windowDataTest(elementId){
+    var testEl = document.getElementById('jsTest');
+    testEl.innerHTML = window.tableTest[elementId];
 }
 
 // Provides a function to sort the table by column selected
@@ -114,6 +130,6 @@ function isDecimal(obj) {
         return false;
     }
     var realStringObj = obj && obj.toString();
-    obj = obj.replace(/,/,".");
+    obj = obj.replace(/,/,"."); // Replaces all commas with decimal places if present
     return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }

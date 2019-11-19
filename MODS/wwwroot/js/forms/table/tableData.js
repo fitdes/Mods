@@ -23,6 +23,7 @@ function GetTableData(tableName) {
         success: function (retData) {
             JsonToHtmlTable(retData, elementId);
             AddClickHandlers(elementId);
+            windowDataTest(elementId);
         },
         error: function () {
             alert("Table build failed");

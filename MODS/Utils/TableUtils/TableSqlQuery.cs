@@ -83,7 +83,7 @@ namespace MODS.Utils.TableUtils
                              join b in context.OilSampleElements on a.ElementsId equals b.ElementsId
                              join c in context.OilMeas on a.OilMeasId equals c.OilMeasId
                              where start < c.OilSampleTaken && c.OilSampleTaken < end //&& testRecIds.Contains(c.TestRecordId)
-                             select (new 
+                             select (new
                              {
                                  c.OilMeasId,
                                  c.OilId,
@@ -100,7 +100,7 @@ namespace MODS.Utils.TableUtils
                              );
 
                 var groupqry = (from q in query
-                               group q by q.OilMeasId);
+                                group q by q.OilMeasId);
 
                 List<dynamic> results = new List<dynamic>();
 
@@ -108,7 +108,7 @@ namespace MODS.Utils.TableUtils
                 {
                     var grp = group.ToList();
                     var dict = new Dictionary<string, object>();
-                    
+
                     dict.Add("Oil ID", grp[0].OilId);
                     dict.Add("Test Record ID", grp[0].TestRecordId);
                     dict.Add("Oil Test No", grp[0].OilMeasTestNo);
@@ -125,18 +125,8 @@ namespace MODS.Utils.TableUtils
 
                     results.Add(dict);
                 }
-
                 return results;
             }
-        }
-        private static void AddProperty(ExpandoObject expando, string propertyName, object propertyValue)
-        {
-            // ExpandoObject supports IDictionary so we can extend it like this
-            var expandoDict = expando as IDictionary<string, object>;
-            if (expandoDict.ContainsKey(propertyName))
-                expandoDict[propertyName] = propertyValue;
-            else
-                expandoDict.Add(propertyName, propertyValue);
         }
     }
 }
