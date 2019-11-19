@@ -577,6 +577,20 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
     $(this).data("sortOrder", values);
 };
 
+function tableDownload() {
+    var htmlchars = [/,/g,/<\/td>/g,/<\/th>/g,/<\/tr>/g,/<thead>/g,/<\/thead>/g,/<tbody>/g,/<\/tbody>/g,/<tr>/g,/<th>/g,/<td>/g];
+    var csvchars = [' ',',',',','\r\n','', '', '', '','','',''];
+    var tabledata = sessionStorage.getItem("tabledata");
+    for (i = 0; i < csvchars.length; i++) {
+        tabledata = tabledata.replace(htmlchars[i], csvchars[i]);
+    }
+    if (tabledata == '') {
+        alert("Invalid data");
+        return;
+    }
+    downloadCsv(tabledata);
+};
+
 function tableTestRecord(value) {
     var values = new Array();
     values.push(value);
@@ -598,6 +612,7 @@ function tableTestRecord(value) {
         },
         success: function (data) {
             var dataArr = $.parseJSON(data);
+            sessionStorage.setItem("tabledata", dataArr[0]);
             $("#singleTable").html(dataArr[0]);
             if (dataArr[0] != null) {
                 //redo hiding --> hide table only, show message but always keep dropdown
