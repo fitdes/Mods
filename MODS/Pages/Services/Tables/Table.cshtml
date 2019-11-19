@@ -3,54 +3,54 @@
 @using MODS.Utils.TableUtils
 @using MODS.FormsTablesLib;
 @{
-	//menu for viewing previously submitted (read only) forms
+    //menu for viewing previously submitted (read only) forms
 
-	ViewData["Title"] = "Data Viewer";
+    ViewData["Title"] = "Data Viewer";
 
-	string tableType = RouteData.Values["text"].ToString();
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableType);
+    string tableName = RouteData.Values["text"].ToString();
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/DataViewer/DataViewer/" + tableName);
 
-	ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
-	
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 
-	//build tables on initial page load
-	string tableName = "single";
-	var (tableHtml, _) = BuildTable.Build(tableType, tableName);
+
+    //build tables on initial page load
+    string tableType = "single";
+    var (tableHtml, _) = TableBuild.Build(tableName, tableType);
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/formElements.min.css" />
-	<link rel="stylesheet" href="~/css/pages/dataViewer/dataViewer.min.css" />
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/pages/dataViewer/dataViewer.min.css" />
 
-	<!-- ref jQuery ui scripts for slider inputs -->
-	<script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
-	<link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
+    <!-- ref jQuery ui scripts for slider inputs -->
+    <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
 
-	<script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
-	<script src="~/js/forms/AJAX.js" type="text/javascript"></script>
+    <script src="~/js/forms/table/tableFunctions.js" type="text/javascript"></script>
+    <script src="~/js/forms/AJAX.js" type="text/javascript"></script>
 
-	<link rel="stylesheet" href="~/css/accordion.min.css" />
-	<script src="~/js/accordionMenu.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <script src="~/js/accordionMenu.js" type="text/javascript"></script>
 </head>
 
 <body>
-	<!-- table filtering -->
-	@Html.Raw(HtmlBuilder.BuildTableFilter(tableName))
+    <!-- table filtering -->
+    @Html.Raw(HtmlBuilder.BuildTableFilter(tableType))
 
-	<!-- ajax request validation -->
-	@Html.AntiForgeryToken()
+    <!-- ajax request validation -->
+    @Html.AntiForgeryToken()
 
-	<!-- table -->
-	<div class="tableDiv">
-		<table id="@(tableName + "Table")" title="Sort Table by Clicking on Column Headers">@Html.Raw(tableHtml)</table>
-	</div>
+    <!-- table -->
+    <div class="tableDiv">
+        <table id="@(tableType + "Table")" title="Sort Table by Clicking on Column Headers">@Html.Raw(tableHtml)</table>
+    </div>
 
-	<script>
-		tableListeners('@tableName');
-		generateSortFilter('@tableName', true);
-	</script>
+    <script>
+		tableListeners('@tableType');
+		generateSortFilter('@tableType', true);
+    </script>
 
-	@section scripts {
-		@await Html.PartialAsync("_ValidationScriptsPartial")
-	}
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
 </body>

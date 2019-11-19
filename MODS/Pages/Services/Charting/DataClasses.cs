@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace MODS.Pages.Services.Charting
+{
+    public class DataClasses
+    {
+    }
+    #region updated for taking into account residency data with more than one time period
+    public class CompIdEngIdDates
+    {
+        public int CompConfId { get; set; }
+        public int EngId { get; set; }
+        public DateTime Start { get; set; }
+        public DateTime? End { get; set; }
+    }
+
+    public class DynoDetailsExtended
+    {
+        public int LocationTypeId { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+    }
+
+    public class EngLinkedResidencySqlResult
+    {
+        public List<ResidencySqlResult> ResidencySqlResult { get; set; }
+        public int EngineId { get; set; }
+        public string EngineSerial { get; set; }
+    }
+
+    public class ResFinToJson
+    {
+        public List<ResSqlRes> ResSqlRes { get; set; }
+        public int EngineId { get; set; }
+        public string EngineSerial { get; set; }
+    }
+
+    public class ResidencySqlResult
+    {
+        public string TorqueBracket { get; set; }
+        public int TorqueMin { get; set; }
+        public int TorqueMax { get; set; }
+        public IEnumerable<Speeds> Speeds { get; set; }
+    }
+
+    public class ResSqlRes
+    {
+        public string TorqueBracket { get; set; }
+        public int TorqueMin { get; set; }
+        public int TorqueMax { get; set; }
+        public List<Speeds> Speeds { get; set; }
+    }
+
+    public class Speeds
+    {
+        public string SpeedBracket { get; set; }
+        public int SpeedMin { get; set; }
+        public int SpeedMax { get; set; }
+        public int? Minutes { get; set; }
+    }
+
+    #endregion
+}

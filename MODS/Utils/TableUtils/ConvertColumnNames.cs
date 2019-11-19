@@ -25,18 +25,27 @@ namespace MODS.Utils.TableUtils
                         .Replace(")", ""))
                     .FirstOrDefault();
 
-				if (columnName == null)
-				{
-					//columns with no specific column name as header name is the same
-					columnName = headerName;
-				}
+                if (columnName == null)
+                {
+                    //columns with no specific column name as header name is the same
+                    columnName = headerName;
+                }
 
                 //remove string text
-                while (columnName.Contains("\""))
+                var wLoop = 1;
+                while (columnName.Contains("\"") && wLoop == 1)
                 {
                     int index1 = columnName.IndexOf("\"");
                     int index2 = columnName.IndexOf("\"", index1 + 1);
-                    columnName = columnName.Remove(index1, index2 + 2 - index1).Trim();
+                    //exception caused by excessing count value when sorting by column with links in values
+                    try
+                    {
+                        columnName = columnName.Remove(index1, index2 + 2 - index1).Trim();
+                    }
+                    catch (Exception)
+                    {
+                        wLoop = 0;
+                    }
                 }
                 //remove double spaces
                 while (columnName.Contains("  "))

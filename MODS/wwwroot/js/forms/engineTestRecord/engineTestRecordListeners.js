@@ -29,6 +29,7 @@
 		let j = i;
 		$(accordion).on("click", function () { accordionMenu(j) });
 	}
+
 	//##### checkboxes #####
 	$("input[name='oilSampleCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
@@ -40,6 +41,7 @@
 			noOilSamples(0);
 		}
 	});
+
 	$("input[name='oilServiceCheck']:checkbox").on("click", function () {
 		if ($(this).prop("checked")) {
 			oilServiceInputs(false);
@@ -163,8 +165,14 @@
         tableDownload();
     });
 
+    // ## download data
+	$("#exportbtn").on("click", function () {
+	    callMe();
+	});
+
 	// ##### submit button #####
 	$("#engineTestRecord_submit").on("click", function () {
 		$("#engineTestRecord_location_input").prop("disabled", false);
 	});
 }
+

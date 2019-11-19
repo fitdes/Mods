@@ -1,4 +1,34 @@
-﻿function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
+﻿function AjaxBuildTable(tableName) {
+    if (tableName === undefined) {
+        tableName = "Eng";
+    }
+    var pathname = window.location.pathname;
+    var handler = "?handler=BuildTable";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        cache: false,
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
+        data: {
+            tableName: tableName
+        },
+        success: function (retData) {
+            storeData(retData);
+
+            showTable(retData);
+            generateSortFilter("view", false);
+        },
+    
+        error: function(){
+            alert("Table build failed");
+    }
+    });
+};
+
+
+function conditionalAutoFill(formArea, target, condition1, componentNo, input, removeClass) {
     //default values (default parameter values not supported in IE because it's ECMA Script 2015)
     if (input === undefined) {
         input = false;
@@ -237,19 +267,6 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
 
-    //ajaxType = 'POST';
-    //ajaxUrl = actionpath;
-    //ajaxData = new Object();
-    //ajaxData.column = column_dd;
-    //ajaxData.locID = locID_dd;
-    //ajaxData.plotType = chartType;
-    //ajaxData.from = date_from;
-    //ajaxData.to = date_to;
-    //ajaxDataType = 'JSON';
-    //ajaxSuccessFun = plotChart;
-    //ajaxSuccessFunArgs = [column_dd, chartType, seriesNo, yMin, yMax];
-    //CommonAjax(ajaxType, ajaxUrl, ajaxData, ajaxDataType, ajaxSuccessFun, ajaxSuccessFunArgs);
-
     ////ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
@@ -422,7 +439,7 @@ function ajaxChannelNames(chanName) {
     })
 };
 
-function tableFilterSort(sortFilter, tableName, newSortColumn) {
+function tableFilterSort(sortFilter, tableType, newSortColumn) {
     //sort column
     if (newSortColumn === undefined) {
         newSortColumn = "default";
@@ -450,17 +467,31 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             }
         }
     }
+    
+    // get the table data type from the last 3 letters of the class name
+    // This is to tell the residency plot table generator which data to retrieve
+    var tblEl = document.getElementById("viewTable");
+    var tblNm = null;
+    if (tblEl !== null) {
+        var tblCls = document.getElementById("viewTable").className;
+        var len = tblCls.length;
+        if (len > 5) {
+            if (tblCls.substring(tblCls.length - 4, (tblCls.length - 3)) === ' ') {
+                tblNm = tblCls.substring(tblCls.length - 3, tblCls.length)
+            }
+        }
+    }
     //generic ajax call
     var col = null;
     var values = new Array();
     if (sortFilter == "filter") {
-        col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-        values.push($("#fS_" + tableName + "Select").val());
+        col = $("input[name='" + tableType + "FilterInputs']:checked").val();
+        values.push($("#fS_" + tableType + "Select").val());
     }
     else if (sortFilter == "filterByRange") {
-        col = $("input[name='" + tableName + "FilterInputs']:checked").val();
-        values.push($("#fS_" + tableName + "RangeSlider").slider("values", 0));
-        values.push($("#fS_" + tableName + "RangeSlider").slider("values", 1));
+        col = $("input[name='" + tableType + "FilterInputs']:checked").val();
+        values.push($("#fS_" + tableType + "RangeSlider").slider("values", 0));
+        values.push($("#fS_" + tableType + "RangeSlider").slider("values", 1));
     }
     else if (sortFilter == "sort") {
         col = newSortColumn;
@@ -479,20 +510,23 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             sortFilter: sortFilter,
             column: col,
             values: values,
-            tableName: tableName
+            tableType: tableType,
+            tableName: tblNm
         },
         success: function (data) {
             //set new table data as table html
+            //data = data.replace('"', '');
+
             var dataArr = $.parseJSON(data);
-            $("#" + tableName + "Table").html(dataArr[0]);
+            $("#" + tableType + "Table").html(dataArr[0]);
 
             //sort
             if ((sortFilter.indexOf("sort") >= 0) || (sortFilter.indexOf("Sort") >= 0)) {
-                $("#fS_" + tableName + "SortCurrentDiv").html(dataArr[1]);
+                $("#fS_" + tableType + "SortCurrentDiv").html(dataArr[1]);
                 //re-add header listeners
-                addHeaderListeners(tableName);
+                addHeaderListeners(tableType);
                 //add/remove sort arrow
-                var table = $("#" + tableName + "Table")[0];
+                var table = $("#" + tableType + "Table")[0];
                 var ieCells = table.getElementsByTagName('TH');
                 var funcs = [];
 
@@ -525,13 +559,13 @@ function tableFilterSort(sortFilter, tableName, newSortColumn) {
             }
                 //filter
             else {
-                $("#fS_" + tableName + "FilterCurrentDiv").html(dataArr[1]);
+                $("#fS_" + tableType + "FilterCurrentDiv").html(dataArr[1]);
                 //reset filter
                 if (sortFilter.indexOf("reset") >= 0) {
-                    $("input[name=" + tableName + "FilterInputs]").val(["default"]);
-                    filterDropDownHide(tableName);
+                    $("input[name=" + tableType + "FilterInputs]").val(["default"]);
+                    filterDropDownHide(tableType);
                 }
-                addHeaderListeners(tableName);
+                addHeaderListeners(tableType);
             }
         },
         error: function () {
@@ -550,8 +584,8 @@ function tableDownload() {
     for (i = 0; i < csvchars.length; i++) {
         tabledata = tabledata.replace(htmlchars[i], csvchars[i]);
     }
-    if (tabledata == '') {
-        alert("Invalid data");
+    if (tabledata == 'null' || tabledata == "") {
+        alert("No data to export");
         return;
     }
     downloadCsv(tabledata);
@@ -560,9 +594,11 @@ function tableDownload() {
 function tableTestRecord(value) {
     var values = new Array();
     values.push(value);
+
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
+
     $.ajax({
         dataType: 'json',
         url: actionpath,
@@ -572,7 +608,7 @@ function tableTestRecord(value) {
             sortFilter: "filter",
             column: null,
             values: values,
-            tableName: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
+            tableType: $("#engineTestRecord_testRecordHistoryDropDown").children("option").filter(":selected").text()
         },
         success: function (data) {
             var dataArr = $.parseJSON(data);
@@ -622,6 +658,10 @@ function testRecordLoadTank(engNum) {
             alert("AJAX Request Failed");
         }
     });
+}
+
+function callMe() {
+    var i = 1;
 }
 
 function testRecordCheckTank() {

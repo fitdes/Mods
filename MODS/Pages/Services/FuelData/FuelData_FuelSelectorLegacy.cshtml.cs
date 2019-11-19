@@ -55,11 +55,10 @@ namespace MODS.Pages.Services.FuelData
             //    return Page();
             //}
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName, string tableType = "FuelLegacy")
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "FuelLegacy")
         {
-            var (html, display) = BuildTable.Build(tableType, tableName, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumnsLegacy, column), values);
+            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumnsLegacy, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
-
     }
 }

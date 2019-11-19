@@ -207,7 +207,7 @@ namespace MODS.Pages.Services.EngineTestRecord
         }
 
         //table builder function
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
         {
             string html = null, display = null;
             if (values[0] != null)
@@ -224,7 +224,7 @@ namespace MODS.Pages.Services.EngineTestRecord
                         .EngId.ToString();
                 }
                 //continue as normal
-                (html, display) = BuildTable.Build("TestRecord", tableName, sortFilter, column, values);
+                (html, display) = TableBuild.Build("TestRecord", tableType, sortFilter, column, values);
             }
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }

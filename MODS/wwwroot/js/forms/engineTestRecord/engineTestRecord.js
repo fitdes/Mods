@@ -111,7 +111,7 @@ function oilSampleTime(i) {
             interval: 30,
             minTime: '0',
             maxTime: '23:59',
-            defaultTime: '0',
+            defaultTime: 'now',
             startTime: '0',
             dynamic: false,
             dropdown: true,

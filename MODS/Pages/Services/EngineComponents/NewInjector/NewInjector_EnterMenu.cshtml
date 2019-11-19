@@ -12,8 +12,8 @@
 	
 
 	//table
-	var (editHtml, _) = BuildTable.Build("Injector", "edit");
-	var (updateHtml, _) = BuildTable.Build("Injector", "update");
+	var (editHtml, _) = TableBuild.Build("Injector", "edit");
+	var (updateHtml, _) = TableBuild.Build("Injector", "update");
 
 	ClearSession.Form("newInj");
 }

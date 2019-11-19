@@ -8,22 +8,21 @@ namespace MODS.Pages.Services.Tables
 {
     public class TableModel : PageModel
     {
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableName)
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
         {
             //case statement
-            string dataType = RouteData.Values["text"].ToString();
+            string tableName = RouteData.Values["text"].ToString();
             List<TableColumn> columns = new List<TableColumn>();
             //get column list based on data type
-            switch (dataType)
+            switch (tableName)
             {
                 case "Eng":
                     columns = TableColumnLists.engTableColumns;
                     break;
-
                 default:
                     break;
             }
-            var (html, display) = BuildTable.Build(dataType, tableName, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }
     }

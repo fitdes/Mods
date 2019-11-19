@@ -51,12 +51,6 @@ namespace MODS.Pages.Services.Charting
 
         #endregion
 
-        #region On Get method
-
-        #endregion
-
-        #region to plot
-
         protected void ChannelSelection(object sender, EventArgs e)
         {
 
@@ -64,12 +58,13 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostBindChartData(string column, string locID, string from, string to)
         {
-            column = column.Replace("_", string.Empty);
+            // column = column.Replace("_", string.Empty);
 
             List<ChartData> chartDatas = new List<ChartData>();
 
             using (TestEngContext context = new TestEngContext())
             {
+                //chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
                 chartDatas = ChartLinqQueries.GetDataBetween(context, column, locID, from, to);
             }
             return new JsonResult(JsonConvert.SerializeObject(chartDatas, Formatting.None));
@@ -77,7 +72,8 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostExportAllData(string locID, string from, string to)
         {
-            List<LiveData> chartDataGlobal = new List<LiveData>();
+            //List<LiveData> chartDataGlobal = new List<LiveData>();
+            List<ChartData> chartDataGlobal = new List<ChartData>();
 
             using (TestEngContext context = new TestEngContext())
             {
@@ -103,7 +99,6 @@ namespace MODS.Pages.Services.Charting
             public string DistroDesc { get; set; }
             public string Status { get; set; }
         }
-        #endregion
 
         public string ChannelDropDownHTML()
         {
@@ -139,13 +134,52 @@ namespace MODS.Pages.Services.Charting
             return chartDatas;
         }
 
-        public class ChartData
+        public class ChartData : IEquatable<ChartData> // Preventing duplicate results: https://stackoverflow.com/questions/1365748/distinct-not-working-with-linq-to-objects
         {
             public DateTime? DateTime { get; set; }
             public string Value { get; set; }
             public string Label { get; set; }
             public string Location { get; set; }
+            public string Channel { get; set; }
+
+            public bool Equals(ChartData other)
+            {
+                if (DateTime == other.DateTime && Channel == other.Channel && Value == other.Value)
+                    return true;
+
+                return false;
+            }
+
+            public override int GetHashCode()
+            {
+                int hashDateTime = DateTime == null ? 0 : DateTime.GetHashCode();
+                return hashDateTime;
+            }
         }
+
+        public class GlobalData : IEquatable<GlobalData> // Preventing duplicate results: https://stackoverflow.com/questions/1365748/distinct-not-working-with-linq-to-objects
+        {
+            public DateTime? DateTime { get; set; }
+            public string Value { get; set; }
+            public string Label { get; set; }
+            public string Location { get; set; }
+            public string Channel { get; set; }
+
+            public bool Equals(GlobalData other)
+            {
+                if (DateTime == other.DateTime && Channel == other.Channel && Value == other.Value)
+                    return true;
+
+                return false;
+            }
+
+            public override int GetHashCode()
+            {
+                int hashDateTime = DateTime == null ? 0 : DateTime.GetHashCode();
+                return hashDateTime;
+            }
+        }
+
 
         public class ChartDataGlobal
         {
@@ -155,11 +189,20 @@ namespace MODS.Pages.Services.Charting
             public string Location { get; set; }
         }
 
-        public class ChartDataGeneric
+        public class SpeedGroupData
         {
-            public string Name { get; set; }
+            public string Speeds { get; set; }
             public string Value { get; set; }
         }
+
+        public class ResidencyData
+        {
+            public string TorqueBand { get; set; }
+            public List<SpeedGroupData> Entry { get; set; }
+            public int? EngId { get; set; } = null;
+        }
+
+
 
         public string BuildChartConfigOpener(int section)
         {
@@ -168,11 +211,14 @@ namespace MODS.Pages.Services.Charting
 
         public string BuildSeriesConfig(int section)
         {
-            // inaccessible from library
-            LiveData _liveData = new LiveData();
-            List<string> channels = ListClassProperties.PropertiesFromType(_liveData)
-                .OrderBy(x => x)
-                .ToList();
+            List<string> channels = new List<string>();
+            using (TestEngContext context = new TestEngContext())
+            {
+                channels = context.LiveDataChannelNames
+                    .Select(a => a.LiveDataChannelName)
+                    .OrderBy(b => b)
+                    .ToList();
+            }
             string html = string.Empty;
             for (int series = 1; series < 4; series++)
             {

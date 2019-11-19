@@ -49,10 +49,6 @@ function plotData(seriesId, cellNo, chartType) { //, plotButtonText) {
     else {
         alert("Please fill in date range");
     }
-    //var loadButton = document.getElementById('plot_' + seriesId[0] + '_' + seriesId[1]);
-    //if (loadButton) {
-    //    loadButton.innerText = "Hi";
-    //}
 };
 
 function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
@@ -288,11 +284,10 @@ function appendChart(html, section) {
     div.id = 'nav_' + section;
     div.innerHTML = html;
     document.getElementById('container').appendChild(div);
-    newSectionConfig(section);    
+    newSectionConfig(section);
 };
 
 function removeChart(elementId) {
     var element = document.getElementById(elementId);
     element.parentNode.removeChild(element);
 };
-

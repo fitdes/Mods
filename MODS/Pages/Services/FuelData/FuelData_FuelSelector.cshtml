@@ -13,7 +13,7 @@
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/FuelData/FuelData_MainMenu");
 
     //table
-    var (viewHtml, _) = BuildTable.Build("Fuel", "single");
+    var (viewHtml, _) = TableBuild.Build("Fuel", "single");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
 }

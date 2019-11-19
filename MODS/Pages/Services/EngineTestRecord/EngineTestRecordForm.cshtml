@@ -13,7 +13,6 @@
 }
 
 <head>
-
     <!--styling-->
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/engineTestRecord/engineTestRecordForm.min.css" />
@@ -374,7 +373,8 @@
                     <option>Oil Service</option>
                 </select>
                 <span id="oilSamplesWarning" style="color: red" hidden="hidden">Each Test Record can have up to 2 Oil Samples associated with it!</span>
-                <button id="exportbtn" class="buttonLarge" type="button">Export Table</button>
+                <button id="exportbtn" class="buttonLarge" type="button" style="float: right" >Export Table</button>
+                <div style="clear: both"></div>
                 <hr />
                 <div class="tableDiv">
                     <table id="singleTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(tableHtml)</table>
@@ -394,6 +394,7 @@
     <script>
 		engineTestRecordLoad();
         engineTestRecordListeners();
+		callMe();
     </script>
 
     @section scripts {

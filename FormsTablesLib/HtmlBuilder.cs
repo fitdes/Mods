@@ -187,84 +187,85 @@ namespace MODS.FormsTablesLib
             return dropdownHTML;
         }
 
-		//table filtering accordion
-		public static string BuildTableFilter(string tableType)
-		{
-			string html = null;
-			//form
-			html += "<form method=\"post\">";
-			//accordions
-			html += "<div class=\"accordionDiv\">";
-			html += "<button class=\"accordionButton\" type=\"button\">Filter Data</button>";
-			html += "<div class=\"accordionPanelDiv\">";
-			//radio buttons
-			html += $"<div class=\"filterSortDiv\" id=\"{tableType}Filter\">";
-			html += "<div class=\"filterSortTextDiv\">Filter By:</div>";
-			html += "<label>";
-			html += $"<input class=\"filterSortRadio\" id=\"{tableType}Default\" name=\"{tableType}FilterInputs\" type=\"radio\" " +
-				"value=\"default\" checked=\"checked\" />No Filtering";
-			html += "</label>";
-			html += "<br />";
-			html += "</div>";
-			//filter by value or range or less/greater than a given value
-			html += $"<div class=\"filterSortDiv\" id=\"fS_{tableType}ValueOrRange\" style=\"display: none\">";
-			html += "<div class=\"filterSortTextDiv\">Filter Type:</div>";
-			html += "<label>";
-			html += $"<input class=\"filterSortRadio\" id=\"{tableType}ValueRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
-				"value=\"value\" checked=\"checked\" />Value";
-			html += "</label>";
-			html += "<br />";
-			html += "<label>";
-			html += $"<input class=\"filterSortRadio\" id=\"{tableType}RangeRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
-				"value=\"range\" />Range of Values";
-			html += "</label>";
-			html += "<br />";
-			html += "<label>";
-			html += $"<input class=\"filterSortRadio\" id=\"{tableType}GreaterThanRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
-				"value=\"range\" />Greater Than (Value)";
-			html += "</label>";
-			html += "<br />";
-			html += "<label>";
-			html += $"<input class=\"filterSortRadio\" id=\"{tableType}LessThanRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
-				"value=\"range\" />Less Than (Value)";
-			html += "</label>";
-			html += "</div>";
-			//value selection
-			html += $"<div class=\"filterSortDiv fS_filterValues\" id=\"fS_{tableType}ValueSelection\" style=\"display: none\">";
-			//range slider (uses jQuery UI)
-			html += $"<div id=\"fS_{tableType}Range\">";
-			html += $"<div class=\"filterSortTextDiv\" id=\"fS_{tableType}RangeValue\" style=\"padding-bottom: 8px\"></div>";
-			html += $"<div class=\"formSlider\" id=\"fS_{tableType}RangeSlider\"></div>";
-			html += "</div>";
-			//value dropdown
-			html += $"<div id=\"fS_{tableType}Value\">";
-			html += "<div class=\"filterSortTextDiv\">Value:</div>";
-			html += $"<select class=\"filterSortSelect\" id=\"fS_{tableType}Select\"></select>";
-			html += "</div>";
-			html += "</div>";
-			//greater than
-			
-			//less than
+        //table filtering accordion
+        public static string BuildTableFilter(string tableType)
+        {
+            string html = null;
+            //form
 
-			//filter display
-			html += "<div class=\"filterSortDiv\">";
-			html += "<div class=\"filterSortTextDiv\">Current Filters:</div>";
-			html += $"<div id=\"fS_{tableType}FilterCurrentDiv\" >None</div >";
-			html += "</div >";
-			//buttons
-			html += "<div class=\"filterSortDiv fS_buttons\">";
-			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterSubmit\" style=\"margin-right: 0.75%\" type=\"button\">Filter</button>";
-			html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterReset\" type=\"button\">Reset</button>";
-			html += "</div>";
-			//closing tags
-			html += "</div>";
-			html += "</div>";
-			html += "</form>";
-			//return
-			return html;
-		}
+            html += "<form method=\"post\">";
+            //accordions
+            html += "<div class=\"accordionDiv\">";
+            html += "<button class=\"accordionButton\" type=\"button\">Filter Data</button>";
+            html += "<div class=\"accordionPanelDiv\">";
+            //radio buttons
+            html += $"<div class=\"filterSortDiv\" id=\"{tableType}Filter\">";
+            html += "<div class=\"filterSortTextDiv\">Filter By:</div>";
+            html += "<label>";
+            html += $"<input class=\"filterSortRadio\" id=\"{tableType}Default\" name=\"{tableType}FilterInputs\" type=\"radio\" " +
+                "value=\"default\" checked=\"checked\" />No Filtering";
+            html += "</label>";
+            html += "<br />";
+            html += "</div>";
+            //filter by value or range or less/greater than a given value
+            html += $"<div class=\"filterSortDiv\" id=\"fS_{tableType}ValueOrRange\" style=\"display: none\">";
+            html += "<div class=\"filterSortTextDiv\">Filter Type:</div>";
+            html += "<label>";
+            html += $"<input class=\"filterSortRadio\" id=\"{tableType}ValueRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+                "value=\"value\" checked=\"checked\" />Value";
+            html += "</label>";
+            html += "<br />";
+            html += "<label>";
+            html += $"<input class=\"filterSortRadio\" id=\"{tableType}RangeRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+                "value=\"range\" />Range of Values";
+            html += "</label>";
+            html += "<br />";
+            html += "<label>";
+            html += $"<input class=\"filterSortRadio\" id=\"{tableType}GreaterThanRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+                "value=\"range\" />Greater Than (Value)";
+            html += "</label>";
+            html += "<br />";
+            html += "<label>";
+            html += $"<input class=\"filterSortRadio\" id=\"{tableType}LessThanRadio\" name=\"{tableType}ValueOrRangeInputs\" type=\"radio\" " +
+                "value=\"range\" />Less Than (Value)";
+            html += "</label>";
+            html += "</div>";
+            //value selection
+            html += $"<div class=\"filterSortDiv fS_filterValues\" id=\"fS_{tableType}ValueSelection\" style=\"display: none\">";
+            //range slider (uses jQuery UI)
+            html += $"<div id=\"fS_{tableType}Range\">";
+            html += $"<div class=\"filterSortTextDiv\" id=\"fS_{tableType}RangeValue\" style=\"padding-bottom: 8px\"></div>";
+            html += $"<div class=\"formSlider\" id=\"fS_{tableType}RangeSlider\"></div>";
+            html += "</div>";
+            //value dropdown
+            html += $"<div id=\"fS_{tableType}Value\">";
+            html += "<div class=\"filterSortTextDiv\">Value:</div>";
+            html += $"<select class=\"filterSortSelect\" id=\"fS_{tableType}Select\"></select>";
+            html += "</div>";
+            html += "</div>";
+            //greater than
 
-		public static string BuildChartConfigOpener(int section)
+            //less than
+
+            //filter display
+            html += "<div class=\"filterSortDiv\">";
+            html += "<div class=\"filterSortTextDiv\">Current Filters:</div>";
+            html += $"<div id=\"fS_{tableType}FilterCurrentDiv\" >None</div >";
+            html += "</div >";
+            //buttons
+            html += "<div class=\"filterSortDiv fS_buttons\">";
+            html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterSubmit\" style=\"margin-right: 0.75%\" type=\"button\">Filter</button>";
+            html += $"<button class=\"filterSortButton\" id=\"fS_{tableType}FilterReset\" type=\"button\">Reset</button>";
+            html += "</div>";
+            //closing tags
+            html += "</div>";
+            html += "</div>";
+            html += "</form>";
+            //return
+            return html;
+        }
+
+        public static string BuildChartConfigOpener(int section)
         {
             int accordionMenuNum = (2 * (section - 1));
             string html = null;
@@ -399,15 +400,32 @@ namespace MODS.FormsTablesLib
             return html;
         }
 
-        private static List<string> CellDropDownHTML(int cellCount = 12)
+        public static List<string> CellDropDownHTML(int cellCount = 12)
         {
             // creates drop-down Test Cell list for input into BuildDropdown function
             List<string> list = new List<string>();
+
             for (int i = 1; i < cellCount + 1; i++)
             {
                 list.Add(($"Test Cell " + i.ToString()));
             }
             return list;
+        }
+
+        public static List<string> ResPlotComponentDropDownHTML()
+        {
+            List<string> options = new List<string>
+            {
+                "Engine",
+                "Dyno",
+                "Turbo",
+                "Injector",
+                "Cam",
+                "Head",
+                "Piston"
+            };
+            options.Sort();
+            return options;
         }
     }
 }

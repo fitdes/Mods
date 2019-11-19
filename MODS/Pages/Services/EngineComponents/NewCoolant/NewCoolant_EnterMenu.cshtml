@@ -11,7 +11,7 @@
 	ViewData["AccessLevels"] = new int[] { 1, 2 };
 	
 
-	var (editHtml, _) = BuildTable.Build("Coolant", "edit");
+	var (editHtml, _) = TableBuild.Build("Coolant", "edit");
 
 	ClearSession.Form("newCoolant");
 }

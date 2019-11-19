@@ -12,7 +12,7 @@
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/TestCellRecord/TestCellRecordForm_MainMenu");
 
     //table
-    var (viewHtml, _) = BuildTable.Build("CellChangelogV3", "single");
+    var (viewHtml, _) = TableBuild.Build("CellChangelogV3", "single");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
 
