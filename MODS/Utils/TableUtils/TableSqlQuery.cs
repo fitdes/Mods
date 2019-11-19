@@ -82,6 +82,7 @@ namespace MODS.Utils.TableUtils
                 var query = (from a in context.OilSample
                              join b in context.OilSampleElements on a.ElementsId equals b.ElementsId
                              join c in context.OilMeas on a.OilMeasId equals c.OilMeasId
+                             join d in context.Employees on c.EmployeeId equals d.EmployeeId
                              where start < c.OilSampleTaken && c.OilSampleTaken < end && testRecIds.Contains(c.TestRecordId)
                              select (new 
                              {
@@ -94,6 +95,8 @@ namespace MODS.Utils.TableUtils
                                  c.OilMeasCellHours,
                                  c.OilMeasTestNo,
                                  c.TestRecordId,
+                                 d.FirstName,
+                                 d.LastName,
                                  b.ElementsName,
                                  a.OilsampleValue
                              })
@@ -108,15 +111,16 @@ namespace MODS.Utils.TableUtils
                 {
                     var grp = group.ToList();
                     var dict = new Dictionary<string, object>();
-                    
-                    dict.Add("Oil ID", grp[0].OilId);
-                    dict.Add("Test Record ID", grp[0].TestRecordId);
-                    dict.Add("Oil Test No", grp[0].OilMeasTestNo);
+
                     dict.Add("Bottle Code", grp[0].OilBottleCode);
                     dict.Add("Meas Type", grp[0].OilMeasType);
+                    //dict.Add("Oil ID", grp[0].OilId);
+                    //dict.Add("Test Record ID", grp[0].TestRecordId);
+                    dict.Add("Oil Test No", grp[0].OilMeasTestNo);
+                    dict.Add("Cell Hours", grp[0].OilMeasCellHours);
+                    dict.Add("Employee", grp[0].FirstName + " " + grp[0].LastName);
                     dict.Add("Date Taken", grp[0].OilSampleTaken);
                     dict.Add("Date Analysed", grp[0].OilSampleAnalysed);
-                    dict.Add("Cell Hours", grp[0].OilMeasCellHours);
 
                     foreach (var row in grp)
                     {
