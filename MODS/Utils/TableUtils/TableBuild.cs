@@ -59,7 +59,7 @@ namespace MODS.Utils.TableUtils
                             column, values, "testRecordUpdated", "ASC");
                         tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
                     }
-                    else if (tableName == "Engine Health Checks")
+                    else if (tableType == "Engine Health Checks")
                     {
                         tableType = "single";
                         tableColumns = TableColumnLists.testRecordEngHealthColumns;
@@ -68,10 +68,10 @@ namespace MODS.Utils.TableUtils
                         filter += " AND EngHealth.Count > 0";
                         tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
                     }
-                    else if (tableName == "Oil Samples")
+                    else if (tableType == "Oil Samples")
                     {
                         tableType = "single";
-                        //tableColumns = TableColumnLists.testRecordOilSamplesColumnsQR;
+                        tableColumns = TableColumnLists.testRecordOilSamplesColumnsQR;
                         //(select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", tableName, sortFilter,
                         //    column, values, "OilMeas.First().OilSampleTaken", "ASC");
                         //filter += " AND OilMeas.Count > 0";
