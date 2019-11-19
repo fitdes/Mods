@@ -149,6 +149,7 @@
 		}
 		$("#testRecordTableType").text(warningVal);
 	});
+
 	// ##### number of oil samples #####
 	$("input[name='noOilSamples']:radio").on("change", function () {
 		noOilSamples($(this).val());
@@ -157,11 +158,6 @@
 	// ##### fuel tank #####
 	$("#engineTestRecord_tank_dropDown").on("change", function () {
 		testRecordCheckTank();
-	});
-
-    // ## download data
-	$("#exportbtn").on("click", function () {
-	    callMe();
 	});
 
 	// ##### submit button #####
