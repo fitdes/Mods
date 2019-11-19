@@ -584,8 +584,8 @@ function tableDownload() {
     for (i = 0; i < csvchars.length; i++) {
         tabledata = tabledata.replace(htmlchars[i], csvchars[i]);
     }
-    if (tabledata == '') {
-        alert("Invalid data");
+    if (tabledata == 'null' || tabledata == "") {
+        alert("No data to export");
         return;
     }
     downloadCsv(tabledata);
