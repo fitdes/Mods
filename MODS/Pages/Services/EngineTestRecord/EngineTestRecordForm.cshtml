@@ -303,7 +303,7 @@
 
                             <!--time taken-->
                             <div class="accordionTextDiv">Time Taken<span style="color: red">*</span>:</div>
-                            <input class="formInput" id="engineTestRecord_oilSampleTimeInput@(i)" asp-for="oilSamples[i - 1].TimeTaken" />
+                            <input class="formInput" id="engineTestRecord_oilSampleTimeInput@(i)" type="datetime" asp-for="oilSamples[i - 1].TimeTaken" />
                             <span asp-validation-for="oilSamples[i - 1].TimeTaken"></span>
 
                         </div>
