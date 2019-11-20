@@ -72,13 +72,29 @@
 	//##### add focus/focusout events to dropdowns #####
 	$("select.formInput").on("focus", function () {
 		$(this).data("previousValue", $(this).val());
-		$(this).prop("selectedIndex", -1);
+        $(this).prop("selectedIndex", -1);
 	});
 	$("select.formInput").on("focusout", function () {
 		if ($(this).prop("selectedIndex") == -1) {
 			$(this).val($(this).data("previousValue"));
-		}
-	});
+        }
+    });
+
+    //##### auto padding/rounding to decimals
+    $(".round1, .round2").on("focusout", function () {
+        var number = parseFloat($(this).val());
+        var classname = this.className;
+        var i;
+        if (classname.includes("round1")) {
+            i = 1;
+        } else {
+            i = 2;
+        }
+        var roundednumber = number.toFixed(i);
+        if (roundednumber != "NaN") {
+            $(this).val(roundednumber);
+        };
+    });
 
 	// ##### dropdowns and autofills #####
 	$("#engineTestRecord_project_dropDown").on("change", function () {

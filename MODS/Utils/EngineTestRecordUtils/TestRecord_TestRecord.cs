@@ -11,7 +11,7 @@ namespace MODS.Utils.EngineTestRecordUtils
 		[Required(ErrorMessage = "WIS Number Required!")]
 		public int WISNo { get; set; }
 		[Required(ErrorMessage = "Cell Hours Required!")]
-		[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
+		//[RegularExpression(@"^\d+(?:\.\d{2})$|0$", ErrorMessage = "2 Decimal Places Required")]
 		public decimal CellHours { get; set; }
 		[Required(ErrorMessage = "Engineer Required!")]
 		public string Engineer { get; set; }
