@@ -112,7 +112,7 @@
 
                     <!--cell clock-->
                     <div class="accordionTextDiv">Cell Hours (Hours / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput round2" asp-for="testRecord.CellHours" />
+                    <input class="formInput round2dp" asp-for="testRecord.CellHours" />
                     <span asp-validation-for="testRecord.CellHours"></span>
 
                     <!--engineer-->
@@ -228,12 +228,12 @@
 
                             <!--compression pressure-->
                             <div class="accordionTextDiv">Compression Pressure (psi / 1 d.p.)<span style="color: red">*</span>:</div>
-                            <input class="formInput round1" id="engineTestRecord_healthChecksCompPressInput@(i)" asp-for="cylData[i - 1].CompPress" />
+                            <input class="formInput round1dp" id="engineTestRecord_healthChecksCompPressInput@(i)" asp-for="cylData[i - 1].CompPress" />
                             <span asp-validation-for="cylData[i - 1].CompPress"></span>
 
                             <!--cylinder leakage-->
                             <div class="accordionTextDiv">Cylinder Leakage (% / 1 d.p.)<span style="color: red">*</span>:</div>
-                            <input class="formInput round1" id="engineTestRecord_healthChecksLeakageInput@(i)" asp-for="cylData[i - 1].Leakage" />
+                            <input class="formInput round1dp" id="engineTestRecord_healthChecksLeakageInput@(i)" asp-for="cylData[i - 1].Leakage" />
                             <span asp-validation-for="cylData[i - 1].Leakage"></span>
 
                             <!--spark plug condition-->
@@ -251,12 +251,12 @@
 
                             <!--spark plug fitting torque-->
                             <div class="accordionTextDiv">Spark Plug Fitting Torque (Nm / 2 d.p.)<span style="color: red">*</span>:</div>
-                            <input class="formInput round2" id="engineTestRecord_healthChecksPlugFitTorqueInput@(i)" asp-for="cylData[i - 1].PlugFitTorque" />
+                            <input class="formInput round2dp" id="engineTestRecord_healthChecksPlugFitTorqueInput@(i)" asp-for="cylData[i - 1].PlugFitTorque" />
                             <span asp-validation-for="cylData[i - 1].PlugFitTorque"></span>
 
                             <!--spark plug gap-->
                             <div class="accordionTextDiv">Spark Plug Gap (mm / 2 d.p.):</div>
-                            <input class="formInput round2" id="engineTestRecord_healthChecksPlugGapInput@(i)" asp-for="cylData[i - 1].PlugGap" />
+                            <input class="formInput round2dp" id="engineTestRecord_healthChecksPlugGapInput@(i)" asp-for="cylData[i - 1].PlugGap" />
                             <span asp-validation-for="cylData[i - 1].PlugGap"></span>
 
                             <hr />
@@ -337,12 +337,12 @@
 
                     <!--oil quantity removed-->
                     <div class="accordionTextDiv">Quantity Removed (g / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput round2" id="engineTestRecord_oilServiceQuantityRemovedInput" asp-for="oilService.Removed" />
+                    <input class="formInput round2dp" id="engineTestRecord_oilServiceQuantityRemovedInput" asp-for="oilService.Removed" />
                     <span asp-validation-for="oilService.Removed"></span>
 
                     <!--oil quantity added-->
                     <div class="accordionTextDiv">Quantity Added (g / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput round2" id="engineTestRecord_oilServiceQuantityAddedInput" asp-for="oilService.Added" />
+                    <input class="formInput round2dp" id="engineTestRecord_oilServiceQuantityAddedInput" asp-for="oilService.Added" />
                     <span asp-validation-for="oilService.Added"></span>
 
                 </div>

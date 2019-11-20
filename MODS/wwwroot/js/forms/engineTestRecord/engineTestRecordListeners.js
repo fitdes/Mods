@@ -81,15 +81,10 @@
     });
 
     //##### auto padding/rounding to decimals
-    $(".round1, .round2").on("focusout", function () {
+    $(".round1dp, .round2dp").on("focusout", function () {
         var number = parseFloat($(this).val());
         var classname = this.className;
-        var i;
-        if (classname.includes("round1")) {
-            i = 1;
-        } else {
-            i = 2;
-        }
+        var i = classname[classname.indexOf('round')+5];
         var roundednumber = number.toFixed(i);
         if (roundednumber != "NaN") {
             $(this).val(roundednumber);
