@@ -26,7 +26,7 @@ namespace MODS.Pages.Services.Charting
 
         //residency plot
         public InternalTestCellChangelog _cellChangelog { get; set; }
-        
+
 
         // Called from ajaxPlotHeatMap, collects data from row click handler
         public IActionResult OnPostBindChartData(int cellId, int itemId, string componentName)
@@ -43,23 +43,23 @@ namespace MODS.Pages.Services.Charting
         }
 
         //table
-        public JsonResult BuildMyTable(string tableType = "eng")
-        {
-            var (html, display) = TableBuild.Build(tableType, "single");
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-        }
+        //public JsonResult BuildMyTable(string tableType = "eng")
+        //{
+        //    var (html, display) = TableBuild.Build(tableType, "single");
+        //    return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        //}
 
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName)
-        {
-            List<TableColumn> columns = new List<TableColumn>();
-            //tableName = "eng";
-            // dynamically retrieve column names depending on table used
-            columns = TableColumnLists.VariableColumns(tableName);
+        //public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName)
+        //{
+        //    List<TableColumn> columns = new List<TableColumn>();
+        //    //tableName = "eng";
+        //    // dynamically retrieve column names depending on table used
+        //    columns = TableColumnLists.VariableColumns(tableName);
 
-            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-            //            return new JsonResult(html);
-        }
+        //    var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
+        //    return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        //    //            return new JsonResult(html);
+        //}
 
         public JsonResult OnPostGetTable(string tableName)
         {

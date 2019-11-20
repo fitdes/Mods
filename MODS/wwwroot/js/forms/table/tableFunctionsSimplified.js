@@ -18,7 +18,7 @@ function AddClickHandlers(elementId) {
     for (var i = 0; i < headCells.length; i++) {
         // Add filter fields from header names
         //// Determine contents of column (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal)
-
+        
         //// Generate interface to select and cumulatively filter
 
         headCells[i].onclick = function () {

@@ -149,6 +149,7 @@
 		}
 		$("#testRecordTableType").text(warningVal);
 	});
+
 	// ##### number of oil samples #####
 	$("input[name='noOilSamples']:radio").on("change", function () {
 		noOilSamples($(this).val());
@@ -164,11 +165,6 @@
 
         tableDownload();
     });
-
-    // ## download data
-	$("#exportbtn").on("click", function () {
-	    callMe();
-	});
 
 	// ##### submit button #####
 	$("#engineTestRecord_submit").on("click", function () {
