@@ -4,14 +4,45 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore;
+using MODS.Utils.EngineTestRecordUtils;
+using MODS.Utils.FormUtils;
+using MODS.Utils.SessionUtils;
+using MODS.Utils.TableUtils;
+using MODS.Utils.TestEngDb;
+using Newtonsoft.Json;
+
+
+
 
 namespace MODS.Pages
 {
     public class DashboardModel : PageModel
     {
-        public void OnGet()
-        {
 
+        public JsonResult OnPostGetSpeedNow(int cell)
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                DateTime now = DateTime.Now.AddMinutes(-1).AddSeconds(-DateTime.Now.Second);
+
+                int engspeedchannelID = context.LiveDataChannelNames
+                    .Where(x => x.LiveDataChannelName == "Eng_Speed")
+                    .Select(x => x.LiveDataChannelId)
+                    .FirstOrDefault();
+
+                var SpeedTimeList = context.LiveData1
+                    .Where(x => x.LocationTypeId == cell && x.LiveDataChannelId == engspeedchannelID)
+                    .OrderByDescending(x => x.Time)
+                    .Select(x=> new {
+                        speed = x.ChannelValue,
+                        x.Time
+                    })
+                    .FirstOrDefault();
+                return new JsonResult(SpeedTimeList);
+            }
+            
         }
     }
 }

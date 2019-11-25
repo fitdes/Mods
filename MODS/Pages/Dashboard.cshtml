@@ -1,6 +1,9 @@
 ﻿@page
 @model MODS.Pages.DashboardModel
+@*@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery*@
 @{
+    //var token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken;
+
     //page title
     ViewData["Title"] = "Dashboard";
     //page address (for redirects)
@@ -13,7 +16,55 @@
 }
 
 <head>
+    <!--styling-->
+    <link href="~/css/site.min.css" rel="stylesheet" />
+    <link href="~/css/tileMenu.min.css" rel="stylesheet" />
+    <style>
+        .flex-container {
+            display: flex;
+            justify-content: center;
+            height: 400px;
+            align-items: center;
+        }
+
+            .flex-container > div {
+                background-color: transparent;
+                color: #ffffff;
+                margin: 10px;
+                padding: 20px;
+                font-size: 30px;
+                width: 500px;
+                height: 500px;
+            }
+    </style>
+
+    <!--javascript-->
+    <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
+    <script type="text/javascript" src="~/js/charts/DashboardFuns.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
 </head>
 <body>
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class=" flex-container">
+            <div id="cell1gauge"></div>
+            <div id="cell2gauge"></div>
+            <div id="cell3gauge"></div>
+            <div id="cell4gauge"></div>
+            <div id="cell5gauge"></div>
+            <div id="cell6gauge"></div>
+
+        </div>
+        <div class=" flex-container">
+            <div id="cell7gauge"></div>
+            <div id="cell8gauge"></div>
+            <div id="cell9gauge"></div>
+            <div id="cell10gauge"></div>
+            <div id="cell11gauge"></div>
+            <div id="cell12gauge"></div>
+        </div>
+    </form>
+        <script>
+            plotgauge();
+        </script>
 </body>
