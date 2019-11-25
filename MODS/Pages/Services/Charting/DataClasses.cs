@@ -62,5 +62,12 @@ namespace MODS.Pages.Services.Charting
         public int? Minutes { get; set; }
     }
 
+    public class SimpleLiveData1
+    {
+        public int? ChanId { get; set; }
+        public decimal? Value { get; set; }
+        public DateTime? Time { get; set; }
+    }
+
     #endregion
 }

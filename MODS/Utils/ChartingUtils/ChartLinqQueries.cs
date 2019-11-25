@@ -60,13 +60,6 @@ namespace MODS.Tools
             return chartDatas;
         }
 
-        public static List<dynamic> OilData(TestEngContext context)
-        {
-            int oilMeasId = 1;
-            // var query = context.OilSample
-            return new List<dynamic>();
-        }
-
         public static List<ResFinToJson> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
