@@ -469,6 +469,11 @@ namespace MODS.Utils.FormUtils
                     case "tank_generic":
                         query = context.TankType.Select(x => x.TankType1).ToList();
                         break;
+                    case "fuelpdftype":
+                        string _selectedValue = http.HttpContext.Session.GetString("fuelType").Replace(" ","");
+                        query = new List<string> {"Gas_95E10", "Gas_98E0", "Gas_102", "Diesel" };
+                        selectedValue = query.Where(x => x.Contains(_selectedValue)).FirstOrDefault();
+                        break;
                     //default
                     default:
                         return "";

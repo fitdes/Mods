@@ -26,6 +26,9 @@ namespace MODS.Pages.Services.FuelData
         [Required(ErrorMessage = "Fuel Tank Required!")]
         public string fuelTankLocation { get; set; }
 
+        [Required(ErrorMessage = "Fuel Type Required!")]
+        public string fuelpdftype { get; set; }
+
         //hosting environment for pdfs
         private IHostingEnvironment env;
         public FuelData_SubmitFormModel(IHostingEnvironment _env)

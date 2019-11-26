@@ -16,8 +16,8 @@
     string fileName = string.Empty;
     string fuelType = "N/A";
     string fuelBlend = "If you believe this is a fault please contact Test Engineering.";
-    string date = "Incompatible pdf, please choose another.";
-    string pdfName = string.Empty;
+    string date = "Incompatible pdf, please enter manually or choose another.";
+    string pdfName = HttpContext.Session.GetString("pdfname");
     Microsoft.AspNetCore.Html.IHtmlContent tableHtml = null;
     //pdf name
     //PdfDataTags.DataAndSourceDoc pdf = null;
@@ -39,13 +39,14 @@
         //pdf name
         //pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
         pdfName = dataandSourceDoc.MetaData.FileName;
+        HttpContext.Session.SetString("fuelType", fuelType);
     }
     else
     {
-
+        HttpContext.Session.SetString("fuelType", fuelType);
     }
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
-    
+
 }
 
 <head>
@@ -69,7 +70,16 @@
         <hr />
         <div class="fuelDataDiv" id="fuelInfo">
             <div id="left">
-                <table id="fuelData">@tableHtml</table>
+                <div>
+                    <div class="formTextDiv">Fuel Type<span style="color: red">*</span>:</div>
+                    <select class="formInput fullWidth" id="tankDropDown" asp-for="fuelpdftype">
+                        @Html.Raw(FormInputs.DropDowns("fuelpdftype"))
+                    </select>
+                    <span asp-validation-for="fuelpdftype"></span>
+                </div><br />
+                <div>
+                    <table id="fuelData">@tableHtml</table>
+                </div>
             </div>
             <div id="right">
                 <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=140"></iframe>
