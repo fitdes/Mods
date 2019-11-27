@@ -48,6 +48,11 @@
             font-size: 10px;
         }
 
+        #main{
+            display: flex;
+            height: 500px;
+        }
+
     </style>
 
     <!--javascript-->
@@ -58,7 +63,7 @@
 </head>
 <body>
     <form method="post" autocomplete="off" spellcheck="false">
-        <div class=" flex-container">
+        @*<div class=" flex-container">
             <div id="cell1gauge">
                 <div class="boxheader">Cell 1</div>
                 <div id="engSpeed1">Eng Speed: </div>
@@ -146,10 +151,14 @@
                 <div id="clttemp12">Coolant Temp: </div>
                 <div id="lastupdated12" class="fontsmall">"<br />Last Updated: </div>
             </div>
-        </div>
+        </div>*@
+
+        <div id="main"></div>
+
     </form>
         <script>
             //plotgauges();
-            ajaxgetspeeds();
+            //ajaxgetspeeds();
+            ajaxgetpispeeds()
         </script>
 </body>

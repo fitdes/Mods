@@ -38,20 +38,20 @@
         tableHtml = Html.Raw(Model.BuildHtmlTable());
         //pdf name
         //pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-        pdfName = dataandSourceDoc.MetaData.FileName;
-        HttpContext.Session.SetString("fuelType", fuelType);
+        //pdfName = dataandSourceDoc.MetaData.FileName;
     }
     else
     {
-        HttpContext.Session.SetString("fuelType", fuelType);
+        tableHtml = Html.Raw(Model.BuildEmptyHtmlTable("95 E10"));
     }
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
 
 }
 
 <head>
-    <script type="text/javascript" src="~/js/forms/fuelData/fuelListeners.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+    <script type="text/javascript" src="~/js/forms/fuelData/fuelListeners.js"></script>
+
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/fuelData/fuelDataViewer.min.css" />
 </head>
@@ -60,23 +60,38 @@
     <form method="post" autocomplete="off" spellcheck="false">
 
         <div class="fuelDataDiv" id="data">
-            <div class="formTextDiv">Date:</div>
+            @*<div class="formTextDiv">Date:</div>
             <div>@date</div><br />
             <div class="formTextDiv">Fuel Type:</div>
             <div>@fuelType</div><br />
             <div class="formTextDiv">Fuel Blend:</div>
-            <div>@fuelBlend</div>
+            <div>@fuelBlend</div>*@
+            <div>
+                <div>
+                    <div class="formTextDiv">Date<span style="color: red">*</span>:</div>
+                    <span asp-validation-for="date"></span>
+                    <input class="formInput fullWidth" id="fuelDateInput" type="date" value="@date" asp-for="date" />
+
+                </div>
+                <div>
+                    <div class="formTextDiv">Fuel Type<span style="color: red">*</span>:</div>
+                    <select class="formInput fullWidth" id="fuelTypeDropDown" asp-for="fuelpdftype">
+                        @Html.Raw(FormInputs.DropDowns("fuelpdftype"))
+                    </select>
+                    <span asp-validation-for="fuelpdftype"></span>
+                </div>
+                <div>
+                    <div class="formTextDiv">Fuel Blend<span style="color: red">*</span>:</div>
+                    <span asp-validation-for="fuelblend"></span>
+                    <input class="formInput fullWidth" id="fuelDateInput" type="text" value="@fuelBlend" asp-for="fuelblend" />
+
+                </div>
+            </div>
         </div>
         <hr />
         <div class="fuelDataDiv" id="fuelInfo">
             <div id="left">
-                <div>
-                    <div class="formTextDiv">Fuel Type<span style="color: red">*</span>:</div>
-                    <select class="formInput fullWidth" id="tankDropDown" asp-for="fuelpdftype">
-                        @Html.Raw(FormInputs.DropDowns("fuelpdftype"))
-                    </select>
-                    <span asp-validation-for="fuelpdftype"></span>
-                </div><br />
+                
                 <div>
                     <table id="fuelData">@tableHtml</table>
                 </div>
@@ -100,7 +115,7 @@
 
     </form>
     <script>
-        onLoad();
+        fuelListeners();
     </script>
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")

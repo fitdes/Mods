@@ -14,6 +14,7 @@ using System.Linq;
 using MODS.Utils.FormUtils;
 using System.ComponentModel.DataAnnotations;
 using System;
+using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.FuelData
 {
@@ -28,6 +29,10 @@ namespace MODS.Pages.Services.FuelData
 
         [Required(ErrorMessage = "Fuel Type Required!")]
         public string fuelpdftype { get; set; }
+        [Required(ErrorMessage = "Date Required!")]
+        public string date { get; set; }
+        [Required(ErrorMessage = "Fuel Blend Required!")]
+        public string fuelblend { get; set; }
 
         //hosting environment for pdfs
         private IHostingEnvironment env;
@@ -62,6 +67,35 @@ namespace MODS.Pages.Services.FuelData
 
             //return
             return HtmlBuilder.BuildTable(fuel_certificate.TableRows);
+        }
+        public IActionResult OnPostBuildEmptyHtmlTable(string fuelType)
+        {
+            string tableHtml = BuildEmptyHtmlTable(fuelType);
+            return Content(tableHtml);
+        }
+
+        public string BuildEmptyHtmlTable(string fuelType)
+        {
+            List<PdfDataTags.BookEnd> pdfBookends = PdfBookends.GenerateBookends(fuelType);
+            List<List<string>> TableRows = new List<List<string>>();
+            foreach (var row in pdfBookends)
+            {
+                TableRows.Add(new List<string> { row.Column, "", "Pass" });
+            }
+
+            TableRows = BuildHTMLTableElements.Build(TableRows, fuelDataTableInputColumnNo, fuelDataTableInputHtml);
+
+            foreach (List<string> row in TableRows)
+            {
+                row.RemoveAt(2);
+            }
+
+            TableRows.Insert(0, new List<string>
+            {
+               "Test", "Result"
+            });
+
+            return HtmlBuilder.BuildTable(TableRows);
         }
 
         //save data to db on form submission
