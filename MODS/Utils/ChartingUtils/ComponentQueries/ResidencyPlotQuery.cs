@@ -122,68 +122,179 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             ////////////////////    }).ToList();
 
 
-            DateTime recent = DateTime.Now.AddDays(-2);
-            var step0 = context.LiveData1
-                .Where(x => (x.LiveDataChannelId == engSpeedChanId && x.ChannelValue > 50 || x.LiveDataChannelId == engTorqueChanId))
-                .Where(x => x.Time > recent)
-                //.Where(x => x.LocationTypeId == 10)
-                //.GroupBy(x => new { x.LiveDataChannelId, x.Time, x.LocationTypeId, x.ChannelValue })// x.Time)
-                .GroupBy(x => x.Time)
-                .Select(y => new
-                {
-                    Date = y.Key,     /// /// /// Group the O-G list of times and speed/torque values here
-                    Torque = y.Where(t => t.LiveDataChannelId == engTorqueChanId).Sum(c => c.ChannelValue), //.Select(t => t.ChannelValue).FirstOrDefault(),
-                    Speed = y.Where(t => t.LiveDataChannelId == engSpeedChanId).Sum(c => c.ChannelValue) //.Select(t => t.ChannelValue).FirstOrDefault()
-                    //Speeds = y.GroupBy(f => f.LiveDataChannelId).Select(m => new { Sub = m.Key, Score = m.Count() })
-                    //                    details = y.GroupBy(y.Where(s => s.LiveDataChannelId == engTorqueChanId).Where(s => s.ChannelValue < 100)).Select(y => new {)
-                    //Details = y.GroupBy(t => t.ChannelValue).Select(z => new
-                    //{
-                    //    SpeedLow = y.Where(x => x.LiveDataChannelId == engSpeedChanId && x.ChannelValue < 3000).Count(),
-                    //    SpeedHigh = y.Where(x => x.LiveDataChannelId == engSpeedChanId && x.ChannelValue >= 3000).Count()
-                    //}).ToList()
-                });
+            //DateTime recent = DateTime.Now.AddDays(-2);
+            //var step0 = context.LiveData1
+            //    .Where(x => (x.LiveDataChannelId == engSpeedChanId && x.ChannelValue > 50 || x.LiveDataChannelId == engTorqueChanId))
+            //    .Where(x => x.Time > recent)
+            //    //.Where(x => x.LocationTypeId == 10)
+            //    //.GroupBy(x => new { x.LiveDataChannelId, x.Time, x.LocationTypeId, x.ChannelValue })// x.Time)
+            //    .GroupBy(x => x.Time)
+            //    .Select(y => new
+            //    {
+            //        Date = y.Key,     /// /// /// Group the O-G list of times and speed/torque values here
+            //        Torque = y.Where(t => t.LiveDataChannelId == engTorqueChanId).Sum(c => c.ChannelValue), //.Select(t => t.ChannelValue).FirstOrDefault(),
+            //        Speed = y.Where(t => t.LiveDataChannelId == engSpeedChanId).Sum(c => c.ChannelValue) //.Select(t => t.ChannelValue).FirstOrDefault()
+            //        //Speeds = y.GroupBy(f => f.LiveDataChannelId).Select(m => new { Sub = m.Key, Score = m.Count() })
+            //        //                    details = y.GroupBy(y.Where(s => s.LiveDataChannelId == engTorqueChanId).Where(s => s.ChannelValue < 100)).Select(y => new {)
+            //        //Details = y.GroupBy(t => t.ChannelValue).Select(z => new
+            //        //{
+            //        //    SpeedLow = y.Where(x => x.LiveDataChannelId == engSpeedChanId && x.ChannelValue < 3000).Count(),
+            //        //    SpeedHigh = y.Where(x => x.LiveDataChannelId == engSpeedChanId && x.ChannelValue >= 3000).Count()
+            //        //}).ToList()
+            //    });
+
+            //var step00 = from a in context.LiveData1
+            //             join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //             join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+            //             where ((a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50) || a.LiveDataChannelId == engTorqueChanId)
+            //             && a.Time > start && a.Time < end // Time constraints
+            //             && c.EngId == engId  // Engine constraints
+            //             group a by a.Time into Timed
+            //             select new
+            //             {
+            //                 Date = Timed.Key,     /// /// /// Group the O-G list of times and speed/torque values here
+            //                 Torque = Timed.Where(t => t.LiveDataChannelId == engTorqueChanId).Sum(c => c.ChannelValue), //.Select(t => t.ChannelValue).FirstOrDefault(),
+            //                 Speed = Timed.Where(t => t.LiveDataChannelId == engSpeedChanId).Sum(c => c.ChannelValue)
+            //             };
 
 
-            var step01 = (from a in step0
-                          group a by (Convert.ToInt16(a.Torque / 100)) into torqueGroup
-                          orderby torqueGroup.Key
-                          select new ResidencySqlResult
-                          {
-                              TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-                              TorqueMin = 100 * torqueGroup.Key,
-                              TorqueMax = 100 + (100 * torqueGroup.Key),
-                              Speeds = (from d in torqueGroup
-                                        group d by (Math.Floor(Convert.ToDouble(d.Speed / 500))) into speedGroup
-                                        orderby speedGroup.Key
-                                        select new Speeds
-                                        {
-                                            SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
-                                            SpeedMin = 500 * (int)speedGroup.Key,
-                                            SpeedMax = 500 + (500 * (int)speedGroup.Key),
-                                            Minutes = speedGroup.Count()
-                                        }).ToList()
-                          }).ToList();
 
-            var step1 = step0.GroupBy(x => x.Torque / 100)
-                .Select(xy => new
-                {
-                    Torque = 100 * xy.Key,
-                    Speeds = xy.GroupBy(xz => xz.Speed / 500)
-                    .Select(yy => new
-                    {
-                        Speed = 500 * yy.Key,
-                        Mins = yy.Count()
-                    })
-                });
+            //var step001 = (from a in context.LiveData1
+            //                   //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //               join c in context.Eng on a.LocationTypeId equals c.LocationTypeId
+            //               where ((a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50) || a.LiveDataChannelId == engTorqueChanId)
+            //               && a.Time > start && a.Time < end // Time constraints
+            //               && c.EngId == engId
+            //               group a by a.LogNo into Logs
+            //               select Logs)// Engine constraints
+            //              .ToLookup(a => a.Key);
 
-            foreach (var entry in context.LiveData1.GroupBy(line => line.Time)
+            //var step002 = (from a in context.LiveData1
+            //               where ((a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50) || a.LiveDataChannelId == engTorqueChanId)
+            //               && a.Time > start && a.Time < end // Time constraints
+            //                                                 //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //               join c in context.Eng on a.LocationTypeId equals c.LocationTypeId
+            //               where c.EngId == engId
+            //               group a by a.LogNo into Logs
+            //               select Logs)// Engine constraints
+            //              .ToLookup(a => a.Key);
 
-                .Select(group => new
-                {
-                    Metric = group.Key,
-                    Count = group.Count()
-                })
-                .OrderBy(x => x.Metric).ToList()) ;
+            //    //.GroupBy(x => new { x.LiveDataChannelId, x.Time, x.LocationTypeId, x.ChannelValue })// x.Time)
+
+            //var step003 = context.LiveData1
+            //    .Where(d => d.Time >= start && d.Time <= end)
+            //    .Join(context.LocationType,
+            //    lData => lData.LocationTypeId,
+            //    location => location.LocationTypeId,
+            //    (lData, location) => new { LData = lData, Location = location })
+            //    .Where(ldataAndlocation => ldataAndlocation.LData.LocationTypeId == ldataAndlocation.Location.LocationTypeId)
+            //    .Select(d => new
+            //    {
+            //        d.Location.LiveData1.Count
+            //    });
+
+            //response = (from a in step001
+            //            group a by (Convert.ToInt16(a.Torque / 100)) into torqueGroup
+            //            orderby torqueGroup.Key
+            //            select new ResidencySqlResult
+            //            {
+            //                TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+            //                TorqueMin = 100 * torqueGroup.Key,
+            //                TorqueMax = 100 + (100 * torqueGroup.Key),
+            //                Speeds = (from d in torqueGroup
+            //                          group d by (Math.Floor(Convert.ToDouble(d.Speed / 500))) into speedGroup
+            //                          orderby speedGroup.Key
+            //                          select new Speeds
+            //                          {
+            //                              SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
+            //                              SpeedMin = 500 * (int)speedGroup.Key,
+            //                              SpeedMax = 500 + (500 * (int)speedGroup.Key),
+            //                              Minutes = speedGroup.Count()
+            //                          })
+            //            }).ToList();
+
+            var step004Sp = (from a in context.LiveData1
+                             join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                             join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                             where a.Time > start && a.Time < end && c.EngId == engId
+                             && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
+                             select new
+                             {
+                                 a.Time,
+                                 a.ChannelValue,
+                                 a.LocationTypeId
+                             });
+
+            var step004Tq = (from a in context.LiveData1
+                             join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                             join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                             where a.Time > start && a.Time < end && c.EngId == engId
+                             && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
+                             select new
+                             {
+                                 a.Time,
+                                 a.ChannelValue,
+                                 a.LocationTypeId
+                             });
+
+            debug = 1;
+
+            var blend = step004Sp.Join(step004Tq, arg => arg.Time, arg => arg.Time,
+                (speed, torque) => new { Id = speed.Time, Speed = speed.ChannelValue, Torque = torque.ChannelValue });
+
+            debug = 1;
+
+            response = (from a in blend
+                        group a by (Convert.ToInt16(a.Torque / 100)) into torqueGroup
+                        orderby torqueGroup.Key
+                        select new ResidencySqlResult
+                        {
+                            TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+                            TorqueMin = 100 * torqueGroup.Key,
+                            TorqueMax = 100 + (100 * torqueGroup.Key),
+                            Speeds = (from d in torqueGroup
+                                      group d by (Math.Floor(Convert.ToDouble(d.Speed / 500))) into speedGroup
+                                      orderby speedGroup.Key
+                                      select new Speeds
+                                      {
+                                          SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
+                                          SpeedMin = 500 * (int)speedGroup.Key,
+                                          SpeedMax = 500 + (500 * (int)speedGroup.Key),
+                                          Minutes = speedGroup.Count()
+                                      })
+                        }).ToList();
+
+            //group a by a.Time into Timed
+            //select new
+            //{
+            //    Date = Timed.Key,     /// /// /// Group the O-G list of times and speed/torque values here
+            //    Torque = Timed.Where(t => t.LiveDataChannelId == engTorqueChanId).Sum(c => c.ChannelValue), //.Select(t => t.ChannelValue).FirstOrDefault(),
+            //    Speed = Timed.Where(t => t.LiveDataChannelId == engSpeedChanId).Sum(c => c.ChannelValue)
+            //};
+
+            debug = 1;
+
+
+            //var step1 = step0.GroupBy(x => x.Torque / 100)
+            //    .Select(xy => new
+            //    {
+            //        Torque = 100 * xy.Key,
+            //        Speeds = xy.GroupBy(xz => xz.Speed / 500)
+            //        .Select(yy => new
+            //        {
+            //            Speed = 500 * yy.Key,
+            //            Mins = yy.Count()
+            //        })
+            //    });
+
+            //foreach (var entry in context.LiveData1.GroupBy(line => line.Time)
+
+            //    .Select(group => new
+            //    {
+            //        Metric = group.Key,
+            //        Count = group.Count()
+            //    })
+            //    .OrderBy(x => x.Metric).ToList()) ;
 
             debug = 1;
 
