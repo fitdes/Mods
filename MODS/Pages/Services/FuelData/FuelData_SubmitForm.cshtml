@@ -14,10 +14,11 @@
     byte[] pdfArray;
     string base64PDF = string.Empty;
     string fileName = string.Empty;
-    string fuelType = "N/A";
-    string fuelBlend = "If you believe this is a fault please contact Test Engineering.";
-    string date = "Incompatible pdf, please enter manually or choose another.";
+    string fuelType;
+    string fuelBlend = "";
+    string date = DateTime.Now.Date.ToShortDateString();
     string pdfName = HttpContext.Session.GetString("pdfname");
+    string warning = "Incompatable PDF, please enter values manually";
     Microsoft.AspNetCore.Html.IHtmlContent tableHtml = null;
     //pdf name
     //PdfDataTags.DataAndSourceDoc pdf = null;
@@ -34,6 +35,8 @@
         fuelType = dataandSourceDoc.MetaData.FuelType;
         fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
         date = dataandSourceDoc.MetaData.Date;
+
+        warning = "";
 
         tableHtml = Html.Raw(Model.BuildHtmlTable());
         //pdf name
@@ -54,6 +57,10 @@
 
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/fuelData/fuelDataViewer.min.css" />
+
+    <!--date picker-->
+    <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
 </head>
 
 <body>
@@ -70,22 +77,21 @@
                 <div>
                     <div class="formTextDiv">Date<span style="color: red">*</span>:</div>
                     <span asp-validation-for="date"></span>
-                    <input class="formInput fullWidth" id="fuelDateInput" type="date" value="@date" asp-for="date" />
-
+                    <input class="formInput fullWidth" id="fuelDateInput" value="@date" asp-for="date" />
                 </div>
                 <div>
                     <div class="formTextDiv">Fuel Type<span style="color: red">*</span>:</div>
+                    <span asp-validation-for="fuelpdftype"></span>
                     <select class="formInput fullWidth" id="fuelTypeDropDown" asp-for="fuelpdftype">
                         @Html.Raw(FormInputs.DropDowns("fuelpdftype"))
                     </select>
-                    <span asp-validation-for="fuelpdftype"></span>
                 </div>
                 <div>
                     <div class="formTextDiv">Fuel Blend<span style="color: red">*</span>:</div>
                     <span asp-validation-for="fuelblend"></span>
                     <input class="formInput fullWidth" id="fuelDateInput" type="text" value="@fuelBlend" asp-for="fuelblend" />
-
                 </div>
+                <div class="formTextDiv"><span style="color: red; font-weight: bold; font-size: 16px">@warning</span></div>
             </div>
         </div>
         <hr />

@@ -4,6 +4,13 @@ function fuelListeners() {
         var fuelType = $(this).val();
         fuelTypeTableBuild(fuelType);
     });
+
+    $(function () {
+        $("#fuelDateInput").datepicker({
+            dateFormat: "dd/mm/yy"
+        });
+    });
+
 }
 
 function autoFillHtml() {

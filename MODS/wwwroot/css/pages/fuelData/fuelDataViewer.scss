@@ -32,9 +32,9 @@ div#nav { //prevents overflow of div
 	height: $pageHeight;
 	border: none;
 }
-table {
-	width: 100%;
-	height: $pageHeight;
+table:not(.ui-datepicker-calendar) {
+    width: 100%;
+    height: $pageHeight;
 }
 table input {
 	border: none;
@@ -49,13 +49,17 @@ table input {
 }
 
 #fuelData tbody {
-    max-height: 585px !important;
+    max-height: 645px !important;
     overflow-y: scroll;
     //min-width: 170px !important;
 }
-th, td, tr td:first-child, tr th:first-child {
-    min-width: 125px !important;
-    max-width: 125px !important;
+#fuelData th, #fuelData td, #fuelData tr td:first-child, #fuelData tr th:first-child {
+    min-width: 126px !important;
+    max-width: 126px !important;
+
+}
+#fuelData tr {
+    width:100%
 }
 
 

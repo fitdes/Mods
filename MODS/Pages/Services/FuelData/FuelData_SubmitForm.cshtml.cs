@@ -18,12 +18,10 @@ using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.FuelData
 {
-
+    [BindProperties]
     public class FuelData_SubmitFormModel : PageModel
     {
-        [BindProperty]
         public List<decimal> pdfData { get; set; } = new List<decimal>();
-        [BindProperty]
         [Required(ErrorMessage = "Fuel Tank Required!")]
         public string fuelTankLocation { get; set; }
 
@@ -108,9 +106,9 @@ namespace MODS.Pages.Services.FuelData
 
                 //get values from session
                 PdfDataTags.DataAndSourceDoc fuel_certificate = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-                fuel.FuelType1 = fuel_certificate.MetaData.FuelType;
-                fuel.FuelBlendNo = fuel_certificate.MetaData.FuelBlend;
-                if (DateTime.TryParse(fuel_certificate.MetaData.Date, out DateTime dt))
+                fuel.FuelType1 = fuelpdftype;
+                fuel.FuelBlendNo = fuelblend;
+                if (DateTime.TryParse(date, out DateTime dt))
                 {
                     fuel.FuelTypeUpdated = dt;
                 }
