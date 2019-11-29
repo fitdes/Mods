@@ -213,6 +213,28 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //                          })
             //            }).ToList();
 
+            //var testing = (from a in context.LiveData1
+            //               where a.Time > start && a.Time < end
+            //               && ((a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50) || (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+            //               join b in context.Eng on a.LocationTypeId equals b.LocationTypeId
+            //               where b.EngId == engId
+            //               group a by a.Time into timed
+            //               select new
+            //               {
+            //                   Torque = (timed.Key.Value where ,
+            //                   Values = from c in
+            //                   {
+            //                       Torque = async
+            //                   }
+
+            //               }
+            //               select new
+            //               {
+            //                   a.Time,
+            //                   a.ChannelValue,
+            //                   a.LiveDataChannelId
+            //               });
+
             var speedRows = (from a in context.LiveData1
                              where a.Time > start && a.Time < end && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
                              join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
@@ -487,7 +509,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //                             Minutes = speedGroup.Count()
             //                         }
             //            }).ToList();
-
 
             // Put into final structure
             EngLinkedResidencySqlResult result = new EngLinkedResidencySqlResult
