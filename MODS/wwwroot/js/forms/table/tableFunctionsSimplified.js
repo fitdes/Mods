@@ -19,8 +19,8 @@ function AddClickHandlers(elementId) {
     var headCells = rows[0].getElementsByTagName('th');
 
     // test - create window object to retrieve later
-    testobj = "this is a string";
-    window.tableTest = new Object();
+    //testobj = "this is a string";
+    //window.tableTest = new Object();
     //window.tableTest[elementId] = testobj;
 
     window.tableSort = new Object();
@@ -68,7 +68,7 @@ function AddClickHandlers(elementId) {
 
 function windowDataTest(elementId){
     var testEl = document.getElementById('jsTest');
-    testEl.innerHTML = window.tableTest[elementId];
+    //testEl.innerHTML = window.tableTest[elementId];
 }
 
 // Provides a function to sort the table by column selected
