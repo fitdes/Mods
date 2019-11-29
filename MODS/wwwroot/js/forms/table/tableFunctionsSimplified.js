@@ -21,7 +21,7 @@ function AddClickHandlers(elementId) {
     // test - create window object to retrieve later
     testobj = "this is a string";
     window.tableTest = new Object();
-    window.tableTest[elementId] = testobj;
+    //window.tableTest[elementId] = testobj;
 
     window.tableSort = new Object();
 
