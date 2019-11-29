@@ -66,7 +66,7 @@ namespace MODS.Pages
                     .Where(x => x.LiveDataChannelId == engspeedchannelID)
                     .GroupBy(x => x.LocationTypeId)
                     .Select(x => x.OrderByDescending(y => y.Time).FirstOrDefault())
-                    .Select(x=> new
+                    .Select(x => new
                     {
                         x.ChannelValue,
                         x.Time
