@@ -213,11 +213,11 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //                          })
             //            }).ToList();
 
-            var step004Sp = (from a in context.LiveData1
+            var speedRows = (from a in context.LiveData1
+                             where a.Time > start && a.Time < end && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
                              join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
                              join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
-                             where a.Time > start && a.Time < end && c.EngId == engId
-                             && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
+                             where c.EngId == engId
                              select new
                              {
                                  a.Time,
@@ -225,21 +225,21 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                                  a.LocationTypeId
                              });
 
-            var step004Tq = (from a in context.LiveData1
-                             join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
-                             join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
-                             where a.Time > start && a.Time < end && c.EngId == engId
-                             && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
-                             select new
-                             {
-                                 a.Time,
-                                 a.ChannelValue,
-                                 a.LocationTypeId
-                             });
+            var torqueRows = (from a in context.LiveData1
+                              where a.Time > start && a.Time < end && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
+                              join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                              join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                              where c.EngId == engId
+                              select new
+                              {
+                                  a.Time,
+                                  a.ChannelValue,
+                                  a.LocationTypeId
+                              });
 
             debug = 1;
 
-            var blend = step004Sp.Join(step004Tq, arg => arg.Time, arg => arg.Time,
+            var blend = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
                 (speed, torque) => new { Id = speed.Time, Speed = speed.ChannelValue, Torque = torque.ChannelValue });
 
             debug = 1;
