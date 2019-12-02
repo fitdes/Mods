@@ -254,11 +254,10 @@ function redirectEngineConfig() {
     });
 };
 
-function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yMin, yMax) {
+function ajaxPlotLiveData(start, end, channel, chartType, seriesNo, yMin, yMax) {
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
-    var locID_dd = location;
     var yMin = $(yMin).val();
     var yMax = $(yMax).val();
 
@@ -274,7 +273,6 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
         url: actionpath,
         data: {
             column: column_dd,
-            locID: locID_dd,
             plotType: chartType,
             from: date_from,
             to: date_to

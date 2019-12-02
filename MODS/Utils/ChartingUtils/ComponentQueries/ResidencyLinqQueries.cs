@@ -11,7 +11,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 {
     public class ResidencyLinqQueries
     {
-        public static List<EngLinkedResidencySqlResult> InjSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> InjSelect(TestEngContext context, int itemId)
         {
             // Find injector assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.InjConfig
@@ -76,7 +76,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> HeaSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> HeaSelect(TestEngContext context, int itemId)
         {
             List<CompIdEngIdDates> _compConfigIds = context.HeadConfig
                 .Where(a => a.HeadId1 == itemId || a.HeadId2 == itemId || a.HeadId3 == itemId || a.HeadId4 == itemId)
@@ -119,7 +119,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return SharedGetCode(context, _compConfigIds);
         }
 
-        public static List<EngLinkedResidencySqlResult> DynSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> DynSelect(TestEngContext context, int itemId)
         {
             // earliest date and location to search
             DynoDetailsExtended dynoDetails = context.Dyno
@@ -170,7 +170,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> CamSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> CamSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.CamConfig
@@ -222,7 +222,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int itemId)
         {
             DateTime start = context.Eng.Where(a => a.EngId == itemId).Select(a => a.EngUpdated).FirstOrDefault();
 
@@ -234,7 +234,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> TurSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> TurSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.TurbConfig
@@ -279,7 +279,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return SharedGetCode(context, _compConfigIds);
         }
 
-        public static List<EngLinkedResidencySqlResult> PisSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> PisSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.PistonConfig

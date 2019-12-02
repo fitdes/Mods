@@ -8,6 +8,8 @@
 
 // Store variables to recall sort order here:
 var colSortOrder;
+// Prevents double-loading (of search box)
+var hasLoaded = false;
 
 // Header and Row click handlers
 // rowClickFun used to define row-click action
@@ -17,31 +19,32 @@ function AddClickHandlers(elementId) {
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
+    var filterStrings;
 
-    // test - create window object to retrieve later
-    testobj = "this is a string";
-    window.tableTest = new Object();
-    window.tableTest[elementId] = testobj;
-
+    // Holds table sort info
     window.tableSort = new Object();
 
-
     for (var i = 0; i < headCells.length; i++) {
-        // Add filter fields from header names
-        //// Determine contents of column (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal)
-        
-        //// Generate interface to select and cumulatively filter
-
+        // Simple sort function
         headCells[i].onclick = function () {
             return function () {
-                
                 var col = this.cellIndex;
-                
                 TableSort(tabEl, col);
             };
         }(headCells[i]);
+
+        // Add filter fields from header names
+        var colHead = headCells[i].innerHTML;
+        var colIsDec = true;
+        // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
+        for (r = 1; r < rows.length; r++) {
+            if (!isDecimal(rows[r][i])) {
+                colIsDec = false;
+                break;
+            }
+        }
     }
-    // Row click handler (plotData)
+    // Row click handler with plotData action
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function () {
             return function () {
@@ -66,13 +69,7 @@ function AddClickHandlers(elementId) {
     }
 }
 
-function windowDataTest(elementId){
-    var testEl = document.getElementById('jsTest');
-    testEl.innerHTML = window.tableTest[elementId];
-}
-
-// Provides a function to sort the table by column selected
-// based off: https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_sort_table
+// Provides a function to sort the table by column selected based off: https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_sort_table
 function TableSort(tabEl, col) {
     var table, rows, switching, i, x, y, shouldSwitch;
     var table = tabEl;
@@ -126,10 +123,39 @@ function CustomSort(a, b) {
 
 // Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
 function isDecimal(obj) {
-    if (obj == "") {
+    if (obj == "" || typeof obj === 'undefined') {
         return false;
     }
     var realStringObj = obj && obj.toString();
-    obj = obj.replace(/,/,"."); // Replaces all commas with decimal places if present
+    obj = obj.replace(/,/, "."); // Replaces all commas with decimal places if present
     return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }
+
+// Search entire table on key entry
+function AddSearch(elementId) {
+    // Only load on page load
+    if (hasLoaded === false) {
+        $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
+            $("#searchAll").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("#" + elementId + " tr").filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                });
+            });
+        });
+        // Common search box html
+        var filterTableHtml = "<input id='searchAll' type='text' placeholder='Search...'><br>";
+        // Add html to search section
+        $("#filterTable").append(filterTableHtml);
+    }
+    hasLoaded = true;
+}
+
+// Generates search inputs
+function AddFilters(elementId) {
+    // Create drop-down of headers
+
+    // Generate hidden elements for each drop-down, which appears on selection
+
+}
+

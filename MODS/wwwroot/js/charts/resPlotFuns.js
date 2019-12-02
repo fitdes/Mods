@@ -1,19 +1,14 @@
 ﻿// Various functionality for the residency plot
 
 function plotData(itemId) {
-    var locationDD = parseInt(document.getElementById('residencyPlot_location_dropDown').selectedIndex, 10);
-    var locationId = locationDD + 1;
-
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
     var componentName = compSelection.substring(0, 3).toLowerCase();
-
-    var i = 'hi';
-
-    ajaxPlotHeatMap(locationId, itemId, componentName);
+    
+    ajaxPlotHeatMap(itemId, componentName);
 };
 
-function ajaxPlotHeatMap(locationId, itemId, componentName) {
+function ajaxPlotHeatMap(itemId, componentName) {
     //ajax call vars
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
@@ -27,7 +22,6 @@ function ajaxPlotHeatMap(locationId, itemId, componentName) {
         type: 'POST',
         url: actionpath,
         data: {
-            cellId: locationId,
             itemId: itemId,
             componentName: componentName
         },
