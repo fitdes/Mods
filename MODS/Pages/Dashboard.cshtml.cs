@@ -45,7 +45,7 @@ namespace MODS.Pages
             
         }
 
-        public JsonResult OnPostGetSpeeds()
+        public JsonResult OnPostGetData()
         {
             using (TestEngContext context = new TestEngContext())
             {
@@ -69,7 +69,8 @@ namespace MODS.Pages
                     .Select(x => new
                     {
                         x.ChannelValue,
-                        x.Time
+                        x.Time,
+                        x.LocationTypeId
                     })
                     .ToList();
 
@@ -79,8 +80,7 @@ namespace MODS.Pages
                     .Select(x => x.OrderByDescending(y => y.Time).FirstOrDefault())
                     .Select(x => new
                     {
-                        x.ChannelValue,
-                        x.Time
+                        x.ChannelValue
                     })
                     .ToList();
 
@@ -90,11 +90,37 @@ namespace MODS.Pages
                     .Select(x => x.OrderByDescending(y => y.Time).FirstOrDefault())
                     .Select(x => new
                     {
-                        x.ChannelValue,
-                        x.Time
+                        x.ChannelValue
                     })
                     .ToList();
-                return new JsonResult(JsonConvert.SerializeObject(new List<object> { SpeedTimeList, torqueTimeList, clttempTimeList }));
+
+                List<List<string>> engList = new List<List<string>>();
+                for (int cellNo = 1; cellNo < 13; cellNo++)
+                {
+                    var engqry = context.Eng
+                        .Where(x => x.LocationTypeId == cellNo)
+                        .Select(x => new
+                        {
+                            x.ProjectId,
+                            x.EngNumb,
+                            x.EngUpdated
+                        }).LastOrDefault();
+
+                    string projectqry = "UNKNOWN";
+
+                    if (engqry != null)
+                    {
+                        projectqry = context.Project
+                            .Where(x => x.ProjectId == engqry.ProjectId)
+                            .Select(x => x.ProjectCode)
+                            .FirstOrDefault();
+                    }
+
+                    string engNo = (engqry == null) ? "UNKNOWN" : engqry.EngNumb;
+
+                    engList.Add(new List<string> { engNo, projectqry });
+                }
+                return new JsonResult(JsonConvert.SerializeObject(new List<object> { SpeedTimeList, torqueTimeList, clttempTimeList, engList }));
             }
 
         }
