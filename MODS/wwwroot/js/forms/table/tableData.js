@@ -6,7 +6,7 @@ function storeData(dataFeed) {
 }
 
 // AJAX call to BuildSimpleTable
-function GetTableData(tableName) {    
+function GetTableData(tableName) {
     var pathname = window.location.pathname;
     var handler = "?handler=GetTable";
     var actionpath = pathname + handler;
@@ -24,7 +24,7 @@ function GetTableData(tableName) {
             JsonToHtmlTable(retData, elementId);
             AddClickHandlers(elementId);
             AddSearch(elementId);
-            AddFilters(elementId);
+            //AddFilters(elementId);
         },
         error: function () {
             alert("Table build failed");
@@ -45,8 +45,8 @@ function JsonToHtmlTable(json, elementId) {
     tabEl.innerHTML = '';
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
     // Get column names
-    var cols = Headers(json, tabEl);
-    // Parsing the JSON data
+    var cols = JsonHeaders(json, tabEl);
+    // Parsing the JSON table content
     for (var i = 0; i < json.length; i++) {
         var row = $('<tr/>');
         for (var colIndex = 0; colIndex < cols.length; colIndex++) {
@@ -57,9 +57,10 @@ function JsonToHtmlTable(json, elementId) {
         // Add row to table
         $(tabEl).append(row);
     }
+    $(tabEl).append("</tbody>");
 }
 
-function Headers(json, elementId) {
+function JsonHeaders(json, elementId) {
     var columns = [];
     var header = $('<tr/>');
     for (var i = 0; i < json.length; i++) {

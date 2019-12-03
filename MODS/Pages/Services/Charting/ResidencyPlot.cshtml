@@ -56,22 +56,19 @@
 
             <div class="accordionTextDiv grid-item">
                 <div class="accordionTextDiv">Component:</div>
-                <select class="formInput thirdWide filterInput" id="residencyPlot_component_dropDown">
+                <select class="formInput filterInput" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
+                <div class="accordionTextDiv" id="filterTable"></div>
             </div>
             <div class="accordionTextDiv grid-item">
-                @*<div class="accordionTextDiv">Location:</div>
-                    <select class="formInput thirdWide filterInput" id="residencyPlot_location_dropDown">
-                        @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.CellDropDownHTML()))
-                    </select>*@
+                <select id="chanSelect"></select>
             </div>
-            <div class="grid-item">
+            <div class="accordionTextDiv grid-item">
 
             </div>
 
-            @*<input id='searchAll' type='text' placeholder='Search...'><br>*@
-            <div id="filterTable"></div>
+
 
         </div>
         <div class="formSubmitButtonDiv">

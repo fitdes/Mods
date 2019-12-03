@@ -131,14 +131,15 @@ function isDecimal(obj) {
     return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }
 
-// Search entire table on key entry
+// Filter entire table on text box entry
 function AddSearch(elementId) {
     // Only load on page load
     if (hasLoaded === false) {
         $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
             $("#searchAll").on("keyup", function () {
                 var value = $(this).val().toLowerCase();
-                $("#" + elementId + " tr").filter(function () {
+                //$("#" + elementId + " tr").filter(function () {
+                $("#" + elementId + " tr").not(":first").filter(function () {
                     $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
                 });
             });
@@ -153,9 +154,19 @@ function AddSearch(elementId) {
 
 // Generates search inputs
 function AddFilters(elementId) {
+   // $('#chanSelect').innerHTML = '';
+    var tabEl = document.getElementById(elementId);
+    var rows = tabEl.rows;
+    // Header click handler (sort)
+    var headCells = rows[0].getElementsByTagName('th');
     // Create drop-down of headers
-
+    var _select = $('<select>');
+    $.each(headCells, function (val, text) {
+        _select.append(
+        $('<option></option>').val(val).html(text)
+        );
+    });
+    $('#chanSelect').append(_select.html());
     // Generate hidden elements for each drop-down, which appears on selection
 
 }
-
