@@ -42,6 +42,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
         public static EngLinkedResidencySqlResult GenericSelect(TestEngContext context, int engId, DateTime start, DateTime? end)
         {
+            string _start = start.ToString();
             // Fill in Time as now if blank
             end = end == null ? DateTime.Now : end;
 
@@ -63,7 +64,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 .FirstOrDefault(); // 8
 
             DateTime startT = DateTime.Now.AddDays(-1);
-
+            
             //var _lData = context.LiveData1.AsQueryable();
             //var _lType = context.LocationType.AsQueryable();
             //var _eng = context.Eng.AsQueryable();
@@ -237,9 +238,11 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             var speedRows = (from a in context.LiveData1
                              where a.Time > start && a.Time < end && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
-                             join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
-                             join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
-                             where c.EngId == engId
+                             where a.LocationTypeId == 3
+
+                             //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                             //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                             //where c.EngId == engId
                              select new
                              {
                                  a.Time,
@@ -249,9 +252,10 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             var torqueRows = (from a in context.LiveData1
                               where a.Time > start && a.Time < end && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
-                              join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
-                              join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
-                              where c.EngId == engId
+                              where a.LocationTypeId == 3
+                              //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+                              //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+                              //where c.EngId == engId
                               select new
                               {
                                   a.Time,

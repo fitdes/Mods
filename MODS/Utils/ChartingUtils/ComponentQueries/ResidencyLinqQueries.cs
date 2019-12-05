@@ -234,6 +234,22 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return sqlResults;
         }
 
+        public static List<EngLinkedResidencySqlResult> GenSelect(TestEngContext context, int itemId)
+        {
+            DateTime start = context.Eng.Where(a => a.EngId == itemId).Select(a => a.EngUpdated).FirstOrDefault();
+
+            string _start = start.ToString();
+
+            start = DateTime.Parse("15/11/2019 00:00:00");
+
+            List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>
+            {
+                ResidencyPlotQuery.GenericSelect(context, itemId, start, null)
+            };
+
+            return sqlResults;
+        }
+
         public static List<EngLinkedResidencySqlResult> TurSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate

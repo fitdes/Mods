@@ -91,7 +91,8 @@ namespace MODS.Tools
                 // Each torque grouping
                 foreach (ResidencySqlResult torque_group in eng_item.ResidencySqlResult)
                 {
-                    int _spdCnt = torque_group.Speeds.Count() + 1;
+                    int buffer = 5; // used to capture all speed steps
+                    int _spdCnt = torque_group.Speeds.Count() + buffer;
                     spds = spds < _spdCnt ? _spdCnt : spds;
 
                     trqLo = trqLo > torque_group.TorqueMin ? torque_group.TorqueMin : trqLo;

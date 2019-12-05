@@ -74,7 +74,7 @@ namespace MODS.Tools
             switch (tableName)
             {
                 case "eng":
-                    queryNew = ResidencyLinqQueries.EngSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.GenSelect(context, itemID);
                     break;
                 case "cam":
                     queryNew = ResidencyLinqQueries.CamSelect(context, itemID);
@@ -95,7 +95,7 @@ namespace MODS.Tools
                     queryNew = ResidencyLinqQueries.PisSelect(context, itemID);
                     break;
                 default:
-                    queryNew = ResidencyLinqQueries.EngSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.GenSelect(context, itemID);
                     break;
             }
 
