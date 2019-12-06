@@ -64,7 +64,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 .FirstOrDefault(); // 8
 
             DateTime startT = DateTime.Now.AddDays(-1);
-            
+
             //var _lData = context.LiveData1.AsQueryable();
             //var _lType = context.LocationType.AsQueryable();
             //var _eng = context.Eng.AsQueryable();
@@ -236,8 +236,51 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //                   a.LiveDataChannelId
             //               });
 
+            //var speedRows = (from a in context.LiveData1
+            //                 where a.Time > start && a.Time < end && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
+            //                 where a.LocationTypeId == 3
+
+            //                 //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //                 //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+            //                 //where c.EngId == engId
+            //                 select new
+            //                 {
+            //                     a.Time,
+            //                     a.ChannelValue,
+            //                     a.LocationTypeId
+            //                 });
+
+            debug = 1;
+            //var rows = (from a in context.LiveData1
+            //            where a.Time > start && a.Time < end // && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
+            //            where a.LocationTypeId == 3
+
+            //            //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //            //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+            //            //where c.EngId == engId
+            //            select new
+            //            {
+            //                a.Time,
+            //                speed = from b in context.LiveData1 where (b.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50) select b.ChannelValue,
+            //                torque = from b in context.LiveData1 where (b.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100) select b.ChannelValue,
+            //                a.LocationTypeId
+            //            }).ToList();
+
+            //var torqueRows = (from a in context.LiveData1
+            //                  where a.Time > start && a.Time < end && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
+            //                  where a.LocationTypeId == 3
+            //                  //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //                  //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+            //                  //where c.EngId == engId
+            //                  select new
+            //                  {
+            //                      a.Time,
+            //                      a.ChannelValue,
+            //                      a.LocationTypeId
+            //                  });
+
             var speedRows = (from a in context.LiveData1
-                             where a.Time > start && a.Time < end && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
+                             where a.Time > start && a.Time < end // && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
                              where a.LocationTypeId == 3
 
                              //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
@@ -246,12 +289,12 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                              select new
                              {
                                  a.Time,
-                                 a.ChannelValue,
+                                 value = (from b in context.LiveData1 where (b.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50) select a.ChannelValue).FirstOrDefault(),
                                  a.LocationTypeId
                              });
 
             var torqueRows = (from a in context.LiveData1
-                              where a.Time > start && a.Time < end && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
+                              where a.Time > start && a.Time < end // && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100)
                               where a.LocationTypeId == 3
                               //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
                               //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
@@ -259,19 +302,35 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                               select new
                               {
                                   a.Time,
-                                  a.ChannelValue,
+                                  value = (from b in context.LiveData1 where (b.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100) select a.ChannelValue).FirstOrDefault(),
                                   a.LocationTypeId
                               });
 
+
+            var rows = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
+                (speed, torque) => new { Id = speed.Time, Speed = speed.value, Torque = torque.value });
+
+            //var rows = (from a in context.LiveData1
+            //            where a.Time > start && a.Time < end // && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50)
+            //            where a.LocationTypeId == 3
+
+            //            //join b in context.LocationType on a.LocationTypeId equals b.LocationTypeId
+            //            //join c in context.Eng on b.LocationTypeId equals c.LocationTypeId
+            //            //where c.EngId == engId
+            //            select new
+            //            {
+            //                a.Time,
+
+            //                torque = from b in context.LiveData1 where (b.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100) select b.ChannelValue,
+            //                speed = from b in context.LiveData1 where (b.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50) select b.ChannelValue,
+
+            //                a.LocationTypeId
+            //            }).ToList();
+
             debug = 1;
 
-            var blend = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
-                (speed, torque) => new { Id = speed.Time, Speed = speed.ChannelValue, Torque = torque.ChannelValue });
-
-            debug = 1;
-
-            response = (from a in blend
-                        group a by (Convert.ToInt16(a.Torque / 100)) into torqueGroup
+            response = (from a in rows
+                        group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
                         orderby torqueGroup.Key
                         select new ResidencySqlResult
                         {
@@ -279,7 +338,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                             TorqueMin = 100 * torqueGroup.Key,
                             TorqueMax = 100 + (100 * torqueGroup.Key),
                             Speeds = (from d in torqueGroup
-                                      group d by (Math.Floor(Convert.ToDouble(d.Speed / 500))) into speedGroup
+                                      group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
                                       orderby speedGroup.Key
                                       select new Speeds
                                       {

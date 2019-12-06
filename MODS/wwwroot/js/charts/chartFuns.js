@@ -19,10 +19,11 @@ function loadDateSelectors(section) {
     }
 };
 
-function plotData(seriesId, chartType) { //, plotButtonText) {
+function plotData(seriesId, cellNo, chartType) { //, plotButtonText) {
     // +1 for model variables
     var _tempSeries = seriesId[0] + "_" + seriesId[1];
     var channel = "#channelDropDown_" + _tempSeries;
+    var location = cellNo;
     var yMin = "#yMin_" + _tempSeries;
     var yMax = "#yMax_" + _tempSeries;
     // Check whether default dates are being used
@@ -34,7 +35,7 @@ function plotData(seriesId, chartType) { //, plotButtonText) {
     if ($(start).val().length > 1 && $(end).val().length > 1) {
         if (valiDates($(start).val()) === true) {
             if (valiDates($(end).val()) === true) {
-                ajaxPlotLiveData(start, end, channel, chartType, seriesId, yMin, yMax)
+                ajaxPlotLiveData(start, end, channel, location, chartType, seriesId, yMin, yMax)
                 //plotButtonText();
             }
             else {

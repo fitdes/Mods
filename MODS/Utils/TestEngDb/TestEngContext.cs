@@ -82,12 +82,17 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<WisLocal> WisLocal { get; set; }
         public virtual DbSet<WorkType> WorkType { get; set; }
 
+        public static string GetConnectionString()
+        {
+            return Startup.ConnectionString;
+        }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
-                optionsBuilder.UseSqlServer("data source=GBNH-SQL01;initial catalog=TestEng;persist security info=True;Connection Timeout=136000;user id=TestEng;password=iU6M4llf4yYGUFZS7a89;MultipleActiveResultSets=True;");
+                var con = GetConnectionString();
+                optionsBuilder.UseSqlServer(con);
             }
         }
 
