@@ -38,7 +38,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .FirstOrDefault(); // 8
 
             var speedRows = context.LiveData1
-            .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue > 50))
+            .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
             .Select(a => new
             {
                 a.Time,

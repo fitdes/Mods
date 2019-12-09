@@ -130,7 +130,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     var funcs = [];
 
     // Check if there are data
-    if (chartArray.length > 1) {
+    //if (chartArray.length > 1) {
         // Put data in plotable array
         for (var _i = 0; _i < chartArray.length; _i++) {
             (function (i) {
@@ -251,7 +251,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
         // Plot relevant chart series
         chartHandle.setOption(option);
-    }
+ //   }
 };
 
 function showTable(html) {

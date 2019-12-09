@@ -35,6 +35,7 @@ function AddClickHandlers(elementId) {
 
         // Add filter fields from header names
         var colHead = headCells[i].innerHTML;
+        
         var colIsDec = true;
         // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
         for (r = 1; r < rows.length; r++) {
@@ -145,7 +146,7 @@ function AddSearch(elementId) {
             });
         });
         // Common search box html
-        var filterTableHtml = "<input id='searchAll' type='text' placeholder='Search...'><br>";
+        var filterTableHtml = "<input class='formInput' id='searchAll' type='text' placeholder='Full search...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -153,20 +154,24 @@ function AddSearch(elementId) {
 }
 
 // Generates search inputs
+// Uses element with ID chanSelect to populate dropdown
 function AddFilters(elementId) {
-   // $('#chanSelect').innerHTML = '';
+    // Variable for header names;
+    var colHeaders = [];
+    // Clear any previous entries
+    $('#chanSelect').empty();
     var tabEl = document.getElementById(elementId);
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
+    // Make list of live headers
+    colHeaders.push("Choose filter column...");
+    for (var i = 0; i < headCells.length; i++) {
+        colHeaders.push(headCells[i].innerHTML);
+    };
     // Create drop-down of headers
     var _select = $('<select>');
-    $.each(headCells, function (val, text) {
-        _select.append(
-        $('<option></option>').val(val).html(text)
-        );
+    $.each(colHeaders, function (val, text) {
+        $('#chanSelect').append(new Option(text, val));
     });
-    $('#chanSelect').append(_select.html());
-    // Generate hidden elements for each drop-down, which appears on selection
-
 }

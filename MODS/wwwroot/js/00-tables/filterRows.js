@@ -1,7 +1,6 @@
 ﻿// Adds elements to select and filter a table by column values
 
-
-// Scans table, creates title-driven filter elements with content-driven filter function
+// Scans table, creates column-header filter elements with content-driven filter function
 
 
 

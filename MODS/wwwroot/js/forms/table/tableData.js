@@ -24,7 +24,7 @@ function GetTableData(tableName) {
             JsonToHtmlTable(retData, elementId);
             AddClickHandlers(elementId);
             AddSearch(elementId);
-            //AddFilters(elementId);
+            AddFilters(elementId);
         },
         error: function () {
             alert("Table build failed");

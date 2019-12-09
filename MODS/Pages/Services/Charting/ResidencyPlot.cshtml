@@ -59,13 +59,17 @@
                 <select class="formInput filterInput" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
-                <div class="accordionTextDiv" id="filterTable"></div>
-            </div>
-            <div class="accordionTextDiv grid-item">
-                <select id="chanSelect"></select>
-            </div>
-            <div class="accordionTextDiv grid-item">
 
+
+            </div>
+            <br />
+            <div><div class="accordionTextDiv" id="filterTable"></div></div>
+            <br />
+            <div class="accordionTextDiv grid-item">
+                <select class="formInput" id="chanSelect"></select>
+            </div>
+            <div class="accordionTextDiv grid-item">
+                <div id="chanFilter"></div>
             </div>
         </div>
         <div class="formSubmitButtonDiv">
@@ -85,7 +89,7 @@
                         <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
                     </div>
             </div>*@
-        <br />
+
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="accordionDiv">
