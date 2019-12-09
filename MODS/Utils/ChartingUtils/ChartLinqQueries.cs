@@ -30,7 +30,7 @@ namespace MODS.Tools
                     Value = Convert.ToString(d.ChannelValue),
                     Label = Convert.ToString(d.LogNo),
                     Location = Convert.ToString(d.LocationTypeId),
-                    Channel = context.LiveDataChannelNames.Where(a => a.LiveDataChannelId == chanId).Select(a => a.LiveDataChannelName).FirstOrDefault()
+                    Channel = "" //unnecessary and slows query down a lot   context.LiveDataChannelNames.Where(a => a.LiveDataChannelId == chanId).Select(a => a.LiveDataChannelName).FirstOrDefault()
                 })
                 .Distinct()
                 .OrderBy(d => d.DateTime)
