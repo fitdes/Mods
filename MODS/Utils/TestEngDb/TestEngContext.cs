@@ -2270,6 +2270,9 @@ namespace MODS.Utils.TestEngDb
                 entity.HasIndex(e => e.LocationTypeId)
                     .HasName("live_data");
 
+                entity.HasIndex(e => e.Time)
+                    .HasName("live_data_time");
+
                 entity.Property(e => e.LiveDataId).HasColumnName("liveDataId");
 
                 entity.Property(e => e.ChannelValue).HasColumnType("decimal(18, 4)");
