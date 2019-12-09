@@ -4,7 +4,7 @@ function plotData(itemId) {
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
     var componentName = compSelection.substring(0, 3).toLowerCase();
-    
+
     ajaxPlotHeatMap(itemId, componentName);
 };
 
@@ -129,125 +129,129 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     var myArrayLength = chartArray.length;
     var funcs = [];
 
-    // Put data in plotable array
-    for (var _i = 0; _i < chartArray.length; _i++) {
-        (function (i) {
-            funcs[i] = function () {
-                for (var j = 0; j < chartArray[i].Speeds.length; j++) {
-                    // good for output ===== seriesArray.push({x: myArray[i].Entry[j].Speeds, y: myArray[i].TorqueBand, z: myArray[i].Entry[j].Value});
-                    seriesArray.push([chartArray[i].Speeds[j].SpeedBracket, chartArray[i].TorqueBracket, parseInt(chartArray[i].Speeds[j].Minutes)]);
-                    minutesArray.push(parseInt(chartArray[i].Speeds[j].Minutes));
-                    if (seriesArray[seriesArray.length - 1][2] > maxVal) {
-                        maxVal = seriesArray[seriesArray.length - 1][2];
-                    };
+    // Check if there are data
+    if (chartArray.length > 1) {
+        // Put data in plotable array
+        for (var _i = 0; _i < chartArray.length; _i++) {
+            (function (i) {
+                funcs[i] = function () {
+                    for (var j = 0; j < chartArray[i].Speeds.length; j++) {
+                        // good for output ===== seriesArray.push({x: myArray[i].Entry[j].Speeds, y: myArray[i].TorqueBand, z: myArray[i].Entry[j].Value});
+                        seriesArray.push([chartArray[i].Speeds[j].SpeedBracket, chartArray[i].TorqueBracket, parseInt(chartArray[i].Speeds[j].Minutes)]);
+                        minutesArray.push(parseInt(chartArray[i].Speeds[j].Minutes));
+                        if (seriesArray[seriesArray.length - 1][2] > maxVal) {
+                            maxVal = seriesArray[seriesArray.length - 1][2];
+                        };
+                    }
                 }
-            }
-        })(_i);
-    };
+            })(_i);
+        };
 
-    // Store data for download
-    window.seriesArray = new Object();
-    window.seriesArray = seriesArray;
+        // Store data for download
+        window.seriesArray = new Object();
+        window.seriesArray = seriesArray;
 
-    for (var k = 0; k < chartArray.length; k++) {
-        funcs[k]();
-    };
+        for (var k = 0; k < chartArray.length; k++) {
+            funcs[k]();
+        };
 
-    var chartId = "resChart";
-    if (chartHandle) {
-        chartHandle.dispose()
-    };
-    var chartHandle = echarts.init(document.getElementById(chartId));
+        var chartId = "resChart";
+        if (chartHandle) {
+            chartHandle.dispose()
+        };
+        var chartHandle = echarts.init(document.getElementById(chartId));
 
-    var option = {
-        title: {
-            text: titleText,
-            x: 'center',
-            align: 'right'
-        },
-        emphasis: {
-            label: {
-                fontWeight: 'bold',
-                fontSize: 18,
-                color: 'auto'
-            }
-        },
-        tooltip: {
-            position: 'top'
-        },
-        animation: false,
-        grid: {
-            height: '65%',
-            y: '10%'
-        },
-        xAxis: {
-            type: 'category',
-            splitArea: {
-                show: true
+        var option = {
+            title: {
+                text: titleText,
+                x: 'center',
+                align: 'right'
             },
-            axisLabel: {
-                rotate: 30,
-                align: 'right',
-                verticalAlign: 'top'
+            emphasis: {
+                label: {
+                    fontWeight: 'bold',
+                    fontSize: 18,
+                    color: 'auto'
+                }
             },
-            nameTextStyle: {
-                fontSize: 14
+            tooltip: {
+                position: 'top'
             },
-            name: 'Speed Range (RPM)',
-            nameLocation: 'middle',
-            nameGap: 65
-        },
-        yAxis: {
-            type: 'category',
-            splitArea: {
-                show: true
+            animation: false,
+            grid: {
+                height: '65%',
+                y: '10%'
             },
-            nameTextStyle: {
-                fontSize: 14
-            },
-            name: 'Torque Range (Nm)',
-            nameLocation: 'middle',
-            nameGap: 105
-        },
-        visualMap: {
-            min: 0,
-            max: maxVal,
-            calculable: true,
-            orient: 'horizontal',
-            left: 'center',
-            bottom: '0%',
-            inRange: {
-                //color: ['#6369cf', '#ffff70', '#ed5a5a']
-                //color: ['#8ac470', '#d9d95b', '#ed5a5a']
-                //color: ['#5b5bd9', '#4fbdbd', '#5db337', '#d9d95b', '#ed5a5a']
-                //color: ['#94ade3', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
-                //color: ['#c4d7ff', '#aac3fa', '#79d9cc', '#73d19c', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
-                //color: ['#c4d7ff', '#82a9ff', '#5bbdaf', '#4cb582', '#73d19c', '#5db337', '#abab26', '#9e2121']
-                //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#4cb582', '#48c27d', '#5db337', '#abab26', '#9e2121']
-                //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
-                color: ['#9cbcff', '#82a9ff', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
-                //color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
-            }
-        },
-        series: [{
-            name: 'Minutes',
-            type: 'heatmap',
-            data: seriesArray,
-            label: {
-                normal: {
+            xAxis: {
+                type: 'category',
+                splitArea: {
                     show: true
+                },
+                axisLabel: {
+                    rotate: 30,
+                    align: 'right',
+                    verticalAlign: 'top'
+                },
+                nameTextStyle: {
+                    fontSize: 14
+                },
+                name: 'Speed Range (RPM)',
+                nameLocation: 'middle',
+                nameGap: 65
+            },
+            yAxis: {
+                type: 'category',
+                splitArea: {
+                    show: true
+                },
+                nameTextStyle: {
+                    fontSize: 14
+                },
+                name: 'Torque Range (Nm)',
+                nameLocation: 'middle',
+                nameGap: 105
+            },
+            visualMap: {
+                min: 0,
+                max: maxVal,
+                calculable: true,
+                orient: 'horizontal',
+                left: 'center',
+                bottom: '0%',
+                inRange: {
+                    //color: ['#6369cf', '#ffff70', '#ed5a5a']
+                    //color: ['#8ac470', '#d9d95b', '#ed5a5a']
+                    //color: ['#5b5bd9', '#4fbdbd', '#5db337', '#d9d95b', '#ed5a5a']
+                    //color: ['#94ade3', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
+                    //color: ['#c4d7ff', '#aac3fa', '#79d9cc', '#73d19c', '#5bcfb0', '#5db337', '#abab26', '#9e2121']
+                    //color: ['#c4d7ff', '#82a9ff', '#5bbdaf', '#4cb582', '#73d19c', '#5db337', '#abab26', '#9e2121']
+                    //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#4cb582', '#48c27d', '#5db337', '#abab26', '#9e2121']
+                    //color: ['#9cbcff', '#82a9ff', '#5bbdaf', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
+                    color: ['#9cbcff', '#82a9ff', '#48c27d', '#5db337', '#abab26', '#9e7021', '#9e2121']
+                    //color: ['#313695', '#4575b4', '#74add1', '#abd9e9', '#e0f3f8', '#ffffbf', '#fee090', '#fdae61', '#f46d43', '#d73027', '#a50026']
                 }
             },
-            itemStyle: {
-                emphasis: {
-                    shadowBlur: 10,
-                    shadowColor: 'rgba(0, 0, 0, 0.5)'
+            series: [{
+                name: 'Minutes',
+                type: 'heatmap',
+                data: seriesArray,
+                label: {
+                    normal: {
+                        show: true
+                    }
+                },
+                itemStyle: {
+                    emphasis: {
+                        shadowBlur: 10,
+                        shadowColor: 'rgba(0, 0, 0, 0.5)'
+                    }
                 }
-            }
-        }]
-    };
-    // Plot relevant chart series
-    chartHandle.setOption(option);
+            }]
+        };
+
+        // Plot relevant chart series
+        chartHandle.setOption(option);
+    }
 };
 
 function showTable(html) {

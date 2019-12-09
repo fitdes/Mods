@@ -74,7 +74,7 @@ namespace MODS.Tools
             switch (tableName)
             {
                 case "eng":
-                    queryNew = ResidencyLinqQueries.GenSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.EngSelect(context, itemID);
                     break;
                 case "cam":
                     queryNew = ResidencyLinqQueries.CamSelect(context, itemID);
@@ -99,7 +99,7 @@ namespace MODS.Tools
                     break;
             }
 
-            // Add sum of results in preparation of multiple engines being used on a component
+            // Create structure to hold engine-specific and total values
             List<ResFinToJson> resFinToJsons = MergeResData.CombineResJsonStrucs(queryNew);
 
             //return resData;

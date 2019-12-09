@@ -58,22 +58,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             }
 
             return SharedGetCode(context, _compConfigIds);
-
-            //List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>();
-
-            //foreach (CompIdEngIdDates result in _compConfigIds)
-            //{
-            //    sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
-
-            //    //// ### debugging
-            //    //sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, 36, result.Start, result.End));
-            //    //sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
-            //    //// ### debugging
-            //}
-
-
-
-            //return sqlResults;
         }
 
         public static List<EngLinkedResidencySqlResult> HeaSelect(TestEngContext context, int itemId)
@@ -224,11 +208,18 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
         public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int itemId)
         {
-            DateTime start = context.Eng.Where(a => a.EngId == itemId).Select(a => a.EngUpdated).FirstOrDefault();
+            // Get engine
+            Eng eng = context.Eng.Where(a => a.EngId == itemId).Select(a => a).FirstOrDefault();
+            DateTime start = eng.EngUpdated;
+
+            // Find end by date of next closest engine on test cell
+            DateTime end = context.Eng.Where(a => a.LocationTypeId == eng.LocationTypeId && a.EngUpdated > eng.EngUpdated).Select(a => a.EngUpdated).FirstOrDefault();
+
+            end = end < start ? DateTime.Now : end;
 
             List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>
             {
-                ResidencyPlotQuery.GenericSelect(context, itemId, start, null)
+                ResidencyPlotQuery.GenericSelect(context, itemId, start, end, eng.LocationTypeId)
             };
 
             return sqlResults;
@@ -237,10 +228,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
         public static List<EngLinkedResidencySqlResult> GenSelect(TestEngContext context, int itemId)
         {
             DateTime start = context.Eng.Where(a => a.EngId == itemId).Select(a => a.EngUpdated).FirstOrDefault();
-
-            string _start = start.ToString();
-
-            start = DateTime.Parse("15/11/2019 00:00:00");
 
             List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>
             {
@@ -349,7 +336,10 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             foreach (CompIdEngIdDates result in _compConfigIds)
             {
-                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
+                // Get engine
+                int _location = context.Eng.Where(a => a.EngId == result.EngId).Select(a => a.LocationTypeId).FirstOrDefault();
+
+                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End, _location));
             }
 
             return sqlResults;
