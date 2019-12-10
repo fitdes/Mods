@@ -75,9 +75,7 @@ namespace MODS.Pages.Services.Charting
     public class ValueTimePair
     {
         public DateTime lastUpdated { get; set; }
-        public decimal SpeedValue { get; set; }
-        public decimal TorqueValue { get; set; }
-        public decimal TempValue { get; set; }
+        public decimal Value { get; set; }
     }
 
     #endregion
