@@ -19,31 +19,30 @@ function AddClickHandlers(elementId) {
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
-    var filterStrings;
-
+    
     // Holds table sort info
     window.tableSort = new Object();
-
     for (var i = 0; i < headCells.length; i++) {
         // Simple sort function
         headCells[i].onclick = function () {
             return function () {
                 var col = this.cellIndex;
-                TableSort(tabEl, col);
+               TableSort(tabEl, col);
             };
         }(headCells[i]);
-
         // Add filter fields from header names
-        var colHead = headCells[i].innerHTML;
-        
+        var colHead = headCells[i].innerHTML;        
         var colIsDec = true;
         // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
         for (r = 1; r < rows.length; r++) {
-            if (!isDecimal(rows[r][i])) {
+            var cellVal = rows[r].cells[i].innerHTML;
+            if (!isDecimal(rows[r].cells[i].innerHTML)) {
                 colIsDec = false;
                 break;
-            }
+            }            
         }
+        // Stores indicator for filter function type
+        window.tableSort[i] = colIsDec;
     }
     // Row click handler with plotData action
     for (i = 1; i < rows.length; i++) {
@@ -72,40 +71,42 @@ function AddClickHandlers(elementId) {
 
 // Provides a function to sort the table by column selected based off: https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_sort_table
 function TableSort(tabEl, col) {
-    var table, rows, switching, i, x, y, shouldSwitch;
-    var table = tabEl;
-    switching = true;
-    // Loop until no switching required
-    while (switching) {
-        switching = false;
-        rows = table.rows;
-        for (var i = 1; i < (rows.length - 1) ; i++) {
-            shouldSwitch = false;
-            x = rows[i].getElementsByTagName("TD")[col];
-            y = rows[i + 1].getElementsByTagName("TD")[col];
-            // Determine sort order
-            var xInner = x.innerHTML;
-            var yInner = y.innerHTML;
-            if (colSortOrder === col) {
-                if (CustomSort(xInner, yInner)) {
-                    shouldSwitch = true;
-                    break;
+    if (tabEl != undefined) {
+        var table, rows, switching, i, x, y, shouldSwitch;
+        var table = tabEl;
+        switching = true;
+        // Loop until no switching required
+        while (switching) {
+            switching = false;
+            rows = table.rows;
+            for (var i = 1; i < (rows.length - 1) ; i++) {
+                shouldSwitch = false;
+                x = rows[i].getElementsByTagName("TD")[col];
+                y = rows[i + 1].getElementsByTagName("TD")[col];
+                // Determine sort order
+                var xInner = x.innerHTML;
+                var yInner = y.innerHTML;
+                if (colSortOrder === col) {
+                    if (CustomSort(xInner, yInner)) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                }
+                else {
+                    if (CustomSort(yInner, xInner)) {
+                        shouldSwitch = true;
+                        break;
+                    }
                 }
             }
-            else {
-                if (CustomSort(yInner, xInner)) {
-                    shouldSwitch = true;
-                    break;
-                }
+            if (shouldSwitch) {
+                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                switching = true;
             }
         }
-        if (shouldSwitch) {
-            rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
-            switching = true;
-        }
-    }
-    // Set sort order for subsequent click
-    colSortOrder = (colSortOrder === col) ? -1 : col;
+        // Set sort order for subsequent click
+        colSortOrder = (colSortOrder === col) ? -1 : col;
+    };
 }
 
 // Determines order of strings and numbers
@@ -146,7 +147,7 @@ function AddSearch(elementId) {
             });
         });
         // Common search box html
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Full search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search all...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -154,8 +155,8 @@ function AddSearch(elementId) {
 }
 
 // Generates search inputs
-// Uses element with ID chanSelect to populate dropdown
-function AddFilters(elementId) {
+// Uses element with ID chanSelect to populate dropdown and define search option
+function FilterOptions(elementId) {
     // Variable for header names;
     var colHeaders = [];
     // Clear any previous entries
@@ -174,4 +175,20 @@ function AddFilters(elementId) {
     $.each(colHeaders, function (val, text) {
         $('#chanSelect').append(new Option(text, val));
     });
+    //setTimeout(function () {
+    //    FilterOn();
+    //},1000);
+}
+
+// Creates filter inputs based on selected column of table element
+function FilterOn(elementId, column) {
+    // Clear to start
+    $('#chanFilter').empty();
+    // If numeric then get min/max
+    if (window.TableSort(column)) {
+
+    };
+    // All - Get distinct values
+
+   $('#chanFilter').append("<div class='slidecontainer'>  <input type='range' min='1' max='100' value='50' class='slider' id='myRange'></div>");
 }
