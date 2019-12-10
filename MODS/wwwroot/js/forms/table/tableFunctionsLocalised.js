@@ -146,7 +146,7 @@ function AddSearch(elementId) {
             });
         });
         // Common search box html
-        var filterTableHtml = "<input class='formInput' id='searchAll' type='text' placeholder='Full search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Full search...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -165,7 +165,7 @@ function AddFilters(elementId) {
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
     // Make list of live headers
-    colHeaders.push("Choose filter column...");
+    colHeaders.push("Select column");
     for (var i = 0; i < headCells.length; i++) {
         colHeaders.push(headCells[i].innerHTML);
     };

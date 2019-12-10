@@ -52,23 +52,26 @@
 <body>
 
     <form method="post" autocomplete="off" spellcheck="false">
-        <div class="grid-container">
+        <div class="configList">
 
-            <div class="accordionTextDiv grid-item">
-                <div class="accordionTextDiv">Component:</div>
-                <select class="formInput filterInput" id="residencyPlot_component_dropDown">
+
+            <div class="accordionTextDiv">
+                Component:
+                <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
-
-
             </div>
+
+
             <br />
             <div><div class="accordionTextDiv" id="filterTable"></div></div>
             <br />
-            <div class="accordionTextDiv grid-item">
-                <select class="formInput" id="chanSelect"></select>
+            <div class="accordionTextDiv">
+                Filter on:
+                <select class="dropdownLarge globalText" id="chanSelect"></select>
             </div>
-            <div class="accordionTextDiv grid-item">
+            <div class="accordionTextDiv">
+
                 <div id="chanFilter"></div>
             </div>
         </div>
@@ -76,24 +79,12 @@
 
         </div>
 
-        @*<div class="accordionTextDiv" id="residencyPlot_filter_1">
-                Engine Id:
-            </div>
-            <select class="formInput thirdWide" id="residencyPlot_componentId_dropDown" asp-for="_internalResidency.EngId"></select>
-            <span asp-validation-for="_internalResidency.EngId"></span>*@
-        @*</div>*@
-
-        @*<div class="accordionTextDiv aP_right">
-                Filtering
-                <div class="formSubmitButtonDiv">
-                        <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
-                    </div>
-            </div>*@
+        <hr />
 
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="accordionDiv">
-                @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
+                @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
                 <div class="tableDiv" style="max-height:400px;">
                     <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
                 </div>
