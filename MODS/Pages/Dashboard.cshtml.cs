@@ -11,6 +11,7 @@ using MODS.Utils.FormUtils;
 using MODS.Utils.SessionUtils;
 using MODS.Utils.TableUtils;
 using MODS.Utils.TestEngDb;
+using MODS.Pages.Services.Charting;
 using Newtonsoft.Json;
 
 
@@ -49,54 +50,21 @@ namespace MODS.Pages
         {
             using (TestEngContext context = new TestEngContext())
             {
-                int engspeedchannelID = context.LiveDataChannelNames
-                    .Where(x => x.LiveDataChannelName == "Eng_Speed")
-                    .Select(x => x.LiveDataChannelId)
-                    .FirstOrDefault();
-                int engtorquechannelID = context.LiveDataChannelNames
-                    .Where(x => x.LiveDataChannelName == "Eng_TorqueObs")
-                    .Select(x => x.LiveDataChannelId)
-                    .FirstOrDefault();
-                int coolantchannelID = context.LiveDataChannelNames
-                    .Where(x => x.LiveDataChannelName == "Eng_CltOutTemp")
-                    .Select(x => x.LiveDataChannelId)
-                    .FirstOrDefault();
+                List<DashboardCellOverview> resultList = new List<DashboardCellOverview>();
 
-                var SpeedTimeList = context.LiveData1
-                    .Where(x => x.LiveDataChannelId == engspeedchannelID)
-                    .GroupBy(x => x.LocationTypeId)
-                    .Select(x => x.OrderByDescending(y => y.Time).FirstOrDefault())
-                    .Select(x => new
-                    {
-                        x.ChannelValue,
-                        x.Time,
-                        x.LocationTypeId
-                    })
-                    .ToList();
-
-                var torqueTimeList = context.LiveData1
-                    .Where(x => x.LiveDataChannelId == engtorquechannelID)
-                    .GroupBy(x => x.LocationTypeId)
-                    .Select(x => x.OrderByDescending(y => y.Time).FirstOrDefault())
-                    .Select(x => new
-                    {
-                        x.ChannelValue
-                    })
-                    .ToList();
-
-                var clttempTimeList = context.LiveData1
-                    .Where(x => x.LiveDataChannelId == coolantchannelID)
-                    .GroupBy(x => x.LocationTypeId)
-                    .Select(x => x.OrderByDescending(y => y.Time).FirstOrDefault())
-                    .Select(x => new
-                    {
-                        x.ChannelValue
-                    })
-                    .ToList();
-
-                List<List<string>> engList = new List<List<string>>();
                 for (int cellNo = 1; cellNo < 13; cellNo++)
                 {
+                    DashboardCellOverview cellInfo = new DashboardCellOverview();
+
+                    var qryresult = query(cellNo);
+                    //var TorqueTime = query("Eng_TorqueObs", cellNo);
+                    //var clttempTime = query("Eng_CltOutTemp", cellNo);
+
+                    cellInfo.lastUpdated = qryresult.lastUpdated;
+                    cellInfo.Speed = qryresult.SpeedValue;
+                    cellInfo.Torque = qryresult.TorqueValue;
+                    cellInfo.cltTemp = qryresult.TempValue;
+                
                     var engqry = context.Eng
                         .Where(x => x.LocationTypeId == cellNo)
                         .Select(x => new
@@ -118,11 +86,74 @@ namespace MODS.Pages
 
                     string engNo = (engqry == null) ? "UNKNOWN" : engqry.EngNumb;
 
-                    engList.Add(new List<string> { engNo, projectqry });
+                    cellInfo.engNo = engNo;
+                    cellInfo.Project = projectqry;
+                    resultList.Add(cellInfo);
                 }
-                return new JsonResult(JsonConvert.SerializeObject(new List<object> { SpeedTimeList, torqueTimeList, clttempTimeList, engList }));
+                return new JsonResult(JsonConvert.SerializeObject( resultList ));
             }
 
         }
+
+        private ValueTimePair query (int cell)
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                //ValueTimePair result = new ValueTimePair();
+                if (cell != 6)
+                {
+                    //int channelId = context.LiveDataChannelNames
+                    //    .Where(x => x.LiveDataChannelName == channel)   //7, 8 and 24
+                    //    .Select(x => x.LiveDataChannelId)
+                    //    .FirstOrDefault();
+
+                    //var result = context.LiveData1
+                    //.Where(x => x.LiveDataChannelId == channelId && x.LocationTypeId == cell)
+                    //.Select(x => new List<dynamic>
+                    //{
+                    //    x.ChannelValue,
+                    //    x.Time
+                    //})
+                    //.OrderByDescending(x => x[1]).FirstOrDefault();
+
+                    var result = context.LiveData1
+                    .Where(x => x.LiveDataChannelId == 7 && x.LocationTypeId == cell)
+                    .OrderByDescending(a => a.LiveDataId)
+                    .Select(x => new ValueTimePair
+                    {
+                        SpeedValue = Convert.ToDecimal(x.ChannelValue),
+                        TorqueValue = Convert.ToDecimal(x.ChannelValue),
+                        TempValue = Convert.ToDecimal(x.ChannelValue),
+                        lastUpdated = Convert.ToDateTime(x.Time)
+                    })
+                    .FirstOrDefault();
+
+                    //var result = from a in context.LiveData1
+                    //             where a.LiveDataChannelId == 7 || a.LiveDataChannelId == 8 || a.LiveDataChannelId == 24
+                    //             group a by a.LiveDataChannelId into grp
+                    //             select grp.OrderByDescending(a => a.LiveDataId).FirstOrDefault();
+
+                    //var result = context.LiveData1
+                    //             .Where(a =>  a.LiveDataChannelId == 7 || a.LiveDataChannelId == 8 || a.LiveDataChannelId == 24)
+                    //             .GroupBy(b =>  b.LocationTypeId)
+                    //             .Select(c => c.OrderByDescending(d => d.LiveDataId).FirstOrDefault())
+                    //             .ToList();
+
+                    //var result = context.LiveData1
+                    //    .Where(x => x.LiveDataChannelId == channelId && x.LocationTypeId == cell && x.Time == context.LiveData1.Where(z => z.LocationTypeId == cell).Max(y => y.Time))
+                    //    .Select(x => new List<dynamic>
+                    //    {
+                    //        x.ChannelValue,
+                    //        x.Time
+                    //    }).FirstOrDefault();
+                }
+                return new ValueTimePair();
+            }
+        }
+
+        //public JsonResult OnPostReadLogFiles()
+        //{
+            
+        //}
     }
 }

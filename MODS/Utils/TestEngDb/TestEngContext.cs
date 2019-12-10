@@ -8,6 +8,7 @@ namespace MODS.Utils.TestEngDb
     {
         public TestEngContext()
         {
+            this.Database.SetCommandTimeout(180);
         }
 
         public TestEngContext(DbContextOptions<TestEngContext> options)

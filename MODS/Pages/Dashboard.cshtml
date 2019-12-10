@@ -22,37 +22,37 @@
     <style>
         .flex-container {
             display: flex;
-            justify-content: center;
-            height: 400px;
-            align-items: center;
+            height: 500px;
         }
 
-            .flex-container > div {
-                /*display: flex;*/
-                background-color: #1e2963;
-                color: #ffffff;
-                margin: 10px;
-                padding: 5px;
-                font-size: 20px;
-                width: 250px;
-                height: 250px;
-            }
+        .flex-container > div {
+            
+        }
 
-        .boxheader {
-            border-bottom-style: double;
+        #PieChartDiv {
+            width: 60%;
+        }
+
+        #ServicesDiv {
+            width: 30%;
+            color: #000;
+            margin-bottom: 10px;
+            margin-left: 30px;
+            background-color: #fff;
+            box-sizing: border-box;
+            border-radius: 4px;
+            padding: 10px;
+            align-self: center;
+        }
+
+        #ServicesTitleDiv {
             font-weight: bold;
             font-size: 25px;
         }
 
-        .fontsmall{
+        .fontsmall {
             font-size: 10px;
         }
-
-        #main{
-            display: flex;
-            height: 500px;
-        }
-
     </style>
 
     <!--javascript-->
@@ -63,6 +63,16 @@
 </head>
 <body>
     <form method="post" autocomplete="off" spellcheck="false">
+
+        <div id="main" class="flex-container">
+            <div id="PieChartDiv"></div>
+            <div id="ServicesDiv">
+                <div id="ServicesTitleDiv">Services</div>
+                <hr />
+                <div id="ServicesBodyDiv"></div>
+            </div>
+        </div>
+
         @*<div class=" flex-container">
             <div id="cell1gauge">
                 <div class="boxheader">Cell 1</div>
@@ -152,8 +162,6 @@
                 <div id="lastupdated12" class="fontsmall">"<br />Last Updated: </div>
             </div>
         </div>*@
-
-        <div id="main"></div>
 
     </form>
         <script>
