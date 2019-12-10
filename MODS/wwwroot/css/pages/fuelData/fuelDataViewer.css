@@ -30,7 +30,7 @@
   height: 700px;
   border: none; }
 
-table {
+table:not(.ui-datepicker-calendar) {
   width: 100%;
   height: 700px; }
 
@@ -45,12 +45,15 @@ table input {
   max-width: 285px !important; }
 
 #fuelData tbody {
-  max-height: 655px !important;
+  max-height: 645px !important;
   overflow-y: scroll; }
 
-th, td, tr td:first-child, tr th:first-child {
-  min-width: 125px !important;
-  max-width: 125px !important; }
+#fuelData th, #fuelData td, #fuelData tr td:first-child, #fuelData tr th:first-child {
+  min-width: 126px !important;
+  max-width: 126px !important; }
+
+#fuelData tr {
+  width: 100%; }
 
 /*#tankDropDown {
     display: table;

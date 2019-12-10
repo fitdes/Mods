@@ -1,6 +1,9 @@
 ﻿@page
 @model MODS.Pages.DashboardModel
+@*@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery*@
 @{
+    //var token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken;
+
     //page title
     ViewData["Title"] = "Dashboard";
     //page address (for redirects)
@@ -13,7 +16,157 @@
 }
 
 <head>
+    <!--styling-->
+    <link href="~/css/site.min.css" rel="stylesheet" />
+    <link href="~/css/tileMenu.min.css" rel="stylesheet" />
+    <style>
+        .flex-container {
+            display: flex;
+            height: 500px;
+        }
+
+        .flex-container > div {
+            
+        }
+
+        #PieChartDiv {
+            width: 60%;
+        }
+
+        #ServicesDiv {
+            width: 30%;
+            color: #000;
+            margin-bottom: 10px;
+            margin-left: 30px;
+            background-color: #fff;
+            box-sizing: border-box;
+            border-radius: 4px;
+            padding: 10px;
+            align-self: center;
+        }
+
+        #ServicesTitleDiv {
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .fontsmall {
+            font-size: 10px;
+        }
+    </style>
+
+    <!--javascript-->
+    <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
+    <script type="text/javascript" src="~/js/charts/DashboardFuns.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
 </head>
 <body>
+    <form method="post" autocomplete="off" spellcheck="false">
+
+        <div id="main" class="flex-container">
+            <div id="PieChartDiv"></div>
+            <div id="ServicesDiv">
+                <div id="ServicesTitleDiv">Services</div>
+                <hr />
+                <div id="ServicesBodyDiv"></div>
+            </div>
+        </div>
+
+        @*<div class=" flex-container">
+            <div id="cell1gauge">
+                <div class="boxheader">Cell 1</div>
+                <div id="engSpeed1">Eng Speed: </div>
+                <div id="engtorque1">Eng Torque: </div>
+                <div id="clttemp1">Coolant Temp: </div>
+                <div id="lastupdated1" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell2gauge">
+                <div class="boxheader">Cell 2</div>
+                <div id="engSpeed2">Eng Speed: </div>
+                <div id="engtorque2">Eng Torque: </div>
+                <div id="clttemp2">Coolant Temp: </div>
+                <div id="lastupdated2" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell3gauge">
+                <div class="boxheader">Cell 3</div>
+                <div id="engSpeed3">Eng Speed: </div>
+                <div id="engtorque3">Eng Torque: </div>
+                <div id="clttemp3">Coolant Temp: </div>
+                <div id="lastupdated3" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell4gauge">
+                <div class="boxheader">Cell 4</div>
+                <div id="engSpeed4">Eng Speed: </div>
+                <div id="engtorque4">Eng Torque: </div>
+                <div id="clttemp4">Coolant Temp: </div>
+                <div id="lastupdated4" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell5gauge">
+                <div class="boxheader">Cell 5</div>
+                <div id="engSpeed5">Eng Speed: </div>
+                <div id="engtorque5">Eng Torque: </div>
+                <div id="clttemp5">Coolant Temp: </div>
+                <div id="lastupdated5" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell6gauge">
+                <div class="boxheader">Cell 6</div>
+                <div id="engSpeed6">Eng Speed: </div>
+                <div id="engtorque6">Eng Torque: </div>
+                <div id="clttemp6">Coolant Temp: </div>
+                <div id="lastupdated6" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+
+        </div>
+        <div class=" flex-container">
+            <div id="cell7gauge">
+                <div class="boxheader">Cell 7</div>
+                <div id="engSpeed7">Eng Speed: </div>
+                <div id="engtorque7">Eng Torque: </div>
+                <div id="clttemp7">Coolant Temp: </div>
+                <div id="lastupdated7" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell8gauge">
+                <div class="boxheader">Cell 8</div>
+                <div id="engSpeed8">Eng Speed: </div>
+                <div id="engtorque8">Eng Torque: </div>
+                <div id="clttemp8">Coolant Temp: </div>
+                <div id="lastupdated8" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell9gauge">
+                <div class="boxheader">Cell 9</div>
+                <div id="engSpeed9">Eng Speed: </div>
+                <div id="engtorque9">Eng Torque: </div>
+                <div id="clttemp9">Coolant Temp: </div>
+                <div id="lastupdated9" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell10gauge">
+                <div class="boxheader">Cell 10</div>
+                <div id="engSpeed10">Eng Speed: </div>
+                <div id="engtorque10">Eng Torque: </div>
+                <div id="clttemp10">Coolant Temp: </div>
+                <div id="lastupdated10" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell11gauge">
+                <div class="boxheader">Cell 11</div>
+                <div id="engSpeed11">Eng Speed: </div>
+                <div id="engtorque11">Eng Torque: </div>
+                <div id="clttemp11">Coolant Temp: </div>
+                <div id="lastupdated11" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+            <div id="cell12gauge">
+                <div class="boxheader">Cell 12</div>
+                <div id="engSpeed12">Eng Speed: </div>
+                <div id="engtorque12">Eng Torque: </div>
+                <div id="clttemp12">Coolant Temp: </div>
+                <div id="lastupdated12" class="fontsmall">"<br />Last Updated: </div>
+            </div>
+        </div>*@
+
+    </form>
+        <script>
+            //plotgauges();
+            //ajaxgetspeeds();
+            ajaxchartplot()
+        </script>
 </body>

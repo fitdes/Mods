@@ -7,6 +7,8 @@ using MODS.Utils.TestEngDb;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using MODS.Utils.FuelDataUtils;
+using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Utils.FormUtils
 {
@@ -468,6 +470,14 @@ namespace MODS.Utils.FormUtils
                     //fuel tank
                     case "tank_generic":
                         query = context.TankType.Select(x => x.TankType1).ToList();
+                        break;
+                    case "fuelpdftype":
+                        PdfDataTags.DataAndSourceDoc fuel_cert = http.HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
+                        query = new List<string> { FuelGlobalNames.gas_95, FuelGlobalNames.gas_98, FuelGlobalNames.gas_102, FuelGlobalNames.diesel};
+                        if (fuel_cert != null)
+                        {
+                            selectedValue = query.Where(x => x.Contains(fuel_cert.MetaData.FuelType)).FirstOrDefault();
+                        }
                         break;
                     //default
                     default:
