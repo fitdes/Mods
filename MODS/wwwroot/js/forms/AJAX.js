@@ -696,3 +696,25 @@ function testRecordCheckTank() {
         }
     });
 };
+
+function fuelTypeTableBuild(fuelType) {
+    var pathname = window.location.pathname;
+    var handler = "?handler=BuildEmptyHtmlTable";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'HTML',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        data: {
+            fuelType: fuelType
+        },
+        success: function (data) {
+            var tableobj = document.getElementById('fuelData');
+            tableobj.innerHTML = data;
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
+};
