@@ -23,7 +23,7 @@ function GetTableData(tableName) {
         success: function (retData) {
             JsonToHtmlTable(retData, elementId);
             AddClickHandlers(elementId);
-            //AddSearch(elementId);
+            AddSearch(elementId);
             //FilterOptions(elementId);
             //FilterOn();
         },
