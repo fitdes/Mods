@@ -80,9 +80,9 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 plotHeatMap(id);
             })
         }
-        else {
-            document.getElementById("engSelect").setAttribute("hidden");
-        }
+        //else {
+        //    document.getElementById("engSelect").setAttribute("hidden");
+        //}
     } // end of full refresh
 
     chartArray = window.chartData[engSeries].ResSqlRes;
