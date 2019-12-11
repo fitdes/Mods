@@ -1,15 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using MODS.Utils.EngineTestRecordUtils;
-using MODS.Utils.FormUtils;
-using MODS.Utils.SessionUtils;
-using MODS.Utils.TableUtils;
 using MODS.Utils.TestEngDb;
 using MODS.Pages.Services.Charting;
 using Newtonsoft.Json;
@@ -21,57 +15,33 @@ namespace MODS.Pages
 {
     public class DashboardModel : PageModel
     {
-
-        public JsonResult OnPostGetSpeedNow(int cell)
-        {
-            using (TestEngContext context = new TestEngContext())
-            {
-                DateTime now = DateTime.Now.AddMinutes(-1).AddSeconds(-DateTime.Now.Second);
-
-                int engspeedchannelID = context.LiveDataChannelNames
-                    .Where(x => x.LiveDataChannelName == "Eng_Speed")
-                    .Select(x => x.LiveDataChannelId)
-                    .FirstOrDefault();
-
-                var SpeedTimeList = context.LiveData1
-                    .Where(x => x.LocationTypeId == cell && x.LiveDataChannelId == engspeedchannelID)
-                    .OrderByDescending(x => x.Time)
-                    .Select(x=> new {
-                        speed = x.ChannelValue,
-                        x.Time
-                    })
-                    .FirstOrDefault();
-                return new JsonResult(SpeedTimeList);
-            }
-            
-        }
-
         public JsonResult OnPostGetData()
         {
             List<DashboardCellOverview> resultList = new List<DashboardCellOverview>();
             using (TestEngContext context = new TestEngContext())
             {
+                //DateTime date2weeksago = DateTime.Now.AddDays(-14);
                 for (int cellNo = 1; cellNo < 13; cellNo++)
                 {
                     DashboardCellOverview cellInfo = new DashboardCellOverview();
                     if (new int[] {1,2,3,4,5,7,8,9,10,12}.Contains(cellNo))
                     {
                         var lastDate = context.LiveData1
-                                .Where(x => x.LocationTypeId == cellNo && x.LiveDataChannelId == 7)
+                                .Where(x => x.LocationTypeId == cellNo/* && Convert.ToDateTime(x.Time) > date2weeksago*/)
                                 .OrderByDescending(x => x.LiveDataId)
                                 .Select(x => x.Time)
                                 .FirstOrDefault();
 
                         DateTime LDate = Convert.ToDateTime(lastDate);
 
-                        var SpeedTime = query("Eng_Speed", cellNo, context, LDate);
-                        var TorqueTime = query("Eng_TorqueObs", cellNo, context, LDate);
-                        var clttempTime = query("Eng_CltOutTemp", cellNo, context, LDate);
+                        var Speed = query("Eng_Speed", cellNo, context, LDate);
+                        var Torque = query("Eng_TorqueObs", cellNo, context, LDate);
+                        var clttemp = query("Eng_CltOutTemp", cellNo, context, LDate);
 
-                        cellInfo.lastUpdated = SpeedTime.lastUpdated;
-                        cellInfo.Speed = SpeedTime.Value;
-                        cellInfo.Torque = TorqueTime.Value;
-                        cellInfo.cltTemp = clttempTime.Value;
+                        cellInfo.lastUpdated = LDate;
+                        cellInfo.Speed = Speed;
+                        cellInfo.Torque = Torque;
+                        cellInfo.cltTemp = clttemp;
 
                         var engqry = context.Eng
                             .Where(x => x.LocationTypeId == cellNo)
@@ -103,7 +73,7 @@ namespace MODS.Pages
             return new JsonResult(JsonConvert.SerializeObject(resultList));
         }
 
-        private ValueTimePair query(string channel, int cell, TestEngContext context, DateTime thisDate)
+        private decimal query(string channel, int cell, TestEngContext context, DateTime thisDate)
         {
             int channelId = context.LiveDataChannelNames
                 .Where(x => x.LiveDataChannelName == channel)   //7, 8 and 24
@@ -112,12 +82,7 @@ namespace MODS.Pages
 
             var result = context.LiveData1
             .Where(x => x.LiveDataChannelId == channelId && x.LocationTypeId == cell && x.Time == thisDate)
-            .Select(x => new ValueTimePair
-            {
-                Value = Convert.ToDecimal(x.ChannelValue),
-                lastUpdated = Convert.ToDateTime(x.Time)
-            })
-            .FirstOrDefault();
+            .Select(x => x.ChannelValue).FirstOrDefault();
 
             //var result = context.LiveData1
             //.Where(x => x.LiveDataChannelId == channelId && x.LocationTypeId == cell)
@@ -159,12 +124,16 @@ namespace MODS.Pages
             //        lastUpdated = Convert.ToDateTime(x.Time)
             //    }).FirstOrDefault();
 
-            return result;
+            return Convert.ToDecimal(result);
         }
 
-        //public JsonResult OnPostReadLogFiles()
-        //{
-            
-        //}
+        public JsonResult OnPostGetServiceStatus()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                var result = context.Services.Select(a => a).ToList();
+                return new JsonResult(JsonConvert.SerializeObject(result));
+            }
+        }
     }
 }

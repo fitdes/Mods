@@ -122,9 +122,7 @@ function ajaxchartplot() {
                 temp =  dataArr[params.dataIndex].cltTemp;
                 engNo = dataArr[params.dataIndex].engNo;
                 project = dataArr[params.dataIndex].Project;
-                datetime = dataArr[params.dataIndex].lastUpdated.toString().split('T');
-                var dateArr = datetime[0].split('-');
-                datetime[0] = dateArr[2] + "-" + dateArr[1] + "-" + dateArr[0];
+                datetime = dateCorrector(dataArr[params.dataIndex].lastUpdated.toString());
             }
             option.title.text = "Cell " + cellNo + "\n\nEngine No: " + engNo + "\nProject: " + project + "\n\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C\n\nLast Updated:\n" + datetime[1] + "\n" + datetime[0];
         } else {
@@ -158,9 +156,16 @@ function plotAllCells() {
     piehandler.setOption(option);
 }
 
-function readLogFiles() {
+function dateCorrector(datetime) {
+    var _datetime = datetime.split('T');
+    var _datetimeArr = _datetime[0].split('-');
+    _datetime[0] = _datetimeArr[2] + "-" + _datetimeArr[1] + "-" + _datetimeArr[0];
+    return _datetime;
+}
+
+function ajaxServiceStatus() {
     var pathname = window.location.pathname;
-    var handler = "?handler=ReadLogFiles";
+    var handler = "?handler=GetServiceStatus";
     var actionpath = pathname + handler;
     $.ajax({
         dataType: 'json',
@@ -169,7 +174,14 @@ function readLogFiles() {
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         success: function (data) {
             dataArr = $.parseJSON(data);
-
+            var str = "";
+            for (i = 0; i < dataArr.length; i++) {
+                var service = dataArr[i];
+                var datetime = dateCorrector(service.ServicesLastMessageTime);
+                var Errordatetime = dateCorrector(service.ServicesLastErrorTime);
+                str += service.ServicesName + "<br/>Last Message: " + service.ServicesLastMessage + " (" + datetime[1] + " " + datetime[0] + ")<br/>Last Error Message: " + service.ServicesLastErrorMessage + " (" + Errordatetime[1] + " " + Errordatetime[0] + ")<br/>" + "<br/>"
+            }
+            document.getElementById('ServicesBodyDiv').innerHTML = str;
         },
         error: function () {
             alert("AJAX Request Failed");

@@ -72,11 +72,11 @@ namespace MODS.Pages.Services.Charting
         public string Project { get; set; }
     }
 
-    public class ValueTimePair
-    {
-        public DateTime lastUpdated { get; set; }
-        public decimal Value { get; set; }
-    }
+    //public class ValueTimePair
+    //{
+    //    public DateTime lastUpdated { get; set; }
+    //    public decimal Value { get; set; }
+    //}
 
     #endregion
 }
