@@ -27,9 +27,10 @@
     <script type="text/javascript" src="~/js/charts/resPlotListeners.js"></script>
     <script type="text/javascript" src="~/js/charts/resPlotFuns.js"></script>
     <script type="text/javascript" src="~/js/charts/resPlotEngSelector.js"></script>
+
     <!-- table js -->
-    <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
-    <script type="text/javascript" src="~/js/forms/table/tableFunctionsSimplified.js"></script>
+    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
+    <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
 
     <!-- ref jQuery ui scripts for slider inputs -->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
@@ -37,10 +38,6 @@
 
     <!--charting-->
     <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
-
-    <!--table js-->
-    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
-    <script type="text/javascript" src="~/js/forms/table/tableJsonToHtml.js"></script>
 
     <!--date picker-->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
@@ -54,47 +51,41 @@
 
 <body>
 
-    <form onsubmit="return false;" method="post" autocomplete="off" spellcheck="false">
-        <div>
-            <div class="accordionTextDiv aP_left_third">
-                <div class="accordionTextDiv">Component:</div>
-                <select class="formInput thirdWide filterInput" id="residencyPlot_component_dropDown">
+    <form onSubmit="return false;" method="post" autocomplete="off" spellcheck="false">
+        <div class="configList">
+
+            <div class="accordionTextDiv">
+                Component:
+                <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
-
-                <div class="accordionTextDiv">Location:</div>
-                <select class="formInput thirdWide filterInput" id="residencyPlot_location_dropDown">
-                    @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.CellDropDownHTML()))
-                </select>
             </div>
+            <br />
 
-            <div class="formSubmitButtonDiv">
-
+            <div class="filterSortDiv">
+                <div class="accordionTextDiv" id="filterTable"></div>
             </div>
+            <br />
 
-            <div class="formSubmitButtonDiv" id="jsTest">
-
+            <div class="accordionTextDiv">
+                Filter on:
+                <select class="dropdownLarge globalText" id="chanSelect"></select>
             </div>
+            <br />
+
+            <div class="accordionTextDiv">
+                <div id="chanFilter"></div>
+            </div>
+            <br />
+
         </div>
 
-        @*<div class="accordionTextDiv" id="residencyPlot_filter_1">
-                Engine Id:
-            </div>
-            <select class="formInput thirdWide" id="residencyPlot_componentId_dropDown" asp-for="_internalResidency.EngId"></select>
-            <span asp-validation-for="_internalResidency.EngId"></span>*@
-        @*</div>*@
+        <hr />
 
-        @*<div class="accordionTextDiv aP_right">
-                Filtering
-                <div class="formSubmitButtonDiv">
-                        <button class="formSubmitButton fB1 plotData" id="residency" type="button" asp-page-handler="Submit">Submit</button>
-                    </div>
-            </div>*@
-        <br />
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="accordionDiv">
-                @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
+                @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
                 <div class="tableDiv" style="max-height:400px;">
                     <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
                 </div>
@@ -120,8 +111,8 @@
 
     <script>
         resPlotListeners();
-        tableListeners("view");
-        generateSortFilter("view", false);
+       // tableListeners("view");
+        //generateSortFilter("view", false);
     </script>
 
     @section scripts {

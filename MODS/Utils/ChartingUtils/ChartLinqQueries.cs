@@ -60,11 +60,10 @@ namespace MODS.Tools
             return chartDatas;
         }
 
-        public static List<ResFinToJson> GetResidencyData(TestEngContext context, int locID, int itemID, string tableName)
+        public static List<ResFinToJson> GetResidencyData(TestEngContext context, int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
 
-            int _locId = Convert.ToInt16(locID);
             int _itemId = Convert.ToInt16(itemID);
 
             List<dynamic> query = new List<dynamic>();
@@ -75,32 +74,32 @@ namespace MODS.Tools
             switch (tableName)
             {
                 case "eng":
-                    queryNew = ResidencyLinqQueries.EngSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.EngSelect(context, itemID);
                     break;
                 case "cam":
-                    queryNew = ResidencyLinqQueries.CamSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.CamSelect(context, itemID);
                     break;
                 case "dyn":
-                    queryNew = ResidencyLinqQueries.DynSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.DynSelect(context, itemID);
                     break;
                 case "hea":
-                    queryNew = ResidencyLinqQueries.HeaSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.HeaSelect(context, itemID);
                     break;
                 case "inj":
-                    queryNew = ResidencyLinqQueries.InjSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.InjSelect(context, itemID);
                     break;
                 case "tur":
-                    queryNew = ResidencyLinqQueries.TurSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.TurSelect(context, itemID);
                     break;
                 case "pis":
-                    queryNew = ResidencyLinqQueries.PisSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.PisSelect(context, itemID);
                     break;
                 default:
-                    queryNew = ResidencyLinqQueries.EngSelect(context, locID, itemID);
+                    queryNew = ResidencyLinqQueries.GenSelect(context, itemID);
                     break;
             }
 
-            // Add sum of results in preparation of multiple engines being used on a component
+            // Create structure to hold engine-specific and total values
             List<ResFinToJson> resFinToJsons = MergeResData.CombineResJsonStrucs(queryNew);
 
             //return resData;

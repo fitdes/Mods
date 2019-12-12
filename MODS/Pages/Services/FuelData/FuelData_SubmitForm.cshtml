@@ -14,10 +14,11 @@
     byte[] pdfArray;
     string base64PDF = string.Empty;
     string fileName = string.Empty;
-    string fuelType = "N/A";
-    string fuelBlend = "If you believe this is a fault please contact Test Engineering.";
-    string date = "Incompatible pdf, please choose another.";
-    string pdfName = string.Empty;
+    string fuelType;
+    string fuelBlend = "";
+    string date = DateTime.Now.Date.ToShortDateString();
+    string pdfName = HttpContext.Session.GetString("pdfname");
+    string warning = "Incompatable PDF, please enter values manually";
     Microsoft.AspNetCore.Html.IHtmlContent tableHtml = null;
     //pdf name
     //PdfDataTags.DataAndSourceDoc pdf = null;
@@ -35,41 +36,71 @@
         fuelBlend = dataandSourceDoc.MetaData.FuelBlend;
         date = dataandSourceDoc.MetaData.Date;
 
+        warning = "";
+
         tableHtml = Html.Raw(Model.BuildHtmlTable());
         //pdf name
         //pdf = HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-        pdfName = dataandSourceDoc.MetaData.FileName;
+        //pdfName = dataandSourceDoc.MetaData.FileName;
     }
     else
     {
-
+        tableHtml = Html.Raw(Model.BuildEmptyHtmlTable("95 E10"));
     }
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
-    
+
 }
 
 <head>
-    <script type="text/javascript" src="~/js/forms/fuelData/fuelListeners.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+    <script type="text/javascript" src="~/js/forms/fuelData/fuelListeners.js"></script>
+
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/fuelData/fuelDataViewer.min.css" />
+
+    <!--date picker-->
+    <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
+    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
 </head>
 
 <body>
     <form method="post" autocomplete="off" spellcheck="false">
 
         <div class="fuelDataDiv" id="data">
-            <div class="formTextDiv">Date:</div>
+            @*<div class="formTextDiv">Date:</div>
             <div>@date</div><br />
             <div class="formTextDiv">Fuel Type:</div>
             <div>@fuelType</div><br />
             <div class="formTextDiv">Fuel Blend:</div>
-            <div>@fuelBlend</div>
+            <div>@fuelBlend</div>*@
+            <div>
+                <div>
+                    <div class="formTextDiv">Date<span style="color: red">*</span>:</div>
+                    <span asp-validation-for="date"></span>
+                    <input class="formInput fullWidth" id="fuelDateInput" value="@date" asp-for="date" />
+                </div>
+                <div>
+                    <div class="formTextDiv">Fuel Type<span style="color: red">*</span>:</div>
+                    <span asp-validation-for="fuelpdftype"></span>
+                    <select class="formInput fullWidth" id="fuelTypeDropDown" asp-for="fuelpdftype">
+                        @Html.Raw(FormInputs.DropDowns("fuelpdftype"))
+                    </select>
+                </div>
+                <div>
+                    <div class="formTextDiv">Fuel Blend<span style="color: red">*</span>:</div>
+                    <span asp-validation-for="fuelblend"></span>
+                    <input class="formInput fullWidth" id="fuelDateInput" type="text" value="@fuelBlend" asp-for="fuelblend" />
+                </div>
+                <div class="formTextDiv"><span style="color: red; font-weight: bold; font-size: 16px">@warning</span></div>
+            </div>
         </div>
         <hr />
         <div class="fuelDataDiv" id="fuelInfo">
             <div id="left">
-                <table id="fuelData">@tableHtml</table>
+                
+                <div>
+                    <table id="fuelData">@tableHtml</table>
+                </div>
             </div>
             <div id="right">
                 <iframe class="formPdfInput" src="~/pdf/@pdfName#toolbar=0&zoom=140"></iframe>
@@ -90,7 +121,7 @@
 
     </form>
     <script>
-        onLoad();
+        fuelListeners();
     </script>
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")

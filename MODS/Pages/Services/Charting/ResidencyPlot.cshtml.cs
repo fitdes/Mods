@@ -29,12 +29,12 @@ namespace MODS.Pages.Services.Charting
 
 
         // Called from ajaxPlotHeatMap, collects data from row click handler
-        public IActionResult OnPostBindChartData(int cellId, int itemId, string componentName)
+        public IActionResult OnPostBindChartData(int itemId, string componentName)
         {
             List<ResFinToJson> residencyData = new List<ResFinToJson>();
             using (TestEngContext context = new TestEngContext())
             {
-                residencyData = ChartLinqQueries.GetResidencyData(context, cellId, itemId, componentName);
+                residencyData = ChartLinqQueries.GetResidencyData(context, itemId, componentName);
             }
 
             //   var resdata = JsonConvert.SerializeObject(residencyData, Formatting.None);
