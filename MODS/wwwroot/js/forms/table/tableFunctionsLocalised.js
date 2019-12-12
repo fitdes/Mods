@@ -147,7 +147,7 @@ function AddSearch(elementId) {
             });
         });
         // Common search box html
-        var filterTableHtml = "<input onSubmit='return false;' class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search all...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search all...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
