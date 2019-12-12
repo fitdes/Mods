@@ -147,7 +147,7 @@ function AddSearch(elementId) {
             });
         });
         // Common search box html
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search all...'><br>";
+        var filterTableHtml = "<input onSubmit='return false;' class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search all...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -186,9 +186,11 @@ function FilterOn(elementId, column) {
     $('#chanFilter').empty();
     // If numeric then get min/max
     if (window.TableSort(column)) {
+        $('#chanFilter').append("<div class='slidecontainer'>  <input type='range' min='1' max='100' value='50' class='slider' id='myRange'></div>");
+    }
+    else {
 
-    };
+    }
     // All - Get distinct values
-
-   $('#chanFilter').append("<div class='slidecontainer'>  <input type='range' min='1' max='100' value='50' class='slider' id='myRange'></div>");
+   
 }

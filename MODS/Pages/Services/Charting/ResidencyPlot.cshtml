@@ -51,7 +51,7 @@
 
 <body>
 
-    <form method="post" autocomplete="off" spellcheck="false">
+    <form onSubmit="return false;" method="post" autocomplete="off" spellcheck="false">
         <div class="configList">
 
             <div class="accordionTextDiv">
@@ -60,29 +60,25 @@
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
             </div>
+            <br />
 
             <div class="filterSortDiv">
                 <div class="accordionTextDiv" id="filterTable"></div>
             </div>
-
             <br />
 
-            @*<div class="accordionTextDiv">
-                    Filter on:
-                    <select class="dropdownLarge globalText" id="chanSelect"></select>
-                </div>*@
-
+            <div class="accordionTextDiv">
+                Filter on:
+                <select class="dropdownLarge globalText" id="chanSelect"></select>
+            </div>
             <br />
 
             <div class="accordionTextDiv">
                 <div id="chanFilter"></div>
             </div>
-
             <br />
 
         </div>
-
-
 
         <hr />
 
