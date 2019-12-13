@@ -29,20 +29,20 @@
             
         }
 
-        #PieChartDiv {
+        #CellOverviewDiv {
             width: 60%;
         }
 
         #ServicesDiv {
             width: 40%;
-            color: #000;
+            /*color: #000;
             margin-bottom: 10px;
-            /*margin-left: 30px;*/
+            margin-left: 30px;
             background-color: #fff;
             box-sizing: border-box;
             border-radius: 4px;
             padding: 10px;
-            align-self: center;
+            align-self: center;*/
         }
 
         #ServicesTitleDiv {
@@ -65,11 +65,11 @@
     <form method="post" autocomplete="off" spellcheck="false">
 
         <div id="main" class="flex-container">
-            <div id="PieChartDiv"></div>
+            <div id="CellOverviewDiv"></div>
             <div id="ServicesDiv">
-                <div id="ServicesTitleDiv">Services</div>
+                @*<div id="ServicesTitleDiv"></div>
                 <hr />
-                <div id="ServicesBodyDiv"></div>
+                <div id="ServicesBodyDiv"></div>*@
             </div>
         </div>
 
@@ -167,7 +167,7 @@
         <script>
             //plotgauges();
             //ajaxgetspeeds();
-            ajaxchartplot()
-            ajaxServiceStatus()
+            plotCellOverview();
+            plotServices();
         </script>
 </body>

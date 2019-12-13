@@ -2985,6 +2985,8 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.ServicesLastMessageTime).HasColumnType("smalldatetime");
 
+                entity.Property(e => e.ServicesLastUpdated).HasColumnType("smalldatetime");
+
                 entity.Property(e => e.ServicesName)
                     .HasMaxLength(50)
                     .IsUnicode(false);

@@ -11,5 +11,6 @@ namespace MODS.Utils.TestEngDb
         public string ServicesLastMessage { get; set; }
         public DateTime? ServicesLastErrorTime { get; set; }
         public string ServicesLastErrorMessage { get; set; }
+        public DateTime? ServicesLastUpdated { get; set; }
     }
 }

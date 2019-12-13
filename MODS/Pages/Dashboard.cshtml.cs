@@ -15,7 +15,7 @@ namespace MODS.Pages
 {
     public class DashboardModel : PageModel
     {
-        public JsonResult OnPostGetData()
+        public JsonResult OnPostGetCellData()
         {
             List<DashboardCellOverview> resultList = new List<DashboardCellOverview>();
             using (TestEngContext context = new TestEngContext())
