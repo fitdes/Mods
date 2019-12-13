@@ -22,7 +22,12 @@ function AddClickHandlers(elementId) {
     
     // Holds table sort info
     window.tableSort = new Object();
+    // Holds unique values from each column
+    window.tableUnique = new Object();
+
     for (var i = 0; i < headCells.length; i++) {
+        // New array to hold unique entries
+        var colArray = [];
         // Simple sort function
         headCells[i].onclick = function () {
             return function () {
@@ -36,13 +41,19 @@ function AddClickHandlers(elementId) {
         // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
         for (r = 1; r < rows.length; r++) {
             var cellVal = rows[r].cells[i].innerHTML;
-            if (!isDecimal(rows[r].cells[i].innerHTML)) {
+            // Add to colArray if doesn't exist
+            if (colArray.indexOf(cellVal) == -1) {
+                colArray.push(cellVal);
+            }
+            if (!isDecimal(cellVal)) {
                 colIsDec = false;
-                break;
             }            
         }
         // Stores indicator for filter function type
         window.tableSort[i] = colIsDec;
+        // Stores unique options in an array
+        colArray = 
+        window.tableUnique[i] = colArray;
     }
     // Row click handler with plotData action
     for (i = 1; i < rows.length; i++) {
@@ -134,7 +145,7 @@ function isDecimal(obj) {
 }
 
 // Filter entire table on text box entry
-function AddSearch(elementId) {
+function AddSearchBox(elementId) {
     // Only load on page load
     if (hasLoaded === false) {
         $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
@@ -147,7 +158,7 @@ function AddSearch(elementId) {
             });
         });
         // Common search box html
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search all...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search table...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -159,38 +170,94 @@ function AddSearch(elementId) {
 function FilterOptions(elementId) {
     // Variable for header names;
     var colHeaders = [];
+    // Select dropdown element
+    var dDown = document.getElementById("chanSelect");
     // Clear any previous entries
-    $('#chanSelect').empty();
+    $(dDown).empty();
     var tabEl = document.getElementById(elementId);
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
     // Make list of live headers
-    colHeaders.push("Select column");
+    colHeaders.push("Select field...");
     for (var i = 0; i < headCells.length; i++) {
         colHeaders.push(headCells[i].innerHTML);
     };
     // Create drop-down of headers
     var _select = $('<select>');
     $.each(colHeaders, function (val, text) {
-        $('#chanSelect').append(new Option(text, val));
+        $(dDown).append(new Option(text, val));
     });
-    //setTimeout(function () {
-    //    FilterOn();
-    //},1000);
 }
 
+
 // Creates filter inputs based on selected column of table element
-function FilterOn(elementId, column) {
+function FilterOn(column) {
+// Get elements
+    var chanFiltNumEl = document.getElementById("chanFiltSlider");
+    var dDownEl = document.getElementById("chanFiltString");
+
+    var filter = document.getElementById("filterUsing");
+    var numMinEl = document.getElementById("slideMin");
+    var numMaxEl = document.getElementById("slideMax");
+
+    var columnSelect = column - 1;
+
     // Clear to start
-    $('#chanFilter').empty();
-    // If numeric then get min/max
-    if (window.TableSort(column)) {
-        $('#chanFilter').append("<div class='slidecontainer'>  <input type='range' min='1' max='100' value='50' class='slider' id='myRange'></div>");
+    $(chanFiltNumEl).empty();
+    
+    $(dDownEl).empty();
+
+    $.each(window.tableUnique[columnSelect], function (val, text) {
+        $(dDownEl).append(new Option(text, val));
+    });
+    $(filter).html(window.tableUnique[columnSelect][0]);
+
+    // If numeric then add filter slider
+    if (window.tableSort[columnSelect] == true) {
+        $(chanFiltNumEl).css("visibility", "visible");
+        var filtMin = Math.min.apply(Math, window.tableUnique[columnSelect]);
+        var filtMax = Math.max.apply(Math, window.tableUnique[columnSelect]);
+        $(filter).html(filtMin);
+        $(numMinEl).html(filtMin);
+        $(numMaxEl).html(filtMax);
+        $(function () {
+            $(chanFiltNumEl).slider({
+                range: true,
+                min: filtMin,
+                max: filtMax,
+                values: [filtMin, filtMax],
+                // value: 250,
+                step: 1,
+                slide: function (event, ui) {
+                    $(filter).html("Range: " + ui.values[0] + " - " + ui.values[1]);
+                    $(numMinEl).html(ui.values[0]);
+                    $(numMaxEl).html(ui.values[1]);
+                }
+            });
+        });
     }
     else {
-
+        $(chanFiltNumEl).css("visibility", "hidden");
+        // $("#filterSection").css("visibility", "visible");
     }
-    // All - Get distinct values
-   
+
+    SingleOptionDropdownListener();
+}
+
+function SingleOptionDropdownListener() {
+    var dDownElement = $("#chanFiltString");
+    var filter = $("#filterUsing");
+    // Display filter options depending on column contents
+    dDownElement.on("click", function () {
+        SingleOptionSelection(dDownElement, filter);
+    });
+    dDownElement.on("change", function () {
+        SingleOptionSelection(dDownElement, filter);
+    });
+};
+
+function SingleOptionSelection(dDownElement, output) {
+    var selection = "Matches: " + dDownElement.children("option:selected").text();
+    output.html(selection);
 }

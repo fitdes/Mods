@@ -24,13 +24,14 @@
     <script type="text/javascript" src="~/js/accordionMenu.js"></script>
 
     <!-- residency plot js -->
-    <script type="text/javascript" src="~/js/charts/resPlotListeners.js"></script>
-    <script type="text/javascript" src="~/js/charts/resPlotFuns.js"></script>
-    <script type="text/javascript" src="~/js/charts/resPlotEngSelector.js"></script>
+    <script type="text/javascript" src="~/js/charts/resPlotListeners.js" async></script>
+    <script type="text/javascript" src="~/js/charts/resPlotFuns.js" async></script>
+    <script type="text/javascript" src="~/js/charts/resPlotEngSelector.js" async></script>
 
     <!-- table js -->
-    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
-    <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
+    <script type="text/javascript" src="~/js/forms/table/tableData.js" async></script>
+    <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js" async></script>
+
 
     <!-- ref jQuery ui scripts for slider inputs -->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
@@ -55,28 +56,46 @@
         <div class="configList">
 
             <div class="accordionTextDiv">
-                Component:
-                <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
-                    @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
-                </select>
+                Component table:
             </div>
-            <br />
+            <select class="dropdownLarge globalText aP_left" id="residencyPlot_component_dropDown">
+                @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
+            </select>
 
-            <div class="filterSortDiv">
+
+            <div class="filterSortDiv aP_right_third">
                 <div class="accordionTextDiv" id="filterTable"></div>
             </div>
-            <br />
+
+        </div>
+        <hr />
+
+        <div class="configList" id="filterSection">
 
             <div class="accordionTextDiv">
-                Filter on:
-                <select class="dropdownLarge globalText" id="chanSelect"></select>
+                Filter column:
+                <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
             </div>
-            <br />
 
             <div class="accordionTextDiv">
-                <div id="chanFilter"></div>
+                Must match:
+                <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
             </div>
-            <br />
+
+
+            <div class="accordionTextDiv">
+                Value range:
+                <div style="margin: 12px 12px 0px 12px;" id="chanFiltSlider"></div>
+
+            </div>
+
+            <div class="accordionTextDiv">
+                <a id="slideMin" hidden></a>
+                <a id="slideMax" hidden></a>
+                <a id="filterUsing"></a>
+                <button style="float:right" class="buttonSmall filtData">Filter</button>
+
+            </div>
 
         </div>
 

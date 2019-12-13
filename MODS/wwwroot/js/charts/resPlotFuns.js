@@ -80,9 +80,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 plotHeatMap(id);
             })
         }
-        //else {
-        //    document.getElementById("engSelect").setAttribute("hidden");
-        //}
     } // end of full refresh
 
     chartArray = window.chartData[engSeries].ResSqlRes;
@@ -98,7 +95,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         var engSerial = window.chartData[engSeries].EngineSerial;
     }
-
 
     var titleText;
     if (engNum == '0') {
@@ -118,7 +114,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         titleText = "Engine " + engSerial;
     }
     titleText = titleText + " (minutes)"
-
 
     var xAxisArray = [];
     var yAxisArray = [];

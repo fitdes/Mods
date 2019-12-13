@@ -1,4 +1,6 @@
-﻿function resPlotListeners() {
+﻿var lastIndex = "";
+
+function resPlotListeners() {
     // first load
     idDropDown();
     idText(); // Also builds table via AJAX - should be default method to minimise code base 22/10/19
@@ -17,6 +19,19 @@
     // select ID depending on component
     $("#residencyPlot_component_dropDown").on("change", function () {
         idText();
+    });
+
+    var dDownElement = document.getElementById("chanSelect");
+    // Display filter options depending on column contents
+    $(dDownElement).on("change", function () {
+        var selection = dDownElement.selectedIndex;
+        if (selection > 0) {
+            if (selection != lastIndex) {
+                FilterOn(selection);
+            }
+            lastIndex = selection;
+            $("#filterSection").css("visibility", "visible");
+        }
     });
 
     // select engine which has existed
