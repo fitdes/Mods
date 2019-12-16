@@ -25,6 +25,7 @@ function GetTableData(tableName) {
             AddClickHandlers(elementId);
             AddSearchBox(elementId);
             FilterOptions(elementId);
+
         },
         error: function () {
             alert("Table build failed");

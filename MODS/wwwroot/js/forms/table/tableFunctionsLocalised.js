@@ -10,16 +10,23 @@
 var colSortOrder;
 // Prevents double-loading (of search box)
 var hasLoaded = false;
+// Filter vars
+var filtMin;
+var filtMax;
+var filtMatch;
 
 // Header and Row click handlers
 // rowClickFun used to define row-click action
 function AddClickHandlers(elementId) {
     // Set element
     var tabEl = document.getElementById(elementId);
+    // Hide filters
+    ResetTableFilters();
+
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
-    
+
     // Holds table sort info
     window.tableSort = new Object();
     // Holds unique values from each column
@@ -32,27 +39,28 @@ function AddClickHandlers(elementId) {
         headCells[i].onclick = function () {
             return function () {
                 var col = this.cellIndex;
-               TableSort(tabEl, col);
+                SortTable(tabEl, col);
             };
         }(headCells[i]);
         // Add filter fields from header names
-        var colHead = headCells[i].innerHTML;        
+        // var colHead = headCells[i].innerHTML;        
         var colIsDec = true;
         // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
         for (r = 1; r < rows.length; r++) {
-            var cellVal = rows[r].cells[i].innerHTML;
+            var cellVal = rows[r].cells[i].innerText;
+
             // Add to colArray if doesn't exist
             if (colArray.indexOf(cellVal) == -1) {
                 colArray.push(cellVal);
             }
             if (!isDecimal(cellVal)) {
                 colIsDec = false;
-            }            
+            }
         }
         // Stores indicator for filter function type
         window.tableSort[i] = colIsDec;
         // Stores unique options in an array
-        colArray = 
+        colArray = SortArray(colArray);
         window.tableUnique[i] = colArray;
     }
     // Row click handler with plotData action
@@ -81,7 +89,7 @@ function AddClickHandlers(elementId) {
 }
 
 // Provides a function to sort the table by column selected based off: https://www.w3schools.com/howto/tryit.asp?filename=tryhow_js_sort_table
-function TableSort(tabEl, col) {
+function SortTable(tabEl, col) {
     if (tabEl != undefined) {
         var table, rows, switching, i, x, y, shouldSwitch;
         var table = tabEl;
@@ -120,6 +128,26 @@ function TableSort(tabEl, col) {
     };
 }
 
+function SortArray(inArray) {
+    var switching, shouldSwitch;
+    switching = true;
+    while (switching) {
+        switching = false;
+        for (var i = 0; i < (inArray.length - 1) ; i++) {
+            shouldSwitch = false;
+            if (CustomSort(inArray[i], inArray[i + 1])) {
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            inArray.splice(i, 2, inArray[i + 1], inArray[i])
+            switching = true;
+        }
+    }
+    return inArray;
+}
+
 // Determines order of strings and numbers
 function CustomSort(a, b) {
     if (isDecimal(a) && isDecimal(b)) {
@@ -137,7 +165,7 @@ function CustomSort(a, b) {
 // Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
 function isDecimal(obj) {
     if (obj == "" || typeof obj === 'undefined') {
-        return false;
+        return true; // was 'false' but this meant columns with blank entries were treated as strings by default
     }
     var realStringObj = obj && obj.toString();
     obj = obj.replace(/,/, "."); // Replaces all commas with decimal places if present
@@ -165,9 +193,46 @@ function AddSearchBox(elementId) {
     hasLoaded = true;
 }
 
+function AddFilterLevel() {
+
+
+    /// https://stackoverflow.com/questions/43622127/filtering-table-multiple-columns/43622296
+
+
+
+
+
+    var filter = document.getElementById("filterUsing").innerHTML;
+    if (filter != "") {
+        // get column # and filter on that column
+            var filtColumn = document.getElementById("chanSelect").selectedIndex;
+    
+        if (filtMatch != "") {
+            // Exact
+            var hi = 1;
+        }
+        else { // Between           
+            
+            
+            
+            var hey = 2;
+        }
+        // Add filter layer
+
+        document.querySelector("#applyFilter").innerHTML = "Remove filter";
+    }
+    else {
+        alert("Please define filter")
+    }
+        
+}
+
 // Generates search inputs
 // Uses element with ID chanSelect to populate dropdown and define search option
 function FilterOptions(elementId) {
+    // Hide previously selected filter
+    var filterEl = $("#filterUsing");
+    filterEl.css("visibility", "hidden");
     // Variable for header names;
     var colHeaders = [];
     // Select dropdown element
@@ -193,32 +258,43 @@ function FilterOptions(elementId) {
 
 // Creates filter inputs based on selected column of table element
 function FilterOn(column) {
-// Get elements
+    // Get elements
+    var chanFiltSingleDiv = document.getElementById("chanFiltSingleDiv");
+    var chanFiltRangeDiv = document.getElementById("chanFiltRangeDiv");
     var chanFiltNumEl = document.getElementById("chanFiltSlider");
     var dDownEl = document.getElementById("chanFiltString");
 
-    var filter = document.getElementById("filterUsing");
+    var filterEl = $("#filterUsing");
+
     var numMinEl = document.getElementById("slideMin");
     var numMaxEl = document.getElementById("slideMax");
 
     var columnSelect = column - 1;
 
     // Clear to start
-    $(chanFiltNumEl).empty();
-    
+    // $(chanFiltNumEl).empty();
+    $(filterEl).empty();
     $(dDownEl).empty();
 
     $.each(window.tableUnique[columnSelect], function (val, text) {
         $(dDownEl).append(new Option(text, val));
     });
-    $(filter).html(window.tableUnique[columnSelect][0]);
+    //$(filterEl).html(window.tableUnique[columnSelect][0]);
+
+    $(chanFiltSingleDiv).css("visibility", "visible");
 
     // If numeric then add filter slider
     if (window.tableSort[columnSelect] == true) {
-        $(chanFiltNumEl).css("visibility", "visible");
+        $(chanFiltRangeDiv).css("visibility", "visible");
+        // Get min and max values
         var filtMin = Math.min.apply(Math, window.tableUnique[columnSelect]);
+        filtMin = Math.floor(filtMin);
         var filtMax = Math.max.apply(Math, window.tableUnique[columnSelect]);
-        $(filter).html(filtMin);
+        filtMax = Math.floor(filtMax + 1);
+        // Find # decimal places for slider
+        var decPlaces = DecPlaces(window.tableUnique[columnSelect]);
+        decPlaces = 1 / Math.pow(10, decPlaces);
+
         $(numMinEl).html(filtMin);
         $(numMaxEl).html(filtMax);
         $(function () {
@@ -228,9 +304,12 @@ function FilterOn(column) {
                 max: filtMax,
                 values: [filtMin, filtMax],
                 // value: 250,
-                step: 1,
+                step: decPlaces,
                 slide: function (event, ui) {
-                    $(filter).html("Range: " + ui.values[0] + " - " + ui.values[1]);
+                    var var1 = ui.values[0];
+                    var var2 = ui.values[1];
+                    UpdateFilterSelection(filterEl, var1, var2);
+                    //$(filter).html("Range: " + ui.values[0] + " - " + ui.values[1]);
                     $(numMinEl).html(ui.values[0]);
                     $(numMaxEl).html(ui.values[1]);
                 }
@@ -238,26 +317,69 @@ function FilterOn(column) {
         });
     }
     else {
-        $(chanFiltNumEl).css("visibility", "hidden");
+        $(chanFiltRangeDiv).css("visibility", "hidden");
         // $("#filterSection").css("visibility", "visible");
     }
-
     SingleOptionDropdownListener();
 }
 
 function SingleOptionDropdownListener() {
     var dDownElement = $("#chanFiltString");
-    var filter = $("#filterUsing");
+    var filterEl = $("#filterUsing");
     // Display filter options depending on column contents
     dDownElement.on("click", function () {
-        SingleOptionSelection(dDownElement, filter);
+        var selection = dDownElement.children("option:selected").text();
+        UpdateFilterSelection(filterEl, selection);
     });
     dDownElement.on("change", function () {
-        SingleOptionSelection(dDownElement, filter);
+        var selection = dDownElement.children("option:selected").text();
+        UpdateFilterSelection(filterEl, selection);
     });
 };
 
-function SingleOptionSelection(dDownElement, output) {
-    var selection = "Matches: " + dDownElement.children("option:selected").text();
-    output.html(selection);
+
+// Places users choice of filter on screen
+function UpdateFilterSelection(filterEl, var1, var2) {
+    filterEl.css("visibility", "visible");
+    if (typeof (var2) == 'undefined') {
+        filterEl.html("Matches: " + var1);
+        filtMatch = var1;
+        filtMin = "";
+        filtMax = "";
+    }
+    else {
+        filterEl.html("Range: " + var1 + " - " + var2);
+        filtMatch = "";
+        filtMin = var1;
+        filtMax = var2;
+    }
+}
+
+// Resets table filters
+function ResetTableFilters() {
+    var chanFiltSingleDiv = $("#chanFiltSingleDiv");
+    var chanFiltRangeDiv = $("#chanFiltRangeDiv");
+    var filterEl = $("#filterUsing");
+    chanFiltSingleDiv.css("visibility", "hidden");
+    chanFiltRangeDiv.css("visibility", "hidden");
+    filterEl.css("visibility", "hidden");
+}
+
+// Returns max decimal places of array
+function DecPlaces(inArray) {
+    var maxPlaces = 0
+        var tempPlaces;
+    for (var i = 0; i < inArray.length; i++) {
+        var thisVal = parseFloat(inArray[i]);
+        if (Math.floor(thisVal) === thisVal) {
+            tempPlaces = 0;
+        }
+        else {
+            tempPlaces = thisVal.toString().split(".")[1].length || 0;
+        }
+        if (tempPlaces > maxPlaces) {
+            maxPlaces = tempPlaces;
+        }
+    }
+    return maxPlaces;
 }

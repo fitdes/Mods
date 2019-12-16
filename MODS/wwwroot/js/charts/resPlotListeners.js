@@ -18,6 +18,7 @@ function resPlotListeners() {
 
     // select ID depending on component
     $("#residencyPlot_component_dropDown").on("change", function () {
+        lastIndex = ""; // Stops bug whereby selecting same column in another table won't show filter options
         idText();
     });
 
@@ -37,6 +38,11 @@ function resPlotListeners() {
     // select engine which has existed
     $(".filterInput").on("change", function () {
         idDropDown();
+    });
+
+    // Add filter listener
+    $(".filtData").on("click", function () {
+        AddFilterLevel();
     });
 };
 

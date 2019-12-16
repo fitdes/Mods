@@ -57,13 +57,12 @@
 
             <div class="accordionTextDiv">
                 Component table:
+                <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
+                    @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
+                </select>
             </div>
-            <select class="dropdownLarge globalText aP_left" id="residencyPlot_component_dropDown">
-                @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
-            </select>
 
-
-            <div class="filterSortDiv aP_right_third">
+            <div class="filterSortDiv">
                 <div class="accordionTextDiv" id="filterTable"></div>
             </div>
 
@@ -72,30 +71,38 @@
 
         <div class="configList" id="filterSection">
 
-            <div class="accordionTextDiv">
-                Filter column:
+            <div class="accordionTextDiv aP_left_third">
+                Column:
                 <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
-            </div>
 
-            <div class="accordionTextDiv">
-                Must match:
-                <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
+                <div id="filterUsing"></div>
             </div>
 
 
-            <div class="accordionTextDiv">
-                Value range:
-                <div style="margin: 12px 12px 0px 12px;" id="chanFiltSlider"></div>
-
+            <div class="accordionTextDiv aP_mid_third">
+                <div id="chanFiltSingleDiv" style="visibility: hidden;">
+                    Must match:
+                    <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
+                </div>
+                <div id="chanFiltRangeDiv" style="visibility: inherit;">
+                    Value range:
+                    <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
+                </div>
             </div>
 
-            <div class="accordionTextDiv">
-                <a id="slideMin" hidden></a>
-                <a id="slideMax" hidden></a>
-                <a id="filterUsing"></a>
-                <button style="float:right" class="buttonSmall filtData">Filter</button>
+            <div class="accordionTextDiv aP_right_third">
+                @*<a id="slideMin" hidden></a>
+                    <a id="slideMax" hidden></a>*@
 
+                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">Apply filter</button>
+
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
             </div>
+
 
         </div>
 
@@ -111,9 +118,9 @@
             </div>
         </div>
         <hr />
-        <div id="engineSelect">
+        <div id="engineSelect" class="accordionTextDiv">
             <div class="accordionTextDiv" id="engMessage"></div>
-            <div class="formSubmitButtonDiv aP_left_third" id="engSelect">
+            <div class="globalText aP_left_third" id="engSelect">
                 @*  <select class="formInput thirdWide filterInput" id="residency_plot_engine_select"></select>*@
             </div>
         </div>
