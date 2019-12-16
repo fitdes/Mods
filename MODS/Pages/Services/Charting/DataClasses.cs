@@ -62,5 +62,21 @@ namespace MODS.Pages.Services.Charting
         public int? Minutes { get; set; }
     }
 
+    public class DashboardCellOverview
+    {
+        public DateTime lastUpdated { get; set; }
+        public decimal Speed { get; set; }
+        public decimal Torque { get; set; }
+        public decimal cltTemp { get; set; }
+        public string engNo { get; set; }
+        public string Project { get; set; }
+    }
+
+    //public class ValueTimePair
+    //{
+    //    public DateTime lastUpdated { get; set; }
+    //    public decimal Value { get; set; }
+    //}
+
     #endregion
 }

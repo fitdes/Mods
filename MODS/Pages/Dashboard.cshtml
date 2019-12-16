@@ -1,6 +1,9 @@
 ﻿@page
 @model MODS.Pages.DashboardModel
+@*@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery*@
 @{
+    //var token = antiforgery.GetAndStoreTokens(HttpContext).RequestToken;
+
     //page title
     ViewData["Title"] = "Dashboard";
     //page address (for redirects)
@@ -13,7 +16,61 @@
 }
 
 <head>
+    <!--styling-->
+    <link href="~/css/site.min.css" rel="stylesheet" />
+    <link href="~/css/tileMenu.min.css" rel="stylesheet" />
+    <style>
+        .flex-container {
+            display: flex;
+            height: 500px;
+        }
+
+        .flex-container > div {
+            
+        }
+
+        #CellOverviewDiv {
+            width: 60%;
+        }
+
+        #ServicesDiv {
+            width: 40%;
+            /*color: #000;
+            margin-bottom: 10px;
+            margin-left: 30px;
+            background-color: #fff;
+            box-sizing: border-box;
+            border-radius: 4px;
+            padding: 10px;
+            align-self: center;*/
+        }
+
+        #ServicesTitleDiv {
+            font-weight: bold;
+            font-size: 25px;
+        }
+
+        .fontsmall {
+            font-size: 10px;
+        }
+    </style>
+
+    <!--javascript-->
+    <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
+    <script type="text/javascript" src="~/js/charts/DashboardFuns.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
 
 </head>
 <body>
+    <form method="post" autocomplete="off" spellcheck="false">
+
+        <div id="main" class="flex-container">
+            <div id="CellOverviewDiv"></div>
+            <div id="ServicesDiv"></div>
+        </div>
+    </form>
+        <script>
+            plotCellOverview();
+            plotServices();
+        </script>
 </body>

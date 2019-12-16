@@ -71,6 +71,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<PistonType> PistonType { get; set; }
         public virtual DbSet<Project> Project { get; set; }
         public virtual DbSet<ServiceMessage> ServiceMessage { get; set; }
+        public virtual DbSet<Services> Services { get; set; }
         public virtual DbSet<Tank> Tank { get; set; }
         public virtual DbSet<TankMeas> TankMeas { get; set; }
         public virtual DbSet<TankType> TankType { get; set; }
@@ -2264,6 +2265,15 @@ namespace MODS.Utils.TestEngDb
 
                 entity.ToTable("liveData1");
 
+                entity.HasIndex(e => e.LiveDataChannelId)
+                    .HasName("live_data_names");
+
+                entity.HasIndex(e => e.LocationTypeId)
+                    .HasName("live_data");
+
+                entity.HasIndex(e => e.Time)
+                    .HasName("live_data_time");
+
                 entity.Property(e => e.LiveDataId).HasColumnName("liveDataId");
 
                 entity.Property(e => e.ChannelValue).HasColumnType("decimal(18, 4)");
@@ -2961,6 +2971,25 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.EmployeeId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK__serviceMe__emplo__5E41875E");
+            });
+
+            modelBuilder.Entity<Services>(entity =>
+            {
+                entity.Property(e => e.ServicesId).HasColumnName("ServicesID");
+
+                entity.Property(e => e.ServicesLastErrorMessage).IsUnicode(false);
+
+                entity.Property(e => e.ServicesLastErrorTime).HasColumnType("smalldatetime");
+
+                entity.Property(e => e.ServicesLastMessage).IsUnicode(false);
+
+                entity.Property(e => e.ServicesLastMessageTime).HasColumnType("smalldatetime");
+
+                entity.Property(e => e.ServicesLastUpdated).HasColumnType("smalldatetime");
+
+                entity.Property(e => e.ServicesName)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
             });
 
             modelBuilder.Entity<Tank>(entity =>
