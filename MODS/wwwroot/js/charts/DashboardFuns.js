@@ -29,7 +29,7 @@ var option = {
             },
             labelLine: {
                 normal: {
-                    length: 60,
+                    length: 40,
                     length2: 30,
                 }
             },
@@ -200,7 +200,9 @@ function plotServices() {
 
     optionServices.series[0].data = servicesdefaultdata;
     optionServices.title.text = "SERVICES\nOVERVIEW";
-    optionServices.series[0].radius = ['50%', '35%']
+    optionServices.series[0].radius = ['45%', '35%'];
+    //optionServices.series[0].label.rotate = 90;
+    optionServices.series[0].itemStyle.color = 'rgb(30, 42, 99)';
     ServicesHandler.setOption(optionServices);
 
     var pathname = window.location.pathname;
@@ -213,16 +215,7 @@ function plotServices() {
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         success: function (data) {
             servicesdataArr = $.parseJSON(data);
-            optionServices.series[0].data = [];
-            for (var i = 0; i < servicesdataArr.length; i++) {
-                var servicename = servicesdataArr[i].ServicesName;
-                var lastupdated = dateCorrector(servicesdataArr[i].ServicesLastUpdated);
-                //var datetime = dateCorrector(servicesdataArr[i-1].ServicesLastMessageTime);
-                //var Errordatetime = dateCorrector(servicesdataArr[i].ServicesLastErrorTime);
-                //var message = servicesdataArr[i].ServicesLastMessage;
-                //var errormessage = servicesdataArr[i].ServicesLastErrorMessage;
-                optionServices.series[0].data.push({ labelLine: { show: true }, value: 1, name: servicename + "\n" + lastupdated[1] + " " + lastupdated[0] });
-            }
+            optionServices = plotAllServices(optionServices, servicesdataArr);
             ServicesHandler.setOption(optionServices);
         },
         error: function () {
@@ -232,12 +225,10 @@ function plotServices() {
 
     ServicesHandler.on('click', function (params) {
         if (optionServices.series[0].data.length != 1) {
-            optionServices.series[0].center = ['50%', '50%'];
-            optionServices.series[0].radius = ['60%', '0'];
+            optionServices.series[0].radius = ['70%', '0'];
             optionServices.series[0].data = [{ value: 1, itemStyle: { color: params.color }, labelLine: { show: false } }];
             optionServices.series[0].labelLine = { emphasis: { show: false } };
-            optionServices.title.left = '50%';
-            optionServices.title.top = '20%';
+            optionServices.title.top = '30%';
             var name = "";
             var lastUpdated = ["", ""];
             var datetime = ["", ""];
@@ -249,12 +240,50 @@ function plotServices() {
                 lastUpdated = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastUpdated);
                 datetime = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastMessageTime);
                 Errordatetime = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastErrorTime);
-                message = servicesdataArr[params.dataIndex].ServicesLastMessage;
-                Errormessage = servicesdataArr[params.dataIndex].ServicesLastErrorMessage;
+                message = wrapMessage(servicesdataArr[params.dataIndex].ServicesLastMessage, 4);
+                Errormessage = wrapMessage(servicesdataArr[params.dataIndex].ServicesLastErrorMessage, 4);
             }
-            optionServices.title.text = name + "\n" + message;
-        } else {
-
+            if (message == Errormessage) {
+                optionServices.title.text = name + "\n\n" + message + "\n(" + datetime[1] + " " + datetime[0] + ")";
+            } else {
+                optionServices.title.text = name + "\n\n" + message + "\n(" + datetime[1] + " " + datetime[0] + ")\n\n" + Errormessage + "\n(" + Errordatetime[1] + " " + Errordatetime[0] + ")";
+            }
+            
         }
+        else {
+            optionServices.title = { text: "SERVICES\nOVERVIEW", left: '50%', top: '45%' };
+            optionServices.series[0].radius = ['45%', '35%'];
+            optionServices.series[0].labelLine = { emphasis: { show: true } };
+            if (typeof servicesdataArr !== "undefined") {
+                optionServices = plotAllServices(optionServices, servicesdataArr);
+            } else {
+                optionOverview.series[0].data = servicesdefaultData;
+            }
+        }
+        ServicesHandler.setOption(optionServices);
+    });
+}
+
+function plotAllServices(optionServices, servicesdataArr) {
+    optionServices.series[0].data = [];
+    for (var i = 0; i < servicesdataArr.length; i++) {
+        var servicename = servicesdataArr[i].ServicesName;
+        var lastupdated = dateCorrector(servicesdataArr[i].ServicesLastUpdated);
+        optionServices.series[0].data.push({ labelLine: { show: true }, value: 1, name: servicename + "\nLast Checked:\n" + lastupdated[1] + " " + lastupdated[0] });
     }
+    return optionServices;
+}
+
+function wrapMessage(str, NumWords) {
+    var newStr = "";
+    var arr = str.split(' ');
+    for (var i = 0; i < arr.length; i++) {
+        var num = (i + 1) / (NumWords + 1);
+        var isInt = Number.isInteger(num);
+        if (isInt) {
+            newStr = newStr.concat('\n')
+        }
+        newStr = newStr.concat(arr[i], ' ');
+    }
+    return newStr;
 }
