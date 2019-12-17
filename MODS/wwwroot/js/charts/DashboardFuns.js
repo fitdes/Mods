@@ -76,14 +76,16 @@ servicesdefaultdata = [
     { value: 1, name: 'Oil Sample Data Handler' }
 ];
 
-cellsdataArr;
-servicesdataArr;
+var cellsdataArr = null;
+var servicesdataArr = null;
 
 function plotCellOverview() {
     var cellOverviewHandler = echarts.init(document.getElementById('CellOverviewDiv'));
     
     optionOverview.series[0].data = cellsdefaultdata;
-    optionOverview.title.text = "Test Corridor\nOVERVIEW";
+    optionOverview.title.text = "TEST CORRIDOR\nOVERVIEW";
+    optionOverview.title.sublink = "/Services/Charting/Dash";
+    optionOverview.title.subtarget = 'self';
     cellOverviewHandler.setOption(optionOverview);
 
     var pathname = window.location.pathname;
@@ -116,20 +118,23 @@ function plotCellOverview() {
 
     cellOverviewHandler.on('click', function (params) {
         if (optionOverview.series[0].data.length != 1) {
+            var cellNo = params.dataIndex + 1;
+            sessionStorage.setItem("selectedCell", cellNo);
             optionOverview.series[0].center = ['50%', '50%'];
             optionOverview.series[0].radius = ['80%', '0'];
             optionOverview.series[0].data = [{ value: 1, itemStyle: { color: params.color }, labelLine: { show: false } }];
             optionOverview.series[0].labelLine = { emphasis: { show: false } };
             optionOverview.title.left = '50%';
             optionOverview.title.top = '20%';
-            var cellNo = params.dataIndex + 1
+            optionOverview.title.subtext = "Data Charts";
             var speed = "";
             var torque = "";
             var temp = "";
             var datetime = ["", ""];
             var engNo = "";
             var project = "";
-            if (typeof cellsdataArr !== "undefined") {
+            //if (typeof cellsdataArr !== "undefined") {
+            if (cellsdataArr !== null) {
                 speed = cellsdataArr[params.dataIndex].Speed;
                 torque = cellsdataArr[params.dataIndex].Torque;
                 temp = cellsdataArr[params.dataIndex].cltTemp;
@@ -139,12 +144,14 @@ function plotCellOverview() {
             }
             optionOverview.title.text = "Cell " + cellNo + "\n\nEngine No: " + engNo + "\nProject: " + project + "\n\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C\n\nLast Updated:\n" + datetime[1] + "\n" + datetime[0];
         } else {
+            sessionStorage.removeItem("selectedCell");
             optionOverview.series[0].data = [];
             optionOverview.series[0].center = ['50%', '50%'];
             optionOverview.series[0].radius = ['70%', '55%'];
             optionOverview.title = { text: "CELL\nOVERVIEW", left: '50%', top: '45%' };
             optionOverview.series[0].labelLine = { emphasis: { show: true } };
-            if (typeof cellsdataArr !== "undefined") {
+            optionOverview.title.subtext = "";
+            if (cellsdataArr !== null) {
                 optionOverview = plotAllCells(optionOverview, cellsdataArr);
             } else {
                 optionOverview.series[0].data = cellsdefaultData;
@@ -278,12 +285,28 @@ function wrapMessage(str, NumWords) {
     var newStr = "";
     var arr = str.split(' ');
     for (var i = 0; i < arr.length; i++) {
-        var num = (i + 1) / (NumWords + 1);
-        var isInt = Number.isInteger(num);
-        if (isInt) {
+        if (((i + 1) % (NumWords + 1)) == 0) {
             newStr = newStr.concat('\n')
         }
         newStr = newStr.concat(arr[i], ' ');
     }
     return newStr;
+}
+
+function padStartFunction() {               //Because padStart not natively available in IE
+    if (!String.prototype.padStart) {
+        String.prototype.padStart = function padStart(targetLength, padString) {
+            targetLength = targetLength >> 0; //truncate if number, or convert non-number to 0;
+            padString = String(padString !== undefined ? padString : ' ');
+            if (this.length >= targetLength) {
+                return String(this);
+            } else {
+                targetLength = targetLength - this.length;
+                if (targetLength > padString.length) {
+                    padString += padString.repeat(targetLength / padString.length); //append to original to ensure we are longer than needed
+                }
+                return padString.slice(0, targetLength) + String(this);
+            }
+        };
+    }
 }
