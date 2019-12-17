@@ -26,12 +26,17 @@ function resPlotListeners() {
     // Display filter options depending on column contents
     $(dDownElement).on("change", function () {
         var selection = dDownElement.selectedIndex;
+        $("#tableFilterRight").css("visibility", "visible");
         if (selection > 0) {
             if (selection != lastIndex) {
                 FilterOn(selection);
             }
             lastIndex = selection;
-            $("#filterSection").css("visibility", "visible");
+            
+      ////      $("#filterSection").css("visibility", "visible");
+        }
+        else {
+            // hide elements
         }
     });
 

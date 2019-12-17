@@ -74,18 +74,20 @@
             <div class="accordionTextDiv aP_left_third">
                 Column:
                 <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
-
-                <div id="filterUsing"></div>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
             </div>
-
 
             <div class="accordionTextDiv aP_mid_third">
                 <div id="chanFiltSingleDiv" style="visibility: hidden;">
-                    Must match:
+                    Choose value:
                     <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
                 </div>
-                <div id="chanFiltRangeDiv" style="visibility: inherit;">
-                    Value range:
+                <div id="chanFiltRangeDiv" style="visibility: hidden;">
+                    (or) Choose range:
                     <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
                 </div>
             </div>
@@ -94,13 +96,16 @@
                 @*<a id="slideMin" hidden></a>
                     <a id="slideMax" hidden></a>*@
 
-                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">Apply filter</button>
+                <div id="tableFilterRight" style="float:right; visibility: hidden;">
 
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
+                    <div id="filterUsing"></div>
+                    <br />
+                    <br />
+
+                    <button type="button" class="buttonLarge filtData" id="applyFilter">Apply filter</button>
+                    <br />
+                    <br />
+                </div>
             </div>
 
 
