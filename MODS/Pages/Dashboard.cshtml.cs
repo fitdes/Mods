@@ -24,7 +24,7 @@ namespace MODS.Pages
                 for (int cellNo = 1; cellNo < 13; cellNo++)
                 {
                     DashboardCellOverview cellInfo = new DashboardCellOverview();
-                    if (new int[] {1,2,3,4,5,6,7,8,9,10,12}.Contains(cellNo))
+                    if (new int[] {1,2,3,4,5,7,8,9,10,12}.Contains(cellNo))
                     {
                         var lastDate = context.LiveData1
                                 .Where(x => x.LocationTypeId == cellNo/* && Convert.ToDateTime(x.Time) > date2weeksago*/)

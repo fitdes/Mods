@@ -84,6 +84,7 @@ namespace MODS.Pages.Services.Charting
 
         public IActionResult OnPostAddSection(int section, string selectedCell = null)
         {
+            selectedCell = (HttpContext.Session.GetString("lastPage") == "/Dashboard") ? selectedCell : null;
             string html = string.Empty;
             html += BuildChartConfigOpener(section);
             html += BuildSeriesConfig(section, selectedCell);

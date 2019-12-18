@@ -79,11 +79,16 @@ servicesdefaultdata = [
 var cellsdataArr = null;
 var servicesdataArr = null;
 
+function onLoad() {
+    sessionStorage.removeItem("selectedCell");
+}
+
 function plotCellOverview() {
     var cellOverviewHandler = echarts.init(document.getElementById('CellOverviewDiv'));
     
     optionOverview.series[0].data = cellsdefaultdata;
     optionOverview.title.text = "TEST CORRIDOR\nOVERVIEW";
+    optionOverview.title.subtext = "Data Charts";
     optionOverview.title.sublink = "/Services/Charting/Dash";
     optionOverview.title.subtarget = 'self';
     cellOverviewHandler.setOption(optionOverview);
@@ -126,7 +131,6 @@ function plotCellOverview() {
             optionOverview.series[0].labelLine = { emphasis: { show: false } };
             optionOverview.title.left = '50%';
             optionOverview.title.top = '20%';
-            optionOverview.title.subtext = "Data Charts";
             var speed = "";
             var torque = "";
             var temp = "";

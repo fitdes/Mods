@@ -1,5 +1,4 @@
 ﻿function onLoad() {
-    var lastPage = document.referrer;
     var selectedCell = "Test Cell " + sessionStorage.getItem("selectedCell");
     ajaxAddChart(1, selectedCell);
     newSectionConfig(1);
