@@ -137,18 +137,32 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             // Find engines operating on same location with updated date after start date
             var _compConfigIds = context.Eng
-                .Where(a => a.LocationTypeId == dynoDetails.LocationTypeId) // && a.EngUpdated > dynoDetails.StartDate)
-                .Select(a => new
+                .Where(a => a.LocationTypeId == dynoDetails.LocationTypeId && a.EngUpdated < dynoDetails.EndDate)
+                .Select(a => new ComponentIdTimespan
                 {
-                    engId = a.EngId
+                    ComponentId = a.EngId,
+                    StartDate = a.EngUpdated
                 })
                 .ToList();
+
+            // End dates for engines
+            for (int i = 0; i < _compConfigIds.Count; i++)
+            {
+                if (i < _compConfigIds.Count - 1)
+                {
+                    _compConfigIds[i].EndDate = _compConfigIds[i + 1].StartDate;
+                }
+                else
+                {
+                    _compConfigIds[i].EndDate = dynoDetails.EndDate;
+                }
+            }
 
             List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>();
 
             for (int i = 0; i < _compConfigIds.Count; i++)
             {
-                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, _compConfigIds[i].engId, dynoDetails.StartDate, dynoDetails.EndDate));
+                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, _compConfigIds[i].ComponentId, _compConfigIds[i].StartDate, _compConfigIds[i].EndDate, dynoDetails.LocationTypeId));
             }
 
             return sqlResults;
@@ -251,7 +265,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 })
                 .ToList();
 
-            // Find other cam configs that used same engine - this is used to prevent counting a period if the engine used a different assembly
+            // Find other turbo configs that used same engine - this is used to prevent counting a period if the engine used a different assembly
             foreach (CompIdEngIdDates result in _compConfigIds)
             {
                 List<DateTime> _newCompConfig = context.TurbConfig
