@@ -84,6 +84,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
     chartArray = window.chartData[engSeries].ResSqlRes;
     var engNum = window.chartData[engSeries].EngineId;
+    var timeSum = " (" + window.chartData[engSeries].Sum  + " minutes)";
     if (engSeries == 0) {
         if (engineCount > 1) {
             var engSerial = window.chartData[1].EngineSerial;
@@ -113,7 +114,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         titleText = "Engine " + engSerial;
     }
-    titleText = titleText + " (minutes)"
+    titleText = titleText + timeSum //" (minutes)"
 
     var xAxisArray = [];
     var yAxisArray = [];

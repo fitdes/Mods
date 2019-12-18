@@ -15,6 +15,9 @@ var filtMin;
 var filtMax;
 var filtMatch;
 
+// Reused identifiers
+var dataTableId = "#viewTable";
+
 // Header and Row click handlers
 // rowClickFun used to define row-click action
 function AddClickHandlers(elementId) {
@@ -200,34 +203,61 @@ function AddFilterLevel() {
 
     var filter = document.getElementById("filterUsing").innerHTML;
     if (filter != "") {
-        // get column # and filter on that column
-        var filtColumn = (document.getElementById("chanSelect").selectedIndex -1);
+        // get column # from chosen selection and filter on that column
+        var filtColumn = (document.getElementById("chanSelect").selectedIndex - 1);
 
-        if (filtMatch != "") { // Exact
-            FilterTableSingle(filtMatch, filtColumn);
-        }
-        else { // Between
-            FilterTableRange(filtMin, filtColumn, filtMax);
-        }
-        // Add filter layer
+        FilterTable(filtMin, filtColumn, filtMax);
 
- //       FilterTable("Test", filtColumn);
+
+        //if (filtMatch != "") { // Exact
+        //    FilterTableSingle(filtMatch, filtColumn);
+        //}
+        //else { // Between
+        //    FilterTableRange(filtMin, filtColumn, filtMax);
+        //}
+        //// Add filter layer
+
+        ////       FilterTable("Test", filtColumn);
 
         document.querySelector("#applyFilter").innerHTML = "Update filter";
     }
     else {
         alert("Please define filter")
     }
+}
 
+function FilterTable(matchLow, columnId, matchHigh) {
+    // Will match matchLow if matchHigh is undefined, else range
+    var rows = document.querySelector(dataTableId).rows;
+    for (var i = 1; i < rows.length; i++) {
+        var hideRow = false;
+        var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+        // Exact or Range
+        if (matchHigh == "" || typeof matchHigh === 'undefined') {
+            if (cellVal !== matchLow.toLowerCase()) {
+                hideRow = true;
+            }
+        }
+        else {
+            if (cellVal < matchLow || cellVal > matchHigh) {
+                hideRow = true;
+            }
+        }
+        if (hideRow === true) {
+            rows[i].style.display = "none";
+        } else {
+            rows[i].style.display = "";
+        }
+    }
 }
 
 function FilterTableSingle(filterArg, columnArg) { //https://jsbin.com/meyugud/edit?html,js,output
     var filter = filterArg.toLowerCase();
-    var rows = document.querySelector("#viewTable").rows;
+    var rows = document.querySelector(dataTableId).rows;
     for (var i = 1; i < rows.length; i++) {
         var cellVal = rows[i].cells[columnArg].textContent.toLowerCase();
         //if (cellVal.indexOf(filter) > -1 ) {
-        if (cellVal === filter){ // (cellVal.indexOf(filter) > -1) {
+        if (cellVal === filter) { // (cellVal.indexOf(filter) > -1) {
             rows[i].style.display = "";
         } else {
             rows[i].style.display = "none";
@@ -366,14 +396,15 @@ function SingleOptionDropdownListener(colText) {
 function UpdateFilterSelection(colText, filterEl, var1, var2) {
     filterEl.css("visibility", "visible");
     if (typeof (var2) == 'undefined') {
-        filterEl.html(colText + " equals " + var1);
-        filtMatch = var1;
-        filtMin = "";
+        filterEl.html(colText + " = " + var1);
+        //filtMatch = var1;
+        filtMin = var1;
         filtMax = "";
     }
     else {
-        filterEl.html(colText + " from " + var1 + " to " + var2);
-        filtMatch = "";
+        //filterEl.html(colText + " from " + var1 + " to " + var2);
+        filterEl.html(var1 + " <= " + colText + " <= " + var2);
+       // filtMatch = "";
         filtMin = var1;
         filtMax = var2;
     }
