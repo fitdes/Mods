@@ -36,6 +36,7 @@ namespace MODS.Pages.Services.Charting
         public List<ResSqlRes> ResSqlRes { get; set; }
         public int EngineId { get; set; }
         public string EngineSerial { get; set; }
+        public int Sum { get; set; }
     }
 
     public class ResidencySqlResult

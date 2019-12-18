@@ -80,13 +80,32 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
                 plotHeatMap(id);
             })
         }
-        //else {
-        //    document.getElementById("engSelect").setAttribute("hidden");
-        //}
     } // end of full refresh
 
     chartArray = window.chartData[engSeries].ResSqlRes;
     var engNum = window.chartData[engSeries].EngineId;
+
+    // Get minute value, convert to hours
+    var sumMins = window.chartData[engSeries].Sum;
+    var totTime;
+    var hourHours;
+    if (sumMins > 59) {
+        var hrs = Math.floor(sumMins / 60);
+        if (hrs > 1) {
+            hourHours = " hours ";
+        }
+        else {
+            hourHours = " hour ";
+        }
+
+        var mins = (sumMins - (hrs * 60))
+        totTime = " (" + hrs + hourHours + mins + " minutes)";
+    }
+    else {
+        totTime = " (" + sumMins + " minutes)";
+    }
+
+   //var timeSum = " (" + window.chartData[engSeries].Sum  + " minutes)";
     if (engSeries == 0) {
         if (engineCount > 1) {
             var engSerial = window.chartData[1].EngineSerial;
@@ -98,7 +117,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         var engSerial = window.chartData[engSeries].EngineSerial;
     }
-
 
     var titleText;
     if (engNum == '0') {
@@ -117,8 +135,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         titleText = "Engine " + engSerial;
     }
-    titleText = titleText + " (minutes)"
-
+    titleText = "Minute Counter of " + titleText + totTime //" (minutes)"
 
     var xAxisArray = [];
     var yAxisArray = [];

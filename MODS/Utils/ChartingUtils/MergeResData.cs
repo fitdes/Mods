@@ -61,12 +61,13 @@ namespace MODS.Tools
 
                     foreach (Speeds speed in speedsList)
                     {
-
                         int n_s = summed[global].ResSqlRes[n_t].Speeds.FindIndex(a => a.SpeedBracket == speed.SpeedBracket);
 
                         // Increment speed minutes value
                         summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes = summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes > 0 ? summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes += speed.Minutes : speed.Minutes;
+                        summed[global].Sum += (int)speed.Minutes;
                         summed[global + mergeCounter].ResSqlRes[n_t].Speeds[n_s].Minutes = speed.Minutes;
+                        summed[global + mergeCounter].Sum += (int)speed.Minutes;
                     }
                 }
             }
