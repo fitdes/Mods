@@ -52,7 +52,7 @@ function plotData(seriesId, cellNo, chartType) { //, plotButtonText) {
     }
 };
 
-function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
+function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax, locID) {
     // Process data
     var myArray = jQuery.parseJSON(dataFeed);
     var datetimeArray = [];
@@ -67,9 +67,15 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax) {
     }
     // Show other series inputs
     if (seriesId[1] === "1") {
+        if (document.getElementById(seriesId[0] + '_2').style.visibility != "visible") {
+            document.getElementById('cellDropDown_' + seriesId[0] + '_2').selectedIndex = locID - 1;
+        }
         document.getElementById(seriesId[0] + '_2').style.visibility = "visible";
     }
     if (seriesId[1] === "2") {
+        if (document.getElementById(seriesId[0] + '_3').style.visibility != "visible") {
+            document.getElementById('cellDropDown_' + seriesId[0] + '_3').selectedIndex = locID - 1;
+        }
         document.getElementById(seriesId[0] + '_3').style.visibility = "visible";
     }
     // Store in data object
