@@ -37,6 +37,7 @@ function resPlotListeners() {
         }
         else {
             // hide elements
+            $("#tableFilterRight").css("visibility", "hidden");
         }
     });
 

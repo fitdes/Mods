@@ -137,7 +137,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             // Find engines operating on same location with updated date after start date
             var _compConfigIds = context.Eng
-                .Where(a => a.LocationTypeId == dynoDetails.LocationTypeId && a.EngUpdated > dynoDetails.StartDate)
+                .Where(a => a.LocationTypeId == dynoDetails.LocationTypeId) // && a.EngUpdated > dynoDetails.StartDate)
                 .Select(a => new
                 {
                     engId = a.EngId
