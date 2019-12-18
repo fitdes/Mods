@@ -8,7 +8,7 @@ namespace MODS.Pages.Services.Charting
     public class DataClasses
     {
     }
-    #region updated for taking into account residency data with more than one time period
+    // updated for taking into account residency data with more than one time period
     public class CompIdEngIdDates
     {
         public int CompConfId { get; set; }
@@ -88,5 +88,10 @@ namespace MODS.Pages.Services.Charting
         public decimal TempValue { get; set; }
     }
 
-    #endregion
+    public class ResRow
+    {
+        public DateTime? Id { get; set; }
+        public decimal? Speed { get; set; }
+        public decimal? Torque { get; set; }
+    }
 }

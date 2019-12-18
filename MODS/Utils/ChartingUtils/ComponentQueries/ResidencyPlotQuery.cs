@@ -37,28 +37,56 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .Select(a => a.LiveDataChannelId)
             .FirstOrDefault(); // 8
 
-            var speedRows = context.LiveData1
-            .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
-            .Select(a => new
-            {
-                a.Time,
-                value = a.ChannelValue,
-                a.LocationTypeId
-            });
+            //var speedRows = context.LiveData1
+            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
+            //.Select(a => new
+            //{
+            //    a.Time,
+            //    value = a.ChannelValue,
+            //    a.LocationTypeId
+            //});
 
-            var torqueRows = context.LiveData1
-            .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
-            .Select(a => new
-            {
-                a.Time,
-                value = a.ChannelValue,
-                a.LocationTypeId
-            });
+            //var torqueRows = context.LiveData1
+            //    .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+            //    .Select(a => new
+            //    {
+            //        a.Time,
+            //        value = a.ChannelValue,
+            //        a.LocationTypeId
+            //    });
 
-            var rows = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
-            (speed, torque) => new { Id = speed.Time, Speed = speed.value, Torque = torque.value });
 
-            response = (from a in rows
+            // https://imar.spaanjaars.com/546/using-grouping-instead-of-distinct-in-entity-framework-to-optimize-performance
+            var speedRows = from a in context.LiveData1
+                            where a.Time >= start && a.Time < end && a.LocationTypeId == location && a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50
+                            group a by a.Time into rows
+                            select rows.FirstOrDefault();
+
+            var torqueRows = from a in context.LiveData1
+                             where a.Time >= start && a.Time < end && a.LocationTypeId == location && a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100
+                             group a by a.Time into rows
+                             select rows.FirstOrDefault();
+
+            //var joinedRows = from a in
+            //                     (from a in speedRows
+            //                      group a by a.Time into b
+            //                      select b.First())
+            //                 join c in torqueRows on a.Time equals c.Time
+            //                 select new ResRow
+            //                 {
+            //                     Speed = a.value,
+            //                     Torque = c.value
+            //                 };
+
+            IEnumerable<ResRow> rows1 = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
+            (speed, torque) => new ResRow { Id = speed.Time, Speed = speed.ChannelValue, Torque = torque.ChannelValue });
+
+            //IEnumerable<ResRows> resRows = rows1;
+            //rows1.SelectMany((resRow) => resRow.Id).Distinct();
+
+            //IEnumerable rows = rows1.SelectMany(rows1.).Distinct();
+
+            response = (from a in rows1
                         group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
                         orderby torqueGroup.Key
                         select new ResidencySqlResult
