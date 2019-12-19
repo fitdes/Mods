@@ -42,7 +42,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .Select(a => new
             {
                 a.Time,
-                a.ChannelValue
+                value = a.ChannelValue
                 //                a.LocationTypeId
             });
 
@@ -51,7 +51,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 .Select(a => new
                 {
                     a.Time,
-                    a.ChannelValue
+                    value = a.ChannelValue
                     //                    a.LocationTypeId
                 });
 
@@ -98,7 +98,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //                 };
 
             var rows1 = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
-            (speed, torque) => new ResRow { Id = speed.Time, Speed = speed.ChannelValue, Torque = torque.ChannelValue });
+            (speed, torque) => new ResRow { Id = speed.Time, Speed = speed.value, Torque = torque.value });
 
             //IEnumerable<ResRows> resRows = rows1;
             //rows1.SelectMany((resRow) => resRow.Id).Distinct();
