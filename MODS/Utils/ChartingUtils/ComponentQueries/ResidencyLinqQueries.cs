@@ -11,7 +11,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 {
     public class ResidencyLinqQueries
     {
-        public static List<EngLinkedResidencySqlResult> InjSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> InjSelect(TestEngContext context, int itemId)
         {
             // Find injector assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.InjConfig
@@ -58,25 +58,9 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             }
 
             return SharedGetCode(context, _compConfigIds);
-
-            //List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>();
-
-            //foreach (CompIdEngIdDates result in _compConfigIds)
-            //{
-            //    sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
-
-            //    //// ### debugging
-            //    //sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, 36, result.Start, result.End));
-            //    //sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
-            //    //// ### debugging
-            //}
-
-
-
-            //return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> HeaSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> HeaSelect(TestEngContext context, int itemId)
         {
             List<CompIdEngIdDates> _compConfigIds = context.HeadConfig
                 .Where(a => a.HeadId1 == itemId || a.HeadId2 == itemId || a.HeadId3 == itemId || a.HeadId4 == itemId)
@@ -119,7 +103,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return SharedGetCode(context, _compConfigIds);
         }
 
-        public static List<EngLinkedResidencySqlResult> DynSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> DynSelect(TestEngContext context, int itemId)
         {
             // earliest date and location to search
             DynoDetailsExtended dynoDetails = context.Dyno
@@ -153,24 +137,38 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             // Find engines operating on same location with updated date after start date
             var _compConfigIds = context.Eng
-                .Where(a => a.LocationTypeId == dynoDetails.LocationTypeId && a.EngUpdated > dynoDetails.StartDate)
-                .Select(a => new
+                .Where(a => a.LocationTypeId == dynoDetails.LocationTypeId && a.EngUpdated < dynoDetails.EndDate)
+                .Select(a => new ComponentIdTimespan
                 {
-                    engId = a.EngId
+                    ComponentId = a.EngId,
+                    StartDate = a.EngUpdated
                 })
                 .ToList();
+
+            // End dates for engines
+            for (int i = 0; i < _compConfigIds.Count; i++)
+            {
+                if (i < _compConfigIds.Count - 1)
+                {
+                    _compConfigIds[i].EndDate = _compConfigIds[i + 1].StartDate;
+                }
+                else
+                {
+                    _compConfigIds[i].EndDate = dynoDetails.EndDate;
+                }
+            }
 
             List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>();
 
             for (int i = 0; i < _compConfigIds.Count; i++)
             {
-                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, _compConfigIds[i].engId, dynoDetails.StartDate, dynoDetails.EndDate));
+                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, _compConfigIds[i].ComponentId, _compConfigIds[i].StartDate, _compConfigIds[i].EndDate, dynoDetails.LocationTypeId));
             }
 
             return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> CamSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> CamSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.CamConfig
@@ -222,7 +220,26 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int itemId)
+        {
+            // Get engine
+            Eng eng = context.Eng.Where(a => a.EngId == itemId).Select(a => a).FirstOrDefault();
+            DateTime start = eng.EngUpdated;
+
+            // Find end by date of next closest engine on test cell
+            DateTime end = context.Eng.Where(a => a.LocationTypeId == eng.LocationTypeId && a.EngUpdated > eng.EngUpdated).Select(a => a.EngUpdated).FirstOrDefault();
+
+            end = end < start ? DateTime.Now : end;
+
+            List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>
+            {
+                ResidencyPlotQuery.GenericSelect(context, itemId, start, end, eng.LocationTypeId)
+            };
+
+            return sqlResults;
+        }
+
+        public static List<EngLinkedResidencySqlResult> GenSelect(TestEngContext context, int itemId)
         {
             DateTime start = context.Eng.Where(a => a.EngId == itemId).Select(a => a.EngUpdated).FirstOrDefault();
 
@@ -234,7 +251,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return sqlResults;
         }
 
-        public static List<EngLinkedResidencySqlResult> TurSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> TurSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.TurbConfig
@@ -248,7 +265,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 })
                 .ToList();
 
-            // Find other cam configs that used same engine - this is used to prevent counting a period if the engine used a different assembly
+            // Find other turbo configs that used same engine - this is used to prevent counting a period if the engine used a different assembly
             foreach (CompIdEngIdDates result in _compConfigIds)
             {
                 List<DateTime> _newCompConfig = context.TurbConfig
@@ -279,7 +296,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             return SharedGetCode(context, _compConfigIds);
         }
 
-        public static List<EngLinkedResidencySqlResult> PisSelect(TestEngContext context, int locId, int itemId)
+        public static List<EngLinkedResidencySqlResult> PisSelect(TestEngContext context, int itemId)
         {
             // Find cam assemblies which have used the component, save Id, engId and updatedDate
             List<CompIdEngIdDates> _compConfigIds = context.PistonConfig
@@ -333,7 +350,10 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             foreach (CompIdEngIdDates result in _compConfigIds)
             {
-                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
+                // Get engine
+                int _location = context.Eng.Where(a => a.EngId == result.EngId).Select(a => a.LocationTypeId).FirstOrDefault();
+
+                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End, _location));
             }
 
             return sqlResults;

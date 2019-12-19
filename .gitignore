@@ -10,6 +10,7 @@
 *.pdb
 *.cache
 .vs/
+*.orig
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs

@@ -35,10 +35,6 @@ namespace MODS.Utils.TableUtils
             {
                 tableData.Add("Please call with valid tableName");
             }
-
-
-
-
             return tableData;
         }
 
@@ -72,32 +68,11 @@ namespace MODS.Utils.TableUtils
                     break;
                 case "oil":
                     tableData = TableSqlQuery.QueryBasic<OilSample>(select);
-
-                    tableData = EfChannelGetter<OilSampleElements>(tableData);
-
                     break;
                 default:
                     break;
             }
             return tableData;
-        }
-
-        private static List<dynamic> EfChannelGetter<T>(List<dynamic> tableData)
-        {
-            // Instantiate variables
-            List<dynamic> _tableData = new List<dynamic>();
-
-            JsonResult stringedData = new JsonResult(tableData);
-
-
-
-            foreach (JsonResult chanId in tableData)
-            {
-
-            }
-
-
-            return _tableData;
         }
     }
 }

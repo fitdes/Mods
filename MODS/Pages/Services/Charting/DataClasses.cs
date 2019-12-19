@@ -24,6 +24,14 @@ namespace MODS.Pages.Services.Charting
         public DateTime EndDate { get; set; }
     }
 
+    public class ComponentIdTimespan
+    {
+        public int ComponentId { get; set; }
+        public DateTime StartDate { get; set; }
+        public DateTime EndDate { get; set; }
+    }
+
+
     public class EngLinkedResidencySqlResult
     {
         public List<ResidencySqlResult> ResidencySqlResult { get; set; }
@@ -36,6 +44,7 @@ namespace MODS.Pages.Services.Charting
         public List<ResSqlRes> ResSqlRes { get; set; }
         public int EngineId { get; set; }
         public string EngineSerial { get; set; }
+        public int Sum { get; set; }
     }
 
     public class ResidencySqlResult

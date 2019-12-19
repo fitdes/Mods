@@ -129,7 +129,6 @@ namespace MODS.Utils.TableUtils
 
                     results.Add(dict);
                 }
-
                 return results;
             }
         }

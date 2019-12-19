@@ -1,16 +1,16 @@
-﻿// Highlight row on click
+﻿// Highlights selected row in light blue
 
 // Inputs:  - Table element ID
-
-function tableRowHighlighter(elementId) {
+function highlightRow(elementId) {
+    var tabEl, rows, rowsNotSelected, i;
     // Set element
-    var tabEl = document.getElementById(elementId);
-    var rows = tabEl.rows;
+    tabEl = document.getElementById(elementId);
+    rows = tabEl.rows;
     // Row click handler (plotData)
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function () {
             return function () {
-                var rowsNotSelected = tabEl.getElementsByTagName('tr');
+                rowsNotSelected = tabEl.getElementsByTagName('tr');
                 for (var row = 0; row < rowsNotSelected.length; row++) {
                     rowsNotSelected[row].style.backgroundColor = "";
                     rowsNotSelected[row].classList.remove('selected');
