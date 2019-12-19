@@ -37,7 +37,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .Select(a => a.LiveDataChannelId)
             .FirstOrDefault(); // 8
 
-            // !! Caution: Odd bug. Removing LocationTypeId severely hinders speed, as does adding LiveDataChannelId !!
+            // !! Caution: Odd bug. Removing LocationTypeId severely hinders performance, as does adding LiveDataChannelId !!
 
             var speedRows = context.LiveData1
             .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
@@ -49,13 +49,31 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             });
 
             var torqueRows = context.LiveData1
-                .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
-                .Select(a => new
-                {
-                    a.Time,
-                    value = a.ChannelValue,
-                    a.LocationTypeId
-                });
+            .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+            .Select(a => new
+            {
+                a.Time,
+                value = a.ChannelValue,
+                a.LocationTypeId
+            });
+
+            //var speedRows = context.LiveData1
+            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
+            //.GroupBy(b => new { b.Time, b.ChannelValue })
+            //.Select(c => new
+            //{
+            //    c.Key.Time,
+            //    value = c.Key.ChannelValue
+            //});
+
+            //var torqueRows = context.LiveData1
+            //    .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+            //.GroupBy(b => new { b.Time, b.ChannelValue })
+            //.Select(c => new
+            //{
+            //    c.Key.Time,
+            //    value = c.Key.ChannelValue
+            //});
 
             //var speedRows = context.LiveData1
             //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
@@ -107,8 +125,11 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
             //IEnumerable rows = rows1.SelectMany(rows1.).Distinct();
 
+            //https://github.com/aspnet/EntityFrameworkCore/issues/13204
+
             response = (from a in rows1
                         group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
+                        //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
                         orderby torqueGroup.Key
                         select new ResidencySqlResult
                         {
