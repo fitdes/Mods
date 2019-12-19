@@ -37,13 +37,15 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .Select(a => a.LiveDataChannelId)
             .FirstOrDefault(); // 8
 
+            // !! Caution: Odd bug. Removing LocationTypeId severely hinders speed, as does adding LiveDataChannelId !!
+
             var speedRows = context.LiveData1
             .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
             .Select(a => new
             {
                 a.Time,
-                value = a.ChannelValue
-                //                a.LocationTypeId
+                value = a.ChannelValue,
+                a.LocationTypeId
             });
 
             var torqueRows = context.LiveData1
@@ -51,8 +53,8 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 .Select(a => new
                 {
                     a.Time,
-                    value = a.ChannelValue
-                    //                    a.LocationTypeId
+                    value = a.ChannelValue,
+                    a.LocationTypeId
                 });
 
             //var speedRows = context.LiveData1
@@ -98,7 +100,7 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             //                 };
 
             var rows1 = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
-            (speed, torque) => new ResRow { Id = speed.Time, Speed = speed.value, Torque = torque.value });
+            (speed, torque) => new { Id = speed.Time, Speed = speed.value, Torque = torque.value });
 
             //IEnumerable<ResRows> resRows = rows1;
             //rows1.SelectMany((resRow) => resRow.Id).Distinct();
