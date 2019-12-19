@@ -148,6 +148,10 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             // End dates for engines
             for (int i = 0; i < _compConfigIds.Count; i++)
             {
+                if (_compConfigIds[i].StartDate < dynoDetails.StartDate)
+                {
+                    _compConfigIds[i].StartDate = dynoDetails.StartDate;
+                }
                 if (i < _compConfigIds.Count - 1)
                 {
                     _compConfigIds[i].EndDate = _compConfigIds[i + 1].StartDate;
