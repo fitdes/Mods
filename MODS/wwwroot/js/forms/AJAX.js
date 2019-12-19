@@ -282,7 +282,7 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax);
+            plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax, locID_dd);
         },
         error: function () {
             alert("AJAX request failed. Contact support");
