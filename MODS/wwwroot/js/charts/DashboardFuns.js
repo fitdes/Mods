@@ -5,9 +5,12 @@
         formatter: '{a}'
     },
     legend: {
-        data: ['Cell Overview', 'Services Overview'],
+        data: ['Services Overview', 'Cell Overview',],
         icon: 'diamond',
-        selectedMode: false
+        selectedMode: false,
+        formatter: function (name) {
+            return name == "Services Overview" ? "Currently Running" : "Not Running";
+        }
     },
     title: {
         show: false,
@@ -46,16 +49,25 @@ var servicesdefaultData = [
 var chartHandler = null;
 var cellsdataArr = null;
 var servicesdataArr = null;
-var isNowList = [];
+var cellisTodayList = [];
+var servicesisTodayList = [];
+var now = null;
+var fiveminsAgo = null;
 
 function onLoad() {
     sessionStorage.removeItem("selectedCell");
     padStartFunction();
+
+    var nowDateTime = new Date();
+    now = moment(nowDateTime).add(2, "minutes");
+    fiveminsAgo = moment(nowDateTime).subtract(5, "minutes");
+
     plotEchart();
 }
 
 function plotEchart() {
     chartHandler = echarts.init(document.getElementById('main'));
+    chartHandler.showLoading();
     dashboardListeners();
     plotCellOverview();
     plotServicesOverview();
@@ -156,16 +168,13 @@ function cellAjax() {
         success: function (data) {
             cellsdataArr = $.parseJSON(data);
 
-            var today = new Date();
-            var dd = String(today.getDate()).padStart(2, '0');
-            var mm = String(today.getMonth() + 1).padStart(2, '0');
-            var yyyy = today.getFullYear();
-            today = yyyy + '-' + mm + '-' + dd;
             for (var i = 1; i < 13; i++) {
-                var isNow = cellsdataArr[i - 1].lastUpdated.toString().split('T')[0] == today ? true : false;
-                isNowList.push(isNow);
+                var lastupdated = moment(cellsdataArr[i - 1].lastUpdated);
+                var cellisToday = lastupdated.isBetween(fiveminsAgo, now);
+                cellisTodayList.push(cellisToday);
             }
             plotAllCells();
+            chartHandler.hideLoading();
             chartHandler.setOption(option);
         },
         error: function () {
@@ -185,6 +194,13 @@ function servicesAjax() {
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         success: function (data) {
             servicesdataArr = $.parseJSON(data);
+
+            for (var i = 0; i < servicesdataArr.length; i++) {
+                var lastupdated = moment(servicesdataArr[i].ServicesLastUpdated);
+                var servicesisToday = lastupdated.isBetween(fiveminsAgo, now);
+                servicesisTodayList.push(servicesisToday);
+            }
+
             plotAllServices();
             //chartHandler.setOption(option);
         },
@@ -319,7 +335,7 @@ function plotAllCells() {
         var torque = cellsdataArr[i - 1].Torque;
         var temp = cellsdataArr[i - 1].cltTemp;
         option.series[0].data.push({ labelLine: { show: true }, value: 1, name: "Cell " + i + "\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C"});
-        option.series[0].data[i - 1].itemStyle = isNowList[i - 1] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
+        option.series[0].data[i - 1].itemStyle = cellisTodayList[i - 1] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
     }
 }
 
@@ -329,5 +345,6 @@ function plotAllServices() {
         var servicename = servicesdataArr[i].ServicesName;
         var lastupdated = dateCorrector(servicesdataArr[i].ServicesLastUpdated);
         option.series[1].data.push({ labelLine: { show: true }, value: 1, name: servicename + "\nLast Checked:\n" + lastupdated[1] + " " + lastupdated[0] });
+        option.series[1].data[i].itemStyle = servicesisTodayList[i] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
     }
 }

@@ -34,3 +34,13 @@ function padStartFunction() {               //Because padStart not natively avai
         };
     }
 }
+
+function dateTimeCorrector(datetime) {
+    var minutes = String(datetime.getMinutes()).padStart(2, '0');
+    var hours = String(datetime.getHours()).padStart(2, '0');
+    var days = String(datetime.getDate()).padStart(2, '0');
+    var months = String(datetime.getMonth() + 1).padStart(2, '0');
+    var years = datetime.getFullYear();
+    var corrdatetime = years + '-' + months + '-' + days + 'T' + hours + ':' + minutes + ':00';
+    return corrdatetime;
+}
