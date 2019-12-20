@@ -3,13 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Dynamic.Core;
 using MODS.Utils.TestEngDb;
-using System.Data.EntityClient;
-using Microsoft.EntityFrameworkCore;
-using MODS.Utils.ChartingUtils;
-using static MODS.Pages.Services.Charting.DashModel;
 using MODS.Pages.Services.Charting;
-using System.Linq.Expressions;
-using System.Dynamic;
 
 namespace MODS.Utils.ChartingUtils.ComponentQueries
 {
@@ -47,6 +41,15 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                 value = a.ChannelValue,
                 a.LocationTypeId
             });
+
+            //var torqueRows = context.LiveData1
+            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+            //.Select(a => new
+            //{
+            //    Id = a.Time,
+            //    Value = a.ChannelValue,
+            //    LocId = a.LocationTypeId
+            //});
 
             var torqueRows = context.LiveData1
             .Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
@@ -120,13 +123,12 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             var rows1 = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
             (speed, torque) => new { Id = speed.Time, Speed = speed.value, Torque = torque.value });
 
-            //IEnumerable<ResRows> resRows = rows1;
-            //rows1.SelectMany((resRow) => resRow.Id).Distinct();
+            //var rows1 = speedRows.Join(torqueRows, arg => arg.Id, arg => arg.Id,
+            //(speed, torque) => new { Id = speed.Id, Speed = speed.Value, Torque = torque.Value });
 
-            //IEnumerable rows = rows1.SelectMany(rows1.).Distinct();
+
 
             //https://github.com/aspnet/EntityFrameworkCore/issues/13204
-
             response = (from a in rows1
                         group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
                         //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
@@ -147,6 +149,45 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                                           Minutes = speedGroup.Count()
                                       })
                         }).ToList();
+
+
+            // //// Combined to see if way to improve - not any obvious!
+            // response = (from a in (context.LiveData1
+            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
+            //.Select(a => new
+            //{
+            //    a.Time,
+            //    value = a.ChannelValue,
+            //    a.LocationTypeId
+            //}).Join(context.LiveData1
+            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+            //.Select(a => new
+            //{
+            //    a.Time,
+            //    value = a.ChannelValue,
+            //    a.LocationTypeId
+            //}), arg => arg.Time, arg => arg.Time,
+            //(speed, torque) => new { Id = speed.Time, Speed = speed.value, Torque = torque.value }))
+            //             group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
+            //             //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
+            //             orderby torqueGroup.Key
+            //             select new ResidencySqlResult
+            //             {
+            //                 TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+            //                 TorqueMin = 100 * torqueGroup.Key,
+            //                 TorqueMax = 100 + (100 * torqueGroup.Key),
+            //                 Speeds = (from d in torqueGroup
+            //                           group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
+            //                           orderby speedGroup.Key
+            //                           select new Speeds
+            //                           {
+            //                               SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
+            //                               SpeedMin = 500 * (int)speedGroup.Key,
+            //                               SpeedMax = 500 + (500 * (int)speedGroup.Key),
+            //                               Minutes = speedGroup.Count()
+            //                           })
+            //             }).ToList();
+
 
             // Put into final structure
             EngLinkedResidencySqlResult result = new EngLinkedResidencySqlResult

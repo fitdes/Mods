@@ -34,6 +34,8 @@ function AddClickHandlers(elementId) {
     window.tableSort = new Object();
     // Holds unique values from each column
     window.tableUnique = new Object();
+    // Holds row-filter values
+    window.filterRows = new Object();
 
     for (var i = 0; i < headCells.length; i++) {
         // New array to hold unique entries
@@ -175,7 +177,8 @@ function isDecimal(obj) {
     return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }
 
-// Filter entire table on text box entry
+// To review Jan 2020 for smarter search: https://stackoverflow.com/questions/12433304/live-search-through-table-rows 
+// Filter entire table on text box entry 
 function AddSearchBox(elementId) {
     // Only load on page load
     if (hasLoaded === false) {
@@ -184,7 +187,8 @@ function AddSearchBox(elementId) {
                 var value = $(this).val().toLowerCase();
                 //$("#" + elementId + " tr").filter(function () {
                 $("#" + elementId + " tr").not(":first").filter(function () {
-                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+                    var i = $(this).parent().parent().children().index($(this).parent());// $(this).closest("tr").index(); // https://stackoverflow.com/questions/788225/table-row-and-column-number-in-jquery
+                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.filterRows[$(this).closest("tr").index()] != true)
                 });
             });
         });
@@ -208,21 +212,10 @@ function AddFilterLevel() {
 
         FilterTable(filtMin, filtColumn, filtMax);
 
-
-        //if (filtMatch != "") { // Exact
-        //    FilterTableSingle(filtMatch, filtColumn);
-        //}
-        //else { // Between
-        //    FilterTableRange(filtMin, filtColumn, filtMax);
-        //}
-        //// Add filter layer
-
-        ////       FilterTable("Test", filtColumn);
-
         document.querySelector("#applyFilter").innerHTML = "Update filter";
     }
     else {
-        alert("Please define filter")
+        alert("Please choose filter.")
     }
 }
 
@@ -234,51 +227,73 @@ function FilterTable(matchLow, columnId, matchHigh) {
         var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
         // Exact or Range
         if (matchHigh == "" || typeof matchHigh === 'undefined') {
-            if (cellVal !== matchLow.toLowerCase()) {
+            if (cellVal !== matchLow.toLowerCase()) {                
                 hideRow = true;
             }
+        }
+        else { // Use range
+            if (cellVal < matchLow || cellVal > matchHigh) {                
+                hideRow = true;
+            }
+        }
+
+        if (hideRow === true) {
+            window.filterRows[i] = true;
         }
         else {
-            if (cellVal < matchLow || cellVal > matchHigh) {
-                hideRow = true;
-            }
-        }
-        if (hideRow === true) {
-            rows[i].style.display = "none";
-        } else {
-            rows[i].style.display = "";
+            window.filterRows[i] = false;
         }
     }
+    ApplyTableFilter();
 }
 
-function FilterTableSingle(filterArg, columnArg) { //https://jsbin.com/meyugud/edit?html,js,output
-    var filter = filterArg.toLowerCase();
+function ResetTableFilter() {
     var rows = document.querySelector(dataTableId).rows;
     for (var i = 1; i < rows.length; i++) {
-        var cellVal = rows[i].cells[columnArg].textContent.toLowerCase();
-        //if (cellVal.indexOf(filter) > -1 ) {
-        if (cellVal === filter) { // (cellVal.indexOf(filter) > -1) {
-            rows[i].style.display = "";
-        } else {
+        window.filterRows[i] = false;
+    }
+    ApplyTableFilter();
+}
+
+function ApplyTableFilter() {
+    var rows = document.querySelector(dataTableId).rows;
+    for (var i = 1; i < rows.length; i++) {
+        if (window.filterRows[i] === true) {
             rows[i].style.display = "none";
+        } else {
+            rows[i].style.display = "";
         }
     }
 }
 
-function FilterTableRange(filterArg1, columnArg, filterArg2) { //https://jsbin.com/meyugud/edit?html,js,output
-    var filter1 = filterArg1;
-    var filter2 = filterArg2;
-    var rows = document.querySelector("#viewTable").rows;
-    for (var i = 1; i < rows.length; i++) {
-        var cellVal = rows[i].cells[columnArg].textContent.toLowerCase();
-        //if (cellVal.indexOf(filter) > -1 ) {
-        if (cellVal >= filter1 && cellVal <= filter2) { // (cellVal.indexOf(filter) > -1) {
-            rows[i].style.display = "";
-        } else {
-            rows[i].style.display = "none";
-        }
-    }
-}
+//function FilterTableSingle(filterArg, columnArg) { //https://jsbin.com/meyugud/edit?html,js,output
+//    var filter = filterArg.toLowerCase();
+//    var rows = document.querySelector(dataTableId).rows;
+//    for (var i = 1; i < rows.length; i++) {
+//        var cellVal = rows[i].cells[columnArg].textContent.toLowerCase();
+//        //if (cellVal.indexOf(filter) > -1 ) {
+//        if (cellVal === filter) { // (cellVal.indexOf(filter) > -1) {
+//            rows[i].style.display = "";
+//        } else {
+//            rows[i].style.display = "none";
+//        }
+//    }
+//}
+
+//function FilterTableRange(filterArg1, columnArg, filterArg2) { //https://jsbin.com/meyugud/edit?html,js,output
+//    var filter1 = filterArg1;
+//    var filter2 = filterArg2;
+//    var rows = document.querySelector("#viewTable").rows;
+//    for (var i = 1; i < rows.length; i++) {
+//        var cellVal = rows[i].cells[columnArg].textContent.toLowerCase();
+//        //if (cellVal.indexOf(filter) > -1 ) {
+//        if (cellVal >= filter1 && cellVal <= filter2) { // (cellVal.indexOf(filter) > -1) {
+//            rows[i].style.display = "";
+//        } else {
+//            rows[i].style.display = "none";
+//        }
+//    }
+//}
 
 // Generates search inputs
 // Uses element with ID chanSelect to populate dropdown and define search option
@@ -320,10 +335,7 @@ function FilterOn(column) {
     var colDropElement = $("#chanSelect");
     var colText = colDropElement.children("option:selected").text();
     var filterEl = $("#filterUsing");
-
-    var numMinEl = document.getElementById("slideMin");
-    var numMaxEl = document.getElementById("slideMax");
-
+    
     var columnSelect = column - 1;
 
     // Clear to start
@@ -349,8 +361,6 @@ function FilterOn(column) {
         // Find # decimal places for slider
         var decPlaces = DecPlaces(window.tableUnique[columnSelect]);
         decPlaces = 1 / Math.pow(10, decPlaces);
-        $(numMinEl).html(filtMin);
-        $(numMaxEl).html(filtMax);
         $(function () {
             $(chanFiltNumEl).slider({
                 range: true,
@@ -363,9 +373,6 @@ function FilterOn(column) {
                     var var1 = ui.values[0];
                     var var2 = ui.values[1];
                     UpdateFilterSelection(colText, filterEl, var1, var2);
-                    //$(filter).html("Range: " + ui.values[0] + " - " + ui.values[1]);
-                    $(numMinEl).html(ui.values[0]);
-                    $(numMaxEl).html(ui.values[1]);
                 }
             });
         });
@@ -403,7 +410,7 @@ function UpdateFilterSelection(colText, filterEl, var1, var2) {
     }
     else {
         //filterEl.html(colText + " from " + var1 + " to " + var2);
-        filterEl.html(var1 + " <= " + colText + " <= " + var2);
+        filterEl.html(var1 + " ≤ " + colText + " ≤ " + var2);
        // filtMatch = "";
         filtMin = var1;
         filtMax = var2;

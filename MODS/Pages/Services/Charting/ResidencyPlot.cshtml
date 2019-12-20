@@ -66,10 +66,10 @@
             </div>
 
         </div>
-        <hr />
+        @*<hr />*@
 
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Filter Tables</button>
+            <button class="accordionButton" type="button">Filter Table</button>
             <div class="accordionPanelDiv">
                 <div class="configList" id="filterSection">
 
@@ -95,20 +95,20 @@
                     </div>
 
                     <div class="accordionTextDiv aP_right_third">
-                        @*<a id="slideMin" hidden></a>
-                            <a id="slideMax" hidden></a>*@
 
-                        <div id="tableFilterRight" style="float:right; visibility: hidden;">
-                            <a class="accordionTextDiv">
-                                Filter on:
-                            </a>
-                            <br />
+                        <div style="float:right;" id="tableFilterRight" visibility: hidden;">
                             <b id="filterUsing"></b>
+
                             <br />
                             <br />
-
-                            <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">Apply filter</button>
-
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">Apply filter</button>
+                            </div>
+                            <br />
+                            <br /><br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Reset filter</button>
+                            </div>
 
                         </div>
                     </div>
@@ -117,7 +117,7 @@
             </div>
         </div>
 
-        <hr />
+        @*<hr />*@
 
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@

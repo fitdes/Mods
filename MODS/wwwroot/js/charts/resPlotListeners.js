@@ -46,9 +46,13 @@ function resPlotListeners() {
         idDropDown();
     });
 
-    // Add filter listener
-    $(".filtData").on("click", function () {
+    //##### table filter #####
+    $("#applyFilter").on("click", function () {
         AddFilterLevel();
+    });
+    //##### reset table filter #####
+    $("#resetFilter").on("click", function () {
+        ResetTableFilter();
     });
 
     //##### accordion menus #####
