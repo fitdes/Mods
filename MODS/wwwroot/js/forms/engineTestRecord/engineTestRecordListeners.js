@@ -146,16 +146,20 @@
 		var warningVal;
 		switch ($(this).val()) {
 			case "Test Records Only":
-				warningVal = "Test Record History"
+                warningVal = "Test Record History"
+                document.getElementById("singleTable").className = "TestRecTable"
 				break;
 			case "Engine Health Checks":
-				warningVal = "Engine Health Check History"
+                warningVal = "Engine Health Check History"
+                document.getElementById("singleTable").className = "EngHealthTable"
 				break;
 			case "Oil Samples":
-				warningVal = "Oil Sample History"
+                warningVal = "Oil Sample History"
+                document.getElementById("singleTable").className = "OilSampleTable"
 				break;
 			default:
-				warningVal = $(this).val() + "History";
+                warningVal = $(this).val() + "History";
+                document.getElementById("singleTable").className = ""
 				break;
 		}
 		$("#testRecordTableType").text(warningVal);

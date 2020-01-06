@@ -5,3 +5,7 @@ table:not(.ui-datepicker-calendar) tr td:first-child, table:not(.ui-datepicker-c
 	min-width: 160px !important;
 	max-width: 160px !important;
 }
+table.TestRecTable thead tr th:nth-child(2), table.TestRecTable tbody tr td:nth-child(2) {
+    min-width: 700px;
+    max-width: 700px;
+}
