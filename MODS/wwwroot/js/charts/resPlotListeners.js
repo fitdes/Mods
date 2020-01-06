@@ -7,7 +7,7 @@ function resPlotListeners() {
 
     // plot data
     $(".plotData").on("click", function () {
-        plotData();
+        plotResData();
     });
 
     // resize window
@@ -27,18 +27,10 @@ function resPlotListeners() {
     $(dDownElement).on("change", function () {
         var selection = dDownElement.selectedIndex;
         $("#tableFilterRight").css("visibility", "visible");
-        if (selection > 0) {
             if (selection != lastIndex) {
                 FilterOn(selection);
             }
             lastIndex = selection;
-            
-      ////      $("#filterSection").css("visibility", "visible");
-        }
-        else {
-            // hide elements
-            $("#tableFilterRight").css("visibility", "hidden");
-        }
     });
 
     // select engine which has existed

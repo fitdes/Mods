@@ -1,6 +1,10 @@
 ﻿// Various functionality for the residency plot
 
-function plotData(itemId) {
+// Stores count of series
+var engineCount;
+var chartHandle;
+
+function plotResData(itemId) {
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
     var componentName = compSelection.substring(0, 3).toLowerCase();
@@ -20,7 +24,7 @@ function ajaxPlotHeatMap(itemId, componentName) {
     if (chartHandle) {
         chartHandle.dispose()
     };
-    var chartHandle = echarts.init(document.getElementById(chartId));
+    chartHandle = echarts.init(document.getElementById(chartId));
     chartHandle.showLoading();
 
     //ajax call
@@ -36,7 +40,7 @@ function ajaxPlotHeatMap(itemId, componentName) {
         dataType: 'json',
         success: function (retData) {
             chartHandle.hideLoading();
-            plotHeatMap(0, retData, 1, chartHandle);
+            plotHeatMap(0, retData, 1);
 
         },
         error: function () {
@@ -45,10 +49,9 @@ function ajaxPlotHeatMap(itemId, componentName) {
     })
 };
 
-// Stores count of series
-var engineCount;
 
-function plotHeatMap(engSeries, dataFeed, newSeries, chartHandle) {
+
+function plotHeatMap(engSeries, dataFeed, newSeries) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
 
     if (typeof engSeries === 'undefined' || engSeries === null) {
@@ -277,7 +280,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries, chartHandle) {
 
         // Plot relevant chart series
         chartHandle.setOption(option);
-        
+        chartHandle.resize();
  //   }
 };
 

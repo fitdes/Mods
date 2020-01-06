@@ -10,7 +10,7 @@ function GetTableData(tableName) {
     var pathname = window.location.pathname;
     var handler = "?handler=GetTable";
     var actionpath = pathname + handler;
-    var elementId = 'viewTable';
+    var tableId = 'viewTable';
     $.ajax({
         dataType: 'json',
         cache: false,
@@ -21,10 +21,13 @@ function GetTableData(tableName) {
             tableName: tableName
         },
         success: function (retData) {
-            JsonToHtmlTable(retData, elementId);
-            AddClickHandlers(elementId);
-            AddSearchBox(elementId);
-            FilterOptions(elementId);
+            JsonToHtmlTable(retData, tableId);
+            // Combining table functions
+            //AddSearch(tableId);
+            //AddClickHandlers(tableId);
+            AllTableFuns(plotResData);
+            
+           // FilterOptions(tableId);
 
         },
         error: function () {
