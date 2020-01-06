@@ -55,7 +55,7 @@
         <div class="configList">
 
             <div class="accordionTextDiv">
-                Component table:
+                Component Group:
                 <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
@@ -69,12 +69,12 @@
         @*<hr />*@
 
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Filter Table</button>
+            <button class="accordionButton" type="button">Filter Results</button>
             <div class="accordionPanelDiv">
                 <div class="configList" id="filterSection">
 
                     <div class="accordionTextDiv aP_left_third">
-                        Column:
+                        1. Select Column:
                         <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
                         <br />
                         <br />
@@ -85,11 +85,11 @@
 
                     <div class="accordionTextDiv aP_mid_third">
                         <div id="chanFiltSingleDiv" style="visibility: hidden;">
-                            Choose value:
+                            2. Choose Value:
                             <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
                         </div>
                         <div id="chanFiltRangeDiv" style="visibility: hidden;">
-                            (or) Choose range:
+                            (or) Choose Range:
                             <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
                         </div>
                     </div>
@@ -102,12 +102,12 @@
                             <br />
                             <br />
                             <div>
-                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">Apply filter</button>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">3. Apply Filter</button>
                             </div>
                             <br />
                             <br /><br />
                             <div>
-                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Reset filter</button>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Remove Filter</button>
                             </div>
 
                         </div>

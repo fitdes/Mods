@@ -16,6 +16,13 @@ function ajaxPlotHeatMap(itemId, componentName) {
 
     var engines;
 
+    var chartId = "resChart";
+    if (chartHandle) {
+        chartHandle.dispose()
+    };
+    var chartHandle = echarts.init(document.getElementById(chartId));
+    chartHandle.showLoading();
+
     //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
@@ -28,7 +35,8 @@ function ajaxPlotHeatMap(itemId, componentName) {
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
-            plotHeatMap(0, retData, 1);
+            chartHandle.hideLoading();
+            plotHeatMap(0, retData, 1, chartHandle);
 
         },
         error: function () {
@@ -40,7 +48,7 @@ function ajaxPlotHeatMap(itemId, componentName) {
 // Stores count of series
 var engineCount;
 
-function plotHeatMap(engSeries, dataFeed, newSeries) {
+function plotHeatMap(engSeries, dataFeed, newSeries, chartHandle) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
 
     if (typeof engSeries === 'undefined' || engSeries === null) {
@@ -99,10 +107,10 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         }
 
         var mins = (sumMins - (hrs * 60))
-        totTime = " (" + hrs + hourHours + mins + " minutes)";
+        totTime = " (Sum: " + hrs + hourHours + mins + " minutes)";
     }
     else {
-        totTime = " (" + sumMins + " minutes)";
+        totTime = " (Sum: " + sumMins + " minutes)";
     }
 
    //var timeSum = " (" + window.chartData[engSeries].Sum  + " minutes)";
@@ -135,7 +143,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         titleText = "Engine " + engSerial;
     }
-    titleText = "Minute Counter of " + titleText + totTime //" (minutes)"
+    titleText = "Minute-Based Residency Plot of " + titleText + totTime //" (minutes)"
 
     var xAxisArray = [];
     var yAxisArray = [];
@@ -172,11 +180,12 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
             funcs[k]();
         };
 
-        var chartId = "resChart";
-        if (chartHandle) {
-            chartHandle.dispose()
-        };
-        var chartHandle = echarts.init(document.getElementById(chartId));
+        //var chartId = "resChart";
+        //if (chartHandle) {
+        //    chartHandle.dispose()
+        //};
+        //var chartHandle = echarts.init(document.getElementById(chartId));
+        //chartHandle.showLoading();
 
         var option = {
             title: {
@@ -268,6 +277,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
 
         // Plot relevant chart series
         chartHandle.setOption(option);
+        
  //   }
 };
 

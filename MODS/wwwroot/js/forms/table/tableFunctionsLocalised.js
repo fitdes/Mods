@@ -187,7 +187,9 @@ function AddSearchBox(elementId) {
                 var value = $(this).val().toLowerCase();
                 //$("#" + elementId + " tr").filter(function () {
                 $("#" + elementId + " tr").not(":first").filter(function () {
-                    var i = $(this).parent().parent().children().index($(this).parent());// $(this).closest("tr").index(); // https://stackoverflow.com/questions/788225/table-row-and-column-number-in-jquery
+                    //var i = $(this).parent().parent().children().index($(this).parent());// $(this).closest("tr").index(); // https://stackoverflow.com/questions/788225/table-row-and-column-number-in-jquery
+
+                    // Only shows rows that aren't hidden from filtering
                     $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.filterRows[$(this).closest("tr").index()] != true)
                 });
             });
