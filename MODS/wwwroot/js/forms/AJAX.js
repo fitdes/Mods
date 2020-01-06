@@ -578,8 +578,8 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
 };
 
 function tableDownload() {
-    var htmlchars = [/,/g,/<\/td>/g,/<\/th>/g,/<\/tr>/g,/<thead>/g,/<\/thead>/g,/<tbody>/g,/<\/tbody>/g,/<tr>/g,/<th>/g,/<td>/g];
-    var csvchars = [' ',',',',','\r\n','', '', '', '','','',''];
+    var htmlchars = [/\r\n/g, /,/g, /<\/td>/g, /<\/th>/g, /<\/tr>/g, /<thead>/g, /<\/thead>/g, /<tbody>/g, /<\/tbody>/g, /<tr>/g, /<th>/g, /<td>/g];
+    var csvchars = ['. ',' ',',',',','\r\n','', '', '', '','','',''];
     var tabledata = sessionStorage.getItem("tabledata");
     for (i = 0; i < csvchars.length; i++) {
         tabledata = tabledata.replace(htmlchars[i], csvchars[i]);
