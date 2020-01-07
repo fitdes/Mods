@@ -1,63 +1,32 @@
-﻿
-var isNowList = [];
-
-var option = {
+﻿var option = {
     tooltip: {
-        show: false,
+        show: true,
         trigger: 'item',
-        formatter: ""
+        formatter: '{a}'
+    },
+    legend: {
+        data: ['Services Overview', 'Cell Overview',],
+        icon: 'diamond',
+        selectedMode: false,
+        formatter: function (name) {
+            return name == "Services Overview" ? "Currently Running" : "Not Running";
+        }
     },
     title: {
-        show: true,
+        show: false,
         text: "",
         left: '50%',
-        top: '45%',
+        top: '25%',
         textAlign: 'center',
-        textStyle: { color: '#000000' }
+        textStyle: { color: '#000000' },
+        sublink: "/Services/Charting/Dash",
+        subtarget: 'self',
+        subtext: ""
     },
-    series: [
-        {
-            name: '',
-            type: 'pie',
-            radius: ['70%', '55%'],
-            center: ['50%', '50%'],
-            selectedMode: 'single',
-            selectedOffset: 0,
-            hoverOffset: -10,
-            itemStyle: {
-                color: 'rgba(30, 42, 99, 0.6)'
-            },
-            labelLine: {
-                normal: {
-                    length: 40,
-                    length2: 30,
-                }
-            },
-            label: {
-                normal: {
-                    formatter: "{b}",
-                    rich: {
-                        a: {
-                            fontWeight: 'bold'
-                        }
-                    }
-                },
-                emphasis: {
-                    show: true,
-                    textStyle: {
-                        fontWeight: 'bold'
-                    }
-                }
-            },
-            data: []
-        }
-    ]
+    series: []
 };
 
-var optionOverview = option;
-var optionServices = option;
-
-cellsdefaultdata = [
+var cellsdefaultData = [
     { value: 1, name: 'Cell 1' },
     { value: 1, name: 'Cell 2' },
     { value: 1, name: 'Cell 3' },
@@ -71,21 +40,123 @@ cellsdefaultdata = [
     { value: 1, name: 'Cell 11' },
     { value: 1, name: 'Cell 12' }
 ];
-servicesdefaultdata = [
+
+var servicesdefaultData = [
     { value: 1, name: 'Live Data Data Handler' },
     { value: 1, name: 'Oil Sample Data Handler' }
 ];
 
-cellsdataArr;
-servicesdataArr;
+var chartHandler = null;
+var cellsdataArr = null;
+var servicesdataArr = null;
+var cellisTodayList = [];
+var servicesisTodayList = [];
+var now = null;
+var fiveminsAgo = null;
+
+function onLoad() {
+    sessionStorage.removeItem("selectedCell");
+    padStartFunction();
+
+    var nowDateTime = new Date();
+    now = moment(nowDateTime).add(2, "minutes");
+    fiveminsAgo = moment(nowDateTime).subtract(5, "minutes");
+
+    plotEchart();
+}
+
+function plotEchart() {
+    chartHandler = echarts.init(document.getElementById('main'));
+    chartHandler.showLoading();
+    dashboardListeners();
+    plotCellOverview();
+    plotServicesOverview();
+    chartHandler.setOption(option);
+    cellAjax();
+    servicesAjax();
+}
 
 function plotCellOverview() {
-    var cellOverviewHandler = echarts.init(document.getElementById('CellOverviewDiv'));
-    
-    optionOverview.series[0].data = cellsdefaultdata;
-    optionOverview.title.text = "Test Corridor\nOVERVIEW";
-    cellOverviewHandler.setOption(optionOverview);
+    option.series.push({
+        name: 'Cell Overview',
+        type: 'pie',
+        radius: ['70%', '55%'],
+        center: ['28%', '50%'],
+        selectedMode: 'single',
+        selectedOffset: 0,
+        hoverOffset: -10,
+        itemStyle: {
+            color: 'rgba(30, 42, 99, 0.6)'
+        },
+        labelLine: {
+            normal: {
+                show: true,
+                length: 40,
+                length2: 30
+            }
+        },
+        label: {
+            normal: {
+                show: true,
+                formatter: "{b}",
+                rich: {
+                    a: {
+                        fontWeight: 'bold'
+                    }
+                }
+            },
+            emphasis: {
+                show: true,
+                textStyle: {
+                    fontWeight: 'bold'
+                }
+            }
+        },
+        data: cellsdefaultData
+    });
+};
 
+function plotServicesOverview() {
+    option.series.push({
+        name: 'Services Overview',
+        type: 'pie',
+        radius: ['45%', '35%'],
+        center: ['78%', '50%'],
+        selectedMode: 'single',
+        selectedOffset: 0,
+        hoverOffset: -10,
+        itemStyle: {
+            color: 'rgb(30, 42, 99)'
+        },
+        labelLine: {
+            normal: {
+                show: true,
+                length: 40,
+                length2: 30
+            }
+        },
+        label: {
+            normal: {
+                show: true,
+                formatter: "{b}",
+                rich: {
+                    a: {
+                        fontWeight: 'bold'
+                    }
+                }
+            },
+            emphasis: {
+                show: true,
+                textStyle: {
+                    fontWeight: 'bold'
+                }
+            }
+        },
+        data: servicesdefaultData
+    });
+}
+
+function cellAjax() {
     var pathname = window.location.pathname;
     var handler = "?handler=GetCellData";
     var actionpath = pathname + handler;
@@ -97,97 +168,14 @@ function plotCellOverview() {
         success: function (data) {
             cellsdataArr = $.parseJSON(data);
 
-            var today = new Date();
-            var dd = String(today.getDate()).padStart(2, '0');
-            var mm = String(today.getMonth() + 1).padStart(2, '0');
-            var yyyy = today.getFullYear();
-            today = yyyy + '-' + mm + '-' + dd;
             for (var i = 1; i < 13; i++) {
-                var isNow = cellsdataArr[i - 1].lastUpdated.toString().split('T')[0] == today ? true : false;
-                isNowList.push(isNow);
+                var lastupdated = moment(cellsdataArr[i - 1].lastUpdated);
+                var cellisToday = lastupdated.isBetween(fiveminsAgo, now);
+                cellisTodayList.push(cellisToday);
             }
-            optionOverview = plotAllCells(optionOverview, cellsdataArr);
-            cellOverviewHandler.setOption(optionOverview);
-        },
-        error: function () {
-            alert("AJAX Request Failed");
-        }
-    });
-
-    cellOverviewHandler.on('click', function (params) {
-        if (optionOverview.series[0].data.length != 1) {
-            optionOverview.series[0].center = ['50%', '50%'];
-            optionOverview.series[0].radius = ['80%', '0'];
-            optionOverview.series[0].data = [{ value: 1, itemStyle: { color: params.color }, labelLine: { show: false } }];
-            optionOverview.series[0].labelLine = { emphasis: { show: false } };
-            optionOverview.title.left = '50%';
-            optionOverview.title.top = '20%';
-            var cellNo = params.dataIndex + 1
-            var speed = "";
-            var torque = "";
-            var temp = "";
-            var datetime = ["", ""];
-            var engNo = "";
-            var project = "";
-            if (typeof cellsdataArr !== "undefined") {
-                speed = cellsdataArr[params.dataIndex].Speed;
-                torque = cellsdataArr[params.dataIndex].Torque;
-                temp = cellsdataArr[params.dataIndex].cltTemp;
-                engNo = cellsdataArr[params.dataIndex].engNo;
-                project = cellsdataArr[params.dataIndex].Project;
-                datetime = dateCorrector(cellsdataArr[params.dataIndex].lastUpdated.toString());
-            }
-            optionOverview.title.text = "Cell " + cellNo + "\n\nEngine No: " + engNo + "\nProject: " + project + "\n\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C\n\nLast Updated:\n" + datetime[1] + "\n" + datetime[0];
-        } else {
-            optionOverview.series[0].data = [];
-            optionOverview.series[0].center = ['50%', '50%'];
-            optionOverview.series[0].radius = ['70%', '55%'];
-            optionOverview.title = { text: "CELL\nOVERVIEW", left: '50%', top: '45%' };
-            optionOverview.series[0].labelLine = { emphasis: { show: true } };
-            if (typeof cellsdataArr !== "undefined") {
-                optionOverview = plotAllCells(optionOverview, cellsdataArr);
-            } else {
-                optionOverview.series[0].data = cellsdefaultData;
-            }
-        }
-        cellOverviewHandler.setOption(optionOverview);
-    });
-}
-
-function plotAllCells(optionOverview, dataArr) {
-    optionOverview.series[0].data = [];
-    optionOverview.series[0].radius = ['70%', '55%'];
-    optionOverview.series[0].center = ['50%', '50%'];
-    optionOverview.title = { text: "TEST CORRIDOR\nOVERVIEW", left: '50%', top: '45%' };
-    for (var i = 1; i < 13; i++) {
-        var speed = dataArr[i - 1].Speed;
-        var torque = dataArr[i - 1].Torque;
-        var temp = dataArr[i - 1].cltTemp;
-        optionOverview.series[0].data.push({ labelLine: { show: true }, value: 1, name: "Cell " + i + "\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C"});
-        optionOverview.series[0].data[i - 1].itemStyle = isNowList[i - 1] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
-    }
-    return optionOverview;
-}
-
-function dateCorrector(datetime) {
-    var _datetime = datetime.split('T');
-    var _datetimeArr = _datetime[0].split('-');
-    _datetime[0] = _datetimeArr[2] + "-" + _datetimeArr[1] + "-" + _datetimeArr[0];
-    return _datetime;
-}
-
-function ajaxServiceStatus() {
-    var pathname = window.location.pathname;
-    var handler = "?handler=GetServiceStatus";
-    var actionpath = pathname + handler;
-    $.ajax({
-        dataType: 'json',
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
-        success: function (data) {
-            dataArr = $.parseJSON(data);
-            plotServiceChart(dataArr);
+            plotAllCells();
+            chartHandler.hideLoading();
+            chartHandler.setOption(option);
         },
         error: function () {
             alert("AJAX Request Failed");
@@ -195,16 +183,7 @@ function ajaxServiceStatus() {
     });
 }
 
-function plotServices() {
-    var ServicesHandler = echarts.init(document.getElementById('ServicesDiv'));
-
-    optionServices.series[0].data = servicesdefaultdata;
-    optionServices.title.text = "SERVICES\nOVERVIEW";
-    optionServices.series[0].radius = ['45%', '35%'];
-    //optionServices.series[0].label.rotate = 90;
-    optionServices.series[0].itemStyle.color = 'rgb(30, 42, 99)';
-    ServicesHandler.setOption(optionServices);
-
+function servicesAjax() {
     var pathname = window.location.pathname;
     var handler = "?handler=GetServiceStatus";
     var actionpath = pathname + handler;
@@ -215,75 +194,157 @@ function plotServices() {
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         success: function (data) {
             servicesdataArr = $.parseJSON(data);
-            optionServices = plotAllServices(optionServices, servicesdataArr);
-            ServicesHandler.setOption(optionServices);
+
+            for (var i = 0; i < servicesdataArr.length; i++) {
+                var lastupdated = moment(servicesdataArr[i].ServicesLastUpdated);
+                var servicesisToday = lastupdated.isBetween(fiveminsAgo, now);
+                servicesisTodayList.push(servicesisToday);
+            }
+
+            plotAllServices();
+            //chartHandler.setOption(option);
         },
         error: function () {
             alert("AJAX Request Failed");
         }
     });
+}
 
-    ServicesHandler.on('click', function (params) {
-        if (optionServices.series[0].data.length != 1) {
-            optionServices.series[0].radius = ['70%', '0'];
-            optionServices.series[0].data = [{ value: 1, itemStyle: { color: params.color }, labelLine: { show: false } }];
-            optionServices.series[0].labelLine = { emphasis: { show: false } };
-            optionServices.title.top = '30%';
-            var name = "";
-            var lastUpdated = ["", ""];
-            var datetime = ["", ""];
-            var Errordatetime = ["", ""];
-            var message = "";
-            var Errormessage = "";
-            if (typeof servicesdataArr !== "undefined") {
-                name = servicesdataArr[params.dataIndex].ServicesName;
-                lastUpdated = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastUpdated);
-                datetime = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastMessageTime);
-                Errordatetime = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastErrorTime);
-                message = wrapMessage(servicesdataArr[params.dataIndex].ServicesLastMessage, 4);
-                Errormessage = wrapMessage(servicesdataArr[params.dataIndex].ServicesLastErrorMessage, 4);
+function dashboardListeners() {
+    chartHandler.on('click', function (params) {
+        if (params.seriesName == "Cell Overview") {
+            if (option.series[0].data.length != 1) {
+                var cellNo = params.dataIndex + 1;
+                sessionStorage.setItem("selectedCell", cellNo);
+                option.series[0].radius = ['80%', '0'];
+                option.series[0].data = [{ value: 1, itemStyle: { color: params.color }, labelLine: { show: false } }];
+                option.series[0].labelLine = { emphasis: { show: false } };
+
+                option.title.left = '28%';
+
+                var speed = "";
+                var torque = "";
+                var temp = "";
+                var datetime = ["", ""];
+                var engNo = "";
+                var project = "";
+                if (cellsdataArr !== null) {
+                    speed = cellsdataArr[params.dataIndex].Speed;
+                    torque = cellsdataArr[params.dataIndex].Torque;
+                    temp = cellsdataArr[params.dataIndex].cltTemp;
+                    engNo = cellsdataArr[params.dataIndex].engNo;
+                    project = cellsdataArr[params.dataIndex].Project;
+                    datetime = dateCorrector(cellsdataArr[params.dataIndex].lastUpdated.toString());
+                }
+                option.title.text = "Cell " + cellNo + "\n\nEngine No: " + engNo + "\nProject: " + project + "\n\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C\n\nLast Updated:\n" + datetime[1] + "\n" + datetime[0];
+                option.title.subtext = "Data Charts";
+                option.title.show = true;
+
+                if (option.series[1].data.length == 1) {
+                    option.series[1].radius = ['45%', '35%'];
+                    option.series[1].labelLine = { emphasis: { show: true } };
+                    if (typeof servicesdataArr !== null) {
+                        plotAllServices();
+                    }
+                    else {
+                        option.series[1].data = servicesdefaultData;
+                    }
+                }
             }
-            if (message == Errormessage) {
-                optionServices.title.text = name + "\n\n" + message + "\n(" + datetime[1] + " " + datetime[0] + ")";
-            } else {
-                optionServices.title.text = name + "\n\n" + message + "\n(" + datetime[1] + " " + datetime[0] + ")\n\n" + Errormessage + "\n(" + Errordatetime[1] + " " + Errordatetime[0] + ")";
+            else {
+                option.title.show = false;
+                
+                sessionStorage.removeItem("selectedCell");
+                option.series[0].data = [];
+                option.series[0].radius = ['70%', '55%'];
+                option.series[0].labelLine = { emphasis: { show: true } };
+                if (cellsdataArr !== null) {
+                    plotAllCells();
+                }
+                else {
+                    option.series[0].data = cellsdefaultData;
+                }
             }
-            
         }
         else {
-            optionServices.title = { text: "SERVICES\nOVERVIEW", left: '50%', top: '45%' };
-            optionServices.series[0].radius = ['45%', '35%'];
-            optionServices.series[0].labelLine = { emphasis: { show: true } };
-            if (typeof servicesdataArr !== "undefined") {
-                optionServices = plotAllServices(optionServices, servicesdataArr);
-            } else {
-                optionOverview.series[0].data = servicesdefaultData;
+            if (option.series[1].data.length != 1) {
+                option.series[1].radius = ['80%', '0'];
+                option.series[1].data = [{ value: 1, itemStyle: { color: params.color }, labelLine: { show: false } }];
+                option.series[1].labelLine = { emphasis: { show: false } };
+
+                option.title.left = '78%';
+                
+                var name = "";
+                var lastUpdated = ["", ""];
+                var datetime = ["", ""];
+                var Errordatetime = ["", ""];
+                var message = "";
+                var Errormessage = "";
+                if (typeof servicesdataArr !== null) {
+                    name = servicesdataArr[params.dataIndex].ServicesName;
+                    lastUpdated = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastUpdated);
+                    datetime = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastMessageTime);
+                    Errordatetime = dateCorrector(servicesdataArr[params.dataIndex].ServicesLastErrorTime);
+                    message = wrapMessage(servicesdataArr[params.dataIndex].ServicesLastMessage, 4);
+                    Errormessage = wrapMessage(servicesdataArr[params.dataIndex].ServicesLastErrorMessage, 4);
+                }
+                if (message == Errormessage) {
+                    option.title.text = name + "\n\n" + message + "\n(" + datetime[1] + " " + datetime[0] + ")";
+                }
+                else {
+                    option.title.text = name + "\n\n" + message + "\n(" + datetime[1] + " " + datetime[0] + ")\n\n" + Errormessage + "\n(" + Errordatetime[1] + " " + Errordatetime[0] + ")";
+                }
+                option.title.subtext = "";
+                option.title.show = true;
+
+                if (option.series[0].data.length == 1) {
+                    sessionStorage.removeItem("selectedCell");
+                    option.series[0].data = [];
+                    option.series[0].radius = ['70%', '55%'];
+                    option.series[0].labelLine = { emphasis: { show: true } };
+                    if (cellsdataArr !== null) {
+                        plotAllCells();
+                    }
+                    else {
+                        option.series[0].data = cellsdefaultData;
+                    }
+                }
+            }
+            else {
+                option.title.show = false;
+
+                option.series[1].radius = ['45%', '35%'];
+                option.series[1].labelLine = { emphasis: { show: true } };
+                if (typeof servicesdataArr !== null) {
+                    plotAllServices();
+                }
+                else {
+                    option.series[1].data = servicesdefaultData;
+                }
             }
         }
-        ServicesHandler.setOption(optionServices);
+        chartHandler.setOption(option);
     });
 }
 
-function plotAllServices(optionServices, servicesdataArr) {
-    optionServices.series[0].data = [];
+function plotAllCells() {
+    option.series[0].data = [];
+    option.series[0].radius = ['70%', '55%'];
+    for (var i = 1; i < 13; i++) {
+        var speed = cellsdataArr[i - 1].Speed;
+        var torque = cellsdataArr[i - 1].Torque;
+        var temp = cellsdataArr[i - 1].cltTemp;
+        option.series[0].data.push({ labelLine: { show: true }, value: 1, name: "Cell " + i + "\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C"});
+        option.series[0].data[i - 1].itemStyle = cellisTodayList[i - 1] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
+    }
+}
+
+function plotAllServices() {
+    option.series[1].data = [];
     for (var i = 0; i < servicesdataArr.length; i++) {
         var servicename = servicesdataArr[i].ServicesName;
         var lastupdated = dateCorrector(servicesdataArr[i].ServicesLastUpdated);
-        optionServices.series[0].data.push({ labelLine: { show: true }, value: 1, name: servicename + "\nLast Checked:\n" + lastupdated[1] + " " + lastupdated[0] });
+        option.series[1].data.push({ labelLine: { show: true }, value: 1, name: servicename + "\nLast Checked:\n" + lastupdated[1] + " " + lastupdated[0] });
+        option.series[1].data[i].itemStyle = servicesisTodayList[i] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
     }
-    return optionServices;
-}
-
-function wrapMessage(str, NumWords) {
-    var newStr = "";
-    var arr = str.split(' ');
-    for (var i = 0; i < arr.length; i++) {
-        var num = (i + 1) / (NumWords + 1);
-        var isInt = Number.isInteger(num);
-        if (isInt) {
-            newStr = newStr.concat('\n')
-        }
-        newStr = newStr.concat(arr[i], ' ');
-    }
-    return newStr;
 }
