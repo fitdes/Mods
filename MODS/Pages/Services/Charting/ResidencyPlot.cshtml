@@ -31,6 +31,7 @@
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
     <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
 
     <!-- ref jQuery ui scripts for slider inputs -->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
@@ -55,7 +56,7 @@
         <div class="configList">
 
             <div class="accordionTextDiv">
-                Component:
+                Component Group:
                 <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
@@ -66,23 +67,47 @@
                 <div class="accordionTextDiv" id="filterTable"></div>
             </div>
             <div class="configList">
-                <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
-                <br />
-                <div id="rangeTitle">(or) Range:</div>
-                <b style="color:red;" id="filterUsing"></b>
-                @*<div class="accordionTextDiv">
-                        Filter on:
-                        <select class="dropdownLarge globalText" id="chanSelect"></select>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Filter Results</button>
+            <div class="accordionPanelDiv">
+                <div class="configList">
+                    <div class="accordionTextDiv aP_left_third">
+                        1. Select Column:
+                        <select class="dropdownLarge globalText aP_full" id="chanSelect01"></select>
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                        <br />
                     </div>
-                    <br />
-                    <div class="accordionTextDiv">
-                        <div id="chanFilter"></div>
-                    </div>*@
-                <br />
+                    <div class="accordionTextDiv aP_mid_third">
+                        <div id="chanFiltSingleDiv" style="visibility: hidden;">
+                            2. Choose Value:
+                            <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
+                        </div>
+                        <div id="chanFiltRangeDiv" style="visibility: hidden;">
+                            <div id="rangeTitle">(or) Range:</div>
+                            <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
+                        </div>
+                    </div>
+                    <div class="accordionTextDiv aP_right_third">
+                        <div style="float:right;" id="tableFilterRight" visibility: hidden;">
+                            <b style="color:red;" id="filterUsing"></b>
+                            <br />
+                            <br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">3. Apply Filter</button>
+                            </div>
+                            <br />
+                            <br /><br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Remove Filter</button>
+                            </div>
+                        </div>
+                    </div>
             </div>
         </div>
-
-        <hr />
+        @*<hr />*@
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="accordionDiv">
