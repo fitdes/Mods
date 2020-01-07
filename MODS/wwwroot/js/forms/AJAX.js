@@ -267,7 +267,7 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
 
-    ////ajax call
+    //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         type: 'POST',

@@ -1,0 +1,34 @@
+﻿@page
+@model MODS.Pages.Services.Projects._Pages_Services_Projects_Projects_MainMenu
+@{
+    //service main menu/landing page
+
+    ViewData["Title"] = "Projects Main Menu";
+
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/Projects/Projects_MainMenu");
+
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+}
+
+<head>
+    <link rel="stylesheet" href="~/css/tileMenu.min.css" />
+</head>
+
+<body>
+    <div class="tileMenuDiv">
+        <div class="tileMenuRowDiv columns2">
+            <div class="tileMenuLinkContainer">
+                <a class="tileMenuLink textRows2" href="/Services/EngineConfiguration/EngineConfiguration_EnterMenu">Manage Engine<br />Configurations</a>
+                <a class="tileMenuLink textRows2" href="/Services/Tables/Table/Eng">View Engine<br />Configurations</a>
+            </div>
+            <div class="tileMenuImageContainer">
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/mahle_mediabase/cropped_640x360/engine2_cropped_dark_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                </div>
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/mahle_mediabase/cropped_640x360/engine_cropped_dark_640x360.jpg" style="filter: blur(0.75px); transform: scale(1.0075)" />
+                </div>
+            </div>
+        </div>
+    </div>
+</body>

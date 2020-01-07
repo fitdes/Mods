@@ -1,0 +1,412 @@
+﻿
+
+// Global variables
+// Prevents double-loading (of search box)
+var hasLoaded = false;
+// Table name
+var dataTableId = "viewTable";
+// Stores sort order
+var colSortOrder;
+// Stores filter level
+var filtLevel = "01";
+
+// Entry point to functions
+function AllTableFuns(clickFun) {
+    AddSearch();
+    AddClickHandlers(clickFun);
+    FilterOptions();
+}
+
+// Adds search box to div with Id "filterTable" and removes table rows that don't match input string
+// ***************************************************************************
+// *************************** Search box template ***************************
+//              <div class="filterSortDiv">
+//                  <div class="accordionTextDiv" id="filterTable"></div>
+//              </div>
+// *************************** Search box template ***************************
+// ***************************************************************************
+function AddSearch() {
+    // Only load on page load
+    if (hasLoaded === false) {
+        $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
+            $("#searchAll").on("keyup", function () {
+                var value = $(this).val().toLowerCase();
+                $("#" + dataTableId + " tr").not(":first").filter(function () {
+                    // Filters rows not already filtered preventing "unhiding"
+                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.filterRows[$(this).closest("tr").index()] != true)
+                });
+            });
+        });
+        // Add search box html to filterTable div
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Quick search...'><br>";
+        // Add html to search section
+        $("#filterTable").append(filterTableHtml);
+    }
+    hasLoaded = true;
+}
+
+// ***************************************************************
+// ********************                       ********************
+// ******************** TABLE CLICK LISTENERS ********************
+// ********************                       ********************
+// ***************************************************************
+// Adds click handlers to headers and rows, returns row # and info from n'th column, shades selected row blue
+function AddClickHandlers(clickFun) {
+    // Set element
+    var tabEl = document.getElementById(dataTableId);
+
+    var rows = tabEl.rows;
+    // Header click handler (sort)
+    var headCells = rows[0].getElementsByTagName('th');
+
+    // Holds table sort info
+    window.tableSort = new Object();
+    // Holds unique values from each column
+    window.tableUnique = new Object();
+    // Holds row-filter values
+    window.filterRows = new Object();
+
+    for (var i = 0; i < headCells.length; i++) {
+        // New array to hold unique entries
+        var colArray = [];
+        // Simple sort function
+        headCells[i].onclick = function () {
+            return function () {
+                var col = this.cellIndex;
+                SortTable(tabEl, col);
+            };
+        }(headCells[i]);
+        // Add filter fields from header names
+        var colIsDec = true;
+        // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
+        for (r = 1; r < rows.length; r++) {
+            var cellVal = rows[r].cells[i].innerText;
+
+            // Add to colArray if doesn't exist
+            if (colArray.indexOf(cellVal) == -1) {
+                colArray.push(cellVal);
+            }
+            if (!isDecimal(cellVal)) {
+                colIsDec = false;
+            }
+        }
+        // Stores indicator for filter function type
+        window.tableSort[i] = colIsDec;
+        // Stores unique options in an array
+        colArray = SortArray(colArray);
+        window.tableUnique[i] = colArray;
+    }
+    // Row click handler with plotResData action
+    for (i = 1; i < rows.length; i++) {
+        rows[i].onclick = function () {
+            return function () {
+                var rowsNotSelected = tabEl.getElementsByTagName('tr');
+                for (var row = 0; row < rowsNotSelected.length; row++) {
+                    rowsNotSelected[row].style.backgroundColor = "";
+                    rowsNotSelected[row].classList.remove('selected');
+                }
+                this.style.backgroundColor = "lightblue";
+                this.className += " selected";
+                var id = this.cells[0].innerHTML;
+                // Clear buttons
+                var engSelEl = document.getElementById("engSelect");
+                $(engSelEl).empty();
+                // Post waiting message
+                var engMesEl = document.getElementById("engMessage");
+                $(engMesEl).empty();
+                $(engMesEl).append("Please wait...");
+                if (clickFun !== "" || typeof clickFun !== 'undefined') {
+                    clickFun(id);
+                }
+            };
+        }(rows[i]);
+    }
+}
+
+// ****************************************************************
+// ********************                        ********************
+// ******************** TABLE FILTER FUNCTIONS ********************
+// ********************                        ********************
+// ****************************************************************
+function AddFilterLevel() {
+    var filter = document.getElementById("filterUsing").innerHTML;
+    if (filter != "") {
+        var filtColumn = document.getElementById("chanSelect"+filtLevel).selectedIndex;
+        FilterTable(filtMin, filtColumn, filtMax);
+        //document.querySelector("#applyFilter").innerHTML = "Update filter";
+    }
+    else {
+        alert("Please define filter.")
+    }
+}
+function FilterTable(matchLow, columnId, matchHigh) {
+    // Will match matchLow if matchHigh is undefined, else range
+    //var rows = document.querySelector(dataTableId).rows;
+    var rows = document.getElementById(dataTableId).rows;
+    for (var i = 1; i < rows.length; i++) {
+        var hideRow = false;
+        var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+        // Exact or Range
+        if (matchHigh == "" || typeof matchHigh === 'undefined') {
+            if (cellVal !== matchLow.toLowerCase()) {
+                hideRow = true;
+            }
+        }
+        else { // Use range
+            if (cellVal < matchLow || cellVal > matchHigh) {
+                hideRow = true;
+            }
+        }
+
+        if (hideRow === true) {
+            window.filterRows[i] = true;
+        }
+        else {
+            window.filterRows[i] = false;
+        }
+    }
+    ApplyTableFilter();
+}
+
+function ResetTableFilter() {
+    var rows = document.getElementById(dataTableId).rows;
+    for (var i = 1; i < rows.length; i++) {
+        window.filterRows[i] = false;
+    }
+    ApplyTableFilter();
+}
+
+function ApplyTableFilter() {
+    var rows = document.getElementById(dataTableId).rows;
+    for (var i = 1; i < rows.length; i++) {
+        if (window.filterRows[i] === true) {
+            rows[i].style.display = "none";
+        } else {
+            rows[i].style.display = "";
+        }
+    }
+}
+
+// Generates search inputs
+// Uses element with ID chanSelect to populate dropdown and define search option
+function FilterOptions() {
+    // Hide previously selected filter
+    var filterEl = $("#filterUsing");
+    filterEl.css("visibility", "hidden");
+    // Variable for header names;
+    var colHeaders = [];
+    // Select dropdown element
+    var dDown = document.getElementById("chanSelect"+filtLevel);
+    // Clear any previous entries
+    $(dDown).empty();
+    var tabEl = document.getElementById(dataTableId);
+    var rows = tabEl.rows;
+    // Header click handler (sort)
+    var headCells = rows[0].getElementsByTagName('th');
+    // Make list of live headers
+    for (var i = 0; i < headCells.length; i++) {
+        colHeaders.push(headCells[i].innerHTML);
+    };
+    // Create drop-down of headers
+    var _select = $('<select>');
+    $.each(colHeaders, function (val, text) {
+        $(dDown).append(new Option(text, val));
+    });
+    FilterOn(0);
+}
+
+// Creates filter inputs based on selected column of table element
+function FilterOn(column) {
+    // Get elements
+    var chanFiltSingleDiv = document.getElementById("chanFiltSingleDiv");
+    var chanFiltRangeDiv = document.getElementById("chanFiltRangeDiv");
+    var chanFiltNumEl = document.getElementById("chanFiltSlider");
+    var dDownEl = document.getElementById("chanFiltString");
+
+    //var colDropElement = $("#chanSelect" + filtLevel);
+    var colDropElement = document.getElementById("chanSelect" + filtLevel);
+    var colText = colDropElement.children("option:selected").text();
+    var filterEl = $("#filterUsing");
+
+    // Clear to start
+    $(filterEl).empty();
+    $(dDownEl).empty();
+
+    $.each(window.tableUnique[column], function (val, text) {
+        $(dDownEl).append(new Option(text, val));
+    });
+
+    $(chanFiltSingleDiv).css("visibility", "visible");
+
+    // If numeric then add filter slider
+    if (window.tableSort[column] == true) {
+        $(chanFiltRangeDiv).css("visibility", "visible");
+        // Get min and max values
+        var filtMin = Math.min.apply(Math, window.tableUnique[column]);
+        filtMin = Math.floor(filtMin);
+        var filtMax = Math.max.apply(Math, window.tableUnique[column]);
+        filtMax = Math.floor(filtMax + 1);
+        document.getElementById("rangeTitle").innerHTML = "or Range (" + filtMin + " - " + filtMax + "):";
+        // Find # decimal places for slider
+        var decPlaces = DecPlaces(window.tableUnique[column]);
+        decPlaces = 1 / Math.pow(10, decPlaces);
+        $(function () {
+            $(chanFiltNumEl).slider({
+                range: true,
+                min: filtMin,
+                max: filtMax,
+                values: [filtMin, filtMax],
+                // value: 250,
+                step: decPlaces,
+                slide: function (event, ui) {
+                    var var1 = ui.values[0];
+                    var var2 = ui.values[1];
+                    DisplayFilterSelection(colText, filterEl, var1, var2);
+                }
+            });
+        });
+    }
+    else {
+        $(chanFiltRangeDiv).css("visibility", "hidden");
+    }
+    SingleOptionDropdownListener(colText);
+}
+
+function SingleOptionDropdownListener(colText) {
+    var dDownElement = $("#chanFiltString");
+    var filterEl = $("#filterUsing");
+    // Display filter options depending on column contents
+    dDownElement.on("click", function () {
+        var selection = dDownElement.children("option:selected").text();
+        DisplayFilterSelection(colText, filterEl, selection);
+    });
+    dDownElement.on("change", function () {
+        var selection = dDownElement.children("option:selected").text();
+        DisplayFilterSelection(colText, filterEl, selection);
+    });
+};
+
+// *****************************************************************
+// ********************                         ********************
+// ******************** TABLE SORTING FUNCTIONS ********************
+// ********************                         ********************
+// *****************************************************************
+function SortTable(tabEl, col) {
+    if (tabEl != undefined) {
+        var table, rows, switching, i, x, y, shouldSwitch;
+        var table = tabEl;
+        switching = true;
+        // Loop until no switching required
+        while (switching) {
+            switching = false;
+            rows = table.rows;
+            for (var i = 1; i < (rows.length - 1) ; i++) {
+                shouldSwitch = false;
+                x = rows[i].getElementsByTagName("TD")[col];
+                y = rows[i + 1].getElementsByTagName("TD")[col];
+                // Determine sort order
+                var xInner = x.innerHTML;
+                var yInner = y.innerHTML;
+                if (colSortOrder === col) {
+                    if (CustomSort(yInner, xInner)) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                }
+                else {
+                    if (CustomSort(xInner, yInner)) {
+                        shouldSwitch = true;
+                        break;
+                    }
+                }
+            }
+            if (shouldSwitch) {
+                rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+                switching = true;
+            }
+        }
+        // Set sort order for subsequent click
+        colSortOrder = (colSortOrder === col) ? -1 : col;
+    };
+}
+function SortArray(inArray) {
+    var switching, shouldSwitch;
+    switching = true;
+    while (switching) {
+        switching = false;
+        for (var i = 0; i < (inArray.length - 1) ; i++) {
+            shouldSwitch = false;
+            if (CustomSort(inArray[i], inArray[i + 1])) {
+                shouldSwitch = true;
+                break;
+            }
+        }
+        if (shouldSwitch) {
+            inArray.splice(i, 2, inArray[i + 1], inArray[i])
+            switching = true;
+        }
+    }
+    return inArray;
+}
+// Places users choice of filter on screen
+function DisplayFilterSelection(colText, filterEl, var1, var2) {
+    filterEl.css("visibility", "visible");
+    if (typeof (var2) == 'undefined') {
+        filterEl.html(colText + " = " + var1);
+        filtMin = var1;
+        filtMax = "";
+    }
+    else {
+        filterEl.html(var1 + " ≤ " + colText + " ≤ " + var2);
+        filtMin = var1;
+        filtMax = var2;
+    }
+}
+
+// *************************************************************
+// ********************                     ********************
+// ******************** MULTI-USE FUNCTIONS ********************
+// ********************                     ********************
+// *************************************************************
+// Determines order of strings and numbers
+function CustomSort(a, b) {
+    if (isDecimal(a) && isDecimal(b)) {
+        if ((a - b) > 0) {
+            return true;
+        }
+    }
+    else {
+        if (a.toLowerCase() > b.toLowerCase()) {
+            return true;
+        }
+    }
+}
+
+// Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
+function isDecimal(obj) {
+    if (obj == "" || typeof obj === 'undefined') {
+        return true; // was 'false' but this meant columns with blank entries were treated as strings by default
+    }
+    var realStringObj = obj && obj.toString();
+    obj = obj.replace(/,/, "."); // Replaces all commas with decimal places if present
+    return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
+}
+
+// Returns max decimal places of array
+function DecPlaces(inArray) {
+    var maxPlaces = 0
+    var tempPlaces;
+    for (var i = 0; i < inArray.length; i++) {
+        var thisVal = parseFloat(inArray[i]);
+        if (Math.floor(thisVal) === thisVal) {
+            tempPlaces = 0;
+        }
+        else {
+            tempPlaces = thisVal.toString().split(".")[1].length || 0;
+        }
+        if (tempPlaces > maxPlaces) {
+            maxPlaces = tempPlaces;
+        }
+    }
+    return maxPlaces;
+}

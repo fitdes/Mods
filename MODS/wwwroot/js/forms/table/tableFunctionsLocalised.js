@@ -411,13 +411,13 @@ function UpdateFilterSelection(colText, filterEl, var1, var2) {
 }
 
 // Resets table filters
-function ResetTableFilters() {
-    var chanFiltSingleDiv = $("#chanFiltSingleDiv");
-    var chanFiltRangeDiv = $("#chanFiltRangeDiv");
-    var filterEl = $("#filterUsing");
-    chanFiltSingleDiv.css("visibility", "hidden");
-    chanFiltRangeDiv.css("visibility", "hidden");
-    filterEl.css("visibility", "hidden");
+function ResetTableFilters() { // Not used - pretty pointless
+    //var chanFiltSingleDiv = $("#chanFiltSingleDiv");
+    //var chanFiltRangeDiv = $("#chanFiltRangeDiv");
+    //var filterEl = $("#filterUsing");
+    //chanFiltSingleDiv.css("visibility", "hidden");
+    //chanFiltRangeDiv.css("visibility", "hidden");
+    //filterEl.css("visibility", "hidden");
 }
 
 // Returns max decimal places of array
