@@ -86,7 +86,8 @@ function plotCellOverview() {
         selectedOffset: 0,
         hoverOffset: -10,
         itemStyle: {
-            color: 'rgba(30, 42, 99, 0.6)'
+            //color: 'rgba(30, 42, 99, 0.6)'
+            color: 'rgb(161, 17, 31)'
         },
         labelLine: {
             normal: {
@@ -335,7 +336,7 @@ function plotAllCells() {
         var torque = cellsdataArr[i - 1].Torque;
         var temp = cellsdataArr[i - 1].cltTemp;
         option.series[0].data.push({ labelLine: { show: true }, value: 1, name: "Cell " + i + "\nSpeed: " + speed + " rpm\nTorque: " + torque + " Nm\nCoolant Temp: " + temp + " \xB0C"});
-        option.series[0].data[i - 1].itemStyle = cellisTodayList[i - 1] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
+        option.series[0].data[i - 1].itemStyle = cellisTodayList[i - 1] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgb(161, 17, 31)' };
     }
 }
 
@@ -345,6 +346,6 @@ function plotAllServices() {
         var servicename = servicesdataArr[i].ServicesName;
         var lastupdated = dateCorrector(servicesdataArr[i].ServicesLastUpdated);
         option.series[1].data.push({ labelLine: { show: true }, value: 1, name: servicename + "\nLast Checked:\n" + lastupdated[1] + " " + lastupdated[0] });
-        option.series[1].data[i].itemStyle = servicesisTodayList[i] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgba(30, 42, 99, 0.6)' };
+        option.series[1].data[i].itemStyle = servicesisTodayList[i] ? { color: 'rgb(30, 42, 99)' } : { color: 'rgb(161, 17, 31)' };
     }
 }
