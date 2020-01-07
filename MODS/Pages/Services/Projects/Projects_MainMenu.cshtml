@@ -24,6 +24,8 @@
     <!-- bespoke code -->
     <script type="text/javascript" src="~/js/forms/projects/projectsListeners.js"></script>
 
+    <!-- AJAX calls -->
+    <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
     <title>Projects Main Menu</title>
 </head>
 
@@ -33,10 +35,10 @@
             <button class="accordionButton" type="button">Project Info</button>
             <div class="accordionPanelDiv">
                 <div class="accordionTextDiv">Project Code:</div>
-                <select class="formInput" id="engineTestRecord_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
+                <select class="formInput" id="project_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
                 <span asp-validation-for="pro.ProjectCode"></span>
                 <div class="accordionTextDiv">Engine Number:</div>
-                <select class="formInput" id="engineTestRecord_project_dropDown" asp-for="eng.EngNumb"></select>
+                <select class="formInput" id="project_engine_dropDown" asp-for="eng.EngNumb"></select>
                 <span asp-validation-for="eng.EngNumb"></span>
 
 
