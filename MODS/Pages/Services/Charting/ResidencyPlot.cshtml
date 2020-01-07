@@ -72,34 +72,29 @@
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Filter Results</button>
             <div class="accordionPanelDiv">
-                <div class="configList" id="filterSection">
-
+                <div class="configList">
                     <div class="accordionTextDiv aP_left_third">
                         1. Select Column:
-                        <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
+                        <select class="dropdownLarge globalText aP_full" id="chanSelect01"></select>
                         <br />
                         <br />
                         <br />
                         <br />
                         <br />
                     </div>
-
                     <div class="accordionTextDiv aP_mid_third">
                         <div id="chanFiltSingleDiv" style="visibility: hidden;">
                             2. Choose Value:
                             <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
                         </div>
                         <div id="chanFiltRangeDiv" style="visibility: hidden;">
-                            (or) Choose Range:
+                            <div id="rangeTitle">(or) Range:</div>
                             <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
                         </div>
                     </div>
-
                     <div class="accordionTextDiv aP_right_third">
-
                         <div style="float:right;" id="tableFilterRight" visibility: hidden;">
-                            <b id="filterUsing"></b>
-
+                            <b style="color:red;" id="filterUsing"></b>
                             <br />
                             <br />
                             <div>
@@ -110,16 +105,13 @@
                             <div>
                                 <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Remove Filter</button>
                             </div>
-
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
 
         @*<hr />*@
-
         <div class="selectionTable aP_full" id="enterMenuViewDiv">
             @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="accordionDiv">

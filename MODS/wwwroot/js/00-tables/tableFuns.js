@@ -1,10 +1,14 @@
-﻿// Global variables
+﻿
+
+// Global variables
 // Prevents double-loading (of search box)
 var hasLoaded = false;
 // Table name
 var dataTableId = "viewTable";
 // Stores sort order
 var colSortOrder;
+// Stores filter level
+var filtLevel = "01";
 
 // Entry point to functions
 function AllTableFuns(clickFun) {
@@ -13,7 +17,7 @@ function AllTableFuns(clickFun) {
     FilterOptions();
 }
 
-// Adds search box to div with Id filterTable and removes table rows that don't match input string
+// Adds search box to div with Id "filterTable" and removes table rows that don't match input string
 // ***************************************************************************
 // *************************** Search box template ***************************
 //              <div class="filterSortDiv">
@@ -50,8 +54,6 @@ function AddSearch() {
 function AddClickHandlers(clickFun) {
     // Set element
     var tabEl = document.getElementById(dataTableId);
-    // Hide filters
-    // ResetTableFilters(); // this is calling a function that is specific to the residency plot page... ?
 
     var rows = tabEl.rows;
     // Header click handler (sort)
@@ -129,7 +131,7 @@ function AddClickHandlers(clickFun) {
 function AddFilterLevel() {
     var filter = document.getElementById("filterUsing").innerHTML;
     if (filter != "") {
-        var filtColumn = document.getElementById("chanSelect").selectedIndex;
+        var filtColumn = document.getElementById("chanSelect"+filtLevel).selectedIndex;
         FilterTable(filtMin, filtColumn, filtMax);
         //document.querySelector("#applyFilter").innerHTML = "Update filter";
     }
@@ -194,7 +196,7 @@ function FilterOptions() {
     // Variable for header names;
     var colHeaders = [];
     // Select dropdown element
-    var dDown = document.getElementById("chanSelect");
+    var dDown = document.getElementById("chanSelect"+filtLevel);
     // Clear any previous entries
     $(dDown).empty();
     var tabEl = document.getElementById(dataTableId);
@@ -221,7 +223,8 @@ function FilterOn(column) {
     var chanFiltNumEl = document.getElementById("chanFiltSlider");
     var dDownEl = document.getElementById("chanFiltString");
 
-    var colDropElement = $("#chanSelect");
+    //var colDropElement = $("#chanSelect" + filtLevel);
+    var colDropElement = document.getElementById("chanSelect" + filtLevel);
     var colText = colDropElement.children("option:selected").text();
     var filterEl = $("#filterUsing");
 
@@ -243,6 +246,7 @@ function FilterOn(column) {
         filtMin = Math.floor(filtMin);
         var filtMax = Math.max.apply(Math, window.tableUnique[column]);
         filtMax = Math.floor(filtMax + 1);
+        document.getElementById("rangeTitle").innerHTML = "or Range (" + filtMin + " - " + filtMax + "):";
         // Find # decimal places for slider
         var decPlaces = DecPlaces(window.tableUnique[column]);
         decPlaces = 1 / Math.pow(10, decPlaces);
@@ -349,14 +353,11 @@ function DisplayFilterSelection(colText, filterEl, var1, var2) {
     filterEl.css("visibility", "visible");
     if (typeof (var2) == 'undefined') {
         filterEl.html(colText + " = " + var1);
-        //filtMatch = var1;
         filtMin = var1;
         filtMax = "";
     }
     else {
-        //filterEl.html(colText + " from " + var1 + " to " + var2);
         filterEl.html(var1 + " ≤ " + colText + " ≤ " + var2);
-        // filtMatch = "";
         filtMin = var1;
         filtMax = var2;
     }
