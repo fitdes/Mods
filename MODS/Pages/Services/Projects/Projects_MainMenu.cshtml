@@ -1,5 +1,6 @@
 ﻿@page
-@model MODS.Pages.Services.Projects._Pages_Services_Projects_Projects_MainMenu
+@model MODS.Pages.Services.Projects.Projects_MainMenu
+@using MODS.Utils.FormUtils;
 @{
     //service main menu/landing page
 
@@ -17,14 +18,59 @@
     <!-- accordions -->
     <link rel="stylesheet" href="~/css/accordion.min.css" />
     <script type="text/javascript" src="~/js/accordionMenu.js"></script>
-
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
     <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
+    <!-- bespoke code -->
+    <script type="text/javascript" src="~/js/forms/projects/projectsListeners.js"></script>
 
     <title>Projects Main Menu</title>
 </head>
 
 <body>
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Project Info</button>
+            <div class="accordionPanelDiv">
+                <div class="accordionTextDiv">Project Code:</div>
+                <select class="formInput" id="engineTestRecord_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
+                <span asp-validation-for="pro.ProjectCode"></span>
+                <div class="accordionTextDiv">Engine Number:</div>
+                <select class="formInput" id="engineTestRecord_project_dropDown" asp-for="eng.EngNumb"></select>
+                <span asp-validation-for="eng.EngNumb"></span>
 
+
+            </div>
+        </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Engine Info</button>
+            <div class="accordionPanelDiv">
+            </div>
+        </div>
+
+        <!-- Work --><!-- In --><!-- Progress -->
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">ETS (wip)</button>
+            <div class="accordionPanelDiv">
+            </div>
+        </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">WIS (wip)</button>
+            <div class="accordionPanelDiv">
+            </div>
+        </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Engine Test Record (wip)</button>
+            <div class="accordionPanelDiv">
+            </div>
+        </div>
+        <!-- Work --><!-- In --><!-- Progress -->
+        @Html.AntiForgeryToken()
+    </form>
+    <script>
+        projectsListeners();
+    </script>
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
 </body>

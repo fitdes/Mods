@@ -265,6 +265,9 @@ namespace MODS.Utils.FormUtils
                     //fuel tank dropdown
                     case "fuelData_tank":
                         goto case "tank_generic";
+                    //project main
+                    case "project_project":
+                        goto case "engineConfig_project";
                     //engine test record
                     case "engineTestRecord_project":
                         goto case "engineConfig_project";
@@ -473,7 +476,7 @@ namespace MODS.Utils.FormUtils
                         break;
                     case "fuelpdftype":
                         PdfDataTags.DataAndSourceDoc fuel_cert = http.HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-                        query = new List<string> { FuelGlobalNames.gas_95, FuelGlobalNames.gas_98, FuelGlobalNames.gas_102, FuelGlobalNames.diesel};
+                        query = new List<string> { FuelGlobalNames.gas_95, FuelGlobalNames.gas_98, FuelGlobalNames.gas_102, FuelGlobalNames.diesel };
                         if (fuel_cert != null)
                         {
                             selectedValue = query.Where(x => x.Contains(fuel_cert.MetaData.FuelType)).FirstOrDefault();
