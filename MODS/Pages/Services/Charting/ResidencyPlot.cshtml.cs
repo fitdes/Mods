@@ -37,8 +37,6 @@ namespace MODS.Pages.Services.Charting
                 residencyData = ChartLinqQueries.GetResidencyData(context, itemId, componentName);
             }
 
-            //   var resdata = JsonConvert.SerializeObject(residencyData, Formatting.None);
-
             return new JsonResult(JsonConvert.SerializeObject(residencyData, Formatting.None));
         }
 

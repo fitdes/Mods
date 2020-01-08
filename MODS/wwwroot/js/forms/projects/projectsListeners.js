@@ -1,14 +1,12 @@
 ﻿// Constants
-var projectDropDown = "project_project_dropDown";
-var engineDropDown = "project_engine_dropDown";
+const projectDropDown = "project_project_dropDown";
+var firstLoad = false;
 
 function projectsListeners() {
-    // Initial opening
-    accordionMenu(0);
-
+    
     // Elements
     var projDd = document.getElementById(projectDropDown);
-
+    
     // Accordion menus
     for (var i = 0; i <= 6; i++) {
         var accordion = $(".accordionButton").eq(i);
@@ -16,11 +14,26 @@ function projectsListeners() {
         $(accordion).on("click", function () { accordionMenu(j) });
     }
 
-    // Drop-Downs
-    $(projDd).on("change", function () {
-        
-        var selection = projDd.options[projDd.selectedIndex].text;
-        conditionalDropDown('projects', 'project_engine_dropDown', selection);
+    // Testing add row
+    var testing = $(".testing");
+    $(testing).on("click", function () { AddColumn() });
+
+    // Filter engine table
+    $(projDd).on("change", function () {        
+        if (projDd.selectedIndex === 0) {
+            ResetTableFilter();
+        }
+        else {            
+            var selection = projDd.options[projDd.selectedIndex].text;
+            FilterTable(selection, 3);
+        }
+        if (!firstLoad) {
+            accordionMenu(0);
+            firstLoad = true;
+        }
+        accordionMenuResize(0);
     });
-        
+
+    // Engine info
+    GetTableData("eng");
 }

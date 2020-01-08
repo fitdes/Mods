@@ -20,6 +20,7 @@
     <script type="text/javascript" src="~/js/accordionMenu.js"></script>
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
     <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
     <!-- bespoke code -->
     <script type="text/javascript" src="~/js/forms/projects/projectsListeners.js"></script>
@@ -32,40 +33,44 @@
 <body>
     <form method="post" autocomplete="off" spellcheck="false">
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Project Info</button>
-            <div class="accordionPanelDiv">
-                <div class="accordionTextDiv">Project Code:</div>
-                <select class="formInput" id="project_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
-                <span asp-validation-for="pro.ProjectCode"></span>
-                <div class="accordionTextDiv">Engine Number:</div>
-                <select class="formInput" id="project_engine_dropDown" asp-for="eng.EngNumb"></select>
-                <span asp-validation-for="eng.EngNumb"></span>
+            <div class="accordionTextDiv">Project Code:</div>
+            <select class="formInput" id="project_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
+            <span asp-validation-for="pro.ProjectCode"></span>
 
-
-            </div>
         </div>
+
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Engine Info</button>
+            <button class="accordionButton" type="button">Engines List</button>
             <div class="accordionPanelDiv">
+                <div class="filterSortDiv">
+                    <div class="accordionTextDiv" id="filterTable"></div>
+                    <button class="testing" type="button">Test add col</button>
+                </div>
+                <div class="accordionDiv">
+                    <div class="tableDiv" style="max-height:400px;">
+                        <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+
             </div>
         </div>
 
         <!-- Work --><!-- In --><!-- Progress -->
-        <div class="accordionDiv">
-            <button class="accordionButton" type="button">ETS (wip)</button>
-            <div class="accordionPanelDiv">
+        @*<div class="accordionDiv">
+                <button class="accordionButton" type="button">ETS (wip)</button>
+                <div class="accordionPanelDiv">
+                </div>
             </div>
-        </div>
-        <div class="accordionDiv">
-            <button class="accordionButton" type="button">WIS (wip)</button>
-            <div class="accordionPanelDiv">
+            <div class="accordionDiv">
+                <button class="accordionButton" type="button">WIS (wip)</button>
+                <div class="accordionPanelDiv">
+                </div>
             </div>
-        </div>
-        <div class="accordionDiv">
-            <button class="accordionButton" type="button">Engine Test Record (wip)</button>
-            <div class="accordionPanelDiv">
-            </div>
-        </div>
+            <div class="accordionDiv">
+                <button class="accordionButton" type="button">Engine Test Record (wip)</button>
+                <div class="accordionPanelDiv">
+                </div>
+            </div>*@
         <!-- Work --><!-- In --><!-- Progress -->
         @Html.AntiForgeryToken()
     </form>

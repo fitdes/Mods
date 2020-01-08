@@ -1,6 +1,4 @@
-﻿
-
-// Global variables
+﻿// Global variables
 // Prevents double-loading (of search box)
 var hasLoaded = false;
 // Table name
@@ -8,13 +6,96 @@ var dataTableId = "viewTable";
 // Stores sort order
 var colSortOrder;
 // Stores filter level
-var filtLevel = "01";
+var filtLevel = "";//;"01";
 
-// Entry point to functions
+// Call barebones functions
+function BuildBasicTable(retData, tableId) {
+    JsonToHtmlTable(retData, tableId);
+    HighlightClickedRow();
+    AddSearch();
+    // Holds table sort info
+    window.tableSort = new Object();
+    // Holds unique values from each column
+    window.tableUnique = new Object();
+    // Holds row-filter values
+    window.filterRows = new Object();
+}
+
+// Call all functions
 function AllTableFuns(clickFun) {
     AddSearch();
     AddClickHandlers(clickFun);
     FilterOptions();
+}
+
+// *************************************************************
+// ********************                     ********************
+// ******************** STANDARD COMPONENTS ********************
+// ********************                     ********************
+// *************************************************************
+function JsonToHtmlTable(json, elementId) {
+    // Set element
+    var tabEl = document.getElementById(elementId);
+    // Clear current contents
+    tabEl.innerHTML = '';
+    // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
+    // Get column names
+    var cols = JsonHeaders(json, tabEl);
+    // Parsing the JSON table content
+    for (var i = 0; i < json.length; i++) {
+        var row = $('<tr/>');
+        for (var colIndex = 0; colIndex < cols.length; colIndex++) {
+            var val = json[i][cols[colIndex]];
+            if (val == null) val = '';
+            row.append($('<td/>').html(val));
+        }
+        // Add row to table
+        $(tabEl).append(row);
+    }
+    $(tabEl).append("</tbody>");
+}
+
+function JsonHeaders(json, elementId) {
+    var columns = [];
+    var header = $('<tr/>');
+    for (var i = 0; i < json.length; i++) {
+        var row = json[i];
+        for (var k in row) {
+            if ($.inArray(k, columns) == -1) {
+                columns.push(k);
+                // Creating the header
+                header.append($('<th/>').html(k));
+            }
+        }
+    }
+    $(elementId).append(header);
+    return columns;
+}
+
+function AddColumn() {
+    var myform = $('#viewTable'),
+        iter = 0;
+    //document.getElementById(dataTableId).getElementsByTagName('tr');
+    myform.find('tr').each(function () {
+        var trow = $(this);
+        if(trow.index() === 0){
+            trow.insertCell('<td>Col' + iter + '</td>');
+        }else{
+            trow.insertCell('<td><input type="checkbox" name="cb' + iter + '"/></td>');
+        }
+    });
+    iter += 1;
+}
+
+function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
+    if (header !== null) {
+        header = header.replace(/_/g, ' ');
+        header = header.replace(/oBRK/g, '(');
+        header = header.replace(/cBRK/g, ')');
+        header = header.replace(/PCT/g, '%');
+        header = header.replace(/QST/g, '?');
+        return header;
+    }
 }
 
 // Adds search box to div with Id "filterTable" and removes table rows that don't match input string
@@ -50,7 +131,41 @@ function AddSearch() {
 // ******************** TABLE CLICK LISTENERS ********************
 // ********************                       ********************
 // ***************************************************************
-// Adds click handlers to headers and rows, returns row # and info from n'th column, shades selected row blue
+// Shades selected row blue
+function HighlightClickedRow() {
+    // Set element
+    var tabEl = document.getElementById(dataTableId);
+    var rows = tabEl.rows;
+    // Header click handler (sort)
+    var headCells = rows[0].getElementsByTagName('th');
+    for (var i = 0; i < headCells.length; i++) {
+        // New array to hold unique entries
+        var colArray = [];
+        // Simple sort function
+        headCells[i].onclick = function () {
+            return function () {
+                var col = this.cellIndex;
+                SortTable(tabEl, col);
+            };
+        }(headCells[i]);
+    }
+    // Add highlight
+    for (i = 1; i < rows.length; i++) {
+        rows[i].onclick = function () {
+            return function () {
+                var rowsNotSelected = tabEl.getElementsByTagName('tr');
+                for (var row = 0; row < rowsNotSelected.length; row++) {
+                    rowsNotSelected[row].style.backgroundColor = "";
+                    rowsNotSelected[row].classList.remove('selected');
+                }
+                this.style.backgroundColor = "lightblue";
+                this.className += " selected";
+            };
+        }(rows[i]);
+    }
+}
+
+// Adds click handlers to headers and rows, returns row # and info from n'th column
 function AddClickHandlers(clickFun) {
     // Set element
     var tabEl = document.getElementById(dataTableId);
@@ -131,7 +246,7 @@ function AddClickHandlers(clickFun) {
 function AddFilterLevel() {
     var filter = document.getElementById("filterUsing").innerHTML;
     if (filter != "") {
-        var filtColumn = document.getElementById("chanSelect"+filtLevel).selectedIndex;
+        var filtColumn = document.getElementById("chanSelect" + filtLevel).selectedIndex;
         FilterTable(filtMin, filtColumn, filtMax);
         //document.querySelector("#applyFilter").innerHTML = "Update filter";
     }
@@ -157,7 +272,6 @@ function FilterTable(matchLow, columnId, matchHigh) {
                 hideRow = true;
             }
         }
-
         if (hideRow === true) {
             window.filterRows[i] = true;
         }
@@ -196,7 +310,7 @@ function FilterOptions() {
     // Variable for header names;
     var colHeaders = [];
     // Select dropdown element
-    var dDown = document.getElementById("chanSelect"+filtLevel);
+    var dDown = document.getElementById("chanSelect" + filtLevel);
     // Clear any previous entries
     $(dDown).empty();
     var tabEl = document.getElementById(dataTableId);

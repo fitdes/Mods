@@ -267,7 +267,13 @@ namespace MODS.Utils.FormUtils
                         goto case "tank_generic";
                     //project main
                     case "project_project":
-                        goto case "engineConfig_project";
+                        string all = "All Projects";
+                        query.Add(all);
+                        selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engProject);
+                        query.AddRange(context.Project.Select(x => (x.ProjectCode + " " + x.EngineType)).ToList());
+                        break;
+                    case "project_engine":
+                        goto case "engineTestRecord_engNum";
                     //engine test record
                     case "engineTestRecord_project":
                         goto case "engineConfig_project";

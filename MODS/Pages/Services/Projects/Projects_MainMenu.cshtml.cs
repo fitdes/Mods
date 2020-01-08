@@ -22,5 +22,29 @@ namespace MODS.Pages.Services.Projects
         public Project pro { get; set; }
         public Eng eng { get; set; }
 
+        // conditional dropdowns and autofills --> AJAX
+        public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
+        {
+            //TestEngContext context = new TestEngContext();
+            //string[] projectCode = condition1.Split(new[] { ' ' }, 2);
+            //string query = context.Eng.Where(x => x.Project.ProjectCode == projectCode[0].Trim() && x.Project.EngineType == projectCode[1].Trim())
+            //    .Select(x => x.EngNumb).Distinct().ToList();
+
+            if (condition2 != null)
+            {
+                string[] _tempSplit = condition2.Split(" ");
+                condition2 = _tempSplit[_tempSplit.Length - 1];
+            }
+            return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
+        }
+
+        public JsonResult OnPostGetTable(string tableName)
+        {
+            // Get desired columns and table name from tableName argument
+
+            // Get array of data from database
+            var tableData = TableBuildSimple.JsonResult(tableName);
+            return new JsonResult(tableData);
+        }
     }
 }
