@@ -1,5 +1,6 @@
 ﻿function onLoad() {
-    ajaxAddChart(1);
+    var selectedCell = "Test Cell " + sessionStorage.getItem("selectedCell");
+    ajaxAddChart(1, selectedCell);
     newSectionConfig(1);
 };
 

@@ -82,11 +82,12 @@ namespace MODS.Pages.Services.Charting
             return new JsonResult(JsonConvert.SerializeObject(chartDataGlobal, Formatting.None));
         }
 
-        public IActionResult OnPostAddSection(int section)
+        public IActionResult OnPostAddSection(int section, string selectedCell = null)
         {
+            selectedCell = (HttpContext.Session.GetString("lastPage") == "/Dashboard") ? selectedCell : null;
             string html = string.Empty;
             html += BuildChartConfigOpener(section);
-            html += BuildSeriesConfig(section);
+            html += BuildSeriesConfig(section, selectedCell);
             html += BuildSeriesConfigCloser(section);
             html += BuildChartAccordion(section);
             return Content(html);
@@ -209,7 +210,7 @@ namespace MODS.Pages.Services.Charting
             return HtmlBuilder.BuildChartConfigOpener(section);
         }
 
-        public string BuildSeriesConfig(int section)
+        public string BuildSeriesConfig(int section, string selectedCell)
         {
             List<string> channels = new List<string>();
             using (TestEngContext context = new TestEngContext())
@@ -222,7 +223,7 @@ namespace MODS.Pages.Services.Charting
             string html = string.Empty;
             for (int series = 1; series < 4; series++)
             {
-                html += HtmlBuilder.BuildSeriesConfig(channels, section, series);
+                html += HtmlBuilder.BuildSeriesConfig(channels, section, series, selectedCell);
             }
             return html;
         }

@@ -395,7 +395,7 @@ function ajaxDownloadAll(section, range) {
     });
 };
 
-function ajaxAddChart(section) {
+function ajaxAddChart(section, selectedCell) {
     var pathname = window.location.pathname;
     var handler = "?handler=AddSection";
     var actionpath = pathname + handler;
@@ -404,7 +404,8 @@ function ajaxAddChart(section) {
         type: 'POST',
         url: actionpath,
         data: {
-            section: section
+            section: section,
+            selectedCell: selectedCell
         },
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'HTML',
