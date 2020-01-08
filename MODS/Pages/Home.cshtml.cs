@@ -7,10 +7,6 @@ namespace MODS.Pages
 {
     public class HomeModel : PageModel
     {
-        public IActionResult OnPostGetAccessLevel()
-        {
-            string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
-            return Content(accessLevel);
-        }
+
     }
 }
