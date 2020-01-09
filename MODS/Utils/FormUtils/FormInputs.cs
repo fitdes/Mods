@@ -270,7 +270,8 @@ namespace MODS.Utils.FormUtils
                         string all = "All Projects";
                         query.Add(all);
                         selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engProject);
-                        query.AddRange(context.Project.Select(x => (x.ProjectCode + " " + x.EngineType)).ToList());
+                        //query.AddRange(context.Project.Select(x => x.ProjectCode).ToList());
+                        query.AddRange(context.Project.Select(x => (x.ProjectCode).Substring(0, 3)).Distinct().ToList());
                         break;
                     case "project_engine":
                         goto case "engineTestRecord_engNum";

@@ -268,13 +268,25 @@ function AddFilterLevel() {
         alert("Please define filter.")
     }
 }
-function FilterTable(matchLow, columnId, matchHigh) {
+function FilterTable(matchLow, columnId, matchHigh, nChars) {
     // Will match matchLow if matchHigh is undefined, else range
     //var rows = document.querySelector(dataTableId).rows;
+    
     var rows = document.getElementById(dataTableId).rows;
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
-        var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+        if (nChars == "" || typeof nChars === 'undefined') {
+            var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+        }
+        else {
+            if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
+                var nCharsTemp = matchLow.length;
+            }
+            else {
+                var nCharsTemp = nChars;
+            }
+            var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
+        }
         // Exact or Range
         if (matchHigh == "" || typeof matchHigh === 'undefined') {
             if (cellVal !== matchLow.toLowerCase()) {

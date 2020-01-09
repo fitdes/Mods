@@ -28,7 +28,7 @@ function projectsListeners() {
         }
         else {            
             var selection = projDd.options[projDd.selectedIndex].text;
-            FilterTable(selection, 5);
+            FilterTable(selection, 5, "", 3);
         }
         if (!window.accordionMenuMemory[0]) {
             window.accordionMenuMemory[0] = !window.accordionMenuMemory[0];
