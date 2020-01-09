@@ -22,6 +22,20 @@ namespace MODS.Pages.Services.Projects
         public Project pro { get; set; }
         public Eng eng { get; set; }
 
+        //on pressing "create new form" button
+        public IActionResult OnPostCreate()
+        {
+            if (ModelState.IsValid)
+            {
+                //set formtype to new
+                return new RedirectResult("/Services/EngineConfiguration/EngineConfigurationForm/new/0");
+            }
+            else
+            {
+                return Page();
+            }
+        }
+
         // conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
         {

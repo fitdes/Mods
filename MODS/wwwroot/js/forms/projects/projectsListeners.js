@@ -1,6 +1,7 @@
 ﻿// Constants
 const projectDropDown = "project_project_dropDown";
 var firstLoad = false;
+window.accordionMenuMemory = new Object();
 
 function projectsListeners() {
     
@@ -11,13 +12,15 @@ function projectsListeners() {
     for (var i = 0; i <= 6; i++) {
         var accordion = $(".accordionButton").eq(i);
         let j = i;
-        $(accordion).on("click", function () { accordionMenu(j) });
+        window.accordionMenuMemory[j] = false;
+        $(accordion).on("click", function () {
+            window.accordionMenuMemory[j] = !window.accordionMenuMemory[j];
+            accordionMenu(j);
+        });
     }
 
-    // Testing add row
-    var testing = $(".testing");
-    $(testing).on("click", function () { AddColumn() });
 
+    
     // Filter engine table
     $(projDd).on("change", function () {        
         if (projDd.selectedIndex === 0) {
@@ -25,15 +28,24 @@ function projectsListeners() {
         }
         else {            
             var selection = projDd.options[projDd.selectedIndex].text;
-            FilterTable(selection, 3);
+            FilterTable(selection, 5);
         }
-        if (!firstLoad) {
+        if (!window.accordionMenuMemory[0]) {
+            window.accordionMenuMemory[0] = !window.accordionMenuMemory[0];
             accordionMenu(0);
             firstLoad = true;
         }
-        accordionMenuResize(0);
+        if (window.accordionMenuMemory[0]) {
+            accordionMenuResize(0);
+        }        
     });
 
     // Engine info
     GetTableData("eng");
+    // Set dd to first option
+    projDd.selectedIndex = 0;
+
+    // Short delay to allow table to load
+    setTimeout(function () { AddEngineColumns(); }, 350);
+    
 }

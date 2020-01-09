@@ -24,8 +24,10 @@ function BuildBasicTable(retData, tableId) {
 // Call all functions
 function AllTableFuns(clickFun) {
     AddSearch();
-    AddClickHandlers(clickFun);
-    FilterOptions();
+    setTimeout(function () { AddClickHandlers(clickFun);
+        FilterOptions();
+    }, 150)
+
 }
 
 // *************************************************************
@@ -72,16 +74,28 @@ function JsonHeaders(json, elementId) {
     return columns;
 }
 
-function AddColumn() {
-    var myform = $('#viewTable'),
-        iter = 0;
+function AddEngineColumns() {
+    //var myform = $('#viewTable'),
+    iter = 0;
+    var linkString1 = "<td><a class='formTableLink' href='/Services/EngineConfiguration/EngineConfigurationForm/";
+    var linkString2edit = "'>Correct</a></td>";
+    var linkString2update = "'>Update</a></td>";
+    //var linkString2view = "'>View</a></td>";
     //document.getElementById(dataTableId).getElementsByTagName('tr');
-    myform.find('tr').each(function () {
+    //myform.find('tr').each(function () {
+    $("#" + dataTableId).find('tr').each(function () {
         var trow = $(this);
         if(trow.index() === 0){
-            trow.insertCell('<td>Col' + iter + '</td>');
-        }else{
-            trow.insertCell('<td><input type="checkbox" name="cb' + iter + '"/></td>');
+            trow.prepend('<th>' + "Correct" + '</th>');
+            trow.prepend('<th>' + "Update" + '</th>');
+            //trow.prepend('<th>' + "View" + '</th>');
+        } else {
+            var engId = this.cells[0].innerHTML;
+            trow.prepend(linkString1 + "edt/" + engId +linkString2edit);
+            trow.prepend(linkString1 + "upd/" + engId + linkString2update);
+            //trow.prepend(linkString1 + "upd/" + engId + linkString2view);
+            //trow.prepend('<td><input type="checkbox" name="cb' + iter + '"/></td>');
+            //trow.prepend('<td><input type="checkbox" name="cb' + iter + '"/></td>');
         }
     });
     iter += 1;

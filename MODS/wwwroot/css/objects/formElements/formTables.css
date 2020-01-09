@@ -43,7 +43,9 @@ table:not(.ui-datepicker-calendar) th {
   color: white;
   font-weight: normal;
   line-height: 20px;
-  flex: 1 auto;
+  flex: 1 auto; }
+
+table:not(.ui-datepicker-calendar):not(.projects) th {
   min-width: 170px;
   max-width: 170px; }
 
@@ -51,9 +53,11 @@ table:not(.ui-datepicker-calendar) td {
   padding-top: 5px;
   padding-bottom: 5px;
   flex: 1 auto;
-  min-width: 170px;
-  max-width: 170px;
   word-wrap: break-word; }
+
+table:not(.ui-datepicker-calendar):not(.projects) td {
+  min-width: 170px;
+  max-width: 170px; }
 
 table:not(.ui-datepicker-calendar) tr {
   background-color: white;
