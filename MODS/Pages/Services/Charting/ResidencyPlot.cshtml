@@ -46,9 +46,7 @@
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
             </div>
-            <div class="filterSortDiv">
-                <div class="accordionTextDiv" id="filterTable"></div>
-            </div>
+
         </div>
         @*<hr />*@
         <div class="accordionDiv">
@@ -91,16 +89,25 @@
                     </div>
                 </div>
             </div>
-        </div>
-        @*<hr />*@
-        <div class="selectionTable aP_full" id="enterMenuViewDiv">
-            @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
-            <div class="accordionDiv">
-                @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
-                <div class="tableDiv" style="max-height:400px;">
-                    <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
+
+            <div class="accordionTextDiv">
+
+
+                <div class="selectionTable aP_full" id="enterMenuViewDiv">
+                    @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
+                    <div class="filterSortDiv">
+                        <div class="accordionTextDiv" id="filterTable"></div>
+                    </div>
+                    <hr />
+                    <div class="accordionDiv">
+                        @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
+                        <div class="tableDiv" style="max-height:400px;">
+                            <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
+                        </div>
+                    </div>
                 </div>
             </div>
+
         </div>
         <hr />
         <div id="engineSelect" class="accordionTextDiv">

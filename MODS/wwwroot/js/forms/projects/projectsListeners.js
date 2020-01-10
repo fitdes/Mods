@@ -18,8 +18,6 @@ function projectsListeners() {
             accordionMenu(j);
         });
     }
-
-
     
     // Filter engine table
     $(projDd).on("change", function () {        
@@ -28,7 +26,7 @@ function projectsListeners() {
         }
         else {            
             var selection = projDd.options[projDd.selectedIndex].text;
-            FilterTable(selection, 5, "", 3);
+            FilterTable(selection, 4, "", 3);
         }
         if (!window.accordionMenuMemory[0]) {
             window.accordionMenuMemory[0] = !window.accordionMenuMemory[0];
@@ -46,6 +44,6 @@ function projectsListeners() {
     projDd.selectedIndex = 0;
 
     // Short delay to allow table to load
-    setTimeout(function () { AddEngineColumns(); }, 350);
+    setTimeout(function () { AddEngineColumns(); }, 150);
     
 }

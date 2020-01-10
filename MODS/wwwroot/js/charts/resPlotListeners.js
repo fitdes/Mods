@@ -68,6 +68,6 @@ function idText() {
 };
 
 function componentTable(compSelection) {
-    GetTableData(compSelection, plotResData);
+    GetTableData(compSelection);
     AllTableFuns(plotResData);
 };

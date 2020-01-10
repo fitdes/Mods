@@ -23,11 +23,11 @@ function BuildBasicTable(retData, tableId) {
 
 // Call all functions
 function AllTableFuns(clickFun) {
-    AddSearch();
-    setTimeout(function () { AddClickHandlers(clickFun);
+    //AddSearch();
+    setTimeout(function () {
+        AddClickHandlers(clickFun);
         FilterOptions();
-    }, 150)
-
+    }, 350)
 }
 
 // *************************************************************
@@ -44,12 +44,21 @@ function JsonToHtmlTable(json, elementId) {
     // Get column names
     var cols = JsonHeaders(json, tabEl);
     // Parsing the JSON table content
+
+    // Copying ID column and to class (will ensure always visible despite location of Id column)
+
     for (var i = 0; i < json.length; i++) {
         var row = $('<tr/>');
+
         for (var colIndex = 0; colIndex < cols.length; colIndex++) {
             var val = json[i][cols[colIndex]];
+
             if (val == null) val = '';
             row.append($('<td/>').html(val));
+        }
+        // Add Id to classname to use for link handling
+        if (json[i].Id != null) {
+            row[0].className += 'Id_' + json[i].Id
         }
         // Add row to table
         $(tabEl).append(row);
@@ -63,7 +72,7 @@ function JsonHeaders(json, elementId) {
     for (var i = 0; i < json.length; i++) {
         var row = json[i];
         for (var k in row) {
-            if ($.inArray(k, columns) == -1) {
+            if ($.inArray(k, columns) == -1 && (k != 'Id')) {
                 columns.push(k);
                 // Creating the header
                 header.append($('<th/>').html(k));
@@ -75,27 +84,26 @@ function JsonHeaders(json, elementId) {
 }
 
 function AddEngineColumns() {
-    //var myform = $('#viewTable'),
     iter = 0;
     var linkString1 = "<td><a class='formTableLink' href='/Services/EngineConfiguration/EngineConfigurationForm/";
     var linkString2edit = "'>Correct</a></td>";
     var linkString2update = "'>Update</a></td>";
-    //var linkString2view = "'>View</a></td>";
-    //document.getElementById(dataTableId).getElementsByTagName('tr');
-    //myform.find('tr').each(function () {
     $("#" + dataTableId).find('tr').each(function () {
         var trow = $(this);
-        if(trow.index() === 0){
+        if (trow.index() === 0) {
             trow.prepend('<th>' + "Correct" + '</th>');
             trow.prepend('<th>' + "Update" + '</th>');
-            //trow.prepend('<th>' + "View" + '</th>');
         } else {
-            var engId = this.cells[0].innerHTML;
-            trow.prepend(linkString1 + "edt/" + engId +linkString2edit);
-            trow.prepend(linkString1 + "upd/" + engId + linkString2update);
-            //trow.prepend(linkString1 + "upd/" + engId + linkString2view);
-            //trow.prepend('<td><input type="checkbox" name="cb' + iter + '"/></td>');
-            //trow.prepend('<td><input type="checkbox" name="cb' + iter + '"/></td>');
+            var engId = trow[0].className.match(/Id_\d+/);
+            if (engId) {
+                engId = engId[0].substring(3, engId[0].length)
+                trow.prepend(linkString1 + "edt/" + engId + linkString2edit);
+                trow.prepend(linkString1 + "upd/" + engId + linkString2update);
+            }
+            else {
+                trow.prepend(linkString1 + "edt/0" + linkString2edit);
+                trow.prepend(linkString1 + "upd/0" + linkString2update);
+            }
         }
     });
     iter += 1;
@@ -133,7 +141,7 @@ function AddSearch() {
             });
         });
         // Add search box html to filterTable div
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Quick search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Quick table search...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -236,7 +244,11 @@ function AddClickHandlers(clickFun) {
                 }
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
-                var id = this.cells[0].innerHTML;
+                var id = this.className.match(/Id_\d+/);
+                if (id) {
+                    id = id[0].substring(3, id[0].length)
+                }
+//                var id = this.cells[0].innerHTML;
                 // Clear buttons
                 var engSelEl = document.getElementById("engSelect");
                 $(engSelEl).empty();
@@ -271,7 +283,7 @@ function AddFilterLevel() {
 function FilterTable(matchLow, columnId, matchHigh, nChars) {
     // Will match matchLow if matchHigh is undefined, else range
     //var rows = document.querySelector(dataTableId).rows;
-    
+
     var rows = document.getElementById(dataTableId).rows;
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
@@ -365,7 +377,8 @@ function FilterOn(column) {
 
     //var colDropElement = $("#chanSelect" + filtLevel);
     var colDropElement = document.getElementById("chanSelect" + filtLevel);
-    var colText = colDropElement.children("option:selected").text();
+    var colText = colDropElement.options[colDropElement.selectedIndex].text;
+    //var colText = colDropElement.children("option:selected").text();
     var filterEl = $("#filterUsing");
 
     // Clear to start
