@@ -41,6 +41,9 @@ namespace MODS.Utils.TableUtils
                 case "oil":
                     columns.AddRange(oilSampleColumns);
                     break;
+                case "trh":
+                    columns.AddRange(testRecordColumns);
+                    break;
                 default:
 
                     break;

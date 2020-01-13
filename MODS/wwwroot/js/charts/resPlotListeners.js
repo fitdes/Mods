@@ -62,12 +62,11 @@ function idDropDown() {
 function idText() {
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
-    document.getElementById("viewTable").className = 'singleTable ' + compSelection.substring(0, 3).toLowerCase();
+    document.getElementById("resViewTable").className = 'singleTable ' + compSelection.substring(0, 3).toLowerCase();
     
     componentTable(compSelection);
 };
 
 function componentTable(compSelection) {
-    GetTableData(compSelection);
-    AllTableFuns(plotResData);
+    GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
 };

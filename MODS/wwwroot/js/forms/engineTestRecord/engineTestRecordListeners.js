@@ -178,7 +178,6 @@
 
     // ##### download data #####
     $("#exportbtn").on("click", function () {
-
         tableDownload();
     });
 

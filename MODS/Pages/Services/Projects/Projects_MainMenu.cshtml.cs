@@ -60,5 +60,28 @@ namespace MODS.Pages.Services.Projects
             var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);
         }
+
+        //table builder function
+        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
+        {
+            string html = null, display = null;
+            if (values[0] != null)
+            {
+                //testRecord specific --> get engId from engNumb for query
+                column = "EngId";
+                using (TestEngContext context = new TestEngContext())
+                {
+                    // account for more than one entry of the same engine #
+                    //values[0] = context.Eng
+                    //    .Where(x => x.EngNumb == values[0])
+                    //    .OrderBy(x => x.EngUpdated)
+                    //    .Last()
+                    //    .EngId.ToString();
+                }
+                //continue as normal
+                (html, display) = TableBuild.Build("TestRecord", "Test Records Only", "filter", "default", values);
+            }
+            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        }
     }
 }

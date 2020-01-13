@@ -2,32 +2,38 @@
 // Prevents double-loading (of search box)
 var hasLoaded = false;
 // Table name
-var dataTableId = "viewTable";
+var dataTableId;// = "viewTable";
 // Stores sort order
 var colSortOrder;
 // Stores filter level
 var filtLevel = "";//;"01";
 
-// Call barebones functions
-function BuildBasicTable(retData, tableId) {
-    JsonToHtmlTable(retData, tableId);
-    HighlightClickedRow();
-    AddSearch();
-    // Holds table sort info
+// Holds table sort info
     window.tableSort = new Object();
     // Holds unique values from each column
     window.tableUnique = new Object();
     // Holds row-filter values
     window.filterRows = new Object();
+
+// Call barebones functions
+function BuildBasicTable(retData, tableId, clickFun, callBack) {
+    dataTableId = tableId;
+    JsonToHtmlTable(retData); //, tableId);
+    //HighlightClickedRow();
+    AddClickHandlers(clickFun);
+    AddSearch();
+    if (callBack) {
+        callBack(tableId);
+    }
 }
 
 // Call all functions
-function AllTableFuns(clickFun) {
+function FilterTableFun(tableId) {
     //AddSearch();
-    setTimeout(function () {
-        AddClickHandlers(clickFun);
+    //setTimeout(function () {
+    dataTableId = tableId;
         FilterOptions();
-    }, 350)
+    //}, 350)
 }
 
 // *************************************************************
@@ -35,9 +41,9 @@ function AllTableFuns(clickFun) {
 // ******************** STANDARD COMPONENTS ********************
 // ********************                     ********************
 // *************************************************************
-function JsonToHtmlTable(json, elementId) {
+function JsonToHtmlTable(json) {//{, elementId) {
     // Set element
-    var tabEl = document.getElementById(elementId);
+    var tabEl = document.getElementById(dataTableId);
     // Clear current contents
     tabEl.innerHTML = '';
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
@@ -153,41 +159,41 @@ function AddSearch() {
 // ******************** TABLE CLICK LISTENERS ********************
 // ********************                       ********************
 // ***************************************************************
-// Shades selected row blue
-function HighlightClickedRow() {
-    // Set element
-    var tabEl = document.getElementById(dataTableId);
-    var rows = tabEl.rows;
-    // Header click handler (sort)
-    var headCells = rows[0].getElementsByTagName('th');
-    for (var i = 0; i < headCells.length; i++) {
-        // New array to hold unique entries
-        var colArray = [];
-        // Simple sort function
-        headCells[i].onclick = function () {
-            return function () {
-                var col = this.cellIndex;
-                SortTable(tabEl, col);
-            };
-        }(headCells[i]);
-    }
-    // Add highlight
-    for (i = 1; i < rows.length; i++) {
-        rows[i].onclick = function () {
-            return function () {
-                var rowsNotSelected = tabEl.getElementsByTagName('tr');
-                for (var row = 0; row < rowsNotSelected.length; row++) {
-                    rowsNotSelected[row].style.backgroundColor = "";
-                    rowsNotSelected[row].classList.remove('selected');
-                }
-                this.style.backgroundColor = "lightblue";
-                this.className += " selected";
-            };
-        }(rows[i]);
-    }
-}
+// Rejoined with other click handler // Shades selected row blue
+//function HighlightClickedRow() {
+//    // Set element
+//    var tabEl = document.getElementById(dataTableId);
+//    var rows = tabEl.rows;
+//    // Header click handler (sort)
+//    var headCells = rows[0].getElementsByTagName('th');
+//    for (var i = 0; i < headCells.length; i++) {
+//        // New array to hold unique entries
+//        var colArray = [];
+//        // Simple sort function
+//        headCells[i].onclick = function () {
+//            return function () {
+//                var col = this.cellIndex;
+//                SortTable(tabEl, col);
+//            };
+//        }(headCells[i]);
+//    }
+//    // Add highlight
+//    for (i = 1; i < rows.length; i++) {
+//        rows[i].onclick = function () {
+//            return function () {
+//                var rowsNotSelected = tabEl.getElementsByTagName('tr');
+//                for (var row = 0; row < rowsNotSelected.length; row++) {
+//                    rowsNotSelected[row].style.backgroundColor = "";
+//                    rowsNotSelected[row].classList.remove('selected');
+//                }
+//                this.style.backgroundColor = "lightblue";
+//                this.className += " selected";
+//            };
+//        }(rows[i]);
+//    }
+//}
 
-// Adds click handlers to headers and rows, returns row # and info from n'th column
+// Adds click handlers to headers and rows
 function AddClickHandlers(clickFun) {
     // Set element
     var tabEl = document.getElementById(dataTableId);
@@ -237,6 +243,8 @@ function AddClickHandlers(clickFun) {
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function () {
             return function () {
+
+
                 var rowsNotSelected = tabEl.getElementsByTagName('tr');
                 for (var row = 0; row < rowsNotSelected.length; row++) {
                     rowsNotSelected[row].style.backgroundColor = "";
@@ -244,19 +252,20 @@ function AddClickHandlers(clickFun) {
                 }
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
+
                 var id = this.className.match(/Id_\d+/);
                 if (id) {
                     id = id[0].substring(3, id[0].length)
                 }
-//                var id = this.cells[0].innerHTML;
-                // Clear buttons
+
+                // Post waiting message
                 var engSelEl = document.getElementById("engSelect");
                 $(engSelEl).empty();
-                // Post waiting message
                 var engMesEl = document.getElementById("engMessage");
                 $(engMesEl).empty();
                 $(engMesEl).append("Please wait...");
-                if (clickFun !== "" || typeof clickFun !== 'undefined') {
+                //if (clickFun !== "" || typeof clickFun !== 'undefined') {
+                if (clickFun) {
                     clickFun(id);
                 }
             };

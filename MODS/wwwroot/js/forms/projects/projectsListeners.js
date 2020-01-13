@@ -39,11 +39,12 @@ function projectsListeners() {
     });
 
     // Engine info
-    GetTableData("eng");
+    GetTableData("eng", "projViewTable", tableTestRecord, AddEngineColumns);
+    GetTableData("trh", "testRecHistViewTable"); // tableTestRecord, AddEngineColumns);
     // Set dd to first option
     projDd.selectedIndex = 0;
 
     // Short delay to allow table to load
-    setTimeout(function () { AddEngineColumns(); }, 150);
+    //setTimeout(function () { AddEngineColumns(); }, 250);
     
 }

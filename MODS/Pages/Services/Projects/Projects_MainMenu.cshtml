@@ -43,19 +43,19 @@
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Engines List</button>
             <div class="accordionPanelDiv">
+
+                <div class="accordionTextDiv">Click row to load Engine Test Record history below.</div>
                 <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: right;">New Engine</button>
                 <br />
-                <div class="filterSortDiv">
-
+                <div style="float: left;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="filterTable"></div>
-                    @*<button class="testing" type="button">Test add col</button>*@
-
 
                 </div>
+
                 <div class="accordionDiv">
                     <div class="tableDiv">
                         @*style="max-height:400px;">*@
-                        <table class="tableDiv projects" id="viewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv projects" id="projViewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
 
@@ -66,6 +66,14 @@
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Engine Test Record History</button>
             <div class="accordionPanelDiv">
+                <div class="tableDiv">
+                    @*style="max-height:400px;">*@
+                    @*<table class="tableDiv projects" id="testRecHistViewTable" title="Click column headers to sort"></table>*@
+
+                    <table class="tableDiv projects" id="testRecHistViewTable" title="Click column headers to sort"></table>
+
+
+                </div>
             </div>
         </div>
         <div class="accordionDiv">
