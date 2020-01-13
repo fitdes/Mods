@@ -395,7 +395,7 @@ function ajaxDownloadAll(section, range) {
     });
 };
 
-function ajaxAddChart(section) {
+function ajaxAddChart(section, selectedCell) {
     var pathname = window.location.pathname;
     var handler = "?handler=AddSection";
     var actionpath = pathname + handler;
@@ -404,7 +404,8 @@ function ajaxAddChart(section) {
         type: 'POST',
         url: actionpath,
         data: {
-            section: section
+            section: section,
+            selectedCell: selectedCell
         },
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'HTML',
@@ -578,8 +579,8 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
 };
 
 function tableDownload() {
-    var htmlchars = [/,/g,/<\/td>/g,/<\/th>/g,/<\/tr>/g,/<thead>/g,/<\/thead>/g,/<tbody>/g,/<\/tbody>/g,/<tr>/g,/<th>/g,/<td>/g];
-    var csvchars = [' ',',',',','\r\n','', '', '', '','','',''];
+    var htmlchars = [/\r\n/g, /,/g, /<\/td>/g, /<\/th>/g, /<\/tr>/g, /<thead>/g, /<\/thead>/g, /<tbody>/g, /<\/tbody>/g, /<tr>/g, /<th>/g, /<td>/g];
+    var csvchars = ['. ',' ',',',',','\r\n','', '', '', '','','',''];
     var tabledata = sessionStorage.getItem("tabledata");
     for (i = 0; i < csvchars.length; i++) {
         tabledata = tabledata.replace(htmlchars[i], csvchars[i]);

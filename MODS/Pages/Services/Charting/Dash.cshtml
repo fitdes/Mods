@@ -3,7 +3,8 @@
 @using Microsoft.AspNetCore.Http;
 @{
     ViewData["Title"] = "Chart Demo";
-
+    string lastPage = HttpContext.Session.GetString("page");
+    HttpContext.Session.SetString("lastPage", lastPage);
     HttpContext.Session.SetString("page", "/Services/Charting/Dash");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };

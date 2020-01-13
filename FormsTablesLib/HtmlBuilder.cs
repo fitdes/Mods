@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Microsoft.AspNetCore.Http;
 
 namespace MODS.FormsTablesLib
 {
@@ -279,20 +280,20 @@ namespace MODS.FormsTablesLib
             return html;
         }
 
-        public static string BuildSeriesConfig(List<string> dbChannels, int section, int series)
+        public static string BuildSeriesConfig(List<string> dbChannels, int section, int series, string selectedCell)
         {
             divVisibility = series > 1 ? "hidden" : "visible";
             iconDisplay = series > 1 ? "none" : "inherit";
 
             string html = null;
-            html += BuildCellChannelFields(dbChannels, section, series);
+            html += BuildCellChannelFields(dbChannels, section, series, selectedCell);
             html += BuildDateFields(section, series);
             html += BuildYAxisConfig(section, series);
             html += BuildPlotOptions(section, series);
             return html;
         }
 
-        private static string BuildCellChannelFields(List<string> dbChannels, int section, int series)
+        private static string BuildCellChannelFields(List<string> dbChannels, int section, int series, string selectedCell)
         {
             string html = null;
             html += $"<div>";
@@ -300,7 +301,7 @@ namespace MODS.FormsTablesLib
             html += $"<div class='plotConfig'>";
             html += $"<div class='channelSelect globalText' style='display:flex'>";
             html += $"<select class='dropdownSmall globalText' id='cellDropDown_{section}_{series}'>";
-            html += BuildDropdown(CellDropDownHTML());
+            html += BuildDropdown(CellDropDownHTML(), selectedCell);
             html += $"</select>";
             html += $"</div>";
             html += $"<div class='channelSelect globalText'>";
