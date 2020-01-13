@@ -210,21 +210,32 @@ namespace MODS.Pages.Services.EngineTestRecord
         public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
         {
             string html = null, display = null;
+            string engType = null;
+            for (int i = 2; i <values.Length; i++)
+            {
+                engType += values[i] + " ";
+            }
             if (values[0] != null)
             {
                 //testRecord specific --> get engId from engNumb for query
                 column = "EngId";
+                string[] engIdArr = null;
                 using (TestEngContext context = new TestEngContext())
                 {
+                    var projId = context.Project
+                        .Where(x => x.ProjectCode == values[1] && x.EngineType == engType)
+                        .FirstOrDefault().ProjectId;
+
                     // account for more than one entry of the same engine #
-                    values[0] = context.Eng
-                        .Where(x => x.EngNumb == values[0])
+                    var engIds = context.Eng
+                        .Where(x => x.EngNumb == values[0] && x.ProjectId == projId)
                         .OrderBy(x => x.EngUpdated)
-                        .Last()
-                        .EngId.ToString();
+                        .Select(x => x.EngId)
+                        .ToList();
+                    engIdArr = engIds.Select(x => x.ToString()).ToArray();
                 }
                 //continue as normal
-                (html, display) = TableBuild.Build("TestRecord", tableType, sortFilter, column, values);
+                (html, display) = TableBuild.Build("TestRecord", tableType, sortFilter, column, engIdArr);
             }
             return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
         }

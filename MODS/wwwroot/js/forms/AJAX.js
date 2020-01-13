@@ -592,9 +592,13 @@ function tableDownload() {
     downloadCsv(tabledata);
 };
 
-function tableTestRecord(value) {
+function tableTestRecord(engNum, project) {
     var values = new Array();
-    values.push(value);
+    values.push(engNum);
+    var projArr = project.split(" ");
+    for (var i = 0; i < projArr.length; i++) {
+        values.push(projArr[i]);
+    }
 
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
