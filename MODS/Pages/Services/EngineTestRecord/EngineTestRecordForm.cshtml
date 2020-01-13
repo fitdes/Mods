@@ -117,7 +117,7 @@
 
                     <!--engineer-->
                     <div class="accordionTextDiv">Engineer<span style="color: red">*</span>:</div>
-                    <select class="formInput" asp-for="testRecord.Engineer">@Html.Raw(FormInputs.DropDowns("engineTestRecord_engineer"))</select>
+                    <select class="formInput" asp-for="testRecord.Engineer">@Html.Raw(FormInputs.DropDowns("testcellChangelog_engineer"))</select>
                     <span asp-validation-for="testRecord.Engineer"></span>
 
                 </div>
@@ -373,7 +373,7 @@
                     <option>Oil Service</option>
                 </select>
                 <span id="oilSamplesWarning" style="color: red" hidden="hidden">Each Test Record can have up to 2 Oil Samples associated with it!</span>
-                <button id="exportbtn" class="buttonLarge" type="button" style="float: right" >Export Table</button>
+                <button id="exportbtn" class="buttonLarge" type="button" style="float: right">Export Table</button>
                 <div style="clear: both"></div>
                 <hr />
                 <div class="tableDiv">
