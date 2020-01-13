@@ -69,16 +69,16 @@
 		}
 	});
 
-	//##### add focus/focusout events to dropdowns #####
-	$("select.formInput").on("focus", function () {
-		$(this).data("previousValue", $(this).val());
-        $(this).prop("selectedIndex", -1);
-	});
-	$("select.formInput").on("focusout", function () {
-		if ($(this).prop("selectedIndex") == -1) {
-			$(this).val($(this).data("previousValue"));
-        }
-    });
+	////##### add focus/focusout events to dropdowns #####
+	//$("select.formInput").on("focus", function () {
+	//	$(this).data("previousValue", $(this).val());
+    //    $(this).prop("selectedIndex", -1);
+	//});
+	//$("select.formInput").on("focusout", function () {
+	//	if ($(this).prop("selectedIndex") == -1) {
+	//		$(this).val($(this).data("previousValue"));
+    //    }
+    //});
 
     //##### auto padding/rounding to decimals
     $(".round1dp, .round2dp").on("focusout", function () {
