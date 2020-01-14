@@ -52,36 +52,35 @@ namespace MODS.Pages.Services.Projects
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
 
-        public JsonResult OnPostGetTable(string tableName)
+        public JsonResult OnPostGetTable(string tableName, string filter = null)
         {
-            // Get desired columns and table name from tableName argument
+            // Get desired columns and table name from tableName argument then get array of data from database
+            var tableData = TableBuildSimple.JsonResult(tableName, filter);
 
-            // Get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);
         }
 
         //table builder function
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
-        {
-            string html = null, display = null;
-            if (values[0] != null)
-            {
-                //testRecord specific --> get engId from engNumb for query
-                column = "EngId";
-                using (TestEngContext context = new TestEngContext())
-                {
-                    // account for more than one entry of the same engine #
-                    //values[0] = context.Eng
-                    //    .Where(x => x.EngNumb == values[0])
-                    //    .OrderBy(x => x.EngUpdated)
-                    //    .Last()
-                    //    .EngId.ToString();
-                }
-                //continue as normal
-                (html, display) = TableBuild.Build("TestRecord", "Test Records Only", "filter", "default", values);
-            }
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-        }
+        //public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
+        //{
+        //    string html = null, display = null;
+        //    if (values[0] != null)
+        //    {
+        //        //testRecord specific --> get engId from engNumb for query
+        //        column = "EngId";
+        //        using (TestEngContext context = new TestEngContext())
+        //        {
+        //            // account for more than one entry of the same engine #
+        //            //values[0] = context.Eng
+        //            //    .Where(x => x.EngNumb == values[0])
+        //            //    .OrderBy(x => x.EngUpdated)
+        //            //    .Last()
+        //            //    .EngId.ToString();
+        //        }
+        //        //continue as normal
+        //        (html, display) = TableBuild.Build("TestRecord", "Test Records Only", "filter", "default", values);
+        //    }
+        //    return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        //}
     }
 }

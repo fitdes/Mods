@@ -27,6 +27,18 @@ namespace MODS.Utils.TableUtils
             }
         }
 
+        public static List<dynamic> QueryWhere<T>(string select, string filter) where T : class
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                var list = context.Set<T>()
+                    .Where(filter)
+                    .Select(select)
+                    .ToDynamicList();
+                return list;
+            }
+        }
+
         public static List<dynamic> QueryBasic<T>(string select) where T : class
         {
             using (TestEngContext context = new TestEngContext())

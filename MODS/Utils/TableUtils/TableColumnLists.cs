@@ -43,6 +43,7 @@ namespace MODS.Utils.TableUtils
                     break;
                 case "trh":
                     columns.AddRange(testRecordColumns);
+                    columns.Add(ColumnMaker("engId", "Id"));
                     break;
                 default:
 

@@ -11,7 +11,7 @@ namespace MODS.Utils.TableUtils
     public class TableBuildSimple
     {
         // Creates list from tableName to pull SQL data and return as Json-friendly array
-        public static List<dynamic> JsonResult(string tableName = null)
+        public static List<dynamic> JsonResult(string tableName = null, string where = null)
         {
             // Instantiate variables
             List<TableColumn> columns = new List<TableColumn>();

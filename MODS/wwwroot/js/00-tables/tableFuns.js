@@ -9,11 +9,11 @@ var colSortOrder;
 var filtLevel = "";//;"01";
 
 // Holds table sort info
-    window.tableSort = new Object();
-    // Holds unique values from each column
-    window.tableUnique = new Object();
-    // Holds row-filter values
-    window.filterRows = new Object();
+window.tableSort = new Object();
+// Holds unique values from each column
+window.tableUnique = new Object();
+// Holds row-filter values
+window.filterRows = new Object();
 
 // Call barebones functions
 function BuildBasicTable(retData, tableId, clickFun, callBack) {
@@ -32,7 +32,7 @@ function FilterTableFun(tableId) {
     //AddSearch();
     //setTimeout(function () {
     dataTableId = tableId;
-        FilterOptions();
+    FilterOptions();
     //}, 350)
 }
 
@@ -292,24 +292,35 @@ function AddFilterLevel() {
 function FilterTable(matchLow, columnId, matchHigh, nChars) {
     // Will match matchLow if matchHigh is undefined, else range
     //var rows = document.querySelector(dataTableId).rows;
-
     var rows = document.getElementById(dataTableId).rows;
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
-        if (nChars == "" || typeof nChars === 'undefined') {
-            var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+
+
+        if (columnId === "" || typeof columnId === "undefined") {
+            // assume engId class filter
+            var id = rows[i].className.match(/Id_\d+/);
+            if (id) {
+                id = id[0].substring(3, id[0].length)
+            }
+//var cellVal = rows.
         }
         else {
-            if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
-                var nCharsTemp = matchLow.length;
+            if (nChars === "" || typeof nChars === "undefined") {
+                var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
             }
             else {
-                var nCharsTemp = nChars;
+                if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
+                    var nCharsTemp = matchLow.length;
+                }
+                else {
+                    var nCharsTemp = nChars;
+                }
+                var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
             }
-            var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
         }
         // Exact or Range
-        if (matchHigh == "" || typeof matchHigh === 'undefined') {
+        if (matchHigh === "" || typeof matchHigh === 'undefined') {
             if (cellVal !== matchLow.toLowerCase()) {
                 hideRow = true;
             }
