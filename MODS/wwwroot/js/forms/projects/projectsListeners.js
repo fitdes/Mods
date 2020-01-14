@@ -22,11 +22,18 @@ function projectsListeners() {
     // Filter engine table
     $(projDd).on("change", function () {        
         if (projDd.selectedIndex === 0) {
-            ResetTableFilter();
+            ResetTableFilter("projViewTable");
         }
         else {            
             var selection = projDd.options[projDd.selectedIndex].text;
-            FilterTable(selection, 4, "", 3);
+            var filtParams = {
+                match_low: selection,
+                match_column: 4,
+                match_chars: 3,
+                table: "projViewTable"
+            }
+            //FilterTable(selection, 4, "", 3);
+            FilterTableJson(filtParams);
         }
         if (!window.accordionMenuMemory[0]) {
             window.accordionMenuMemory[0] = !window.accordionMenuMemory[0];
@@ -39,12 +46,32 @@ function projectsListeners() {
     });
 
     // Engine info
-    GetTableData("eng", "projViewTable", tableTestRecord, AddEngineColumns);
-    GetTableData("trh", "testRecHistViewTable"); // tableTestRecord, AddEngineColumns);
+    var tableJson = {
+        sql_table: "eng",
+        table_element: "projViewTable",
+        on_click_event: FilterTrhTable,
+        callBack: AddEngineColumns
+    }
+    GetTableDataJson(tableJson, trhTable);
+    //GetTableData("eng", "projViewTable", FilterTrhTable, AddEngineColumns);
+    //var trhJson = {
+    //    sql_table: "trh",
+    //    table_element: "testRecHistViewTable"
+    //}
+    //GetTableDataJson(trhJson);
+    //GetTableData("trh", "testRecHistViewTable"); // tableTestRecord, AddEngineColumns);
     // Set dd to first option
     projDd.selectedIndex = 0;
 
     // Short delay to allow table to load
     //setTimeout(function () { AddEngineColumns(); }, 250);
     
+}
+
+function trhTable() {
+    var trhJson = {
+        sql_table: "trh",
+        table_element: "testRecHistViewTable"
+    }
+    GetTableDataJson(trhJson);
 }

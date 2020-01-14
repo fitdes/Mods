@@ -40,7 +40,8 @@ function resPlotListeners() {
 
     //##### table filter #####
     $("#applyFilter").on("click", function () {
-        AddFilterLevel();
+
+        AddFilterLevel("resViewTable");
     });
     //##### reset table filter #####
     $("#resetFilter").on("click", function () {
@@ -68,5 +69,12 @@ function idText() {
 };
 
 function componentTable(compSelection) {
-    GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
+    var tableJson = {
+        sql_table: compSelection,
+        table_element: "resViewTable",
+        on_click_event: plotResData,
+        callBack: FilterTableFun
+    }
+    //GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
+    GetTableDataJson(tableJson);
 };
