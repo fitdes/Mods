@@ -54,7 +54,8 @@ namespace MODS.Utils.TableUtils
         {
             using (TestEngContext context = new TestEngContext())
             {
-                int engId = Convert.ToInt16(values[0]);
+                var engids = values.Select(x => Convert.ToInt16(x)).ToList();
+                int engId = engids.Max();
 
                 DateTime start = context.Eng
                     .Where(a => a.EngId == engId)

@@ -122,7 +122,7 @@
         $("#engineTestRecord_testRecordHistoryDropDown").val("Test Records Only").change();
         $("#oilSamplesWarning").prop("hidden", true);
         if ($(this).val()) {
-            tableTestRecord($(this).val());
+            tableTestRecord($(this).val(), $("#engineTestRecord_project_dropDown").val());
         }
         setTimeout(function () {
             if ($("input[name='healthChecksCheck']:checkbox").prop("checked")) {
@@ -135,7 +135,7 @@
     });
 
     $("#engineTestRecord_testRecordHistoryDropDown").on("change", function () {
-        tableTestRecord($("#engineTestRecord_engNum_dropDown").val());
+        tableTestRecord($("#engineTestRecord_engNum_dropDown").val(), $("#engineTestRecord_project_dropDown").val());
         //hide or show oil samples warning
         if ($(this).val() == "Oil Samples") {
             $("#oilSamplesWarning").prop("hidden", false);
