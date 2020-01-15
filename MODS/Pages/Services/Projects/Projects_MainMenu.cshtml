@@ -44,14 +44,17 @@
             <button class="accordionButton" type="button">Engines List</button>
             <div class="accordionPanelDiv">
 
-                <div class="accordionTextDiv">Click row to load Engine Test Record history below.</div>
-                <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: right;">New Engine</button>
-                <br />
-                <div style="float: left;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="filterTable"></div>
+                @* <div class="accordionTextDiv">Click row to load Engine Test Record history below.</div>*@
 
+
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="projViewTable_search"></div>
                 </div>
 
+                <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Engine</button>
+                <br />
+                <br />
+                <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
                         @*style="max-height:400px;">*@
@@ -64,11 +67,16 @@
 
         <!-- Work --><!-- In --><!-- Progress -->
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Engine Test Record History</button>
+            <button class="accordionButton" type="button">Test Record History</button>
             <div class="accordionPanelDiv">
-                <div style="float: left;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="filterTable"></div>
-
+                <select class="formInput" style="width: 30%" id="projects_testRecordHistory_dropDown">
+                    <option>Test Records Only</option>
+                    <option>Engine Health Checks</option>
+                    <option>Oil Samples</option>
+                    <option>Oil Service</option>
+                </select>
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="testRecHistViewTable_search"></div>
                 </div>
                 <div class="tableDiv">
                     @*style="max-height:400px;">*@

@@ -29,10 +29,15 @@ window.filterRecRows = new Object();
 //}
 function BuildBasicTableJson(params) {
     tableId = params.table_element;
+    var filterObjectName = tableId + "_filtRows";
+    window[filterObjectName] = new Object();
     JsonToHtmlTable(params.data, tableId); //, tableId);
     //HighlightClickedRow();
     AddClickHandlers(params.on_click_event, tableId);
-    AddSearch(tableId);
+    SearchParams = {
+        tableId: tableId
+    }
+    AddSearchJson(SearchParams);
     if (params.callBack) {
         params.callBack(tableId);
     }
@@ -164,6 +169,45 @@ function AddSearch(tableId) {
     }
     hasLoaded = true;
 }
+
+function AddSearchJson(params) {
+    //var filterRows = window.filterEngRows;
+    
+    var tableId = params.tableId;
+    var filterObjectName = tableId + "_filtRows";
+    var searchId = tableId + "_searchId"
+    var searchElement = tableId + "_search";
+    // Only load if element is absent
+    var isEl = document.getElementById(searchId);
+    //if (hasLoaded === false) {
+    if(!isEl){
+        $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
+            $("#" + searchId).on("keyup", function () {
+               // searchFunction(tableId, this);
+                var value = $(this).val().toLowerCase();
+                $("#" + tableId + " tr").not(":first").filter(function () {
+                    // Filters rows not already filtered preventing "unhiding"
+                    //$(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && filterRows[$(this).closest("tr").index()] != true)
+                   $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window[filterObjectName][$(this).closest("tr").index()] != true)
+                });
+            });
+            //$("#" + searchId).click(function () { })
+        });
+        // Add search box html to filterTable div
+        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Quick table search...'><br>";
+        // Add html to search section
+        $("#" + searchElement).append(filterTableHtml);
+    }
+    //hasLoaded = true;
+}
+
+//function searchFunction(tableId, el) {
+//    var value = $(el).val().toLowerCase();
+//    $("#" + tableId + " tr").not(":first").filter(function () {
+//        // Filters rows not already filtered preventing "unhiding"
+//        $(el).toggle(($(el).text().toLowerCase().indexOf(value) > -1) && window.filterEngRows[$(el).closest("tr").index()] != true)
+//    });
+//}
 
 // ***************************************************************
 // ********************                       ********************
@@ -314,10 +358,7 @@ function FilterEngTable() {
 
 }
 
-function FilterTrhTable(engId) {
-    var filtParams = { match_low: engId, table: "testRecHistViewTable" };
-    FilterTableJson(filtParams);
-}
+
 
 function FilterTable(matchLow, columnId, matchHigh, nChars) {
     // Will match matchLow if matchHigh is undefined, else range
@@ -380,6 +421,8 @@ function FilterTableJson(params) {
     var columnId = params.match_column;
     var nChars = params.match_chars;
 
+    var filterObjectName = tableId + "_filtRows";
+
     // Will match matchLow if matchHigh is undefined, else range
     //var rows = document.querySelector(dataTableId).rows;
     var rows = document.getElementById(tableId).rows;
@@ -419,33 +462,44 @@ function FilterTableJson(params) {
                 hideRow = true;
             }
         }
-        if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
-            window.filterRecRows[i] = hideRow;
-        }
-        else {
-            window.filterEngRows[i] = hideRow;
-        }
+        //if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
+        //    window.filterRecRows[i] = hideRow;
+        //}
+        //else {
+        //    window.filterEngRows[i] = hideRow;
+        //}
+        window[filterObjectName][i] = hideRow;
     }
     ApplyTableFilter(params.table);
 }
 
 function ResetTableFilter(tableId) {
     var rows = document.getElementById(tableId).rows;
+
+    var filterObjectName = tableId + "_filtRows";
+
     for (var i = 1; i < rows.length; i++) {
-        window.filterEngRows[i] = false;
+        //window.filterEngRows[i] = false;
+        window[filterObjectName][i] = false;
     }
     ApplyTableFilter(tableId);
 }
 
 function ApplyTableFilter(tableId) {
     var rows = document.getElementById(tableId).rows;
+
+    var filterObjectName = tableId + "_filtRows";
+
     for (var i = 1; i < rows.length; i++) {
-        if (tableId === "testRecHistViewTable") {
-            var toHide = window.filterRecRows[i];
-        }
-        else {
-            var toHide = window.filterEngRows[i];
-        }
+        //if (tableId === "testRecHistViewTable") {
+        //    var toHide = window.filterRecRows[i];
+        //}
+        //else {
+        //    var toHide = window.filterEngRows[i];
+        //}
+
+        var toHide = window[filterObjectName][i];
+
         if (toHide) {
             rows[i].style.display = "none";
         } else {

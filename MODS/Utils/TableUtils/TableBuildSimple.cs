@@ -11,24 +11,31 @@ namespace MODS.Utils.TableUtils
     public class TableBuildSimple
     {
         // Creates list from tableName to pull SQL data and return as Json-friendly array
-        public static List<dynamic> JsonResult(string tableName = null, string where = null)
+        public static List<dynamic> JsonResult(string tableName = null, int? engId = null)
         {
             // Instantiate variables
             List<TableColumn> columns = new List<TableColumn>();
             List<dynamic> tableData = new List<dynamic>();
 
-            if (tableName != null)
+            if (tableName == "osp")
             {
-                if (tableName.Length > 2)
+                tableData = TableSqlQuery.OilSampleQuery((int)engId);
+            }
+            else
+            {
+                if (tableName != null)
                 {
-                    tableName = tableName.Substring(0, 3).ToLower();
+                    if (tableName.Length > 2)
+                    {
+                        tableName = tableName.Substring(0, 3).ToLower();
+                    }
+                    columns = TableColumnLists.VariableColumns(tableName);
+
+                    // Create SQL select statement
+                    string select = LINQStringBuilder.BuildSelect(columns);
+
+                    tableData = SqlQuery(tableName, select);
                 }
-                columns = TableColumnLists.VariableColumns(tableName);
-
-                // Create SQL select statement
-                string select = LINQStringBuilder.BuildSelect(columns);
-
-                tableData = SqlQuery(tableName, select);
             }
 
             if (tableData.Count == 0)
@@ -71,6 +78,15 @@ namespace MODS.Utils.TableUtils
                     break;
                 case "trh":
                     tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
+                    break;
+                case "ehc":
+                    tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
+                    break;
+                case "osp":
+                    tableData = TableSqlQuery.OilSampleQuery(Convert.ToInt16(select));
+                    break;
+                case "osv":
+
                     break;
                 default:
                     break;

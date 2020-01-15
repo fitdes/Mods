@@ -21,15 +21,15 @@ function boostLoad(formType) {
 //function to manage hiding select dropdowns and showing text inputs for relevant inputs
 function boostListeners(formType) {
 	//##### add focus event to dropdowns #####
-	$("select.formInput").on("focus", function () {
-		$(this).data("previousValue", $(this).val());
-		$(this).prop("selectedIndex", -1);
-	});
-	$("select.formInput").on("focusout", function () {
-		if ($(this).prop("selectedIndex") == -1) {
-			$(this).val($(this).data("previousValue"));
-		}
-	});
+	//$("select.formInput").on("focus", function () {
+	//	$(this).data("previousValue", $(this).val());
+	//	$(this).prop("selectedIndex", -1);
+	//});
+	//$("select.formInput").on("focusout", function () {
+	//	if ($(this).prop("selectedIndex") == -1) {
+	//		$(this).val($(this).data("previousValue"));
+	//	}
+	//});
 	if (formType == "edt") {
 		//##### conditional dropdowns #####
 		$("#newBoost_type_dropDown").on("change", function () {

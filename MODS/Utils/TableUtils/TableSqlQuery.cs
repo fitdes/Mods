@@ -50,13 +50,10 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        public static List<dynamic> OilSampleQuery(string[] values)
+        public static List<dynamic> OilSampleQuery(int engId)
         {
             using (TestEngContext context = new TestEngContext())
             {
-                var engids = values.Select(x => Convert.ToInt16(x)).ToList();
-                int engId = engids.Max();
-
                 DateTime start = context.Eng
                     .Where(a => a.EngId == engId)
                     .Select(a => a.EngUpdated)
@@ -112,8 +109,7 @@ namespace MODS.Utils.TableUtils
                                  d.LastName,
                                  b.ElementsName,
                                  a.OilsampleValue
-                             })
-                             );
+                             }));
 
                 var groupqry = (from q in query
                                 group q by q.OilMeasId);
@@ -123,17 +119,18 @@ namespace MODS.Utils.TableUtils
                 foreach (var group in groupqry)
                 {
                     var grp = group.ToList();
-                    var dict = new Dictionary<string, object>();
-
-                    dict.Add("Bottle Code", grp[0].OilBottleCode);
-                    dict.Add("Meas Type", grp[0].OilMeasType);
-                    //dict.Add("Oil ID", grp[0].OilId);
-                    //dict.Add("Test Record ID", grp[0].TestRecordId);
-                    dict.Add("Oil Test No", grp[0].OilMeasTestNo);
-                    dict.Add("Cell Hours", grp[0].OilMeasCellHours);
-                    dict.Add("Employee", grp[0].FirstName + " " + grp[0].LastName);
-                    dict.Add("Date Taken", grp[0].OilSampleTaken);
-                    dict.Add("Date Analysed", grp[0].OilSampleAnalysed);
+                    var dict = new Dictionary<string, object>
+                    {
+                        { "Bottle Code", grp[0].OilBottleCode },
+                        { "Meas Type", grp[0].OilMeasType },
+                        //dict.Add("Oil ID", grp[0].OilId);
+                        //dict.Add("Test Record ID", grp[0].TestRecordId);
+                        { "Oil Test No", grp[0].OilMeasTestNo },
+                        { "Cell Hours", grp[0].OilMeasCellHours },
+                        { "Employee", grp[0].FirstName + " " + grp[0].LastName },
+                        { "Date Taken", grp[0].OilSampleTaken },
+                        { "Date Analysed", grp[0].OilSampleAnalysed }
+                    };
 
                     foreach (var row in grp)
                     {

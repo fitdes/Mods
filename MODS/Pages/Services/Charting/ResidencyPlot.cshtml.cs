@@ -42,8 +42,6 @@ namespace MODS.Pages.Services.Charting
 
         public JsonResult OnPostGetTable(string tableName)
         {
-            // Get desired columns and table name from tableName argument
-
             // Get array of data from database
             var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);

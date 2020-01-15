@@ -52,10 +52,10 @@ namespace MODS.Pages.Services.Projects
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
 
-        public JsonResult OnPostGetTable(string tableName, string filter = null)
+        public JsonResult OnPostGetTable(string tableName, int engId)
         {
             // Get desired columns and table name from tableName argument then get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName, filter);
+            var tableData = TableBuildSimple.JsonResult(tableName, engId);
 
             return new JsonResult(tableData);
         }

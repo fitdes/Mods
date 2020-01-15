@@ -45,6 +45,18 @@ namespace MODS.Utils.TableUtils
                     columns.AddRange(testRecordColumns);
                     columns.Add(ColumnMaker("engId", "Id"));
                     break;
+                case "ehc":
+                    columns.AddRange(testRecordEngHealthColumns);
+                    //      columns.Add(ColumnMaker("engId", "Id"));
+                    break;
+                case "osp":
+
+                    columns.Add(ColumnMaker("engId", "Id"));
+                    break;
+                case "osv":
+                    columns.AddRange(testRecordOilServiceColumns);
+                    columns.Add(ColumnMaker("engId", "Id"));
+                    break;
                 default:
 
                     break;
@@ -256,6 +268,7 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("(Oil.First().Employee.LastName + \", \" + Oil.First().Employee.FirstName)", "Author" ),
             ColumnMaker("Oil.First().OilCellHours", "Cell Hours (Hours)" ),
         };
+
         #endregion
 
         #region Turbo

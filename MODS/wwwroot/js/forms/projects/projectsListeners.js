@@ -1,12 +1,14 @@
 ﻿// Constants
 const projectDropDown = "project_project_dropDown";
+const historyDropDown = "projects_testRecordHistory_dropDown";
 var firstLoad = false;
 window.accordionMenuMemory = new Object();
 
 function projectsListeners() {
     
     // Elements
-    var projDd = document.getElementById(projectDropDown);
+     projDd = document.getElementById(projectDropDown);
+     histDd = document.getElementById(historyDropDown);
     
     // Accordion menus
     for (var i = 0; i <= 6; i++) {
@@ -32,27 +34,27 @@ function projectsListeners() {
                 match_chars: 3,
                 table: "projViewTable"
             }
-            //FilterTable(selection, 4, "", 3);
             FilterTableJson(filtParams);
         }
-        if (!window.accordionMenuMemory[0]) {
-            window.accordionMenuMemory[0] = !window.accordionMenuMemory[0];
-            accordionMenu(0);
-            firstLoad = true;
-        }
-        if (window.accordionMenuMemory[0]) {
-            accordionMenuResize(0);
-        }        
+        AccordionResize(0);
     });
+
+    // Test history table
+    $(histDd).on("change", function () {
+        if (EngineId != "" || typeof EngineId != "undefined"){
+           // var selection = histDd.options[histDd.selectedIndex].text;
+            GenerateTrhTable(engId);
+        }
+    })
 
     // Engine info
     var tableJson = {
         sql_table: "eng",
         table_element: "projViewTable",
-        on_click_event: FilterTrhTable,
+        on_click_event: GenerateTrhTable,
         callBack: AddEngineColumns
     }
-    GetTableDataJson(tableJson, trhTable);
+    GetTableDataJson(tableJson);//, trhTable);
     //GetTableData("eng", "projViewTable", FilterTrhTable, AddEngineColumns);
     //var trhJson = {
     //    sql_table: "trh",
@@ -68,10 +70,48 @@ function projectsListeners() {
     
 }
 
-function trhTable() {
-    var trhJson = {
-        sql_table: "trh",
-        table_element: "testRecHistViewTable"
+
+function AccordionResize(n) {
+    if (!window.accordionMenuMemory[n]) {
+        window.accordionMenuMemory[n] = !window.accordionMenuMemory[n];
+        accordionMenu(n);
+        firstLoad = true;
     }
-    GetTableDataJson(trhJson);
+    if (window.accordionMenuMemory[n]) {
+        accordionMenuResize(n);
+    }
+}
+
+function GenerateTrhTable(engId) {
+    EngineId = engId;
+    var selection = histDd.options[histDd.selectedIndex].text;
+    var tableJson = {
+        table_element: "testRecHistViewTable",
+        engine_id: EngineId
+    }
+    switch (selection) {
+        case "Oil Service":
+            tableJson.sql_table = "osv";
+            break;
+        case "Engine Health Checks":
+            tableJson.sql_table = "ehc";
+            break;
+        case "Oil Samples":
+            tableJson.sql_table = "osp";
+            break;
+        default: //  "Test Records Only":
+            tableJson.sql_table = "trh";
+            break;
+    }
+    GetTableDataJson(tableJson);
+    setTimeout(function () {
+        FilterTrhTable(EngineId);
+        AccordionResize(1);
+    }, 50);
+}
+
+function FilterTrhTable(engId) {
+    var filtParams = { match_low: engId, table: "testRecHistViewTable" };
+    FilterTableJson(filtParams);
+    var test = 1;
 }
