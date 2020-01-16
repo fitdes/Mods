@@ -285,6 +285,7 @@ namespace MODS.Utils.FormUtils
                             .Select(x => x.EngNumb).Distinct().ToList();
                         break;
                     case "engineTestRecord_engineer":
+                        selectedValue = http.HttpContext.Session.GetString(LoginSessionNames.name);
                         goto case "engineer_generic";
                     case "engineTestRecord_technician":
                         goto case "technician_generic";
