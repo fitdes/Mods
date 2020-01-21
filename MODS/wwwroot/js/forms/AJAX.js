@@ -602,7 +602,6 @@ function tableTestRecord(engNum, project) {
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
-
     $.ajax({
         dataType: 'json',
         url: actionpath,

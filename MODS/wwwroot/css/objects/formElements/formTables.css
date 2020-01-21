@@ -36,6 +36,7 @@ table:not(.ui-datepicker-calendar) tr td:last-child, table:not(.ui-datepicker-ca
   border-right: none; }
 
 table:not(.ui-datepicker-calendar) th {
+  min-width: 130px;
   padding-top: 10px;
   padding-bottom: 10px;
   font-size: 20px;
@@ -46,17 +47,16 @@ table:not(.ui-datepicker-calendar) th {
   flex: 1 auto; }
 
 table:not(.ui-datepicker-calendar):not(.projects) th {
-  min-width: 170px;
   max-width: 170px; }
 
 table:not(.ui-datepicker-calendar) td {
+  min-width: 130px;
   padding-top: 5px;
   padding-bottom: 5px;
   flex: 1 auto;
   word-wrap: break-word; }
 
 table:not(.ui-datepicker-calendar):not(.projects) td {
-  min-width: 170px;
   max-width: 170px; }
 
 table:not(.ui-datepicker-calendar) tr {

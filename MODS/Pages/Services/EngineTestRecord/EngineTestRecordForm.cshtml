@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "{id:int}"
 @model MODS.Pages.Services.EngineTestRecord.EngineTestRecordFormModel
 @using MODS.Utils.FormUtils;
 @{
@@ -6,7 +6,11 @@
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineTestRecord/EngineTestRecordForm");
 
+
+
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
+
+    string formType = RouteData.Values["text"].ToString();
 
     //table
     string tableHtml = null;

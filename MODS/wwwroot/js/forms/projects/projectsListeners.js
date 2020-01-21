@@ -5,11 +5,11 @@ var firstLoad = false;
 window.accordionMenuMemory = new Object();
 
 function projectsListeners() {
-    
+
     // Elements
-     projDd = document.getElementById(projectDropDown);
-     histDd = document.getElementById(historyDropDown);
-    
+    projDd = document.getElementById(projectDropDown);
+    histDd = document.getElementById(historyDropDown);
+
     // Accordion menus
     for (var i = 0; i <= 6; i++) {
         var accordion = $(".accordionButton").eq(i);
@@ -20,13 +20,13 @@ function projectsListeners() {
             accordionMenu(j);
         });
     }
-    
+
     // Filter engine table
-    $(projDd).on("change", function () {        
+    $(projDd).on("change", function () {
         if (projDd.selectedIndex === 0) {
             ResetTableFilter("projViewTable");
         }
-        else {            
+        else {
             var selection = projDd.options[projDd.selectedIndex].text;
             var filtParams = {
                 match_low: selection,
@@ -41,9 +41,11 @@ function projectsListeners() {
 
     // Test history table
     $(histDd).on("change", function () {
-        if (EngineId != "" || typeof EngineId != "undefined"){
-           // var selection = histDd.options[histDd.selectedIndex].text;
-            GenerateTrhTable(engId);
+        if (typeof EngineId === "undefined" || EngineId === "") {
+
+        }
+        else {
+            GenerateTrhTable(EngineId);
         }
     })
 
@@ -54,20 +56,9 @@ function projectsListeners() {
         on_click_event: GenerateTrhTable,
         callBack: AddEngineColumns
     }
-    GetTableDataJson(tableJson);//, trhTable);
-    //GetTableData("eng", "projViewTable", FilterTrhTable, AddEngineColumns);
-    //var trhJson = {
-    //    sql_table: "trh",
-    //    table_element: "testRecHistViewTable"
-    //}
-    //GetTableDataJson(trhJson);
-    //GetTableData("trh", "testRecHistViewTable"); // tableTestRecord, AddEngineColumns);
+    GetTableDataJson(tableJson);
     // Set dd to first option
     projDd.selectedIndex = 0;
-
-    // Short delay to allow table to load
-    //setTimeout(function () { AddEngineColumns(); }, 250);
-    
 }
 
 
@@ -105,13 +96,7 @@ function GenerateTrhTable(engId) {
     }
     GetTableDataJson(tableJson);
     setTimeout(function () {
-        FilterTrhTable(EngineId);
+        SetTarget(EngineId);
         AccordionResize(1);
-    }, 50);
-}
-
-function FilterTrhTable(engId) {
-    var filtParams = { match_low: engId, table: "testRecHistViewTable" };
-    FilterTableJson(filtParams);
-    var test = 1;
+    }, 150);
 }

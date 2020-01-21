@@ -365,13 +365,13 @@ function FilterTable(matchLow, columnId, matchHigh, nChars) {
     //var rows = document.querySelector(dataTableId).rows;
     var rows = document.getElementById(dataTableId).rows;
 
-    if (columnId === "" || typeof columnId === "undefined") {
+    if (typeof columnId === "undefined" || columnId === "" ) {
 
     }
 
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
-        if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
+        if (typeof columnId === "undefined" || columnId === "" ) { // assume engId class filter
 
             var id = rows[i].className.match(/Id_\d+/);
             if (id) {
@@ -380,7 +380,7 @@ function FilterTable(matchLow, columnId, matchHigh, nChars) {
             //var cellVal = rows.
         }
         else {
-            if (nChars === "" || typeof nChars === "undefined") {
+            if (typeof nChars === "undefined" || nChars === "") {
                 var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
             }
             else {
@@ -394,7 +394,7 @@ function FilterTable(matchLow, columnId, matchHigh, nChars) {
             }
         }
         // Exact or Range
-        if (matchHigh === "" || typeof matchHigh === 'undefined') {
+        if (typeof matchHigh === 'undefined' || matchHigh === "") {
             if (cellVal !== matchLow.toLowerCase()) {
                 hideRow = true;
             }
@@ -404,7 +404,7 @@ function FilterTable(matchLow, columnId, matchHigh, nChars) {
                 hideRow = true;
             }
         }
-        if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
+        if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
             window.filterRecRows[i] = hideRow;
         }
         else {
@@ -429,7 +429,7 @@ function FilterTableJson(params) {
 
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
-        if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
+        if (typeof columnId === "undefined" || columnId === "" ) { // assume engId class filter
 
             var id = rows[i].className.match(/Id_\d+/);
             if (id) {
@@ -438,7 +438,7 @@ function FilterTableJson(params) {
             //var cellVal = rows.
         }
         else {
-            if (nChars === "" || typeof nChars === "undefined") {
+            if (typeof nChars === "undefined" || nChars === "") {
                 var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
             }
             else {
@@ -452,7 +452,7 @@ function FilterTableJson(params) {
             }
         }
         // Exact or Range
-        if (matchHigh === "" || typeof matchHigh === 'undefined') {
+        if (typeof matchHigh === 'undefined' || matchHigh === "") {
             if (cellVal !== matchLow.toLowerCase()) {
                 hideRow = true;
             }
@@ -706,7 +706,7 @@ function CustomSort(a, b) {
 
 // Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
 function isDecimal(obj) {
-    if (obj == "" || typeof obj === 'undefined') {
+    if (typeof obj === 'undefined' || obj == "") {
         return true; // was 'false' but this meant columns with blank entries were treated as strings by default
     }
     var realStringObj = obj && obj.toString();

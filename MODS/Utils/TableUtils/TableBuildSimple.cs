@@ -17,32 +17,86 @@ namespace MODS.Utils.TableUtils
             List<TableColumn> columns = new List<TableColumn>();
             List<dynamic> tableData = new List<dynamic>();
 
-            if (tableName == "osp")
+
+
+            if (tableName != null)
             {
-                tableData = TableSqlQuery.OilSampleQuery((int)engId);
-            }
-            else
-            {
-                if (tableName != null)
+                if (tableName.Length > 2)
                 {
-                    if (tableName.Length > 2)
-                    {
-                        tableName = tableName.Substring(0, 3).ToLower();
-                    }
-                    columns = TableColumnLists.VariableColumns(tableName);
-
-                    // Create SQL select statement
-                    string select = LINQStringBuilder.BuildSelect(columns);
-
-                    tableData = SqlQuery(tableName, select);
+                    tableName = tableName.Substring(0, 3).ToLower();
                 }
+
+                switch (tableName)
+                {
+                    case "trh":
+                        tableData = TestRecordHistory((int)engId);
+                        break;
+                    case "ehc":
+                        tableData = EngineHealthRecords((int)engId);
+                        break;
+                    case "osp":
+                        tableData = TableSqlQuery.OilSampleQuery((int)engId);
+                        break;
+                    default:
+                        columns = TableColumnLists.VariableColumns(tableName);
+
+                        // Create SQL select statement
+                        string select = LINQStringBuilder.BuildSelect(columns);
+
+                        tableData = SqlQuery(tableName, select);
+                        break;
+                };
             }
 
             if (tableData.Count == 0)
             {
-                tableData.Add("Please call with valid tableName");
+                // tableData.Add("NO DATA");
             }
             return tableData;
+        }
+
+        private static List<dynamic> TestRecordHistory(int engId)
+        {
+            List<dynamic> tableData = new List<dynamic>();
+
+            // If table = Engine Health Record then get testRecordId list from testRecord table using engId
+            using (TestEngContext context = new TestEngContext())
+            {
+                List<int> testRecIds = context.TestRecord
+                    .Where(x => x.EngId == engId)
+                    .Select(x => x.TestRecordId).ToList();
+
+                IQueryable<dynamic> query = context.TestRecord
+                    .Where(x => testRecIds.Contains(x.TestRecordId));
+
+                List<dynamic> results = query.ToList();
+
+                return results;
+            }
+        }
+
+        private static List<dynamic> EngineHealthRecords(int engId)
+        {
+            List<dynamic> tableData = new List<dynamic>();
+
+            // If table = Engine Health Record then get testRecordId list from testRecord table using engId
+            using (TestEngContext context = new TestEngContext())
+            {
+                List<int> testRecIds = context.TestRecord
+                    .Where(x => x.EngId == engId)
+                    .Select(x => x.TestRecordId).ToList();
+
+                List<int> engHealthIds = context.EngHealth
+                    .Where(x => testRecIds.Contains(x.TestRecordId))
+                    .Select(x => x.EngHealthId).ToList();
+
+                IQueryable<dynamic> query = context.EngHealth
+                    .Where(x => engHealthIds.Contains(x.EngHealthId));
+
+                List<dynamic> results = query.ToList();
+
+                return results;
+            }
         }
 
         // Gets data from database via TableSqlQuery

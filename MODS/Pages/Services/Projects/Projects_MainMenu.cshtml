@@ -69,15 +69,20 @@
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Test Record History</button>
             <div class="accordionPanelDiv">
-                <select class="formInput" style="width: 30%" id="projects_testRecordHistory_dropDown">
+                <select class="formInput" style="width: 30%; float: left;" id="projects_testRecordHistory_dropDown">
                     <option>Test Records Only</option>
                     <option>Engine Health Checks</option>
                     <option>Oil Samples</option>
                     <option>Oil Service</option>
                 </select>
+
+                <button class="buttonLarge" style="margin-left: 4px;" type="submit" asp-page-handler="Create">New Entry</button>
+
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="testRecHistViewTable_search"></div>
                 </div>
+                <br />
+                <br />
                 <div class="tableDiv">
                     @*style="max-height:400px;">*@
                     @*<table class="tableDiv projects" id="testRecHistViewTable" title="Click column headers to sort"></table>*@

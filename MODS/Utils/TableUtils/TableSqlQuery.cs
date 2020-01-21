@@ -130,7 +130,9 @@ namespace MODS.Utils.TableUtils
                         { "Employee", grp[0].FirstName + " " + grp[0].LastName },
                         { "Date Taken", grp[0].OilSampleTaken },
                         { "Date Analysed", grp[0].OilSampleAnalysed }
-                    };
+                    }
+                    
+                    ;
 
                     foreach (var row in grp)
                     {

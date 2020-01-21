@@ -46,7 +46,7 @@ namespace MODS.Utils.TableUtils
                     columns.Add(ColumnMaker("engId", "Id"));
                     break;
                 case "ehc":
-                    columns.AddRange(testRecordEngHealthColumns);
+                    columns.AddRange(testRecordEngHealthColumnsBasic);
                     //      columns.Add(ColumnMaker("engId", "Id"));
                     break;
                 case "osp":
@@ -223,6 +223,73 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("EngHealth.First().PlugTorque10", "Plug Fit Torque 10 (Nm)" ),
             ColumnMaker("EngHealth.First().PlugTorque11", "Plug Fit Torque 11 (Nm)" ),
             ColumnMaker("EngHealth.First().PlugTorque12", "Plug Fit Torque 12 (Nm)" )
+        };  //it's a big one...
+        public static List<TableColumn> testRecordEngHealthColumnsBasic = new List<TableColumn> {
+            ColumnMaker("EngHealthDesc", "Description" ),
+            ColumnMaker("EngHealthTestNo", "Test Number" ),
+            ColumnMaker("EngHealthUpdated", "Date" ),
+            ColumnMaker("PlugCond1", "Plug Condition 1" ),
+            ColumnMaker("PlugCond2", "Plug Condition 2" ),
+            ColumnMaker("PlugCond3", "Plug Condition 3" ),
+            ColumnMaker("PlugCond4", "Plug Condition 4" ),
+            ColumnMaker("PlugCond5", "Plug Condition 5" ),
+            ColumnMaker("PlugCond6", "Plug Condition 6" ),
+            ColumnMaker("PlugCond7", "Plug Condition 7" ),
+            ColumnMaker("PlugCond8", "Plug Condition 8" ),
+            ColumnMaker("PlugCond9", "Plug Condition 9" ),
+            ColumnMaker("PlugCond10", "Plug Condition 10" ),
+            ColumnMaker("PlugCond11", "Plug Condition 11" ),
+            ColumnMaker("PlugCond12", "Plug Condition 12" ),
+			//note that ( and ) are stand-ins for opening( and closing) brackets --> just using brackets leads to errors, placeholders are replaced after the query is complete
+			ColumnMaker("CompressCyl1", "Comp Press 1 (psi)" ),
+            ColumnMaker("CompressCyl2", "Comp Press 2 (psi)" ),
+            ColumnMaker("CompressCyl3", "Comp Press 3 (psi)" ),
+            ColumnMaker("CompressCyl4", "Comp Press 4 (psi)" ),
+            ColumnMaker("CompressCyl5", "Comp Press 5 (psi)" ),
+            ColumnMaker("CompressCyl6", "Comp Press 6 (psi)" ),
+            ColumnMaker("CompressCyl7", "Comp Press 7 (psi)" ),
+            ColumnMaker("CompressCyl8", "Comp Press 8 (psi)" ),
+            ColumnMaker("CompressCyl9", "Comp Press 9 (psi)" ),
+            ColumnMaker("CompressCyl10", "Comp Press 10 (psi)" ),
+            ColumnMaker("CompressCyl11", "Comp Press 11 (psi)" ),
+            ColumnMaker("CompressCyl12", "Comp Press 12 (psi)" ),
+			//% is placeholder for %
+			ColumnMaker("LeakCyl1", "Cyl Leakage 1 (%)" ),
+            ColumnMaker("LeakCyl2", "Cyl Leakage 2 (%)" ),
+            ColumnMaker("LeakCyl3", "Cyl Leakage 3 (%)" ),
+            ColumnMaker("LeakCyl4", "Cyl Leakage 4 (%)" ),
+            ColumnMaker("LeakCyl5", "Cyl Leakage 5 (%)" ),
+            ColumnMaker("LeakCyl6", "Cyl Leakage 6 (%)" ),
+            ColumnMaker("LeakCyl7", "Cyl Leakage 7 (%)" ),
+            ColumnMaker("LeakCyl8", "Cyl Leakage 8 (%)" ),
+            ColumnMaker("LeakCyl9", "Cyl Leakage 9 (%)" ),
+            ColumnMaker("LeakCyl10", "Cyl Leakage 10 (%)" ),
+            ColumnMaker("LeakCyl11", "Cyl Leakage 11 (%)" ),
+            ColumnMaker("LeakCyl12", "Cyl Leakage 12 (%)" ),
+            ColumnMaker("PlugGap1", "Plug Gap 1 (mm)" ),
+            ColumnMaker("PlugGap2", "Plug Gap 2 (mm)" ),
+            ColumnMaker("PlugGap3", "Plug Gap 3 (mm)" ),
+            ColumnMaker("PlugGap4", "Plug Gap 4 (mm)" ),
+            ColumnMaker("PlugGap5", "Plug Gap 5 (mm)" ),
+            ColumnMaker("PlugGap6", "Plug Gap 6 (mm)" ),
+            ColumnMaker("PlugGap7", "Plug Gap 7 (mm)" ),
+            ColumnMaker("PlugGap8", "Plug Gap 8 (mm)" ),
+            ColumnMaker("PlugGap9", "Plug Gap 9 (mm)" ),
+            ColumnMaker("PlugGap10", "Plug Gap 10 (mm)" ),
+            ColumnMaker("PlugGap11", "Plug Gap 11 (mm)" ),
+            ColumnMaker("PlugGap12", "Plug Gap 12 (mm)" ),
+            ColumnMaker("PlugTorque1", "Plug Fit Torque 1 (Nm)" ),
+            ColumnMaker("PlugTorque2", "Plug Fit Torque 2 (Nm)" ),
+            ColumnMaker("PlugTorque3", "Plug Fit Torque 3 (Nm)" ),
+            ColumnMaker("PlugTorque4", "Plug Fit Torque 4 (Nm)" ),
+            ColumnMaker("PlugTorque5", "Plug Fit Torque 5 (Nm)" ),
+            ColumnMaker("PlugTorque6", "Plug Fit Torque 6 (Nm)" ),
+            ColumnMaker("PlugTorque7", "Plug Fit Torque 7 (Nm)" ),
+            ColumnMaker("PlugTorque8", "Plug Fit Torque 8 (Nm)" ),
+            ColumnMaker("PlugTorque9", "Plug Fit Torque 9 (Nm)" ),
+            ColumnMaker("PlugTorque10", "Plug Fit Torque 10 (Nm)" ),
+            ColumnMaker("PlugTorque11", "Plug Fit Torque 11 (Nm)" ),
+            ColumnMaker("PlugTorque12", "Plug Fit Torque 12 (Nm)" )
         };  //it's a big one...
         public static List<TableColumn> testRecordOilSamplesColumns = new List<TableColumn> {
 			//cell hours
