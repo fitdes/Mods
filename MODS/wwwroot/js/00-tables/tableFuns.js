@@ -82,6 +82,13 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
         if (json[i].Id != null) {
             row[0].className += 'Id_' + json[i].Id
         }
+        // Get engine # and project from columns
+        if (json[i].Engine_Number) {
+
+        }
+        if (json[i].Project_Code) {
+
+        }
         // Add row to table
         $(tabEl).append(row);
     }
@@ -299,7 +306,7 @@ function AddClickHandlers(clickFun, tableId) {
         rows[i].onclick = function () {
 
             //rows[i]:not('formTableLink').onclick = function () {
-            return function (e) {
+            return function (thisCell) {
                 var rowsNotSelected = tabEl.getElementsByTagName('tr');
                 for (var row = 0; row < rowsNotSelected.length; row++) {
                     rowsNotSelected[row].style.backgroundColor = "";
@@ -320,7 +327,7 @@ function AddClickHandlers(clickFun, tableId) {
                 $(engMesEl).empty();
                 $(engMesEl).append("Please wait...");
                 //if (clickFun !== "" || typeof clickFun !== 'undefined') {
-                if (!$(e.target).hasClass("formTableLink")) {
+                if (!$(thisCell.target).hasClass("formTableLink")) {
                     if (clickFun) {
                         clickFun(id);
                     }

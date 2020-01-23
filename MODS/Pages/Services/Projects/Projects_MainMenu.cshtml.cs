@@ -36,10 +36,11 @@ namespace MODS.Pages.Services.Projects
             }
         }
 
-        public IActionResult OnPostNewTestRecordHistory()
+        public IActionResult OnPostTestRecord()
         {
 
-            return new RedirectResult("/Services/EngineConfiguration/EngineConfigurationForm/new/0");
+
+            return new RedirectResult("/Services/EngineTestRecord/EngineTestRecordForm");
         }
 
         // conditional dropdowns and autofills --> AJAX
@@ -64,6 +65,12 @@ namespace MODS.Pages.Services.Projects
             var tableData = TableBuildSimple.JsonResult(tableName, engId);
 
             return new JsonResult(tableData);
+        }
+
+        public void OnPostSetEngProj(string project, string engNum)
+        {
+            HttpContext.Session.SetString(TestRecordSessionNames.engNum, engNum);
+            HttpContext.Session.SetString(TestRecordSessionNames.projCode, project);
         }
     }
 }

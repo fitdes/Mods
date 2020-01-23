@@ -1,4 +1,7 @@
-﻿function engineTestRecordLoad() {
+﻿function engineTestRecordLoad(params) {
+
+
+
 	//open first accordion menu
 	accordionMenu(0);
 	//disable inputs for multiple instances
@@ -9,7 +12,19 @@
 	oilServiceInputs(true);
 	healthChecksInputs(true);
 	$("#engineTestRecord_location_input").prop("disabled", true);
+
+	var someEngine = engId;
+	var debug = "debug";
+
+	if (someEngine) {
+	    AutoPopulate(someEngine);
+	}
 }
+
+function AutoPopulate(someEngine) {
+
+}
+
 function engineTestRecordCylNo(loadOrHide) {
 	//default values
 	if (loadOrHide === undefined) {

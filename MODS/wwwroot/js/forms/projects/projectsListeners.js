@@ -79,7 +79,7 @@ function GenerateTrhTable(engId) {
     var tableJson = {
         table_element: "testRecHistViewTable",
         engine_id: EngineId
-    }
+    }   
     switch (selection) {
         case "Oil Service":
             tableJson.sql_table = "osv";
@@ -94,9 +94,51 @@ function GenerateTrhTable(engId) {
             tableJson.sql_table = "trh";
             break;
     }
-    GetTableDataJson(tableJson);
+    var testRecHistParams = GetTableDataJson(tableJson);
+    // AJAX to set HTTP context values for engine and project for when linking to TestRecords
+    var params = {
+        engNum: "EngNum",
+        project: "Project"
+    }
+
+    var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+    SetHttpContextValues(params);
+
     setTimeout(function () {
-        SetTarget(EngineId);
         AccordionResize(1);
     }, 150);
 }
+
+function SetTarget(EngineId) {
+    // AJAX call so on click of new button the target is auto-filled and actioned
+    var baseUrl = "/Services/EngineTestRecord/EngineTestRecordForm"
+    if (EngineId) {
+        baseUrl = baseUrl + "/" + EngineId
+    }
+}
+
+function SetHttpContextValues(params) {
+    var engNum = params.engNum;
+    var project = params.project;
+    if (engNum && project) {
+        var pathname = window.location.pathname;
+        var handler = "?handler=SetEngProj";
+        var actionpath = pathname + handler;
+        $.ajax({
+            dataType: 'json',
+            url: actionpath,
+            type: 'POST',
+            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+            data: {
+                engNum: params.engNum,
+                project: params.project
+            },
+            //success: function () {
+            //    //window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
+            //},
+            //error: function () {
+            //    alert("AJAX Request Failed");
+            //}
+        });
+    }
+};
