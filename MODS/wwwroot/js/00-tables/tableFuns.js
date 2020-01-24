@@ -320,6 +320,22 @@ function AddClickHandlers(clickFun, tableId) {
                     id = id[0].substring(3, id[0].length)
                 }
 
+                // If table is table_element: "projViewTable"
+                // var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+                if (tableId === "projViewTable") {
+                    // Get 5 and 6th cells to put into vars for new table history
+
+                    //var engNum = this.cells[2].textContent;
+                    //var projCode = this.cells[4].textContent;
+                    //if (engNum && projCode) {
+                        var engProjParams = {
+                            engNum: this.cells[2].textContent,
+                            project: this.cells[4].textContent
+                        }
+                        SetHttpContextValues(engProjParams);
+                    //}
+                }
+
                 // Post waiting message
                 var engSelEl = document.getElementById("engSelect");
                 $(engSelEl).empty();
@@ -364,8 +380,6 @@ function AddFilterLevel(tableId) {
 function FilterEngTable() {
 
 }
-
-
 
 function FilterTable(matchLow, columnId, matchHigh, nChars) {
     // Will match matchLow if matchHigh is undefined, else range

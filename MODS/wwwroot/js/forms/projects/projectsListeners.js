@@ -94,16 +94,8 @@ function GenerateTrhTable(engId) {
             tableJson.sql_table = "trh";
             break;
     }
-    var testRecHistParams = GetTableDataJson(tableJson);
-    // AJAX to set HTTP context values for engine and project for when linking to TestRecords
-    var params = {
-        engNum: "EngNum",
-        project: "Project"
-    }
-
-    var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
-    SetHttpContextValues(params);
-
+    GetTableDataJson(tableJson);
+    
     setTimeout(function () {
         AccordionResize(1);
     }, 150);
