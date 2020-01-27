@@ -1,0 +1,74 @@
+﻿@page
+@model MODS.Pages.Services.ETSChecker.ETSCheckerModel
+@using MODS.Utils.FormUtils;
+@{
+    //page title
+    ViewData["Title"] = "ETS Alarm Checker";
+    //page address (for redirects)
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/ETSChecker/ETSChecker");
+    //access levels --> redirect view component included as part of layout
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+
+    //get user access level
+    string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
+
+    @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+    string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
+}
+
+<head>
+
+    <script src="~/js/charts/etsChecker.js" type="text/javascript"></script>
+    <script src="~/js/charts/etsCheckerListeners.js" type="text/javascript"></script>
+
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+
+    <!--accordion menus-->
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <script src="~/js/accordionMenu.js" type="text/javascript"></script>
+</head>
+
+<body>
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Cell/Current Alarm Selection</button>
+            <div class="accordionPanelDiv">
+                <div class="aP_left_third">
+                    <div class="accordionTextDiv">Select Which Test Cell to Check:</div>
+                    <select class="formInput" id="engineTestRecord_project_dropDown">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select>
+                </div>
+                <div class="aP_mid_third">
+                    <div class="accordionTextDiv">Choose Current Alarms Spreadsheet:</div>
+                    <input class="formFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" />
+                </div>
+                <div class="aP_right_third">
+                    <div class="accordionTextDiv">Choose ETS Timeline Spreadsheet:</div>
+                    <input class="formFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" />
+                </div>
+                <hr />
+                <div class="formSubmitButtonDiv">
+                    <button class="formSubmitButton fB1" type="submit" asp-page-handler="Submit">Compare</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Compared Alarms</button>
+            <div class="accordionPanelDiv">
+                Hi
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Missing Alarms</button>
+            <div class="accordionPanelDiv">
+                Hello
+            </div>
+        </div>
+    </form>
+    <script>
+        etsCheckerLoad();
+        etsCheckerListeners();
+    </script>
+</body>

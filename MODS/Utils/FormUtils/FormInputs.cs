@@ -479,6 +479,15 @@ namespace MODS.Utils.FormUtils
                             selectedValue = query.Where(x => x.Contains(fuel_cert.MetaData.FuelType)).FirstOrDefault();
                         }
                         break;
+                    case "cellLocations":
+                        if (condition1 != null)
+                        {
+                            selectedValue = IPDetector.thisCell(context, condition1);
+                        }
+                        query = context.LocationType.Select(x => x.LocationType1).ToList();
+                        query = query.GetRange(0, 12);
+                        query.Insert(0, "All Cells");
+                        break;
                     //default
                     default:
                         return "";
