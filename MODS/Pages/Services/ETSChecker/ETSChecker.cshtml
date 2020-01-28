@@ -30,21 +30,23 @@
 </head>
 
 <body>
-    <form method="post" autocomplete="off" spellcheck="false">
+    <form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Cell/Current Alarm Selection</button>
             <div class="accordionPanelDiv">
                 <div class="aP_left_third">
                     <div class="accordionTextDiv">Select Which Test Cell to Check:</div>
-                    <select class="formInput" id="engineTestRecord_project_dropDown">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select>
+                    <select class="formInput" id="engineTestRecord_project_dropDown" asp-for="cellLoc">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select>
                 </div>
                 <div class="aP_mid_third">
                     <div class="accordionTextDiv">Choose Current Alarms Spreadsheet:</div>
-                    <input class="formFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" />
+                    <input class="formFileInput" id="currentAlarmsFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" />
+                    @*<span asp-validation-for="currentAlarmsFile"></span>*@
                 </div>
                 <div class="aP_right_third">
-                    <div class="accordionTextDiv">Choose ETS Timeline Spreadsheet:</div>
-                    <input class="formFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" />
+                    <div class="accordionTextDiv">Choose ETS or ETS Timeline Spreadsheet:</div>
+                    <input class="formFileInput" id="timelineFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" />
+                    @*<span asp-validation-for="ETSTimelineFile"></span>*@
                 </div>
                 <hr />
                 <div class="formSubmitButtonDiv">
@@ -52,7 +54,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Compared Alarms</button>
             <div class="accordionPanelDiv">
@@ -67,8 +69,13 @@
             </div>
         </div>
     </form>
+
     <script>
         etsCheckerLoad();
         etsCheckerListeners();
     </script>
+
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
 </body>

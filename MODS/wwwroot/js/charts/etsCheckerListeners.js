@@ -19,4 +19,15 @@
             }
         }
     });
+
+    $(".formSubmitButton").on("click", function () {
+
+        if ($("#timelineFileInput").val() && $("#currentAlarmsFileInput").val()) {
+            setTimeout(function () {
+                accordionMenu(1);
+                accordionMenu(2);
+            }, 2000);
+            
+        }
+    })
 }

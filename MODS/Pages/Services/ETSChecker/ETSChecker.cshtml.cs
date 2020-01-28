@@ -9,6 +9,9 @@ using System.ComponentModel.DataAnnotations;
 using System.IO;
 using ExcelDataReader;
 using System.Data;
+using MODS.Utils.ETSCheckerUtils;
+using Microsoft.Extensions.FileProviders;
+using System.Text.RegularExpressions;
 
 namespace MODS.Pages.Services.ETSChecker
 {
@@ -20,23 +23,34 @@ namespace MODS.Pages.Services.ETSChecker
         [BindProperty]
         [Required]
         public IFormFile ETSTimelineFile { get; set; }
+        [BindProperty]
+        public string cellLoc { get; set; }
         public void OnGet()
         {
-
+            
         }
-        public IActionResult OnPostSubmit()
+        public void OnPostSubmit()
         {
-            DataSet ds;
             if (ModelState.IsValid)
             {
-                using (MemoryStream stream = new MemoryStream())
+                DataSet etsDS;
+                using (MemoryStream timelineStream = new MemoryStream())
                 {
-                    currentAlarmsFile.CopyTo(stream);
-                    IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(stream);
-                    ds = excelReader.AsDataSet();
+                    ETSTimelineFile.CopyTo(timelineStream);
+                    IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(timelineStream);      //Convert input ETS/timeline to dataset
+                    etsDS = excelReader.AsDataSet();                       
                 }
+                List<List<string>> listedETS = ETS.getETS(ETSTimelineFile, etsDS, cellLoc);
+
+                DataSet currentDS;
+                using (MemoryStream currentStream = new MemoryStream())
+                {
+                    currentAlarmsFile.CopyTo(currentStream);
+                    IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(currentStream);      //Convert input current alarms to dataset
+                    currentDS = excelReader.AsDataSet();
+                }
+                List<List<string>> currentAlarms = DStoLists.readCurrentAlarms(currentDS, cellLoc);
             }
-            return Page();
         }
     }
 }
