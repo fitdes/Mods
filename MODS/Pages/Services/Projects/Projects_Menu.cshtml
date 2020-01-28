@@ -1,12 +1,12 @@
 ﻿@page
-@model MODS.Pages.Services.Projects.Projects_MainMenu
+@model MODS.Pages.Services.Projects.Projects_Menu
 @using MODS.Utils.FormUtils;
 @{
     //service main menu/landing page
 
-    ViewData["Title"] = "Projects Main Menu";
+    ViewData["Title"] = "Projects Menu";
 
-    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/Projects/Projects_MainMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/Projects/Projects_Menu");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 }
@@ -22,7 +22,7 @@
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
     <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
-    <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
+    
     <!-- bespoke code -->
     <script type="text/javascript" src="~/js/forms/projects/projectsListeners.js"></script>
 
@@ -44,9 +44,6 @@
             <button class="accordionButton" type="button">Engines List</button>
             <div class="accordionPanelDiv">
 
-                @* <div class="accordionTextDiv">Click row to load Engine Test Record history below.</div>*@
-
-
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="projViewTable_search"></div>
                 </div>
@@ -57,7 +54,6 @@
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        @*style="max-height:400px;">*@
                         <table class="tableDiv projects" id="projViewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
@@ -65,8 +61,8 @@
             </div>
         </div>
 
-        <!-- Work --><!-- In --><!-- Progress -->
-        <div class="accordionDiv">
+        <div id="projects_testrecordhistory" class="accordionDiv" style="display: none">
+            
             <button class="accordionButton" type="button">Test Record History</button>
             <div class="accordionPanelDiv">
                 <select class="formInput" style="width: 30%; float: left;" id="projects_testRecordHistory_dropDown">
@@ -76,6 +72,7 @@
                     <option>Oil Service</option>
                 </select>
 
+
                 <button class="buttonLarge" style="margin-left: 4px;" type="submit" asp-page-handler="TestRecord">Update</button>
 
                 <div style="float: right;" class="filterSortDiv">
@@ -84,26 +81,21 @@
                 <br />
                 <br />
                 <div class="tableDiv">
-                    @*style="max-height:400px;">*@
-                    @*<table class="tableDiv projects" id="testRecHistViewTable" title="Click column headers to sort"></table>*@
-
                     <table class="tableDiv projects" id="testRecHistViewTable" title="Click column headers to sort"></table>
-
-
                 </div>
             </div>
         </div>
+        <!-- Work --><!-- In --><!-- Progress -->
         @*<div class="accordionDiv">
-                <button class="accordionButton" type="button">ETS (wip)</button>
-                <div class="accordionPanelDiv">
-                </div>
+            <button class="accordionButton" type="button">ETS (wip)</button>
+            <div class="accordionPanelDiv">
             </div>
-            <div class="accordionDiv">
-                <button class="accordionButton" type="button">WIS (wip)</button>
-                <div class="accordionPanelDiv">
-                </div>
-            </div>*@
-
+        </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">WIS (wip)</button>
+            <div class="accordionPanelDiv">
+            </div>
+        </div>*@
         <!-- Work --><!-- In --><!-- Progress -->
         @Html.AntiForgeryToken()
     </form>

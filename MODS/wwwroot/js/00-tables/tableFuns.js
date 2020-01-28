@@ -149,11 +149,11 @@ function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
     }
 }
 
-// Adds search box to div with Id "filterTable" and removes table rows that don't match input string
+// Adds search for table TABLEID
 // ***************************************************************************
 // *************************** Search box template ***************************
 //              <div class="filterSortDiv">
-//                  <div class="accordionTextDiv" id="filterTable"></div>
+//                  <div class="accordionTextDiv" id="TABLEID_search"></div>
 //              </div>
 // *************************** Search box template ***************************
 // ***************************************************************************

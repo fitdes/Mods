@@ -17,8 +17,6 @@ namespace MODS.Utils.TableUtils
             List<TableColumn> columns = new List<TableColumn>();
             List<dynamic> tableData = new List<dynamic>();
 
-
-
             if (tableName != null)
             {
                 if (tableName.Length > 2)

@@ -16,7 +16,7 @@ using System.Linq;
 namespace MODS.Pages.Services.Projects
 {
     [BindProperties]
-    public class Projects_MainMenu : PageModel
+    public class Projects_Menu : PageModel
     {
         //project/engine selection
         public Project pro { get; set; }

@@ -61,7 +61,6 @@ function projectsListeners() {
     projDd.selectedIndex = 0;
 }
 
-
 function AccordionResize(n) {
     if (!window.accordionMenuMemory[n]) {
         window.accordionMenuMemory[n] = !window.accordionMenuMemory[n];
@@ -95,9 +94,10 @@ function GenerateTrhTable(engId) {
             break;
     }
     GetTableDataJson(tableJson);
-    
+    $("#projects_testrecordhistory").css("display", "inherit");
     setTimeout(function () {
         AccordionResize(1);
+        
     }, 150);
 }
 

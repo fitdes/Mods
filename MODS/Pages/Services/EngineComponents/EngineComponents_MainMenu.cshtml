@@ -1,69 +1,73 @@
 ﻿@page
 @model MODS.Pages.Services.EngineComponents.EnginComponents_MainMenuModel
 @{
-	//main landing page for admin users (each access level has own page --> functionally identical but access level required is different)
+    //main landing page for admin users (each access level has own page --> functionally identical but access level required is different)
 
-	//add page metadata --> used for session storage and redirects
-	//page title
-	ViewData["Title"] = "Engine Components (Main Menu)";
+    //add page metadata --> used for session storage and redirects
+    //page title
+    ViewData["Title"] = "Engine Components (Main Menu)";
 
-	HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_MainMenu");
 
-	ViewData["AccessLevels"] = new int[] { 1, 2 };
-	
+    ViewData["AccessLevels"] = new int[] { 1, 2 };
+
 }
 
 <head>
-	<link rel="stylesheet" href="~/css/tileMenu.min.css" />
+    <link rel="stylesheet" href="~/css/tileMenu.min.css" />
 </head>
 
 <body>
-	<div class="tileMenuDiv">
-		<div class="tileMenuRowDiv columns3">
-			<div class="tileMenuLinkContainer">
-				<a class="tileMenuLink" href="/Services/EngineComponents/NewBoost/NewBoost_EnterMenu">Boost Units</a>
-				<a class="tileMenuLink" href="/Services/EngineComponents/NewCam/NewCam_EnterMenu">Camshafts</a>
-				<a class="tileMenuLink" href="/Services/EngineComponents/NewHead/NewHead_EnterMenu">Cylinder Heads</a>
-			</div>
-			<div class="tileMenuImageContainer">
-				<div class="tileMenuImageDiv">
-					<img src="~/images/web_sources/turbo_540x360.jpg" />
-				</div>
-				<div class="tileMenuImageDiv">
-					<img src="~/images/mahle_mediabase/cropped_640x360/camshaft_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
-				</div>
-				<div class="tileMenuImageDiv">
-					<img src="~/images/web_sources/head_640x260.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
-				</div>
-			</div>
-		</div>
-		<div class="tileMenuRowDiv columns3 T">
-			<div class="tileMenuLinkContainer">
-				<a class="tileMenuLink" href="/Services/EngineComponents//NewPiston/NewPiston_EnterMenu">Pistons</a>
-				<a class="tileMenuLink" href="/Services/EngineComponents//NewInjector/NewInjector_EnterMenu">Fuel Injectors</a>
-				<a class="tileMenuLink" href="/Services/EngineComponents/NewOil/NewOil_EnterMenu">Oil</a>
-			</div>
-			<div class="tileMenuImageContainer">
-				<div class="tileMenuImageDiv">
-					<img src="~/images/web_sources/pistons_cropped_640x360_2.jpg" style="filter: blur(1px); transform: scale(1.01)" />
-				</div>
-				<div class="tileMenuImageDiv">
-					<img src="~/images/web_sources/injectors_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
-				</div>
-				<div class="tileMenuImageDiv">
-					<img src="~/images/web_sources/oilgauge_cropped_640x360_2.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
-				</div>
-			</div>
-		</div>
-		<div class="tileMenuRowDiv columns1">
-			<div class="tileMenuLinkContainer">
-				<a class="tileMenuLink" href="/Services/EngineComponents/NewCoolant/NewCoolant_EnterMenu">Coolant</a>
-			</div>
-			<div class="tileMenuImageContainer">
-				<div class="tileMenuImageDiv">
-					<img src="~/images/web_sources/coolant_612x408.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
-				</div>
-			</div>
-		</div>
-	</div>
+    <div class="tileMenuDiv">
+        <div class="tileMenuRowDiv columns3">
+            <div class="tileMenuLinkContainer">
+                <a class="tileMenuLink" href="/Services/EngineComponents/NewBoost/NewBoost_EnterMenu">Boost Units</a>
+                <a class="tileMenuLink" href="/Services/EngineComponents/NewCam/NewCam_EnterMenu">Camshafts</a>
+                <a class="tileMenuLink" href="/Services/EngineComponents/NewHead/NewHead_EnterMenu">Cylinder Heads</a>
+            </div>
+            <div class="tileMenuImageContainer">
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/turbo_540x360.jpg" />
+                </div>
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/mahle_mediabase/cropped_640x360/camshaft_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                </div>
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/head_640x260.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                </div>
+            </div>
+        </div>
+        <div class="tileMenuRowDiv columns3 T">
+            <div class="tileMenuLinkContainer">
+                <a class="tileMenuLink" href="/Services/EngineComponents//NewPiston/NewPiston_EnterMenu">Pistons</a>
+                <a class="tileMenuLink" href="/Services/EngineComponents//NewInjector/NewInjector_EnterMenu">Fuel Injectors</a>
+                <a class="tileMenuLink" href="/Services/EngineComponents/NewOil/NewOil_EnterMenu">Oil</a>
+            </div>
+            <div class="tileMenuImageContainer">
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/pistons_cropped_640x360_2.jpg" style="filter: blur(1px); transform: scale(1.01)" />
+                </div>
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/injectors_cropped_640x360.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                </div>
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/oilgauge_cropped_640x360_2.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                </div>
+            </div>
+        </div>
+        <div class="tileMenuRowDiv columns2">
+            <div class="tileMenuLinkContainer">
+                <a class="tileMenuLink" href="/Services/EngineComponents/NewCoolant/NewCoolant_EnterMenu">Coolant</a>
+                <a class="tileMenuLink" href="/Services/EngineComponents/ConfigBoost_Menu">Boost2</a>
+            </div>
+            <div class="tileMenuImageContainer">
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/coolant_612x408.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                </div>
+                <div class="tileMenuImageDiv">
+                    <img src="~/images/web_sources/turbo_540x360.jpg" />
+                </div>
+            </div>
+        </div>
+    </div>
 </body>
