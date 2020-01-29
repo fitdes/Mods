@@ -80,19 +80,45 @@ namespace MODS.Utils.ETSCheckerUtils
             return ets;
         }
 
-        public static List<List<string>> readCurrentAlarms(DataSet ds, string cellLoc)
+        public static (List<List<string>>, List<List<string>>) readCurrentAlarms(DataSet ds, string cellLoc)
         {
             cellLoc = Regex.Replace(cellLoc, @"(?<=Cell)0", "");
             DataTable dt = ExcelDataUtils.getSheetDT(cellLoc, ds);
 
+            List<List<string>> tempcurrentAlarms = new List<List<string>>();
             List<List<string>> currentAlarms = new List<List<string>>();
+            List<List<string>> currentAlarmsCR = new List<List<string>>();
             foreach (DataRow dr in dt.Rows)
             {
                 List<object> objList = dr.ItemArray.ToList();
-                List<string> strList = objList.Select(a => a.ToString()).ToList();
-                currentAlarms.Add(strList);
+                List<string> strList = objList.Select(x => x.ToString()).ToList();
+                tempcurrentAlarms.Add(strList);
             }
-            return currentAlarms;
+
+            int a = 0;
+            for (int i = 0; i < tempcurrentAlarms[0].Count(); i++)
+            {
+                if (tempcurrentAlarms[0][i] == "Ch No.")
+                {
+                    if (a == 0)
+                    {
+                        for (int x = 0; x < tempcurrentAlarms.Count(); x++)
+                        {
+                            currentAlarms.Add(tempcurrentAlarms[x].GetRange(i, 8));
+                        }
+                        a = 1;
+                    }
+                    else
+                    {
+                        for (int x = 0; x < tempcurrentAlarms.Count(); x++)
+                        {
+                            currentAlarmsCR.Add(tempcurrentAlarms[x].GetRange(i, 8));
+                        }
+                    }
+                }
+            }
+            currentAlarms = ExcelDataUtils.deleteEmptyRows(currentAlarms, new List<int> { 3, 4, 5, 6 });
+            return (currentAlarms, currentAlarmsCR);
         }
     }
 }

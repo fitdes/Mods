@@ -20,14 +20,32 @@
         }
     });
 
-    $(".formSubmitButton").on("click", function () {
+    //$(".formSubmitButton").on("click", function (evt) {
+    //    evt.preventDefault();
+    //    var form = $('form')[0];
+    //    var data = new FormData(form);
 
-        if ($("#timelineFileInput").val() && $("#currentAlarmsFileInput").val()) {
-            setTimeout(function () {
-                accordionMenu(1);
-                accordionMenu(2);
-            }, 2000);
-            
-        }
-    })
+    //    var pathname = window.location.pathname;
+    //    var handler = "?handler=Compare";
+    //    var actionpath = pathname + handler;
+
+    //    $.ajax({
+    //        dataType: 'json',
+    //        url: actionpath,
+    //        type: 'POST',
+    //        enctype: 'multipart/form-data',
+    //        proccessData: false,
+    //        contentType: false,
+    //        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+    //        data: {
+    //            data: data
+    //        },
+    //        success: function (data) {
+    //            alert("Success");
+    //        },
+    //        error: function () {
+    //            alert("AJAX Request Failed");
+    //        }
+    //    });
+    //});
 }

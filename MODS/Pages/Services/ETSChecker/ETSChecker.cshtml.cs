@@ -12,6 +12,7 @@ using System.Data;
 using MODS.Utils.ETSCheckerUtils;
 using Microsoft.Extensions.FileProviders;
 using System.Text.RegularExpressions;
+using UtilitiesExtensionsLib.Extensions;
 
 namespace MODS.Pages.Services.ETSChecker
 {
@@ -25,11 +26,7 @@ namespace MODS.Pages.Services.ETSChecker
         public IFormFile ETSTimelineFile { get; set; }
         [BindProperty]
         public string cellLoc { get; set; }
-        public void OnGet()
-        {
-            
-        }
-        public void OnPostSubmit()
+        public ActionResult OnPostSubmit()
         {
             if (ModelState.IsValid)
             {
@@ -42,6 +39,12 @@ namespace MODS.Pages.Services.ETSChecker
                 }
                 List<List<string>> listedETS = ETS.getETS(ETSTimelineFile, etsDS, cellLoc);
 
+                if (listedETS.Count() == 0)
+                {
+                    return RedirectToAction("OnPostSubmit");
+                    //Invalid ETS
+                }
+
                 DataSet currentDS;
                 using (MemoryStream currentStream = new MemoryStream())
                 {
@@ -49,8 +52,13 @@ namespace MODS.Pages.Services.ETSChecker
                     IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(currentStream);      //Convert input current alarms to dataset
                     currentDS = excelReader.AsDataSet();
                 }
-                List<List<string>> currentAlarms = DStoLists.readCurrentAlarms(currentDS, cellLoc);
+                (List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR) = DStoLists.readCurrentAlarms(currentDS, cellLoc);
+
+                List<comparedAlarmsData> comparedAlarms = new List<comparedAlarmsData>();
+                comparedAlarms = CompareAlarms.compare(currentAlarms, listedETS);
+                
             }
+            return Page();
         }
     }
 }

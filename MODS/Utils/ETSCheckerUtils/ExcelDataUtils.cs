@@ -39,10 +39,10 @@ namespace MODS.Utils.ETSCheckerUtils
                 if (table.TableName.Contains(sheetName))
                 {
                     dt = table;
-                    break;
+                    return dt;
                 }
             }
-            return dt;
+            return ds.Tables[0];
         }
     }
 }

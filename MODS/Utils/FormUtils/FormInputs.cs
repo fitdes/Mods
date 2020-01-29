@@ -486,7 +486,7 @@ namespace MODS.Utils.FormUtils
                         }
                         query = context.LocationType.Select(x => x.LocationType1).ToList();
                         query = query.GetRange(0, 12);
-                        query.Insert(0, "All Cells");
+                        //query.Insert(0, "All Cells");
                         break;
                     //default
                     default:
