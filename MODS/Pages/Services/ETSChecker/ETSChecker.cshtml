@@ -14,6 +14,8 @@
 
     @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
     string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
+    string cmsg = "";
+    string emsg = "";
 }
 
 <head>
@@ -30,7 +32,7 @@
 </head>
 
 <body>
-    <form method="post" enctype="multipart/form-data" autocomplete="off" spellcheck="false">
+    <form method="post" enctype="multipart/form-data" id="alarmsForm" autocomplete="off" spellcheck="false">
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Cell/Current Alarm Selection</button>
             <div class="accordionPanelDiv">
@@ -40,12 +42,12 @@
                 </div>
                 <div class="aP_mid_third">
                     <div class="accordionTextDiv">Choose Current Alarms Spreadsheet:</div>
-                    <input class="formFileInput" id="currentAlarmsFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" />
+                    <input class="formFileInput" id="currentAlarmsFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" /><br />
                     @*<span asp-validation-for="currentAlarmsFile"></span>*@
                 </div>
                 <div class="aP_right_third">
                     <div class="accordionTextDiv">Choose ETS or ETS Timeline Spreadsheet:</div>
-                    <input class="formFileInput" id="timelineFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" />
+                    <input class="formFileInput" id="timelineFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" /><br />
                     @*<span asp-validation-for="ETSTimelineFile"></span>*@
                 </div>
                 <hr />

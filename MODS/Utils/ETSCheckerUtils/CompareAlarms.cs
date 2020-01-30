@@ -17,12 +17,64 @@ namespace MODS.Utils.ETSCheckerUtils
 {
     public class CompareAlarms
     {
-        public static List<comparedAlarmsData> compare(List<List<string>> currentAlarms, List<List<string>> ETS)
+        public static List<comparedAlarmsData> compare(List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR, List<List<string>> ETS)
         {
-            List<comparedAlarmsData> comparedData = new List<comparedAlarmsData>();
-            for (int i = 1; i < ETS.Count(); i++)
+            int LAIndex = 4;
+            int LSIndex = 3;
+            int HAIndex = 5;
+            int HSIndex = 6;
+            for (int z = 0; z < currentAlarms[0].Count(); z++)
             {
-                string channelName = ETS[i][0];
+                switch (currentAlarms[0][z])                    //Finds the indexes of the alarms and shutdown values in the normal table
+                {
+                    case "Low Alarm":
+                        LAIndex = z;
+                        break;
+                    case "Low SD":
+                        LSIndex = z;
+                        break;
+                    case "High Alarm":
+                        HAIndex = z;
+                        break;
+                    case "High SD":
+                        HSIndex = z;
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            int LAIndexCR = 4;
+            int LSIndexCR = 3;
+            int HAIndexCR = 5;
+            int HSIndexCR = 6;
+            for (int z = 0; z < currentAlarmsCR[0].Count(); z++)
+            {
+                switch (currentAlarmsCR[0][z])                      //Finds the indexes of the alarms and shutdown values in the cold run table
+                {                                                   //Almost certainly the same as above but just in case
+                    case "Low Alarm":
+                        LAIndexCR = z;
+                        break;
+                    case "Low SD":
+                        LSIndexCR = z;
+                        break;
+                    case "High Alarm":
+                        HAIndexCR = z;
+                        break;
+                    case "High SD":
+                        HSIndexCR = z;
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+            List<comparedAlarmsData> comparedData = new List<comparedAlarmsData>();
+            for (int i = 1; i < ETS.Count(); i++) 
+            {                                                               //Loops through each channel in the ETS
+                string channelName = ETS[i][0];                             //Gets the channel name
+                string lowReaction = string.Empty;
+                string highReaction = string.Empty;
                 comparedAlarmsData comparedRowData = new comparedAlarmsData();
                 comparedRowData.currentLA = string.Empty;
                 comparedRowData.currentLS = string.Empty;
@@ -32,7 +84,7 @@ namespace MODS.Utils.ETSCheckerUtils
                 comparedRowData.channelname = channelName;
                 for (int x = 1; x < ETS[i].Count(); x++)
                 {
-                    switch (ETS[0][x])
+                    switch (ETS[0][x])                              //Goes through the ETS row getting the relevant values under the relevant headers
                     {
                         case "Low Alarm":
                             comparedRowData.ETSLA = ETS[i][x];
@@ -46,36 +98,94 @@ namespace MODS.Utils.ETSCheckerUtils
                         case "High Shutdown":
                             comparedRowData.ETSHS = ETS[i][x];
                             break;
+                        case "Low Shut Down Reaction":
+                            lowReaction = ETS[i][x];
+                            break;
+                        case "High Shut Down Reaction":
+                            highReaction = ETS[i][x];
+                            break;
                         default:
                             break;
                     }
                 }
-                for (int y = 0; y < currentAlarms.Count(); y++)
+                List<List<string>> lowAlarms = new List<List<string>>();
+                lowAlarms = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? currentAlarmsCR : currentAlarms;          //If ETS says this channel does cold run on LOW shutdown 
+                int lowLAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? LAIndexCR : LAIndex;                 //then set alarm table for low values as cold run table, otherwise normal table,
+                int lowLSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? LSIndexCR : LSIndex;                 //and indexes for low values as cold run indexes
+
+                List<List<string>> highAlarms = new List<List<string>>();
+                highAlarms = Regex.Match(highReaction, @"(?i)(cold run|coldrun)").Success ? currentAlarmsCR : currentAlarms;        //IF ETS says this channel does cold run on HIGH shutdown
+                int highHAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HAIndexCR : HAIndex;                //then set alarm table for high values as cold run table, otherwise normal table, 
+                int highHSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HSIndexCR : HSIndex;                //and indexes for high values as cold run indexes
+
+                var lowAlarmRow = lowAlarms.Where(x => Regex.Match(x[1], $@"((?i){channelName})").Success).FirstOrDefault();        //Finds row in low alarm table set above with ETS channel name
+                if (lowAlarmRow != null)
                 {
-                    if (Regex.Match(currentAlarms[y][1], $@"((?i){channelName})").Success)
-                    {
-                        for (int z = 0; z < currentAlarms[y].Count(); z++)
-                        {
-                            switch (currentAlarms[0][z])
-                            {
-                                case "Low Alarm":
-                                    comparedRowData.currentLA = currentAlarms[y][z];
-                                    break;
-                                case "Low SD":
-                                    comparedRowData.currentLS = currentAlarms[y][z];
-                                    break;
-                                case "Hi Alarm":
-                                    comparedRowData.currentHA = currentAlarms[y][z];
-                                    break;
-                                case "Hi SD":
-                                    comparedRowData.currentHS = currentAlarms[y][z];
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-                    }
+                    comparedRowData.currentLA = lowAlarmRow[lowLAIndex];            //If row exists then save values using the low indexes set above
+                    comparedRowData.currentLS = lowAlarmRow[lowLSIndex];
                 }
+
+                var highAlarmRow = highAlarms.Where(x => Regex.Match(x[1], $@"((?i){channelName})").Success).FirstOrDefault();      //Finds row in high alarm table set above with ETS channel name
+                if (highAlarmRow != null)
+                {
+                    comparedRowData.currentHA = highAlarmRow[highHAIndex];          //If row exists then save values using the high indexes set above
+                    comparedRowData.currentHS = highAlarmRow[highHSIndex];
+                }
+                
+
+                //for (int y = 0; y < lowAlarms.Count(); y++)
+                //{
+                //    if (Regex.Match(lowAlarms[y][1], $@"((?i){channelName})").Success)
+                //    {
+                //        for (int z = 0; z < lowAlarms[y].Count(); z++)
+                //        {
+                //            switch (lowAlarms[0][z])
+                //            {
+                //                case "Low Alarm":
+                //                    comparedRowData.currentLA = lowAlarms[y][z];
+                //                    break;
+                //                case "Low SD":
+                //                    comparedRowData.currentLS = lowAlarms[y][z];
+                //                    break;
+                //                //case "Hi Alarm":
+                //                //    comparedRowData.currentHA = currentAlarms[y][z];
+                //                //    break;
+                //                //case "Hi SD":
+                //                //    comparedRowData.currentHS = currentAlarms[y][z];
+                //                //    break;
+                //                default:
+                //                    break;
+                //            }
+                //        }
+                //    }
+                //}
+
+                //for (int y = 0; y < highAlarms.Count(); y++)
+                //{
+                //    if (Regex.Match(highAlarms[y][1], $@"((?i){channelName})").Success)
+                //    {
+                //        for (int z = 0; z < highAlarms[y].Count(); z++)
+                //        {
+                //            switch (highAlarms[0][z])
+                //            {
+                //                //case "Low Alarm":
+                //                //    comparedRowData.currentLA = currentAlarms[y][z];
+                //                //    break;
+                //                //case "Low SD":
+                //                //    comparedRowData.currentLS = currentAlarms[y][z];
+                //                //    break;
+                //                case "Hi Alarm":
+                //                    comparedRowData.currentHA = highAlarms[y][z];
+                //                    break;
+                //                case "Hi SD":
+                //                    comparedRowData.currentHS = highAlarms[y][z];
+                //                    break;
+                //                default:
+                //                    break;
+                //            }
+                //        }
+                //    }
+                //}
 
                 comparedRowData.sameLA = (comparedRowData.currentLA == comparedRowData.ETSLA);
                 comparedRowData.sameLS = (comparedRowData.currentLS == comparedRowData.ETSLS);

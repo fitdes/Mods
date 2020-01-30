@@ -85,6 +85,11 @@ namespace MODS.Utils.ETSCheckerUtils
             cellLoc = Regex.Replace(cellLoc, @"(?<=Cell)0", "");
             DataTable dt = ExcelDataUtils.getSheetDT(cellLoc, ds);
 
+            if (dt.Rows.Count == 0)
+            {
+                return (new List<List<string>>(), new List<List<string>>());
+            }
+
             List<List<string>> tempcurrentAlarms = new List<List<string>>();
             List<List<string>> currentAlarms = new List<List<string>>();
             List<List<string>> currentAlarmsCR = new List<List<string>>();
@@ -118,6 +123,7 @@ namespace MODS.Utils.ETSCheckerUtils
                 }
             }
             currentAlarms = ExcelDataUtils.deleteEmptyRows(currentAlarms, new List<int> { 3, 4, 5, 6 });
+            currentAlarmsCR = ExcelDataUtils.deleteEmptyRows(currentAlarmsCR, new List<int> { 3, 4, 5, 6 });
             return (currentAlarms, currentAlarmsCR);
         }
     }

@@ -26,8 +26,9 @@ namespace MODS.Pages.Services.ETSChecker
         public IFormFile ETSTimelineFile { get; set; }
         [BindProperty]
         public string cellLoc { get; set; }
-        public ActionResult OnPostSubmit()
+        public JsonResult OnPostSubmit()
         {
+            //var file = Request.Form.Files[0];
             if (ModelState.IsValid)
             {
                 DataSet etsDS;
@@ -41,7 +42,7 @@ namespace MODS.Pages.Services.ETSChecker
 
                 if (listedETS.Count() == 0)
                 {
-                    return RedirectToAction("OnPostSubmit");
+                    return new JsonResult("InvalidETS");
                     //Invalid ETS
                 }
 
@@ -54,11 +55,18 @@ namespace MODS.Pages.Services.ETSChecker
                 }
                 (List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR) = DStoLists.readCurrentAlarms(currentDS, cellLoc);
 
+                if (currentAlarms.Count() == 0)
+                {
+                    return new JsonResult("InvalidCurrent");
+                    //Invalid current alarms
+                }
+
                 List<comparedAlarmsData> comparedAlarms = new List<comparedAlarmsData>();
-                comparedAlarms = CompareAlarms.compare(currentAlarms, listedETS);
-                
+                comparedAlarms = CompareAlarms.compare(currentAlarms, currentAlarmsCR, listedETS);
+                return new JsonResult(comparedAlarms.ToString());
             }
-            return Page();
+            return new JsonResult("");
         }
+
     }
 }
