@@ -19,6 +19,8 @@ namespace MODS.Utils.ETSCheckerUtils
     {
         public static List<comparedAlarmsData> compare(List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR, List<List<string>> ETS)
         {
+            List<List<string>> missingAlarms = new List<List<string>>(currentAlarms);
+
             int LAIndex = 4;
             int LSIndex = 3;
             int HAIndex = 5;
@@ -76,27 +78,27 @@ namespace MODS.Utils.ETSCheckerUtils
                 string lowReaction = string.Empty;
                 string highReaction = string.Empty;
                 comparedAlarmsData comparedRowData = new comparedAlarmsData();
-                comparedRowData.currentLA = string.Empty;
-                comparedRowData.currentLS = string.Empty;
-                comparedRowData.currentHA = string.Empty;
-                comparedRowData.currentHS = string.Empty;
+                comparedRowData.Low_Alarm_Current = string.Empty;
+                comparedRowData.Low_Shutdown_Current = string.Empty;
+                comparedRowData.High_Alarm_Current = string.Empty;
+                comparedRowData.High_Shutdown_Current = string.Empty;
 
-                comparedRowData.channelname = channelName;
+                comparedRowData.Channel_Name = channelName;
                 for (int x = 1; x < ETS[i].Count(); x++)
                 {
                     switch (ETS[0][x])                              //Goes through the ETS row getting the relevant values under the relevant headers
                     {
                         case "Low Alarm":
-                            comparedRowData.ETSLA = ETS[i][x];
+                            comparedRowData.Low_Alarm_ETS = ETS[i][x];
                             break;
                         case "Low Shutdown":
-                            comparedRowData.ETSLS = ETS[i][x];
+                            comparedRowData.Low_Shutdown_ETS = ETS[i][x];
                             break;
                         case "High Alarm":
-                            comparedRowData.ETSHA = ETS[i][x];
+                            comparedRowData.High_Alarm_ETS = ETS[i][x];
                             break;
                         case "High Shutdown":
-                            comparedRowData.ETSHS = ETS[i][x];
+                            comparedRowData.High_Shutdown_ETS = ETS[i][x];
                             break;
                         case "Low Shut Down Reaction":
                             lowReaction = ETS[i][x];
@@ -109,27 +111,57 @@ namespace MODS.Utils.ETSCheckerUtils
                     }
                 }
                 List<List<string>> lowAlarms = new List<List<string>>();
-                lowAlarms = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? currentAlarmsCR : currentAlarms;          //If ETS says this channel does cold run on LOW shutdown 
-                int lowLAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? LAIndexCR : LAIndex;                 //then set alarm table for low values as cold run table, otherwise normal table,
-                int lowLSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? LSIndexCR : LSIndex;                 //and indexes for low values as cold run indexes
+                int lowLAIndex = 0;
+                int lowLSIndex = 0;
+                if (Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success)
+                {
+                    lowAlarms = currentAlarmsCR;
+                    lowLAIndex = LAIndexCR;
+                    lowLSIndex = LSIndexCR;
+                }
+                else
+                {
+                    lowAlarms = currentAlarms;
+                    lowLAIndex = LAIndex;
+                    lowLSIndex = LSIndex;
+                }
+                //lowAlarms = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? currentAlarmsCR : currentAlarms;          //If ETS says this channel does cold run on LOW shutdown 
+                //int lowLAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? LAIndexCR : LAIndex;                 //then set alarm table for low values as cold run table, otherwise normal table,
+                //int lowLSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? LSIndexCR : LSIndex;                 //and indexes for low values as cold run indexes
 
                 List<List<string>> highAlarms = new List<List<string>>();
-                highAlarms = Regex.Match(highReaction, @"(?i)(cold run|coldrun)").Success ? currentAlarmsCR : currentAlarms;        //IF ETS says this channel does cold run on HIGH shutdown
-                int highHAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HAIndexCR : HAIndex;                //then set alarm table for high values as cold run table, otherwise normal table, 
-                int highHSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HSIndexCR : HSIndex;                //and indexes for high values as cold run indexes
+                int highHAIndex = 0;
+                int highHSIndex = 0;
+                if (Regex.Match(highReaction, @"(?i)(cold run|coldrun)").Success)
+                {
+                    highAlarms = currentAlarmsCR;
+                    highHAIndex = HAIndexCR;
+                    highHSIndex = HSIndexCR;
+                }
+                else
+                {
+                    highAlarms = currentAlarms;
+                    highHAIndex = HAIndex;
+                    highHSIndex = HSIndex;
+                }
+
+                //highAlarms = Regex.Match(highReaction, @"(?i)(cold run|coldrun)").Success ? currentAlarmsCR : currentAlarms;        //IF ETS says this channel does cold run on HIGH shutdown
+                //int highHAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HAIndexCR : HAIndex;                //then set alarm table for high values as cold run table, otherwise normal table, 
+                //int highHSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HSIndexCR : HSIndex;                //and indexes for high values as cold run indexes
 
                 var lowAlarmRow = lowAlarms.Where(x => Regex.Match(x[1], $@"((?i){channelName})").Success).FirstOrDefault();        //Finds row in low alarm table set above with ETS channel name
                 if (lowAlarmRow != null)
                 {
-                    comparedRowData.currentLA = lowAlarmRow[lowLAIndex];            //If row exists then save values using the low indexes set above
-                    comparedRowData.currentLS = lowAlarmRow[lowLSIndex];
+                    comparedRowData.Low_Alarm_Current = lowAlarmRow[lowLAIndex];            //If row exists then save values using the low indexes set above
+                    comparedRowData.Low_Shutdown_Current = lowAlarmRow[lowLSIndex];
+                    missingAlarms.RemoveAll(x => Regex.Match(x[1], $@"((?i){channelName})").Success);
                 }
 
                 var highAlarmRow = highAlarms.Where(x => Regex.Match(x[1], $@"((?i){channelName})").Success).FirstOrDefault();      //Finds row in high alarm table set above with ETS channel name
                 if (highAlarmRow != null)
                 {
-                    comparedRowData.currentHA = highAlarmRow[highHAIndex];          //If row exists then save values using the high indexes set above
-                    comparedRowData.currentHS = highAlarmRow[highHSIndex];
+                    comparedRowData.High_Alarm_Current = highAlarmRow[highHAIndex];          //If row exists then save values using the high indexes set above
+                    comparedRowData.High_Shutdown_Current = highAlarmRow[highHSIndex];
                 }
                 
 
@@ -187,10 +219,10 @@ namespace MODS.Utils.ETSCheckerUtils
                 //    }
                 //}
 
-                comparedRowData.sameLA = (comparedRowData.currentLA == comparedRowData.ETSLA);
-                comparedRowData.sameLS = (comparedRowData.currentLS == comparedRowData.ETSLS);
-                comparedRowData.sameHA = (comparedRowData.currentHA == comparedRowData.ETSHA);
-                comparedRowData.sameHS = (comparedRowData.currentHS == comparedRowData.ETSHS);
+                comparedRowData.sameLA = (comparedRowData.Low_Alarm_Current == comparedRowData.Low_Alarm_ETS);
+                comparedRowData.sameLS = (comparedRowData.Low_Shutdown_Current == comparedRowData.Low_Shutdown_ETS);
+                comparedRowData.sameHA = (comparedRowData.High_Alarm_Current == comparedRowData.High_Alarm_ETS);
+                comparedRowData.sameHS = (comparedRowData.High_Shutdown_Current == comparedRowData.High_Shutdown_ETS);
 
                 comparedData.Add(comparedRowData);
             }

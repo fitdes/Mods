@@ -14,17 +14,17 @@
 
     @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
     string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
-    string cmsg = "";
-    string emsg = "";
 }
 
 <head>
 
     <script src="~/js/charts/etsChecker.js" type="text/javascript"></script>
     <script src="~/js/charts/etsCheckerListeners.js" type="text/javascript"></script>
+    <script src="~/js/00-tables/tableFuns.js"></script>
 
     <!--styling-->
     <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link href="~/css/pages/alarmChecker/alarmChecker.min.css" rel="stylesheet" />
 
     <!--accordion menus-->
     <link rel="stylesheet" href="~/css/accordion.min.css" />
@@ -60,7 +60,17 @@
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Compared Alarms</button>
             <div class="accordionPanelDiv">
-                Hi
+                <select class="formInput" style="width: 30%; float: left;" id="comparedTable_dropDown">
+                    <option>All</option>
+                    <option>Conflicts Only</option>
+                    <option>Matched Only</option>
+                </select>
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="comparedTable_search"></div>
+                </div>
+                <div class="tableDiv">
+                    <table id="comparedTable"></table>
+                </div>
             </div>
         </div>
 

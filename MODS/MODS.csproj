@@ -29,6 +29,7 @@
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\css\objects\formElements\formButtons.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\objects\tileMenu\tileMenu.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\pages\alarmChecker\alarmChecker.min.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineConfigurationForm\engineConfigForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineTestRecord\engineTestRecordForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\newComponentForms\newComponentForms.css" />
@@ -63,7 +64,6 @@
 
   <ItemGroup>
     <Folder Include="Pages\Services\OilSample\" />
-    <Folder Include="wwwroot\css\pages\alarmChecker\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

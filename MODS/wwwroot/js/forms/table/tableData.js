@@ -39,14 +39,14 @@ function GetTableData(tableName) {
 //// Functions:
 // Takes json from Sql simple query and parses into table html
 // Adds on click handles to rows
-function JsonToHtmlTable(json, elementId) {
+function JsonToHtmlTable(json, elementId, fixedHeaders) {
     // Set element
     var tabEl = document.getElementById(elementId);
     // Clear current contents
     tabEl.innerHTML = '';
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
     // Get column names
-    var cols = JsonHeaders(json, tabEl);
+    var cols = JsonHeaders(json, tabEl, fixedHeaders);
     // Parsing the JSON table content
     for (var i = 0; i < json.length; i++) {
         var row = $('<tr/>');
