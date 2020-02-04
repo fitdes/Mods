@@ -66,9 +66,10 @@ namespace MODS.Pages.Services.ETSChecker
             }
 
             List<comparedAlarmsData> comparedAlarms = new List<comparedAlarmsData>();
-            comparedAlarms = CompareAlarms.compare(currentAlarms, currentAlarmsCR, listedETS);
-            //return new JsonResult(comparedAlarms);
-            return new JsonResult(JsonConvert.SerializeObject(comparedAlarms));
+            List<extraAlarmsData> extraAlarms = new List<extraAlarmsData>();
+            (comparedAlarms, extraAlarms) = CompareAlarms.compare(currentAlarms, currentAlarmsCR, listedETS);
+            List<object> list = new List<object> { comparedAlarms, extraAlarms };
+            return new JsonResult(JsonConvert.SerializeObject(list));
         }
 
     }

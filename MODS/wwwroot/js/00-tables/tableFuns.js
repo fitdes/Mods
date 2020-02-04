@@ -82,6 +82,9 @@ function JsonToHtmlTable(json, tableId, fixedHeaders) {//{, elementId) {
         if (json[i].Id != null) {
             row[0].className += 'Id_' + json[i].Id
         }
+        if ((json[i].sameLA) && (json[i].sameLS) && (json[i].sameHA) && (json[i].sameHS)) {
+            row[0].className += ' allSame';
+        }
         // Get engine # and project from columns
         if (json[i].Engine_Number) {
 
@@ -191,7 +194,7 @@ function AddSearchJson(params) {
     
     var tableId = params.tableId;
     var filterObjectName = tableId + "_filtRows";
-    var searchId = tableId + "_searchId"
+    var searchId = tableId + "_searchId";
     var searchElement = tableId + "_search";
     // Only load if element is absent
     var isEl = document.getElementById(searchId);

@@ -2,10 +2,15 @@
 #comparedTable tr td:nth-child(3),
 #comparedTable tr td:nth-child(6),
 #comparedTable tr td:nth-child(7) {
-    background: #E6F1FF;
+    /*background: #E6F1FF;*/
+    
 }
 
-table:not(.ui-datepicker-calendar) td {
-    max-width: 11.1%;
-    min-width: 11.1%;
-}
+/*#comparedTable tr td:nth-child(even) {
+    text-align: right;
+}*/
+
+/*table:not(.ui-datepicker-calendar) th {
+    max-width: 100px;
+    min-width: 100px;
+}*/

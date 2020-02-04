@@ -8,21 +8,40 @@
     }
 
     //Checkbox to check all cells
-    $("input[name='allCellsCheck']:checkbox").on("click", function () {
-        if ($(this).prop("checked")) {
-            for (var i = 1; i < 13; i++) {
-                $("input[name='cell" + i + "Check']:checkbox").prop("checked", true);
-            }
-        } else {
-            for (var i = 1; i < 13; i++) {
-                $("input[name='cell" + i + "Check']:checkbox").prop("checked", false);
-            }
-        }
-    });
-
+    //$("input[name='allCellsCheck']:checkbox").on("click", function () {
+    //    if ($(this).prop("checked")) {
+    //        for (var i = 1; i < 13; i++) {
+    //            $("input[name='cell" + i + "Check']:checkbox").prop("checked", true);
+    //        }
+    //    } else {
+    //        for (var i = 1; i < 13; i++) {
+    //            $("input[name='cell" + i + "Check']:checkbox").prop("checked", false);
+    //        }
+    //    }
+    //});
 
     $('#alarmsForm').submit(function (e) {
         e.preventDefault();
         etsAjax(new FormData(this));
+    });
+
+    $('#comparedTable_dropDown').on("change", function () {
+        var value = $(this).val();
+        if (value == "Conflicts Only") {
+            $("#comparedTable tr").not(":first").filter(function () {
+                var rowClassName = this.className;
+                $(this).toggle(rowClassName.indexOf("allSame") == -1);
+            });
+        } else if (value == "Matched Only") {
+            $("#comparedTable tr").not(":first").filter(function () {
+                var rowClassName = this.className;
+                $(this).toggle(rowClassName.indexOf("allSame") > -1);
+            });
+        } else {
+            $("#comparedTable tr").not(":first").filter(function () {
+                $(this).toggle(true);
+            });
+        }
+        
     });
 }
