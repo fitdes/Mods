@@ -9,7 +9,6 @@ namespace MODS.Utils.ETSCheckerUtils
 {
     public class DStoLists
     {
-
         public static List<string> readTimeline(DataSet ds)
         {
             DataTable dt = ExcelDataUtils.getSheetDT("Active Engines", ds);
@@ -80,11 +79,8 @@ namespace MODS.Utils.ETSCheckerUtils
             return ets;
         }
 
-        public static (List<List<string>>, List<List<string>>) readCurrentAlarms(DataSet ds, string cellLoc)
+        public static (List<List<string>>, List<List<string>>) readCurrentAlarms(DataTable dt, string cellLoc)
         {
-            cellLoc = Regex.Replace(cellLoc, @"(?<=Cell)0", "");
-            DataTable dt = ExcelDataUtils.getSheetDT(cellLoc, ds);
-
             if (dt.Rows.Count == 0)
             {
                 return (new List<List<string>>(), new List<List<string>>());
@@ -109,7 +105,7 @@ namespace MODS.Utils.ETSCheckerUtils
                     {
                         for (int x = 0; x < tempcurrentAlarms.Count(); x++)
                         {
-                            currentAlarms.Add(tempcurrentAlarms[x].GetRange(i, 8));
+                            currentAlarms.Add(tempcurrentAlarms[x].GetRange(i+1, 7));
                         }
                         a = 1;
                     }
@@ -117,13 +113,26 @@ namespace MODS.Utils.ETSCheckerUtils
                     {
                         for (int x = 0; x < tempcurrentAlarms.Count(); x++)
                         {
-                            currentAlarmsCR.Add(tempcurrentAlarms[x].GetRange(i, 8));
+                            currentAlarmsCR.Add(tempcurrentAlarms[x].GetRange(i+1, 7));
                         }
                     }
                 }
             }
-            currentAlarms = ExcelDataUtils.deleteEmptyRows(currentAlarms, new List<int> { 3, 4, 5, 6 });
-            currentAlarmsCR = ExcelDataUtils.deleteEmptyRows(currentAlarmsCR, new List<int> { 3, 4, 5, 6 });
+            if (currentAlarms.Count() == 0)
+            {
+                currentAlarms = tempcurrentAlarms;
+            }
+            List<int> dataCols = new List<int>();
+            if (cellLoc == "Cell1" || cellLoc == "Cell2" || cellLoc == "Cell9" || cellLoc == "Cell10")
+            {
+                dataCols.AddRange(new List<int> { 4, 5, 6, 7});
+            }
+            else
+            {
+                dataCols.AddRange(new List<int> { 2, 3, 4, 5 });
+            }
+            currentAlarms = ExcelDataUtils.deleteEmptyRows(currentAlarms, dataCols);
+            currentAlarmsCR = ExcelDataUtils.deleteEmptyRows(currentAlarmsCR, dataCols);
             return (currentAlarms, currentAlarmsCR);
         }
     }

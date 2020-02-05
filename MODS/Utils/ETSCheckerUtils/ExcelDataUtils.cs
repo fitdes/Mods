@@ -33,13 +33,11 @@ namespace MODS.Utils.ETSCheckerUtils
 
         public static DataTable getSheetDT(string sheetName, DataSet ds)
         {
-            DataTable dt = new DataTable();
             foreach (DataTable table in ds.Tables)
             {
                 if (table.TableName.Contains(sheetName))
                 {
-                    dt = table;
-                    return dt;
+                    return table;
                 }
             }
             return ds.Tables[0];

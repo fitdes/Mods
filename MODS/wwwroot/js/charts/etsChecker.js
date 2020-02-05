@@ -66,9 +66,23 @@ function buildCompareTable(dataArr) {
 }
 
 function buildExtraTable(dataArr) {
+    var count = 0;
+    for (var i = 0; i < dataArr.length; i++) {
+        if (dataArr[i]["Low_Alarm_CR"] == "" && dataArr[i]["High_Alarm_CR"] == "" && dataArr[i]["Low_Shutdown_CR"] == "" && dataArr[i]["High_Shutdown_CR"] == "") {
+            count++;
+        };
+    }
+    if (count == dataArr.length) {
+        for (var i = 0; i < dataArr.length; i++) {
+            delete dataArr[i]["Low_Alarm_CR"];
+            delete dataArr[i]["Low_Shutdown_CR"];
+            delete dataArr[i]["High_Alarm_CR"];
+            delete dataArr[i]["High_Shutdown_CR"];
+        }
+    }
     var params = {
         table_element: "extraAlarmsTable",
-        fixedHeaders: ["Channel Name", "Low Alarm", "Low Alarm (Cold Run)", "Low Shutdown", "Low Shutdown (Cold Run)", "High Alarm", "High Alarm (Cold Run)", "High Shutdown", "High Shutdown (Cold Run)"],
+        fixedHeaders: ["Channel Name", "Low Alarm", "Low Shutdown", "High Alarm", "High Shutdown", "Low Alarm (Cold Run)", "Low Shutdown (Cold Run)", "High Alarm (Cold Run)", "High Shutdown (Cold Run)"],
         data: dataArr
     };
     BuildBasicTableJson(params);

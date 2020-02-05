@@ -1,14 +1,22 @@
-﻿#comparedTable tr td:nth-child(2),
+﻿#comparedTable tr th:nth-child(1),
+#comparedTable tr td:nth-child(1),
+#comparedTable tr th:nth-child(3),
 #comparedTable tr td:nth-child(3),
+#comparedTable tr th:nth-child(5),
+#comparedTable tr td:nth-child(5),
+#comparedTable tr th:nth-child(6),
 #comparedTable tr td:nth-child(6),
-#comparedTable tr td:nth-child(7) {
-    /*background: #E6F1FF;*/
-    
+#comparedTable tr th:nth-child(8),
+#comparedTable tr td:nth-child(8),
+#comparedTable tr th:nth-child(10),
+#comparedTable tr td:nth-child(10) {
+    border-right-width: thick;
 }
 
-/*#comparedTable tr td:nth-child(even) {
-    text-align: right;
-}*/
+.fB2_left {
+    margin-left: 25%;
+    margin-right: 10%;
+}
 
 /*table:not(.ui-datepicker-calendar) th {
     max-width: 100px;

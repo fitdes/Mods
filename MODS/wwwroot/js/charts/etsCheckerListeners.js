@@ -44,4 +44,25 @@
         }
         
     });
+
+    $('#saveButton').on("click", function () {
+        var pathname = window.location.pathname;
+        var handler = "?handler=Save";
+        var actionpath = pathname + handler;
+
+        $.ajax({
+            url: actionpath,
+            type: 'POST',
+            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+            dataType: 'json',
+            success: function (data) {
+                if (data == "noData") {
+                    alert("Please Compare Alarms First");
+                }
+            },
+            error: function () {
+                alert("AJAX Request Failed");
+            }
+        });
+    });
 }

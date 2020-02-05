@@ -19,30 +19,30 @@ namespace MODS.Utils.ETSCheckerUtils
     {
         public static (List<comparedAlarmsData>, List<extraAlarmsData>) compare(List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR, List<List<string>> ETS)
         {
-            //List<List<string>> extraAlarms = new List<List<string>>(currentAlarms);
             List<List<string>> tempAlarms = new List<List<string>>(currentAlarms);
             tempAlarms.RemoveAt(0);
-            List<List<string>> tempAlarmsCR = new List<List<string>>(currentAlarmsCR);
-            tempAlarmsCR.RemoveAt(0);
-
-            int LAIndex = 4;
-            int LSIndex = 3;
+            int LAIndex = 6;
+            int LSIndex = 7;
             int HAIndex = 5;
-            int HSIndex = 6;
+            int HSIndex = 4;
             for (int z = 0; z < currentAlarms[0].Count(); z++)
             {
                 switch (currentAlarms[0][z])                    //Finds the indexes of the alarms and shutdown values in the normal table
                 {
                     case "Low Alarm":
+                    case "Lower Warn":
                         LAIndex = z;
                         break;
                     case "Low SD":
+                    case "Lower Alarm":
                         LSIndex = z;
                         break;
-                    case "High Alarm":
+                    case "Hi Alarm":
+                    case "Upper Warn":
                         HAIndex = z;
                         break;
-                    case "High SD":
+                    case "Hi SD":
+                    case "Upper Alarm":
                         HSIndex = z;
                         break;
                     default:
@@ -50,30 +50,41 @@ namespace MODS.Utils.ETSCheckerUtils
                 }
             }
 
-            int LAIndexCR = 4;
-            int LSIndexCR = 3;
-            int HAIndexCR = 5;
-            int HSIndexCR = 6;
-            for (int z = 0; z < currentAlarmsCR[0].Count(); z++)
+            List<List<string>> tempAlarmsCR = new List<List<string>>(currentAlarmsCR);
+            int LAIndexCR = 3;
+            int LSIndexCR = 2;
+            int HAIndexCR = 4;
+            int HSIndexCR = 5;
+            if (currentAlarmsCR.Count() > 0)
             {
-                switch (currentAlarmsCR[0][z])                      //Finds the indexes of the alarms and shutdown values in the cold run table
-                {                                                   //Almost certainly the same as above but just in case
-                    case "Low Alarm":
-                        LAIndexCR = z;
-                        break;
-                    case "Low SD":
-                        LSIndexCR = z;
-                        break;
-                    case "High Alarm":
-                        HAIndexCR = z;
-                        break;
-                    case "High SD":
-                        HSIndexCR = z;
-                        break;
-                    default:
-                        break;
+                tempAlarmsCR.RemoveAt(0);
+                for (int z = 0; z < currentAlarmsCR[0].Count(); z++)
+                {
+                    switch (currentAlarmsCR[0][z])                      //Finds the indexes of the alarms and shutdown values in the cold run table
+                    {                                                   //Almost certainly the same as above but just in case
+                        case "Low Alarm":
+                        case "Lower Warn":
+                            LAIndexCR = z;
+                            break;
+                        case "Low SD":
+                        case "Lower Alarm":
+                            LSIndexCR = z;
+                            break;
+                        case "Hi Alarm":
+                        case "Upper Warn":
+                            HAIndexCR = z;
+                            break;
+                        case "Hi SD":
+                        case "Upper Alarm":
+                            HSIndexCR = z;
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
+            
+            
 
             List<comparedAlarmsData> comparedData = new List<comparedAlarmsData>();
             for (int i = 1; i < ETS.Count(); i++) 
@@ -153,14 +164,14 @@ namespace MODS.Utils.ETSCheckerUtils
                 //int highHAIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HAIndexCR : HAIndex;                //then set alarm table for high values as cold run table, otherwise normal table, 
                 //int highHSIndex = Regex.Match(lowReaction, @"(?i)(cold run|coldrun)").Success ? HSIndexCR : HSIndex;                //and indexes for high values as cold run indexes
 
-                var lowAlarmRow = lowAlarms.Where(x => Regex.Match(x[1], $@"((?i){channelName})").Success).FirstOrDefault();        //Finds row in low alarm table set above with ETS channel name
+                var lowAlarmRow = lowAlarms.Where(x => Regex.Match(x[0], $@"((?i){channelName})").Success).FirstOrDefault();        //Finds row in low alarm table set above with ETS channel name
                 if (lowAlarmRow != null)
                 {
                     comparedRowData.Low_Alarm_Current = lowAlarmRow[lowLAIndex];            //If row exists then save values using the low indexes set above
                     comparedRowData.Low_Shutdown_Current = lowAlarmRow[lowLSIndex];
                 }
 
-                var highAlarmRow = highAlarms.Where(x => Regex.Match(x[1], $@"((?i){channelName})").Success).FirstOrDefault();      //Finds row in high alarm table set above with ETS channel name
+                var highAlarmRow = highAlarms.Where(x => Regex.Match(x[0], $@"((?i){channelName})").Success).FirstOrDefault();      //Finds row in high alarm table set above with ETS channel name
                 if (highAlarmRow != null)
                 {
                     comparedRowData.High_Alarm_Current = highAlarmRow[highHAIndex];          //If row exists then save values using the high indexes set above
@@ -169,8 +180,8 @@ namespace MODS.Utils.ETSCheckerUtils
                 
                 if (lowAlarmRow != null || highAlarmRow != null)
                 {
-                    tempAlarms.RemoveAll(x => Regex.Match(x[1], $@"((?i){channelName})").Success);
-                    tempAlarmsCR.RemoveAll(x => Regex.Match(x[1], $@"((?i){channelName})").Success);
+                    tempAlarms.RemoveAll(x => Regex.Match(x[0], $@"((?i){channelName})").Success);
+                    tempAlarmsCR.RemoveAll(x => Regex.Match(x[0], $@"((?i){channelName})").Success);
                 }
 
                 //for (int y = 0; y < lowAlarms.Count(); y++)
@@ -237,11 +248,11 @@ namespace MODS.Utils.ETSCheckerUtils
             List<extraAlarmsData> extraData = new List<extraAlarmsData>();
             foreach (var list in tempAlarms)
             {
-                if (list[1] != "")
+                if (list[0] != "")
                 {
                     extraAlarmsData extraRowData = new extraAlarmsData
                     {
-                        Channel_Name = list[1],
+                        Channel_Name = list[0],
                         Low_Alarm = list[LAIndex],
                         Low_Shutdown = list[LSIndex],
                         High_Alarm = list[HAIndex],
@@ -252,7 +263,7 @@ namespace MODS.Utils.ETSCheckerUtils
             }
             foreach (var list in tempAlarmsCR)
             {
-                var obj = extraData.Where(x => x.Channel_Name == list[1]).FirstOrDefault();
+                var obj = extraData.Where(x => x.Channel_Name == list[0]).FirstOrDefault();
                 if(obj != null)
                 {
                     obj.Low_Alarm_CR = list[LAIndexCR];
@@ -262,11 +273,11 @@ namespace MODS.Utils.ETSCheckerUtils
                 }
                 else
                 {
-                    if (list[1] != "")
+                    if (list[0] != "")
                     {
                         extraAlarmsData extraRowData = new extraAlarmsData
                         {
-                            Channel_Name = list[1],
+                            Channel_Name = list[0],
                             Low_Alarm_CR = list[LAIndexCR],
                             Low_Shutdown_CR = list[LSIndexCR],
                             High_Alarm_CR = list[HAIndexCR],

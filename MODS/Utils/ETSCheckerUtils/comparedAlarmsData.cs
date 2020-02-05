@@ -28,12 +28,12 @@ namespace MODS.Utils.ETSCheckerUtils
     {
         public string Channel_Name { get; set; }
         public string Low_Alarm { get; set; } = string.Empty;
-        public string Low_Alarm_CR { get; set; } = string.Empty;
         public string Low_Shutdown { get; set; } = string.Empty;
-        public string Low_Shutdown_CR { get; set; } = string.Empty;
         public string High_Alarm { get; set; } = string.Empty;
-        public string High_Alarm_CR { get; set; } = string.Empty;
         public string High_Shutdown { get; set; } = string.Empty;
+        public string Low_Alarm_CR { get; set; } = string.Empty;
+        public string Low_Shutdown_CR { get; set; } = string.Empty;
+        public string High_Alarm_CR { get; set; } = string.Empty;
         public string High_Shutdown_CR { get; set; } = string.Empty;
 
     }
