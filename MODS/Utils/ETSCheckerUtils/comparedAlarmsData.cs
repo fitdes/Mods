@@ -8,10 +8,10 @@ namespace MODS.Utils.ETSCheckerUtils
     public class comparedAlarmsData
     {
         public string Channel_Name { get; set; }
-        public string Low_Alarm_ETS { get; set; }
-        public string Low_Alarm_Current { get; set; }       //Low Alarm
         public string Low_Shutdown_ETS { get; set; }
         public string Low_Shutdown_Current { get; set; }       //Low Shutdown
+        public string Low_Alarm_ETS { get; set; }
+        public string Low_Alarm_Current { get; set; }       //Low Alarm
         public string Low_Reaction { get; set; }
         public string High_Alarm_ETS { get; set; }
         public string High_Alarm_Current { get; set; }       //High Alarm

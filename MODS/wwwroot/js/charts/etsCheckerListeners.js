@@ -22,27 +22,15 @@
 
     $('#alarmsForm').submit(function (e) {
         e.preventDefault();
+        var button = document.getElementById("compare_btn");
+        button.innerHTML = "Comparing...";
+        var span = document.getElementById("savedMessage");
+        span.innerHTML = "";
         etsAjax(new FormData(this));
     });
 
-    $('#comparedTable_dropDown').on("change", function () {
-        var value = $(this).val();
-        if (value == "Conflicts Only") {
-            $("#comparedTable tr").not(":first").filter(function () {
-                var rowClassName = this.className;
-                $(this).toggle(rowClassName.indexOf("allSame") == -1);
-            });
-        } else if (value == "Matched Only") {
-            $("#comparedTable tr").not(":first").filter(function () {
-                var rowClassName = this.className;
-                $(this).toggle(rowClassName.indexOf("allSame") > -1);
-            });
-        } else {
-            $("#comparedTable tr").not(":first").filter(function () {
-                $(this).toggle(true);
-            });
-        }
-        
+    $('#ETSchecker_filter_dropDown').on("change", function () {
+        conflictFilter($(this).val());
     });
 
     $('#saveButton').on("click", function () {
@@ -56,8 +44,19 @@
             headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
             dataType: 'json',
             success: function (data) {
+                var span = document.getElementById("savedMessage");
                 if (data == "noData") {
-                    alert("Please Compare Alarms First");
+                    span.innerHTML = "Please Compare Alarms First";
+                    span.style.color = 'red';
+                }
+                else {
+                    span.style.color = 'black';
+                    if (span.innerHTML == "Current Alarms Saved") {
+                        span.innerHTML = "";
+                        setTimeout(function () { span.innerHTML = "Current Alarms Saved"; }, 500);
+                    } else {
+                        span.innerHTML = "Current Alarms Saved";
+                    }
                 }
             },
             error: function () {

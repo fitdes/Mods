@@ -39,6 +39,10 @@ namespace MODS.Utils.ETSCheckerUtils
         public static List<List<string>> readETS(DataSet ds)
         {
             DataTable dt = ExcelDataUtils.getSheetDT("5. Test Channels Selected", ds);
+            if (dt.TableName != "5. Test Channels Selected")
+            {
+                return new List<List<string>>();
+            }
 
             List<List<string>> ets = new List<List<string>>();
             foreach (DataRow dr in dt.Rows)

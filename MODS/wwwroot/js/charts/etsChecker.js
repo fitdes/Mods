@@ -1,6 +1,5 @@
 ﻿function etsCheckerLoad() {
     accordionMenu(0);
-
 }
 
 function etsAjax(form) {
@@ -17,6 +16,7 @@ function etsAjax(form) {
         processData: false,
         success: function (data) {
             var dataArr = $.parseJSON(data);
+            //alert(dataArr);
             if (dataArr == "") {
 
             } else if (dataArr == "InvalidETS") {
@@ -28,11 +28,21 @@ function etsAjax(form) {
                 var extraAlarmsData = dataArr[1];
                 buildCompareTable(compareAlarmsData);
                 buildExtraTable(extraAlarmsData);
-                accordionMenu(1);
-                accordionMenu(2);
+                var comparedAccBtn_class = document.getElementById("compared_accordion_btn").className;
+                if (comparedAccBtn_class.indexOf('aB_active') == -1){
+                    accordionMenu(1);
+                }
+                var extraAccBtn_class = document.getElementById("extra_accordion_btn").className;
+                if (extraAccBtn_class.indexOf('aB_active') == -1){
+                    accordionMenu(2);
+                }
             }
+            var button = document.getElementById("compare_btn");
+            button.innerHTML = "Compare";
         },
         error: function () {
+            var button = document.getElementById("compare_btn");
+            button.innerHTML = "Compare";
             alert("AJAX Request Failed");
         }
     });
@@ -42,7 +52,7 @@ function buildCompareTable(dataArr) {
     //JsonToHtmlTable(dataArr, "comparedTable");
     var params = {
         table_element: "comparedTable",
-        fixedHeaders: ["Channel Name", "Low Alarm (ETS)", "Low Alarm (Current)", "Low Shutdown (ETS)", "Low Shutdown (Current)", "Low Shutdown Reaction", "High Alarm (ETS)", "High Alarm (Current)", "High Shutdown (ETS)", "High Shutdown (Current)", "High Shutdown Reaction"],
+        fixedHeaders: ["Channel Name", "Low Shutdown (ETS)", "Low Shutdown (Current)", "Low Alarm (ETS)", "Low Alarm (Current)", "Low Shutdown Reaction", "High Alarm (ETS)", "High Alarm (Current)", "High Shutdown (ETS)", "High Shutdown (Current)", "High Shutdown Reaction"],
         data: dataArr
     };
     BuildBasicTableJson(params);
@@ -63,6 +73,9 @@ function buildCompareTable(dataArr) {
             }
         }
     });
+
+    //Default filtering
+    conflictFilter($('#ETSchecker_filter_dropDown').val());
 }
 
 function buildExtraTable(dataArr) {
@@ -82,8 +95,26 @@ function buildExtraTable(dataArr) {
     }
     var params = {
         table_element: "extraAlarmsTable",
-        fixedHeaders: ["Channel Name", "Low Alarm", "Low Shutdown", "High Alarm", "High Shutdown", "Low Alarm (Cold Run)", "Low Shutdown (Cold Run)", "High Alarm (Cold Run)", "High Shutdown (Cold Run)"],
+        fixedHeaders: ["Channel Name", "Low Shutdown", "Low Alarm", "High Alarm", "High Shutdown", "Low Shutdown (Cold Run)", "Low Alarm (Cold Run)", "High Alarm (Cold Run)", "High Shutdown (Cold Run)"],
         data: dataArr
     };
     BuildBasicTableJson(params);
+}
+
+function conflictFilter(value) {
+    if (value == "Conflicts Only") {
+        $("#comparedTable tr").not(":first").filter(function () {
+            var rowClassName = this.className;
+            $(this).toggle(rowClassName.indexOf("allSame") == -1);
+        });
+    } else if (value == "Matched Only") {
+        $("#comparedTable tr").not(":first").filter(function () {
+            var rowClassName = this.className;
+            $(this).toggle(rowClassName.indexOf("allSame") > -1);
+        });
+    } else {
+        $("#comparedTable tr").not(":first").filter(function () {
+            $(this).toggle(true);
+        });
+    }
 }

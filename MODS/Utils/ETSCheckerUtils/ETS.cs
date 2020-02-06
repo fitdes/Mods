@@ -33,6 +33,7 @@ namespace MODS.Utils.ETSCheckerUtils
                 else
                 {
                     ETS = ETSs[0];                              //Else get the first and only dataset in list as the cell's ETS
+                    //return new List<List<string>> { new List<string> { ETS.Tables[0].TableName } };
                 }
                 if (ETS.Tables.Count > 0)
                 {
@@ -95,7 +96,9 @@ namespace MODS.Utils.ETSCheckerUtils
             }
             catch (Exception e)
             {
-                return new List<DataSet> { new DataSet() };
+                DataSet d = new DataSet();
+                //d.Tables.Add(new DataTable(e.Message));
+                return new List<DataSet> { d };
             }
         }
     }

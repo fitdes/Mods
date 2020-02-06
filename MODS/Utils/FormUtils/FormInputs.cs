@@ -488,6 +488,15 @@ namespace MODS.Utils.FormUtils
                         query = query.GetRange(0, 12);
                         //query.Insert(0, "All Cells");
                         break;
+                    case "ETSchecker_filter":
+                        query = new List<string>
+                        {
+                            "All",
+                            "Conflicts Only",
+                            "Matched Only"
+                        };
+                        selectedValue = condition1;
+                        break;
                     //default
                     default:
                         return "";

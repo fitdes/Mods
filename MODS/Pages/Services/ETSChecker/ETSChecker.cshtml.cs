@@ -28,6 +28,7 @@ namespace MODS.Pages.Services.ETSChecker
         public IFormFile ETSTimelineFile { get; set; }
         [BindProperty]
         public string cellLoc { get; set; }
+
         public JsonResult OnPostSubmit()
         {
             //var file = Request.Form.Files[0];
@@ -35,16 +36,17 @@ namespace MODS.Pages.Services.ETSChecker
             {
                 return new JsonResult("");
             }
-            HttpContext.Session.SetString("chosenCell", cellLoc);
+            //HttpContext.Session.SetString("chosenCell", cellLoc);
             DataSet etsDS;
             using (MemoryStream timelineStream = new MemoryStream())
             {
                 ETSTimelineFile.CopyTo(timelineStream);
                 IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(timelineStream);      //Convert input ETS/timeline to dataset
-                etsDS = excelReader.AsDataSet();                       
+                etsDS = excelReader.AsDataSet();
+
             }
             List<List<string>> listedETS = ETS.getETS(ETSTimelineFile, etsDS, cellLoc);
-            
+            //return new JsonResult(JsonConvert.SerializeObject(listedETS[0][0]));
             if (listedETS.Count() == 0)
             {
                 return new JsonResult(JsonConvert.SerializeObject("InvalidETS"));
@@ -57,13 +59,13 @@ namespace MODS.Pages.Services.ETSChecker
                 currentAlarmsFile.CopyTo(currentStream);
                 IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(currentStream);      //Convert input current alarms to dataset
                 currentDS = excelReader.AsDataSet();
+                byte[] arr = currentStream.ToArray();
+                HttpContext.Session.SetObject("currentAlarmsStream", arr);                
             }
-
-            FileInfo newFile = new FileInfo(@"H:\AlarmChecker\test\test.xls");
-
+            
             string cellLocation = Regex.Replace(cellLoc, @"(?<=Cell)0", "");
             DataTable currentDT = ExcelDataUtils.getSheetDT(cellLocation, currentDS);
-            HttpContext.Session.SetObject("currentAlarms", currentDT);
+            
             (List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR) = DStoLists.readCurrentAlarms(currentDT, cellLocation);
 
             if (currentAlarms.Count() == 0)
@@ -81,19 +83,13 @@ namespace MODS.Pages.Services.ETSChecker
 
         public JsonResult OnPostSave()
         {
-            DataTable dt = HttpContext.Session.GetObject<DataTable>("currentAlarms");
-            string cell = HttpContext.Session.GetString("chosenCell");
-            if (dt == null)
+            byte[] arr = HttpContext.Session.GetObject<byte[]>("currentAlarmsStream");
+            if (arr == null)
             {
                 return new JsonResult("noData");
             }
+            MemoryStream ms = new MemoryStream(arr);
 
-            StringBuilder sb = new StringBuilder();
-            foreach (DataRow row in dt.Rows)
-            {
-                string[] content = row.ItemArray.Select(x => x.ToString()).ToArray();
-                sb.AppendLine(string.Join(",", content));
-            }
             Dictionary<int, string> months = new Dictionary<int, string>
             {
                 { 1, "JAN" },
@@ -113,8 +109,13 @@ namespace MODS.Pages.Services.ETSChecker
             date = Regex.Replace(date, @"/", "-");
             string month = months[DateTime.Now.Month];
             string year = DateTime.Now.Year.ToString();
-            string path = $@"\\itc.global.mahle\nh-group\Build & Test\10 Test Engineering\17. Test Bed Work Instructions\Testbed Work Instruction\Alarm Checker\Current Alarms\{year}\{month}\{cell}";
-            System.IO.File.WriteAllText($@"{path}\{date}_TestCell Alarms ({cell}).csv", sb.ToString());
+            string filePath = $@"\\itc.global.mahle\nh-group\Build & Test\10 Test Engineering\17. Test Bed Work Instructions\Testbed Work Instruction\Alarm Checker\Current Alarms\{year}\{month}";
+            string fullFilePath = $@"{filePath}\TestCell_Alarms_{date}.xlsx";
+            Directory.CreateDirectory(filePath);
+            FileStream file = new FileStream(fullFilePath, FileMode.Create, FileAccess.Write);
+            ms.WriteTo(file);
+            file.Close();
+            ms.Close();
             return new JsonResult("");
         }
 

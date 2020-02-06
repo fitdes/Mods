@@ -38,7 +38,7 @@
             <div class="accordionPanelDiv">
                 <div class="aP_left_third">
                     <div class="accordionTextDiv">Select Which Test Cell to Check:</div>
-                    <select class="formInput" id="engineTestRecord_project_dropDown" asp-for="cellLoc">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select>
+                    <select class="formInput" id="ETScheckker_cell_dropDown" asp-for="cellLoc">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select>
                 </div>
                 <div class="aP_mid_third">
                     <div class="accordionTextDiv">Choose Current Alarms Spreadsheet:</div>
@@ -52,20 +52,22 @@
                 </div>
                 <hr />
                 <div class="formSubmitButtonDiv">
-                    <button class="formSubmitButton fB2_left" type="submit" asp-page-handler="Submit">Compare</button>
+                    <button class="formSubmitButton fB2_left" id="compare_btn" type="submit" asp-page-handler="Submit">Compare</button>
                     <button class="formSubmitButton fB2_right" id="saveButton" type="button">Save Current Alarms</button>
+                    <span id="savedMessage"></span>
                 </div>
             </div>
         </div>
 
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Compared Alarms</button>
+            <button class="accordionButton" id="compared_accordion_btn" type="button">Compared Alarms</button>
             <div class="accordionPanelDiv">
-                <select class="formInput" style="width: 30%; float: left;" id="comparedTable_dropDown">
-                    <option>All</option>
-                    <option>Conflicts Only</option>
-                    <option>Matched Only</option>
-                </select>
+                @*<select class="formInput" style="width: 30%; float: left;" id="comparedTable_dropDown">
+            <option>All</option>
+            <option>Conflicts Only</option>
+            <option>Matched Only</option>
+        </select>*@
+                <select class="formInput" id="ETSchecker_filter_dropDown" >@Html.Raw(FormInputs.DropDowns("ETSchecker_filter", "Conflicts Only"))</select>
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="comparedTable_search"></div>
                 </div>
@@ -76,7 +78,7 @@
         </div>
 
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Extra Alarms</button>
+            <button class="accordionButton" id="extra_accordion_btn" type="button">Extra Alarms</button>
             <div class="accordionPanelDiv">
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="extraAlarmsTable_search"></div>
