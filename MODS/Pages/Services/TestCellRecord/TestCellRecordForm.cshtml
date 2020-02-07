@@ -6,8 +6,8 @@
 
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/TestCellRecord/TestCellRecordForm");
     @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
-    ViewData["AccessLevels"] = new int[] { 1 };
-    
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
+
     string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
 }
 
