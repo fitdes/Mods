@@ -16,7 +16,7 @@ function etsAjax(form) {
         processData: false,
         success: function (data) {
             var dataArr = $.parseJSON(data);
-            //alert(dataArr);
+            //alert(data);
             if (dataArr == "") {
 
             } else if (dataArr == "InvalidETS") {

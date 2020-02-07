@@ -74,8 +74,11 @@ namespace MODS.Utils.ETSCheckerUtils
                         }
                         try
                         {
-                            IFileProvider fileProvider = new PhysicalFileProvider(@"\\ukmptnhc0101\ETS Documents\ETS Store\");
-                            var fileInfo = fileProvider.GetFileInfo(filePath);
+                            //IFileProvider fileProvider = new PhysicalFileProvider(@"\\ukmptnhc0101\ETS Documents\ETS Store\");
+                            //var fileInfo = fileProvider.GetFileInfo(filePath);
+                            
+                            IFileProvider fileProvider = new PhysicalFileProvider(@"C:\TestEngineering\");
+                            var fileInfo = fileProvider.GetFileInfo(@"MCTB V12 Eng 53921_X0_150hr High Speed Test_ETS.xlsm");
                             Stream s = fileInfo.CreateReadStream();
                             IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(s);           //Convert each ETS to dataset then add to list
                             DataSet ds = excelReader.AsDataSet();
@@ -97,6 +100,7 @@ namespace MODS.Utils.ETSCheckerUtils
             catch (Exception e)
             {
                 DataSet d = new DataSet();
+                //d.DataSetName = e.Message;
                 //d.Tables.Add(new DataTable(e.Message));
                 return new List<DataSet> { d };
             }

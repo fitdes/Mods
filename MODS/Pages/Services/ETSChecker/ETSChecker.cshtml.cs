@@ -49,6 +49,7 @@ namespace MODS.Pages.Services.ETSChecker
             //return new JsonResult(JsonConvert.SerializeObject(listedETS[0][0]));
             if (listedETS.Count() == 0)
             {
+                //return new JsonResult(JsonConvert.SerializeObject(listedETS));
                 return new JsonResult(JsonConvert.SerializeObject("InvalidETS"));
                 //Invalid ETS
             }
