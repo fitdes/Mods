@@ -42,9 +42,9 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .Select(s => new
             {
                 s.Time,
-                ChannelValue = (int)s.ChannelValue
+                ChannelValue = (double)s.ChannelValue
             })
-            .Distinct();
+            .Distinct().ToList();
 
             var torqueRows = context.LiveData1
             .Where(a => a.LocationTypeId == location
@@ -52,25 +52,22 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             .Select(s => new
             {
                 s.Time,
-                ChannelValue = (int)s.ChannelValue
+                ChannelValue = (short)s.ChannelValue
             })
-            .Distinct();
+            .Distinct().ToList();
 
-            //				.GroupBy(x=> Math.Floor((decimal)(x.ChannelValue / 100)));
 
             /// https://stackoverflow.com/questions/60004141/return-array-from-linq-sql-query-on-80-million-row-table-using-efcore?noredirect=1#comment106175792_60004141
             var joinedRows = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
                 (speed, torque) => new
                 {
                     Id = speed.Time,
-                    Speed = (double)speed.ChannelValue,
-                    Torque = (short)torque.ChannelValue
+                    Speed = speed.ChannelValue,
+                    Torque = torque.ChannelValue
                 });
 
             var groupedData = joinedRows
-                //.GroupBy(arg => new { TorqueGroupKey = arg.Torque / 100, SpeedGroupKey = Math.Floor((decimal)arg.Speed) / 500 })
                 .GroupBy(arg => new { TorqueGroupKey = (arg.Torque / 100), SpeedGroupKey = Math.Floor((arg.Speed) / 500) })
-                //.GroupBy(arg => (arg.Torque / 100), arg => Math.Floor((arg.Speed) / 500))
                 .Select(g => new
                 {
                     g.Key.TorqueGroupKey,
@@ -97,30 +94,30 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                                       })
                         }).ToList();
 
-            //response = (from a in joinedRows
-            //            group a by (a.Torque / 100) into torqueGroup
-            //            //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
-            //            orderby torqueGroup.Key
-            //            select new ResidencySqlResult
-            //            {
-            //                TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-            //                TorqueMin = 100 * torqueGroup.Key,
-            //                TorqueMax = 100 + (100 * torqueGroup.Key),
-            //                Speeds = (from d in torqueGroup
-            //                              //group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
-            //                          group d by (Math.Floor((d.Speed) / 500)) into speedGroup
-            //                          orderby speedGroup.Key
-            //                          //orderby (int)speedGroup.Key
-            //                          select new Speeds
-            //                          {
-            //                              SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
-            //                              //SpeedMin = 500 * (int)speedGroup.Key,
-            //                              //SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            //                              SpeedMin = 500 * (int)speedGroup.Key,
-            //                              SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            //                              Minutes = speedGroup.Count()
-            //                          })
-            //            }).ToList();
+            ////response = (from a in joinedRows
+            ////            group a by (a.Torque / 100) into torqueGroup
+            ////            //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
+            ////            orderby torqueGroup.Key
+            ////            select new ResidencySqlResult
+            ////            {
+            ////                TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
+            ////                TorqueMin = 100 * torqueGroup.Key,
+            ////                TorqueMax = 100 + (100 * torqueGroup.Key),
+            ////                Speeds = (from d in torqueGroup
+            ////                              //group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
+            ////                          group d by (Math.Floor((d.Speed) / 500)) into speedGroup
+            ////                          orderby speedGroup.Key
+            ////                          //orderby (int)speedGroup.Key
+            ////                          select new Speeds
+            ////                          {
+            ////                              SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
+            ////                              //SpeedMin = 500 * (int)speedGroup.Key,
+            ////                              //SpeedMax = 500 + (500 * (int)speedGroup.Key),
+            ////                              SpeedMin = 500 * (int)speedGroup.Key,
+            ////                              SpeedMax = 500 + (500 * (int)speedGroup.Key),
+            ////                              Minutes = speedGroup.Count()
+            ////                          })
+            ////            }).ToList();
 
             //#########################################
             //#########################################
