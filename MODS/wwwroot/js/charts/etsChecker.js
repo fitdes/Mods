@@ -1,4 +1,5 @@
 ﻿function etsCheckerLoad() {
+    autoTimeline();
     accordionMenu(0);
 }
 
@@ -16,13 +17,16 @@ function etsAjax(form) {
         processData: false,
         success: function (data) {
             var dataArr = $.parseJSON(data);
-            //alert(data);
             if (dataArr == "") {
 
             } else if (dataArr == "InvalidETS") {
                 alert("Invalid ETS, please choose another file or select another cell");
             } else if (dataArr == "InvalidCurrent") {
                 alert("Invalid current alarms, please choose another file or select another cell");
+            //} else if (dataArr == "NoTimeline") {
+            //    alert("ETS Timeline not found, please choose an ETS or ETS Timeline");
+            } else if (dataArr == "NoCurrent") {
+                alert("Please upload current alarms spreadsheet");
             } else {
                 var compareAlarmsData = dataArr[0];
                 var extraAlarmsData = dataArr[1];
@@ -117,4 +121,29 @@ function conflictFilter(value) {
             $(this).toggle(true);
         });
     }
+}
+
+function autoTimeline() {
+    var pathname = window.location.pathname;
+        var handler = "?handler=Load";
+        var actionpath = pathname + handler;
+
+        $.ajax({
+            url: actionpath,
+            type: 'POST',
+            headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+            dataType: 'json',
+            success: function (data) {
+                if (data == "Success") {
+                    var label = document.getElementById("ETSFileLabel");
+                    label.innerHTML = "Current ETS's_Timeline.xlsx";
+                    //$("#timelineFileInput").prop("hidden", true);
+                } else {
+                    //$("#ETSMessage").prop("hidden", true);
+                }
+            },
+            error: function () {
+                alert("AJAX Request Failed");
+            }
+        });
 }

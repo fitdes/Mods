@@ -17,9 +17,9 @@ namespace MODS.Utils.ETSCheckerUtils
 {
     public class ETS
     {
-        public static List<List<string>> getETS(IFormFile ETSTimelineFile, DataSet ds, string cellLoc)
+        public static List<List<string>> getETS(string fileName, DataSet ds, string cellLoc)
         {
-            List<DataSet> ETSs = getETSDataset(ETSTimelineFile, ds);
+            List<DataSet> ETSs = getETSDataset(fileName, ds);
 
             if (cellLoc != "All Cells")
             {
@@ -52,13 +52,13 @@ namespace MODS.Utils.ETSCheckerUtils
             }
         }
 
-        private static List<DataSet> getETSDataset(IFormFile ETSTimelineFile, DataSet dataSet)
+        private static List<DataSet> getETSDataset(string fileName, DataSet dataSet)
         {
             try
             {
                 List<string> ETSlocs = new List<string>();
                 List<DataSet> ETSs = new List<DataSet>();
-                if (ETSTimelineFile.FileName.Contains("Timeline"))
+                if (fileName.Contains("Timeline"))
                 {
                     ETSlocs = DStoLists.readTimeline(dataSet);        //If input file is the ETS timeline then get locations of all cell's ETS from input dataset
                     foreach (string loc in ETSlocs)
@@ -74,15 +74,17 @@ namespace MODS.Utils.ETSCheckerUtils
                         }
                         try
                         {
-                            //IFileProvider fileProvider = new PhysicalFileProvider(@"\\ukmptnhc0101\ETS Documents\ETS Store\");
-                            //var fileInfo = fileProvider.GetFileInfo(filePath);
-                            
-                            IFileProvider fileProvider = new PhysicalFileProvider(@"C:\TestEngineering\");
-                            var fileInfo = fileProvider.GetFileInfo(@"MCTB V12 Eng 53921_X0_150hr High Speed Test_ETS.xlsm");
+                            IFileProvider fileProvider = new PhysicalFileProvider(@"\\10.147.210.4\ETS Documents\ETS Store\");
+                            var fileInfo = fileProvider.GetFileInfo(filePath);
+
+                            //IFileProvider fileProvider = new PhysicalFileProvider(@"C:\TestEngineering\");
+                            //var fileInfo = fileProvider.GetFileInfo(@"MCTB V12 Eng 53921_X0_150hr High Speed Test_ETS.xlsm");
                             Stream s = fileInfo.CreateReadStream();
                             IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(s);           //Convert each ETS to dataset then add to list
                             DataSet ds = excelReader.AsDataSet();
                             ETSs.Add(ds);
+                            s.Dispose();
+                            
                         }
                         catch (FileNotFoundException ex)
                         {
@@ -104,6 +106,25 @@ namespace MODS.Utils.ETSCheckerUtils
                 //d.Tables.Add(new DataTable(e.Message));
                 return new List<DataSet> { d };
             }
+        }
+
+        public static MemoryStream autoGetTimeline()
+        {
+            try
+            {
+                IFileProvider fileProvider = new PhysicalFileProvider(@"\\10.147.210.4\ETS Documents\ETS Store\");
+                var fileInfo = fileProvider.GetFileInfo("Current ETS's_Timeline.xlsx");
+                MemoryStream ms = new MemoryStream();
+                Stream stream = fileInfo.CreateReadStream();
+                stream.CopyTo(ms);
+                stream.Dispose();
+                return ms;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+            
         }
     }
 }

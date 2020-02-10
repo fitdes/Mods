@@ -7,6 +7,18 @@
         $(accordion).on("click", function () { accordionMenu(j) });
     }
 
+    $('#currentAlarmsFileInput').change(function () {
+        var filename = this.files[0].name;
+        var currentLabel = document.getElementById("CurrentFileLabel");
+        currentLabel.innerHTML = filename;
+    })
+
+    $('#timelineFileInput').change(function () {
+        var filename = this.files[0].name;
+        var currentLabel = document.getElementById("ETSFileLabel");
+        currentLabel.innerHTML = filename;
+    })
+
     //Checkbox to check all cells
     //$("input[name='allCellsCheck']:checkbox").on("click", function () {
     //    if ($(this).prop("checked")) {

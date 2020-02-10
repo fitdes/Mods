@@ -24,32 +24,74 @@ namespace MODS.Pages.Services.ETSChecker
         [Required]
         public IFormFile currentAlarmsFile { get; set; }
         [BindProperty]
-        [Required]
+        //[Required]
         public IFormFile ETSTimelineFile { get; set; }
         [BindProperty]
         public string cellLoc { get; set; }
 
+        public JsonResult OnPostLoad()
+        {
+            MemoryStream s = ETS.autoGetTimeline();
+            
+            if (s != null)
+            {
+                byte[] arr = s.ToArray();
+                HttpContext.Session.SetObject("autoTimelineStream", arr);
+                s.Dispose();
+                return new JsonResult("Success");
+            }
+            else
+            {
+                s.Dispose();
+                return new JsonResult("Fail");
+            }
+        }
+
         public JsonResult OnPostSubmit()
         {
-            //var file = Request.Form.Files[0];
-            if (!ModelState.IsValid)
-            {
-                return new JsonResult("");
-            }
+            //if (!ModelState.IsValid)
+            //{
+            //    return new JsonResult(JsonConvert.SerializeObject(""));
+            //}
             //HttpContext.Session.SetString("chosenCell", cellLoc);
-            DataSet etsDS;
-            using (MemoryStream timelineStream = new MemoryStream())
+            if (currentAlarmsFile == null)
             {
-                ETSTimelineFile.CopyTo(timelineStream);
+                return new JsonResult(JsonConvert.SerializeObject("NoCurrent"));
+            }
+
+            DataSet etsDS;
+            string fileName = string.Empty;
+            using (Stream timelineStream = new MemoryStream())
+            {
+                if (ETSTimelineFile == null)
+                {
+                    byte[] arr = HttpContext.Session.GetObject<byte[]>("autoTimelineStream");
+                    if (arr != null)
+                    {
+                        fileName = "Current ETS's_Timeline.xlsx";
+                        Stream stream = new MemoryStream(arr);
+                        stream.CopyTo(timelineStream);
+                        stream.Dispose();
+                    }
+                    else
+                    {
+                        return new JsonResult(JsonConvert.SerializeObject("NoTimeline"));
+                    }
+                    
+                }
+                else
+                {
+                    fileName = ETSTimelineFile.FileName;
+                    ETSTimelineFile.CopyTo(timelineStream);
+                }
+                
                 IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(timelineStream);      //Convert input ETS/timeline to dataset
                 etsDS = excelReader.AsDataSet();
-
             }
-            List<List<string>> listedETS = ETS.getETS(ETSTimelineFile, etsDS, cellLoc);
-            //return new JsonResult(JsonConvert.SerializeObject(listedETS[0][0]));
+            List<List<string>> listedETS = ETS.getETS(fileName, etsDS, cellLoc);
+
             if (listedETS.Count() == 0)
             {
-                //return new JsonResult(JsonConvert.SerializeObject(listedETS));
                 return new JsonResult(JsonConvert.SerializeObject("InvalidETS"));
                 //Invalid ETS
             }
@@ -61,7 +103,7 @@ namespace MODS.Pages.Services.ETSChecker
                 IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(currentStream);      //Convert input current alarms to dataset
                 currentDS = excelReader.AsDataSet();
                 byte[] arr = currentStream.ToArray();
-                HttpContext.Session.SetObject("currentAlarmsStream", arr);                
+                HttpContext.Session.SetObject("currentAlarmsStream", arr);
             }
             
             string cellLocation = Regex.Replace(cellLoc, @"(?<=Cell)0", "");
@@ -110,7 +152,8 @@ namespace MODS.Pages.Services.ETSChecker
             date = Regex.Replace(date, @"/", "-");
             string month = months[DateTime.Now.Month];
             string year = DateTime.Now.Year.ToString();
-            string filePath = $@"\\itc.global.mahle\nh-group\Build & Test\10 Test Engineering\17. Test Bed Work Instructions\Testbed Work Instruction\Alarm Checker\Current Alarms\{year}\{month}";
+            string filePath = @"H:\AlarmChecker";
+            //string filePath = $@"\\itc.global.mahle\nh-group\Build & Test\10 Test Engineering\17. Test Bed Work Instructions\Testbed Work Instruction\Alarm Checker\Current Alarms\{year}\{month}";
             string fullFilePath = $@"{filePath}\TestCell_Alarms_{date}.xlsx";
             Directory.CreateDirectory(filePath);
             FileStream file = new FileStream(fullFilePath, FileMode.Create, FileAccess.Write);
