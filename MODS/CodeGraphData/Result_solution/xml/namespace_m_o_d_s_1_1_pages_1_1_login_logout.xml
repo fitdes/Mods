@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_pages_1_1_login_logout" kind="namespace">
+    <compoundname>MODS::Pages::LoginLogout</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_access_denied_model" prot="public">MODS::Pages::LoginLogout::AccessDeniedModel</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_browser_warning_model" prot="public">MODS::Pages::LoginLogout::BrowserWarningModel</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_login_model" prot="public">MODS::Pages::LoginLogout::LoginModel</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_logout_model" prot="public">MODS::Pages::LoginLogout::LogoutModel</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_new_user_model" prot="public">MODS::Pages::LoginLogout::NewUserModel</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_pages_1_1_login_logout_1_1_password">MODS::Pages::LoginLogout::Password</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="[generated]" line="1" column="1"/>
+  </compounddef>
+</doxygen>

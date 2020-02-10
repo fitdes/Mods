@@ -1,0 +1,231 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</compoundname>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a623f8c784df745f0d2ff9d55711d5fa0" prot="private" static="no" mutable="no">
+        <type>const string</type>
+        <definition>const string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.errorMessage</definition>
+        <argsstring></argsstring>
+        <name>errorMessage</name>
+        <initializer>= &quot;Must be a number with up to five (5) decimal places&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1ac966aacec8051314ca08937d3cf87c94" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.pidP</definition>
+        <argsstring></argsstring>
+        <name>pidP</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a28851d198607e1ff6f4e1afae22420dd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.pidI</definition>
+        <argsstring></argsstring>
+        <name>pidI</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a1407155420d16ab76990cc62427f2b76" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.pidD</definition>
+        <argsstring></argsstring>
+        <name>pidD</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a59a7ca3b9b37bc6389c86657fb25a4fc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.pSwitch</definition>
+        <argsstring></argsstring>
+        <name>pSwitch</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a234423a41d9598c40d0720cbb0d66ad2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.dSwitch</definition>
+        <argsstring></argsstring>
+        <name>dSwitch</name>
+        <initializer>= &quot;default&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a546153f50a7d18a192c6b92daf1343c2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.pidT1</definition>
+        <argsstring></argsstring>
+        <name>pidT1</name>
+        <initializer>= &quot;default&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1af61580a864cb07948666080711491764" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.xMin1</definition>
+        <argsstring></argsstring>
+        <name>xMin1</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a087cc56c9db09e4f1098f6da44242287" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.xMax1</definition>
+        <argsstring></argsstring>
+        <name>xMax1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="29" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a34ffa14aaa88565a4c53e455879f8b03" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.yMin1</definition>
+        <argsstring></argsstring>
+        <name>yMin1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="31" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1abb33b351f39549bccd6d88fb0cbef139" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.yMax1</definition>
+        <argsstring></argsstring>
+        <name>yMax1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="33" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a49d0bb44ea8011465df19e53286cf9c4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.xMin2</definition>
+        <argsstring></argsstring>
+        <name>xMin2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="35" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a49f36caf55fecd8ad2c2623585aa60d2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.xMax2</definition>
+        <argsstring></argsstring>
+        <name>xMax2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="37" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a01861d4340969609d5a1c5fead05d9c7" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.yMin2</definition>
+        <argsstring></argsstring>
+        <name>yMin2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="39" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a167e2ddb669fe011873426b04f071c48" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogPID.yMax2</definition>
+        <argsstring></argsstring>
+        <name>yMax2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="41" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogPID.cs" bodystart="9" bodyend="42"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a234423a41d9598c40d0720cbb0d66ad2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>dSwitch</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a623f8c784df745f0d2ff9d55711d5fa0" prot="private" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>errorMessage</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a1407155420d16ab76990cc62427f2b76" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>pidD</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a28851d198607e1ff6f4e1afae22420dd" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>pidI</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1ac966aacec8051314ca08937d3cf87c94" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>pidP</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a546153f50a7d18a192c6b92daf1343c2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>pidT1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a59a7ca3b9b37bc6389c86657fb25a4fc" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>pSwitch</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a087cc56c9db09e4f1098f6da44242287" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>xMax1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a49f36caf55fecd8ad2c2623585aa60d2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>xMax2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1af61580a864cb07948666080711491764" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>xMin1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a49d0bb44ea8011465df19e53286cf9c4" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>xMin2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1abb33b351f39549bccd6d88fb0cbef139" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>yMax1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a167e2ddb669fe011873426b04f071c48" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>yMax2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a34ffa14aaa88565a4c53e455879f8b03" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>yMin1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d_1a01861d4340969609d5a1c5fead05d9c7" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogPID</scope><name>yMin2</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

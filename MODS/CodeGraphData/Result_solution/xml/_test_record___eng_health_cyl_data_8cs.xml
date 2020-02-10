@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="_test_record___eng_health_cyl_data_8cs" kind="file">
+    <compoundname>TestRecord_EngHealthCylData.cs</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data" prot="public">MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_test_record_utils">MODS::Utils::EngineTestRecordUtils</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using</highlight><highlight class="normal"><sp/>System.ComponentModel.DataAnnotations;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">MODS.Utils.EngineTestRecordUtils</highlight></codeline>
+<codeline lineno="4"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="5" refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data" kindref="compound">TestRecord_EngHealthCylData</ref></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[Required(ErrorMessage<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Compression<sp/>Pressure<sp/>Required!&quot;</highlight><highlight class="normal">)]</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//[RegularExpression(@&quot;^\d+(?:\.\d{1})$|0$&quot;,<sp/>ErrorMessage<sp/>=<sp/>&quot;1<sp/>Decimal<sp/>Place<sp/>Required&quot;)]</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a2dd0e8c9817b787e4b64e72b4d7c10b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>decimal?<sp/>CompPress<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[Required(ErrorMessage<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Cylinder<sp/>Leakage<sp/>Required!&quot;</highlight><highlight class="normal">)]</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//[RegularExpression(@&quot;^\d+(?:\.\d{1})$|0$&quot;,<sp/>ErrorMessage<sp/>=<sp/>&quot;1<sp/>Decimal<sp/>Place<sp/>Required&quot;)]</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12" refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a499bed56d252ce65fc7ec35d572a427a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>decimal?<sp/>Leakage<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[Required(ErrorMessage<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Spark<sp/>Plug<sp/>Condition<sp/>Required!&quot;</highlight><highlight class="normal">)]</highlight></codeline>
+<codeline lineno="14" refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a872f2ddece0696ec31bd62abd7d2f3d1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>PlugCond<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>[Required(ErrorMessage<sp/>=<sp/></highlight><highlight class="stringliteral">&quot;Spark<sp/>Plug<sp/>Fitting<sp/>Torque<sp/>Required!&quot;</highlight><highlight class="normal">)]</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//[RegularExpression(@&quot;^\d+(?:\.\d{2})$|0$&quot;,<sp/>ErrorMessage<sp/>=<sp/>&quot;2<sp/>Decimal<sp/>Places<sp/>Required&quot;)]</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17" refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a4d013ec4ae25ba305c84d4b53644719e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>decimal?<sp/>PlugFitTorque<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//[RegularExpression(@&quot;^\d+(?:\.\d{2})$|0$&quot;,<sp/>ErrorMessage<sp/>=<sp/>&quot;2<sp/>Decimal<sp/>Places<sp/>Required&quot;)]</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19" refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a06525ed69281863a678f66fc29ac4850" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/>decimal?<sp/>PlugGap<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs"/>
+  </compounddef>
+</doxygen>

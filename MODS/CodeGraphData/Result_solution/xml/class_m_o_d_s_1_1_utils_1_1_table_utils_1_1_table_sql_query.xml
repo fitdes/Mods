@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query" kind="class" prot="public">
+    <compoundname>MODS::Utils::TableUtils::TableSqlQuery</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1af58d084d85c2418ec4f6472f91774037" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; dynamic &gt;</type>
+        <definition>static List&lt;dynamic&gt; MODS.Utils.TableUtils.TableSqlQuery.Query&lt; T &gt;</definition>
+        <argsstring>(string select, string sort, string filter)</argsstring>
+        <name>Query&lt; T &gt;</name>
+        <param>
+          <type>string</type>
+          <declname>select</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>sort</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>filter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" bodystart="13" bodyend="28"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1a929a18a8d842c2a9006a1cdb1158458b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; dynamic &gt;</type>
+        <definition>static List&lt;dynamic&gt; MODS.Utils.TableUtils.TableSqlQuery.QueryWhere&lt; T &gt;</definition>
+        <argsstring>(string select, string filter)</argsstring>
+        <name>QueryWhere&lt; T &gt;</name>
+        <param>
+          <type>string</type>
+          <declname>select</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>filter</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" line="30" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" bodystart="30" bodyend="40"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1ae636840e8f951ddf9de8edfdcd36784f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; dynamic &gt;</type>
+        <definition>static List&lt;dynamic&gt; MODS.Utils.TableUtils.TableSqlQuery.QueryBasic&lt; T &gt;</definition>
+        <argsstring>(string select)</argsstring>
+        <name>QueryBasic&lt; T &gt;</name>
+        <param>
+          <type>string</type>
+          <declname>select</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" line="42" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" bodystart="42" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1a6cc0cdb3ad90448e9747673c423165ac" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; dynamic &gt;</type>
+        <definition>static List&lt;dynamic&gt; MODS.Utils.TableUtils.TableSqlQuery.OilSampleQuery</definition>
+        <argsstring>(int engId)</argsstring>
+        <name>OilSampleQuery</name>
+        <param>
+          <type>int</type>
+          <declname>engId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" line="53" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" bodystart="53" bodyend="146"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableSqlQuery.cs" bodystart="11" bodyend="147"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1a6cc0cdb3ad90448e9747673c423165ac" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::TableSqlQuery</scope><name>OilSampleQuery</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1af58d084d85c2418ec4f6472f91774037" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::TableSqlQuery</scope><name>Query&lt; T &gt;</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1ae636840e8f951ddf9de8edfdcd36784f" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::TableSqlQuery</scope><name>QueryBasic&lt; T &gt;</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_sql_query_1a929a18a8d842c2a9006a1cdb1158458b" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::TableSqlQuery</scope><name>QueryWhere&lt; T &gt;</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_CompareOil</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil_1afd23af9d5e7ff81dcc9b02960c3977ca" prot="public" static="yes" mutable="no">
+        <type>static</type>
+        <definition>MODS.Utils.EngineConfigurationUtils.Oil.EngineConfig_CompareOil.bool</definition>
+        <argsstring></argsstring>
+        <name>bool</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil_1ac300d0b3094e090ae30f5d652dbca716" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil" kindref="compound">TestEngDb.Oil</ref></type>
+        <definition>static TestEngDb.Oil MODS.Utils.EngineConfigurationUtils.Oil.EngineConfig_CompareOil.Compare</definition>
+        <argsstring>(int oilLoadId, EngineConfig_Oil data, TestEngContext context)</argsstring>
+        <name>Compare</name>
+        <param>
+          <type>int</type>
+          <declname>oilLoadId</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___oil" kindref="compound">EngineConfig_Oil</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" bodystart="11" bodyend="30"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1ae1cfd4f8d49d996ccab9b22dd179f375" compoundref="_oil_8cs" startline="8" endline="11">MODS.Utils.TestEngDb.Oil.Oil</references>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="194">
+        <label>MODS.Utils.EngineConfigurationUtils.Oil.EngineConfig_CompareOil</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil"/>
+        <childnode refid="195" relation="usage">
+          <edgelabel>bool</edgelabel>
+        </childnode>
+      </node>
+      <node id="195">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" bodystart="9" bodyend="31"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil_1afd23af9d5e7ff81dcc9b02960c3977ca" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_CompareOil</scope><name>bool</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil_1ac300d0b3094e090ae30f5d652dbca716" prot="private" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_CompareOil</scope><name>Compare</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

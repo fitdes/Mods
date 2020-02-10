@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestCellChangelogUtils::SubmitEFTable</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table_1afc77240dc19b106f1c443aa3feb7c044" prot="public" static="yes" mutable="no">
+        <type>int</type>
+        <definition>int MODS.Utils.TestCellChangelogUtils.SubmitEFTable.cellChangeChannelsId</definition>
+        <argsstring></argsstring>
+        <name>cellChangeChannelsId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" line="49" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table_1a85a1ee691d069f1ac396275a47fa9fd5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int MODS.Utils.TestCellChangelogUtils.SubmitEFTable.PID</definition>
+        <argsstring>(InternalTestCellChangelogPID cellChangelogPID, TestEngContext context, bool isPuma)</argsstring>
+        <name>PID</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_p_i_d" kindref="compound">InternalTestCellChangelogPID</ref></type>
+          <declname>cellChangelogPID</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isPuma</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" bodystart="14" bodyend="47"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table_1a1f8d9ea1469b5fa656b4a3ce3f90a305" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int int nameTable</type>
+        <definition>static int int nameTable MODS.Utils.TestCellChangelogUtils.SubmitEFTable.Channels</definition>
+        <argsstring>(TestEngContext context, string ddChannelName, string newChannelName, int channelNumber, int channelTypeId)</argsstring>
+        <name>Channels</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>ddChannelName</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>newChannelName</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>channelNumber</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>channelTypeId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" line="49" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" bodystart="49" bodyend="113"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_channels_1a866078ad836921713b11e42ce077e394" compoundref="_cell_change_channels_8cs" startline="13">MODS.Utils.TestEngDb.CellChangeChannels.CellChangeChannelsId</references>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_test_cell_record_1_1_test_cell_record_form_model_1aa2736bd972e22be37c27c8f1ec4251d2" compoundref="_test_cell_record_form_8cshtml_8cs" startline="36" endline="120">MODS.Pages.Services.TestCellRecord.TestCellRecordFormModel.SaveData</referencedby>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="585">
+        <label>static</label>
+      </node>
+      <node id="584">
+        <label>MODS.Utils.TestCellChangelogUtils.SubmitEFTable</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table"/>
+        <childnode refid="585" relation="usage">
+          <edgelabel>cellChangeChannelsId</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/SubmitEFTable.cs" bodystart="12" bodyend="114"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table_1afc77240dc19b106f1c443aa3feb7c044" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::SubmitEFTable</scope><name>cellChangeChannelsId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table_1a1f8d9ea1469b5fa656b4a3ce3f90a305" prot="private" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::SubmitEFTable</scope><name>Channels</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_submit_e_f_table_1a85a1ee691d069f1ac396275a47fa9fd5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::SubmitEFTable</scope><name>PID</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

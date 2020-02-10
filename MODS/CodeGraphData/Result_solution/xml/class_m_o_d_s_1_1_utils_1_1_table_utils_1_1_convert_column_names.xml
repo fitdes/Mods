@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_convert_column_names" kind="class" prot="public">
+    <compoundname>MODS::Utils::TableUtils::ConvertColumnNames</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_convert_column_names_1adeafb8735becc82a23cdd1d4e96f3239" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.Utils.TableUtils.ConvertColumnNames.Convert</definition>
+        <argsstring>(List&lt; TableColumn &gt; columns, string headerName)</argsstring>
+        <name>Convert</name>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" kindref="compound">TableColumn</ref> &gt;</type>
+          <declname>columns</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>headerName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/ConvertColumnNames.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/ConvertColumnNames.cs" bodystart="10" bodyend="61"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/ConvertColumnNames.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/ConvertColumnNames.cs" bodystart="7" bodyend="62"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_convert_column_names_1adeafb8735becc82a23cdd1d4e96f3239" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::ConvertColumnNames</scope><name>Convert</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

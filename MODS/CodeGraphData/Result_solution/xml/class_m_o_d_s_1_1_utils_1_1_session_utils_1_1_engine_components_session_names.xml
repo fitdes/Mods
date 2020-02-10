@@ -1,0 +1,730 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names" kind="class" prot="public">
+    <compoundname>MODS::Utils::SessionUtils::EngineComponentsSessionNames</compoundname>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.boostBaseString</definition>
+        <argsstring></argsstring>
+        <name>boostBaseString</name>
+        <initializer>= &quot;newBoost_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camBaseString</definition>
+        <argsstring></argsstring>
+        <name>camBaseString</name>
+        <initializer>= &quot;newCam_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.headBaseString</definition>
+        <argsstring></argsstring>
+        <name>headBaseString</name>
+        <initializer>= &quot;newHead_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injBaseString</definition>
+        <argsstring></argsstring>
+        <name>injBaseString</name>
+        <initializer>= &quot;newInj_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="32" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonBaseString</definition>
+        <argsstring></argsstring>
+        <name>pistonBaseString</name>
+        <initializer>= &quot;newPiston_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="42" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a64c2cad33cf3883b99cdef8ae9f07b20" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.oilBaseString</definition>
+        <argsstring></argsstring>
+        <name>oilBaseString</name>
+        <initializer>= &quot;newOil_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="54" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a03ec2a48b5d338a213952d817da31f66" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.coolantBaseString</definition>
+        <argsstring></argsstring>
+        <name>coolantBaseString</name>
+        <initializer>= &quot;newCoolant_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="61" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1abfd96192e3b8f329a3bc48155948fe8d" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.boostType</definition>
+        <argsstring></argsstring>
+        <name>boostType</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" kindref="member">boostBaseString</ref> + &quot;boostingType&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af97a42a909e62971935df4982df64d1d" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.boostManufacturer</definition>
+        <argsstring></argsstring>
+        <name>boostManufacturer</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" kindref="member">boostBaseString</ref> + &quot;manufacturer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a849f60fbb72f1e2e34535ace2d51bf11" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.boostCustomerPn</definition>
+        <argsstring></argsstring>
+        <name>boostCustomerPn</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" kindref="member">boostBaseString</ref> + &quot;customerPn&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a9234c2c63b17c63d9eb1a75a3f434126" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.boostManufacturerPn</definition>
+        <argsstring></argsstring>
+        <name>boostManufacturerPn</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" kindref="member">boostBaseString</ref> + &quot;manufacturerPn&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6ac4b2d448fe8e80eb7bdd94732525cd" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.boostSerialNo</definition>
+        <argsstring></argsstring>
+        <name>boostSerialNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" kindref="member">boostBaseString</ref> + &quot;serialNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a91214270963ffd17b61d895d33f8cef6" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camType</definition>
+        <argsstring></argsstring>
+        <name>camType</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;type&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a89fc84d00d65fb0a934765166c35a3ae" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camPartNo</definition>
+        <argsstring></argsstring>
+        <name>camPartNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;partNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a780eef548df630a0e0574ccfc040cf5e" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camDescription</definition>
+        <argsstring></argsstring>
+        <name>camDescription</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;description&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ad89d5444bd586d6b9fc2b568fa74a328" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camSerialNo</definition>
+        <argsstring></argsstring>
+        <name>camSerialNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;serialNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a88d1fad32893824fbd63e23b3a485639" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camDuration</definition>
+        <argsstring></argsstring>
+        <name>camDuration</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;duration&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa2d2271bcdeee2ba2d6127e5ef9f31d1" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camMaxLift</definition>
+        <argsstring></argsstring>
+        <name>camMaxLift</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;maxLift&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ae98c3b585f3ab72d23aaba7ba4ab6271" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.camProfileName</definition>
+        <argsstring></argsstring>
+        <name>camProfileName</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" kindref="member">camBaseString</ref> + &quot;profileName&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1afc02423c7fa31f347fc20cb993c2446d" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.headManufacturer</definition>
+        <argsstring></argsstring>
+        <name>headManufacturer</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" kindref="member">headBaseString</ref> + &quot;manufacturer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a111938ca232eaf75b42d8c38a15550ea" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.headPartNo</definition>
+        <argsstring></argsstring>
+        <name>headPartNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" kindref="member">headBaseString</ref> + &quot;partNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a4e85728f1bf31895e53bdd0f9336b94e" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.headDescription</definition>
+        <argsstring></argsstring>
+        <name>headDescription</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" kindref="member">headBaseString</ref> + &quot;description&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ac269ddf2bc0a0323b9a2abfa59f85d57" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.headSerialNo</definition>
+        <argsstring></argsstring>
+        <name>headSerialNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" kindref="member">headBaseString</ref> + &quot;serialNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="28" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a7baf987d5e7144a927a00c1756534d3e" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.headChamberVol</definition>
+        <argsstring></argsstring>
+        <name>headChamberVol</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" kindref="member">headBaseString</ref> + &quot;chamberVol&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="29" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a9bd61e9b672e6af4d6683aef5b86e741" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injType</definition>
+        <argsstring></argsstring>
+        <name>injType</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;type&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="33" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a4c5d76960fa6f490ba6caa0acce9eb7e" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injManufacturer</definition>
+        <argsstring></argsstring>
+        <name>injManufacturer</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;manufacturer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="34" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ab3af43b583f134c8826826595eb187ce" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injPartNo</definition>
+        <argsstring></argsstring>
+        <name>injPartNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;partNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="35" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a74fb13c855b862dba85682fd439e7176" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injSerialNo</definition>
+        <argsstring></argsstring>
+        <name>injSerialNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;serialNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="36" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a17771f52bfa5a1e99583fe08e89d2709" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injNozzelCnt</definition>
+        <argsstring></argsstring>
+        <name>injNozzelCnt</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;nozzelCnt&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="37" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa7c17c57a050ec9239e1769c78a287f5" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injQStatRefPress</definition>
+        <argsstring></argsstring>
+        <name>injQStatRefPress</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;qStatRefPress&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="38" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a7cc8b9cd21f14758e4a69dffd8ff2480" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.injMaxPress</definition>
+        <argsstring></argsstring>
+        <name>injMaxPress</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" kindref="member">injBaseString</ref> + &quot;maxPress&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="39" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6d729518aaf3e2983e0fb4eea6560dd4" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonManufacturer</definition>
+        <argsstring></argsstring>
+        <name>pistonManufacturer</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;manufacturer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="43" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a589f8f819b11136bbd6d032b2f68cbff" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonPartNo</definition>
+        <argsstring></argsstring>
+        <name>pistonPartNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;partNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="44" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a66d703a3512c68f9ef3657fe8693ea6a" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonDescription</definition>
+        <argsstring></argsstring>
+        <name>pistonDescription</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;description&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="45" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a51da1cd55794c6b687015fc8a40ecf68" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonSerialNo</definition>
+        <argsstring></argsstring>
+        <name>pistonSerialNo</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;serialNo&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="46" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a85ba1e14791d6112956bd6517ae435a9" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonCreviceVol</definition>
+        <argsstring></argsstring>
+        <name>pistonCreviceVol</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;creviceVol&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="47" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a3a0d88e89c3063d4df61b8e35bba2142" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonButtGap</definition>
+        <argsstring></argsstring>
+        <name>pistonButtGap</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;buttGap&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="48" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a08b76b3aa46a957e74f90e89f2ea1c19" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonCylVol</definition>
+        <argsstring></argsstring>
+        <name>pistonCylVol</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;cylVol&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="49" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ae847acf847b58b7c959d70d57420ed8a" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonRingGap</definition>
+        <argsstring></argsstring>
+        <name>pistonRingGap</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;ringGap&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="50" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a49766ed9781b525d00f6c69eaf3683b9" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.pistonCylNum</definition>
+        <argsstring></argsstring>
+        <name>pistonCylNum</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" kindref="member">pistonBaseString</ref> + &quot;cylNum&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="51" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aafd3e9e4f0d4a47dbda9df538f9333fc" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.oilManufacturer</definition>
+        <argsstring></argsstring>
+        <name>oilManufacturer</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a64c2cad33cf3883b99cdef8ae9f07b20" kindref="member">oilBaseString</ref> + &quot;manufacturer&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="55" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af77a4dd9239f97e260f655690c85e846" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.oilRange</definition>
+        <argsstring></argsstring>
+        <name>oilRange</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a64c2cad33cf3883b99cdef8ae9f07b20" kindref="member">oilBaseString</ref> + &quot;range&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="56" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a5704cbf2d50de4cdbe9c75e220785b74" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.oilGrade</definition>
+        <argsstring></argsstring>
+        <name>oilGrade</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a64c2cad33cf3883b99cdef8ae9f07b20" kindref="member">oilBaseString</ref> + &quot;grade&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="57" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a194ef417cba66f6645e7e3541fcd7c45" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.oilDataSheetName</definition>
+        <argsstring></argsstring>
+        <name>oilDataSheetName</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a64c2cad33cf3883b99cdef8ae9f07b20" kindref="member">oilBaseString</ref> + &quot;datSheetName&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="58" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="58" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_oil_1_1_new_oil_model_1a52f0e30548db4a3867b1dce1e6807576" compoundref="_new_oil_8cshtml_8cs" startline="58" endline="110">MODS.Pages.Services.EngineComponents.NewOil.NewOilModel.SaveOil</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ab0b9cc7e01d29126ff3bd70d11aa9c0e" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.coolantType</definition>
+        <argsstring></argsstring>
+        <name>coolantType</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a03ec2a48b5d338a213952d817da31f66" kindref="member">coolantBaseString</ref> + &quot;type&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="62" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a4f376a1e711e441ba79b334121a81912" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.EngineComponentsSessionNames.coolantProductCode</definition>
+        <argsstring></argsstring>
+        <name>coolantProductCode</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a03ec2a48b5d338a213952d817da31f66" kindref="member">coolantBaseString</ref> + &quot;productCode&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="63" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="174">
+        <label>MODS.Utils.SessionUtils.EngineComponentsSessionNames</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names"/>
+        <childnode refid="175" relation="usage">
+          <edgelabel>pistonCreviceVol</edgelabel>
+          <edgelabel>boostSerialNo</edgelabel>
+          <edgelabel>coolantType</edgelabel>
+          <edgelabel>oilBaseString</edgelabel>
+          <edgelabel>headChamberVol</edgelabel>
+          <edgelabel>headSerialNo</edgelabel>
+          <edgelabel>boostManufacturer</edgelabel>
+          <edgelabel>pistonDescription</edgelabel>
+          <edgelabel>injType</edgelabel>
+          <edgelabel>boostBaseString</edgelabel>
+          <edgelabel>...</edgelabel>
+        </childnode>
+      </node>
+      <node id="175">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" line="4" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/EngineComponentsSessionNames.cs" bodystart="3" bodyend="65"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a053a83cf2898a13d8a332851748c5af8" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>boostBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a849f60fbb72f1e2e34535ace2d51bf11" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>boostCustomerPn</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af97a42a909e62971935df4982df64d1d" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>boostManufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a9234c2c63b17c63d9eb1a75a3f434126" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>boostManufacturerPn</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6ac4b2d448fe8e80eb7bdd94732525cd" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>boostSerialNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1abfd96192e3b8f329a3bc48155948fe8d" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>boostType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa9a40cb3892b6da7bab0b29ff409c824" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a780eef548df630a0e0574ccfc040cf5e" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camDescription</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a88d1fad32893824fbd63e23b3a485639" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camDuration</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa2d2271bcdeee2ba2d6127e5ef9f31d1" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camMaxLift</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a89fc84d00d65fb0a934765166c35a3ae" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ae98c3b585f3ab72d23aaba7ba4ab6271" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camProfileName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ad89d5444bd586d6b9fc2b568fa74a328" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camSerialNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a91214270963ffd17b61d895d33f8cef6" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>camType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a03ec2a48b5d338a213952d817da31f66" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>coolantBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a4f376a1e711e441ba79b334121a81912" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>coolantProductCode</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ab0b9cc7e01d29126ff3bd70d11aa9c0e" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>coolantType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a23998e3b65e8e12b3a3c98684182f369" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>headBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a7baf987d5e7144a927a00c1756534d3e" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>headChamberVol</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a4e85728f1bf31895e53bdd0f9336b94e" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>headDescription</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1afc02423c7fa31f347fc20cb993c2446d" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>headManufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a111938ca232eaf75b42d8c38a15550ea" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>headPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ac269ddf2bc0a0323b9a2abfa59f85d57" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>headSerialNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af944d58ba516a19411577fce7c0bc909" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a4c5d76960fa6f490ba6caa0acce9eb7e" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injManufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a7cc8b9cd21f14758e4a69dffd8ff2480" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injMaxPress</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a17771f52bfa5a1e99583fe08e89d2709" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injNozzelCnt</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ab3af43b583f134c8826826595eb187ce" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aa7c17c57a050ec9239e1769c78a287f5" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injQStatRefPress</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a74fb13c855b862dba85682fd439e7176" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injSerialNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a9bd61e9b672e6af4d6683aef5b86e741" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>injType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a64c2cad33cf3883b99cdef8ae9f07b20" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>oilBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a194ef417cba66f6645e7e3541fcd7c45" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>oilDataSheetName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a5704cbf2d50de4cdbe9c75e220785b74" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>oilGrade</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1aafd3e9e4f0d4a47dbda9df538f9333fc" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>oilManufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1af77a4dd9239f97e260f655690c85e846" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>oilRange</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6c0a6a273fd25b03376ffa1f3a0ab301" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonBaseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a3a0d88e89c3063d4df61b8e35bba2142" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonButtGap</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a85ba1e14791d6112956bd6517ae435a9" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonCreviceVol</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a49766ed9781b525d00f6c69eaf3683b9" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonCylNum</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a08b76b3aa46a957e74f90e89f2ea1c19" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonCylVol</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a66d703a3512c68f9ef3657fe8693ea6a" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonDescription</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a6d729518aaf3e2983e0fb4eea6560dd4" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonManufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a589f8f819b11136bbd6d032b2f68cbff" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1ae847acf847b58b7c959d70d57420ed8a" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonRingGap</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_engine_components_session_names_1a51da1cd55794c6b687015fc8a40ecf68" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::EngineComponentsSessionNames</scope><name>pistonSerialNo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::ChannelTypes</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1ade3d63f8b440304775ce8dd77640543f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.ChannelTypes.ChannelTypesId</definition>
+        <argsstring></argsstring>
+        <name>ChannelTypesId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1ad886d1aecc058dea0bc86da546776f20" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.ChannelTypes.ChannelTypes1</definition>
+        <argsstring></argsstring>
+        <name>ChannelTypes1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1a7c7c1408a3cef755810f0b39827fb6c0" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>short</type>
+        <definition>short MODS.Utils.TestEngDb.ChannelTypes.InputOutput</definition>
+        <argsstring></argsstring>
+        <name>InputOutput</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1af1cad489f65f8ec216dafeda43cf0f97" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_channels" kindref="compound">CellChangeChannels</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangeChannels&gt; MODS.Utils.TestEngDb.ChannelTypes.CellChangeChannels</definition>
+        <argsstring></argsstring>
+        <name>CellChangeChannels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1a403d6c9885afbf5e6642d013aef659b3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.ChannelTypes.ChannelTypes</definition>
+        <argsstring>()</argsstring>
+        <name>ChannelTypes</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypes.cs" bodystart="6" bodyend="18"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1af1cad489f65f8ec216dafeda43cf0f97" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypes</scope><name>CellChangeChannels</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1a403d6c9885afbf5e6642d013aef659b3" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypes</scope><name>ChannelTypes</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1ad886d1aecc058dea0bc86da546776f20" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypes</scope><name>ChannelTypes1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1ade3d63f8b440304775ce8dd77640543f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypes</scope><name>ChannelTypesId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types_1a7c7c1408a3cef755810f0b39827fb6c0" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypes</scope><name>InputOutput</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

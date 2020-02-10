@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj" kind="namespace">
+    <compoundname>MODS::Utils::EngineComponentsUtils::Inj</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj" prot="public">MODS::Utils::EngineComponentsUtils::Inj::EngineComp_Inj</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session" prot="public">MODS::Utils::EngineComponentsUtils::Inj::EngineComp_InjSession</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineComponentsUtils/Inj/EngineComp_Inj.cs" line="4" column="1"/>
+  </compounddef>
+</doxygen>

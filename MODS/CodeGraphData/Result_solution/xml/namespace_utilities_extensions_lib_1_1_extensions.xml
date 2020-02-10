@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_utilities_extensions_lib_1_1_extensions" kind="namespace">
+    <compoundname>UtilitiesExtensionsLib::Extensions</compoundname>
+    <innerclass refid="class_utilities_extensions_lib_1_1_extensions_1_1_file_extensions_attribute" prot="public">UtilitiesExtensionsLib::Extensions::FileExtensionsAttribute</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_extensions_1_1_session_extensions" prot="public">UtilitiesExtensionsLib::Extensions::SessionExtensions</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Extensions/DataAnnotationsExtensions.cs" line="10" column="1"/>
+  </compounddef>
+</doxygen>

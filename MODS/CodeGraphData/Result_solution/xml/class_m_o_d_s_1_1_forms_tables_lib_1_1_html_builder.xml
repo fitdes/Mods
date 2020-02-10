@@ -1,0 +1,675 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder" kind="class" prot="public">
+    <compoundname>MODS::FormsTablesLib::HtmlBuilder</compoundname>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a9f63b9679391747c6cfc58ffb5e8ba29" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.tHeadOpen</definition>
+        <argsstring></argsstring>
+        <name>tHeadOpen</name>
+        <initializer>= &quot;&lt;thead&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1abdf0ebbe79e38af5e37945f6f4dc036c" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.tHeadClose</definition>
+        <argsstring></argsstring>
+        <name>tHeadClose</name>
+        <initializer>= &quot;&lt;/thead&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aa52d577f5a6cf419686aca538f86fc84" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.headColumnOpen</definition>
+        <argsstring></argsstring>
+        <name>headColumnOpen</name>
+        <initializer>= &quot;&lt;th&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a7c854c206e6105fcfc0be6b1229b4f73" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.headColumnClose</definition>
+        <argsstring></argsstring>
+        <name>headColumnClose</name>
+        <initializer>= &quot;&lt;/th&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1acb16ab901583300347eb54b55baecb69" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.rowOpen</definition>
+        <argsstring></argsstring>
+        <name>rowOpen</name>
+        <initializer>= &quot;&lt;tr&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a2e6f078cf21dd79ea39204ba8d90ef52" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.rowClose</definition>
+        <argsstring></argsstring>
+        <name>rowClose</name>
+        <initializer>= &quot;&lt;/tr&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a34b25ce8cc065dc2d7dfeea917089b56" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.tBodyOpen</definition>
+        <argsstring></argsstring>
+        <name>tBodyOpen</name>
+        <initializer>= &quot;&lt;tbody&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a09c13cd5dd0650d28fb59e1377c54ccd" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.tBodyClose</definition>
+        <argsstring></argsstring>
+        <name>tBodyClose</name>
+        <initializer>= &quot;&lt;/tbody&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a40c41992919178ff4851c909b3d3c74a" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.bodyColumnOpen</definition>
+        <argsstring></argsstring>
+        <name>bodyColumnOpen</name>
+        <initializer>= &quot;&lt;td&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a0fa7e289e2a15c7049e21a548d5504b7" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.bodyColumnOpenError</definition>
+        <argsstring></argsstring>
+        <name>bodyColumnOpenError</name>
+        <initializer>= &quot;&lt;td bgcolor=\&quot;red\&quot;&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a36906fff1681a61da2314ea3603068c4" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder.bodyColumnClose</definition>
+        <argsstring></argsstring>
+        <name>bodyColumnClose</name>
+        <initializer>= &quot;&lt;/td&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac26103ed7c84c49dda314e841244726e" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder._dropdownOpen</definition>
+        <argsstring></argsstring>
+        <name>_dropdownOpen</name>
+        <initializer>= &quot;&lt;option &quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="31" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac0777d6e6a5548c86b8e7b2d3e8b91ba" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder._dropdownSelected</definition>
+        <argsstring></argsstring>
+        <name>_dropdownSelected</name>
+        <initializer>= &quot;selected=\&quot;selected\&quot; &quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="32" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a05f940964f4a943b204ba1607e1dd47d" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder._dropdownValue</definition>
+        <argsstring></argsstring>
+        <name>_dropdownValue</name>
+        <initializer>= &quot;value=\&quot;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="33" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a531d1982dff16733b30fcb8a3e9a9a52" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder._dropdownClose</definition>
+        <argsstring></argsstring>
+        <name>_dropdownClose</name>
+        <initializer>= &quot;\&quot;&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="34" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aff082c5fc7c8ddd234d39e5c6aabe2a0" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.FormsTablesLib.HtmlBuilder._dropdownCloseTag</definition>
+        <argsstring></argsstring>
+        <name>_dropdownCloseTag</name>
+        <initializer>= &quot;&lt;/option&gt;&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="35" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a684c1cdba8455c7deafcc3552edcccac" prot="private" static="yes" mutable="no">
+        <type>string</type>
+        <definition>string MODS.FormsTablesLib.HtmlBuilder.divVisibility</definition>
+        <argsstring></argsstring>
+        <name>divVisibility</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="39" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac803c6b79b31257f79a34ac499f727cf" prot="private" static="yes" mutable="no">
+        <type>string</type>
+        <definition>string MODS.FormsTablesLib.HtmlBuilder.iconDisplay</definition>
+        <argsstring></argsstring>
+        <name>iconDisplay</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="40" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1af2a3ddfcdb5e345a298c76140df43731" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildTable</definition>
+        <argsstring>(List&lt; dynamic &gt; rows)</argsstring>
+        <name>BuildTable</name>
+        <param>
+          <type>List&lt; dynamic &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="43" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="43" bodyend="75"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1afcf9085c1a8598b928b5fb719d3c2025" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildOilSampleTable</definition>
+        <argsstring>(List&lt; dynamic &gt; rows)</argsstring>
+        <name>BuildOilSampleTable</name>
+        <param>
+          <type>List&lt; dynamic &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="76" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="76" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aa50eeae170192a9d15726b57bc8764b8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildTable</definition>
+        <argsstring>(List&lt; List&lt; string &gt;&gt; rows, bool isValidate=false)</argsstring>
+        <name>BuildTable</name>
+        <param>
+          <type>List&lt; List&lt; string &gt;&gt;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isValidate</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="104" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="104" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ab924d359a5860316cb0d7c9a8b3a80df" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildDropdown</definition>
+        <argsstring>(List&lt; string &gt; options, string selected=null)</argsstring>
+        <name>BuildDropdown</name>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>options</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>selected</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="172" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="172" bodyend="189"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a8858783f0c31687831371a0ea0a82e23" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildTableFilter</definition>
+        <argsstring>(string tableType)</argsstring>
+        <name>BuildTableFilter</name>
+        <param>
+          <type>string</type>
+          <declname>tableType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="192" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="192" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ab9673209f37fc88b12e4b53aaaabd4af" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildChartConfigOpener</definition>
+        <argsstring>(int section)</argsstring>
+        <name>BuildChartConfigOpener</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="269" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="269" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1af2b369ca065854ebb71f5153d057ba4b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildSeriesConfig</definition>
+        <argsstring>(List&lt; string &gt; dbChannels, int section, int series, string selectedCell)</argsstring>
+        <name>BuildSeriesConfig</name>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>dbChannels</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>series</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>selectedCell</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="283" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="283" bodyend="294"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a104d5dfe7a77e04450aa7f45376039f6" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildChartConfigCloser</definition>
+        <argsstring>(int section)</argsstring>
+        <name>BuildChartConfigCloser</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="367" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="367" bodyend="383"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aba32f58cb06a9515b182a4daceda741a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildChartAccordion</definition>
+        <argsstring>(int section)</argsstring>
+        <name>BuildChartAccordion</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="385" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="385" bodyend="402"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1acc47175ea9a380d79af46c2f030109f5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; string &gt;</type>
+        <definition>static List&lt;string&gt; MODS.FormsTablesLib.HtmlBuilder.CellDropDownHTML</definition>
+        <argsstring>(int cellCount=12)</argsstring>
+        <name>CellDropDownHTML</name>
+        <param>
+          <type>int</type>
+          <declname>cellCount</declname>
+          <defval>12</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="404" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="404" bodyend="414"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac34f69575e4b595696b36eeca37425bf" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; string &gt;</type>
+        <definition>static List&lt;string&gt; MODS.FormsTablesLib.HtmlBuilder.ResPlotComponentDropDownHTML</definition>
+        <argsstring>()</argsstring>
+        <name>ResPlotComponentDropDownHTML</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="416" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="416" bodyend="430"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a3ce1a06b972062c464268349f446dbdd" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildRow</definition>
+        <argsstring>(List&lt; string &gt; row, string columnType, bool isValid=true)</argsstring>
+        <name>BuildRow</name>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>row</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>columnType</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isValid</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="134" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="134" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a6fef5e52a6b36af8746aea17fdc74fe0" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildColumn</definition>
+        <argsstring>(string value, string columnType, bool isValid)</argsstring>
+        <name>BuildColumn</name>
+        <param>
+          <type>string</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>columnType</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>isValid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="150" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="150" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a595de12ef2ef756c5cfc15e93facf0d6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildCellChannelFields</definition>
+        <argsstring>(List&lt; string &gt; dbChannels, int section, int series, string selectedCell)</argsstring>
+        <name>BuildCellChannelFields</name>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>dbChannels</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>series</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>selectedCell</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="296" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="296" bodyend="314"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a6a97a7ce1b8754051b7961c5b1ab65f6" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildDateFields</definition>
+        <argsstring>(int section, int series)</argsstring>
+        <name>BuildDateFields</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>series</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="316" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="316" bodyend="338"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a105797fd361f139a6c3a4552e4007ec5" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildYAxisConfig</definition>
+        <argsstring>(int section, int series)</argsstring>
+        <name>BuildYAxisConfig</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>series</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="340" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="340" bodyend="351"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aba7fe367acc38974bc208078648f5425" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.FormsTablesLib.HtmlBuilder.BuildPlotOptions</definition>
+        <argsstring>(int section, int series)</argsstring>
+        <name>BuildPlotOptions</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>series</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="353" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="353" bodyend="365"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="350">
+        <label>MODS.FormsTablesLib.HtmlBuilder</label>
+        <link refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder"/>
+        <childnode refid="351" relation="usage">
+          <edgelabel>iconDisplay</edgelabel>
+          <edgelabel>rowOpen</edgelabel>
+          <edgelabel>headColumnClose</edgelabel>
+          <edgelabel>tHeadOpen</edgelabel>
+          <edgelabel>bodyColumnClose</edgelabel>
+          <edgelabel>headColumnOpen</edgelabel>
+          <edgelabel>bodyColumnOpenError</edgelabel>
+          <edgelabel>divVisibility</edgelabel>
+          <edgelabel>bodyColumnOpen</edgelabel>
+          <edgelabel>rowClose</edgelabel>
+          <edgelabel>...</edgelabel>
+        </childnode>
+      </node>
+      <node id="351">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/FormsTablesLib/HtmlBuilder.cs" bodystart="8" bodyend="431"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a531d1982dff16733b30fcb8a3e9a9a52" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>_dropdownClose</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aff082c5fc7c8ddd234d39e5c6aabe2a0" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>_dropdownCloseTag</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac26103ed7c84c49dda314e841244726e" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>_dropdownOpen</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac0777d6e6a5548c86b8e7b2d3e8b91ba" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>_dropdownSelected</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a05f940964f4a943b204ba1607e1dd47d" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>_dropdownValue</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a36906fff1681a61da2314ea3603068c4" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>bodyColumnClose</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a40c41992919178ff4851c909b3d3c74a" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>bodyColumnOpen</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a0fa7e289e2a15c7049e21a548d5504b7" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>bodyColumnOpenError</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a595de12ef2ef756c5cfc15e93facf0d6" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildCellChannelFields</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aba32f58cb06a9515b182a4daceda741a" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildChartAccordion</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a104d5dfe7a77e04450aa7f45376039f6" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildChartConfigCloser</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ab9673209f37fc88b12e4b53aaaabd4af" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildChartConfigOpener</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a6fef5e52a6b36af8746aea17fdc74fe0" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildColumn</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a6a97a7ce1b8754051b7961c5b1ab65f6" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildDateFields</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ab924d359a5860316cb0d7c9a8b3a80df" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildDropdown</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1afcf9085c1a8598b928b5fb719d3c2025" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildOilSampleTable</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aba7fe367acc38974bc208078648f5425" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildPlotOptions</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a3ce1a06b972062c464268349f446dbdd" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildRow</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1af2b369ca065854ebb71f5153d057ba4b" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildSeriesConfig</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1af2a3ddfcdb5e345a298c76140df43731" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildTable</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aa50eeae170192a9d15726b57bc8764b8" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildTable</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a8858783f0c31687831371a0ea0a82e23" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildTableFilter</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a105797fd361f139a6c3a4552e4007ec5" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>BuildYAxisConfig</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1acc47175ea9a380d79af46c2f030109f5" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>CellDropDownHTML</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a684c1cdba8455c7deafcc3552edcccac" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>divVisibility</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a7c854c206e6105fcfc0be6b1229b4f73" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>headColumnClose</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1aa52d577f5a6cf419686aca538f86fc84" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>headColumnOpen</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac803c6b79b31257f79a34ac499f727cf" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>iconDisplay</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1ac34f69575e4b595696b36eeca37425bf" prot="public" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>ResPlotComponentDropDownHTML</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a2e6f078cf21dd79ea39204ba8d90ef52" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>rowClose</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1acb16ab901583300347eb54b55baecb69" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>rowOpen</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a09c13cd5dd0650d28fb59e1377c54ccd" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>tBodyClose</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a34b25ce8cc065dc2d7dfeea917089b56" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>tBodyOpen</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1abdf0ebbe79e38af5e37945f6f4dc036c" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>tHeadClose</name></member>
+      <member refid="class_m_o_d_s_1_1_forms_tables_lib_1_1_html_builder_1a9f63b9679391747c6cfc58ffb5e8ba29" prot="private" virt="non-virtual"><scope>MODS::FormsTablesLib::HtmlBuilder</scope><name>tHeadOpen</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

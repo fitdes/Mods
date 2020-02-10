@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_type" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::CellChangeType</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_type_1ae0ccacde1a8b51f8f2629092de3d7732" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CellChangeType.CellChangeTypeId</definition>
+        <argsstring></argsstring>
+        <name>CellChangeTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellChangeType.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellChangeType.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_type_1a8f90b63ffa1d90f6964b927349d998e2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CellChangeType.CellChangeType1</definition>
+        <argsstring></argsstring>
+        <name>CellChangeType1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellChangeType.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellChangeType.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellChangeType.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellChangeType.cs" bodystart="6" bodyend="10"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_type_1a8f90b63ffa1d90f6964b927349d998e2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellChangeType</scope><name>CellChangeType1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_type_1ae0ccacde1a8b51f8f2629092de3d7732" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellChangeType</scope><name>CellChangeTypeId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

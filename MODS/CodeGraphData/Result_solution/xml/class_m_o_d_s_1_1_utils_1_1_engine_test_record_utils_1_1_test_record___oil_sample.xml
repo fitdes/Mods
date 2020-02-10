@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineTestRecordUtils::TestRecord_OilSample</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a85f8a537b34b925edaa275d7f7315ec2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_OilSample.BottleCode</definition>
+        <argsstring></argsstring>
+        <name>BottleCode</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1ab308931e75c6e17098b5644738cd0053" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_OilSample.Type</definition>
+        <argsstring></argsstring>
+        <name>Type</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a1cfebac901573a843cd0bc2f97ff987b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.EngineTestRecordUtils.TestRecord_OilSample.TimeTaken</definition>
+        <argsstring></argsstring>
+        <name>TimeTaken</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a7d2dfa9ba8609b3ff3616f5e1e150cc6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.EngineTestRecordUtils.TestRecord_OilSample.TestNo</definition>
+        <argsstring></argsstring>
+        <name>TestNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a7cb8b4ca9a175556d3a066a5695d427c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_OilSample.Technician</definition>
+        <argsstring></argsstring>
+        <name>Technician</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilSample.cs" bodystart="6" bodyend="18"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a85f8a537b34b925edaa275d7f7315ec2" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilSample</scope><name>BottleCode</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a7cb8b4ca9a175556d3a066a5695d427c" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilSample</scope><name>Technician</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a7d2dfa9ba8609b3ff3616f5e1e150cc6" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilSample</scope><name>TestNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1a1cfebac901573a843cd0bc2f97ff987b" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilSample</scope><name>TimeTaken</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample_1ab308931e75c6e17098b5644738cd0053" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilSample</scope><name>Type</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

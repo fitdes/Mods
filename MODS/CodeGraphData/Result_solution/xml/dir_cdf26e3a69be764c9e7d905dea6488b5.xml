@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_cdf26e3a69be764c9e7d905dea6488b5" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Cam</compoundname>
+    <innerfile refid="_engine_config___cam_8cs">EngineConfig_Cam.cs</innerfile>
+    <innerfile refid="_engine_config___compare_cam_8cs">EngineConfig_CompareCam.cs</innerfile>
+    <innerfile refid="_engine_config___load_cam_8cs">EngineConfig_LoadCam.cs</innerfile>
+    <innerfile refid="_engine_config___save_cam_8cs">EngineConfig_SaveCam.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Cam/"/>
+  </compounddef>
+</doxygen>

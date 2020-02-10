@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_046b7a36f35d00efc2b7334349c46121" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages</compoundname>
+    <innerdir refid="dir_a5dc611dd1ef3e71cc5f99009c1ea732">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components</innerdir>
+    <innerdir refid="dir_0d744fbdcb759c3c61801b15761fa66c">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout</innerdir>
+    <innerdir refid="dir_8da66b2f583600d622f6360a012b712e">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services</innerdir>
+    <innerfile refid="_dashboard_8cshtml_8cs">Dashboard.cshtml.cs</innerfile>
+    <innerfile refid="_home_01-_01_copy_8cshtml_8cs">Home - Copy.cshtml.cs</innerfile>
+    <innerfile refid="_home_8cshtml_8cs">Home.cshtml.cs</innerfile>
+    <innerfile refid="_index_8cshtml_8cs">Index.cshtml.cs</innerfile>
+    <innerfile refid="_information_8cshtml_8cs">Information.cshtml.cs</innerfile>
+    <innerfile refid="_sitemap_8cshtml_8cs">Sitemap.cshtml.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/"/>
+  </compounddef>
+</doxygen>

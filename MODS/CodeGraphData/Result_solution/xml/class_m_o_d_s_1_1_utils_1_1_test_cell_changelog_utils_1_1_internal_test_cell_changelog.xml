@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1aa3b1492f3da9efd4c1248ae1db2a9add" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelog.Testcell</definition>
+        <argsstring></argsstring>
+        <name>Testcell</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1a90884632a47794c381bbcfb995c21214" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelog.Engineer</definition>
+        <argsstring></argsstring>
+        <name>Engineer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1a9f7946359cb28c17f3311cb0cc288b28" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelog.WorkType</definition>
+        <argsstring></argsstring>
+        <name>WorkType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1ac7af345d8f2917fec0e34edbabfd9ae7" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelog.Component</definition>
+        <argsstring></argsstring>
+        <name>Component</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1a57f934a806bd5e77fd808e945b5201ae" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelog.Activity</definition>
+        <argsstring></argsstring>
+        <name>Activity</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1ae958f9080b9ad9b6aa5adba3232fe43c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelog.Description</definition>
+        <argsstring></argsstring>
+        <name>Description</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelog.cs" bodystart="9" bodyend="24"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1a57f934a806bd5e77fd808e945b5201ae" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</scope><name>Activity</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1ac7af345d8f2917fec0e34edbabfd9ae7" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</scope><name>Component</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1ae958f9080b9ad9b6aa5adba3232fe43c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</scope><name>Description</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1a90884632a47794c381bbcfb995c21214" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</scope><name>Engineer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1aa3b1492f3da9efd4c1248ae1db2a9add" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</scope><name>Testcell</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_1a9f7946359cb28c17f3311cb0cc288b28" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelog</scope><name>WorkType</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

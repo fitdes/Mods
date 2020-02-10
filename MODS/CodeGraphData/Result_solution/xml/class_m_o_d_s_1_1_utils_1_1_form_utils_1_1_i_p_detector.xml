@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_i_p_detector" kind="class" prot="public">
+    <compoundname>MODS::Utils::FormUtils::IPDetector</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_i_p_detector_1af9f1395debfa9933628fd2bfc2c8dc34" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.Utils.FormUtils.IPDetector.thisCell</definition>
+        <argsstring>(TestEngContext context, string condition1)</argsstring>
+        <name>thisCell</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition1</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/IPDetector.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/IPDetector.cs" bodystart="15" bodyend="60"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/IPDetector.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/IPDetector.cs" bodystart="13" bodyend="61"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_i_p_detector_1af9f1395debfa9933628fd2bfc2c8dc34" prot="public" virt="non-virtual"><scope>MODS::Utils::FormUtils::IPDetector</scope><name>thisCell</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

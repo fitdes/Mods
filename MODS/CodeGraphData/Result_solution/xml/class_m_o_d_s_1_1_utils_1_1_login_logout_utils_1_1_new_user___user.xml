@@ -1,0 +1,114 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user" kind="class" prot="public">
+    <compoundname>MODS::Utils::LoginLogoutUtils::NewUser_User</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a544b0c09e8f88437baf531e68f5aeeb7" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.FirstName</definition>
+        <argsstring></argsstring>
+        <name>FirstName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a2523d0dac6321c00a19d87abccf61d02" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.LastName</definition>
+        <argsstring></argsstring>
+        <name>LastName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a6c0b4d06242e6bf8d0f75ac88b7eb8ab" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.Username</definition>
+        <argsstring></argsstring>
+        <name>Username</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a0040586a2e6fa12f22e4f4f4ed64d77e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.Title</definition>
+        <argsstring></argsstring>
+        <name>Title</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1ac14e7787c34cd03a97a7e5c12c4c1e0f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.Email</definition>
+        <argsstring></argsstring>
+        <name>Email</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a414237234602d0a78213ef17c91ba695" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.Phone</definition>
+        <argsstring></argsstring>
+        <name>Phone</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a950e9a93fa7a1a9d6017a9d4faf91056" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.LoginLogoutUtils.NewUser_User.AccessLevel</definition>
+        <argsstring></argsstring>
+        <name>AccessLevel</name>
+        <initializer>= &quot;0&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/LoginLogoutUtils/NewUser_User.cs" bodystart="5" bodyend="21"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a950e9a93fa7a1a9d6017a9d4faf91056" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>AccessLevel</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1ac14e7787c34cd03a97a7e5c12c4c1e0f" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>Email</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a544b0c09e8f88437baf531e68f5aeeb7" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>FirstName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a2523d0dac6321c00a19d87abccf61d02" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>LastName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a414237234602d0a78213ef17c91ba695" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>Phone</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a0040586a2e6fa12f22e4f4f4ed64d77e" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>Title</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_login_logout_utils_1_1_new_user___user_1a6c0b4d06242e6bf8d0f75ac88b7eb8ab" prot="public" virt="non-virtual"><scope>MODS::Utils::LoginLogoutUtils::NewUser_User</scope><name>Username</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

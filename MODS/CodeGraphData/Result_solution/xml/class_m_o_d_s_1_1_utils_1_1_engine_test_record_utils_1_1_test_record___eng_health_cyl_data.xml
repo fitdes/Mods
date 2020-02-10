@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a2dd0e8c9817b787e4b64e72b4d7c10b4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_EngHealthCylData.CompPress</definition>
+        <argsstring></argsstring>
+        <name>CompPress</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a499bed56d252ce65fc7ec35d572a427a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_EngHealthCylData.Leakage</definition>
+        <argsstring></argsstring>
+        <name>Leakage</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a872f2ddece0696ec31bd62abd7d2f3d1" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_EngHealthCylData.PlugCond</definition>
+        <argsstring></argsstring>
+        <name>PlugCond</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a4d013ec4ae25ba305c84d4b53644719e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_EngHealthCylData.PlugFitTorque</definition>
+        <argsstring></argsstring>
+        <name>PlugFitTorque</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a06525ed69281863a678f66fc29ac4850" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_EngHealthCylData.PlugGap</definition>
+        <argsstring></argsstring>
+        <name>PlugGap</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_EngHealthCylData.cs" bodystart="5" bodyend="20"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a2dd0e8c9817b787e4b64e72b4d7c10b4" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</scope><name>CompPress</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a499bed56d252ce65fc7ec35d572a427a" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</scope><name>Leakage</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a872f2ddece0696ec31bd62abd7d2f3d1" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</scope><name>PlugCond</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a4d013ec4ae25ba305c84d4b53644719e" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</scope><name>PlugFitTorque</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data_1a06525ed69281863a678f66fc29ac4850" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_EngHealthCylData</scope><name>PlugGap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

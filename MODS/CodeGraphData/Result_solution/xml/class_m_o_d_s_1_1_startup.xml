@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_startup" kind="class" prot="public">
+    <compoundname>MODS::Startup</compoundname>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_startup_1a8f85376dffbd3c1c9f2be46b49ada3e1" prot="public" static="no" mutable="no">
+        <type>IConfiguration</type>
+        <definition>IConfiguration MODS.Startup.Configuration</definition>
+        <argsstring></argsstring>
+        <name>Configuration</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_startup_1a90175d751e7d6b66fcdd22cc62fb43df" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>IConfigurationRoot</type>
+        <definition>IConfigurationRoot MODS.Startup.ConfigurationRoot</definition>
+        <argsstring></argsstring>
+        <name>ConfigurationRoot</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="25" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_startup_1a0b1496feb28d7b477b90308f5bb5f02c" compoundref="_startup_8cs" startline="56" endline="77">MODS.Startup.Configure</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_startup_1acae8d5fc4e5a96d11492a3ce68dda523" compoundref="_startup_8cs" startline="15" endline="21">MODS.Startup.Startup</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_startup_1a2ad2a35e555f1b53847a2e7b0ce28ec9" prot="public" static="yes" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Startup.ConnectionString</definition>
+        <argsstring></argsstring>
+        <name>ConnectionString</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="27" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_startup_1a0b1496feb28d7b477b90308f5bb5f02c" compoundref="_startup_8cs" startline="56" endline="77">MODS.Startup.Configure</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context_1a95fffdbddbceb181813a6cd62f62598d" compoundref="_test_eng_context_8cs" startline="86" endline="89">MODS.Utils.TestEngDb.TestEngContext.GetConnectionString</referencedby>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_startup_1acae8d5fc4e5a96d11492a3ce68dda523" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Startup.Startup</definition>
+        <argsstring>(IHostingEnvironment env)</argsstring>
+        <name>Startup</name>
+        <param>
+          <type>IHostingEnvironment</type>
+          <declname>env</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="15" bodyend="21"/>
+        <references refid="class_m_o_d_s_1_1_startup_1a90175d751e7d6b66fcdd22cc62fb43df" compoundref="_startup_8cs" startline="25">MODS.Startup.ConfigurationRoot</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_startup_1a0be9b28ecef374103747401f7afa3bbb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void MODS.Startup.ConfigureServices</definition>
+        <argsstring>(IServiceCollection services)</argsstring>
+        <name>ConfigureServices</name>
+        <param>
+          <type>IServiceCollection</type>
+          <declname>services</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="29" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="29" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_startup_1a0b1496feb28d7b477b90308f5bb5f02c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void MODS.Startup.Configure</definition>
+        <argsstring>(IApplicationBuilder app, IHostingEnvironment env)</argsstring>
+        <name>Configure</name>
+        <param>
+          <type>IApplicationBuilder</type>
+          <declname>app</declname>
+        </param>
+        <param>
+          <type>IHostingEnvironment</type>
+          <declname>env</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="56" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="56" bodyend="77"/>
+        <references refid="class_m_o_d_s_1_1_startup_1a90175d751e7d6b66fcdd22cc62fb43df" compoundref="_startup_8cs" startline="25">MODS.Startup.ConfigurationRoot</references>
+        <references refid="class_m_o_d_s_1_1_startup_1a2ad2a35e555f1b53847a2e7b0ce28ec9" compoundref="_startup_8cs" startline="27">MODS.Startup.ConnectionString</references>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Startup.cs" bodystart="13" bodyend="78"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_startup_1a8f85376dffbd3c1c9f2be46b49ada3e1" prot="public" virt="non-virtual"><scope>MODS::Startup</scope><name>Configuration</name></member>
+      <member refid="class_m_o_d_s_1_1_startup_1a90175d751e7d6b66fcdd22cc62fb43df" prot="public" virt="non-virtual"><scope>MODS::Startup</scope><name>ConfigurationRoot</name></member>
+      <member refid="class_m_o_d_s_1_1_startup_1a0b1496feb28d7b477b90308f5bb5f02c" prot="public" virt="non-virtual"><scope>MODS::Startup</scope><name>Configure</name></member>
+      <member refid="class_m_o_d_s_1_1_startup_1a0be9b28ecef374103747401f7afa3bbb" prot="public" virt="non-virtual"><scope>MODS::Startup</scope><name>ConfigureServices</name></member>
+      <member refid="class_m_o_d_s_1_1_startup_1a2ad2a35e555f1b53847a2e7b0ce28ec9" prot="public" virt="non-virtual"><scope>MODS::Startup</scope><name>ConnectionString</name></member>
+      <member refid="class_m_o_d_s_1_1_startup_1acae8d5fc4e5a96d11492a3ce68dda523" prot="public" virt="non-virtual"><scope>MODS::Startup</scope><name>Startup</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

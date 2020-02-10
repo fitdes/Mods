@@ -1,0 +1,242 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::Oil</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a7d4c86e48bfb42ec6bde479cf9e6590e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Oil.OilId</definition>
+        <argsstring></argsstring>
+        <name>OilId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a98660e464c63b945bedd0c3fce0da302" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Oil.EngId</definition>
+        <argsstring></argsstring>
+        <name>EngId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a03ff289421d8dbb200e984a82a8855eb" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.Oil.OilUpdated</definition>
+        <argsstring></argsstring>
+        <name>OilUpdated</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1afa42c2b083f6477da650b97f38a91764" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.Oil.OilAdded</definition>
+        <argsstring></argsstring>
+        <name>OilAdded</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a93751dc0382bf48d24036b59bd64dfad" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.Oil.OilRemoved</definition>
+        <argsstring></argsstring>
+        <name>OilRemoved</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a0117f64fc3b1459d09acc125e7c21d4e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Oil.OilTypeId</definition>
+        <argsstring></argsstring>
+        <name>OilTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a1bbf85df1665e2b4d95fbb2a3f6c1571" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Oil.EmployeeId</definition>
+        <argsstring></argsstring>
+        <name>EmployeeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a0eb84bf6d4827e62fbc41ae85fdb1947" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Oil.OilTestNo</definition>
+        <argsstring></argsstring>
+        <name>OilTestNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1aba42137a8b731570aa1de5a590cef00c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.Oil.OilCellHours</definition>
+        <argsstring></argsstring>
+        <name>OilCellHours</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a27ff2f60e233696833f9cc81e80c0c8a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Oil.TestRecordId</definition>
+        <argsstring></argsstring>
+        <name>TestRecordId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1aeabb22ed805c237ced94fb531f586ca0" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_employees" kindref="compound">Employees</ref></type>
+        <definition>virtual Employees MODS.Utils.TestEngDb.Oil.Employee</definition>
+        <argsstring></argsstring>
+        <name>Employee</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a9484dc8326f8aae5319046d7196ffd94" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">Eng</ref></type>
+        <definition>virtual Eng MODS.Utils.TestEngDb.Oil.Eng</definition>
+        <argsstring></argsstring>
+        <name>Eng</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a7ac52faf4138fa53f7cbd00e6852f951" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_type" kindref="compound">OilType</ref></type>
+        <definition>virtual OilType MODS.Utils.TestEngDb.Oil.OilType</definition>
+        <argsstring></argsstring>
+        <name>OilType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1ac51715d55eb08fe06c06d784e90eeb8d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_record" kindref="compound">TestRecord</ref></type>
+        <definition>virtual TestRecord MODS.Utils.TestEngDb.Oil.TestRecord</definition>
+        <argsstring></argsstring>
+        <name>TestRecord</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a95218a9119e1af68facde4851f9a0a9d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_meas" kindref="compound">OilMeas</ref> &gt;</type>
+        <definition>virtual ICollection&lt;OilMeas&gt; MODS.Utils.TestEngDb.Oil.OilMeas</definition>
+        <argsstring></argsstring>
+        <name>OilMeas</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="28" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1ae1cfd4f8d49d996ccab9b22dd179f375" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.Oil.Oil</definition>
+        <argsstring>()</argsstring>
+        <name>Oil</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="8" bodyend="11"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil_1ac300d0b3094e090ae30f5d652dbca716" compoundref="_engine_config___compare_oil_8cs" startline="11" endline="30">MODS.Utils.EngineConfigurationUtils.Oil.EngineConfig_CompareOil.Compare</referencedby>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Oil.cs" bodystart="6" bodyend="29"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1aeabb22ed805c237ced94fb531f586ca0" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>Employee</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a1bbf85df1665e2b4d95fbb2a3f6c1571" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>EmployeeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a9484dc8326f8aae5319046d7196ffd94" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>Eng</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a98660e464c63b945bedd0c3fce0da302" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>EngId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1ae1cfd4f8d49d996ccab9b22dd179f375" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>Oil</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1afa42c2b083f6477da650b97f38a91764" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilAdded</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1aba42137a8b731570aa1de5a590cef00c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilCellHours</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a7d4c86e48bfb42ec6bde479cf9e6590e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a95218a9119e1af68facde4851f9a0a9d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilMeas</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a93751dc0382bf48d24036b59bd64dfad" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilRemoved</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a0eb84bf6d4827e62fbc41ae85fdb1947" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilTestNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a7ac52faf4138fa53f7cbd00e6852f951" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a0117f64fc3b1459d09acc125e7c21d4e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a03ff289421d8dbb200e984a82a8855eb" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>OilUpdated</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1ac51715d55eb08fe06c06d784e90eeb8d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>TestRecord</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_1a27ff2f60e233696833f9cc81e80c0c8a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Oil</scope><name>TestRecordId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

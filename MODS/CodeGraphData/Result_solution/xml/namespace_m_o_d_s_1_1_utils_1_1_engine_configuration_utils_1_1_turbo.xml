@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo" kind="namespace">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Turbo</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___compare_turbo" prot="public">MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_CompareTurbo</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___load_turbo" prot="public">MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_LoadTurbo</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo" prot="public">MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_SaveTurbo</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo" prot="public">MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_CompareTurbo.cs" line="9" column="1"/>
+  </compounddef>
+</doxygen>

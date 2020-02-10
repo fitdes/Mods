@@ -1,0 +1,123 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs" kind="class" prot="public">
+    <compoundname>MODS::Utils::FormUtils::FormInputs</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs_1a4d97cfdd30287d5d0ceace53e22430ce" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>static JsonResult MODS.Utils.FormUtils.FormInputs.FormInputsMain</definition>
+        <argsstring>(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)</argsstring>
+        <name>FormInputsMain</name>
+        <param>
+          <type>string</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition1</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition2</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition3</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>componentNo</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxComponentNo</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" bodystart="17" bodyend="36"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs_1aaa896adb357d8f04e2777f2c2c9abab3" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.Utils.FormUtils.FormInputs.AutoFills</definition>
+        <argsstring>(string target, string condition1=null, int componentNo=0)</argsstring>
+        <name>AutoFills</name>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition1</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>componentNo</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" line="37" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" bodystart="37" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs_1a9a811438de9d03fb088148509070d20e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string MODS.Utils.FormUtils.FormInputs.DropDowns</definition>
+        <argsstring>(string target, string condition1=null, string condition2=null, string condition3=null, int i=0)</argsstring>
+        <name>DropDowns</name>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition1</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition2</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition3</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>i</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" line="121" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" bodystart="121" bodyend="499"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FormUtils/FormInputs.cs" bodystart="15" bodyend="500"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs_1aaa896adb357d8f04e2777f2c2c9abab3" prot="public" virt="non-virtual"><scope>MODS::Utils::FormUtils::FormInputs</scope><name>AutoFills</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs_1a9a811438de9d03fb088148509070d20e" prot="public" virt="non-virtual"><scope>MODS::Utils::FormUtils::FormInputs</scope><name>DropDowns</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_form_utils_1_1_form_inputs_1a4d97cfdd30287d5d0ceace53e22430ce" prot="public" virt="non-virtual"><scope>MODS::Utils::FormUtils::FormInputs</scope><name>FormInputsMain</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,84 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___compare_eng" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Eng::EngineConfig_CompareEng</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___compare_eng_1a5e684ddc901619dec1c15f12bc41aea7" prot="public" static="yes" mutable="no">
+        <type>static</type>
+        <definition>MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_CompareEng.bool</definition>
+        <argsstring></argsstring>
+        <name>bool</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_CompareEng.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_CompareEng.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___compare_eng_1ad5f6d3d0f562f17ef1aacda2b4b41411" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">TestEngDb.Eng</ref></type>
+        <definition>static TestEngDb.Eng MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_CompareEng.Compare</definition>
+        <argsstring>(int engLoadId, EngineConfig_Eng data, TestEngContext context)</argsstring>
+        <name>Compare</name>
+        <param>
+          <type>int</type>
+          <declname>engLoadId</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng" kindref="compound">EngineConfig_Eng</ref></type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_CompareEng.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_CompareEng.cs" bodystart="12" bodyend="60"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a06597764a9e1c629b6a7b068b0155ad3" compoundref="_engine_config___eng_8cs" startline="22">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.Bore</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a9c2cc6f47384bdfdf30a1a2c5370c8fe" compoundref="_engine_config___eng_8cs" startline="34">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.Capacity</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1aef4147c88ea3ed942f76a4666128e7d7" compoundref="_engine_config___eng_8cs" startline="37">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.CompressionRatio</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a5505f5e7e0705bdd6d2827b6573386c0" compoundref="_engine_config___eng_8cs" startline="31">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.CrankOffset</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a353f4a6cfbd29f13326cd1334b9f1be1" compoundref="_engine_config___eng_8cs" startline="39">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.CrankThrow</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1aa9990792f7530fbd349e34a0a8b02e99" compoundref="_engine_config___eng_8cs" startline="15">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.CylNo</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context_1ae306aca83c698ca213f656b94985f51b" compoundref="_test_eng_context_8cs" startline="42">MODS.Utils.TestEngDb.TestEngContext.Employees</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a47bb8ab3ef90577a5e120073686eece7" compoundref="_engine_config___eng_8cs" startline="12">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.EngDesc</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a2ef7ca2f29354fd024ac2c158d9d7203" compoundref="_engine_config___eng_8cs" startline="10">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.EngNumb</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context_1a24b164427f7a2119e2e455bc7a0749cd" compoundref="_test_eng_context_8cs" startline="45">MODS.Utils.TestEngDb.TestEngContext.EngType</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a27a0c5d622e6de2bef10d032b8b9fba0" compoundref="_engine_config___eng_8cs" startline="41">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.PinOffset</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1ae43cc293c31fab9df72ffa7d9dbd18be" compoundref="_engine_config___eng_8cs" startline="28">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.RodLength</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1a17c0c96d6e8471bff97ce8786169b05a" compoundref="_engine_config___eng_8cs" startline="25">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.Stroke</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___eng_1adfa9e688a6a1be9caf38308c3764dd7e" compoundref="_engine_config___eng_8cs" startline="17">MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_Eng.Type</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_login_session_names_1a0606dcc7cf2763e94779ca4632b6bdca" compoundref="_login_session_names_8cs" startline="9">MODS.Utils.SessionUtils.LoginSessionNames.userName</references>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="185">
+        <label>MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_CompareEng</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___compare_eng"/>
+        <childnode refid="186" relation="usage">
+          <edgelabel>bool</edgelabel>
+        </childnode>
+      </node>
+      <node id="186">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_CompareEng.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_CompareEng.cs" bodystart="10" bodyend="61"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___compare_eng_1a5e684ddc901619dec1c15f12bc41aea7" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Eng::EngineConfig_CompareEng</scope><name>bool</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___compare_eng_1ad5f6d3d0f562f17ef1aacda2b4b41411" prot="private" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Eng::EngineConfig_CompareEng</scope><name>Compare</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

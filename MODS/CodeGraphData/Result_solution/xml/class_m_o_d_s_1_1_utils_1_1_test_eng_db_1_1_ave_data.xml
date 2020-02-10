@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::AveData</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a441855493b812cedcd0d8213f06308ab" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.AveData.AveDataId</definition>
+        <argsstring></argsstring>
+        <name>AveDataId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a8f1c5e3dee137251d5a14598e57e1aab" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.AveData.ChannelNameId</definition>
+        <argsstring></argsstring>
+        <name>ChannelNameId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1adffb137fcbdcef9c04fc250ae3c63368" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.AveData.AveFileId</definition>
+        <argsstring></argsstring>
+        <name>AveFileId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a7cf4d628fd87778839cbc405a1377758" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.AveData.AveData1</definition>
+        <argsstring></argsstring>
+        <name>AveData1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a7dfdde5a074bfc8d5b977809e4804d0e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.AveData.AveDate</definition>
+        <argsstring></argsstring>
+        <name>AveDate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a41a8e02a133d4fdd54efe2560b55f349" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>TimeSpan</type>
+        <definition>TimeSpan MODS.Utils.TestEngDb.AveData.AveTime</definition>
+        <argsstring></argsstring>
+        <name>AveTime</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a4f7e96959dfa868b4c39a73180ba5711" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_file" kindref="compound">AveFile</ref></type>
+        <definition>virtual AveFile MODS.Utils.TestEngDb.AveData.AveFile</definition>
+        <argsstring></argsstring>
+        <name>AveFile</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/AveData.cs" bodystart="6" bodyend="16"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a7cf4d628fd87778839cbc405a1377758" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>AveData1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a441855493b812cedcd0d8213f06308ab" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>AveDataId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a7dfdde5a074bfc8d5b977809e4804d0e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>AveDate</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a4f7e96959dfa868b4c39a73180ba5711" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>AveFile</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1adffb137fcbdcef9c04fc250ae3c63368" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>AveFileId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a41a8e02a133d4fdd54efe2560b55f349" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>AveTime</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_ave_data_1a8f1c5e3dee137251d5a14598e57e1aab" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::AveData</scope><name>ChannelNameId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

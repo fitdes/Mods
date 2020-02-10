@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_eba193157d8e5204e1565e8c27d6b2e3" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils</compoundname>
+    <innerfile refid="_convert_column_names_8cs">ConvertColumnNames.cs</innerfile>
+    <innerfile refid="_get_table_8cs">GetTable.cs</innerfile>
+    <innerfile refid="_l_i_n_q_string_builder_8cs">LINQStringBuilder.cs</innerfile>
+    <innerfile refid="_table_build_8cs">TableBuild.cs</innerfile>
+    <innerfile refid="_table_build_simple_8cs">TableBuildSimple.cs</innerfile>
+    <innerfile refid="_table_column_8cs">TableColumn.cs</innerfile>
+    <innerfile refid="_table_column_lists_8cs">TableColumnLists.cs</innerfile>
+    <innerfile refid="_table_sql_query_8cs">TableSqlQuery.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/"/>
+  </compounddef>
+</doxygen>

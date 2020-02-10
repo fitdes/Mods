@@ -1,0 +1,295 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::CamConfig</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a390207a5d76e24bf61654442924a1292" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamConfig.CamConfigId</definition>
+        <argsstring></argsstring>
+        <name>CamConfigId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1ad6116b8df9cddb4f6324a9513a0d8a9d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamConfig.EngId</definition>
+        <argsstring></argsstring>
+        <name>EngId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a0cb1a24af6d1bf3585d0ee1c6b9d4f4c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamConfig.CamId1</definition>
+        <argsstring></argsstring>
+        <name>CamId1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a23784f86e51af7bec8067de6662b965c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamConfig.CamLoc1</definition>
+        <argsstring></argsstring>
+        <name>CamLoc1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a9e82132c6e5d55a569b0431344fa23fa" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.CamConfig.Mop1</definition>
+        <argsstring></argsstring>
+        <name>Mop1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1ad6722b7ae7e83dd8ed1a7a7944c0b859" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamConfig.CamId2</definition>
+        <argsstring></argsstring>
+        <name>CamId2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a07778b17efbed3a20264a7e6079afb94" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamConfig.CamLoc2</definition>
+        <argsstring></argsstring>
+        <name>CamLoc2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1ac869e4f4f8f29ea8656ea1d7bda10cbd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.CamConfig.Mop2</definition>
+        <argsstring></argsstring>
+        <name>Mop2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a2e8a52063e3517f7484a5b19c49336cf" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamConfig.CamId3</definition>
+        <argsstring></argsstring>
+        <name>CamId3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a637f754eaae5b143c620c040ce2551de" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamConfig.CamLoc3</definition>
+        <argsstring></argsstring>
+        <name>CamLoc3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1aed5da9e07540ebe8a381a2806921b0b4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.CamConfig.Mop3</definition>
+        <argsstring></argsstring>
+        <name>Mop3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a244f945f8ae493a452ecc3253f0ddcbc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamConfig.CamId4</definition>
+        <argsstring></argsstring>
+        <name>CamId4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a85934a5deeffa3395d973131ff40427d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamConfig.CamLoc4</definition>
+        <argsstring></argsstring>
+        <name>CamLoc4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1abe89dc206248d3519d6c1c281319a9c9" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.CamConfig.Mop4</definition>
+        <argsstring></argsstring>
+        <name>Mop4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1aca29afd2ed1c0f6f31d75e8d47c42912" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.CamConfig.CamConfigUpdated</definition>
+        <argsstring></argsstring>
+        <name>CamConfigUpdated</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a43a54fe8db55b5d77d259b16d554c820" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam" kindref="compound">Cam</ref></type>
+        <definition>virtual Cam MODS.Utils.TestEngDb.CamConfig.CamId1Navigation</definition>
+        <argsstring></argsstring>
+        <name>CamId1Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a9281872a75fa8dcabec2596431025cf3" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam" kindref="compound">Cam</ref></type>
+        <definition>virtual Cam MODS.Utils.TestEngDb.CamConfig.CamId2Navigation</definition>
+        <argsstring></argsstring>
+        <name>CamId2Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a81137bb81670ec19a854cd3b762d2cfe" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam" kindref="compound">Cam</ref></type>
+        <definition>virtual Cam MODS.Utils.TestEngDb.CamConfig.CamId3Navigation</definition>
+        <argsstring></argsstring>
+        <name>CamId3Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a70691a762478b073b8b2f86b514f5baa" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam" kindref="compound">Cam</ref></type>
+        <definition>virtual Cam MODS.Utils.TestEngDb.CamConfig.CamId4Navigation</definition>
+        <argsstring></argsstring>
+        <name>CamId4Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a0e9237bca99362480b0e6851afb38d43" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">Eng</ref></type>
+        <definition>virtual Eng MODS.Utils.TestEngDb.CamConfig.Eng</definition>
+        <argsstring></argsstring>
+        <name>Eng</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="28" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamConfig.cs" bodystart="6" bodyend="29"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a390207a5d76e24bf61654442924a1292" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamConfigId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1aca29afd2ed1c0f6f31d75e8d47c42912" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamConfigUpdated</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a0cb1a24af6d1bf3585d0ee1c6b9d4f4c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a43a54fe8db55b5d77d259b16d554c820" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId1Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1ad6722b7ae7e83dd8ed1a7a7944c0b859" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a9281872a75fa8dcabec2596431025cf3" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId2Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a2e8a52063e3517f7484a5b19c49336cf" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a81137bb81670ec19a854cd3b762d2cfe" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId3Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a244f945f8ae493a452ecc3253f0ddcbc" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId4</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a70691a762478b073b8b2f86b514f5baa" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamId4Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a23784f86e51af7bec8067de6662b965c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamLoc1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a07778b17efbed3a20264a7e6079afb94" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamLoc2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a637f754eaae5b143c620c040ce2551de" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamLoc3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a85934a5deeffa3395d973131ff40427d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>CamLoc4</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a0e9237bca99362480b0e6851afb38d43" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>Eng</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1ad6116b8df9cddb4f6324a9513a0d8a9d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>EngId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1a9e82132c6e5d55a569b0431344fa23fa" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>Mop1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1ac869e4f4f8f29ea8656ea1d7bda10cbd" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>Mop2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1aed5da9e07540ebe8a381a2806921b0b4" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>Mop3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_config_1abe89dc206248d3519d6c1c281319a9c9" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamConfig</scope><name>Mop4</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

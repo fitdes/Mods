@@ -1,0 +1,158 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::CamType</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ad58dce742d9d8b7964e5511b09b62e36" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CamType.CamTypeId</definition>
+        <argsstring></argsstring>
+        <name>CamTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ad4ca7c677b7073af7488e665c2ad1bec" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.CamType.CamDuration</definition>
+        <argsstring></argsstring>
+        <name>CamDuration</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1abc92d41b4d22a12747e669905bdb072e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.CamType.CamMaxLift</definition>
+        <argsstring></argsstring>
+        <name>CamMaxLift</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1a7d31784ad0f7316e4daab9788da6cea8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>byte[]</type>
+        <definition>byte [] MODS.Utils.TestEngDb.CamType.CamProfile</definition>
+        <argsstring></argsstring>
+        <name>CamProfile</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1aa3ea21af20d4783a428fd6d3222376bc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamType.CamProfileName</definition>
+        <argsstring></argsstring>
+        <name>CamProfileName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ab7c9dc52427aa4776f064987d738600c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamType.CamType1</definition>
+        <argsstring></argsstring>
+        <name>CamType1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1aef1a6344ced8120601eb04a4cd61e44d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamType.CamPartNo</definition>
+        <argsstring></argsstring>
+        <name>CamPartNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ab15f3e742e0560be9d53b52c0917809d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CamType.CamTypeDesc</definition>
+        <argsstring></argsstring>
+        <name>CamTypeDesc</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="20" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_cam_1_1_engine_comp___cam_session_1a94d167032e1117b028a39147e022838c" compoundref="_engine_comp___cam_session_8cs" startline="9" endline="18">MODS.Utils.EngineComponentsUtils.Cam.EngineComp_CamSession.CamType</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1a5e2096cec27b46fe14efc39841e50354" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam" kindref="compound">Cam</ref> &gt;</type>
+        <definition>virtual ICollection&lt;Cam&gt; MODS.Utils.TestEngDb.CamType.Cam</definition>
+        <argsstring></argsstring>
+        <name>Cam</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1a9bb526d7b41e5250e42172ddceb96b0c" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.CamType.CamType</definition>
+        <argsstring>()</argsstring>
+        <name>CamType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CamType.cs" bodystart="6" bodyend="23"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1a5e2096cec27b46fe14efc39841e50354" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>Cam</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ad4ca7c677b7073af7488e665c2ad1bec" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamDuration</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1abc92d41b4d22a12747e669905bdb072e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamMaxLift</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1aef1a6344ced8120601eb04a4cd61e44d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1a7d31784ad0f7316e4daab9788da6cea8" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamProfile</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1aa3ea21af20d4783a428fd6d3222376bc" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamProfileName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1a9bb526d7b41e5250e42172ddceb96b0c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ab7c9dc52427aa4776f064987d738600c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamType1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ab15f3e742e0560be9d53b52c0917809d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamTypeDesc</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cam_type_1ad58dce742d9d8b7964e5511b09b62e36" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CamType</scope><name>CamTypeId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

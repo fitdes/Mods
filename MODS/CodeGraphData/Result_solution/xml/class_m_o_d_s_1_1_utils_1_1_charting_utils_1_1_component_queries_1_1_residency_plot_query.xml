@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_plot_query" kind="class" prot="public">
+    <compoundname>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyPlotQuery</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_plot_query_1a8b25067258372b1670525b5c2f457124" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref></type>
+        <definition>static EngLinkedResidencySqlResult MODS.Utils.ChartingUtils.ComponentQueries.ResidencyPlotQuery.GenericSelect</definition>
+        <argsstring>(TestEngContext context, int engId, DateTime start, DateTime?end, int?location=null)</argsstring>
+        <name>GenericSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>engId</declname>
+        </param>
+        <param>
+          <type>DateTime</type>
+          <declname>start</declname>
+        </param>
+        <param>
+          <type>DateTime?</type>
+          <declname>end</declname>
+        </param>
+        <param>
+          <type>int?</type>
+          <declname>location</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+<para><ulink url="https://stackoverflow.com/questions/60004141/return-array-from-linq-sql-query-on-80-million-row-table-using-efcore?noredirect=1#comment106175792_60004141">https://stackoverflow.com/questions/60004141/return-array-from-linq-sql-query-on-80-million-row-table-using-efcore?noredirect=1#comment106175792_60004141</ulink> </para>        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyPlotQuery.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyPlotQuery.cs" bodystart="13" bodyend="212"/>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a08595755306206dafd948c6900695ea4" compoundref="_data_classes_8cs" startline="108">MODS.Pages.Services.Charting.Speeds.Minutes</references>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyPlotQuery.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyPlotQuery.cs" bodystart="11" bodyend="213"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_plot_query_1a8b25067258372b1670525b5c2f457124" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyPlotQuery</scope><name>GenericSelect</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries" kind="class" prot="public">
+    <compoundname>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1ab558b7544b9a1019506e8eb682906af8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.InjSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>InjSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="14" bodyend="63"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a47c9eb5ac2b6d0eb79c99e73b67eed84" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.HeaSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>HeaSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="65" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="65" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a038ff73820ca5fdd1080f822d0f8896c" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.DynSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>DynSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="110" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="110" bodyend="179"/>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dyno_details_extended_1a5774609570a939f820d63f7038399a4e" compoundref="_data_classes_8cs" startline="61">MODS.Pages.Services.Charting.DynoDetailsExtended.EndDate</references>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dyno_details_extended_1a9a34528a9e1bd29982a0f88119f45423" compoundref="_data_classes_8cs" startline="60">MODS.Pages.Services.Charting.DynoDetailsExtended.StartDate</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a2dfc400deb3b83dcc14d269e36142ff4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.CamSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>CamSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="181" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="181" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a9a51bb96511eb62e4e86de7947e8dbd1" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.EngSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>EngSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="236" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="236" bodyend="253"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a72cb36db6301e6fcb03c23dc0d575e9b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.GenSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>GenSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="255" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="255" bodyend="265"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1afa27bb24b471b78d5d769e1fce8acf57" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.TurSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>TurSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="267" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="267" bodyend="312"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a538423886aaa558a2eb1bcfa8896439a" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.PisSelect</definition>
+        <argsstring>(TestEngContext context, int itemId)</argsstring>
+        <name>PisSelect</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>itemId</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="314" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="314" bodyend="361"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a0b7a3b0611476158b41b64bb85d73223" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kindref="compound">EngLinkedResidencySqlResult</ref> &gt;</type>
+        <definition>static List&lt;EngLinkedResidencySqlResult&gt; MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.SharedGetCode</definition>
+        <argsstring>(TestEngContext context, List&lt; CompIdEngIdDates &gt; _compConfigIds)</argsstring>
+        <name>SharedGetCode</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_comp_id_eng_id_dates" kindref="compound">CompIdEngIdDates</ref> &gt;</type>
+          <declname>_compConfigIds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="364" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="364" bodyend="377"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a52d230ec7d97379521c9550d0531f784" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>DateTime</type>
+        <definition>static DateTime MODS.Utils.ChartingUtils.ComponentQueries.ResidencyLinqQueries.EndDateCheck</definition>
+        <argsstring>(CompIdEngIdDates result, List&lt; DateTime &gt; altDates)</argsstring>
+        <name>EndDateCheck</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_comp_id_eng_id_dates" kindref="compound">CompIdEngIdDates</ref></type>
+          <declname>result</declname>
+        </param>
+        <param>
+          <type>List&lt; DateTime &gt;</type>
+          <declname>altDates</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="379" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="379" bodyend="401"/>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_comp_id_eng_id_dates_1a6f75fc1fafd38b562dd0bb77ae5f1d23" compoundref="_data_classes_8cs" startline="17">MODS.Pages.Services.Charting.CompIdEngIdDates.End</references>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_comp_id_eng_id_dates_1a91aea4f7570c25bfc005dc6e569e10c6" compoundref="_data_classes_8cs" startline="16">MODS.Pages.Services.Charting.CompIdEngIdDates.Start</references>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ComponentQueries/ResidencyLinqQueries.cs" bodystart="12" bodyend="402"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a2dfc400deb3b83dcc14d269e36142ff4" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>CamSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a038ff73820ca5fdd1080f822d0f8896c" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>DynSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a52d230ec7d97379521c9550d0531f784" prot="private" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>EndDateCheck</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a9a51bb96511eb62e4e86de7947e8dbd1" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>EngSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a72cb36db6301e6fcb03c23dc0d575e9b" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>GenSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a47c9eb5ac2b6d0eb79c99e73b67eed84" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>HeaSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1ab558b7544b9a1019506e8eb682906af8" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>InjSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a538423886aaa558a2eb1bcfa8896439a" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>PisSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1a0b7a3b0611476158b41b64bb85d73223" prot="private" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>SharedGetCode</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_linq_queries_1afa27bb24b471b78d5d769e1fce8acf57" prot="public" virt="non-virtual"><scope>MODS::Utils::ChartingUtils::ComponentQueries::ResidencyLinqQueries</scope><name>TurSelect</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

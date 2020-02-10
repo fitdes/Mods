@@ -1,0 +1,66 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component" kind="class" prot="public">
+    <compoundname>MODS::Pages::Components::UserData::UserDataViewComponent</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">ViewComponent</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component_1adae87eb0aef6710b2917870b1dd80ff4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Pages.Components.UserData.UserDataViewComponent.UserDataViewComponent</definition>
+        <argsstring>()</argsstring>
+        <name>UserDataViewComponent</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData/UserDataViewComponent.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData/UserDataViewComponent.cs" bodystart="11" bodyend="11"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component_1a4b9d6d576da5d4e68114c35508d1a31a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IViewComponentResult</type>
+        <definition>IViewComponentResult MODS.Pages.Components.UserData.UserDataViewComponent.Invoke</definition>
+        <argsstring>()</argsstring>
+        <name>Invoke</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData/UserDataViewComponent.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData/UserDataViewComponent.cs" bodystart="13" bodyend="24"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="657">
+        <label>MODS.Pages.Components.UserData.UserDataViewComponent</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component"/>
+        <childnode refid="658" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="658">
+        <label>ViewComponent</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="659">
+        <label>MODS.Pages.Components.UserData.UserDataViewComponent</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component"/>
+        <childnode refid="660" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="660">
+        <label>ViewComponent</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData/UserDataViewComponent.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData/UserDataViewComponent.cs" bodystart="9" bodyend="25"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component_1a4b9d6d576da5d4e68114c35508d1a31a" prot="public" virt="non-virtual"><scope>MODS::Pages::Components::UserData::UserDataViewComponent</scope><name>Invoke</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_components_1_1_user_data_1_1_user_data_view_component_1adae87eb0aef6710b2917870b1dd80ff4" prot="public" virt="non-virtual"><scope>MODS::Pages::Components::UserData::UserDataViewComponent</scope><name>UserDataViewComponent</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -60,7 +60,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Pages\Services\OilSample\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

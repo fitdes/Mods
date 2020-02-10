@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_dashboard_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::DashboardModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_dashboard_model_1afae473044df791e12b7b47e71db0996b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>JsonResult MODS.Pages.DashboardModel.OnPostGetCellData</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostGetCellData</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" bodystart="18" bodyend="74"/>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dashboard_cell_overview_1a64c455793f9d683abd1b6033dbc52340" compoundref="_data_classes_8cs" startline="117">MODS.Pages.Services.Charting.DashboardCellOverview.engNo</references>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dashboard_cell_overview_1ad64101c6d8bbeda1ed9532067990d189" compoundref="_data_classes_8cs" startline="118">MODS.Pages.Services.Charting.DashboardCellOverview.Project</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_dashboard_model_1a82464e09bafa9e806df51dada3aef459" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>JsonResult MODS.Pages.DashboardModel.OnPostGetServiceStatus</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostGetServiceStatus</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" line="130" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" bodystart="130" bodyend="137"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_dashboard_model_1a0902c0e0fd485944df50e4f3c6594e4c" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>decimal</type>
+        <definition>decimal MODS.Pages.DashboardModel.query</definition>
+        <argsstring>(string channel, int cell, TestEngContext context, DateTime thisDate)</argsstring>
+        <name>query</name>
+        <param>
+          <type>string</type>
+          <declname>channel</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>cell</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <param>
+          <type>DateTime</type>
+          <declname>thisDate</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" line="76" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" bodystart="76" bodyend="128"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="102">
+        <label>MODS.Pages.DashboardModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_dashboard_model"/>
+        <childnode refid="103" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="103">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="104">
+        <label>MODS.Pages.DashboardModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_dashboard_model"/>
+        <childnode refid="105" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="105">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Dashboard.cshtml.cs" bodystart="16" bodyend="138"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_dashboard_model_1afae473044df791e12b7b47e71db0996b" prot="public" virt="non-virtual"><scope>MODS::Pages::DashboardModel</scope><name>OnPostGetCellData</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_dashboard_model_1a82464e09bafa9e806df51dada3aef459" prot="public" virt="non-virtual"><scope>MODS::Pages::DashboardModel</scope><name>OnPostGetServiceStatus</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_dashboard_model_1a0902c0e0fd485944df50e4f3c6594e4c" prot="private" virt="non-virtual"><scope>MODS::Pages::DashboardModel</scope><name>query</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

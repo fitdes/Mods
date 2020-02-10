@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::EngineComponents::NewBoost::NewBoostModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a4eead93ad64b29706b5dbac02c012d39" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_turbo_1_1_engine_comp___turbo" kindref="compound">EngineComp_Turbo</ref></type>
+        <definition>EngineComp_Turbo MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel.turbo</definition>
+        <argsstring></argsstring>
+        <name>turbo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1af5c39133c4eb6c388c7cc3c94ab3f2ea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel.LoadTurbo</definition>
+        <argsstring>()</argsstring>
+        <name>LoadTurbo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" bodystart="19" bodyend="58"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a38a73a5591a3e94db9f1d5c6045cd645" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel.SaveTurbo</definition>
+        <argsstring>()</argsstring>
+        <name>SaveTurbo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" line="59" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" bodystart="59" bodyend="134"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a9edb99b30d323e01c5b88bc26e1a5fb6" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>JsonResult MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel.OnPostAJAX</definition>
+        <argsstring>(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)</argsstring>
+        <name>OnPostAJAX</name>
+        <param>
+          <type>string</type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>target</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition1</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition2</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>condition3</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>componentNo</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>maxComponentNo</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" line="136" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" bodystart="136" bodyend="139"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a71b86ecfaf36a366262f34e3ca975577" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel.OnPostSubmit</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostSubmit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" line="140" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" bodystart="140" bodyend="160"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="421">
+        <label>MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model"/>
+        <childnode refid="422" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="422">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="423">
+        <label>MODS.Pages.Services.EngineComponents.NewBoost.NewBoostModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model"/>
+        <childnode refid="424" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="424">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost/NewBoost.cshtml.cs" bodystart="14" bodyend="161"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1af5c39133c4eb6c388c7cc3c94ab3f2ea" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewBoost::NewBoostModel</scope><name>LoadTurbo</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a9edb99b30d323e01c5b88bc26e1a5fb6" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewBoost::NewBoostModel</scope><name>OnPostAJAX</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a71b86ecfaf36a366262f34e3ca975577" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewBoost::NewBoostModel</scope><name>OnPostSubmit</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a38a73a5591a3e94db9f1d5c6045cd645" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewBoost::NewBoostModel</scope><name>SaveTurbo</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_boost_1_1_new_boost_model_1a4eead93ad64b29706b5dbac02c012d39" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewBoost::NewBoostModel</scope><name>turbo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

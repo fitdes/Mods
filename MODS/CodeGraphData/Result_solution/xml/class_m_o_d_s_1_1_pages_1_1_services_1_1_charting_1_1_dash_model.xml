@@ -1,0 +1,365 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::DashModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data" prot="public">MODS::Pages::Services::Charting::DashModel::ChartData</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_global" prot="public">MODS::Pages::Services::Charting::DashModel::ChartDataGlobal</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_global_data" prot="public">MODS::Pages::Services::Charting::DashModel::GlobalData</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data" prot="public">MODS::Pages::Services::Charting::DashModel::ResidencyData</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_response_message" prot="public">MODS::Pages::Services::Charting::DashModel::ResponseMessage</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data" prot="public">MODS::Pages::Services::Charting::DashModel::SpeedGroupData</innerclass>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a97e423d93b84c4ef0852d2d5f1426655" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+        <definition>readonly TestEngContext MODS.Pages.Services.Charting.DashModel.databaseManager</definition>
+        <argsstring></argsstring>
+        <name>databaseManager</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1ad7713b229b8187f60b768ac07c4491ff" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data" kindref="compound">ChartData</ref></type>
+        <definition>ChartData MODS.Pages.Services.Charting.DashModel.Chart_Data</definition>
+        <argsstring></argsstring>
+        <name>Chart_Data</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="48" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a1273e50393f49450d2668fefaa199c53" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data" kindref="compound">LiveData</ref></type>
+        <definition>LiveData MODS.Pages.Services.Charting.DashModel.Live_Data</definition>
+        <argsstring></argsstring>
+        <name>Live_Data</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="50" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a3152383d51f90c29fc8a92e7886a86d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Pages.Services.Charting.DashModel.DashModel</definition>
+        <argsstring>(TestEngContext databaseManagerContext)</argsstring>
+        <name>DashModel</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>databaseManagerContext</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="31" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="31" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a8d6bfb93e1e1049fbd9ccdd8ff1181e2" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.Charting.DashModel.OnPostBindChartData</definition>
+        <argsstring>(string column, string locID, string from, string to)</argsstring>
+        <name>OnPostBindChartData</name>
+        <param>
+          <type>string</type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>locID</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="59" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="59" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1abbb5e9efa2bca339b21673941253c8eb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.Charting.DashModel.OnPostExportAllData</definition>
+        <argsstring>(string locID, string from, string to)</argsstring>
+        <name>OnPostExportAllData</name>
+        <param>
+          <type>string</type>
+          <declname>locID</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>from</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>to</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="73" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="73" bodyend="83"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a216306dee8d24b87fb576765476d16d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.Charting.DashModel.OnPostAddSection</definition>
+        <argsstring>(int section, string selectedCell=null)</argsstring>
+        <name>OnPostAddSection</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>selectedCell</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="85" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="85" bodyend="94"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a8edb804a405fc7ebff71af71dd2c8045" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.ChannelDropDownHTML</definition>
+        <argsstring>()</argsstring>
+        <name>ChannelDropDownHTML</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="104" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="104" bodyend="113"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a96dd3021a7fd37a6493d555c4b9431d7" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.CellDropDownHTML</definition>
+        <argsstring>()</argsstring>
+        <name>CellDropDownHTML</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="115" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="115" bodyend="123"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1ab2aa735bc53f0a9ad635c1bf6d1b0aff" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data" kindref="compound">ChartData</ref> &gt;</type>
+        <definition>List&lt;ChartData&gt; MODS.Pages.Services.Charting.DashModel.ItemSelected</definition>
+        <argsstring>(string channel)</argsstring>
+        <name>ItemSelected</name>
+        <param>
+          <type>string</type>
+          <declname>channel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="130" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="130" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1af323b884043de2840af0458448f2f032" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.BuildChartConfigOpener</definition>
+        <argsstring>(int section)</argsstring>
+        <name>BuildChartConfigOpener</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="208" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="208" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a7cb1022ffe76de203f8473f2ddd4d4a4" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.BuildSeriesConfig</definition>
+        <argsstring>(int section, string selectedCell)</argsstring>
+        <name>BuildSeriesConfig</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>selectedCell</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="213" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="213" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a8ec9a76c4188d0c46d8316bede1c65ea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.BuildSeriesConfigCloser</definition>
+        <argsstring>(int section)</argsstring>
+        <name>BuildSeriesConfigCloser</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="231" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="231" bodyend="234"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a371e9c582011c25d4689f557f6f95023" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.BuildChartAccordion</definition>
+        <argsstring>(int section)</argsstring>
+        <name>BuildChartAccordion</name>
+        <param>
+          <type>int</type>
+          <declname>section</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="236" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="236" bodyend="239"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1aa4cb1896c6414eeb2d5e01384edee2be" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void MODS.Pages.Services.Charting.DashModel.ChannelSelection</definition>
+        <argsstring>(object sender, EventArgs e)</argsstring>
+        <name>ChannelSelection</name>
+        <param>
+          <type>object</type>
+          <declname>sender</declname>
+        </param>
+        <param>
+          <type>EventArgs</type>
+          <declname>e</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="54" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="54" bodyend="57"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1ab192bd2ccdbfe55f56f58c045c09d64b" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.CommonDD</definition>
+        <argsstring>(List&lt; string &gt; items)</argsstring>
+        <name>CommonDD</name>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>items</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="125" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="125" bodyend="128"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="106">
+        <label>MODS.Pages.Services.Charting.DashModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model"/>
+        <childnode refid="107" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="107">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="111">
+        <label>DbContext</label>
+      </node>
+      <node id="108">
+        <label>MODS.Pages.Services.Charting.DashModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model"/>
+        <childnode refid="109" relation="public-inheritance">
+        </childnode>
+        <childnode refid="110" relation="usage">
+          <edgelabel>databaseManager</edgelabel>
+        </childnode>
+      </node>
+      <node id="109">
+        <label>PageModel</label>
+      </node>
+      <node id="110">
+        <label>MODS.Utils.TestEngDb.TestEngContext</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context"/>
+        <childnode refid="111" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="21" bodyend="240"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a371e9c582011c25d4689f557f6f95023" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>BuildChartAccordion</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1af323b884043de2840af0458448f2f032" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>BuildChartConfigOpener</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a7cb1022ffe76de203f8473f2ddd4d4a4" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>BuildSeriesConfig</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a8ec9a76c4188d0c46d8316bede1c65ea" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>BuildSeriesConfigCloser</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a96dd3021a7fd37a6493d555c4b9431d7" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>CellDropDownHTML</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a8edb804a405fc7ebff71af71dd2c8045" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>ChannelDropDownHTML</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1aa4cb1896c6414eeb2d5e01384edee2be" prot="protected" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>ChannelSelection</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1ad7713b229b8187f60b768ac07c4491ff" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>Chart_Data</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1ab192bd2ccdbfe55f56f58c045c09d64b" prot="private" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>CommonDD</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a3152383d51f90c29fc8a92e7886a86d7" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>DashModel</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a97e423d93b84c4ef0852d2d5f1426655" prot="private" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>databaseManager</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1ab2aa735bc53f0a9ad635c1bf6d1b0aff" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>ItemSelected</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a1273e50393f49450d2668fefaa199c53" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>Live_Data</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a216306dee8d24b87fb576765476d16d9" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>OnPostAddSection</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1a8d6bfb93e1e1049fbd9ccdd8ff1181e2" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>OnPostBindChartData</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1abbb5e9efa2bca339b21673941253c8eb" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel</scope><name>OnPostExportAllData</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

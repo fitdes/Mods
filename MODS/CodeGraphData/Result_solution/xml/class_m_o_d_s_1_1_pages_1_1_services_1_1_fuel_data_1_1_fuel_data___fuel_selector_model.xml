@@ -1,0 +1,177 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1a7c8a009399b2a625a1a465c94138d71c" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+        <definition>readonly TestEngContext MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel._context</definition>
+        <argsstring></argsstring>
+        <name>_context</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1ae9619c7d907f245e0411071698f86877" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type" kindref="compound">FuelType</ref></type>
+        <definition>FuelType MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel.FuelType</definition>
+        <argsstring></argsstring>
+        <name>FuelType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="30" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1ace5bcfaf1efc1426f44e7c6fe85c464f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel.FuelData_FuelSelectorModel</definition>
+        <argsstring>(TestEngContext context)</argsstring>
+        <name>FuelData_FuelSelectorModel</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="18" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1ac625a996c19a50ac35a2b53d620f39ea" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel.OnGet</definition>
+        <argsstring>()</argsstring>
+        <name>OnGet</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="23" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1a58969b94bbb039219dcb9c7929b96f5f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task&lt; IActionResult &gt;</type>
+        <definition>async Task&lt;IActionResult&gt; MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel.OnPostAsync</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostAsync</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="32" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="32" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1a6a9dbf54a9ed70d1641856ffbc0a9fcf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel.OnPostSubmit</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostSubmit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="45" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="45" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1aeac854547471e8d825d89fb8d84f28d5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>JsonResult MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel.OnPostBuildTable</definition>
+        <argsstring>(string sortFilter, string column, string[] values, string tableType, string tableName=&quot;Fuel&quot;)</argsstring>
+        <name>OnPostBuildTable</name>
+        <param>
+          <type>string</type>
+          <declname>sortFilter</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type>string[]</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>tableType</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>tableName</declname>
+          <defval>&quot;Fuel&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="56" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="56" bodyend="60"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="305">
+        <label>PageModel</label>
+      </node>
+      <node id="304">
+        <label>MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model"/>
+        <childnode refid="305" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="309">
+        <label>DbContext</label>
+      </node>
+      <node id="307">
+        <label>PageModel</label>
+      </node>
+      <node id="308">
+        <label>MODS.Utils.TestEngDb.TestEngContext</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context"/>
+        <childnode refid="309" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="306">
+        <label>MODS.Pages.Services.FuelData.FuelData_FuelSelectorModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model"/>
+        <childnode refid="307" relation="public-inheritance">
+        </childnode>
+        <childnode refid="308" relation="usage">
+          <edgelabel>_context</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelector.cshtml.cs" bodystart="14" bodyend="61"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1a7c8a009399b2a625a1a465c94138d71c" prot="private" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>_context</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1ace5bcfaf1efc1426f44e7c6fe85c464f" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>FuelData_FuelSelectorModel</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1ae9619c7d907f245e0411071698f86877" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>FuelType</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1ac625a996c19a50ac35a2b53d620f39ea" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>OnGet</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1a58969b94bbb039219dcb9c7929b96f5f" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>OnPostAsync</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1aeac854547471e8d825d89fb8d84f28d5" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>OnPostBuildTable</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_model_1a6a9dbf54a9ed70d1641856ffbc0a9fcf" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorModel</scope><name>OnPostSubmit</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

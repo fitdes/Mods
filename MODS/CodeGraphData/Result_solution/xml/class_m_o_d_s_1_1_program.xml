@@ -1,0 +1,53 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_program" kind="class" prot="public">
+    <compoundname>MODS::Program</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_program_1aaaaa4dd6e5498584dc6eb5d67b1431ce" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void MODS.Program.Main</definition>
+        <argsstring>(string[] args)</argsstring>
+        <name>Main</name>
+        <param>
+          <type>string[]</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Program.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Program.cs" bodystart="16" bodyend="19"/>
+        <references refid="class_m_o_d_s_1_1_program_1a34ab9bee36ffdb2d9fe8a3ce40d869c2">MODS.Program.CreateWebHostBuilder</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_program_1a34ab9bee36ffdb2d9fe8a3ce40d869c2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>IWebHostBuilder</type>
+        <definition>static IWebHostBuilder MODS.Program.CreateWebHostBuilder</definition>
+        <argsstring>(string[] args)</argsstring>
+        <name>CreateWebHostBuilder</name>
+        <param>
+          <type>string[]</type>
+          <declname>args</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Program.cs" line="21" column="1"/>
+        <referencedby refid="class_m_o_d_s_1_1_program_1aaaaa4dd6e5498584dc6eb5d67b1431ce" compoundref="_program_8cs" startline="16" endline="19">MODS.Program.Main</referencedby>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Program.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Program.cs" bodystart="14" bodyend="24"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_program_1a34ab9bee36ffdb2d9fe8a3ce40d869c2" prot="public" virt="non-virtual"><scope>MODS::Program</scope><name>CreateWebHostBuilder</name></member>
+      <member refid="class_m_o_d_s_1_1_program_1aaaaa4dd6e5498584dc6eb5d67b1431ce" prot="public" virt="non-virtual"><scope>MODS::Program</scope><name>Main</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

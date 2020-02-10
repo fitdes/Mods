@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___load_coolant" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Coolant::EngineConfig_LoadCoolant</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___load_coolant_1a95f7f31d6ed64a72b75347c24a397844" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void MODS.Utils.EngineConfigurationUtils.Coolant.EngineConfig_LoadCoolant.Load</definition>
+        <argsstring>(TestEngDb.Coolant coolant)</argsstring>
+        <name>Load</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_coolant" kindref="compound">TestEngDb.Coolant</ref></type>
+          <declname>coolant</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Coolant/EngineConfig_LoadCoolant.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Coolant/EngineConfig_LoadCoolant.cs" bodystart="8" bodyend="14"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Coolant/EngineConfig_LoadCoolant.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Coolant/EngineConfig_LoadCoolant.cs" bodystart="6" bodyend="15"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___load_coolant_1a95f7f31d6ed64a72b75347c24a397844" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Coolant::EngineConfig_LoadCoolant</scope><name>Load</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

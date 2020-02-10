@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::ChannelTypeV2</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1aa46aa9feede2026eba65e0005035279b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.ChannelTypeV2.ChannelTypeId</definition>
+        <argsstring></argsstring>
+        <name>ChannelTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1af0f07f0b76dc54fb670504a03a1bc377" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.ChannelTypeV2.ChannelType</definition>
+        <argsstring></argsstring>
+        <name>ChannelType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1ad308923d4525ab474942a12f389fd858" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.ChannelTypeV2.ChannelNumber</definition>
+        <argsstring></argsstring>
+        <name>ChannelNumber</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a02270d74de01f828f41f93d0fe0ea1c5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.ChannelTypeV2.ChannelTypesId</definition>
+        <argsstring></argsstring>
+        <name>ChannelTypesId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a713a1f362c509c9ce23e2cb226ca9375" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.ChannelTypeV2.ChannelCompatibilityId</definition>
+        <argsstring></argsstring>
+        <name>ChannelCompatibilityId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a111b4bf87d9ad52a3ba47f8d13c22982" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility" kindref="compound">ChannelCompatibility</ref></type>
+        <definition>virtual ChannelCompatibility MODS.Utils.TestEngDb.ChannelTypeV2.ChannelCompatibility</definition>
+        <argsstring></argsstring>
+        <name>ChannelCompatibility</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a8885d0d30a54d0387bbb5921d35959c8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_types" kindref="compound">ChannelTypes</ref></type>
+        <definition>virtual ChannelTypes MODS.Utils.TestEngDb.ChannelTypeV2.ChannelTypes</definition>
+        <argsstring></argsstring>
+        <name>ChannelTypes</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1af815d4d4ef9b1ced3047f840e8c71fbf" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_controller" kindref="compound">CellChangeController</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangeController&gt; MODS.Utils.TestEngDb.ChannelTypeV2.CellChangeController</definition>
+        <argsstring></argsstring>
+        <name>CellChangeController</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1ade425c82a5e8e9beb66242f9ce7d5da5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.ChannelTypeV2.ChannelTypeV2</definition>
+        <argsstring>()</argsstring>
+        <name>ChannelTypeV2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelTypeV2.cs" bodystart="6" bodyend="22"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1af815d4d4ef9b1ced3047f840e8c71fbf" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>CellChangeController</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a111b4bf87d9ad52a3ba47f8d13c22982" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelCompatibility</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a713a1f362c509c9ce23e2cb226ca9375" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelCompatibilityId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1ad308923d4525ab474942a12f389fd858" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelNumber</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1af0f07f0b76dc54fb670504a03a1bc377" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1aa46aa9feede2026eba65e0005035279b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a8885d0d30a54d0387bbb5921d35959c8" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelTypes</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1a02270d74de01f828f41f93d0fe0ea1c5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelTypesId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_type_v2_1ade425c82a5e8e9beb66242f9ce7d5da5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelTypeV2</scope><name>ChannelTypeV2</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

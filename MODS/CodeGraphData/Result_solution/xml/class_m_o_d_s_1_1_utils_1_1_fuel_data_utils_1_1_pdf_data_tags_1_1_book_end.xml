@@ -1,0 +1,163 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end" kind="class" prot="public">
+    <compoundname>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a570c7b0cf9c44a7bb524d3c17c64bd7c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.Column</definition>
+        <argsstring></argsstring>
+        <name>Column</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1afe8429e608ed0f66f981095b6471df96" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.StrStart</definition>
+        <argsstring></argsstring>
+        <name>StrStart</name>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a7b70ca9d177c2dc9e8f4cdcdec594780" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.StrEnd</definition>
+        <argsstring></argsstring>
+        <name>StrEnd</name>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a83995fc4533ea1102d62ea778c3a227e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.StrMiddle</definition>
+        <argsstring></argsstring>
+        <name>StrMiddle</name>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a0aec138b3dd427e4d8ef530a27c88efc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.Chars</definition>
+        <argsstring></argsstring>
+        <name>Chars</name>
+        <initializer>= string.Empty</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a74a05d6987f5b9b2feb7722d1e8a1e4f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>double</type>
+        <definition>double MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.LimMin</definition>
+        <argsstring></argsstring>
+        <name>LimMin</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a14c90afafd68eec35b47f6291b155fa4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>double</type>
+        <definition>double MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.LimMax</definition>
+        <argsstring></argsstring>
+        <name>LimMax</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1acdc945c8539424d2985f66c7691f20df" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.FuelDataUtils.PdfDataTags.BookEnd.BookEnd</definition>
+        <argsstring>(string column, string strStart, string strMiddle, string strEnd, int chars, double limMin=-99999, double limMax=99999)</argsstring>
+        <name>BookEnd</name>
+        <param>
+          <type>string</type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>strStart</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>strMiddle</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>strEnd</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>chars</declname>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>limMin</declname>
+          <defval>-99999</defval>
+        </param>
+        <param>
+          <type>double</type>
+          <declname>limMax</declname>
+          <defval>99999</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="17" bodyend="26"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="8" bodyend="27"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1acdc945c8539424d2985f66c7691f20df" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>BookEnd</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a0aec138b3dd427e4d8ef530a27c88efc" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>Chars</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a570c7b0cf9c44a7bb524d3c17c64bd7c" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>Column</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a14c90afafd68eec35b47f6291b155fa4" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>LimMax</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a74a05d6987f5b9b2feb7722d1e8a1e4f" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>LimMin</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a7b70ca9d177c2dc9e8f4cdcdec594780" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>StrEnd</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1a83995fc4533ea1102d62ea778c3a227e" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>StrMiddle</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end_1afe8429e608ed0f66f981095b6471df96" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::BookEnd</scope><name>StrStart</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

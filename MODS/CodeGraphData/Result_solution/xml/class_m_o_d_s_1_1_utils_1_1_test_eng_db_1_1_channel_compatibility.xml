@@ -1,0 +1,101 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::ChannelCompatibility</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1accb53f6b3e5f81c76b0f0fe045f83ac5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.ChannelCompatibility.ChannelCompatibilityId</definition>
+        <argsstring></argsstring>
+        <name>ChannelCompatibilityId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a472812d90ccc384983b5ac683e735a13" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>short</type>
+        <definition>short MODS.Utils.TestEngDb.ChannelCompatibility.IsPuma</definition>
+        <argsstring></argsstring>
+        <name>IsPuma</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a73d650cb887f533c01292f8363743d14" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>short</type>
+        <definition>short MODS.Utils.TestEngDb.ChannelCompatibility.IsCadet</definition>
+        <argsstring></argsstring>
+        <name>IsCadet</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a03644e572633860fae8860ce96fa3919" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>short</type>
+        <definition>short MODS.Utils.TestEngDb.ChannelCompatibility.IsDsg</definition>
+        <argsstring></argsstring>
+        <name>IsDsg</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a13f9c7e3929dc19dd2b567a9c360ece5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_change_channels" kindref="compound">CellChangeChannels</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangeChannels&gt; MODS.Utils.TestEngDb.ChannelCompatibility.CellChangeChannels</definition>
+        <argsstring></argsstring>
+        <name>CellChangeChannels</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a8e6f6e5654f124314a49cb100bd4802a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.ChannelCompatibility.ChannelCompatibility</definition>
+        <argsstring>()</argsstring>
+        <name>ChannelCompatibility</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ChannelCompatibility.cs" bodystart="6" bodyend="19"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a13f9c7e3929dc19dd2b567a9c360ece5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelCompatibility</scope><name>CellChangeChannels</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a8e6f6e5654f124314a49cb100bd4802a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelCompatibility</scope><name>ChannelCompatibility</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1accb53f6b3e5f81c76b0f0fe045f83ac5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelCompatibility</scope><name>ChannelCompatibilityId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a73d650cb887f533c01292f8363743d14" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelCompatibility</scope><name>IsCadet</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a03644e572633860fae8860ce96fa3919" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelCompatibility</scope><name>IsDsg</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_channel_compatibility_1a472812d90ccc384983b5ac683e735a13" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ChannelCompatibility</scope><name>IsPuma</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

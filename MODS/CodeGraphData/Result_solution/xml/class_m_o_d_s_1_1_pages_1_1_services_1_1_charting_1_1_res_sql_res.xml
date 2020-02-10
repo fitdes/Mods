@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::ResSqlRes</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1a9e328ee77b46d975638d6c537cf9b65c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.ResSqlRes.TorqueBracket</definition>
+        <argsstring></argsstring>
+        <name>TorqueBracket</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="97" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="97" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1a2c79a31d9e4be7e3c8a3e2d7dfad6210" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.ResSqlRes.TorqueMin</definition>
+        <argsstring></argsstring>
+        <name>TorqueMin</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="98" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1ab876dce27a0e103990ccf4a89d4dd0d8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.ResSqlRes.TorqueMax</definition>
+        <argsstring></argsstring>
+        <name>TorqueMax</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="99" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="99" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1a0efd032d565d4faec9a9a971f1d28d7d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds" kindref="compound">Speeds</ref> &gt;</type>
+        <definition>List&lt;Speeds&gt; MODS.Pages.Services.Charting.ResSqlRes.Speeds</definition>
+        <argsstring></argsstring>
+        <name>Speeds</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="100" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="96" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="95" bodyend="101"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1a0efd032d565d4faec9a9a971f1d28d7d" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::ResSqlRes</scope><name>Speeds</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1a9e328ee77b46d975638d6c537cf9b65c" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::ResSqlRes</scope><name>TorqueBracket</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1ab876dce27a0e103990ccf4a89d4dd0d8" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::ResSqlRes</scope><name>TorqueMax</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res_1a2c79a31d9e4be7e3c8a3e2d7dfad6210" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::ResSqlRes</scope><name>TorqueMin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

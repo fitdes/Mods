@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build" kind="class" prot="public">
+    <compoundname>MODS::Utils::TableUtils::TableBuild</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" prot="public" static="yes" mutable="no">
+        <type>static</type>
+        <definition>MODS.Utils.TableUtils.TableBuild.string</definition>
+        <argsstring></argsstring>
+        <name>string</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableBuild.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableBuild.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1a0ef8816a490a70cf999a9f4b3a55b5c2" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.TableBuild.Build</definition>
+        <argsstring>(string tableName, string tableType, string sortFilter=null, string column=null, string[] values=null)</argsstring>
+        <name>Build</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" kindref="member">string</ref></type>
+          <declname>tableName</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" kindref="member">string</ref></type>
+          <declname>tableType</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" kindref="member">string</ref></type>
+          <declname>sortFilter</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" kindref="member">string</ref></type>
+          <declname>column</declname>
+          <defval>null</defval>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" kindref="member">string</ref>[]</type>
+          <declname>values</declname>
+          <defval>null</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableBuild.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableBuild.cs" bodystart="11" bodyend="267"/>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_test_record_1_1_engine_test_record_form_model_1a422c56bcb4cba4cdd1a284d7f22a29eb" compoundref="_engine_test_record_form_8cshtml_8cs" startline="211" endline="242">MODS.Pages.Services.EngineTestRecord.EngineTestRecordFormModel.OnPostBuildTable</referencedby>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="589">
+        <label>MODS.Utils.TableUtils.TableBuild</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build"/>
+        <childnode refid="590" relation="usage">
+          <edgelabel>string</edgelabel>
+        </childnode>
+      </node>
+      <node id="590">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableBuild.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableBuild.cs" bodystart="9" bodyend="268"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1a0ef8816a490a70cf999a9f4b3a55b5c2" prot="private" virt="non-virtual"><scope>MODS::Utils::TableUtils::TableBuild</scope><name>Build</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_build_1add303d0514fbb815d1cbc0a01f2535f3" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::TableBuild</scope><name>string</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

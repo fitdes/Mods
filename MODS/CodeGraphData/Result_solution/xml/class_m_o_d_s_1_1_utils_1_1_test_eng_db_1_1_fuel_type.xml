@@ -1,0 +1,604 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::FuelType</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a6c0e6840be95b6b1d34e58dc7a53754a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.FuelType.FuelTypeId</definition>
+        <argsstring></argsstring>
+        <name>FuelTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ab9847c549aac76c3ea2399fdc45b03f9" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.FuelType.FuelType1</definition>
+        <argsstring></argsstring>
+        <name>FuelType1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="9" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_p_d_f_to_parameters_1a252b8089fc5ced8a7a7de503c718be34" compoundref="_fuel_p_d_f_to_parameters_8cs" startline="9" endline="93">MODS.Utils.FuelDataUtils.FuelPDFToParameters.Assign</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1af0bbda770acbcba65069bec1ffee25c8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.FuelType.FuelBlendNo</definition>
+        <argsstring></argsstring>
+        <name>FuelBlendNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a638751415e8caaa32b6e8cf4f956badd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.FuelType.FuelTypeUpdated</definition>
+        <argsstring></argsstring>
+        <name>FuelTypeUpdated</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ae346a7d05d1117b3c9c01d69bf3b8ebc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.FuelType.PdfName</definition>
+        <argsstring></argsstring>
+        <name>PdfName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a1b8c532417982b2086e286695bd8d173" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>byte[]</type>
+        <definition>byte [] MODS.Utils.TestEngDb.FuelType.PdfBytes</definition>
+        <argsstring></argsstring>
+        <name>PdfBytes</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a02465299ab7a20361b0e2be3eed48bff" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.FuelType.TankTypeId</definition>
+        <argsstring></argsstring>
+        <name>TankTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a742634af0bb974ac33a5abcea9ffb8d1" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Ron</definition>
+        <argsstring></argsstring>
+        <name>Ron</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aed3e6b9b24154b6eece17ade14798fc8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Mon</definition>
+        <argsstring></argsstring>
+        <name>Mon</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a0138864619434f21e841a66650bd4d79" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Density</definition>
+        <argsstring></argsstring>
+        <name>Density</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a20602500898111f0dcb5e0bc7d88e7b9" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Sulfur</definition>
+        <argsstring></argsstring>
+        <name>Sulfur</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a21622a24523d23ea21e72072dd41f972" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Ethanol</definition>
+        <argsstring></argsstring>
+        <name>Ethanol</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a2cbd61ae121c48fa0c2fcde0193a7435" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Carbon</definition>
+        <argsstring></argsstring>
+        <name>Carbon</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1abed0247a4b91506482aa60e85553a31f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Hydrogen</definition>
+        <argsstring></argsstring>
+        <name>Hydrogen</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ac98332ab7d5b026b3ff637b97de353d5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Oxygen</definition>
+        <argsstring></argsstring>
+        <name>Oxygen</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1afc1afd13ff78792e580b0f539edd8387" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.GrossCalVal</definition>
+        <argsstring></argsstring>
+        <name>GrossCalVal</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1adb38ba684b27deba8885c500f887c02b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.NetCalVal</definition>
+        <argsstring></argsstring>
+        <name>NetCalVal</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a3c7a3477976ae03daa67294008ef22a0" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.E70</definition>
+        <argsstring></argsstring>
+        <name>E70</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a8dabe035efd62ea284b71a3f81016619" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.E100</definition>
+        <argsstring></argsstring>
+        <name>E100</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a173a3ae54dbfb282a9f117b6312085a1" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.E150</definition>
+        <argsstring></argsstring>
+        <name>E150</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a91ddb1d34bbeb1fcaa75572f2baa1867" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.E180</definition>
+        <argsstring></argsstring>
+        <name>E180</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="28" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a06d6eb1f74c0faff8af20af801498739" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Ibp</definition>
+        <argsstring></argsstring>
+        <name>Ibp</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="29" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a0990e524cf1a6b91878590e0c687ff5f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap10</definition>
+        <argsstring></argsstring>
+        <name>VolEvap10</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="30" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a9c61d43cb2d11d2260236d0108fa7cc6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap20</definition>
+        <argsstring></argsstring>
+        <name>VolEvap20</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="31" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a5d80aaff2a341cc96d8585f65f95c86a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap30</definition>
+        <argsstring></argsstring>
+        <name>VolEvap30</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="32" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a26fb5b648d876031ec57456d516c4464" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap40</definition>
+        <argsstring></argsstring>
+        <name>VolEvap40</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="33" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a2f37229648a8694ab8b50224460c5d59" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap50</definition>
+        <argsstring></argsstring>
+        <name>VolEvap50</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="34" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a39e300c2765cd2db48ea100abcee94dc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap60</definition>
+        <argsstring></argsstring>
+        <name>VolEvap60</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="35" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1af8a3b75255be6d62df9557405fec9fc6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap70</definition>
+        <argsstring></argsstring>
+        <name>VolEvap70</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="36" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a5296c419d26d55f363de11b35b8f179d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap80</definition>
+        <argsstring></argsstring>
+        <name>VolEvap80</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="37" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a18293c6c5bccf16a57de69473ba41199" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.VolEvap90</definition>
+        <argsstring></argsstring>
+        <name>VolEvap90</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="38" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a21590ed7e7f5ad8416da635b97770fb3" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Fbp</definition>
+        <argsstring></argsstring>
+        <name>Fbp</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="39" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1af43b5f92b803879116a10caf11227cc4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Residue</definition>
+        <argsstring></argsstring>
+        <name>Residue</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="40" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1afa77e631b25d82fc3958201d9091503a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.CetaneNo</definition>
+        <argsstring></argsstring>
+        <name>CetaneNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="41" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a1cc5753f9bc2a0b936fef7f6e03efbb6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Cfpp</definition>
+        <argsstring></argsstring>
+        <name>Cfpp</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="42" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aab4db73c38a4db0670fd9c799355be84" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.FameContent</definition>
+        <argsstring></argsstring>
+        <name>FameContent</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="43" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a467e24b4fabd35faff53f77ef5554ff1" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.AfrStoich</definition>
+        <argsstring></argsstring>
+        <name>AfrStoich</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="44" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aaa98151629b160f19e4afea34fe65fa2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.AfrStoichOxy</definition>
+        <argsstring></argsstring>
+        <name>AfrStoichOxy</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="45" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aa962a29f23eb13c835aa7c644b052177" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.HcRatio</definition>
+        <argsstring></argsstring>
+        <name>HcRatio</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="46" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a452288bbf880a80ef9430960333531d5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.OcRatio</definition>
+        <argsstring></argsstring>
+        <name>OcRatio</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="47" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a8f374c512bcc7a30b02d841175f3dc5b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.FuelType.Hpluscpluso</definition>
+        <argsstring></argsstring>
+        <name>Hpluscpluso</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="48" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1adabc4647bd293c39aa6efd53fc9157e5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_tank_type" kindref="compound">TankType</ref></type>
+        <definition>virtual TankType MODS.Utils.TestEngDb.FuelType.TankType</definition>
+        <argsstring></argsstring>
+        <name>TankType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="50" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/FuelType.cs" bodystart="6" bodyend="51"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a467e24b4fabd35faff53f77ef5554ff1" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>AfrStoich</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aaa98151629b160f19e4afea34fe65fa2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>AfrStoichOxy</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a2cbd61ae121c48fa0c2fcde0193a7435" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Carbon</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1afa77e631b25d82fc3958201d9091503a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>CetaneNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a1cc5753f9bc2a0b936fef7f6e03efbb6" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Cfpp</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a0138864619434f21e841a66650bd4d79" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Density</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a8dabe035efd62ea284b71a3f81016619" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>E100</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a173a3ae54dbfb282a9f117b6312085a1" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>E150</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a91ddb1d34bbeb1fcaa75572f2baa1867" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>E180</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a3c7a3477976ae03daa67294008ef22a0" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>E70</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a21622a24523d23ea21e72072dd41f972" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Ethanol</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aab4db73c38a4db0670fd9c799355be84" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>FameContent</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a21590ed7e7f5ad8416da635b97770fb3" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Fbp</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1af0bbda770acbcba65069bec1ffee25c8" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>FuelBlendNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ab9847c549aac76c3ea2399fdc45b03f9" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>FuelType1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a6c0e6840be95b6b1d34e58dc7a53754a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>FuelTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a638751415e8caaa32b6e8cf4f956badd" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>FuelTypeUpdated</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1afc1afd13ff78792e580b0f539edd8387" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>GrossCalVal</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aa962a29f23eb13c835aa7c644b052177" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>HcRatio</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a8f374c512bcc7a30b02d841175f3dc5b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Hpluscpluso</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1abed0247a4b91506482aa60e85553a31f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Hydrogen</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a06d6eb1f74c0faff8af20af801498739" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Ibp</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1aed3e6b9b24154b6eece17ade14798fc8" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Mon</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1adb38ba684b27deba8885c500f887c02b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>NetCalVal</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a452288bbf880a80ef9430960333531d5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>OcRatio</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ac98332ab7d5b026b3ff637b97de353d5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Oxygen</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a1b8c532417982b2086e286695bd8d173" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>PdfBytes</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ae346a7d05d1117b3c9c01d69bf3b8ebc" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>PdfName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1af43b5f92b803879116a10caf11227cc4" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Residue</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a742634af0bb974ac33a5abcea9ffb8d1" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Ron</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a20602500898111f0dcb5e0bc7d88e7b9" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>Sulfur</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1adabc4647bd293c39aa6efd53fc9157e5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>TankType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a02465299ab7a20361b0e2be3eed48bff" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>TankTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a0990e524cf1a6b91878590e0c687ff5f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap10</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a9c61d43cb2d11d2260236d0108fa7cc6" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap20</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a5d80aaff2a341cc96d8585f65f95c86a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap30</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a26fb5b648d876031ec57456d516c4464" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap40</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a2f37229648a8694ab8b50224460c5d59" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap50</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a39e300c2765cd2db48ea100abcee94dc" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap60</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1af8a3b75255be6d62df9557405fec9fc6" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap70</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a5296c419d26d55f363de11b35b8f179d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap80</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1a18293c6c5bccf16a57de69473ba41199" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::FuelType</scope><name>VolEvap90</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

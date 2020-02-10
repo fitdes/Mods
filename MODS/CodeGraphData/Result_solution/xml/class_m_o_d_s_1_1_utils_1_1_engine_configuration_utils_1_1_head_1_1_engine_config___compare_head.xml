@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___compare_head" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Head::EngineConfig_CompareHead</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___compare_head_1ae7c1049af718e41a7d5cd0120b9126cf" prot="public" static="yes" mutable="no">
+        <type>static</type>
+        <definition>MODS.Utils.EngineConfigurationUtils.Head.EngineConfig_CompareHead.bool</definition>
+        <argsstring></argsstring>
+        <name>bool</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_CompareHead.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_CompareHead.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___compare_head_1a20dd6458421d3b38fb8f147e568119e7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config" kindref="compound">HeadConfig</ref></type>
+        <definition>static HeadConfig MODS.Utils.EngineConfigurationUtils.Head.EngineConfig_CompareHead.Compare</definition>
+        <argsstring>(int headConfigIdLoad, List&lt; EngineConfig_Head &gt; data, TestEngContext context)</argsstring>
+        <name>Compare</name>
+        <param>
+          <type>int</type>
+          <declname>headConfigIdLoad</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___head" kindref="compound">EngineConfig_Head</ref> &gt;</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_CompareHead.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_CompareHead.cs" bodystart="12" bodyend="74"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="188">
+        <label>MODS.Utils.EngineConfigurationUtils.Head.EngineConfig_CompareHead</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___compare_head"/>
+        <childnode refid="189" relation="usage">
+          <edgelabel>bool</edgelabel>
+        </childnode>
+      </node>
+      <node id="189">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_CompareHead.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_CompareHead.cs" bodystart="10" bodyend="75"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___compare_head_1ae7c1049af718e41a7d5cd0120b9126cf" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Head::EngineConfig_CompareHead</scope><name>bool</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___compare_head_1a20dd6458421d3b38fb8f147e568119e7" prot="private" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Head::EngineConfig_CompareHead</scope><name>Compare</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

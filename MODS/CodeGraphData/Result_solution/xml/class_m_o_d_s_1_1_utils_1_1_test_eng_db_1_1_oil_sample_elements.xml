@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::OilSampleElements</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1a468e05319b11ee0bda1c3d7eb0141e01" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.OilSampleElements.ElementsId</definition>
+        <argsstring></argsstring>
+        <name>ElementsId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1ac3b7b210572c1a790d703f6609088fb6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.OilSampleElements.ElementsName</definition>
+        <argsstring></argsstring>
+        <name>ElementsName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1af416b122cfe93f920575e46f6c6a2182" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample" kindref="compound">OilSample</ref> &gt;</type>
+        <definition>virtual ICollection&lt;OilSample&gt; MODS.Utils.TestEngDb.OilSampleElements.OilSample</definition>
+        <argsstring></argsstring>
+        <name>OilSample</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1a023535b431f59c0807a5f06b1622a183" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.OilSampleElements.OilSampleElements</definition>
+        <argsstring>()</argsstring>
+        <name>OilSampleElements</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/OilSampleElements.cs" bodystart="6" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1a468e05319b11ee0bda1c3d7eb0141e01" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::OilSampleElements</scope><name>ElementsId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1ac3b7b210572c1a790d703f6609088fb6" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::OilSampleElements</scope><name>ElementsName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1af416b122cfe93f920575e46f6c6a2182" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::OilSampleElements</scope><name>OilSample</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_sample_elements_1a023535b431f59c0807a5f06b1622a183" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::OilSampleElements</scope><name>OilSampleElements</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

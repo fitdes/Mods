@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_p_d_f_to_parameters" kind="class" prot="public">
+    <compoundname>MODS::Utils::FuelDataUtils::FuelPDFToParameters</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_p_d_f_to_parameters_1a252b8089fc5ced8a7a7de503c718be34" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type" kindref="compound">FuelType</ref></type>
+        <definition>static FuelType MODS.Utils.FuelDataUtils.FuelPDFToParameters.Assign</definition>
+        <argsstring>(FuelType fuelType, List&lt; decimal &gt; values)</argsstring>
+        <name>Assign</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type" kindref="compound">FuelType</ref></type>
+          <declname>fuelType</declname>
+        </param>
+        <param>
+          <type>List&lt; decimal &gt;</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelPDFToParameters.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelPDFToParameters.cs" bodystart="9" bodyend="93"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type_1ab9847c549aac76c3ea2399fdc45b03f9" compoundref="_fuel_type_8cs" startline="9">MODS.Utils.TestEngDb.FuelType.FuelType1</references>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelPDFToParameters.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelPDFToParameters.cs" bodystart="7" bodyend="94"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_p_d_f_to_parameters_1a252b8089fc5ced8a7a7de503c718be34" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelPDFToParameters</scope><name>Assign</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

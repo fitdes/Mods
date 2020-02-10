@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::CellActivity</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1a4c9f754e102927cbac85262b539d347d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CellActivity.CellActivityId</definition>
+        <argsstring></argsstring>
+        <name>CellActivityId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1ad8d9d712fadb39cf6476d4c172f16597" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CellActivity.CellActivity1</definition>
+        <argsstring></argsstring>
+        <name>CellActivity1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1aa1b630b885d162e710e2e73d6ebcd469" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_changelog" kindref="compound">CellChangelog</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangelog&gt; MODS.Utils.TestEngDb.CellActivity.CellChangelog</definition>
+        <argsstring></argsstring>
+        <name>CellChangelog</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1a120d7d9588ef881671a4cfb2548a9b98" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_changelog_v3" kindref="compound">CellChangelogV3</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangelogV3&gt; MODS.Utils.TestEngDb.CellActivity.CellChangelogV3</definition>
+        <argsstring></argsstring>
+        <name>CellChangelogV3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1a083d54d7b40532925a16e9657f561468" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.CellActivity.CellActivity</definition>
+        <argsstring>()</argsstring>
+        <name>CellActivity</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" bodystart="8" bodyend="12"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellActivity.cs" bodystart="6" bodyend="19"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1a083d54d7b40532925a16e9657f561468" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellActivity</scope><name>CellActivity</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1ad8d9d712fadb39cf6476d4c172f16597" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellActivity</scope><name>CellActivity1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1a4c9f754e102927cbac85262b539d347d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellActivity</scope><name>CellActivityId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1aa1b630b885d162e710e2e73d6ebcd469" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellActivity</scope><name>CellChangelog</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_activity_1a120d7d9588ef881671a4cfb2548a9b98" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellActivity</scope><name>CellChangelogV3</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

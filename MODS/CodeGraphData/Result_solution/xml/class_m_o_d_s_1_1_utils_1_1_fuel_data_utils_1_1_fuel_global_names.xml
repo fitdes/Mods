@@ -1,0 +1,221 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names" kind="class" prot="public">
+    <compoundname>MODS::Utils::FuelDataUtils::FuelGlobalNames</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a5d7c009b8089bec2ed255cdb0e74a410" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.httpSessObj_FuelCert</definition>
+        <argsstring></argsstring>
+        <name>httpSessObj_FuelCert</name>
+        <initializer>= &quot;FuelData_NewCert&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="6" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a1128781f7e0ad17ba806936aef39c034" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.httpSessObj_PdfBytes</definition>
+        <argsstring></argsstring>
+        <name>httpSessObj_PdfBytes</name>
+        <initializer>= &quot;PdfByteArray&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a9f8d464fcfd7f65914bed18ac09aefde" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.aspModel_FuelPdfSupplier</definition>
+        <argsstring></argsstring>
+        <name>aspModel_FuelPdfSupplier</name>
+        <initializer>= &quot;Pdf_Data.Supplier&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a8654babd2c487a18e8cc1ce12a3a65bf" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.aspModel_FuelPdf</definition>
+        <argsstring></argsstring>
+        <name>aspModel_FuelPdf</name>
+        <initializer>= &quot;Pdf_Data.Document&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1afc77368aa15dcf9671caf0e8e0f26fb6" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.aspModel_FuelPdfLabel</definition>
+        <argsstring></argsstring>
+        <name>aspModel_FuelPdfLabel</name>
+        <initializer>= &quot;Pdf_Data_Document&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a670dce10a4cc48318691b6935b8fb056" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.text_RequiredFieldNotice</definition>
+        <argsstring></argsstring>
+        <name>text_RequiredFieldNotice</name>
+        <initializer>= &quot; Denotes Required Field&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a61570ad085a5e2b293d9a50477887334" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.text_ChosenFile</definition>
+        <argsstring></argsstring>
+        <name>text_ChosenFile</name>
+        <initializer>= &quot;Chosen file:&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a5c4e5221312f8f19877689ed2b2e6e73" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.gas_95</definition>
+        <argsstring></argsstring>
+        <name>gas_95</name>
+        <initializer>= &quot;95 E10&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="19" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a09d56abc5a575bcb5f95c4a2dbfe7af9" compoundref="_pdf_bookends_8cs" startline="10" endline="36">MODS.Utils.FuelDataUtils.PdfBookends.GenerateBookends</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1afee5167f3044c4598cca9494e3c7cc48" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.gas_98</definition>
+        <argsstring></argsstring>
+        <name>gas_98</name>
+        <initializer>= &quot;98 E0&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="20" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a09d56abc5a575bcb5f95c4a2dbfe7af9" compoundref="_pdf_bookends_8cs" startline="10" endline="36">MODS.Utils.FuelDataUtils.PdfBookends.GenerateBookends</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a4b942dcc4e28a0fcb26723a981dcd164" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.gas_102</definition>
+        <argsstring></argsstring>
+        <name>gas_102</name>
+        <initializer>= &quot;102&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="21" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a09d56abc5a575bcb5f95c4a2dbfe7af9" compoundref="_pdf_bookends_8cs" startline="10" endline="36">MODS.Utils.FuelDataUtils.PdfBookends.GenerateBookends</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a6261cb08ada2ff912397f8b4915487b4" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.diesel</definition>
+        <argsstring></argsstring>
+        <name>diesel</name>
+        <initializer>= &quot;Diesel&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="22" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a09d56abc5a575bcb5f95c4a2dbfe7af9" compoundref="_pdf_bookends_8cs" startline="10" endline="36">MODS.Utils.FuelDataUtils.PdfBookends.GenerateBookends</referencedby>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a61ec53a0160465aebdabec0dbdaa3817" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.FuelDataUtils.FuelGlobalNames.pdfName</definition>
+        <argsstring></argsstring>
+        <name>pdfName</name>
+        <initializer>= &quot;fuelData_pdfName&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="320">
+        <label>MODS.Utils.FuelDataUtils.FuelGlobalNames</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names"/>
+        <childnode refid="321" relation="usage">
+          <edgelabel>aspModel_FuelPdf</edgelabel>
+          <edgelabel>gas_95</edgelabel>
+          <edgelabel>gas_98</edgelabel>
+          <edgelabel>httpSessObj_FuelCert</edgelabel>
+          <edgelabel>aspModel_FuelPdfSupplier</edgelabel>
+          <edgelabel>diesel</edgelabel>
+          <edgelabel>text_RequiredFieldNotice</edgelabel>
+          <edgelabel>httpSessObj_PdfBytes</edgelabel>
+          <edgelabel>text_ChosenFile</edgelabel>
+          <edgelabel>pdfName</edgelabel>
+          <edgelabel>...</edgelabel>
+        </childnode>
+      </node>
+      <node id="321">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" line="4" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/FuelGlobalNames.cs" bodystart="3" bodyend="26"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a8654babd2c487a18e8cc1ce12a3a65bf" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>aspModel_FuelPdf</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1afc77368aa15dcf9671caf0e8e0f26fb6" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>aspModel_FuelPdfLabel</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a9f8d464fcfd7f65914bed18ac09aefde" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>aspModel_FuelPdfSupplier</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a6261cb08ada2ff912397f8b4915487b4" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>diesel</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a4b942dcc4e28a0fcb26723a981dcd164" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>gas_102</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a5c4e5221312f8f19877689ed2b2e6e73" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>gas_95</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1afee5167f3044c4598cca9494e3c7cc48" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>gas_98</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a5d7c009b8089bec2ed255cdb0e74a410" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>httpSessObj_FuelCert</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a1128781f7e0ad17ba806936aef39c034" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>httpSessObj_PdfBytes</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a61ec53a0160465aebdabec0dbdaa3817" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>pdfName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a61570ad085a5e2b293d9a50477887334" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>text_ChosenFile</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a670dce10a4cc48318691b6935b8fb056" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::FuelGlobalNames</scope><name>text_RequiredFieldNotice</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

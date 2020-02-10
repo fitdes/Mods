@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineTestRecordUtils::TestRecord_OilService</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1aaafa544403700e1ff5e090e2acb1f178" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_OilService.Added</definition>
+        <argsstring></argsstring>
+        <name>Added</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1ab26a2ed44423ea3716934a1d29e859f3" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_OilService.Removed</definition>
+        <argsstring></argsstring>
+        <name>Removed</name>
+        <initializer>= default(decimal)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1aa2d7c03caf26d99b43cfd4f143472ac9" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.EngineTestRecordUtils.TestRecord_OilService.TestNo</definition>
+        <argsstring></argsstring>
+        <name>TestNo</name>
+        <initializer>= default(decimal)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1ab56f6358b371d5b7249e96368f2da390" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_OilService.Technician</definition>
+        <argsstring></argsstring>
+        <name>Technician</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_OilService.cs" bodystart="5" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1aaafa544403700e1ff5e090e2acb1f178" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilService</scope><name>Added</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1ab26a2ed44423ea3716934a1d29e859f3" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilService</scope><name>Removed</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1ab56f6358b371d5b7249e96368f2da390" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilService</scope><name>Technician</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service_1aa2d7c03caf26d99b43cfd4f143472ac9" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_OilService</scope><name>TestNo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="_table_column_8cs" kind="file">
+    <compoundname>TableColumn.cs</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" prot="public">MODS::Utils::TableUtils::TableColumn</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_table_utils">MODS::Utils::TableUtils</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">MODS.Utils.TableUtils</highlight></codeline>
+<codeline lineno="2"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="3" refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" kindref="compound">TableColumn</ref></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="5" refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column_1a202badf8f2f1cddb2bd69e156911584c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>SqlColumnName<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}</highlight></codeline>
+<codeline lineno="6" refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column_1ad5cfb933b26afbcb6a9be6fffaa44c7b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">string</highlight><highlight class="normal"><sp/>HeaderName<sp/>{<sp/></highlight><highlight class="keyword">get</highlight><highlight class="normal">;<sp/>set;<sp/>}<sp/>=<sp/>null;<sp/><sp/></highlight><highlight class="comment">//use<sp/>underscores<sp/>_<sp/>in<sp/>place<sp/>of<sp/>spaces,<sp/>will<sp/>be<sp/>replaced<sp/>automatically</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="8"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/TableColumn.cs"/>
+  </compounddef>
+</doxygen>

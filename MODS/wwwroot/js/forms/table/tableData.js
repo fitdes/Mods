@@ -1,13 +1,17 @@
 ﻿// AJAX call to BuildSimpleTable
 function GetTableDataJson(params, callBack) {
     tableName = params.sql_table;
-    engId = params.engine_id;
+    if (typeof params.engine_id === "undefined" || params.engine_id === "") {
+        params.engine_id = 0;
+    }
     // Callback to be set to 'FilterTableFun' and is used when a filter section is required.
     if (tableName) {
         var pathname = window.location.pathname;
         var handler = "?handler=GetTable";
         var actionpath = pathname + handler;
-        //var tableId = 'viewTable';
+        //var actionpath = "/Services/Tables/Table?handler=GetTable"
+
+
         $.ajax({
             dataType: 'json',
             cache: false,
@@ -16,14 +20,15 @@ function GetTableDataJson(params, callBack) {
             headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
             data: {
                 tableName: params.sql_table,
-                engId: params.engine_id
+               engId: params.engine_id
             },
             success: function (retData) {
                 params.data = retData;
                 BuildBasicTableJson(params);
-                //BuildBasicTable(retData, tableId, clickFun, callBack);
             },
-            error: function () {
+            error: function (xhr, ajaxOptions, thrownError) {
+                alert(xhr.status);
+                alert(thrownError);
                 alert("Table build failed");
             }
         });

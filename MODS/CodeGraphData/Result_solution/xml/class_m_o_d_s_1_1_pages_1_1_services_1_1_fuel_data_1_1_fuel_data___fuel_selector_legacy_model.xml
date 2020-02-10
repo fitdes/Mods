@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a4a52187d15d5b39845001366857b7610" prot="private" static="no" mutable="no">
+        <type>readonly <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">MODS.Utils.TestEngDb.TestEngContext</ref></type>
+        <definition>readonly MODS.Utils.TestEngDb.TestEngContext MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel._context</definition>
+        <argsstring></argsstring>
+        <name>_context</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a16cecdc151d4bfd1d234f43116f3536f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_fuel_type" kindref="compound">FuelType</ref></type>
+        <definition>FuelType MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel.FuelType</definition>
+        <argsstring></argsstring>
+        <name>FuelType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="30" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a5492087d402eb21baa26164c4a75cdb3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel.FuelData_FuelSelectorLegacyModel</definition>
+        <argsstring>(MODS.Utils.TestEngDb.TestEngContext context)</argsstring>
+        <name>FuelData_FuelSelectorLegacyModel</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">MODS.Utils.TestEngDb.TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="18" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a2e310a5f65e654d0ada2569369a8373d" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel.OnGet</definition>
+        <argsstring>()</argsstring>
+        <name>OnGet</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="23" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a42800391469f740b174d9af3add88ccc" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>async Task&lt; IActionResult &gt;</type>
+        <definition>async Task&lt;IActionResult&gt; MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel.OnPostAsync</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostAsync</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="32" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="32" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1ac97ea039853b81c385ac29e968c27a2a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel.OnPostSubmit</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostSubmit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="45" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="45" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1ad313f96af5d26513852e6ab77fb89e5e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>JsonResult MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel.OnPostBuildTable</definition>
+        <argsstring>(string sortFilter, string column, string[] values, string tableType, string tableName=&quot;FuelLegacy&quot;)</argsstring>
+        <name>OnPostBuildTable</name>
+        <param>
+          <type>string</type>
+          <declname>sortFilter</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type>string[]</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>tableType</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>tableName</declname>
+          <defval>&quot;FuelLegacy&quot;</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="58" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="58" bodyend="62"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="299">
+        <label>MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model"/>
+        <childnode refid="300" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="300">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="303">
+        <label>TestEngDb</label>
+      </node>
+      <node id="301">
+        <label>MODS.Pages.Services.FuelData.FuelData_FuelSelectorLegacyModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model"/>
+        <childnode refid="302" relation="public-inheritance">
+        </childnode>
+        <childnode refid="303" relation="usage">
+          <edgelabel>_context</edgelabel>
+        </childnode>
+      </node>
+      <node id="302">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/FuelData_FuelSelectorLegacy.cshtml.cs" bodystart="14" bodyend="63"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a4a52187d15d5b39845001366857b7610" prot="private" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>_context</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a5492087d402eb21baa26164c4a75cdb3" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>FuelData_FuelSelectorLegacyModel</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a16cecdc151d4bfd1d234f43116f3536f" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>FuelType</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a2e310a5f65e654d0ada2569369a8373d" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>OnGet</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1a42800391469f740b174d9af3add88ccc" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>OnPostAsync</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1ad313f96af5d26513852e6ab77fb89e5e" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>OnPostBuildTable</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_fuel_data_1_1_fuel_data___fuel_selector_legacy_model_1ac97ea039853b81c385ac29e968c27a2a" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::FuelData::FuelData_FuelSelectorLegacyModel</scope><name>OnPostSubmit</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

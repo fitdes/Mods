@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_a684725dd999fd256a9de451323c7a0f" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj</compoundname>
+    <innerfile refid="_engine_config___compare_inj_8cs">EngineConfig_CompareInj.cs</innerfile>
+    <innerfile refid="_engine_config___inj_8cs">EngineConfig_Inj.cs</innerfile>
+    <innerfile refid="_engine_config___load_inj_8cs">EngineConfig_LoadInj.cs</innerfile>
+    <innerfile refid="_engine_config___save_inj_8cs">EngineConfig_SaveInj.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/"/>
+  </compounddef>
+</doxygen>

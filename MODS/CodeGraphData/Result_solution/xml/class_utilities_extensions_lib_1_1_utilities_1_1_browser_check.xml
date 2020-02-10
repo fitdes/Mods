@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_utilities_extensions_lib_1_1_utilities_1_1_browser_check" kind="class" prot="public">
+    <compoundname>UtilitiesExtensionsLib::Utilities::BrowserCheck</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_utilities_extensions_lib_1_1_utilities_1_1_browser_check_1a3c4a6a0800e56dec0bb4d7bd5e1bb25b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool UtilitiesExtensionsLib.Utilities.BrowserCheck.IEChromeFirefox</definition>
+        <argsstring>(string sessionName)</argsstring>
+        <name>IEChromeFirefox</name>
+        <param>
+          <type>string</type>
+          <declname>sessionName</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/BrowserCheck.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/BrowserCheck.cs" bodystart="8" bodyend="22"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/BrowserCheck.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/BrowserCheck.cs" bodystart="6" bodyend="23"/>
+    <listofallmembers>
+      <member refid="class_utilities_extensions_lib_1_1_utilities_1_1_browser_check_1a3c4a6a0800e56dec0bb4d7bd5e1bb25b" prot="public" virt="non-virtual"><scope>UtilitiesExtensionsLib::Utilities::BrowserCheck</scope><name>IEChromeFirefox</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_table_data" kind="class" prot="public">
+    <compoundname>MODS::Utils::FuelDataUtils::PdfDataTags::TableData</compoundname>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_table_data_1a814302df0136b4e8ac0797c68816e801" prot="public" static="no" mutable="no">
+        <type>List&lt; List&lt; string &gt; &gt;</type>
+        <definition>List&lt;List&lt;string&gt; &gt; MODS.Utils.FuelDataUtils.PdfDataTags.TableData.TableRows</definition>
+        <argsstring></argsstring>
+        <name>TableRows</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="55" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="54" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="53" bodyend="56"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_table_data_1a814302df0136b4e8ac0797c68816e801" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::TableData</scope><name>TableRows</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

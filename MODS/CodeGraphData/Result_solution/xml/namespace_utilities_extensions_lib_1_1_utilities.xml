@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_utilities_extensions_lib_1_1_utilities" kind="namespace">
+    <compoundname>UtilitiesExtensionsLib::Utilities</compoundname>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_browser_check" prot="public">UtilitiesExtensionsLib::Utilities::BrowserCheck</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_convert_to_string_list" prot="public">UtilitiesExtensionsLib::Utilities::ConvertToStringList</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_dynamic_list_to_string_list" prot="public">UtilitiesExtensionsLib::Utilities::DynamicListToStringList</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_file_to_byte_array" prot="public">UtilitiesExtensionsLib::Utilities::FileToByteArray</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_hash_creator" prot="public">UtilitiesExtensionsLib::Utilities::HashCreator</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_list_class_properties" prot="public">UtilitiesExtensionsLib::Utilities::ListClassProperties</innerclass>
+    <innerclass refid="class_utilities_extensions_lib_1_1_utilities_1_1_type_comparison" prot="public">UtilitiesExtensionsLib::Utilities::TypeComparison</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/BrowserCheck.cs" line="5" column="1"/>
+  </compounddef>
+</doxygen>

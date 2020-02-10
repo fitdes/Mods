@@ -40,7 +40,6 @@ function resPlotListeners() {
 
     //##### table filter #####
     $("#applyFilter").on("click", function () {
-
         AddFilterLevel("resViewTable");
     });
     //##### reset table filter #####

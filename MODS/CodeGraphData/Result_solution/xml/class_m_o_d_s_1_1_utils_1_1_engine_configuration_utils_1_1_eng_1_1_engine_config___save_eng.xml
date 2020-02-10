@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___save_eng" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Eng::EngineConfig_SaveEng</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___save_eng_1a8ef13c679000822746d917e2e7eb7c6d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>int</type>
+        <definition>static int MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_SaveEng.Insert</definition>
+        <argsstring>(TestEngDb.Eng eng, TestEngContext context)</argsstring>
+        <name>Insert</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">TestEngDb.Eng</ref></type>
+          <declname>eng</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_SaveEng.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_SaveEng.cs" bodystart="9" bodyend="14"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___save_eng_1a341ccb09d972600b9536e6107622231b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void MODS.Utils.EngineConfigurationUtils.Eng.EngineConfig_SaveEng.Update</definition>
+        <argsstring>(int engId, TestEngDb.Eng newEng, TestEngContext context)</argsstring>
+        <name>Update</name>
+        <param>
+          <type>int</type>
+          <declname>engId</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">TestEngDb.Eng</ref></type>
+          <declname>newEng</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_SaveEng.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_SaveEng.cs" bodystart="15" bodyend="21"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_SaveEng.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Eng/EngineConfig_SaveEng.cs" bodystart="7" bodyend="22"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___save_eng_1a8ef13c679000822746d917e2e7eb7c6d" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Eng::EngineConfig_SaveEng</scope><name>Insert</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_eng_1_1_engine_config___save_eng_1a341ccb09d972600b9536e6107622231b" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Eng::EngineConfig_SaveEng</scope><name>Update</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

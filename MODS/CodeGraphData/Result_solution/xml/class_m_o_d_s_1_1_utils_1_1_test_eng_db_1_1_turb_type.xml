@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::TurbType</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a65f553c9caa5b4fbaf34ec546356365e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.TurbType.TurbTypeId</definition>
+        <argsstring></argsstring>
+        <name>TurbTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a85a7cb23fef19cad250b9c95ac10053c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.TurbType.ManufacturerId</definition>
+        <argsstring></argsstring>
+        <name>ManufacturerId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a28a8466e42cac92cb75a2924f33b89ea" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.TurbType.ManufacturerPn</definition>
+        <argsstring></argsstring>
+        <name>ManufacturerPn</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="15" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_turbo_1_1_engine_comp___turbo_session_1afa4348050af1dde8ec457c66614f9853" compoundref="_engine_comp___turbo_session_8cs" startline="9" endline="17">MODS.Utils.EngineComponentsUtils.Turbo.EngineComp_TurboSession.TurbType</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1af9c1133f15a791f5f67e68458527a834" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.TurbType.CustomerPn</definition>
+        <argsstring></argsstring>
+        <name>CustomerPn</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1ab0b5472500748a2a91a17b1c15734a05" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.TurbType.BoostingTypeId</definition>
+        <argsstring></argsstring>
+        <name>BoostingTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1ad046bdb06c136421d14744f0198617d7" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_boosting_type" kindref="compound">BoostingType</ref></type>
+        <definition>virtual BoostingType MODS.Utils.TestEngDb.TurbType.BoostingType</definition>
+        <argsstring></argsstring>
+        <name>BoostingType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a59d92cc571ef364784909605cc5938f0" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer" kindref="compound">Manufacturer</ref></type>
+        <definition>virtual Manufacturer MODS.Utils.TestEngDb.TurbType.Manufacturer</definition>
+        <argsstring></argsstring>
+        <name>Manufacturer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a5d3df74249cbf6bfc9107ff76e09d0bc" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turbo" kindref="compound">Turbo</ref> &gt;</type>
+        <definition>virtual ICollection&lt;Turbo&gt; MODS.Utils.TestEngDb.TurbType.Turbo</definition>
+        <argsstring></argsstring>
+        <name>Turbo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1afaafc00ec8fa6d075bc32679a84db1aa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.TurbType.TurbType</definition>
+        <argsstring>()</argsstring>
+        <name>TurbType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/TurbType.cs" bodystart="6" bodyend="22"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1ad046bdb06c136421d14744f0198617d7" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>BoostingType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1ab0b5472500748a2a91a17b1c15734a05" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>BoostingTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1af9c1133f15a791f5f67e68458527a834" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>CustomerPn</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a59d92cc571ef364784909605cc5938f0" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>Manufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a85a7cb23fef19cad250b9c95ac10053c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>ManufacturerId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a28a8466e42cac92cb75a2924f33b89ea" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>ManufacturerPn</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a5d3df74249cbf6bfc9107ff76e09d0bc" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>Turbo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1afaafc00ec8fa6d075bc32679a84db1aa" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>TurbType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type_1a65f553c9caa5b4fbaf34ec546356365e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::TurbType</scope><name>TurbTypeId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

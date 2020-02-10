@@ -1,0 +1,105 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a95885e4a3c9dc23572ba44920de0b51e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogController.ChannelType</definition>
+        <argsstring></argsstring>
+        <name>ChannelType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a62a09617e7c62fc139385e86d8d1f556" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogController.ChannelNumber</definition>
+        <argsstring></argsstring>
+        <name>ChannelNumber</name>
+        <initializer>= &quot;default&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1ae18de23b947567486edf3f54d09cdd20" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogController.ChannelName</definition>
+        <argsstring></argsstring>
+        <name>ChannelName</name>
+        <initializer>= 0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a63d68c704d8d9499aa01b63fe32ad6d0" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogController.NewChannelName</definition>
+        <argsstring></argsstring>
+        <name>NewChannelName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a908d2c83bc82c97e6c3666517fc51411" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogController.NormNamesId</definition>
+        <argsstring></argsstring>
+        <name>NormNamesId</name>
+        <initializer>= null</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1abf8f8bd233e015726d9d0fa66a3eed1d" prot="private" static="no" mutable="no">
+        <type>const string</type>
+        <definition>const string MODS.Utils.TestCellChangelogUtils.InternalTestCellChangelogController.errorMessage</definition>
+        <argsstring></argsstring>
+        <name>errorMessage</name>
+        <initializer>= &quot;Must be a name with between 2 and 30 characters including underscores&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestCellChangelogUtils/InternalTestCellChangelogController.cs" bodystart="9" bodyend="18"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1ae18de23b947567486edf3f54d09cdd20" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</scope><name>ChannelName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a62a09617e7c62fc139385e86d8d1f556" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</scope><name>ChannelNumber</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a95885e4a3c9dc23572ba44920de0b51e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</scope><name>ChannelType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1abf8f8bd233e015726d9d0fa66a3eed1d" prot="private" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</scope><name>errorMessage</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a63d68c704d8d9499aa01b63fe32ad6d0" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</scope><name>NewChannelName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils_1_1_internal_test_cell_changelog_controller_1a908d2c83bc82c97e6c3666517fc51411" prot="public" virt="non-virtual"><scope>MODS::Utils::TestCellChangelogUtils::InternalTestCellChangelogController</scope><name>NormNamesId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

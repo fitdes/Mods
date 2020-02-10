@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::Manufacturer</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a9edd87d1183067025581fa1baf33623e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.Manufacturer.ManufacturerId</definition>
+        <argsstring></argsstring>
+        <name>ManufacturerId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a2d726507f5cdc55e2e1efe41389149db" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.Manufacturer.Manufacturer1</definition>
+        <argsstring></argsstring>
+        <name>Manufacturer1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a8be88b0d38fda6bf82aa844602ef6acb" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_type" kindref="compound">HeadType</ref> &gt;</type>
+        <definition>virtual ICollection&lt;HeadType&gt; MODS.Utils.TestEngDb.Manufacturer.HeadType</definition>
+        <argsstring></argsstring>
+        <name>HeadType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1ad98bca7eafb20763fc6cbbea1695471f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type" kindref="compound">InjType</ref> &gt;</type>
+        <definition>virtual ICollection&lt;InjType&gt; MODS.Utils.TestEngDb.Manufacturer.InjType</definition>
+        <argsstring></argsstring>
+        <name>InjType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a01e77839cc8d82612b8052c4d1cbb009" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_type" kindref="compound">PistonType</ref> &gt;</type>
+        <definition>virtual ICollection&lt;PistonType&gt; MODS.Utils.TestEngDb.Manufacturer.PistonType</definition>
+        <argsstring></argsstring>
+        <name>PistonType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a352aea6632315b3bf26d32128c4d9875" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_type" kindref="compound">TurbType</ref> &gt;</type>
+        <definition>virtual ICollection&lt;TurbType&gt; MODS.Utils.TestEngDb.Manufacturer.TurbType</definition>
+        <argsstring></argsstring>
+        <name>TurbType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a57571d5eac2baf9af2ba9968ea9c9a81" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.Manufacturer.Manufacturer</definition>
+        <argsstring>()</argsstring>
+        <name>Manufacturer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="8" bodyend="14"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/Manufacturer.cs" bodystart="6" bodyend="23"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a8be88b0d38fda6bf82aa844602ef6acb" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>HeadType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1ad98bca7eafb20763fc6cbbea1695471f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>InjType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a57571d5eac2baf9af2ba9968ea9c9a81" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>Manufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a2d726507f5cdc55e2e1efe41389149db" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>Manufacturer1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a9edd87d1183067025581fa1baf33623e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>ManufacturerId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a01e77839cc8d82612b8052c4d1cbb009" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>PistonType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer_1a352aea6632315b3bf26d32128c4d9875" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::Manufacturer</scope><name>TurbType</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

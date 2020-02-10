@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_tools" kind="namespace">
+    <compoundname>MODS::Tools</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_tools_1_1_chart_linq_queries" prot="public">MODS::Tools::ChartLinqQueries</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_tools_1_1_linq_extensions" prot="public">MODS::Tools::LinqExtensions</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_tools_1_1_merge_res_data" prot="public">MODS::Tools::MergeResData</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/ChartLinqQueries.cs" line="11" column="1"/>
+  </compounddef>
+</doxygen>

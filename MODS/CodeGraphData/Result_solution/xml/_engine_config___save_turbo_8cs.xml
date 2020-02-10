@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="_engine_config___save_turbo_8cs" kind="file">
+    <compoundname>EngineConfig_SaveTurbo.cs</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo" prot="public">MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_SaveTurbo</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo">MODS::Utils::EngineConfigurationUtils::Turbo</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using</highlight><highlight class="normal"><sp/>MODS.Utils.TestEngDb;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>System.Collections.Generic;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">MODS.Utils.EngineConfigurationUtils.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turbo" kindref="compound">Turbo</ref></highlight></codeline>
+<codeline lineno="5"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="6" refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo" kindref="compound">EngineConfig_SaveTurbo</ref></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="8" refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo_1a3f19322d2ec5af5181d95cd109404452" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo_1a3f19322d2ec5af5181d95cd109404452" kindref="member">Insert</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>engId,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_config" kindref="compound">TurbConfig</ref><sp/>turbConfig,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref><sp/>context)</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(turbConfig<sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>turbConfig.EngId<sp/>=<sp/>engId;</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>context.TurbConfig.Add(turbConfig);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>context.SaveChanges();</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="17" refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo_1a22aa6dc3e1c30177bf46a2200b3f5f0a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___save_turbo_1a22aa6dc3e1c30177bf46a2200b3f5f0a" kindref="member">Update</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>turbConfigId,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_turb_config" kindref="compound">TurbConfig</ref><sp/>newTurbConfig,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref><sp/>context)</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>List&lt;string&gt;<sp/>ignoreList<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>List&lt;string&gt;<sp/>{<sp/></highlight><highlight class="stringliteral">&quot;TurbConfigId&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;EngId&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;Eng&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;TurbConfigUpdated&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;TurbId1Navigation&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;TurbId2Navigation&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;TurbId3Navigation&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;TurbId4Navigation&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ContextCompareSet.CompareAndSet(turbConfigId,<sp/>newTurbConfig,<sp/>ignoreList,<sp/>context);</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="24"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_SaveTurbo.cs"/>
+  </compounddef>
+</doxygen>

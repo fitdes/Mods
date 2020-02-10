@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::SingleParamHashSet</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1a95c5b00b195b80836ee26c9f10e57b3e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Pages.Services.Charting.SingleParamHashSet.Id</definition>
+        <argsstring></argsstring>
+        <name>Id</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="44" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1ada1b6d9cfa04b68730c0d2090e93a2b5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Pages.Services.Charting.SingleParamHashSet.Value</definition>
+        <argsstring></argsstring>
+        <name>Value</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="45" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1add6287f79b5cf56e065c2a1b516103fb" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.SingleParamHashSet.LocId</definition>
+        <argsstring></argsstring>
+        <name>LocId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="46" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1ac84dff1dbe5d5215b4de8fa5f5abff9d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ISet&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_row" kindref="compound">SingleParamRow</ref> &gt;</type>
+        <definition>ISet&lt;SingleParamRow&gt; MODS.Pages.Services.Charting.SingleParamHashSet.SingleParamRows</definition>
+        <argsstring></argsstring>
+        <name>SingleParamRows</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="47" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1af7aa2ea127483af5422e574a77b95a04" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Pages.Services.Charting.SingleParamHashSet.SingleParamHashSet</definition>
+        <argsstring>()</argsstring>
+        <name>SingleParamHashSet</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="40" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="40" bodyend="43"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="39" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="38" bodyend="48"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1a95c5b00b195b80836ee26c9f10e57b3e" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::SingleParamHashSet</scope><name>Id</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1add6287f79b5cf56e065c2a1b516103fb" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::SingleParamHashSet</scope><name>LocId</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1af7aa2ea127483af5422e574a77b95a04" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::SingleParamHashSet</scope><name>SingleParamHashSet</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1ac84dff1dbe5d5215b4de8fa5f5abff9d" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::SingleParamHashSet</scope><name>SingleParamRows</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set_1ada1b6d9cfa04b68730c0d2090e93a2b5" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::SingleParamHashSet</scope><name>Value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

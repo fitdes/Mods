@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil" kind="namespace">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Oil</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___compare_oil" prot="public">MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_CompareOil</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___load_oil" prot="public">MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_LoadOil</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___oil" prot="public">MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_Oil</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___save_oil" prot="public">MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_SaveOil</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_CompareOil.cs" line="8" column="1"/>
+  </compounddef>
+</doxygen>

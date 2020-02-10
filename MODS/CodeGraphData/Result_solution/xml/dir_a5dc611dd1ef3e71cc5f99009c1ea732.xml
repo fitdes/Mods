@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_a5dc611dd1ef3e71cc5f99009c1ea732" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components</compoundname>
+    <innerdir refid="dir_8406020f772982011144031b38c01b12">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/LogoutRedirect</innerdir>
+    <innerdir refid="dir_dd8cdf1ef8bd7545e84bfffc8c6ce832">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/ResidencyPlot</innerdir>
+    <innerdir refid="dir_a4938ce90f8f712013bfa63b910bb157">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/UserData</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Components/"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,87 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::CellComponentId</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a282de5d0caae65d91f9a64c0a586416f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CellComponentId.CellComponentId1</definition>
+        <argsstring></argsstring>
+        <name>CellComponentId1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1aa36154eb112ad6240dff63eaec8cbb8a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.CellComponentId.CellComponent</definition>
+        <argsstring></argsstring>
+        <name>CellComponent</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a0ec6a3d3686d16c853a9f4bc75b88a93" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.CellComponentId.CellWorkTypeId</definition>
+        <argsstring></argsstring>
+        <name>CellWorkTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a3a24d43bdb8a1c7ad202fe2dc7588155" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_changelog_v3" kindref="compound">CellChangelogV3</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangelogV3&gt; MODS.Utils.TestEngDb.CellComponentId.CellChangelogV3</definition>
+        <argsstring></argsstring>
+        <name>CellChangelogV3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a64f5daa2196e3e7a09695b65f4519046" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.CellComponentId.CellComponentId</definition>
+        <argsstring>()</argsstring>
+        <name>CellComponentId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/CellComponentId.cs" bodystart="6" bodyend="18"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a3a24d43bdb8a1c7ad202fe2dc7588155" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellComponentId</scope><name>CellChangelogV3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1aa36154eb112ad6240dff63eaec8cbb8a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellComponentId</scope><name>CellComponent</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a64f5daa2196e3e7a09695b65f4519046" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellComponentId</scope><name>CellComponentId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a282de5d0caae65d91f9a64c0a586416f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellComponentId</scope><name>CellComponentId1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_component_id_1a0ec6a3d3686d16c853a9f4bc75b88a93" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::CellComponentId</scope><name>CellWorkTypeId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

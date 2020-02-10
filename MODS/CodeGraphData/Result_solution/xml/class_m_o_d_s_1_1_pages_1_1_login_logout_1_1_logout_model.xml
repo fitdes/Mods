@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_logout_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::LoginLogout::LogoutModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_logout_model_1a1b93887bf507b0ba972c542c0de436d5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.LoginLogout.LogoutModel.OnPost</definition>
+        <argsstring>()</argsstring>
+        <name>OnPost</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/Logout.cshtml.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/Logout.cshtml.cs" bodystart="9" bodyend="22"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="400">
+        <label>MODS.Pages.LoginLogout.LogoutModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_logout_model"/>
+        <childnode refid="401" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="401">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="402">
+        <label>MODS.Pages.LoginLogout.LogoutModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_logout_model"/>
+        <childnode refid="403" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="403">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/Logout.cshtml.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/Logout.cshtml.cs" bodystart="7" bodyend="23"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_logout_model_1a1b93887bf507b0ba972c542c0de436d5" prot="public" virt="non-virtual"><scope>MODS::Pages::LoginLogout::LogoutModel</scope><name>OnPost</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

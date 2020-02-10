@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_context_compare_set" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::ContextCompareSet</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_context_compare_set_1aecdba9ab4393fdd20a8613befd3dbb30" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void MODS.Utils.TestEngDb.ContextCompareSet.CompareAndSet&lt; T &gt;</definition>
+        <argsstring>(int id, T newObj, List&lt; string &gt; ignoreList, TestEngContext context)</argsstring>
+        <name>CompareAndSet&lt; T &gt;</name>
+        <param>
+          <type>int</type>
+          <declname>id</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>newObj</declname>
+        </param>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>ignoreList</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ContextCompareSet.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ContextCompareSet.cs" bodystart="8" bodyend="26"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ContextCompareSet.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/ContextCompareSet.cs" bodystart="6" bodyend="27"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_context_compare_set_1aecdba9ab4393fdd20a8613befd3dbb30" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::ContextCompareSet</scope><name>CompareAndSet&lt; T &gt;</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,143 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::LocationType</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1af9423edb4c90bab83e070f9d45fd1c8b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.LocationType.LocationTypeId</definition>
+        <argsstring></argsstring>
+        <name>LocationTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a202f29bc336c808ba685803d883080c5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.LocationType.LocationType1</definition>
+        <argsstring></argsstring>
+        <name>LocationType1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1adb9adcb379e8a94253fdbdbed0e50e28" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_changelog" kindref="compound">CellChangelog</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangelog&gt; MODS.Utils.TestEngDb.LocationType.CellChangelog</definition>
+        <argsstring></argsstring>
+        <name>CellChangelog</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a0e9008e46ae50d1c3ead463df21056f6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_cell_changelog_v3" kindref="compound">CellChangelogV3</ref> &gt;</type>
+        <definition>virtual ICollection&lt;CellChangelogV3&gt; MODS.Utils.TestEngDb.LocationType.CellChangelogV3</definition>
+        <argsstring></argsstring>
+        <name>CellChangelogV3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1ab70a786c4f91399264bfce5566d9997e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">Eng</ref> &gt;</type>
+        <definition>virtual ICollection&lt;Eng&gt; MODS.Utils.TestEngDb.LocationType.Eng</definition>
+        <argsstring></argsstring>
+        <name>Eng</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1adb274b19fadb0a49356c73d277a6268f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data" kindref="compound">LiveData</ref> &gt;</type>
+        <definition>virtual ICollection&lt;LiveData&gt; MODS.Utils.TestEngDb.LocationType.LiveData</definition>
+        <argsstring></argsstring>
+        <name>LiveData</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a9540ea7cd958bc8712dd21172ee633d6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data1" kindref="compound">LiveData1</ref> &gt;</type>
+        <definition>virtual ICollection&lt;LiveData1&gt; MODS.Utils.TestEngDb.LocationType.LiveData1</definition>
+        <argsstring></argsstring>
+        <name>LiveData1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1aedf7687d0e15cffe7a785ddde5b1e553" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_tank" kindref="compound">Tank</ref> &gt;</type>
+        <definition>virtual ICollection&lt;Tank&gt; MODS.Utils.TestEngDb.LocationType.Tank</definition>
+        <argsstring></argsstring>
+        <name>Tank</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a8763ed08ac786e17bf82d9be8139d33b" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.LocationType.LocationType</definition>
+        <argsstring>()</argsstring>
+        <name>LocationType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="8" bodyend="16"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LocationType.cs" bodystart="6" bodyend="27"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1adb9adcb379e8a94253fdbdbed0e50e28" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>CellChangelog</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a0e9008e46ae50d1c3ead463df21056f6" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>CellChangelogV3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1ab70a786c4f91399264bfce5566d9997e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>Eng</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1adb274b19fadb0a49356c73d277a6268f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>LiveData</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a9540ea7cd958bc8712dd21172ee633d6" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>LiveData1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a8763ed08ac786e17bf82d9be8139d33b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>LocationType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1a202f29bc336c808ba685803d883080c5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>LocationType1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1af9423edb4c90bab83e070f9d45fd1c8b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>LocationTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_location_type_1aedf7687d0e15cffe7a785ddde5b1e553" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LocationType</scope><name>Tank</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

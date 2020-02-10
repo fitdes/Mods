@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_utils" kind="namespace">
+    <compoundname>MODS::Utils</compoundname>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_charting_utils">MODS::Utils::ChartingUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils">MODS::Utils::EngineComponentsUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_configuration_utils">MODS::Utils::EngineConfigurationUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_test_record_utils">MODS::Utils::EngineTestRecordUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_form_utils">MODS::Utils::FormUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_fuel_data_utils">MODS::Utils::FuelDataUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_login_logout_utils">MODS::Utils::LoginLogoutUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_p_d_f_utils">MODS::Utils::PDFUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_session_utils">MODS::Utils::SessionUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_table_utils">MODS::Utils::TableUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_test_cell_changelog_utils">MODS::Utils::TestCellChangelogUtils</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_test_eng_db">MODS::Utils::TestEngDb</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="[generated]" line="1" column="1"/>
+  </compounddef>
+</doxygen>

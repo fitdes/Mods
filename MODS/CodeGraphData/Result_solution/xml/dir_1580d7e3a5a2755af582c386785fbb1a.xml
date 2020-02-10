@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_1580d7e3a5a2755af582c386785fbb1a" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineComponentsUtils/Coolant</compoundname>
+    <innerfile refid="_engine_comp___coolant_8cs">EngineComp_Coolant.cs</innerfile>
+    <innerfile refid="_engine_comp___coolant_session_8cs">EngineComp_CoolantSession.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineComponentsUtils/Coolant/"/>
+  </compounddef>
+</doxygen>

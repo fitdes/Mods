@@ -1,0 +1,112 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineTestRecordUtils::TestRecord_Assign</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1a11bbac26c4076ff02a6f0c3eedc9d1ff" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_record" kindref="compound">TestRecord</ref></type>
+        <definition>static TestRecord MODS.Utils.EngineTestRecordUtils.TestRecord_Assign.TestRecord</definition>
+        <argsstring>(TestRecord_TestRecord testRecord, TestEngContext context)</argsstring>
+        <name>TestRecord</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record" kindref="compound">TestRecord_TestRecord</ref></type>
+          <declname>testRecord</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" bodystart="13" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1a4d398034641e15595d1394210c279914" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil_meas" kindref="compound">OilMeas</ref> &gt;</type>
+        <definition>static List&lt;OilMeas&gt; MODS.Utils.EngineTestRecordUtils.TestRecord_Assign.OilSample</definition>
+        <argsstring>(List&lt; TestRecord_OilSample &gt; oilSamples, TestEngContext context)</argsstring>
+        <name>OilSample</name>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_sample" kindref="compound">TestRecord_OilSample</ref> &gt;</type>
+          <declname>oilSamples</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" line="39" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" bodystart="39" bodyend="68"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context_1ae306aca83c698ca213f656b94985f51b" compoundref="_test_eng_context_8cs" startline="42">MODS.Utils.TestEngDb.TestEngContext.Employees</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1ad75c8461b8998a6d93d634245b9a34d5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil" kindref="compound">Oil</ref></type>
+        <definition>static Oil MODS.Utils.EngineTestRecordUtils.TestRecord_Assign.OilService</definition>
+        <argsstring>(TestRecord_OilService oilService, int oilId, TestEngContext context)</argsstring>
+        <name>OilService</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___oil_service" kindref="compound">TestRecord_OilService</ref></type>
+          <declname>oilService</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>oilId</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" line="72" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" bodystart="72" bodyend="97"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1a2bf5675fad489b3b17690a9f62f9cf77" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng_health" kindref="compound">EngHealth</ref></type>
+        <definition>static EngHealth MODS.Utils.EngineTestRecordUtils.TestRecord_Assign.HealthCheck</definition>
+        <argsstring>(TestRecord_EngHealth healthCheck, List&lt; TestRecord_EngHealthCylData &gt; cylDataList, TestEngContext context)</argsstring>
+        <name>HealthCheck</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health" kindref="compound">TestRecord_EngHealth</ref></type>
+          <declname>healthCheck</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___eng_health_cyl_data" kindref="compound">TestRecord_EngHealthCylData</ref> &gt;</type>
+          <declname>cylDataList</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" line="101" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" bodystart="101" bodyend="122"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_Assign.cs" bodystart="8" bodyend="123"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1a2bf5675fad489b3b17690a9f62f9cf77" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_Assign</scope><name>HealthCheck</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1a4d398034641e15595d1394210c279914" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_Assign</scope><name>OilSample</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1ad75c8461b8998a6d93d634245b9a34d5" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_Assign</scope><name>OilService</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___assign_1a11bbac26c4076ff02a6f0c3eedc9d1ff" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_Assign</scope><name>TestRecord</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

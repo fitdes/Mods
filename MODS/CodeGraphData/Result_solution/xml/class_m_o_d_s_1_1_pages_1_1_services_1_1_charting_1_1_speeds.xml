@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::Speeds</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1af1f433de7bcf1ed026557a70351bf97b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.Speeds.SpeedBracket</definition>
+        <argsstring></argsstring>
+        <name>SpeedBracket</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="105" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="105" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a31cce567079ce77d476b803568542802" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.Speeds.SpeedMin</definition>
+        <argsstring></argsstring>
+        <name>SpeedMin</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="106" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="106" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a84a53c919591c3b7cc0373ef42ad8f42" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.Speeds.SpeedMax</definition>
+        <argsstring></argsstring>
+        <name>SpeedMax</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="107" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="107" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a08595755306206dafd948c6900695ea4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.Speeds.Minutes</definition>
+        <argsstring></argsstring>
+        <name>Minutes</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="108" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="108" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_tools_1_1_merge_res_data_1a69981b2bd799509e251aefb177a11c14" compoundref="_merge_res_data_8cs" startline="12" endline="75">MODS.Tools.MergeResData.CombineResJsonStrucs</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_charting_utils_1_1_component_queries_1_1_residency_plot_query_1a8b25067258372b1670525b5c2f457124" compoundref="_residency_plot_query_8cs" startline="13" endline="212">MODS.Utils.ChartingUtils.ComponentQueries.ResidencyPlotQuery.GenericSelect</referencedby>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="104" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="103" bodyend="109"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a08595755306206dafd948c6900695ea4" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::Speeds</scope><name>Minutes</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1af1f433de7bcf1ed026557a70351bf97b" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::Speeds</scope><name>SpeedBracket</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a84a53c919591c3b7cc0373ef42ad8f42" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::Speeds</scope><name>SpeedMax</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds_1a31cce567079ce77d476b803568542802" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::Speeds</scope><name>SpeedMin</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

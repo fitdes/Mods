@@ -1,0 +1,82 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::EngineConfiguration::EngineConfiguration_EnterMenuModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model_1a774dcc3442a2889af65fd0c1d2c227a9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel.OnPostCreate</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostCreate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_EnterMenu.cshtml.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_EnterMenu.cshtml.cs" bodystart="12" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model_1afc412d7046fbaf1a0fefd13e9ccb76cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>JsonResult</type>
+        <definition>JsonResult MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel.OnPostBuildTable</definition>
+        <argsstring>(string sortFilter, string column, string[] values, string tableType)</argsstring>
+        <name>OnPostBuildTable</name>
+        <param>
+          <type>string</type>
+          <declname>sortFilter</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type>string[]</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>tableType</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_EnterMenu.cshtml.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_EnterMenu.cshtml.cs" bodystart="24" bodyend="35"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="252">
+        <label>PageModel</label>
+      </node>
+      <node id="251">
+        <label>MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model"/>
+        <childnode refid="252" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="254">
+        <label>PageModel</label>
+      </node>
+      <node id="253">
+        <label>MODS.Pages.Services.EngineConfiguration.EngineConfiguration_EnterMenuModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model"/>
+        <childnode refid="254" relation="public-inheritance">
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_EnterMenu.cshtml.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_EnterMenu.cshtml.cs" bodystart="9" bodyend="36"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model_1afc412d7046fbaf1a0fefd13e9ccb76cd" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineConfiguration::EngineConfiguration_EnterMenuModel</scope><name>OnPostBuildTable</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___enter_menu_model_1a774dcc3442a2889af65fd0c1d2c227a9" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineConfiguration::EngineConfiguration_EnterMenuModel</scope><name>OnPostCreate</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

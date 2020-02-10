@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::InjType</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a295fb49cc9691e376fe1ae642f25d38f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.InjType.InjTypeId</definition>
+        <argsstring></argsstring>
+        <name>InjTypeId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1aaf01d606bf056bded167dcabd14f6e93" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.InjType.InjType1</definition>
+        <argsstring></argsstring>
+        <name>InjType1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1ad636aaba9b4db35f0e176259efaedd4a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.InjType.ManufacturerId</definition>
+        <argsstring></argsstring>
+        <name>ManufacturerId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1af2e45fdff4a60fbced5961bc23f0a62a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.InjType.InjPartNo</definition>
+        <argsstring></argsstring>
+        <name>InjPartNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a510b8c6378ca4cc048830d4eeaa143fd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.InjType.NozzelCnt</definition>
+        <argsstring></argsstring>
+        <name>NozzelCnt</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="17" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adb108bda3d6bcc0a0c8b2120b8df1b13" compoundref="_engine_comp___inj_session_8cs" startline="9" endline="21">MODS.Utils.EngineComponentsUtils.Inj.EngineComp_InjSession.InjType</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a8cdba21fb9508b068506f5b3b7e5409d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.InjType.QStatRefPress</definition>
+        <argsstring></argsstring>
+        <name>QStatRefPress</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="18" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adb108bda3d6bcc0a0c8b2120b8df1b13" compoundref="_engine_comp___inj_session_8cs" startline="9" endline="21">MODS.Utils.EngineComponentsUtils.Inj.EngineComp_InjSession.InjType</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a722728a04d972cb688a3c523675e7c51" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.InjType.MaxPress</definition>
+        <argsstring></argsstring>
+        <name>MaxPress</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="19" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adb108bda3d6bcc0a0c8b2120b8df1b13" compoundref="_engine_comp___inj_session_8cs" startline="9" endline="21">MODS.Utils.EngineComponentsUtils.Inj.EngineComp_InjSession.InjType</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a5f7588323722883abd22da93f7faff03" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_manufacturer" kindref="compound">Manufacturer</ref></type>
+        <definition>virtual Manufacturer MODS.Utils.TestEngDb.InjType.Manufacturer</definition>
+        <argsstring></argsstring>
+        <name>Manufacturer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1ac36066d8b1bf915ab4c07d1efc4608e4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj" kindref="compound">Inj</ref> &gt;</type>
+        <definition>virtual ICollection&lt;Inj&gt; MODS.Utils.TestEngDb.InjType.Inj</definition>
+        <argsstring></argsstring>
+        <name>Inj</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a25836d75f593e17a037d522fe86bb023" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.InjType.InjType</definition>
+        <argsstring>()</argsstring>
+        <name>InjType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/InjType.cs" bodystart="6" bodyend="23"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1ac36066d8b1bf915ab4c07d1efc4608e4" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>Inj</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1af2e45fdff4a60fbced5961bc23f0a62a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>InjPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a25836d75f593e17a037d522fe86bb023" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>InjType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1aaf01d606bf056bded167dcabd14f6e93" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>InjType1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a295fb49cc9691e376fe1ae642f25d38f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>InjTypeId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a5f7588323722883abd22da93f7faff03" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>Manufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1ad636aaba9b4db35f0e176259efaedd4a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>ManufacturerId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a722728a04d972cb688a3c523675e7c51" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>MaxPress</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a510b8c6378ca4cc048830d4eeaa143fd" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>NozzelCnt</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a8cdba21fb9508b068506f5b3b7e5409d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::InjType</scope><name>QStatRefPress</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___main_menu_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::EngineConfiguration::EngineConfiguration_MainMenuModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="255">
+        <label>MODS.Pages.Services.EngineConfiguration.EngineConfiguration_MainMenuModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___main_menu_model"/>
+        <childnode refid="256" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="256">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="257">
+        <label>MODS.Pages.Services.EngineConfiguration.EngineConfiguration_MainMenuModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_configuration_1_1_engine_configuration___main_menu_model"/>
+        <childnode refid="258" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="258">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_MainMenu.cshtml.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/EngineConfiguration_MainMenu.cshtml.cs" bodystart="5" bodyend="7"/>
+    <listofallmembers>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

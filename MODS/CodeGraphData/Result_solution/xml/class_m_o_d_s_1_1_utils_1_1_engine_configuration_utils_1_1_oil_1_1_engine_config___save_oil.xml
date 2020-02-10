@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___save_oil" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_SaveOil</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___save_oil_1a38e37599cdd7c7902588e59ddf41d1cc" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void MODS.Utils.EngineConfigurationUtils.Oil.EngineConfig_SaveOil.Insert</definition>
+        <argsstring>(int engId, TestEngDb.Oil oil, TestEngContext context)</argsstring>
+        <name>Insert</name>
+        <param>
+          <type>int</type>
+          <declname>engId</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil" kindref="compound">TestEngDb.Oil</ref></type>
+          <declname>oil</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_SaveOil.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_SaveOil.cs" bodystart="8" bodyend="13"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___save_oil_1aaed6a7e2b6edf92dba6acd19b48fcb7f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void MODS.Utils.EngineConfigurationUtils.Oil.EngineConfig_SaveOil.Update</definition>
+        <argsstring>(int oilId, TestEngDb.Oil newOil, TestEngContext context)</argsstring>
+        <name>Update</name>
+        <param>
+          <type>int</type>
+          <declname>oilId</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_oil" kindref="compound">TestEngDb.Oil</ref></type>
+          <declname>newOil</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref></type>
+          <declname>context</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_SaveOil.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_SaveOil.cs" bodystart="14" bodyend="19"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_SaveOil.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/EngineConfig_SaveOil.cs" bodystart="6" bodyend="20"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___save_oil_1a38e37599cdd7c7902588e59ddf41d1cc" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_SaveOil</scope><name>Insert</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_oil_1_1_engine_config___save_oil_1aaed6a7e2b6edf92dba6acd19b48fcb7f" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Oil::EngineConfig_SaveOil</scope><name>Update</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

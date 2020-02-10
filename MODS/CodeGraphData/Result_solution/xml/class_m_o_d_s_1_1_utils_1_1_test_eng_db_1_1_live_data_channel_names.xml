@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::LiveDataChannelNames</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1a16530b65149ceb6a60eebffffa579c41" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.LiveDataChannelNames.LiveDataChannelId</definition>
+        <argsstring></argsstring>
+        <name>LiveDataChannelId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1a0bf4ef89ed3c539a2bc24d675584890d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.LiveDataChannelNames.LiveDataChannelName</definition>
+        <argsstring></argsstring>
+        <name>LiveDataChannelName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1a0b702aa3b0305a90661148f348f3e884" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>ICollection&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data1" kindref="compound">LiveData1</ref> &gt;</type>
+        <definition>virtual ICollection&lt;LiveData1&gt; MODS.Utils.TestEngDb.LiveDataChannelNames.LiveData1</definition>
+        <argsstring></argsstring>
+        <name>LiveData1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1aa2de3c233d7523d6a226ae3ea18754ce" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.TestEngDb.LiveDataChannelNames.LiveDataChannelNames</definition>
+        <argsstring>()</argsstring>
+        <name>LiveDataChannelNames</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" bodystart="8" bodyend="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/LiveDataChannelNames.cs" bodystart="6" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1a0b702aa3b0305a90661148f348f3e884" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LiveDataChannelNames</scope><name>LiveData1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1a16530b65149ceb6a60eebffffa579c41" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LiveDataChannelNames</scope><name>LiveDataChannelId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1a0bf4ef89ed3c539a2bc24d675584890d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LiveDataChannelNames</scope><name>LiveDataChannelName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_live_data_channel_names_1aa2de3c233d7523d6a226ae3ea18754ce" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::LiveDataChannelNames</scope><name>LiveDataChannelNames</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

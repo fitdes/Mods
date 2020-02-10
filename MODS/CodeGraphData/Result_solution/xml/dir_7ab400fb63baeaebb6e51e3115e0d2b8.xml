@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_7ab400fb63baeaebb6e51e3115e0d2b8" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil</compoundname>
+    <innerfile refid="_engine_config___compare_oil_8cs">EngineConfig_CompareOil.cs</innerfile>
+    <innerfile refid="_engine_config___load_oil_8cs">EngineConfig_LoadOil.cs</innerfile>
+    <innerfile refid="_engine_config___oil_8cs">EngineConfig_Oil.cs</innerfile>
+    <innerfile refid="_engine_config___save_oil_8cs">EngineConfig_SaveOil.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Oil/"/>
+  </compounddef>
+</doxygen>

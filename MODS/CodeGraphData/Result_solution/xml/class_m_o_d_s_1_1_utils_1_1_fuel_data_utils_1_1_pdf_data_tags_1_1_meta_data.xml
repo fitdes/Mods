@@ -1,0 +1,103 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data" kind="class" prot="public">
+    <compoundname>MODS::Utils::FuelDataUtils::PdfDataTags::MetaData</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a28ba0e9d7d8dc86ac8ae2523931d58f2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.MetaData.FileName</definition>
+        <argsstring></argsstring>
+        <name>FileName</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="60" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a3300d5ae0ba862b77fb383cafbbff353" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.MetaData.FuelType</definition>
+        <argsstring></argsstring>
+        <name>FuelType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="61" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a26b610ee53c668b4f04399cde44c2894" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.MetaData.FuelBlend</definition>
+        <argsstring></argsstring>
+        <name>FuelBlend</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="62" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1add8e9353a06420fdc9d5b5fbb651de35" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.FuelDataUtils.PdfDataTags.MetaData.Date</definition>
+        <argsstring></argsstring>
+        <name>Date</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="63" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a6953468ff0e99f67bc3ca76212396dd0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>MODS.Utils.FuelDataUtils.PdfDataTags.MetaData.MetaData</definition>
+        <argsstring>(string fileName, string fuelType, string fuelBlend, string date)</argsstring>
+        <name>MetaData</name>
+        <param>
+          <type>string</type>
+          <declname>fileName</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>fuelType</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>fuelBlend</declname>
+        </param>
+        <param>
+          <type>string</type>
+          <declname>date</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="64" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="64" bodyend="70"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" line="59" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfDataTags.cs" bodystart="58" bodyend="71"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1add8e9353a06420fdc9d5b5fbb651de35" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::MetaData</scope><name>Date</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a28ba0e9d7d8dc86ac8ae2523931d58f2" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::MetaData</scope><name>FileName</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a26b610ee53c668b4f04399cde44c2894" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::MetaData</scope><name>FuelBlend</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a3300d5ae0ba862b77fb383cafbbff353" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::MetaData</scope><name>FuelType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_meta_data_1a6953468ff0e99f67bc3ca76212396dd0" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfDataTags::MetaData</scope><name>MetaData</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

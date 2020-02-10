@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends" kind="class" prot="public">
+    <compoundname>MODS::Utils::FuelDataUtils::PdfBookends</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a09d56abc5a575bcb5f95c4a2dbfe7af9" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end" kindref="compound">PdfDataTags.BookEnd</ref> &gt;</type>
+        <definition>static List&lt;PdfDataTags.BookEnd&gt; MODS.Utils.FuelDataUtils.PdfBookends.GenerateBookends</definition>
+        <argsstring>(string fuel)</argsstring>
+        <name>GenerateBookends</name>
+        <param>
+          <type>string</type>
+          <declname>fuel</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" bodystart="10" bodyend="36"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a6261cb08ada2ff912397f8b4915487b4" compoundref="_fuel_global_names_8cs" startline="22">MODS.Utils.FuelDataUtils.FuelGlobalNames.diesel</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a4b942dcc4e28a0fcb26723a981dcd164" compoundref="_fuel_global_names_8cs" startline="21">MODS.Utils.FuelDataUtils.FuelGlobalNames.gas_102</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1a5c4e5221312f8f19877689ed2b2e6e73" compoundref="_fuel_global_names_8cs" startline="19">MODS.Utils.FuelDataUtils.FuelGlobalNames.gas_95</references>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_fuel_global_names_1afee5167f3044c4598cca9494e3c7cc48" compoundref="_fuel_global_names_8cs" startline="20">MODS.Utils.FuelDataUtils.FuelGlobalNames.gas_98</references>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a87efa4e67ba07095eb96fce7bf79de7e" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end" kindref="compound">PdfDataTags.BookEnd</ref> &gt;</type>
+        <definition>static List&lt;PdfDataTags.BookEnd&gt; MODS.Utils.FuelDataUtils.PdfBookends.Gas_95E10</definition>
+        <argsstring>()</argsstring>
+        <name>Gas_95E10</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" line="38" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" bodystart="38" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1adca607e6b6630a8ce390701b7d8e4d9a" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end" kindref="compound">PdfDataTags.BookEnd</ref> &gt;</type>
+        <definition>static List&lt;PdfDataTags.BookEnd&gt; MODS.Utils.FuelDataUtils.PdfBookends.Gas_98E0</definition>
+        <argsstring>()</argsstring>
+        <name>Gas_98E0</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" line="72" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" bodystart="72" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1aee6d0ca20b630619b6a309eb861a67ac" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end" kindref="compound">PdfDataTags.BookEnd</ref> &gt;</type>
+        <definition>static List&lt;PdfDataTags.BookEnd&gt; MODS.Utils.FuelDataUtils.PdfBookends.Gas_102</definition>
+        <argsstring>()</argsstring>
+        <name>Gas_102</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" line="106" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" bodystart="106" bodyend="138"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a98aed1ef71eb6d8ee3b99e635f02779b" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_data_tags_1_1_book_end" kindref="compound">PdfDataTags.BookEnd</ref> &gt;</type>
+        <definition>static List&lt;PdfDataTags.BookEnd&gt; MODS.Utils.FuelDataUtils.PdfBookends.Diesel</definition>
+        <argsstring>()</argsstring>
+        <name>Diesel</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" line="140" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" bodystart="140" bodyend="156"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/FuelDataUtils/PdfBookends.cs" bodystart="8" bodyend="157"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a98aed1ef71eb6d8ee3b99e635f02779b" prot="private" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfBookends</scope><name>Diesel</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1aee6d0ca20b630619b6a309eb861a67ac" prot="private" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfBookends</scope><name>Gas_102</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a87efa4e67ba07095eb96fce7bf79de7e" prot="private" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfBookends</scope><name>Gas_95E10</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1adca607e6b6630a8ce390701b7d8e4d9a" prot="private" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfBookends</scope><name>Gas_98E0</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_fuel_data_utils_1_1_pdf_bookends_1a09d56abc5a575bcb5f95c4a2dbfe7af9" prot="public" virt="non-virtual"><scope>MODS::Utils::FuelDataUtils::PdfBookends</scope><name>GenerateBookends</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

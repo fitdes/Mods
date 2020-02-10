@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_9006c790b111c1f46fbe5f4567369863" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents</compoundname>
+    <innerdir refid="dir_639a61d61da8894c538af57979a464db">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewBoost</innerdir>
+    <innerdir refid="dir_cd646f89332a410283c36b8a416180f3">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCam</innerdir>
+    <innerdir refid="dir_4b172ba22d5f2fbdbc9f0a6a0736f0bc">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant</innerdir>
+    <innerdir refid="dir_4c9a63fbc919e1fd7e1abd2d0cec585a">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewHead</innerdir>
+    <innerdir refid="dir_a0a1a44fc070c834495092a4b1482f03">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewInjector</innerdir>
+    <innerdir refid="dir_ce540538562049b7948255948b4fcf75">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewOil</innerdir>
+    <innerdir refid="dir_daa036b8f8249edd072e013e6ab89193">C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewPiston</innerdir>
+    <innerfile refid="_config_boost___menu_8cshtml_8cs">ConfigBoost_Menu.cshtml.cs</innerfile>
+    <innerfile refid="_engine_components___main_menu_8cshtml_8cs">EngineComponents_MainMenu.cshtml.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/"/>
+  </compounddef>
+</doxygen>

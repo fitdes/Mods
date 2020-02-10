@@ -1,0 +1,141 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::PistonMeas</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1ac76bf693fe9c8c166ad5bab75c7fa08c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.PistonMeas.PistonMeasId</definition>
+        <argsstring></argsstring>
+        <name>PistonMeasId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1af3cdf3b351cfe5486f3753b947c7dfd7" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.PistonMeas.PistonId</definition>
+        <argsstring></argsstring>
+        <name>PistonId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1af4b68287f2cb131ed18efb828580a5b0" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.PistonMeas.CreviceVol</definition>
+        <argsstring></argsstring>
+        <name>CreviceVol</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a459d5c15cf19645f477c1ba2c90ae82c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.PistonMeas.ButtGap</definition>
+        <argsstring></argsstring>
+        <name>ButtGap</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a0765e107815f5506fe8e9f2719be27a2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.PistonMeas.CylVol</definition>
+        <argsstring></argsstring>
+        <name>CylVol</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a18046903e3cd76395261b68ac64509ff" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.PistonMeas.RingGap</definition>
+        <argsstring></argsstring>
+        <name>RingGap</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a626457fd075f1b2005adcbc43d131313" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.PistonMeas.CylNum</definition>
+        <argsstring></argsstring>
+        <name>CylNum</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a092c7cdbe6777b7433608523e2b749fa" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.PistonMeas.PistonMeasured</definition>
+        <argsstring></argsstring>
+        <name>PistonMeasured</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a3ab2cf1a0fc3e8468cffed4acd31b26c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston" kindref="compound">Piston</ref></type>
+        <definition>virtual Piston MODS.Utils.TestEngDb.PistonMeas.Piston</definition>
+        <argsstring></argsstring>
+        <name>Piston</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/PistonMeas.cs" bodystart="6" bodyend="18"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a459d5c15cf19645f477c1ba2c90ae82c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>ButtGap</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1af4b68287f2cb131ed18efb828580a5b0" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>CreviceVol</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a626457fd075f1b2005adcbc43d131313" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>CylNum</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a0765e107815f5506fe8e9f2719be27a2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>CylVol</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a3ab2cf1a0fc3e8468cffed4acd31b26c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>Piston</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1af3cdf3b351cfe5486f3753b947c7dfd7" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>PistonId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1ac76bf693fe9c8c166ad5bab75c7fa08c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>PistonMeasId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a092c7cdbe6777b7433608523e2b749fa" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>PistonMeasured</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_piston_meas_1a18046903e3cd76395261b68ac64509ff" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::PistonMeas</scope><name>RingGap</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

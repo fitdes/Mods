@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::HeadConfig</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1afb4423ac790cb9b641ce2d18266863cd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadConfig.HeadConfigId</definition>
+        <argsstring></argsstring>
+        <name>HeadConfigId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a6b3e2c78fe7c360f866d4b5ab84ed13c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadConfig.EngId</definition>
+        <argsstring></argsstring>
+        <name>EngId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1aca6c758ba4d60f5ad713376a8b55add4" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadConfig.HeadId1</definition>
+        <argsstring></argsstring>
+        <name>HeadId1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a45bd3b25fcf40ed41a49165da13d996f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.HeadConfig.HeadLoc1</definition>
+        <argsstring></argsstring>
+        <name>HeadLoc1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a379ec5f9022be89f7d621e590ab6b633" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadConfig.HeadId2</definition>
+        <argsstring></argsstring>
+        <name>HeadId2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a5d1a56b14d63cfe345c258bad9ef87c3" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.HeadConfig.HeadLoc2</definition>
+        <argsstring></argsstring>
+        <name>HeadLoc2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1aa567627e967280989dca1c77cd6cacc2" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadConfig.HeadId3</definition>
+        <argsstring></argsstring>
+        <name>HeadId3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1aa51ecafedde0571c0bbf43064a3b6130" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.HeadConfig.HeadLoc3</definition>
+        <argsstring></argsstring>
+        <name>HeadLoc3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a7fd415f07a502cbf7be0b3623924daad" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadConfig.HeadId4</definition>
+        <argsstring></argsstring>
+        <name>HeadId4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a11c3f447d323a4c250d3e82b58a7a52a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.HeadConfig.HeadLoc4</definition>
+        <argsstring></argsstring>
+        <name>HeadLoc4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a01a0905c994955d38e78be27f0b47686" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.HeadConfig.HeadConfigUpdated</definition>
+        <argsstring></argsstring>
+        <name>HeadConfigUpdated</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1ad0a3347ab3d09cdf6c1ca6bbbaab7e6b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_eng" kindref="compound">Eng</ref></type>
+        <definition>virtual Eng MODS.Utils.TestEngDb.HeadConfig.Eng</definition>
+        <argsstring></argsstring>
+        <name>Eng</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a2876e2d7ab883234ac9f27a022ea2d02" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head" kindref="compound">Head</ref></type>
+        <definition>virtual Head MODS.Utils.TestEngDb.HeadConfig.HeadId1Navigation</definition>
+        <argsstring></argsstring>
+        <name>HeadId1Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a8b06499bdcc7786fa667d0696833d322" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head" kindref="compound">Head</ref></type>
+        <definition>virtual Head MODS.Utils.TestEngDb.HeadConfig.HeadId2Navigation</definition>
+        <argsstring></argsstring>
+        <name>HeadId2Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1ab367816c6d3ede70038b272698e3287e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head" kindref="compound">Head</ref></type>
+        <definition>virtual Head MODS.Utils.TestEngDb.HeadConfig.HeadId3Navigation</definition>
+        <argsstring></argsstring>
+        <name>HeadId3Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a6e4a0521c9d0779d37969c7f4aad3a63" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head" kindref="compound">Head</ref></type>
+        <definition>virtual Head MODS.Utils.TestEngDb.HeadConfig.HeadId4Navigation</definition>
+        <argsstring></argsstring>
+        <name>HeadId4Navigation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadConfig.cs" bodystart="6" bodyend="25"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1ad0a3347ab3d09cdf6c1ca6bbbaab7e6b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>Eng</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a6b3e2c78fe7c360f866d4b5ab84ed13c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>EngId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1afb4423ac790cb9b641ce2d18266863cd" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadConfigId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a01a0905c994955d38e78be27f0b47686" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadConfigUpdated</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1aca6c758ba4d60f5ad713376a8b55add4" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a2876e2d7ab883234ac9f27a022ea2d02" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId1Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a379ec5f9022be89f7d621e590ab6b633" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a8b06499bdcc7786fa667d0696833d322" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId2Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1aa567627e967280989dca1c77cd6cacc2" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1ab367816c6d3ede70038b272698e3287e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId3Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a7fd415f07a502cbf7be0b3623924daad" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId4</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a6e4a0521c9d0779d37969c7f4aad3a63" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadId4Navigation</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a45bd3b25fcf40ed41a49165da13d996f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadLoc1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a5d1a56b14d63cfe345c258bad9ef87c3" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadLoc2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1aa51ecafedde0571c0bbf43064a3b6130" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadLoc3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config_1a11c3f447d323a4c250d3e82b58a7a52a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadConfig</scope><name>HeadLoc4</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

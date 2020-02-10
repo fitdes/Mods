@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a909985e0c71ed83875de585375c28daa" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.TestTitle</definition>
+        <argsstring></argsstring>
+        <name>TestTitle</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a9dd573be2fdb7305b9c57640c79398e8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.TestNo</definition>
+        <argsstring></argsstring>
+        <name>TestNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1af74d592529b66574aa617f5aefa8047f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.WISNo</definition>
+        <argsstring></argsstring>
+        <name>WISNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1aa18b818814f16b1330466c3be2462f7c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.CellHours</definition>
+        <argsstring></argsstring>
+        <name>CellHours</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a6480f11669fb3891a9e7e8d976b694a6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.Engineer</definition>
+        <argsstring></argsstring>
+        <name>Engineer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1add858dcee315f71a8759bcb38ca0f109" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.EMSCalibration</definition>
+        <argsstring></argsstring>
+        <name>EMSCalibration</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a48fac1e50f8def68724d1bf4105a163f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineTestRecordUtils.TestRecord_TestRecord.Description</definition>
+        <argsstring></argsstring>
+        <name>Description</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineTestRecordUtils/TestRecord_TestRecord.cs" bodystart="5" bodyend="21"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1aa18b818814f16b1330466c3be2462f7c" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>CellHours</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a48fac1e50f8def68724d1bf4105a163f" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>Description</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1add858dcee315f71a8759bcb38ca0f109" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>EMSCalibration</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a6480f11669fb3891a9e7e8d976b694a6" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>Engineer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a9dd573be2fdb7305b9c57640c79398e8" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>TestNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1a909985e0c71ed83875de585375c28daa" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>TestTitle</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_test_record_utils_1_1_test_record___test_record_1af74d592529b66574aa617f5aefa8047f" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineTestRecordUtils::TestRecord_TestRecord</scope><name>WISNo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

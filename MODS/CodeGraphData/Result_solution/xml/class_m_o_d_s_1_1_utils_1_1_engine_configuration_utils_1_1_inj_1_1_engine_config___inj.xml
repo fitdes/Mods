@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Inj::EngineConfig_Inj</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1a57ed33ab3aa7f104ac17758300c059bd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Inj.EngineConfig_Inj.Manufacturer</definition>
+        <argsstring></argsstring>
+        <name>Manufacturer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1a6005b81edb881a683329bec5c718538d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Inj.EngineConfig_Inj.PartNo</definition>
+        <argsstring></argsstring>
+        <name>PartNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1a59f7a94fe0e53c0133b32e4aacba1a46" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Inj.EngineConfig_Inj.SerialNo</definition>
+        <argsstring></argsstring>
+        <name>SerialNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1ad2930de6af61655ee715b79402ecab3d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Inj.EngineConfig_Inj.Location</definition>
+        <argsstring></argsstring>
+        <name>Location</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Inj/EngineConfig_Inj.cs" bodystart="5" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1ad2930de6af61655ee715b79402ecab3d" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Inj::EngineConfig_Inj</scope><name>Location</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1a57ed33ab3aa7f104ac17758300c059bd" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Inj::EngineConfig_Inj</scope><name>Manufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1a6005b81edb881a683329bec5c718538d" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Inj::EngineConfig_Inj</scope><name>PartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_inj_1_1_engine_config___inj_1a59f7a94fe0e53c0133b32e4aacba1a46" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Inj::EngineConfig_Inj</scope><name>SerialNo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

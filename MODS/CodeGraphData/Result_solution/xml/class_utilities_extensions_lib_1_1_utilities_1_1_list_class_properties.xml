@@ -1,0 +1,33 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_utilities_extensions_lib_1_1_utilities_1_1_list_class_properties" kind="class" prot="public">
+    <compoundname>UtilitiesExtensionsLib::Utilities::ListClassProperties</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_utilities_extensions_lib_1_1_utilities_1_1_list_class_properties_1aa40ba74a157f071f8c7f2d0b1b9d8a4b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>List&lt; string &gt;</type>
+        <definition>static List&lt;string&gt; UtilitiesExtensionsLib.Utilities.ListClassProperties.PropertiesFromType</definition>
+        <argsstring>(object atype)</argsstring>
+        <name>PropertiesFromType</name>
+        <param>
+          <type>object</type>
+          <declname>atype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/ListClassProperties.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/ListClassProperties.cs" bodystart="9" bodyend="20"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/ListClassProperties.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/ListClassProperties.cs" bodystart="7" bodyend="21"/>
+    <listofallmembers>
+      <member refid="class_utilities_extensions_lib_1_1_utilities_1_1_list_class_properties_1aa40ba74a157f071f8c7f2d0b1b9d8a4b" prot="public" virt="non-virtual"><scope>UtilitiesExtensionsLib::Utilities::ListClassProperties</scope><name>PropertiesFromType</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

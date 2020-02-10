@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_pages_1_1_services_1_1_charting" kind="namespace">
+    <compoundname>MODS::Pages::Services::Charting</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model" prot="public">MODS::Pages::Services::Charting::DashModel</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_data_classes" prot="public">MODS::Pages::Services::Charting::DataClasses</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_comp_id_eng_id_dates" prot="public">MODS::Pages::Services::Charting::CompIdEngIdDates</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_hash_set" prot="public">MODS::Pages::Services::Charting::ResHashSet</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_row" prot="public">MODS::Pages::Services::Charting::ResRow</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_hash_set" prot="public">MODS::Pages::Services::Charting::SingleParamHashSet</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_single_param_row" prot="public">MODS::Pages::Services::Charting::SingleParamRow</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dyno_details_extended" prot="public">MODS::Pages::Services::Charting::DynoDetailsExtended</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_component_id_timespan" prot="public">MODS::Pages::Services::Charting::ComponentIdTimespan</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" prot="public">MODS::Pages::Services::Charting::EngLinkedResidencySqlResult</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_fin_to_json" prot="public">MODS::Pages::Services::Charting::ResFinToJson</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_residency_sql_result" prot="public">MODS::Pages::Services::Charting::ResidencySqlResult</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_res_sql_res" prot="public">MODS::Pages::Services::Charting::ResSqlRes</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_speeds" prot="public">MODS::Pages::Services::Charting::Speeds</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dashboard_cell_overview" prot="public">MODS::Pages::Services::Charting::DashboardCellOverview</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_internal_residency_plot_class" prot="public">MODS::Pages::Services::Charting::InternalResidencyPlotClass</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_residency_plot_model" prot="public">MODS::Pages::Services::Charting::ResidencyPlotModel</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="20" column="1"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo" kind="class" prot="public">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1ae6fe828eaee3c72e64b5fcb0b648e4ec" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo.BoostingType</definition>
+        <argsstring></argsstring>
+        <name>BoostingType</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1ac4a7d233bb9116febdcd068da3d8ca10" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo.Manufacturer</definition>
+        <argsstring></argsstring>
+        <name>Manufacturer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1aef8bd5cf7a4cdb1fa86279c6992f5146" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo.SerialNo</definition>
+        <argsstring></argsstring>
+        <name>SerialNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1a4a8bb69837fd08dad2a337ff3e2ee47b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo.CustomerPartNo</definition>
+        <argsstring></argsstring>
+        <name>CustomerPartNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1afed29255d5b39f35bfb3d4880b9454fd" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.EngineConfigurationUtils.Turbo.EngineConfig_Turbo.Location</definition>
+        <argsstring></argsstring>
+        <name>Location</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" line="6" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Turbo/EngineConfig_Turbo.cs" bodystart="5" bodyend="17"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1ae6fe828eaee3c72e64b5fcb0b648e4ec" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</scope><name>BoostingType</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1a4a8bb69837fd08dad2a337ff3e2ee47b" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</scope><name>CustomerPartNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1afed29255d5b39f35bfb3d4880b9454fd" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</scope><name>Location</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1ac4a7d233bb9116febdcd068da3d8ca10" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</scope><name>Manufacturer</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_turbo_1_1_engine_config___turbo_1aef8bd5cf7a4cdb1fa86279c6992f5146" prot="public" virt="non-virtual"><scope>MODS::Utils::EngineConfigurationUtils::Turbo::EngineConfig_Turbo</scope><name>SerialNo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

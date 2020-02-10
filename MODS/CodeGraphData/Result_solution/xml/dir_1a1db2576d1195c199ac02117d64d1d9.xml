@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_1a1db2576d1195c199ac02117d64d1d9" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData</compoundname>
+    <innerfile refid="_fuel_data___enter_form_8cshtml_8cs">FuelData_EnterForm.cshtml.cs</innerfile>
+    <innerfile refid="_fuel_data___fuel_selector_8cshtml_8cs">FuelData_FuelSelector.cshtml.cs</innerfile>
+    <innerfile refid="_fuel_data___fuel_selector_legacy_8cshtml_8cs">FuelData_FuelSelectorLegacy.cshtml.cs</innerfile>
+    <innerfile refid="_fuel_data___main_menu_8cshtml_8cs">FuelData_MainMenu.cshtml.cs</innerfile>
+    <innerfile refid="_fuel_data___submit_form_8cshtml_8cs">FuelData_SubmitForm.cshtml.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/FuelData/"/>
+  </compounddef>
+</doxygen>

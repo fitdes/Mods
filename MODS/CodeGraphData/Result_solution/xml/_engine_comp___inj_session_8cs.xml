@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="_engine_comp___inj_session_8cs" kind="file">
+    <compoundname>EngineComp_InjSession.cs</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session" prot="public">MODS::Utils::EngineComponentsUtils::Inj::EngineComp_InjSession</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj">MODS::Utils::EngineComponentsUtils::Inj</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using</highlight><highlight class="normal"><sp/>Microsoft.AspNetCore.Http;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>MODS.Utils.SessionUtils;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>MODS.Utils.TestEngDb;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">MODS.Utils.EngineComponentsUtils.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj" kindref="compound">Inj</ref></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7" refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session" kindref="compound">EngineComp_InjSession</ref></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="9" refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adb108bda3d6bcc0a0c8b2120b8df1b13" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adb108bda3d6bcc0a0c8b2120b8df1b13" kindref="member">InjType</ref>(<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type" kindref="compound">InjType</ref><sp/>injType)</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>HttpContextAccessor<sp/>http<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>HttpContextAccessor();</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injType,<sp/>injType.InjType1);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injManufacturer,<sp/>injType.Manufacturer.Manufacturer1);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injPartNo,<sp/>injType.InjPartNo);</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(injType.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a510b8c6378ca4cc048830d4eeaa143fd" kindref="member">NozzelCnt</ref><sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injNozzelCnt,<sp/>injType.NozzelCnt.ToString());</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(injType.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a8cdba21fb9508b068506f5b3b7e5409d" kindref="member">QStatRefPress</ref><sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injQStatRefPress,<sp/>injType.QStatRefPress.ToString());</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(injType.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_inj_type_1a722728a04d972cb688a3c523675e7c51" kindref="member">MaxPress</ref><sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injMaxPress,<sp/>injType.MaxPress.ToString());</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="22" refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adeb6ead4f03109473d617946037814de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj_1_1_engine_comp___inj_session_1adeb6ead4f03109473d617946037814de" kindref="member">Inj</ref>(TestEngDb.Inj<sp/>inj)</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>HttpContextAccessor<sp/>http<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>HttpContextAccessor();</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injType,<sp/>inj.InjType.InjType1);</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injManufacturer,<sp/>inj.InjType.Manufacturer.Manufacturer1);</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injPartNo,<sp/>inj.InjType.InjPartNo);</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injSerialNo,<sp/>inj.InjSn);</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(inj.InjType.NozzelCnt<sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injNozzelCnt,<sp/>inj.InjType.NozzelCnt.ToString());</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(inj.InjType.QStatRefPress<sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injQStatRefPress,<sp/>inj.InjType.QStatRefPress.ToString());</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(inj.InjType.MaxPress<sp/>!=<sp/>null)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.injMaxPress,<sp/>inj.InjType.MaxPress.ToString());</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineComponentsUtils/Inj/EngineComp_InjSession.cs"/>
+  </compounddef>
+</doxygen>

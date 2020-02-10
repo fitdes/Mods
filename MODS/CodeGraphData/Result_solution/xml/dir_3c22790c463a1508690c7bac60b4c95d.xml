@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_3c22790c463a1508690c7bac60b4c95d" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration</compoundname>
+    <innerfile refid="_engine_configuration___enter_menu_8cshtml_8cs">EngineConfiguration_EnterMenu.cshtml.cs</innerfile>
+    <innerfile refid="_engine_configuration___main_menu_8cshtml_8cs">EngineConfiguration_MainMenu.cshtml.cs</innerfile>
+    <innerfile refid="_engine_configuration_form_8cshtml_8cs">EngineConfigurationForm.cshtml.cs</innerfile>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineConfiguration/"/>
+  </compounddef>
+</doxygen>

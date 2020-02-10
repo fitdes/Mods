@@ -1,0 +1,365 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::WisLocal</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a08bd55958bfb39cb4c097baf8ed9299c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.WisLocal.WisLocalId</definition>
+        <argsstring></argsstring>
+        <name>WisLocalId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a4df7ed7e8481d1b18ef8a275417537ec" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.WisLocal.WisId</definition>
+        <argsstring></argsstring>
+        <name>WisId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a5d9de7d7d070a9777983b1be8cabe873" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar1</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a39ec14e848570dd4b81162b61c1a99a8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar2</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a5bc64ca6ec75c2e7669f87636f938197" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar3</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a52114e2ccf0b3f59bff8bc404148166a" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar4</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a7501504d8d0ffdb70f6ff7dbe442b89c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar5</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar5</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a9768f01617b021b8da0a27ba45017be8" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar6</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar6</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1aac5d2f79f2150d7d128552146b2f1d5f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar7</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar7</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a25803f4ae720eff3073900849b632604" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar8</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar8</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a0a13d530bd14f767b89c4d10eb6b0605" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar9</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar9</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1ac6cb28d999854ad8e58b872194cd3509" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar10</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar10</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a1a085b5eadb2019afc8aa4a0a30dac59" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar11</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar11</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a16e0459c96957ab1f1419e502ef70e53" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar12</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar12</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a38acd8040bab7c0315a5625fb2ae3a83" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar13</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar13</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a2d4b30c00a2be6834f6a269c77187a5f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar14</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar14</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="23" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="23" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a9509b33e7c63f9c062f578944d930a13" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar15</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar15</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a36daa0d1ac5f98f255f5b10b3bcd7e99" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar16</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar16</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="25" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="25" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1afc6c2021bbf9b98d5ea7ababee5ca41f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar17</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar17</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="26" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a9c2e006ecbafe84c50428e7f2fefb955" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar18</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar18</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="27" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="27" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1abb977aceb60c92320ac62608a40798b3" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar19</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar19</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="28" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a831a1d6bc9ab2d0a29a7376d409c580b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.WisLocal.WisLocVar20</definition>
+        <argsstring></argsstring>
+        <name>WisLocVar20</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="29" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a33f97c19647e801d04d8d6afaf777414" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.WisLocal.WisTestNo</definition>
+        <argsstring></argsstring>
+        <name>WisTestNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="30" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a43b46410be9d3e5bcd31c86c6fbb9c1d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.WisLocal.WisLogNo</definition>
+        <argsstring></argsstring>
+        <name>WisLogNo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="31" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a404f9efe051a9e58daa56d2a3b053272" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Utils.TestEngDb.WisLocal.WisLogValid</definition>
+        <argsstring></argsstring>
+        <name>WisLogValid</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="32" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/WisLocal.cs" bodystart="6" bodyend="33"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a4df7ed7e8481d1b18ef8a275417537ec" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a08bd55958bfb39cb4c097baf8ed9299c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocalId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a5d9de7d7d070a9777983b1be8cabe873" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1ac6cb28d999854ad8e58b872194cd3509" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar10</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a1a085b5eadb2019afc8aa4a0a30dac59" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar11</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a16e0459c96957ab1f1419e502ef70e53" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar12</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a38acd8040bab7c0315a5625fb2ae3a83" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar13</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a2d4b30c00a2be6834f6a269c77187a5f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar14</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a9509b33e7c63f9c062f578944d930a13" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar15</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a36daa0d1ac5f98f255f5b10b3bcd7e99" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar16</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1afc6c2021bbf9b98d5ea7ababee5ca41f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar17</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a9c2e006ecbafe84c50428e7f2fefb955" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar18</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1abb977aceb60c92320ac62608a40798b3" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar19</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a39ec14e848570dd4b81162b61c1a99a8" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a831a1d6bc9ab2d0a29a7376d409c580b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar20</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a5bc64ca6ec75c2e7669f87636f938197" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a52114e2ccf0b3f59bff8bc404148166a" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar4</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a7501504d8d0ffdb70f6ff7dbe442b89c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar5</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a9768f01617b021b8da0a27ba45017be8" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar6</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1aac5d2f79f2150d7d128552146b2f1d5f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar7</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a25803f4ae720eff3073900849b632604" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar8</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a0a13d530bd14f767b89c4d10eb6b0605" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLocVar9</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a43b46410be9d3e5bcd31c86c6fbb9c1d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLogNo</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a404f9efe051a9e58daa56d2a3b053272" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisLogValid</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_wis_local_1a33f97c19647e801d04d8d6afaf777414" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::WisLocal</scope><name>WisTestNo</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

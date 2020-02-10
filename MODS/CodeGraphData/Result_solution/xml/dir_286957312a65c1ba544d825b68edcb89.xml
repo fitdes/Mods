@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="dir_286957312a65c1ba544d825b68edcb89" kind="dir">
+    <compoundname>C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib</compoundname>
+    <innerdir refid="dir_31dce0ba3d9aa3746f892ad08996b5c9">C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Extensions</innerdir>
+    <innerdir refid="dir_6481b0ee572d26439a3868c420c11d2f">C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities</innerdir>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/"/>
+  </compounddef>
+</doxygen>

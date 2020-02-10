@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant" kind="namespace">
+    <compoundname>MODS::Utils::EngineConfigurationUtils::Coolant</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___compare_coolant" prot="public">MODS::Utils::EngineConfigurationUtils::Coolant::EngineConfig_CompareCoolant</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___coolant" prot="public">MODS::Utils::EngineConfigurationUtils::Coolant::EngineConfig_Coolant</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___load_coolant" prot="public">MODS::Utils::EngineConfigurationUtils::Coolant::EngineConfig_LoadCoolant</innerclass>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_coolant_1_1_engine_config___save_coolant" prot="public">MODS::Utils::EngineConfigurationUtils::Coolant::EngineConfig_SaveCoolant</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Coolant/EngineConfig_CompareCoolant.cs" line="8" column="1"/>
+  </compounddef>
+</doxygen>

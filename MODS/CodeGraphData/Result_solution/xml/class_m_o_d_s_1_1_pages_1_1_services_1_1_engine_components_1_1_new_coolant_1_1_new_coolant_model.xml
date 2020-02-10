@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::EngineComponents::NewCoolant::NewCoolantModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1aaef7186903abdd0bb1fc155059504cc1" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant_1_1_engine_comp___coolant" kindref="compound">EngineComp_Coolant</ref></type>
+        <definition>EngineComp_Coolant MODS.Pages.Services.EngineComponents.NewCoolant.NewCoolantModel.coolant</definition>
+        <argsstring></argsstring>
+        <name>coolant</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1a719f03d5f71678bc16acd21f2c6a3581" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.EngineComponents.NewCoolant.NewCoolantModel.LoadCoolant</definition>
+        <argsstring>()</argsstring>
+        <name>LoadCoolant</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" bodystart="19" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1afe99309f51a9e287846814aaa6dd8d06" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void MODS.Pages.Services.EngineComponents.NewCoolant.NewCoolantModel.SaveCoolant</definition>
+        <argsstring>()</argsstring>
+        <name>SaveCoolant</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" line="42" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" bodystart="42" bodyend="87"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1a1602796ec2d207cc046b20ba2d7522c9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.Services.EngineComponents.NewCoolant.NewCoolantModel.OnPostSubmit</definition>
+        <argsstring>()</argsstring>
+        <name>OnPostSubmit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" line="88" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" bodystart="88" bodyend="107"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="437">
+        <label>MODS.Pages.Services.EngineComponents.NewCoolant.NewCoolantModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model"/>
+        <childnode refid="438" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="438">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="439">
+        <label>MODS.Pages.Services.EngineComponents.NewCoolant.NewCoolantModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model"/>
+        <childnode refid="440" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="440">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/EngineComponents/NewCoolant/NewCoolant.cshtml.cs" bodystart="14" bodyend="108"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1aaef7186903abdd0bb1fc155059504cc1" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewCoolant::NewCoolantModel</scope><name>coolant</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1a719f03d5f71678bc16acd21f2c6a3581" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewCoolant::NewCoolantModel</scope><name>LoadCoolant</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1a1602796ec2d207cc046b20ba2d7522c9" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewCoolant::NewCoolantModel</scope><name>OnPostSubmit</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_engine_components_1_1_new_coolant_1_1_new_coolant_model_1afe99309f51a9e287846814aaa6dd8d06" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::EngineComponents::NewCoolant::NewCoolantModel</scope><name>SaveCoolant</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

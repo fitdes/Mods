@@ -35,6 +35,9 @@ namespace MODS.Utils.TableUtils
                     case "osp":
                         tableData = TableSqlQuery.OilSampleQuery((int)engId);
                         break;
+                    case "obi": // Oil Bottle Info
+                        tableData = OilBottleInfo();
+                        break;
                     default:
                         columns = TableColumnLists.VariableColumns(tableName);
 
@@ -75,8 +78,6 @@ namespace MODS.Utils.TableUtils
 
         private static List<dynamic> EngineHealthRecords(int engId)
         {
-            List<dynamic> tableData = new List<dynamic>();
-
             // If table = Engine Health Record then get testRecordId list from testRecord table using engId
             using (TestEngContext context = new TestEngContext())
             {
@@ -94,6 +95,17 @@ namespace MODS.Utils.TableUtils
                 List<dynamic> results = query.ToList();
 
                 return results;
+            }
+        }
+
+        private static List<dynamic> OilBottleInfo()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> results = context.OilMeas
+                    .Select(x => x);
+
+                return results.ToList();
             }
         }
 

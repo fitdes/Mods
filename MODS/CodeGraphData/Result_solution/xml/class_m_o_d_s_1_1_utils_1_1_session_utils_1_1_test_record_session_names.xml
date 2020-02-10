@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names" kind="class" prot="public">
+    <compoundname>MODS::Utils::SessionUtils::TestRecordSessionNames</compoundname>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a1996ac5433ec77393200e34c6ea45d9e" prot="private" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.TestRecordSessionNames.baseString</definition>
+        <argsstring></argsstring>
+        <name>baseString</name>
+        <initializer>= &quot;testRecord_&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a23af472e3de8fe45228c367a2fa493a4" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.TestRecordSessionNames.engNum</definition>
+        <argsstring></argsstring>
+        <name>engNum</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a1996ac5433ec77393200e34c6ea45d9e" kindref="member">baseString</ref> + &quot;engNum&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a03e70d9300c5d4d6822dc1e61f3662aa" prot="public" static="yes" mutable="no">
+        <type>readonly string</type>
+        <definition>readonly string MODS.Utils.SessionUtils.TestRecordSessionNames.projCode</definition>
+        <argsstring></argsstring>
+        <name>projCode</name>
+        <initializer>= <ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a1996ac5433ec77393200e34c6ea45d9e" kindref="member">baseString</ref> + &quot;projCode&quot;</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="647">
+        <label>MODS.Utils.SessionUtils.TestRecordSessionNames</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names"/>
+        <childnode refid="648" relation="usage">
+          <edgelabel>projCode</edgelabel>
+          <edgelabel>engNum</edgelabel>
+          <edgelabel>baseString</edgelabel>
+        </childnode>
+      </node>
+      <node id="648">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/TestRecordSessionNames.cs" bodystart="8" bodyend="14"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a1996ac5433ec77393200e34c6ea45d9e" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::TestRecordSessionNames</scope><name>baseString</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a23af472e3de8fe45228c367a2fa493a4" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::TestRecordSessionNames</scope><name>engNum</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_test_record_session_names_1a03e70d9300c5d4d6822dc1e61f3662aa" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::TestRecordSessionNames</scope><name>projCode</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

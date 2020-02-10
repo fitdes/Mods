@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_access_denied_model" kind="class" prot="public">
+    <compoundname>MODS::Pages::LoginLogout::AccessDeniedModel</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">PageModel</basecompoundref>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_access_denied_model_1aec49bacd789f8ca2e7a3db218a4090d9" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IActionResult</type>
+        <definition>IActionResult MODS.Pages.LoginLogout.AccessDeniedModel.OnPost</definition>
+        <argsstring>()</argsstring>
+        <name>OnPost</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/AccessDenied.cshtml.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/AccessDenied.cshtml.cs" bodystart="10" bodyend="13"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="4">
+        <label>MODS.Pages.LoginLogout.AccessDeniedModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_access_denied_model"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>PageModel</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="6">
+        <label>MODS.Pages.LoginLogout.AccessDeniedModel</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_access_denied_model"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>PageModel</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/AccessDenied.cshtml.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/LoginLogout/AccessDenied.cshtml.cs" bodystart="8" bodyend="14"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_access_denied_model_1aec49bacd789f8ca2e7a3db218a4090d9" prot="public" virt="non-virtual"><scope>MODS::Pages::LoginLogout::AccessDeniedModel</scope><name>OnPost</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

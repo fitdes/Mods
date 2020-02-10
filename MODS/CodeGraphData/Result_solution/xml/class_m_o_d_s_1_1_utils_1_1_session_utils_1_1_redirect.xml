@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect" kind="class" prot="public">
+    <compoundname>MODS::Utils::SessionUtils::Redirect</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect_1acd85d17beff535a8cbe6d8e1e170bb99" prot="public" static="yes" mutable="no">
+        <type>static</type>
+        <definition>MODS.Utils.SessionUtils.Redirect.bool</definition>
+        <argsstring></argsstring>
+        <name>bool</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/Redirect.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/Redirect.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect_1aa2eea946d11dc671e7884724da89cad9" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect_1acd85d17beff535a8cbe6d8e1e170bb99" kindref="member">bool</ref></type>
+        <definition>static bool MODS.Utils.SessionUtils.Redirect.LoginAccessRedirect</definition>
+        <argsstring>(int[] permittedlevels)</argsstring>
+        <name>LoginAccessRedirect</name>
+        <param>
+          <type>int[]</type>
+          <declname>permittedlevels</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/Redirect.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/Redirect.cs" bodystart="10" bodyend="35"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="528">
+        <label>MODS.Utils.SessionUtils.Redirect</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect"/>
+        <childnode refid="529" relation="usage">
+          <edgelabel>bool</edgelabel>
+        </childnode>
+      </node>
+      <node id="529">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/Redirect.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/SessionUtils/Redirect.cs" bodystart="8" bodyend="36"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect_1acd85d17beff535a8cbe6d8e1e170bb99" prot="public" virt="non-virtual"><scope>MODS::Utils::SessionUtils::Redirect</scope><name>bool</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_session_utils_1_1_redirect_1aa2eea946d11dc671e7884724da89cad9" prot="private" virt="non-virtual"><scope>MODS::Utils::SessionUtils::Redirect</scope><name>LoginAccessRedirect</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

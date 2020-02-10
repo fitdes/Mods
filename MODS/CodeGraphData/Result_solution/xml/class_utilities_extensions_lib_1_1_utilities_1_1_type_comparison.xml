@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_utilities_extensions_lib_1_1_utilities_1_1_type_comparison" kind="class" prot="public">
+    <compoundname>UtilitiesExtensionsLib::Utilities::TypeComparison</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_utilities_extensions_lib_1_1_utilities_1_1_type_comparison_1aa38572d42671b775151604b7c19ecce2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool UtilitiesExtensionsLib.Utilities.TypeComparison.Compare&lt; T &gt;</definition>
+        <argsstring>(T a, T b, List&lt; string &gt; ignoreList)</argsstring>
+        <name>Compare&lt; T &gt;</name>
+        <param>
+          <type>T</type>
+          <declname>a</declname>
+        </param>
+        <param>
+          <type>T</type>
+          <declname>b</declname>
+        </param>
+        <param>
+          <type>List&lt; string &gt;</type>
+          <declname>ignoreList</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/TypeComparison.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/TypeComparison.cs" bodystart="8" bodyend="26"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/TypeComparison.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/TypeComparison.cs" bodystart="6" bodyend="27"/>
+    <listofallmembers>
+      <member refid="class_utilities_extensions_lib_1_1_utilities_1_1_type_comparison_1aa38572d42671b775151604b7c19ecce2" prot="public" virt="non-virtual"><scope>UtilitiesExtensionsLib::Utilities::TypeComparison</scope><name>Compare&lt; T &gt;</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

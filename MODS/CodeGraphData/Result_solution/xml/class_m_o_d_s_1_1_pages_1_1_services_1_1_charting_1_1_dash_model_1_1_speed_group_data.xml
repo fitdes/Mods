@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::DashModel::SpeedGroupData</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data_1a19f3fe8081acc26dd3fe82b845b1a959" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.SpeedGroupData.Speeds</definition>
+        <argsstring></argsstring>
+        <name>Speeds</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="195" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="195" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data_1a30ad135c6b431b735870afc2efe35090" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.SpeedGroupData.Value</definition>
+        <argsstring></argsstring>
+        <name>Value</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="196" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="196" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="194" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="193" bodyend="197"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data_1a19f3fe8081acc26dd3fe82b845b1a959" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::SpeedGroupData</scope><name>Speeds</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data_1a30ad135c6b431b735870afc2efe35090" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::SpeedGroupData</scope><name>Value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

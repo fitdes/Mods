@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder" kind="class" prot="public">
+    <compoundname>MODS::Utils::TableUtils::LINQStringBuilder</compoundname>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" prot="public" static="yes" mutable="no">
+        <type>static</type>
+        <definition>static MODS.Utils.TableUtils.LINQStringBuilder::string</definition>
+        <argsstring></argsstring>
+        <name>string</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a549f0b5b789258ef3d853209789ccfa3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.LINQStringBuilder.BuildAll</definition>
+        <argsstring>(List&lt; TableColumn &gt; rows, string siteArea, string editUpdate, string sortFilter, string column, string[] values, string defaultSortColumn, string defaultSortValue)</argsstring>
+        <name>BuildAll</name>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" kindref="compound">TableColumn</ref> &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>siteArea</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>editUpdate</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>sortFilter</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref>[]</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>defaultSortColumn</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>defaultSortValue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="13" bodyend="25"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1ad3ff39716902033eebe3e2cc7c9a6bd7" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.LINQStringBuilder.Select</definition>
+        <argsstring>(List&lt; TableColumn &gt; rows)</argsstring>
+        <name>Select</name>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" kindref="compound">TableColumn</ref> &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="30" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="30" bodyend="56"/>
+        <references refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column_1ad5cfb933b26afbcb6a9be6fffaa44c7b" compoundref="_table_column_8cs" startline="6">MODS.Utils.TableUtils.TableColumn.HeaderName</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1ae79e94aba741799f7fa8b5d65f5e084f" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.LINQStringBuilder.Sort</definition>
+        <argsstring>(string siteArea, string editUpdate, string sortFilter, string column, string[] values, string defaultSortCol, string defaultSortValue)</argsstring>
+        <name>Sort</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>siteArea</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>editUpdate</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>sortFilter</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref>[]</type>
+          <declname>values</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>defaultSortCol</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>defaultSortValue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="57" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="57" bodyend="120"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1aa822b520130bec44f6fd9ad256369d24" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.LINQStringBuilder.Filter</definition>
+        <argsstring>(string siteArea, string editUpdate, string sortFilter, string column, string[] values)</argsstring>
+        <name>Filter</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>siteArea</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>editUpdate</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>sortFilter</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>column</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref>[]</type>
+          <declname>values</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="121" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="121" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a095290641512348a1347f99a6fb85666" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.LINQStringBuilder.Display</definition>
+        <argsstring>(string siteArea, string editUpdate, List&lt; TableColumn &gt; rows)</argsstring>
+        <name>Display</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>siteArea</declname>
+        </param>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+          <declname>editUpdate</declname>
+        </param>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" kindref="compound">TableColumn</ref> &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="259" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="259" bodyend="304"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1ae3bc8470112bd7309f93ba85c65d317b" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" kindref="member">string</ref></type>
+        <definition>static string MODS.Utils.TableUtils.LINQStringBuilder.BuildSelect</definition>
+        <argsstring>(List&lt; TableColumn &gt; rows)</argsstring>
+        <name>BuildSelect</name>
+        <param>
+          <type>List&lt; <ref refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_table_column" kindref="compound">TableColumn</ref> &gt;</type>
+          <declname>rows</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="26" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="26" bodyend="29"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="381">
+        <label>MODS.Utils.TableUtils.LINQStringBuilder</label>
+        <link refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder"/>
+        <childnode refid="382" relation="usage">
+          <edgelabel>string</edgelabel>
+        </childnode>
+      </node>
+      <node id="382">
+        <label>static</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TableUtils/LINQStringBuilder.cs" bodystart="11" bodyend="305"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a549f0b5b789258ef3d853209789ccfa3" prot="private" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>BuildAll</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1ae3bc8470112bd7309f93ba85c65d317b" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>BuildSelect</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a095290641512348a1347f99a6fb85666" prot="private" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>Display</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1aa822b520130bec44f6fd9ad256369d24" prot="private" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>Filter</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1ad3ff39716902033eebe3e2cc7c9a6bd7" prot="private" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>Select</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1ae79e94aba741799f7fa8b5d65f5e084f" prot="private" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>Sort</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_table_utils_1_1_l_i_n_q_string_builder_1a8c5a614ac55ac97b4ebc8cb3ab861a19" prot="public" virt="non-virtual"><scope>MODS::Utils::TableUtils::LINQStringBuilder</scope><name>string</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

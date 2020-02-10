@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="_engine_config___save_head_8cs" kind="file">
+    <compoundname>EngineConfig_SaveHead.cs</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head" prot="public">MODS::Utils::EngineConfigurationUtils::Head::EngineConfig_SaveHead</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head">MODS::Utils::EngineConfigurationUtils::Head</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using</highlight><highlight class="normal"><sp/>MODS.Utils.TestEngDb;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>System.Collections.Generic;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">MODS.Utils.EngineConfigurationUtils.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head" kindref="compound">Head</ref></highlight></codeline>
+<codeline lineno="5"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="6" refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head" kindref="compound">EngineConfig_SaveHead</ref></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="8" refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head_1a96dc2a85ab9c758ed45596855684d114" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head_1a96dc2a85ab9c758ed45596855684d114" kindref="member">Insert</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>engId,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config" kindref="compound">HeadConfig</ref><sp/>headConfig,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref><sp/>context)</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>headConfig.EngId<sp/>=<sp/>engId;</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>context.HeadConfig.Add(headConfig);</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>context.SaveChanges();</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="14" refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head_1a44252284accdd3d5f7ffc0a7ba7401bb" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_configuration_utils_1_1_head_1_1_engine_config___save_head_1a44252284accdd3d5f7ffc0a7ba7401bb" kindref="member">Update</ref>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>headConfigId,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_config" kindref="compound">HeadConfig</ref><sp/>newHeadConfig,<sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_test_eng_context" kindref="compound">TestEngContext</ref><sp/>context)</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>List&lt;string&gt;<sp/>ignoreList<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>List&lt;string&gt;<sp/>{<sp/></highlight><highlight class="stringliteral">&quot;HeadConfigId&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;HeadConfigUpdated&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;EngId&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;Eng&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;HeadId1Navigation&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="stringliteral">&quot;HeadId2Navigation&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;HeadId3Navigation&quot;</highlight><highlight class="normal">,<sp/></highlight><highlight class="stringliteral">&quot;HeadId4Navigation&quot;</highlight><highlight class="normal"><sp/>};</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ContextCompareSet.CompareAndSet(headConfigId,<sp/>newHeadConfig,<sp/>ignoreList,<sp/>context);</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="21"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineConfigurationUtils/Head/EngineConfig_SaveHead.cs"/>
+  </compounddef>
+</doxygen>

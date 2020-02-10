@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="_engine_comp___coolant_session_8cs" kind="file">
+    <compoundname>EngineComp_CoolantSession.cs</compoundname>
+    <innerclass refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant_1_1_engine_comp___coolant_session" prot="public">MODS::Utils::EngineComponentsUtils::Coolant::EngineComp_CoolantSession</innerclass>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant">MODS::Utils::EngineComponentsUtils::Coolant</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="keyword">using</highlight><highlight class="normal"><sp/>Microsoft.AspNetCore.Http;</highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>MODS.Utils.SessionUtils;</highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="keyword">using</highlight><highlight class="normal"><sp/>MODS.Utils.TestEngDb;</highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">MODS.Utils.EngineComponentsUtils.<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_coolant" kindref="compound">Coolant</ref></highlight></codeline>
+<codeline lineno="6"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="7" refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant_1_1_engine_comp___coolant_session" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant_1_1_engine_comp___coolant_session" kindref="compound">EngineComp_CoolantSession</ref></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="9" refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant_1_1_engine_comp___coolant_session_1a8d35a50d93d3309858e19c4d7f6b33f7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">public</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant_1_1_engine_comp___coolant_session_1a8d35a50d93d3309858e19c4d7f6b33f7" kindref="member">CoolantType</ref>(<ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_coolant_type" kindref="compound">CoolantType</ref><sp/>coolantType)</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>HttpContextAccessor<sp/>http<sp/>=<sp/></highlight><highlight class="keyword">new</highlight><highlight class="normal"><sp/>HttpContextAccessor();</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.coolantType,<sp/>coolantType.CoolantType1);</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>http.HttpContext.Session.SetString(EngineComponentsSessionNames.coolantProductCode,<sp/>coolantType.ProductCode);</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="16"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/EngineComponentsUtils/Coolant/EngineComp_CoolantSession.cs"/>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,239 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas" kind="class" prot="public">
+    <compoundname>MODS::Utils::TestEngDb::HeadMeas</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a5b8e6ed4f10e2003bf0fceb105f3b9de" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadMeas.HeadMeasId</definition>
+        <argsstring></argsstring>
+        <name>HeadMeasId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="8" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1af09e0fb74736afb71a7370c97fc5dc53" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Utils.TestEngDb.HeadMeas.HeadId</definition>
+        <argsstring></argsstring>
+        <name>HeadId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1ac070bd58c41dea2cd6fd1d20c9c67881" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol1</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol1</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="10" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="10" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1ab7d6c67a0d22e68004503672b31415df" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol2</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol2</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="11" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="11" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1aeb51904050cc340811083d2b55045049" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol3</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol3</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="12" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="12" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1aece4e4073f52b8a557fb22d908570045" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol4</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol4</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="13" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="13" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a9077ae251cffeb09cfdf352f7cb43785" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol5</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol5</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="14" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1abe825d798c296c81ac83d0479379cf5b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol6</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol6</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="15" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="15" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1aad6071bc8c63efe4cd33e5180e1f087c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol7</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol7</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="16" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="16" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a4d70724274926805126e0edad905856d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol8</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol8</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="17" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="17" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a478747a0dd61ebf8b5fc3daaa9376e0f" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol9</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol9</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="18" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="18" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1ab3210aa9cffbee51a541b74c71f8f551" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol10</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol10</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="19" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="19" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a77ef4e1db19af11c0e2158b852f1dd9e" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol11</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol11</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="20" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="20" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a433a63d2feeef2725cc8b125aba28376" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>decimal</type>
+        <definition>decimal MODS.Utils.TestEngDb.HeadMeas.ChamberVol12</definition>
+        <argsstring></argsstring>
+        <name>ChamberVol12</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="21" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="21" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a897dc0dc0c389cc618e28ce31692c23d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Utils.TestEngDb.HeadMeas.HeadMeasAdded</definition>
+        <argsstring></argsstring>
+        <name>HeadMeasAdded</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="22" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="22" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a304130467fdfc07e1227d4b25accf1b5" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type><ref refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head" kindref="compound">Head</ref></type>
+        <definition>virtual Head MODS.Utils.TestEngDb.HeadMeas.Head</definition>
+        <argsstring></argsstring>
+        <name>Head</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="24" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="24" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" line="7" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/TestEngDb/HeadMeas.cs" bodystart="6" bodyend="25"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1ac070bd58c41dea2cd6fd1d20c9c67881" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol1</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1ab3210aa9cffbee51a541b74c71f8f551" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol10</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a77ef4e1db19af11c0e2158b852f1dd9e" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol11</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a433a63d2feeef2725cc8b125aba28376" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol12</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1ab7d6c67a0d22e68004503672b31415df" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol2</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1aeb51904050cc340811083d2b55045049" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol3</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1aece4e4073f52b8a557fb22d908570045" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol4</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a9077ae251cffeb09cfdf352f7cb43785" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol5</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1abe825d798c296c81ac83d0479379cf5b" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol6</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1aad6071bc8c63efe4cd33e5180e1f087c" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol7</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a4d70724274926805126e0edad905856d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol8</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a478747a0dd61ebf8b5fc3daaa9376e0f" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>ChamberVol9</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a304130467fdfc07e1227d4b25accf1b5" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>Head</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1af09e0fb74736afb71a7370c97fc5dc53" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>HeadId</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a897dc0dc0c389cc618e28ce31692c23d" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>HeadMeasAdded</name></member>
+      <member refid="class_m_o_d_s_1_1_utils_1_1_test_eng_db_1_1_head_meas_1a5b8e6ed4f10e2003bf0fceb105f3b9de" prot="public" virt="non-virtual"><scope>MODS::Utils::TestEngDb::HeadMeas</scope><name>HeadMeasId</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

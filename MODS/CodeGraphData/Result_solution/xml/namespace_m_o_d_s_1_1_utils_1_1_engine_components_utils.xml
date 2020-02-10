@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils" kind="namespace">
+    <compoundname>MODS::Utils::EngineComponentsUtils</compoundname>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_cam">MODS::Utils::EngineComponentsUtils::Cam</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_coolant">MODS::Utils::EngineComponentsUtils::Coolant</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_head">MODS::Utils::EngineComponentsUtils::Head</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_inj">MODS::Utils::EngineComponentsUtils::Inj</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_oil">MODS::Utils::EngineComponentsUtils::Oil</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_piston">MODS::Utils::EngineComponentsUtils::Piston</innernamespace>
+    <innernamespace refid="namespace_m_o_d_s_1_1_utils_1_1_engine_components_utils_1_1_turbo">MODS::Utils::EngineComponentsUtils::Turbo</innernamespace>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="[generated]" line="1" column="1"/>
+  </compounddef>
+</doxygen>

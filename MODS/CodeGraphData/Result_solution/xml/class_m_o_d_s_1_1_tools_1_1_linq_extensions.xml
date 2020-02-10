@@ -1,0 +1,81 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_tools_1_1_linq_extensions" kind="class" prot="public">
+    <compoundname>MODS::Tools::LinqExtensions</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_tools_1_1_linq_extensions_1a3ec5865339d924ab2847f57b1ff083f8" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IEnumerable&lt; T &gt;</type>
+        <definition>static IEnumerable&lt;T&gt; MODS.Tools.LinqExtensions.TakeTheLast&lt; T &gt;</definition>
+        <argsstring>(this IEnumerable&lt; T &gt; source, int N)</argsstring>
+        <name>TakeTheLast&lt; T &gt;</name>
+        <param>
+          <type>this IEnumerable&lt; T &gt;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>N</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" bodystart="9" bodyend="12"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_tools_1_1_linq_extensions_1ad3df582d235a3c1e65f4b1bfcf14ed4d" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IEnumerable&lt; T &gt;</type>
+        <definition>static IEnumerable&lt;T&gt; MODS.Tools.LinqExtensions.TakeTheLastv2&lt; T &gt;</definition>
+        <argsstring>(this IEnumerable&lt; T &gt; source, int takeCount)</argsstring>
+        <name>TakeTheLastv2&lt; T &gt;</name>
+        <param>
+          <type>this IEnumerable&lt; T &gt;</type>
+          <declname>source</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>takeCount</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" line="14" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" bodystart="14" bodyend="41"/>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_tools_1_1_linq_extensions_1a2c246638edf2ca22689d972017aa0230" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>IEnumerable&lt; T &gt;</type>
+        <definition>static IEnumerable&lt;T&gt; MODS.Tools.LinqExtensions.TakeTheLastv3&lt; T &gt;</definition>
+        <argsstring>(this IEnumerable&lt; T &gt; collection, int n)</argsstring>
+        <name>TakeTheLastv3&lt; T &gt;</name>
+        <param>
+          <type>this IEnumerable&lt; T &gt;</type>
+          <declname>collection</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" line="42" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" bodystart="42" bodyend="59"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Utils/ChartingUtils/LinqExtensions.cs" bodystart="7" bodyend="60"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_tools_1_1_linq_extensions_1a3ec5865339d924ab2847f57b1ff083f8" prot="public" virt="non-virtual"><scope>MODS::Tools::LinqExtensions</scope><name>TakeTheLast&lt; T &gt;</name></member>
+      <member refid="class_m_o_d_s_1_1_tools_1_1_linq_extensions_1ad3df582d235a3c1e65f4b1bfcf14ed4d" prot="public" virt="non-virtual"><scope>MODS::Tools::LinqExtensions</scope><name>TakeTheLastv2&lt; T &gt;</name></member>
+      <member refid="class_m_o_d_s_1_1_tools_1_1_linq_extensions_1a2c246638edf2ca22689d972017aa0230" prot="public" virt="non-virtual"><scope>MODS::Tools::LinqExtensions</scope><name>TakeTheLastv3&lt; T &gt;</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

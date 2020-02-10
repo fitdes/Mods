@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_utilities_extensions_lib_1_1_utilities_1_1_hash_creator" kind="class" prot="public">
+    <compoundname>UtilitiesExtensionsLib::Utilities::HashCreator</compoundname>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_utilities_extensions_lib_1_1_utilities_1_1_hash_creator_1a40c3bc3fc5bd8bea1e46545a06de9fd4" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>string</type>
+        <definition>static string UtilitiesExtensionsLib.Utilities.HashCreator.CreateRNGHash</definition>
+        <argsstring>(int length)</argsstring>
+        <name>CreateRNGHash</name>
+        <param>
+          <type>int</type>
+          <declname>length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/HashCreator.cs" line="9" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/HashCreator.cs" bodystart="9" bodyend="27"/>
+      </memberdef>
+      <memberdef kind="function" id="class_utilities_extensions_lib_1_1_utilities_1_1_hash_creator_1a99f07191bc41658b7e9d7f8761e71607" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>byte[]</type>
+        <definition>static byte [] UtilitiesExtensionsLib.Utilities.HashCreator.CreateSHA2_512Hash</definition>
+        <argsstring>(string word)</argsstring>
+        <name>CreateSHA2_512Hash</name>
+        <param>
+          <type>string</type>
+          <declname>word</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/HashCreator.cs" line="28" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/HashCreator.cs" bodystart="28" bodyend="34"/>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_new_user_model_1aad222c02f5948b328a6c5b737a852d6d" compoundref="_new_user_8cshtml_8cs" startline="18" endline="33">MODS.Pages.LoginLogout.NewUserModel.AssignUserInfo</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_login_model_1a86469159de6aead382705a4dcd3e6e3b" compoundref="_login_8cshtml_8cs" startline="48" endline="54">MODS.Pages.LoginLogout.LoginModel.CheckFirstTimeLogin</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_index_model_1ade448c1424e9ad1b9dd6a06c28253046" compoundref="_index_8cshtml_8cs" startline="51" endline="57">MODS.Pages.IndexModel.CheckFirstTimeLogin</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_login_logout_1_1_login_model_1aad7e913b643c165f5d4502ab2b260e2a" compoundref="_login_8cshtml_8cs" startline="39" endline="47">MODS.Pages.LoginLogout.LoginModel.CheckPassword</referencedby>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_index_model_1a652c0adb4387c54762a13a4bc88655d0" compoundref="_index_8cshtml_8cs" startline="44" endline="50">MODS.Pages.IndexModel.CheckPassword</referencedby>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/HashCreator.cs" line="8" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/UtilitiesExtensionsLib/Utilities/HashCreator.cs" bodystart="7" bodyend="35"/>
+    <listofallmembers>
+      <member refid="class_utilities_extensions_lib_1_1_utilities_1_1_hash_creator_1a40c3bc3fc5bd8bea1e46545a06de9fd4" prot="public" virt="non-virtual"><scope>UtilitiesExtensionsLib::Utilities::HashCreator</scope><name>CreateRNGHash</name></member>
+      <member refid="class_utilities_extensions_lib_1_1_utilities_1_1_hash_creator_1a99f07191bc41658b7e9d7f8761e71607" prot="public" virt="non-virtual"><scope>UtilitiesExtensionsLib::Utilities::HashCreator</scope><name>CreateSHA2_512Hash</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

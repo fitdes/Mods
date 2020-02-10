@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::DashModel::ResidencyData</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data_1a3c0630c4cdbdf3e45415172ad6505d74" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.ResidencyData.TorqueBand</definition>
+        <argsstring></argsstring>
+        <name>TorqueBand</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="201" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data_1a5f1be126e273f486502009511f9b5b87" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_speed_group_data" kindref="compound">SpeedGroupData</ref> &gt;</type>
+        <definition>List&lt;SpeedGroupData&gt; MODS.Pages.Services.Charting.DashModel.ResidencyData.Entry</definition>
+        <argsstring></argsstring>
+        <name>Entry</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="202" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data_1ae63f3b8c8ba2a70edab871397a3adeb6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.DashModel.ResidencyData.EngId</definition>
+        <argsstring></argsstring>
+        <name>EngId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="203" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="200" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="199" bodyend="204"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data_1ae63f3b8c8ba2a70edab871397a3adeb6" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ResidencyData</scope><name>EngId</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data_1a5f1be126e273f486502009511f9b5b87" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ResidencyData</scope><name>Entry</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_residency_data_1a3c0630c4cdbdf3e45415172ad6505d74" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ResidencyData</scope><name>TorqueBand</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

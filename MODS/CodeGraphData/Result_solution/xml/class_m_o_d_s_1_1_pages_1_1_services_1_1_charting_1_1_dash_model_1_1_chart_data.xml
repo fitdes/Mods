@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::DashModel::ChartData</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">IEquatable&lt; ChartData &gt;</basecompoundref>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1add21ec6a5f284630e57318845e166267" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>DateTime</type>
+        <definition>DateTime MODS.Pages.Services.Charting.DashModel.ChartData.DateTime</definition>
+        <argsstring></argsstring>
+        <name>DateTime</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="140" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="140" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a72d928bf109380a36fe4e2ed58d1bafd" compoundref="_dash_8cshtml_8cs" startline="146" endline="152">MODS.Pages.Services.Charting.DashModel.ChartData.Equals</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a9704cbea4708bd7fff0aac3bed4ca0f6" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.ChartData.Value</definition>
+        <argsstring></argsstring>
+        <name>Value</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="141" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="141" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a72d928bf109380a36fe4e2ed58d1bafd" compoundref="_dash_8cshtml_8cs" startline="146" endline="152">MODS.Pages.Services.Charting.DashModel.ChartData.Equals</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1af5de18d8b578a6bd8c032ace8bf18b44" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.ChartData.Label</definition>
+        <argsstring></argsstring>
+        <name>Label</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="142" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="142" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a7c60827010d3a048243edb02ee67d355" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.ChartData.Location</definition>
+        <argsstring></argsstring>
+        <name>Location</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="143" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a1a48501cc41c4bd8c7299e20f2c47a9b" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.DashModel.ChartData.Channel</definition>
+        <argsstring></argsstring>
+        <name>Channel</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="144" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="144" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a72d928bf109380a36fe4e2ed58d1bafd" compoundref="_dash_8cshtml_8cs" startline="146" endline="152">MODS.Pages.Services.Charting.DashModel.ChartData.Equals</referencedby>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a72d928bf109380a36fe4e2ed58d1bafd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool MODS.Pages.Services.Charting.DashModel.ChartData.Equals</definition>
+        <argsstring>(ChartData other)</argsstring>
+        <name>Equals</name>
+        <param>
+          <type><ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data" kindref="compound">ChartData</ref></type>
+          <declname>other</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="146" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="146" bodyend="152"/>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a1a48501cc41c4bd8c7299e20f2c47a9b" compoundref="_dash_8cshtml_8cs" startline="144">MODS.Pages.Services.Charting.DashModel.ChartData.Channel</references>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1add21ec6a5f284630e57318845e166267" compoundref="_dash_8cshtml_8cs" startline="140">MODS.Pages.Services.Charting.DashModel.ChartData.DateTime</references>
+        <references refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a9704cbea4708bd7fff0aac3bed4ca0f6" compoundref="_dash_8cshtml_8cs" startline="141">MODS.Pages.Services.Charting.DashModel.ChartData.Value</references>
+      </memberdef>
+      <memberdef kind="function" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1ad278b572e4785c4af5083066df0695c5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>override int</type>
+        <definition>override int MODS.Pages.Services.Charting.DashModel.ChartData.GetHashCode</definition>
+        <argsstring>()</argsstring>
+        <name>GetHashCode</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="154" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="154" bodyend="158"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="72">
+        <label>MODS.Pages.Services.Charting.DashModel.ChartData</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data"/>
+        <childnode refid="73" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="73">
+        <label>IEquatable&lt; ChartData &gt;</label>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="74">
+        <label>MODS.Pages.Services.Charting.DashModel.ChartData</label>
+        <link refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data"/>
+        <childnode refid="75" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="75">
+        <label>IEquatable&lt; ChartData &gt;</label>
+      </node>
+    </collaborationgraph>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" line="139" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/Dash.cshtml.cs" bodystart="138" bodyend="159"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a1a48501cc41c4bd8c7299e20f2c47a9b" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>Channel</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1add21ec6a5f284630e57318845e166267" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>DateTime</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a72d928bf109380a36fe4e2ed58d1bafd" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>Equals</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1ad278b572e4785c4af5083066df0695c5" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>GetHashCode</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1af5de18d8b578a6bd8c032ace8bf18b44" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>Label</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a7c60827010d3a048243edb02ee67d355" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>Location</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_dash_model_1_1_chart_data_1a9704cbea4708bd7fff0aac3bed4ca0f6" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::DashModel::ChartData</scope><name>Value</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

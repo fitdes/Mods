@@ -1,0 +1,58 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.8.6">
+  <compounddef id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result" kind="class" prot="public">
+    <compoundname>MODS::Pages::Services::Charting::EngLinkedResidencySqlResult</compoundname>
+      <sectiondef kind="property">
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result_1a1692b9e727f002379c6f08e95e8cae4c" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>List&lt; <ref refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_residency_sql_result" kindref="compound">ResidencySqlResult</ref> &gt;</type>
+        <definition>List&lt;ResidencySqlResult&gt; MODS.Pages.Services.Charting.EngLinkedResidencySqlResult.ResidencySqlResult</definition>
+        <argsstring></argsstring>
+        <name>ResidencySqlResult</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="74" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="74" bodyend="-1"/>
+        <referencedby refid="class_m_o_d_s_1_1_tools_1_1_merge_res_data_1a69981b2bd799509e251aefb177a11c14" compoundref="_merge_res_data_8cs" startline="12" endline="75">MODS.Tools.MergeResData.CombineResJsonStrucs</referencedby>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result_1a43f8e0ed955e0b1fbcbe5b95f1d4dd1d" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>int</type>
+        <definition>int MODS.Pages.Services.Charting.EngLinkedResidencySqlResult.EngineId</definition>
+        <argsstring></argsstring>
+        <name>EngineId</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="75" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="property" id="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result_1a88d58e10582937871dd01884ab084c66" prot="public" static="no" readable="no" writable="no" gettable="yes" settable="yes">
+        <type>string</type>
+        <definition>string MODS.Pages.Services.Charting.EngLinkedResidencySqlResult.EngineSerial</definition>
+        <argsstring></argsstring>
+        <name>EngineSerial</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="76" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" line="73" column="1" bodyfile="C:/Users/m0064900/Documents/Test Engineering/MODS/MODS/Pages/Services/Charting/DataClasses.cs" bodystart="72" bodyend="77"/>
+    <listofallmembers>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result_1a43f8e0ed955e0b1fbcbe5b95f1d4dd1d" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::EngLinkedResidencySqlResult</scope><name>EngineId</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result_1a88d58e10582937871dd01884ab084c66" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::EngLinkedResidencySqlResult</scope><name>EngineSerial</name></member>
+      <member refid="class_m_o_d_s_1_1_pages_1_1_services_1_1_charting_1_1_eng_linked_residency_sql_result_1a1692b9e727f002379c6f08e95e8cae4c" prot="public" virt="non-virtual"><scope>MODS::Pages::Services::Charting::EngLinkedResidencySqlResult</scope><name>ResidencySqlResult</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
