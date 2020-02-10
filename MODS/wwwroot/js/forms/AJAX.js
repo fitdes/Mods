@@ -266,7 +266,9 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var pathname = window.location.pathname;
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
-
+    var chartId = "chart_" + seriesNo[0];
+    var chartHandle = echarts.init(document.getElementById(chartId));
+    chartHandle.showLoading();
     //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
@@ -282,6 +284,7 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
         ContentType: "application/Json;Charset=utf-8",
         dataType: 'json',
         success: function (retData) {
+            chartHandle.hideLoading();
             plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax, locID_dd);
         },
         error: function () {

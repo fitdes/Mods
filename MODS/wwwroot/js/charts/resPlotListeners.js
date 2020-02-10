@@ -45,7 +45,7 @@ function resPlotListeners() {
     });
     //##### reset table filter #####
     $("#resetFilter").on("click", function () {
-        ResetTableFilter();
+        ResetTableFilter("resViewTable");
     });
 
     //##### accordion menus #####

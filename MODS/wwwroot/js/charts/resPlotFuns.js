@@ -41,15 +41,12 @@ function ajaxPlotHeatMap(itemId, componentName) {
         success: function (retData) {
             chartHandle.hideLoading();
             plotHeatMap(0, retData, 1);
-
         },
         error: function () {
-            alert("AJAX request failed. Contact support");
+            alert("Operation failed. Please try again or contact support");
         }
     })
 };
-
-
 
 function plotHeatMap(engSeries, dataFeed, newSeries) {
     // https://www.echartsjs.com/en/option.html#series-heatmap.type
@@ -92,7 +89,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
             })
         }
     } // end of full refresh
-
     chartArray = window.chartData[engSeries].ResSqlRes;
     var engNum = window.chartData[engSeries].EngineId;
 
@@ -108,7 +104,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         else {
             hourHours = " hour ";
         }
-
         var mins = (sumMins - (hrs * 60))
         totTime = " (Sum: " + hrs + hourHours + mins + " minutes)";
     }
@@ -128,7 +123,6 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
     else {
         var engSerial = window.chartData[engSeries].EngineSerial;
     }
-
     var titleText;
     if (engNum == '0') {
         if (engineCount > 2) {

@@ -170,7 +170,7 @@ function AddSearch(tableId) {
             });
         });
         // Add search box html to filterTable div
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Quick table search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search table...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -201,7 +201,7 @@ function AddSearchJson(params) {
             //$("#" + searchId).click(function () { })
         });
         // Add search box html to filterTable div
-        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Quick table search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Search table...'><br>";
         // Add html to search section
         $("#" + searchElement).append(filterTableHtml);
     }
