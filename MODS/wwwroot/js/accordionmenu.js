@@ -13,3 +13,8 @@ function accordionMenu(n) {
         };
     };
 }
+
+function accordionMenuResize(n) {
+    var accordion_panels = document.getElementsByClassName("accordionPanelDiv");
+    accordion_panels[n].style.maxHeight = accordion_panels[n].scrollHeight + 20 + "px";
+}

@@ -34,15 +34,15 @@
 
 function injListeners(formType) {
 	//##### add focus event to dropdowns #####
-	$("select.formInput").on("focus", function () {
-		$(this).data("previousValue", $(this).val());
-		$(this).prop("selectedIndex", -1);
-	});
-	$("select.formInput").on("focusout", function () {
-		if ($(this).prop("selectedIndex") == -1) {
-			$(this).val($(this).data("previousValue"));
-		}
-	});
+	//$("select.formInput").on("focus", function () {
+	//	$(this).data("previousValue", $(this).val());
+	//	$(this).prop("selectedIndex", -1);
+	//});
+	//$("select.formInput").on("focusout", function () {
+	//	if ($(this).prop("selectedIndex") == -1) {
+	//		$(this).val($(this).data("previousValue"));
+	//	}
+	//});
 	if (formType == "edt") {
 		//##### conditional dropdowns #####
 		$("#newInj_type_dropDown").on("change", function () {

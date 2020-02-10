@@ -37,24 +37,26 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .Select(a => a.InjConfigUpdated)
                     .ToList();
 
-                foreach (DateTime _altDate in _newCompConfig)
-                {
-                    if (_altDate > result.Start)
-                    {
-                        if (result.End != null)
-                        {
-                            result.End = _altDate;
-                        }
-                        else
-                        {
-                            // If there's an earlier date when component got changed replace end date
-                            if (_altDate < result.End)
-                            {
-                                result.End = _altDate;
-                            }
-                        }
-                    }
-                }
+                result.End = EndDateCheck(result, _newCompConfig);
+
+                //foreach (DateTime _altDate in _newCompConfig)
+                //{
+                //    if (_altDate > result.Start)
+                //    {
+                //        if (result.End != null)
+                //        {
+                //            result.End = _altDate;
+                //        }
+                //        else
+                //        {
+                //            // If there's an earlier date when component got changed replace end date
+                //            if (_altDate < result.End)
+                //            {
+                //                result.End = _altDate;
+                //            }
+                //        }
+                //    }
+                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -80,24 +82,26 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .Select(a => a.HeadConfigUpdated)
                     .ToList();
 
-                foreach (DateTime _altDate in _newCompConfig)
-                {
-                    if (_altDate > result.Start)
-                    {
-                        if (result.End != null)
-                        {
-                            result.End = _altDate;
-                        }
-                        else
-                        {
-                            // If there's an earlier date when component got changed replace end date
-                            if (_altDate < result.End)
-                            {
-                                result.End = _altDate;
-                            }
-                        }
-                    }
-                }
+                result.End = EndDateCheck(result, _newCompConfig);
+
+                //foreach (DateTime _altDate in _newCompConfig)
+                //{
+                //    if (_altDate > result.Start)
+                //    {
+                //        if (result.End != null)
+                //        {
+                //            result.End = _altDate;
+                //        }
+                //        else
+                //        {
+                //            // If there's an earlier date when component got changed replace end date
+                //            if (_altDate < result.End)
+                //            {
+                //                result.End = _altDate;
+                //            }
+                //        }
+                //    }
+                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -148,10 +152,12 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             // End dates for engines
             for (int i = 0; i < _compConfigIds.Count; i++)
             {
+                // Avoids having data before component was active
                 if (_compConfigIds[i].StartDate < dynoDetails.StartDate)
                 {
                     _compConfigIds[i].StartDate = dynoDetails.StartDate;
                 }
+
                 if (i < _compConfigIds.Count - 1)
                 {
                     _compConfigIds[i].EndDate = _compConfigIds[i + 1].StartDate;
@@ -194,34 +200,37 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .Select(a => a.CamConfigUpdated)
                     .ToList();
 
-                foreach (DateTime _altDate in _newCompConfig)
-                {
-                    if (_altDate > result.Start)
-                    {
-                        if (result.End != null)
-                        {
-                            result.End = _altDate;
-                        }
-                        else
-                        {
-                            // If there's an earlier date when component got changed replace end date
-                            if (_altDate < result.End)
-                            {
-                                result.End = _altDate;
-                            }
-                        }
-                    }
-                }
+                result.End = EndDateCheck(result, _newCompConfig);
+
+                //foreach (DateTime _altDate in _newCompConfig)
+                //{
+                //    if (_altDate > result.Start)
+                //    {
+                //        if (result.End != null)
+                //        {
+                //            result.End = _altDate;
+                //        }
+                //        else
+                //        {
+                //            // If there's an earlier date when component got changed replace end date
+                //            if (_altDate < result.End)
+                //            {
+                //                result.End = _altDate;
+                //            }
+                //        }
+                //    }
+                //}
             }
 
             List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>();
 
-            foreach (CompIdEngIdDates result in _compConfigIds)
-            {
-                sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
-            }
+            return SharedGetCode(context, _compConfigIds);
+            //foreach (CompIdEngIdDates result in _compConfigIds)
+            //{
+            //    sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
+            //}
 
-            return sqlResults;
+            //return sqlResults;
         }
 
         public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int itemId)
@@ -277,24 +286,26 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .Select(a => a.TurbConfigUpdated)
                     .ToList();
 
-                foreach (DateTime _altDate in _newCompConfig)
-                {
-                    if (_altDate > result.Start)
-                    {
-                        if (result.End != null)
-                        {
-                            result.End = _altDate;
-                        }
-                        else
-                        {
-                            // If there's an earlier date when component got changed replace end date
-                            if (_altDate < result.End)
-                            {
-                                result.End = _altDate;
-                            }
-                        }
-                    }
-                }
+                result.End = EndDateCheck(result, _newCompConfig);
+
+                //foreach (DateTime _altDate in _newCompConfig)
+                //{
+                //    if (_altDate > result.Start)
+                //    {
+                //        if (result.End != null)
+                //        {
+                //            result.End = _altDate;
+                //        }
+                //        else
+                //        {
+                //            // If there's an earlier date when component got changed replace end date
+                //            if (_altDate < result.End)
+                //            {
+                //                result.End = _altDate;
+                //            }
+                //        }
+                //    }
+                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -324,24 +335,26 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .Select(a => a.PistonConfigUpdated)
                     .ToList();
 
-                foreach (DateTime _altDate in _newCompConfig)
-                {
-                    if (_altDate > result.Start)
-                    {
-                        if (result.End != null)
-                        {
-                            result.End = _altDate;
-                        }
-                        else
-                        {
-                            // If there's an earlier date when component got changed replace end date
-                            if (_altDate < result.End)
-                            {
-                                result.End = _altDate;
-                            }
-                        }
-                    }
-                }
+                result.End = EndDateCheck(result, _newCompConfig);
+
+                //foreach (DateTime _altDate in _newCompConfig)
+                //{
+                //    if (_altDate > result.Start)
+                //    {
+                //        if (result.End != null)
+                //        {
+                //            result.End = _altDate;
+                //        }
+                //        else
+                //        {
+                //            // If there's an earlier date when component got changed replace end date
+                //            if (_altDate < result.End)
+                //            {
+                //                result.End = _altDate;
+                //            }
+                //        }
+                //    }
+                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -361,6 +374,30 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
             }
 
             return sqlResults;
+        }
+
+        private static DateTime EndDateCheck(CompIdEngIdDates result, List<DateTime> altDates)
+        {
+            DateTime updated = DateTime.Now;
+            foreach (DateTime _altDate in altDates)
+            {
+                if (_altDate > result.Start)
+                {
+                    if (result.End != null)
+                    {
+                        updated = _altDate;
+                    }
+                    else
+                    {
+                        // If there's an earlier date when component got changed replace end date
+                        if (_altDate < result.End)
+                        {
+                            updated = _altDate;
+                        }
+                    }
+                }
+            }
+            return updated;
         }
     }
 }

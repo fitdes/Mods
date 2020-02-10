@@ -15,6 +15,7 @@ using System.Linq;
 namespace MODS.Pages.Services.EngineTestRecord
 {
     [BindProperties]
+
     public class EngineTestRecordFormModel : PageModel
     {
         //project/engine selection
@@ -211,7 +212,7 @@ namespace MODS.Pages.Services.EngineTestRecord
         {
             string html = null, display = null;
             string engType = null;
-            for (int i = 2; i <values.Length; i++)
+            for (int i = 2; i < values.Length; i++)
             {
                 engType += values[i] + " ";
             }

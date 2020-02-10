@@ -265,6 +265,16 @@ namespace MODS.Utils.FormUtils
                     //fuel tank dropdown
                     case "fuelData_tank":
                         goto case "tank_generic";
+                    //project main
+                    case "project_project":
+                        string all = "All Projects";
+                        query.Add(all);
+                        selectedValue = http.HttpContext.Session.GetString(EngineConfigSessionNames.engProject);
+                        //query.AddRange(context.Project.Select(x => x.ProjectCode).ToList());
+                        query.AddRange(context.Project.Select(x => (x.ProjectCode).Substring(0, 3)).Distinct().ToList());
+                        break;
+                    case "project_engine":
+                        goto case "engineTestRecord_engNum";
                     //engine test record
                     case "engineTestRecord_project":
                         goto case "engineConfig_project";
@@ -275,6 +285,7 @@ namespace MODS.Utils.FormUtils
                             .Select(x => x.EngNumb).Distinct().ToList();
                         break;
                     case "engineTestRecord_engineer":
+                        selectedValue = http.HttpContext.Session.GetString(LoginSessionNames.name);
                         goto case "engineer_generic";
                     case "engineTestRecord_technician":
                         goto case "technician_generic";
@@ -473,7 +484,7 @@ namespace MODS.Utils.FormUtils
                         break;
                     case "fuelpdftype":
                         PdfDataTags.DataAndSourceDoc fuel_cert = http.HttpContext.Session.GetObject<PdfDataTags.DataAndSourceDoc>(FuelGlobalNames.httpSessObj_FuelCert);
-                        query = new List<string> { FuelGlobalNames.gas_95, FuelGlobalNames.gas_98, FuelGlobalNames.gas_102, FuelGlobalNames.diesel};
+                        query = new List<string> { FuelGlobalNames.gas_95, FuelGlobalNames.gas_98, FuelGlobalNames.gas_102, FuelGlobalNames.diesel };
                         if (fuel_cert != null)
                         {
                             selectedValue = query.Where(x => x.Contains(fuel_cert.MetaData.FuelType)).FirstOrDefault();

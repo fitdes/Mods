@@ -1,4 +1,7 @@
-﻿function engineTestRecordLoad() {
+﻿function engineTestRecordLoad(params) {
+
+
+
 	//open first accordion menu
 	accordionMenu(0);
 	//disable inputs for multiple instances
@@ -9,7 +12,25 @@
 	oilServiceInputs(true);
 	healthChecksInputs(true);
 	$("#engineTestRecord_location_input").prop("disabled", true);
+
+	var debug = "debug";
+
+    // Takes input from Projects source to auto-fill drop downs
+	if (typeof params != null && params != "undefined") {
+	    //setTimeout(function () { 	        
+	        AutoPopulate(params);	    
+	   // }, 350)
+
+	}
 }
+
+function AutoPopulate(params) {
+    //$("#engineTestRecord_project_dropDown").SelectedValue = params.project;
+    $("#engineTestRecord_project_dropDown option:contains(" + params.ProjectVal + ")").attr('selected', 'selected');
+    //$("#engineTestRecord_engNum_dropDown").SelectedValue = params.engNum;
+    $("#engineTestRecord_engNum_dropDown option:contains(" + params.EngineVal + ")").attr('selected', 'selected');
+}
+
 function engineTestRecordCylNo(loadOrHide) {
 	//default values
 	if (loadOrHide === undefined) {

@@ -37,15 +37,11 @@ namespace MODS.Pages.Services.Charting
                 residencyData = ChartLinqQueries.GetResidencyData(context, itemId, componentName);
             }
 
-            //   var resdata = JsonConvert.SerializeObject(residencyData, Formatting.None);
-
             return new JsonResult(JsonConvert.SerializeObject(residencyData, Formatting.None));
         }
 
         public JsonResult OnPostGetTable(string tableName)
         {
-            // Get desired columns and table name from tableName argument
-
             // Get array of data from database
             var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);

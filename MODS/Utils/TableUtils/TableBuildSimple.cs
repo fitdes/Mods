@@ -11,7 +11,7 @@ namespace MODS.Utils.TableUtils
     public class TableBuildSimple
     {
         // Creates list from tableName to pull SQL data and return as Json-friendly array
-        public static List<dynamic> JsonResult(string tableName = null)
+        public static List<dynamic> JsonResult(string tableName = null, int? engId = null)
         {
             // Instantiate variables
             List<TableColumn> columns = new List<TableColumn>();
@@ -23,19 +23,78 @@ namespace MODS.Utils.TableUtils
                 {
                     tableName = tableName.Substring(0, 3).ToLower();
                 }
-                columns = TableColumnLists.VariableColumns(tableName);
 
-                // Create SQL select statement
-                string select = LINQStringBuilder.BuildSelect(columns);
+                switch (tableName)
+                {
+                    case "trh":
+                        tableData = TestRecordHistory((int)engId);
+                        break;
+                    case "ehc":
+                        tableData = EngineHealthRecords((int)engId);
+                        break;
+                    case "osp":
+                        tableData = TableSqlQuery.OilSampleQuery((int)engId);
+                        break;
+                    default:
+                        columns = TableColumnLists.VariableColumns(tableName);
 
-                tableData = SqlQuery(tableName, select);
+                        // Create SQL select statement
+                        string select = LINQStringBuilder.BuildSelect(columns);
+
+                        tableData = SqlQuery(tableName, select);
+                        break;
+                };
             }
 
             if (tableData.Count == 0)
             {
-                tableData.Add("Please call with valid tableName");
+                // tableData.Add("NO DATA");
             }
             return tableData;
+        }
+
+        private static List<dynamic> TestRecordHistory(int engId)
+        {
+            List<dynamic> tableData = new List<dynamic>();
+
+            // If table = Engine Health Record then get testRecordId list from testRecord table using engId
+            using (TestEngContext context = new TestEngContext())
+            {
+                List<int> testRecIds = context.TestRecord
+                    .Where(x => x.EngId == engId)
+                    .Select(x => x.TestRecordId).ToList();
+
+                IQueryable<dynamic> query = context.TestRecord
+                    .Where(x => testRecIds.Contains(x.TestRecordId));
+
+                List<dynamic> results = query.ToList();
+
+                return results;
+            }
+        }
+
+        private static List<dynamic> EngineHealthRecords(int engId)
+        {
+            List<dynamic> tableData = new List<dynamic>();
+
+            // If table = Engine Health Record then get testRecordId list from testRecord table using engId
+            using (TestEngContext context = new TestEngContext())
+            {
+                List<int> testRecIds = context.TestRecord
+                    .Where(x => x.EngId == engId)
+                    .Select(x => x.TestRecordId).ToList();
+
+                List<int> engHealthIds = context.EngHealth
+                    .Where(x => testRecIds.Contains(x.TestRecordId))
+                    .Select(x => x.EngHealthId).ToList();
+
+                IQueryable<dynamic> query = context.EngHealth
+                    .Where(x => engHealthIds.Contains(x.EngHealthId));
+
+                List<dynamic> results = query.ToList();
+
+                return results;
+            }
         }
 
         // Gets data from database via TableSqlQuery
@@ -68,6 +127,18 @@ namespace MODS.Utils.TableUtils
                     break;
                 case "oil":
                     tableData = TableSqlQuery.QueryBasic<OilSample>(select);
+                    break;
+                case "trh":
+                    tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
+                    break;
+                case "ehc":
+                    tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
+                    break;
+                case "osp":
+                    tableData = TableSqlQuery.OilSampleQuery(Convert.ToInt16(select));
+                    break;
+                case "osv":
+
                     break;
                 default:
                     break;

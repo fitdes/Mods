@@ -12,95 +12,110 @@
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 }
-
 <head>
     <!--styling-->
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
     <link rel="stylesheet" href="~/css/pages/charts/charting.css" />
-
     <!-- accordions -->
     <link rel="stylesheet" href="~/css/accordion.min.css" />
     <script type="text/javascript" src="~/js/accordionMenu.js"></script>
-
     <!-- residency plot js -->
     <script type="text/javascript" src="~/js/charts/resPlotListeners.js"></script>
     <script type="text/javascript" src="~/js/charts/resPlotFuns.js"></script>
     <script type="text/javascript" src="~/js/charts/resPlotEngSelector.js"></script>
-
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
     <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
-
-    <!-- ref jQuery ui scripts for slider inputs -->
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
+    <!-- ref jQuery ui scripts for slider inputs and datepicker-->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
     <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
-
     <!--charting-->
     <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
-
-    <!--date picker-->
-    <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
-    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
-
     <!--AJAX-->
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
-
     <title>Residency Plot</title>
 </head>
-
 <body>
-
     <form onSubmit="return false;" method="post" autocomplete="off" spellcheck="false">
         <div class="configList">
-
             <div class="accordionTextDiv">
-                Component:
+                Component Group:
                 <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
                 </select>
             </div>
-            <br />
-
-            <div class="filterSortDiv">
-                <div class="accordionTextDiv" id="filterTable"></div>
-            </div>
-            <br />
-
-            @*<div class="accordionTextDiv">
-                    Filter on:
-                    <select class="dropdownLarge globalText" id="chanSelect"></select>
-                </div>
-                <br />
-
-                <div class="accordionTextDiv">
-                    <div id="chanFilter"></div>
-                </div>*@
-            <br />
 
         </div>
-
-        <hr />
-
-        <div class="selectionTable aP_full" id="enterMenuViewDiv">
-            @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
-            <div class="accordionDiv">
-                @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
-                <div class="tableDiv" style="max-height:400px;">
-                    <table class="tableDiv" id="viewTable" title="Click column headers to sort"></table>
+        @*<hr />*@
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Filter Results</button>
+            <div class="accordionPanelDiv">
+                <div class="configList">
+                    <div class="accordionTextDiv aP_left_third">
+                        1. Select Column:
+                        <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                    </div>
+                    <div class="accordionTextDiv aP_mid_third">
+                        <div id="chanFiltSingleDiv" style="visibility: hidden;">
+                            2. Choose Value:
+                            <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
+                        </div>
+                        <div id="chanFiltRangeDiv" style="visibility: hidden;">
+                            <div id="rangeTitle">(or) Range:</div>
+                            <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
+                        </div>
+                    </div>
+                    <div class="accordionTextDiv aP_right_third">
+                        <div style="float:right;" id="tableFilterRight" visibility: hidden;">
+                            <b style="color:red;" id="filterUsing"></b>
+                            <br />
+                            <br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">3. Apply Filter</button>
+                            </div>
+                            <br />
+                            <br /><br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Remove Filter</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+            <div class="accordionTextDiv">
+                <div class="selectionTable aP_full" id="enterMenuViewDiv">
+                    @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
+                    <br />
+                    <div style="float: right;" class="filterSortDiv">
+                        <div class="accordionTextDiv" id="resViewTable_search"></div>
+                    </div>
+                    <br />
+                    <div class="accordionDiv">
+                        @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
+                        <div class="tableDiv" style="max-height:400px;">
+                            <table class="tableDiv" id="resViewTable" title="Click column headers to sort"></table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
         <hr />
-        <div id="engineSelect">
+        <div id="engineSelect" class="accordionTextDiv">
             <div class="accordionTextDiv" id="engMessage"></div>
-            <div class="formSubmitButtonDiv aP_left_third" id="engSelect">
+            <div class="globalText aP_left_third" id="engSelect">
                 @*  <select class="formInput thirdWide filterInput" id="residency_plot_engine_select"></select>*@
             </div>
         </div>
         <div>
             <div class="chartContainer aP_full" id="chartSection" style="height:650px;" hidden>
-
                 <div id="resChart" style="width:inherit; height:550px;"></div>
                 <br />
                 <button class='formSubmitButton fB1' type="button" onclick='downloadDataset()' style="height:50px">Download data</button>
@@ -108,13 +123,10 @@
         </div>
         @Html.AntiForgeryToken()
     </form>
-
     <script>
-        resPlotListeners();
+resPlotListeners();
        // tableListeners("view");
-        //generateSortFilter("view", false);
-    </script>
-
+        //generateSortFilter("view", false);</script>
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial") @*security feature to tell server data are as expected*@
     }

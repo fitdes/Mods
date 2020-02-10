@@ -7,7 +7,7 @@ function resPlotListeners() {
 
     // plot data
     $(".plotData").on("click", function () {
-        plotData();
+        plotResData();
     });
 
     // resize window
@@ -27,17 +27,10 @@ function resPlotListeners() {
     $(dDownElement).on("change", function () {
         var selection = dDownElement.selectedIndex;
         $("#tableFilterRight").css("visibility", "visible");
-        if (selection > 0) {
             if (selection != lastIndex) {
                 FilterOn(selection);
             }
             lastIndex = selection;
-            
-      ////      $("#filterSection").css("visibility", "visible");
-        }
-        else {
-            // hide elements
-        }
     });
 
     // select engine which has existed
@@ -45,10 +38,22 @@ function resPlotListeners() {
         idDropDown();
     });
 
-    // Add filter listener
-    $(".filtData").on("click", function () {
-        AddFilterLevel();
+    //##### table filter #####
+    $("#applyFilter").on("click", function () {
+
+        AddFilterLevel("resViewTable");
     });
+    //##### reset table filter #####
+    $("#resetFilter").on("click", function () {
+        ResetTableFilter();
+    });
+
+    //##### accordion menus #####
+    for (var i = 0; i <= 6; i++) {
+        var accordion = $(".accordionButton").eq(i);
+        let j = i;
+        $(accordion).on("click", function () { accordionMenu(j) });
+    }
 };
 
 function idDropDown() {
@@ -58,11 +63,18 @@ function idDropDown() {
 function idText() {
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
-    document.getElementById("viewTable").className = 'singleTable ' + compSelection.substring(0, 3).toLowerCase();
+    document.getElementById("resViewTable").className = 'singleTable ' + compSelection.substring(0, 3).toLowerCase();
     
     componentTable(compSelection);
 };
 
 function componentTable(compSelection) {
-    GetTableData(compSelection);
+    var tableJson = {
+        sql_table: compSelection,
+        table_element: "resViewTable",
+        on_click_event: plotResData,
+        callBack: FilterTableFun
+    }
+    //GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
+    GetTableDataJson(tableJson);
 };

@@ -20,7 +20,7 @@
 //            showTable(retData);
 //            generateSortFilter("view", false);
 //        },
-    
+
 //        error: function(){
 //            alert("Table build failed");
 //    }
@@ -155,7 +155,7 @@ function conditionalDropDown(formArea, target, condition1, condition2, condition
             }
         },
         error: function () {
-            alert("AJAX Request Failed, Contact Support");
+            alert("AJAX Conditional Dropdown request failed, contact Test Engineering");
         }
     });
 };
@@ -267,7 +267,7 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
     var handler = "?handler=BindChartData";
     var actionpath = pathname + handler;
 
-    ////ajax call
+    //ajax call
     $.ajax({
         headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
         type: 'POST',
@@ -468,7 +468,7 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
             }
         }
     }
-    
+
     // get the table data type from the last 3 letters of the class name
     // This is to tell the residency plot table generator which data to retrieve
     var tblEl = document.getElementById("viewTable");
@@ -580,7 +580,7 @@ function tableFilterSort(sortFilter, tableType, newSortColumn) {
 
 function tableDownload() {
     var htmlchars = [/\r\n/g, /,/g, /<\/td>/g, /<\/th>/g, /<\/tr>/g, /<thead>/g, /<\/thead>/g, /<tbody>/g, /<\/tbody>/g, /<tr>/g, /<th>/g, /<td>/g];
-    var csvchars = ['. ',' ',',',',','\r\n','', '', '', '','','',''];
+    var csvchars = ['. ', ' ', ',', ',', '\r\n', '', '', '', '', '', '', ''];
     var tabledata = sessionStorage.getItem("tabledata");
     for (i = 0; i < csvchars.length; i++) {
         tabledata = tabledata.replace(htmlchars[i], csvchars[i]);
@@ -599,11 +599,9 @@ function tableTestRecord(engNum, project) {
     for (var i = 0; i < projArr.length; i++) {
         values.push(projArr[i]);
     }
-
     var pathname = window.location.pathname;
     var handler = "?handler=BuildTable";
     var actionpath = pathname + handler;
-
     $.ajax({
         dataType: 'json',
         url: actionpath,

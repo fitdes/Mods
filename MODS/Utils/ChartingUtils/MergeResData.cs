@@ -102,8 +102,8 @@ namespace MODS.Tools
                     List<Speeds> speedsList = torque_group.Speeds.ToList();
                     foreach (Speeds speed in speedsList)
                     {
-                        spdLo = spdLo > speed.SpeedMin ? speed.SpeedMin : spdLo;
-                        spdHi = spdHi < speed.SpeedMax ? speed.SpeedMax : spdHi;
+                        spdLo = spdLo > (int)speed.SpeedMin ? (int)speed.SpeedMin : spdLo;
+                        spdHi = spdHi < (int)speed.SpeedMax ? (int)speed.SpeedMax : spdHi;
                     }
                 }
             }
