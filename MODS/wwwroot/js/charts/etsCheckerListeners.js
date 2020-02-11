@@ -38,6 +38,16 @@
         button.innerHTML = "Comparing...";
         var span = document.getElementById("savedMessage");
         span.innerHTML = "";
+
+        var comparedAccBtn_class = document.getElementById("compared_accordion_btn").className;
+        if (comparedAccBtn_class.indexOf('aB_active') > -1) {
+            accordionMenu(1);
+        }
+        var extraAccBtn_class = document.getElementById("extra_accordion_btn").className;
+        if (extraAccBtn_class.indexOf('aB_active') > -1) {
+            accordionMenu(2);
+        }
+
         etsAjax(new FormData(this));
     });
 
@@ -56,6 +66,7 @@
             headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
             dataType: 'json',
             success: function (data) {
+                //alert(data);
                 var span = document.getElementById("savedMessage");
                 if (data == "noData") {
                     span.innerHTML = "Please Compare Alarms First";

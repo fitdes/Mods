@@ -42,7 +42,6 @@ namespace MODS.Pages.Services.ETSChecker
             }
             else
             {
-                s.Dispose();
                 return new JsonResult("Fail");
             }
         }
@@ -108,18 +107,19 @@ namespace MODS.Pages.Services.ETSChecker
             
             string cellLocation = Regex.Replace(cellLoc, @"(?<=Cell)0", "");
             DataTable currentDT = ExcelDataUtils.getSheetDT(cellLocation, currentDS);
-            
-            (List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR) = DStoLists.readCurrentAlarms(currentDT, cellLocation);
+            bool isPuma = new List<string> { "Cell1", "Cell2", "Cell9", "Cell10" }.Contains(cellLocation);
+
+            (List<List<string>> currentAlarms, List<List<string>> currentAlarmsCR) = DStoLists.readCurrentAlarms(currentDT, cellLocation, isPuma);
 
             if (currentAlarms.Count() == 0)
             {
                 return new JsonResult(JsonConvert.SerializeObject("InvalidCurrent"));
                 //Invalid current alarms
             }
-
+            
             List<comparedAlarmsData> comparedAlarms = new List<comparedAlarmsData>();
             List<extraAlarmsData> extraAlarms = new List<extraAlarmsData>();
-            (comparedAlarms, extraAlarms) = CompareAlarms.compare(currentAlarms, currentAlarmsCR, listedETS);
+            (comparedAlarms, extraAlarms) = CompareAlarms.compare(currentAlarms, currentAlarmsCR, listedETS, isPuma);
             List<object> list = new List<object> { comparedAlarms, extraAlarms };
             return new JsonResult(JsonConvert.SerializeObject(list));
         }
@@ -127,9 +127,22 @@ namespace MODS.Pages.Services.ETSChecker
         public JsonResult OnPostSave()
         {
             byte[] arr = HttpContext.Session.GetObject<byte[]>("currentAlarmsStream");
+
+            //StringBuilder sb = new StringBuilder();
+            //for (int i = 0; i < arr.Length; i++)
+            //{
+            //    sb.AppendFormat("{0}0x{1:X2}", (i == 0 ? "" : ", "), arr[i]);
+            //}
+
+            //string list = sb.ToString();
+            ////return new JsonResult(list);
+
+            //string csv = BitConverter.ToString(arr);
+            //return new JsonResult(csv);
             if (arr == null)
             {
                 return new JsonResult("noData");
+                //return new FileStreamResult(new MemoryStream(), "application/vnd.openxmlformatsofficedocument.spreadsheetml.sheet");
             }
             MemoryStream ms = new MemoryStream(arr);
 
@@ -152,15 +165,18 @@ namespace MODS.Pages.Services.ETSChecker
             date = Regex.Replace(date, @"/", "-");
             string month = months[DateTime.Now.Month];
             string year = DateTime.Now.Year.ToString();
-            string filePath = @"H:\AlarmChecker";
+            string filePath = @"C:\TestEngineering";
             //string filePath = $@"\\itc.global.mahle\nh-group\Build & Test\10 Test Engineering\17. Test Bed Work Instructions\Testbed Work Instruction\Alarm Checker\Current Alarms\{year}\{month}";
             string fullFilePath = $@"{filePath}\TestCell_Alarms_{date}.xlsx";
             Directory.CreateDirectory(filePath);
             FileStream file = new FileStream(fullFilePath, FileMode.Create, FileAccess.Write);
+
             ms.WriteTo(file);
             file.Close();
             ms.Close();
-            return new JsonResult("");
+            return new JsonResult("Success");
+            //return File(ms, "application/vnd.openxmlformatsofficedocument.spreadsheetml.sheet", "test.xlsx");
+            //return new FileStreamResult(ms, "application/vnd.openxmlformatsofficedocument.spreadsheetml.sheet");
         }
 
     }

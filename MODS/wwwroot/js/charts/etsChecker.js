@@ -23,8 +23,8 @@ function etsAjax(form) {
                 alert("Invalid ETS, please choose another file or select another cell");
             } else if (dataArr == "InvalidCurrent") {
                 alert("Invalid current alarms, please choose another file or select another cell");
-            //} else if (dataArr == "NoTimeline") {
-            //    alert("ETS Timeline not found, please choose an ETS or ETS Timeline");
+            } else if (dataArr == "NoTimeline") {
+                alert("Please upload ETS or ETS Timeline spreadsheet");
             } else if (dataArr == "NoCurrent") {
                 alert("Please upload current alarms spreadsheet");
             } else {
@@ -54,17 +54,43 @@ function etsAjax(form) {
 
 function buildCompareTable(dataArr) {
     //JsonToHtmlTable(dataArr, "comparedTable");
+
+    var count = 0;
+    for (var i = 0; i < dataArr.length; i++) {
+        if (dataArr[i]["High_Reaction_Current"] == "CADET") {
+            count++;
+        };
+    }
+    var isPuma = true;
+    if (count > 0) {
+        isPuma = false;
+        for (var i = 0; i < dataArr.length; i++) {
+            delete dataArr[i]["High_Reaction_Current"];
+            delete dataArr[i]["Low_Reaction_Current"];
+        }
+    }
+
     var params = {
         table_element: "comparedTable",
-        fixedHeaders: ["Channel Name", "Low Shutdown (ETS)", "Low Shutdown (Current)", "Low Alarm (ETS)", "Low Alarm (Current)", "Low Shutdown Reaction", "High Alarm (ETS)", "High Alarm (Current)", "High Shutdown (ETS)", "High Shutdown (Current)", "High Shutdown Reaction"],
+        fixedHeaders: ["Channel Name", "Low Shutdown (ETS)", "Low Shutdown (Current)", "Low Alarm (ETS)", "Low Alarm (Current)", "Low Shutdown Reaction (ETS)", "Low Shutdown Reaction (Current)", "High Alarm (ETS)", "High Alarm (Current)", "High Shutdown (ETS)", "High Shutdown (Current)", "High Shutdown Reaction (ETS)", "High Shutdown Reaction (Current)"],
         data: dataArr
     };
+    if (!isPuma) {
+        params.fixedHeaders.splice(6, 1);
+        params.fixedHeaders.splice(11, 1);
+    }
+    
     BuildBasicTableJson(params);
 
     //Colour Coding
     $('#comparedTable td').css('background-color', function () {
         var colIndex = $(this).index();
-        var cols = [1, 3, 6, 8];
+        var cols = [];
+        if (isPuma) {
+            cols = [1, 3, 5, 7, 9, 11];
+        } else {
+            cols = [1, 3, 6, 8];
+        }
         if (cols.indexOf(colIndex) > -1) {
             var cellVal = $(this).text();
             var nextCell = $(this).next('td');
@@ -77,6 +103,18 @@ function buildCompareTable(dataArr) {
             }
         }
     });
+
+    //Thick Lines
+    var thickCols = [];
+    if (isPuma) {
+        thickCols = [1, 3, 5, 7, 9, 11];
+    } else {
+        thickCols = [1, 3, 5, 6, 8, 10];
+    }
+    for (var x = 0; x < thickCols.length; x++) {
+        $("#comparedTable tr th:nth-child(" + thickCols[x] + ")").css('border-right-width', 'thick')
+        $("#comparedTable tr td:nth-child(" + thickCols[x] + ")").css('border-right-width', 'thick')
+    }
 
     //Default filtering
     conflictFilter($('#ETSchecker_filter_dropDown').val());
@@ -147,3 +185,23 @@ function autoTimeline() {
             }
         });
 }
+
+function downloadCurrentAlarms(csvContent, fileName) {
+    var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    //var fileName = "ChartData.csv";
+    if (navigator.msSaveBlob) { // IE 10+
+        navigator.msSaveBlob(blob, fileName)
+    } else {
+        var link = document.createElement("a");
+        if (link.download !== undefined) { // feature detection
+            // Browsers that support HTML5 download attribute
+            var url = URL.createObjectURL(blob);
+            link.setAttribute("href", url);
+            link.setAttribute("download", fileName);
+            link.style = "visibility:hidden";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    };
+};

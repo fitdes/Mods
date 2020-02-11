@@ -83,7 +83,7 @@ namespace MODS.Utils.ETSCheckerUtils
             return ets;
         }
 
-        public static (List<List<string>>, List<List<string>>) readCurrentAlarms(DataTable dt, string cellLoc)
+        public static (List<List<string>>, List<List<string>>) readCurrentAlarms(DataTable dt, string cellLoc, bool isPuma)
         {
             if (dt.Rows.Count == 0)
             {
@@ -127,7 +127,7 @@ namespace MODS.Utils.ETSCheckerUtils
                 currentAlarms = tempcurrentAlarms;
             }
             List<int> dataCols = new List<int>();
-            if (cellLoc == "Cell1" || cellLoc == "Cell2" || cellLoc == "Cell9" || cellLoc == "Cell10")
+            if (isPuma)
             {
                 dataCols.AddRange(new List<int> { 4, 5, 6, 7});
             }
@@ -136,7 +136,9 @@ namespace MODS.Utils.ETSCheckerUtils
                 dataCols.AddRange(new List<int> { 2, 3, 4, 5 });
             }
             currentAlarms = ExcelDataUtils.deleteEmptyRows(currentAlarms, dataCols);
+            currentAlarms = ExcelDataUtils.deleteEmptyRows(currentAlarms, new List<int> { 0 });
             currentAlarmsCR = ExcelDataUtils.deleteEmptyRows(currentAlarmsCR, dataCols);
+            currentAlarmsCR = ExcelDataUtils.deleteEmptyRows(currentAlarmsCR, new List<int> { 0 });
             return (currentAlarms, currentAlarmsCR);
         }
     }

@@ -42,5 +42,27 @@ namespace MODS.Utils.ETSCheckerUtils
             }
             return ds.Tables[0];
         }
+
+        public static string decodeReaction(string num)
+        {
+            try
+            {
+                Dictionary<string, string> dict = new Dictionary<string, string>
+            {
+                {"0", "Shutdown" },
+                {"1", "Cold Run" },
+                {"2", "Exception" },
+                {"3", "Message" },
+                {"4", "Like Upper" },
+                {"5", "Fast Stop" },
+                {"6", "No Reaction" }
+            };
+                return dict[num];
+            } catch (KeyNotFoundException)
+            {
+                return "No Reaction";
+            }
+            
+        }
     }
 }
