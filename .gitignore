@@ -280,3 +280,6 @@ __pycache__/
 /MODS/obj/project.assets.json
 /gource.mp4
 /smtp access info.JPG
+
+# CodeGraphData
+/MODS/CodeGraphData/
