@@ -40,17 +40,15 @@
                     <div class="accordionTextDiv">Select Which Test Cell to Check:</div>
                     <select class="formInput" id="ETScheckker_cell_dropDown" asp-for="cellLoc">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select><br />
                 </div>
-                <div class="aP_mid_third">
+                <div class="aP_mid_third" id="currentContainer">
                     <div class="accordionTextDiv">Choose Current Alarms Spreadsheet:</div>
                     <label for="currentAlarmsFileInput" id="CurrentFileLabel">Click here to choose file</label>
                     <input class="formFileInput" id="currentAlarmsFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" /><br />
-                    @*<span asp-validation-for="currentAlarmsFile"></span>*@
                 </div>
                 <div class="aP_right_third">
                     <div class="accordionTextDiv" id="ETSFileUpload">Choose ETS or ETS Timeline Spreadsheet:</div>
                     <label for="timelineFileInput" id="ETSFileLabel">Click here to choose file</label>
                     <input class="formFileInput" id="timelineFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" /><br /><br />
-                    @*<span asp-validation-for="ETSTimelineFile"></span>*@
                 </div>
                 <hr />
                 <div class="formSubmitButtonDiv">
@@ -64,11 +62,6 @@
         <div class="accordionDiv">
             <button class="accordionButton" id="compared_accordion_btn" type="button">Compared Alarms</button>
             <div class="accordionPanelDiv">
-                @*<select class="formInput" style="width: 30%; float: left;" id="comparedTable_dropDown">
-            <option>All</option>
-            <option>Conflicts Only</option>
-            <option>Matched Only</option>
-        </select>*@
                 <select class="formInput" id="ETSchecker_filter_dropDown" >@Html.Raw(FormInputs.DropDowns("ETSchecker_filter", "Conflicts Only"))</select>
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="comparedTable_search"></div>

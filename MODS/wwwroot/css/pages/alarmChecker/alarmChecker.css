@@ -1,23 +1,4 @@
-﻿/*#comparedTable tr th:nth-child(1),
-#comparedTable tr td:nth-child(1),
-#comparedTable tr th:nth-child(3),
-#comparedTable tr td:nth-child(3),
-#comparedTable tr th:nth-child(5),
-#comparedTable tr td:nth-child(5),
-#comparedTable tr th:nth-child(7),
-#comparedTable tr td:nth-child(7),
-#comparedTable tr th:nth-child(9),
-#comparedTable tr td:nth-child(9),
-#comparedTable tr th:nth-child(11),
-#comparedTable tr td:nth-child(11) {
-    border-right-width: thick;
-}*/
-
-/*#comparedTable tr td:nth-child(n){
-    width: 20px;
-}*/
-
-.fB2_left {
+﻿.fB2_left {
     margin-left: 25%;
     margin-right: 10%;
 }
@@ -27,11 +8,7 @@
     
 }
 
-/*#ETSFileLabel {*/
-    /*padding-bottom: 100px;
+#savedMessage {
+    font-size: small;
 }
 
-/*table:not(.ui-datepicker-calendar) th {
-    max-width: 100px;
-    min-width: 100px;
-}*/

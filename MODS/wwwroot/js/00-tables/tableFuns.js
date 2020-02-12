@@ -107,18 +107,18 @@ function JsonHeaders(json, elementId, fixedHeaders) {
             if ($.inArray(k, columns) == -1 && (k != 'Id') && (k.indexOf('same') == -1)) {
                 columns.push(k);
                 // Creating the header
-                //header.append($('<th/>').html(k));
+                header.append($('<th/>').html(k.replace(/_/g, ' ')));
             }
         }
     }
 
-    for (var x = 0; x < columns.length; x++) {
-        if (fixedHeaders) {
-            header.append($('<th/>').html(fixedHeaders[x]));
-        } else {
-            header.append($('<th/>').html(columns[x]));
-        }
-    }
+    //for (var x = 0; x < columns.length; x++) {
+    //    if (fixedHeaders) {
+    //        header.append($('<th/>').html(fixedHeaders[x]));
+    //    } else {
+    //        header.append($('<th/>').html(columns[x].replace(/_/g, ' ')));
+    //    }
+    //}
 
     $(elementId).append(header);
     return columns;

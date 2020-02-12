@@ -33,10 +33,10 @@ namespace MODS.Utils.ETSCheckerUtils
         public string Low_Alarm { get; set; } = string.Empty;
         public string High_Alarm { get; set; } = string.Empty;
         public string High_Shutdown { get; set; } = string.Empty;
-        public string Low_Shutdown_CR { get; set; } = string.Empty;
-        public string Low_Alarm_CR { get; set; } = string.Empty;
-        public string High_Alarm_CR { get; set; } = string.Empty;
-        public string High_Shutdown_CR { get; set; } = string.Empty;
+        public string Low_Shutdown_Cold_Run { get; set; } = string.Empty;
+        public string Low_Alarm_Cold_Run { get; set; } = string.Empty;
+        public string High_Alarm_Cold_Run { get; set; } = string.Empty;
+        public string High_Shutdown_Cold_Run { get; set; } = string.Empty;
 
     }
 }

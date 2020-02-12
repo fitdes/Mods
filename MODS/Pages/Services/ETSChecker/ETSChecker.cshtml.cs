@@ -48,11 +48,6 @@ namespace MODS.Pages.Services.ETSChecker
 
         public JsonResult OnPostSubmit()
         {
-            //if (!ModelState.IsValid)
-            //{
-            //    return new JsonResult(JsonConvert.SerializeObject(""));
-            //}
-            //HttpContext.Session.SetString("chosenCell", cellLoc);
             if (currentAlarmsFile == null)
             {
                 return new JsonResult(JsonConvert.SerializeObject("NoCurrent"));
@@ -128,21 +123,9 @@ namespace MODS.Pages.Services.ETSChecker
         {
             byte[] arr = HttpContext.Session.GetObject<byte[]>("currentAlarmsStream");
 
-            //StringBuilder sb = new StringBuilder();
-            //for (int i = 0; i < arr.Length; i++)
-            //{
-            //    sb.AppendFormat("{0}0x{1:X2}", (i == 0 ? "" : ", "), arr[i]);
-            //}
-
-            //string list = sb.ToString();
-            ////return new JsonResult(list);
-
-            //string csv = BitConverter.ToString(arr);
-            //return new JsonResult(csv);
             if (arr == null)
             {
                 return new JsonResult("noData");
-                //return new FileStreamResult(new MemoryStream(), "application/vnd.openxmlformatsofficedocument.spreadsheetml.sheet");
             }
             MemoryStream ms = new MemoryStream(arr);
 
@@ -165,18 +148,21 @@ namespace MODS.Pages.Services.ETSChecker
             date = Regex.Replace(date, @"/", "-");
             string month = months[DateTime.Now.Month];
             string year = DateTime.Now.Year.ToString();
-            string filePath = @"C:\TestEngineering";
-            //string filePath = $@"\\itc.global.mahle\nh-group\Build & Test\10 Test Engineering\17. Test Bed Work Instructions\Testbed Work Instruction\Alarm Checker\Current Alarms\{year}\{month}";
+            string filePath = $@"\\10.147.210.4\Support\Additional Documents\AlarmChecker\Alarms Archive\{year}\{month}";
             string fullFilePath = $@"{filePath}\TestCell_Alarms_{date}.xlsx";
             Directory.CreateDirectory(filePath);
+            int a = 1;
+            while (System.IO.File.Exists(fullFilePath))
+            {
+                fullFilePath = $@"{filePath}\TestCell_Alarms_{date}_{a++}.xlsx";
+            }
+            
             FileStream file = new FileStream(fullFilePath, FileMode.Create, FileAccess.Write);
 
             ms.WriteTo(file);
             file.Close();
             ms.Close();
-            return new JsonResult("Success");
-            //return File(ms, "application/vnd.openxmlformatsofficedocument.spreadsheetml.sheet", "test.xlsx");
-            //return new FileStreamResult(ms, "application/vnd.openxmlformatsofficedocument.spreadsheetml.sheet");
+            return new JsonResult(Regex.Replace(fullFilePath, @"10.147.210.4", "ukmptnhc0101"));
         }
 
     }

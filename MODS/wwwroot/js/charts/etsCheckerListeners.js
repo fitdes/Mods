@@ -7,30 +7,43 @@
         $(accordion).on("click", function () { accordionMenu(j) });
     }
 
-    $('#currentAlarmsFileInput').change(function () {
-        var filename = this.files[0].name;
+    //var currentinput = document.getelementbyid('currentalarmsfileinput');
+    //document.body.onfocus = function () {
+    //    if (currentinput.value.length) {
+    //        alert("file");
+    //    } else {
+    //        alert("no file");
+    //    }
+    //    document.body.onfocus = null;
+    //}
+    $('#currentAlarmsFileInput').on("click", function () {
         var currentLabel = document.getElementById("CurrentFileLabel");
-        currentLabel.innerHTML = filename;
+        currentLabel.innerHTML = "Click here to choose file";
+        this.value = "";
+    })
+
+    $('#currentAlarmsFileInput').change(function () {
+        if (this.files[0]) {
+            var filename = this.files[0].name;
+            var currentLabel = document.getElementById("CurrentFileLabel");
+            currentLabel.innerHTML = filename;
+        }
+    })
+
+    $('#timelineFileInput').on("click", function () {
+        var ETSLabel = document.getElementById("ETSFileLabel");
+        ETSLabel.innerHTML = "Click here to choose file";
+        this.value = "";
     })
 
     $('#timelineFileInput').change(function () {
-        var filename = this.files[0].name;
-        var currentLabel = document.getElementById("ETSFileLabel");
-        currentLabel.innerHTML = filename;
+        if (this.files[0]) {
+            var filename = this.files[0].name;
+            var currentLabel = document.getElementById("ETSFileLabel");
+            currentLabel.innerHTML = filename;
+        }
+        
     })
-
-    //Checkbox to check all cells
-    //$("input[name='allCellsCheck']:checkbox").on("click", function () {
-    //    if ($(this).prop("checked")) {
-    //        for (var i = 1; i < 13; i++) {
-    //            $("input[name='cell" + i + "Check']:checkbox").prop("checked", true);
-    //        }
-    //    } else {
-    //        for (var i = 1; i < 13; i++) {
-    //            $("input[name='cell" + i + "Check']:checkbox").prop("checked", false);
-    //        }
-    //    }
-    //});
 
     $('#alarmsForm').submit(function (e) {
         e.preventDefault();
@@ -66,7 +79,6 @@
             headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
             dataType: 'json',
             success: function (data) {
-                //alert(data);
                 var span = document.getElementById("savedMessage");
                 if (data == "noData") {
                     span.innerHTML = "Please Compare Alarms First";
@@ -74,11 +86,13 @@
                 }
                 else {
                     span.style.color = 'black';
-                    if (span.innerHTML == "Current Alarms Saved") {
+                    if (span.innerHTML.indexOf('ukmptnhc0101') > -1) {
                         span.innerHTML = "";
-                        setTimeout(function () { span.innerHTML = "Current Alarms Saved"; }, 500);
+                        setTimeout(function () {
+                        span.innerHTML = data;
+                        }, 500);
                     } else {
-                        span.innerHTML = "Current Alarms Saved";
+                        span.innerHTML = data;
                     }
                 }
             },

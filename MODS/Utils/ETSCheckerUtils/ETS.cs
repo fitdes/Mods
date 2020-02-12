@@ -33,7 +33,6 @@ namespace MODS.Utils.ETSCheckerUtils
                 else
                 {
                     ETS = ETSs[0];                              //Else get the first and only dataset in list as the cell's ETS
-                    //return new List<List<string>> { new List<string> { ETS.Tables[0].TableName } };
                 }
                 if (ETS.Tables.Count > 0)
                 {
@@ -77,8 +76,6 @@ namespace MODS.Utils.ETSCheckerUtils
                             IFileProvider fileProvider = new PhysicalFileProvider(@"\\10.147.210.4\ETS Documents\ETS Store\");
                             var fileInfo = fileProvider.GetFileInfo(filePath);
 
-                            //IFileProvider fileProvider = new PhysicalFileProvider(@"C:\TestEngineering\");
-                            //var fileInfo = fileProvider.GetFileInfo(@"MCTB V12 Eng 53921_X0_150hr High Speed Test_ETS.xlsm");
                             Stream s = fileInfo.CreateReadStream();
                             IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(s);           //Convert each ETS to dataset then add to list
                             DataSet ds = excelReader.AsDataSet();
@@ -102,8 +99,6 @@ namespace MODS.Utils.ETSCheckerUtils
             catch (Exception e)
             {
                 DataSet d = new DataSet();
-                //d.DataSetName = e.Message;
-                //d.Tables.Add(new DataTable(e.Message));
                 return new List<DataSet> { d };
             }
         }

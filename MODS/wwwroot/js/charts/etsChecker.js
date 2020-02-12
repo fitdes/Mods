@@ -53,7 +53,6 @@ function etsAjax(form) {
 }
 
 function buildCompareTable(dataArr) {
-    //JsonToHtmlTable(dataArr, "comparedTable");
 
     var count = 0;
     for (var i = 0; i < dataArr.length; i++) {
@@ -72,13 +71,8 @@ function buildCompareTable(dataArr) {
 
     var params = {
         table_element: "comparedTable",
-        fixedHeaders: ["Channel Name", "Low Shutdown (ETS)", "Low Shutdown (Current)", "Low Alarm (ETS)", "Low Alarm (Current)", "Low Shutdown Reaction (ETS)", "Low Shutdown Reaction (Current)", "High Alarm (ETS)", "High Alarm (Current)", "High Shutdown (ETS)", "High Shutdown (Current)", "High Shutdown Reaction (ETS)", "High Shutdown Reaction (Current)"],
         data: dataArr
     };
-    if (!isPuma) {
-        params.fixedHeaders.splice(6, 1);
-        params.fixedHeaders.splice(11, 1);
-    }
     
     BuildBasicTableJson(params);
 
@@ -123,21 +117,20 @@ function buildCompareTable(dataArr) {
 function buildExtraTable(dataArr) {
     var count = 0;
     for (var i = 0; i < dataArr.length; i++) {
-        if (dataArr[i]["Low_Alarm_CR"] == "" && dataArr[i]["High_Alarm_CR"] == "" && dataArr[i]["Low_Shutdown_CR"] == "" && dataArr[i]["High_Shutdown_CR"] == "") {
+        if (dataArr[i]["Low_Alarm_Cold_Run"] == "" && dataArr[i]["High_Alarm_Cold_Run"] == "" && dataArr[i]["Low_Shutdown_Cold_Run"] == "" && dataArr[i]["High_Shutdown_Cold_Run"] == "") {
             count++;
         };
     }
     if (count == dataArr.length) {
         for (var i = 0; i < dataArr.length; i++) {
-            delete dataArr[i]["Low_Alarm_CR"];
-            delete dataArr[i]["Low_Shutdown_CR"];
-            delete dataArr[i]["High_Alarm_CR"];
-            delete dataArr[i]["High_Shutdown_CR"];
+            delete dataArr[i]["Low_Alarm_Cold_Run"];
+            delete dataArr[i]["Low_Shutdown_Cold_Run"];
+            delete dataArr[i]["High_Alarm_Cold_Run"];
+            delete dataArr[i]["High_Shutdown_Cold_Run"];
         }
     }
     var params = {
         table_element: "extraAlarmsTable",
-        fixedHeaders: ["Channel Name", "Low Shutdown", "Low Alarm", "High Alarm", "High Shutdown", "Low Shutdown (Cold Run)", "Low Alarm (Cold Run)", "High Alarm (Cold Run)", "High Shutdown (Cold Run)"],
         data: dataArr
     };
     BuildBasicTableJson(params);
@@ -175,9 +168,7 @@ function autoTimeline() {
                 if (data == "Success") {
                     var label = document.getElementById("ETSFileLabel");
                     label.innerHTML = "Current ETS's_Timeline.xlsx";
-                    //$("#timelineFileInput").prop("hidden", true);
                 } else {
-                    //$("#ETSMessage").prop("hidden", true);
                 }
             },
             error: function () {
@@ -185,23 +176,3 @@ function autoTimeline() {
             }
         });
 }
-
-function downloadCurrentAlarms(csvContent, fileName) {
-    var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-    //var fileName = "ChartData.csv";
-    if (navigator.msSaveBlob) { // IE 10+
-        navigator.msSaveBlob(blob, fileName)
-    } else {
-        var link = document.createElement("a");
-        if (link.download !== undefined) { // feature detection
-            // Browsers that support HTML5 download attribute
-            var url = URL.createObjectURL(blob);
-            link.setAttribute("href", url);
-            link.setAttribute("download", fileName);
-            link.style = "visibility:hidden";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        }
-    };
-};
