@@ -128,6 +128,9 @@ namespace MODS.Utils.TableUtils
                 case "oil":
                     tableData = TableSqlQuery.QueryBasic<OilSample>(select);
                     break;
+                case "coo":
+                    tableData = TableSqlQuery.QueryBasic<CoolantType>(select);
+                    break;
                 case "trh":
                     tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
                     break;

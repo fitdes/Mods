@@ -1,8 +1,8 @@
 ﻿
 window.accordionMenuMemory = new Object();
 
-function componentListeners(thisComponent) {
-    component = thisComponent;
+function componentListeners(componentArray) {
+    
     // Accordion menus
     for (var i = 0; i <= 6; i++) {
         var accordion = $(".accordionButton").eq(i);
@@ -14,31 +14,44 @@ function componentListeners(thisComponent) {
         });
     }
 
-    // Generate table
-    var tableJson = {
-        table_element: "componentViewTable",
-        callBack: AddComponentColumns
+    for (var i = 0; i < componentArray.length; i++) {
+        component = componentArray[i];
+
+        // Generate table
+        var tableJson = {
+            table_element: component + "ViewTable",
+            callBack: AddComponentColumns
+        }
+        switch (component) {
+            case "turb":
+                tableJson.sql_table = "tur";
+                break;
+            case "cam":
+                tableJson.sql_table = "cam";
+                break;
+            case "head":
+                tableJson.sql_table = "hea";
+                break;
+            case "piston":
+                tableJson.sql_table = "pis";
+                break;
+            case "injector":
+                tableJson.sql_table = "inj";
+                break;
+            case "oil":
+                tableJson.sql_table = "oil";
+                break;
+            case "coolant":
+                tableJson.sql_table = "coo";
+                break;
+            default:
+                break;
+        }
+        GetTableDataJson(tableJson);
     }
-    switch (component) {
-        case "boost":
-            tableJson.sql_table = "tur";
-            break;
-        case "camshaft":
-            tableJson.sql_table = "cam";
-            break;
-        case "head":
-            tableJson.sql_table = "hea";
-            break;
-        case "head":
-            tableJson.sql_table = "hea";
-            break;
-        default:
-            break;
-    }
-    GetTableDataJson(tableJson);
-    setTimeout(function () {
-        AccordionResize(0);
-    }, 200);
+    //setTimeout(function () {
+    //    AccordionResize(0);
+    //}, 500);
 }
 
 function AccordionResize(n) {

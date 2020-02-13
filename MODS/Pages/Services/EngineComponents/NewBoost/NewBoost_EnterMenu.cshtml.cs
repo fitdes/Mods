@@ -6,6 +6,7 @@ using System.Collections.Generic;
 
 namespace MODS.Pages.Services.EngineComponents.NewBoost
 {
+    [System.Runtime.InteropServices.Guid("0655B414-BE72-44C8-8E56-A0A4ACAD9C5F")]
     public class NewBoost_EnterMenuModel : PageModel
     {
         public IActionResult OnPostCreate()
