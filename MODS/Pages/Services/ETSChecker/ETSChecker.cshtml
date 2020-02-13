@@ -62,8 +62,11 @@
         <div class="accordionDiv">
             <button class="accordionButton" id="compared_accordion_btn" type="button">Compared Alarms</button>
             <div class="accordionPanelDiv">
-                <select class="formInput" id="ETSchecker_filter_dropDown" >@Html.Raw(FormInputs.DropDowns("ETSchecker_filter", "Conflicts Only"))</select>
-                <div style="float: right;" class="filterSortDiv">
+                <div class="aP_left_third">
+                    <select class="formInput" id="ETSchecker_filter_dropDown">@Html.Raw(FormInputs.DropDowns("ETSchecker_filter", "Conflicts Only"))</select>
+                </div>
+                <div class="aP_mid_third">Same Values</div>
+                <div style="float:right" class="filterSortDiv aP_right_third">
                     <div class="accordionTextDiv" id="comparedTable_search"></div>
                 </div>
                 <div class="tableDiv">
