@@ -208,7 +208,9 @@ namespace MODS.Utils.ETSCheckerUtils
                         Low_Alarm = list[LAIndex],
                         Low_Shutdown = list[LSIndex],
                         High_Alarm = list[HAIndex],
-                        High_Shutdown = list[HSIndex]
+                        High_Shutdown = list[HSIndex],
+                        Low_Shutdown_Reaction = ExcelDataUtils.decodeReaction(list[LRIndex]),
+                        High_Shutdown_Reaction = ExcelDataUtils.decodeReaction(list[HRIndex])
                     };
                     extraData.Add(extraRowData);
                 }

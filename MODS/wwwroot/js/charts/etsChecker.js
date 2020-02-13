@@ -30,8 +30,20 @@ function etsAjax(form) {
             } else {
                 var compareAlarmsData = dataArr[0];
                 var extraAlarmsData = dataArr[1];
-                buildCompareTable(compareAlarmsData);
-                buildExtraTable(extraAlarmsData);
+
+                var count = 0;
+                for (var i = 0; i < compareAlarmsData.length; i++) {
+                    if (compareAlarmsData[i]["High_Reaction_Current"] == "CADET") {
+                        count++;
+                    };
+                }
+                var isPuma = true;
+                if (count > 0) {
+                    isPuma = false;
+                }
+
+                buildCompareTable(compareAlarmsData, isPuma);
+                buildExtraTable(extraAlarmsData, isPuma);
                 var comparedAccBtn_class = document.getElementById("compared_accordion_btn").className;
                 if (comparedAccBtn_class.indexOf('aB_active') == -1){
                     accordionMenu(1);
@@ -52,17 +64,9 @@ function etsAjax(form) {
     });
 }
 
-function buildCompareTable(dataArr) {
+function buildCompareTable(dataArr, isPuma) {
 
-    var count = 0;
-    for (var i = 0; i < dataArr.length; i++) {
-        if (dataArr[i]["High_Reaction_Current"] == "CADET") {
-            count++;
-        };
-    }
-    var isPuma = true;
-    if (count > 0) {
-        isPuma = false;
+    if (!isPuma) {
         for (var i = 0; i < dataArr.length; i++) {
             delete dataArr[i]["High_Reaction_Current"];
             delete dataArr[i]["Low_Reaction_Current"];
@@ -114,7 +118,7 @@ function buildCompareTable(dataArr) {
     conflictFilter($('#ETSchecker_filter_dropDown').val());
 }
 
-function buildExtraTable(dataArr) {
+function buildExtraTable(dataArr, isPuma) {
     var count = 0;
     for (var i = 0; i < dataArr.length; i++) {
         if (dataArr[i]["Low_Alarm_Cold_Run"] == "" && dataArr[i]["High_Alarm_Cold_Run"] == "" && dataArr[i]["Low_Shutdown_Cold_Run"] == "" && dataArr[i]["High_Shutdown_Cold_Run"] == "") {
@@ -127,6 +131,12 @@ function buildExtraTable(dataArr) {
             delete dataArr[i]["Low_Shutdown_Cold_Run"];
             delete dataArr[i]["High_Alarm_Cold_Run"];
             delete dataArr[i]["High_Shutdown_Cold_Run"];
+        }
+    }
+    if (!isPuma) {
+        for (var i = 0; i < dataArr.length; i++) {
+            delete dataArr[i]["Low_Shutdown_Reaction"];
+            delete dataArr[i]["High_Shutdown_Reaction"];
         }
     }
     var params = {
