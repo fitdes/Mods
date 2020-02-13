@@ -5,12 +5,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="CodeGraphData\**" />
     <Compile Remove="Pages\Services\OilSampleData\**" />
     <Compile Remove="wwwroot\js\charting\**" />
+    <Content Remove="CodeGraphData\**" />
     <Content Remove="Pages\Services\OilSampleData\**" />
     <Content Remove="wwwroot\js\charting\**" />
+    <EmbeddedResource Remove="CodeGraphData\**" />
     <EmbeddedResource Remove="Pages\Services\OilSampleData\**" />
     <EmbeddedResource Remove="wwwroot\js\charting\**" />
+    <None Remove="CodeGraphData\**" />
     <None Remove="Pages\Services\OilSampleData\**" />
     <None Remove="wwwroot\js\charting\**" />
   </ItemGroup>

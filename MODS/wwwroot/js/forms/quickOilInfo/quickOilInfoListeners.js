@@ -7,7 +7,7 @@
 
 function makeTable() {
     var params = {
-        sql_table: "obi",
+        sql_table: "obi", // Oil Bottle Info
         table_element: "oilViewTable",
     }
     GetTableDataJson(params);
