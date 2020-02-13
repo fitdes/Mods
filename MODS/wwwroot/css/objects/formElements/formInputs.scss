@@ -17,6 +17,7 @@ $borderWidth: 2px;
     outline: none;
 }
 
+
 .quarterWide{
     width: 35% !important;
 }
@@ -39,6 +40,14 @@ $borderWidth: 2px;
 
 .wide1 {
     width: 1% !important;
+}
+
+.search {
+    background-image: url('../../../images/logos-icons_png/search.png');
+    background-size: 22px 22px;
+    background-position: 2px 2px;
+    background-repeat: no-repeat;
+    padding: 0px 0px 0px 25px;
 }
 
 .formInput:focus {

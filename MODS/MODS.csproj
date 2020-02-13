@@ -29,12 +29,15 @@
   <ItemGroup>
     <_ContentIncludedByDefault Remove="wwwroot\css\objects\formElements\formButtons.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\objects\tileMenu\tileMenu.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\pages\alarmChecker\alarmChecker.min.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineConfigurationForm\engineConfigForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineTestRecord\engineTestRecordForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\newComponentForms\newComponentForms.css" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="ExcelDataReader" Version="3.6.0" />
+    <PackageReference Include="ExcelDataReader.DataSet" Version="3.6.0" />
     <PackageReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="2.2.6" />

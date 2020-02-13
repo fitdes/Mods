@@ -1,6 +1,8 @@
 ﻿using MODS.FormsTablesLib;
 using MODS.Utils.TestEngDb;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace MODS.Utils.TableUtils
 {
@@ -52,7 +54,7 @@ namespace MODS.Utils.TableUtils
                     filter = "(EngId = \"" + values[0] + "\"";
                     if (values.Length > 1)
                     {
-                        for (int i = 1; i < values.Length; i ++)
+                        for (int i = 1; i < values.Length; i++)
                         {
                             filter += " OR ";
                             filter += "EngId = \"" + values[i] + "\"";
@@ -81,14 +83,12 @@ namespace MODS.Utils.TableUtils
                     else if (tableType == "Oil Samples")
                     {
                         tableType = "single";
-                        tableColumns = TableColumnLists.testRecordOilSamplesColumnsQR;
-                        //(select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", tableName, sortFilter,
-                        //    column, values, "OilMeas.First().OilSampleTaken", "ASC");
-                        //filter += " AND OilMeas.Count > 0";
-                        //tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
-                        tableData = TableSqlQuery.OilSampleQuery(values);
+                        var engIds = values.Select(x => Convert.ToInt16(x)).ToList();
+                        int engId = engIds.Max();
+                        tableData = TableSqlQuery.OilSampleQuery(engId);
                         return (HtmlBuilder.BuildOilSampleTable(tableData), display);
                     }
+                    //else if (tableName == "Health Records")
                     else
                     {
                         tableType = "single";

@@ -1,0 +1,99 @@
+﻿@page
+@model MODS.Pages.Services.ETSChecker.ETSCheckerModel
+@using MODS.Utils.FormUtils;
+@{
+    //page title
+    ViewData["Title"] = "ETS Alarm Checker";
+    //page address (for redirects)
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/ETSChecker/ETSChecker");
+    //access levels --> redirect view component included as part of layout
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+
+    //get user access level
+    string accessLevel = HttpContext.Session.GetString(LoginSessionNames.accessLevelString);
+
+    @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor;
+    string clientIp = @HttpContextAccessor.HttpContext.Connection.RemoteIpAddress.ToString();
+}
+
+<head>
+
+    <script src="~/js/charts/etsChecker.js" type="text/javascript"></script>
+    <script src="~/js/charts/etsCheckerListeners.js" type="text/javascript"></script>
+    <script src="~/js/00-tables/tableFuns.js"></script>
+
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link href="~/css/pages/alarmChecker/alarmChecker.min.css" rel="stylesheet" />
+
+    <!--accordion menus-->
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <script src="~/js/accordionMenu.js" type="text/javascript"></script>
+</head>
+
+<body>
+    <form method="post" enctype="multipart/form-data" id="alarmsForm" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Cell/Current Alarm Selection</button>
+            <div class="accordionPanelDiv">
+                <div class="aP_left_third">
+                    <div class="accordionTextDiv">Select Which Test Cell to Check:</div>
+                    <select class="formInput" id="ETScheckker_cell_dropDown" asp-for="cellLoc">@Html.Raw(FormInputs.DropDowns("cellLocations", clientIp))</select><br />
+                </div>
+                <div class="aP_mid_third" id="currentContainer">
+                    <div class="accordionTextDiv">Choose Current Alarms Spreadsheet:</div>
+                    <label for="currentAlarmsFileInput" id="CurrentFileLabel">Click here to choose file</label>
+                    <input class="formFileInput" id="currentAlarmsFileInput" type="file" accept=".*" asp-for="currentAlarmsFile" /><br />
+                </div>
+                <div class="aP_right_third">
+                    <div class="accordionTextDiv" id="ETSFileUpload">Choose ETS or ETS Timeline Spreadsheet:</div>
+                    <label for="timelineFileInput" id="ETSFileLabel">Click here to choose file</label>
+                    <input class="formFileInput" id="timelineFileInput" type="file" accept=".*" asp-for="ETSTimelineFile" /><br /><br />
+                </div>
+                <hr />
+                <div class="formSubmitButtonDiv">
+                    <button class="formSubmitButton fB2_left" id="compare_btn" type="submit" asp-page-handler="Submit">Compare</button>
+                    <button class="formSubmitButton fB2_right" id="saveButton" type="button">Save Current Alarms</button>
+                    <span id="savedMessage"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" id="compared_accordion_btn" type="button">Compared Alarms</button>
+            <div class="accordionPanelDiv">
+                <div class="aP_left_third">
+                    <select class="formInput" id="ETSchecker_filter_dropDown">@Html.Raw(FormInputs.DropDowns("ETSchecker_filter", "Conflicts Only"))</select>
+                </div>
+                @*<div class="aP_mid_third">Same Values</div>*@
+                <div style="float:right" class="filterSortDiv aP_right_third">
+                    <div class="accordionTextDiv" id="comparedTable_search"></div>
+                </div>
+                <div class="tableDiv">
+                    <table id="comparedTable"></table>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" id="extra_accordion_btn" type="button">Extra Alarms</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="extraAlarmsTable_search"></div>
+                </div>
+                <div class="tableDiv">
+                    <table id="extraAlarmsTable"></table>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <script>
+        etsCheckerLoad();
+        etsCheckerListeners();
+    </script>
+
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
+</body>

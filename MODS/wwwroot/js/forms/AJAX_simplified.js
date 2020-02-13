@@ -80,3 +80,17 @@ function SendAjax(urlMethod, jsonData, returnFunction) {
     });
 }
 
+function ConditionalDropDown() {
+    // inputs:
+    // selected option
+    // required cross-linked tables
+    // destination element ID
+    // 
+
+    //ajax call vars
+    var pathname = window.location.pathname;
+    var handler = "?handler=AJAX";
+    var actionpath = pathname + handler;
+
+
+};

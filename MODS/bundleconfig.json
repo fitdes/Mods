@@ -76,5 +76,11 @@
     "inputFiles": [
       "wwwroot/css/pages/Dashboard/Dashboard.css"
     ]
+  },
+  {
+    "outputFileName": "wwwroot/css/pages/alarmChecker/alarmChecker.min.css",
+    "inputFiles": [
+      "wwwroot/css/pages/alarmChecker/alarmChecker.css"
+    ]
   }
 ]

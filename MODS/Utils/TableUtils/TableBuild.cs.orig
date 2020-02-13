@@ -59,7 +59,7 @@ namespace MODS.Utils.TableUtils
                             column, values, "testRecordUpdated", "ASC");
                         tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
                     }
-                    else if (tableName == "Engine Health Checks")
+                    else if (tableType == "Engine Health Checks")
                     {
                         tableType = "single";
                         tableColumns = TableColumnLists.testRecordEngHealthColumns;
@@ -68,26 +68,22 @@ namespace MODS.Utils.TableUtils
                         filter += " AND EngHealth.Count > 0";
                         tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
                     }
-                    else if (tableName == "Oil Samples")
+                    else if (tableType == "Oil Samples")
                     {
-<<<<<<< HEAD:MODS/Utils/TableUtils/TableBuild.cs
                         tableType = "single";
-                        tableColumns = TableColumnLists.testRecordOilSamplesColumns;
-                        (select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", tableType, sortFilter,
-                            column, values, "OilMeas.First().OilMeasUpdated", "ASC");
-                        filter += " AND OilMeas.Count > 0";
+                        //tableColumns = TableColumnLists.testRecordOilSamplesColumns;
+                        tableColumns = TableColumnLists.oilSampleColumns;
                         tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
-=======
-                        tableName = "single";
-                        //tableColumns = TableColumnLists.testRecordOilSamplesColumnsQR;
+
+
                         //(select, sort, _, display) = LINQStringBuilder.BuildAll(tableColumns, "engineTestRecord", tableName, sortFilter,
                         //    column, values, "OilMeas.First().OilSampleTaken", "ASC");
                         //filter += " AND OilMeas.Count > 0";
                         //tableData = TableSqlQuery.Query<TestRecord>(select, sort, filter);
                         tableData = TableSqlQuery.OilSampleQuery(values);
                         return (HtmlBuilder.BuildOilSampleTable(tableData), display);
->>>>>>> origin/Josh's_Branch:MODS/Utils/TableUtils/BuildTable.cs
                     }
+                    //else if (tableName == "Health Records")
                     else
                     {
                         tableType = "single";

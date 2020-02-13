@@ -1,14 +1,13 @@
-﻿function resPlotListeners() {
-    // debug
-    //ajaxPlotHeatMap(7, 30, 'eng');
+﻿var lastIndex = "";
 
+function resPlotListeners() {
     // first load
     idDropDown();
     idText(); // Also builds table via AJAX - should be default method to minimise code base 22/10/19
 
     // plot data
     $(".plotData").on("click", function () {
-        plotData();
+        plotResData();
     });
 
     // resize window
@@ -19,15 +18,42 @@
 
     // select ID depending on component
     $("#residencyPlot_component_dropDown").on("change", function () {
+        lastIndex = ""; // Stops bug whereby selecting same column in another table won't show filter options
         idText();
-    })
+    });
+
+    var dDownElement = document.getElementById("chanSelect");
+    // Display filter options depending on column contents
+    $(dDownElement).on("change", function () {
+        var selection = dDownElement.selectedIndex;
+        $("#tableFilterRight").css("visibility", "visible");
+            if (selection != lastIndex) {
+                FilterOn(selection);
+            }
+            lastIndex = selection;
+    });
 
     // select engine which has existed
     $(".filterInput").on("change", function () {
         idDropDown();
-    })
+    });
 
+    //##### table filter #####
+    $("#applyFilter").on("click", function () {
 
+        AddFilterLevel("resViewTable");
+    });
+    //##### reset table filter #####
+    $("#resetFilter").on("click", function () {
+        ResetTableFilter("resViewTable");
+    });
+
+    //##### accordion menus #####
+    for (var i = 0; i <= 6; i++) {
+        var accordion = $(".accordionButton").eq(i);
+        let j = i;
+        $(accordion).on("click", function () { accordionMenu(j) });
+    }
 };
 
 function idDropDown() {
@@ -35,14 +61,20 @@ function idDropDown() {
 };
 
 function idText() {
-    //var filt1 = document.getElementById('residencyPlot_filter_1');
     var compSelection = $('#residencyPlot_component_dropDown').children("option").filter(":selected").text();
     // set table class name
-    document.getElementById("viewTable").className = 'singleTable ' + compSelection.substring(0, 3).toLowerCase();
-    //filt1.innerHTML = compSelection + ' Number:';
+    document.getElementById("resViewTable").className = 'singleTable ' + compSelection.substring(0, 3).toLowerCase();
+    
     componentTable(compSelection);
 };
 
 function componentTable(compSelection) {
-    GetTableData(compSelection);
+    var tableJson = {
+        sql_table: compSelection,
+        table_element: "resViewTable",
+        on_click_event: plotResData,
+        callBack: FilterTableFun
+    }
+    //GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
+    GetTableDataJson(tableJson);
 };

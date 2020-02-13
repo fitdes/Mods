@@ -134,7 +134,7 @@ namespace MODS.Pages.LoginLogout.Password
         [Required(ErrorMessage = "New Password Required!")]
         [MinLength(8, ErrorMessage = "Password Invalid: Must be longer than 8 characters!")]
         [MaxLength(30, ErrorMessage = "Password Invalid: Must be shorter than 30 characters!")]
-        [RegularExpression(@"^.*(?=.*[A-Z])(?=.*[a-z])(?=.*[\d])(?=.*[\W]).*$", ErrorMessage = "Password Invalid: Passwords must contain (at least) 1 uppercase letter, 1 lowercase letter, 1 number and 1 special character, and be at least 8 characters long")] //ensure password includes lowercase, uppercase, number and special character using regex
+        [RegularExpression(@"^.*(?=.*[A-Z])(?=.*[a-z])(?=.*[\d]).*$", ErrorMessage = "Password Invalid: Passwords must contain (at least) 1 uppercase letter, 1 lowercase letter and 1 number, and be at least 8 characters long")] //ensure password includes lowercase, uppercase, number using regex
         public string NewPassword1 { get; set; }
         [Required(ErrorMessage = "Password Confirmation Required!")]
         [Compare(nameof(NewPassword1), ErrorMessage = "Passwords Must Match!")] //compare two fields and ensure they are the same

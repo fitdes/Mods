@@ -61,12 +61,13 @@ namespace MODS.Tools
 
                     foreach (Speeds speed in speedsList)
                     {
-
                         int n_s = summed[global].ResSqlRes[n_t].Speeds.FindIndex(a => a.SpeedBracket == speed.SpeedBracket);
 
                         // Increment speed minutes value
                         summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes = summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes > 0 ? summed[global].ResSqlRes[n_t].Speeds[n_s].Minutes += speed.Minutes : speed.Minutes;
+                        summed[global].Sum += (int)speed.Minutes;
                         summed[global + mergeCounter].ResSqlRes[n_t].Speeds[n_s].Minutes = speed.Minutes;
+                        summed[global + mergeCounter].Sum += (int)speed.Minutes;
                     }
                 }
             }
@@ -91,7 +92,8 @@ namespace MODS.Tools
                 // Each torque grouping
                 foreach (ResidencySqlResult torque_group in eng_item.ResidencySqlResult)
                 {
-                    int _spdCnt = torque_group.Speeds.Count();
+                    int buffer = 5; // used to capture all speed steps
+                    int _spdCnt = torque_group.Speeds.Count() + buffer;
                     spds = spds < _spdCnt ? _spdCnt : spds;
 
                     trqLo = trqLo > torque_group.TorqueMin ? torque_group.TorqueMin : trqLo;
@@ -100,8 +102,8 @@ namespace MODS.Tools
                     List<Speeds> speedsList = torque_group.Speeds.ToList();
                     foreach (Speeds speed in speedsList)
                     {
-                        spdLo = spdLo > speed.SpeedMin ? speed.SpeedMin : spdLo;
-                        spdHi = spdHi < speed.SpeedMax ? speed.SpeedMax : spdHi;
+                        spdLo = spdLo > (int)speed.SpeedMin ? (int)speed.SpeedMin : spdLo;
+                        spdHi = spdHi < (int)speed.SpeedMax ? (int)speed.SpeedMax : spdHi;
                     }
                 }
             }

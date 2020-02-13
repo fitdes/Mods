@@ -26,52 +26,25 @@ namespace MODS.Pages.Services.Charting
 
         //residency plot
         public InternalTestCellChangelog _cellChangelog { get; set; }
-        
+
 
         // Called from ajaxPlotHeatMap, collects data from row click handler
-        public IActionResult OnPostBindChartData(int cellId, int itemId, string componentName)
+        public IActionResult OnPostBindChartData(int itemId, string componentName)
         {
             List<ResFinToJson> residencyData = new List<ResFinToJson>();
             using (TestEngContext context = new TestEngContext())
             {
-                residencyData = ChartLinqQueries.GetResidencyData(context, cellId, itemId, componentName);
+                residencyData = ChartLinqQueries.GetResidencyData(context, itemId, componentName);
             }
-
-            //   var resdata = JsonConvert.SerializeObject(residencyData, Formatting.None);
 
             return new JsonResult(JsonConvert.SerializeObject(residencyData, Formatting.None));
         }
 
-        //table
-        public JsonResult BuildMyTable(string tableType = "eng")
-        {
-            var (html, display) = TableBuild.Build(tableType, "single");
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-        }
-
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName)
-        {
-            List<TableColumn> columns = new List<TableColumn>();
-            //tableName = "eng";
-            // dynamically retrieve column names depending on table used
-            columns = TableColumnLists.VariableColumns(tableName);
-
-            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(columns, column), values);
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
-            //            return new JsonResult(html);
-        }
-
         public JsonResult OnPostGetTable(string tableName)
         {
-            // Get desired columns and table name from tableName argument
-
             // Get array of data from database
-
             var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);
-
-            //var tableData = tableData
-            //return new JsonResult(JsonConvert.SerializeObject(tableData, Formatting.None));
         }
 
         //conditional dropdowns and autofills --> AJAX
