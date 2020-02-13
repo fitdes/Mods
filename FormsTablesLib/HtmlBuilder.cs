@@ -271,7 +271,7 @@ namespace MODS.FormsTablesLib
             int accordionMenuNum = (2 * (section - 1));
             string html = null;
             //html += $"<div id='nav_{section}'>";
-            html += $"<div class='accordionSingle'>";
+            html += $"<div class='accordionDiv'>";
             html += $"<button class='accordionButton' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} Config</button>";
             html += $"<div class='accordionPanelDiv'>";
             html += $"<div class='accordionDatacontainer'>";
@@ -386,7 +386,7 @@ namespace MODS.FormsTablesLib
         {
             int accordionMenuNum = (2 * section) - 1;
             string html = null;
-            html += $"<div class='accordionSingle'>";
+            html += $"<div class='accordionDiv'>";
             html += $"<button class='accordionButton' type='button' onclick='accordionMenu({accordionMenuNum})'>Chart {section} View</button>";
             html += $"<div class='accordionPanelDiv'>";
             html += $"<div class='accordionDatacontainer'>";

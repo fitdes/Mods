@@ -1,90 +1,34 @@
-﻿// stores data from table in a JSON object
-// this can be queried, sorted etc. without another call to the database
-function storeData(dataFeed) {
-    var obj = JSON.parse(dataFeed);
-    var table = obj + 1;
-}
-
-// AJAX call to BuildSimpleTable
-function GetTableData(tableName) {
-    var pathname = window.location.pathname;
-    var handler = "?handler=GetTable";
-    var actionpath = pathname + handler;
-    var elementId = 'viewTable';
-    $.ajax({
-        dataType: 'json',
-        cache: false,
-        url: actionpath,
-        type: 'POST',
-        headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
-        data: {
-            tableName: tableName
-        },
-        success: function (retData) {
-            JsonToHtmlTable(retData, elementId);
-            AddClickHandlers(elementId);
-            AddSearchBox(elementId);
-            FilterOptions(elementId);
-
-        },
-        error: function () {
-            alert("Table build failed");
-        }
-    });
-};
-
-// To do:
-// Add class to header to add arrow depending on sort direction
-// Use header character converter in appropriate place
-//// Functions:
-// Takes json from Sql simple query and parses into table html
-// Adds on click handles to rows
-function JsonToHtmlTable(json, elementId, fixedHeaders) {
-    // Set element
-    var tabEl = document.getElementById(elementId);
-    // Clear current contents
-    tabEl.innerHTML = '';
-    // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
-    // Get column names
-    var cols = JsonHeaders(json, tabEl, fixedHeaders);
-    // Parsing the JSON table content
-    for (var i = 0; i < json.length; i++) {
-        var row = $('<tr/>');
-        for (var colIndex = 0; colIndex < cols.length; colIndex++) {
-            var val = json[i][cols[colIndex]];
-            if (val == null) val = '';
-            row.append($('<td/>').html(val));
-        }
-        // Add row to table
-        $(tabEl).append(row);
-    }
-    $(tabEl).append("</tbody>");
-}
-
-function JsonHeaders(json, elementId) {
-    var columns = [];
-    var header = $('<tr/>');
-    for (var i = 0; i < json.length; i++) {
-        var row = json[i];
-        for (var k in row) {
-            if ($.inArray(k, columns) == -1) {
-                columns.push(k);
-                // Creating the header
-                header.append($('<th/>').html(k));
+﻿// AJAX call to BuildSimpleTable
+function GetTableDataJson(params, callBack) {
+    tableName = params.sql_table;
+    engId = params.engine_id;
+    // Callback to be set to 'FilterTableFun' and is used when a filter section is required.
+    if (tableName) {
+        var pathname = window.location.pathname;
+        var handler = "?handler=GetTable";
+        var actionpath = pathname + handler;
+        //var tableId = 'viewTable';
+        $.ajax({
+            dataType: 'json',
+            cache: false,
+            url: actionpath,
+            type: 'POST',
+            headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
+            data: {
+                tableName: params.sql_table,
+                engId: params.engine_id
+            },
+            success: function (retData) {
+                params.data = retData;
+                BuildBasicTableJson(params);
+                //BuildBasicTable(retData, tableId, clickFun, callBack);
+            },
+            error: function () {
+                alert("Table build failed");
             }
-        }
+        });
+function JsonToHtmlTable(json, elementId) {
+    var cols = JsonHeaders(json, tabEl);
     }
-    $(elementId).append(header);
-    return columns;
-}
-
-function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
-    if (header !== null) {
-        header = header.replace(/_/g, ' ');
-        header = header.replace(/oBRK/g, '(');
-        header = header.replace(/cBRK/g, ')');
-        header = header.replace(/PCT/g, '%');
-        header = header.replace(/QST/g, '?');
-        return header;
-    }
-}
+    if (callBack) { callBack(); }
+};

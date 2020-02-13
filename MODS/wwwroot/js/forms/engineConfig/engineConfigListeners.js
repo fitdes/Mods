@@ -1,15 +1,15 @@
 ﻿//listeners for form
 function engineConfigListeners() {
 	//##### add focus event to all dropdowns #####
-	$("select.formInput").on("focus", function () {
-		$(this).data("previousValue", $(this).val());
-		$(this).prop("selectedIndex", -1);
-	});
-	$("select.formInput").on("focusout", function () {
-		if ($(this).prop("selectedIndex") == -1) {
-			$(this).val($(this).data("previousValue"));
-		}
-	});
+	//$("select.formInput").on("focus", function () {
+	//	$(this).data("previousValue", $(this).val());
+	//	$(this).prop("selectedIndex", -1);
+	//});
+	//$("select.formInput").on("focusout", function () {
+	//	if ($(this).prop("selectedIndex") == -1) {
+	//		$(this).val($(this).data("previousValue"));
+	//	}
+	//});
 
 	//##### capacity #####
 	//cylinder no --> capacity and number of injectors/pistons

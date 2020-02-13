@@ -53,7 +53,7 @@
         <div class="accordionTextDiv" id="filterTable"></div>
         <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
         <div id="enterMenuViewDiv">
-            @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
+            @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
             <div class="tableDiv">
                 <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(viewHtml)</table>
             </div>
@@ -67,7 +67,7 @@
         tableListeners("view");
         generateSortFilter("view", false);
         highlightRow("viewTable");
-        AddSearch("viewTable");
+        //AddSearch("viewTable");
     </script>
 
     @section Scripts {

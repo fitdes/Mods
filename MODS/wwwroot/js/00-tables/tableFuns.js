@@ -31,7 +31,7 @@ function BuildBasicTableJson(params) {
     tableId = params.table_element;
     var filterObjectName = tableId + "_filtRows";
     window[filterObjectName] = new Object();
-    JsonToHtmlTable(params.data, tableId, params.fixedHeaders); //, tableId);
+    JsonToHtmlTable(params.data, tableId); //, tableId);
     //HighlightClickedRow();
     AddClickHandlers(params.on_click_event, tableId);
     SearchParams = {
@@ -57,14 +57,14 @@ function FilterTableFun(tableId) {
 // ******************** STANDARD COMPONENTS ********************
 // ********************                     ********************
 // *************************************************************
-function JsonToHtmlTable(json, tableId, fixedHeaders) {//{, elementId) {
+function JsonToHtmlTable(json, tableId) {//{, elementId) {
     // Set element
     var tabEl = document.getElementById(tableId);
     // Clear current contents
     tabEl.innerHTML = '';
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
     // Get column names
-    var cols = JsonHeaders(json, tabEl, fixedHeaders);
+    var cols = JsonHeaders(json, tabEl);
     // Parsing the JSON table content
 
     // Copying ID column and to class (will ensure always visible despite location of Id column)
@@ -98,7 +98,7 @@ function JsonToHtmlTable(json, tableId, fixedHeaders) {//{, elementId) {
     $(tabEl).append("</tbody>");
 }
 
-function JsonHeaders(json, elementId, fixedHeaders) {
+function JsonHeaders(json, elementId) {
     var columns = [];
     var header = $('<tr/>');
     for (var i = 0; i < json.length; i++) {
@@ -111,15 +111,6 @@ function JsonHeaders(json, elementId, fixedHeaders) {
             }
         }
     }
-
-    //for (var x = 0; x < columns.length; x++) {
-    //    if (fixedHeaders) {
-    //        header.append($('<th/>').html(fixedHeaders[x]));
-    //    } else {
-    //        header.append($('<th/>').html(columns[x].replace(/_/g, ' ')));
-    //    }
-    //}
-
     $(elementId).append(header);
     return columns;
 }
@@ -182,7 +173,7 @@ function AddSearch(tableId) {
             });
         });
         // Add search box html to filterTable div
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Quick table search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search table...'><br>";
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -213,7 +204,7 @@ function AddSearchJson(params) {
             //$("#" + searchId).click(function () { })
         });
         // Add search box html to filterTable div
-        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Quick table search...'><br>";
+        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Search table...'><br>";
         // Add html to search section
         $("#" + searchElement).append(filterTableHtml);
     }
