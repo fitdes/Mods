@@ -27,8 +27,6 @@ function GetTableDataJson(params, callBack) {
                 alert("Table build failed");
             }
         });
-function JsonToHtmlTable(json, elementId) {
-    var cols = JsonHeaders(json, tabEl);
     }
     if (callBack) { callBack(); }
 };
