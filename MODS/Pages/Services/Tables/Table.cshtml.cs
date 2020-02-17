@@ -8,6 +8,13 @@ namespace MODS.Pages.Services.Tables
 {
     public class TableModel : PageModel
     {
+        public JsonResult OnPostGetTable(string tableName)
+        {
+            // Get array of data from database
+            var tableData = TableBuildSimple.JsonResult(tableName);
+            return new JsonResult(tableData);
+        }
+
         public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType)
         {
             //case statement

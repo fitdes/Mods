@@ -1,20 +1,12 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using MODS.FormsTablesLib;
 using MODS.Tools;
-using MODS.Utils.EngineTestRecordUtils;
 using MODS.Utils.FormUtils;
-using MODS.Utils.SessionUtils;
 using MODS.Utils.TableUtils;
 using MODS.Utils.TestCellChangelogUtils;
 using MODS.Utils.TestEngDb;
 using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Data.SqlClient;
-using System.Linq;
-using static MODS.Pages.Services.Charting.DashModel;
 
 namespace MODS.Pages.Services.Charting
 {
