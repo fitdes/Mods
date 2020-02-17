@@ -40,7 +40,6 @@ namespace MODS.Utils.TableUtils
                         break;
                     default:
                         columns = TableColumnLists.VariableColumns(tableName);
-
                         // Create SQL select statement
                         string select = LINQStringBuilder.BuildSelect(columns);
 
@@ -105,13 +104,16 @@ namespace MODS.Utils.TableUtils
                 IQueryable<dynamic> results = context.OilMeas
                     .Select(x => new
                     {
-                        Tested = x.OilSampleAnalysed == null ? false : true,
+                        Analysed = x.OilSampleAnalysed == null ? "NO" : "YES",
                         Bottle_Code = x.OilBottleCode,
                         Test_Type = x.OilMeasType,
                         Oil_ID = x.OilId,
                         Test_No = x.OilMeasTestNo,
-                        Date_Taken = x.OilSampleTaken,
-                        Date_Analysed = x.OilSampleAnalysed
+                        Date_Taken = x.OilSampleTaken.ToString(),
+                        Date_Analysed = x.OilSampleAnalysed.ToString(),
+                        Cell_Hours = x.OilMeasCellHours,
+                        Employee_ID = x.EmployeeId,
+                        Test_Record_ID = x.TestRecordId
                     });
 
                 return results.ToList();

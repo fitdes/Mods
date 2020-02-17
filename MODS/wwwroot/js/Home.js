@@ -28,4 +28,7 @@ function renderHTML(html) {
     div.id = 'HomeDiv';
     div.innerHTML = html;
     document.getElementById('container').appendChild(div);
+    $(".sortable").sortable();
+    //$(".tileMenuImageContainer").sortable();
+    $(".sortable").disableSelection();
 }
