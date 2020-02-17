@@ -10,8 +10,8 @@
 <<<<<<< HEAD
     <NameOfLastUsedPublishProfile>MODS Josh</NameOfLastUsedPublishProfile>
 =======
-    <NameOfLastUsedPublishProfile>MODS Tom</NameOfLastUsedPublishProfile>
->>>>>>> origin/master
+    <NameOfLastUsedPublishProfile>MODS</NameOfLastUsedPublishProfile>
+>>>>>>> OilSampleBottleInfoPopup
     <WebStackScaffolding_DbContextDialogWidth>600</WebStackScaffolding_DbContextDialogWidth>
     <_SelectedScaffolderID>Microsoft.AspNet.Scaffolding.Mvc.ModelBasedCrudRazorPageScaffolder</_SelectedScaffolderID>
     <_SelectedScaffolderCategoryPath>root/Common/RazorPage</_SelectedScaffolderCategoryPath>
