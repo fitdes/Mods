@@ -11,4 +11,7 @@ function makeTable() {
         table_element: "oilViewTable",
     }
     GetTableDataJson(params);
+
+    //var t = $("#oilViewTable tr td:first-child").text();
+    //var i = 0;
 }

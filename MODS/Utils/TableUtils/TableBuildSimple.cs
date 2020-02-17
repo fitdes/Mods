@@ -103,7 +103,16 @@ namespace MODS.Utils.TableUtils
             using (TestEngContext context = new TestEngContext())
             {
                 IQueryable<dynamic> results = context.OilMeas
-                    .Select(x => x);
+                    .Select(x => new
+                    {
+                        Tested = x.OilSampleAnalysed == null ? false : true,
+                        Bottle_Code = x.OilBottleCode,
+                        Test_Type = x.OilMeasType,
+                        Oil_ID = x.OilId,
+                        Test_No = x.OilMeasTestNo,
+                        Date_Taken = x.OilSampleTaken,
+                        Date_Analysed = x.OilSampleAnalysed
+                    });
 
                 return results.ToList();
             }
