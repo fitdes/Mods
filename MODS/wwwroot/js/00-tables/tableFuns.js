@@ -82,7 +82,10 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
         if (json[i].Id != null) {
             row[0].className += 'Id_' + json[i].Id
         }
-        if (json[i].id != null) {
+        if ((json[i].sameLA) && (json[i].sameLS) && (json[i].sameHA) && (json[i].sameHS)) {
+            row[0].className += ' allSame';
+        }
+                if (json[i].id != null) {
             row[0].className += 'id_' + json[i].id
         }
         if (json[i].type_Id != null) {
@@ -107,10 +110,10 @@ function JsonHeaders(json, elementId) {
     for (var i = 0; i < json.length; i++) {
         var row = json[i];
         for (var k in row) {
-            if ($.inArray(k, columns) == -1 && (k != 'Id') && (k != 'id') && (k != 'type_Id')) {
+            if ($.inArray(k, columns) == -1 && (k != 'Id') && (k != 'id') && (k != 'type_Id') && (k.indexOf('same') == -1)) {
                 columns.push(k);
                 // Creating the header
-                header.append($('<th/>').html(k));
+                header.append($('<th/>').html(k.replace(/_/g, ' ')));
             }
         }
     }
@@ -188,7 +191,7 @@ function AddSearchJson(params) {
     
     var tableId = params.tableId;
     var filterObjectName = tableId + "_filtRows";
-    var searchId = tableId + "_searchId"
+    var searchId = tableId + "_searchId";
     var searchElement = tableId + "_search";
     // Only load if element is absent
     var isEl = document.getElementById(searchId);
