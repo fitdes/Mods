@@ -17,8 +17,6 @@ namespace MODS.Utils.TableUtils
 
             List<dynamic> tableData = new List<dynamic>();
 
-            // Component Menu items:
-            // var tables = ["piston", "head", "injector", "oil", "coolant"];
             switch (tableName)
             {
                 case "boost":
@@ -86,16 +84,6 @@ namespace MODS.Utils.TableUtils
         {
             public string Manufacturer { get; set; }
             public string Type { get; set; }
-        }
-
-        class OilComp
-        {
-
-        }
-
-        class CoolantComp
-        {
-
         }
 
         private static List<dynamic> Component_CoolantTable()
@@ -261,10 +249,6 @@ namespace MODS.Utils.TableUtils
                 };
             }
 
-            if (tableData.Count == 0)
-            {
-                // tableData.Add("NO DATA");
-            }
             return tableData;
         }
 
