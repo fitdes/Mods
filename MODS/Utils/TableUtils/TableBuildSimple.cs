@@ -10,6 +10,75 @@ namespace MODS.Utils.TableUtils
 {
     public class TableBuildSimple
     {
+
+        public static List<dynamic> StandardTable(string tableName)
+        {
+            // Instantiate variables
+
+            List<dynamic> tableData = new List<dynamic>();
+
+            // Component Menu items:
+            // var tables = ["boost", "cam", "piston", "head", "injector", "oil", "coolant"];
+            switch (tableName)
+            {
+                case "boost":
+                    //    IQueryable<dynamic> query = context.TurbType
+                    //.Select(x => x);
+                    //    tableData = query.ToList();
+                    //tableData = JsonResult("tur");
+                    tableData = Component_TurboTable();
+                    // cols:
+                    //ColumnMaker("turbId", "Id"),
+                    //ColumnMaker("TurbType.BoostingType.BoostingType1", "Boosting Type"),
+                    //ColumnMaker("TurbType.Manufacturer.Manufacturer1", "Manufacturer"),
+                    //ColumnMaker("TurbType.CustomerPn", "Customer Part No"),
+                    //ColumnMaker("TurbType.ManufacturerPn", "Manufacturer Part No"),
+                    //ColumnMaker("TurbSn", "Serial No"),
+                    //ColumnMaker("TurbAdded", "Date Updated")
+
+                    break;
+                default:
+                    break;
+
+                    //tableData = Component_TurboTypeTable(); // JsonResult("tur");
+            }
+            return tableData;
+        }
+
+        class TurboComponent
+        {
+            public int Id { get; set; }
+            public int Type_Id { get; set; }
+            public string Manufacturer { get; set; }
+            public string Style { get; set; }
+            public string Manufacturer_Part_No { get; set; }
+            public string Cust_Part_No { get; set; }
+            public string Serial_No { get; set; }
+            public DateTime Turbo_Added { get; set; }
+        }
+
+
+        private static List<dynamic> Component_TurboTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.Turbo
+                    .Select(x => new TurboComponent
+                    {
+                        Id = x.TurbId,
+                        Type_Id = (int)x.TurbTypeId,
+                        Manufacturer = x.TurbType.Manufacturer.Manufacturer1,
+                        Style = x.TurbType.BoostingType.BoostingType1,
+                        Manufacturer_Part_No = x.TurbType.ManufacturerPn,
+                        Cust_Part_No = x.TurbType.CustomerPn,
+                        Serial_No = x.TurbSn,
+                        Turbo_Added = x.TurbAdded
+                    });
+
+                return query.ToList();
+            }
+        }
+
         // Creates list from tableName to pull SQL data and return as Json-friendly array
         public static List<dynamic> JsonResult(string tableName = null, int? engId = null)
         {

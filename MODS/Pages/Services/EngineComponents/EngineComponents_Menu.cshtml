@@ -34,15 +34,15 @@
             <button class="accordionButton" type="button">Turbos</button>
             <div class="accordionPanelDiv">
                 <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="turbViewTable_search"></div>
+                    <div class="accordionTextDiv" id="boost_viewTable_search"></div>
                 </div>
                 <div class="formSubmitButtonDiv">
-                    <button class="buttonLarge" type="submit" asp-page-handler="Boost" style="float: left;">New Turbo</button>
+                    <button class="buttonLarge" type="submit" name="item" value="Boost" asp-page-handler="Create" style="float: left;">New Turbo</button>
                 </div>
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv boost" id="turbViewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv boost" id="boost_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
@@ -159,7 +159,9 @@
         @Html.AntiForgeryToken()
     </form>
     <script>
-        var tables = ["turb", "cam", "piston", "head", "injector", "oil", "coolant"];
+      //  var tables = ["turb", "cam", "piston", "head", "injector", "oil", "coolant"];
+        //var tables = ["boost", "cam", "piston", "head", "injector", "oil", "coolant"];
+        var tables = ["boost"];
         componentListeners(tables);
     </script>
     @section scripts {

@@ -13,23 +13,12 @@ namespace MODS.Pages.Services.EngineComponents
 
         }
 
-        public IActionResult OnPostBoost()
+        public IActionResult OnPostCreate(string item)
         {
+            string url = $"/Services/EngineComponents/New{item}/New{item}/new/0";
             if (ModelState.IsValid)
             {
-                return new RedirectResult("/Services/EngineComponents/NewBoost/NewBoost/new/0");
-            }
-            else
-            {
-                return Page();
-            }
-        }
-
-        public IActionResult OnPostCam()
-        {
-            if (ModelState.IsValid)
-            {
-                return new RedirectResult("/Services/EngineComponents/NewCam/NewCam/new/0");
+                return new RedirectResult(url);
             }
             else
             {
@@ -40,7 +29,7 @@ namespace MODS.Pages.Services.EngineComponents
         public JsonResult OnPostGetTable(string tableName, int? engId = null)
         {
             // Get desired columns and table name from tableName argument then get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName, engId);
+            var tableData = TableBuildSimple.StandardTable(tableName);
 
             return new JsonResult(tableData);
         }
