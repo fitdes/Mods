@@ -45,7 +45,9 @@ function AddComponentColumns(tableId) {
         var trow = $(this);
         if (trow.index() === 0) {
             trow.prepend('<th>' + "Correct" + '</th>');
-            trow.prepend('<th>' + "Copy" + '</th>');
+            if (tableId != "oil_viewTable" && tableId != "coolant_viewTable") { // No concession for copying Oil or Coolant
+                trow.prepend('<th>' + "Copy" + '</th>');
+            }                       
         } else {
             var myId = trow[0].className.match(/id_\d+/);
             var copyId = trow[0].className.match(/typeId_\d+/);
@@ -59,9 +61,6 @@ function AddComponentColumns(tableId) {
             if (copyId) {
                 copyId = copyId[0].substring(7, copyId[0].length);
                 trow.prepend(componentLink + "upd/" + copyId + copyLinkString);
-            }
-            else {
-                trow.prepend(componentLink + "upd/0" + copyLinkString);
             }
         }
     });

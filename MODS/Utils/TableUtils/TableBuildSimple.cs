@@ -39,6 +39,9 @@ namespace MODS.Utils.TableUtils
                 case "oil":
                     tableData = Component_OilTable();
                     break;
+                case "coolant":
+                    tableData = Component_CoolantTable();
+                    break;
                 default:
                     break;
             }
@@ -90,17 +93,22 @@ namespace MODS.Utils.TableUtils
 
         }
 
-        private static List<dynamic> Component_OilTable()
+        class CoolantComp
+        {
+
+        }
+
+        private static List<dynamic> Component_CoolantTable()
         {
             using (TestEngContext context = new TestEngContext())
             {
-                IQueryable<dynamic> query = context.OilType
+                IQueryable<dynamic> query = context.CoolantType
                     .Select(x => new
                     {
-                        Id = x.OilTypeId,
-                        Manufacturer = x.OilManufacturer,
-                        Oil_Range = x.OilRange,
-                        Oil_Grade = x.OilGrade
+                        Id = x.CoolantTypeId,
+                        Type = x.CoolantType1,
+                        Product_Code = x.ProductCode,
+                        Ratio = x.CoolantRatio
                     });
                 return query.ToList();
             }
@@ -201,6 +209,21 @@ namespace MODS.Utils.TableUtils
             }
         }
 
+        private static List<dynamic> Component_OilTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.OilType
+                    .Select(x => new
+                    {
+                        Id = x.OilTypeId,
+                        Manufacturer = x.OilManufacturer,
+                        Oil_Range = x.OilRange,
+                        Oil_Grade = x.OilGrade
+                    });
+                return query.ToList();
+            }
+        }
 
         // Creates list from tableName to pull SQL data and return as Json-friendly array
         public static List<dynamic> JsonResult(string tableName = null, int? engId = null)
