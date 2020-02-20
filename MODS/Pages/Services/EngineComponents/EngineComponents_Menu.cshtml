@@ -52,33 +52,15 @@
             <button class="accordionButton" type="button">Cams</button>
             <div class="accordionPanelDiv">
                 <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="camViewTable_search"></div>
+                    <div class="accordionTextDiv" id="cam_viewTable_search"></div>
                 </div>
                 <div class="formSubmitButtonDiv">
-                    <button class="buttonLarge" type="submit" asp-page-handler="Cam" style="float: left;">New Cam</button>
+                    <button class="buttonLarge" type="submit" name="item" value="Cam" asp-page-handler="Create" style="float: left;">New Cam</button>
                 </div>
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv boost" id="camViewTable" title="Click column headers to sort"></table>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="accordionDiv">
-            <button class="accordionButton" type="button">Heads</button>
-            <div class="accordionPanelDiv">
-                <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="headViewTable_search"></div>
-                </div>
-                <div class="formSubmitButtonDiv">
-                    <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Head</button>
-                </div>
-                <br />
-                <div class="accordionDiv">
-                    <div class="tableDiv">
-                        <table class="tableDiv boost" id="headViewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv boost" id="cam_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
@@ -88,15 +70,33 @@
             <button class="accordionButton" type="button">Pistons</button>
             <div class="accordionPanelDiv">
                 <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="pistonViewTable_search"></div>
+                    <div class="accordionTextDiv" id="piston_viewTable_search"></div>
                 </div>
                 <div class="formSubmitButtonDiv">
-                    <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Piston</button>
+                    <button class="buttonLarge" type="submit" name="item" value="Piston" asp-page-handler="Create" style="float: left;">New Piston</button>
                 </div>
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv boost" id="pistonViewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv boost" id="piston_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Heads</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="head_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Head" asp-page-handler="Create" style="float: left;">New Head</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="head_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
@@ -106,15 +106,15 @@
             <button class="accordionButton" type="button">Injectors</button>
             <div class="accordionPanelDiv">
                 <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="injectorViewTable_search"></div>
+                    <div class="accordionTextDiv" id="injector_viewTable_search"></div>
                 </div>
                 <div class="formSubmitButtonDiv">
-                    <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Injector</button>
+                    <button class="buttonLarge" type="submit" name="item" value="Injector" asp-page-handler="Create" style="float: left;">New Injector</button>
                 </div>
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv boost" id="injectorViewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv boost" id="injector_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
@@ -124,15 +124,15 @@
             <button class="accordionButton" type="button">Oils</button>
             <div class="accordionPanelDiv">
                 <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="oilViewTable_search"></div>
+                    <div class="accordionTextDiv" id="oil_viewTable_search"></div>
                 </div>
                 <div class="formSubmitButtonDiv">
-                    <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Oil</button>
+                    <button class="buttonLarge" type="submit" name="item" value="Oil" asp-page-handler="Create" style="float: left;">New Oil</button>
                 </div>
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv boost" id="oilViewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv boost" id="oil_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
@@ -161,7 +161,7 @@
     <script>
       //  var tables = ["turb", "cam", "piston", "head", "injector", "oil", "coolant"];
         //var tables = ["boost", "cam", "piston", "head", "injector", "oil", "coolant"];
-        var tables = ["boost"];
+        var tables = ["boost", "cam", "piston", "head", "injector", "oil"];
         componentListeners(tables);
     </script>
     @section scripts {

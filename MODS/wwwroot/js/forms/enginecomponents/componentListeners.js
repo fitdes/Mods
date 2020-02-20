@@ -2,7 +2,7 @@
 window.accordionMenuMemory = new Object();
 
 function componentListeners(componentArray) {
-    
+
     // Accordion menus
     for (var i = 0; i <= 6; i++) {
         var accordion = $(".accordionButton").eq(i);
@@ -23,36 +23,8 @@ function componentListeners(componentArray) {
             callBack: AddComponentColumns,
             sql_table: component
         }
-        //switch (component) {
-        //    case "turb":
-        //        tableJson.sql_table = "tur";
-        //        break;
-        //    case "cam":
-        //        tableJson.sql_table = "cam";
-        //        break;
-        //    case "head":
-        //        tableJson.sql_table = "hea";
-        //        break;
-        //    case "piston":
-        //        tableJson.sql_table = "pis";
-        //        break;
-        //    case "injector":
-        //        tableJson.sql_table = "inj";
-        //        break;
-        //    case "oil":
-        //        tableJson.sql_table = "oil";
-        //        break;
-        //    case "coolant":
-        //        tableJson.sql_table = "coo";
-        //        break;
-        //    default:
-        //        break;
-        //}
         GetTableDataJson(tableJson);
     }
-    //setTimeout(function () {
-    //    AccordionResize(0);
-    //}, 500);
 }
 
 function AccordionResize(n) {
@@ -65,29 +37,31 @@ function AccordionResize(n) {
     }
 }
 
-function AddComponentColumns(tableId){
-    // Copy and Correct columns
-    // Services/EngineComponents/NewBoost/NewBoost/
-    // Services/EngineComponents/NewCam/NewCam/
+function AddComponentColumns(tableId) {
     var componentLink = "<td><a class='formTableLink' href='/Services/EngineComponents/New" + component + "/New" + component + "/";
     var copyLinkString = "'>Copy</a></td>";
     var correctLinkString = "'>Correct</a></td>";
     $("#" + tableId).find('tr').each(function () {
         var trow = $(this);
         if (trow.index() === 0) {
-            trow.prepend('<th>' + "Copy" + '</th>');
             trow.prepend('<th>' + "Correct" + '</th>');
+            trow.prepend('<th>' + "Copy" + '</th>');
         } else {
-            var myId = trow[0].className.match(/Id_\d+/);
-            var copyId;
+            var myId = trow[0].className.match(/id_\d+/);
+            var copyId = trow[0].className.match(/typeId_\d+/);
             if (myId) {
-                myId = myId[0].substring(3, myId[0].length)
-                trow.prepend(componentLink + "upd/" + myId + copyLinkString);
+                myId = myId[0].substring(3, myId[0].length);
                 trow.prepend(componentLink + "edt/" + myId + correctLinkString);
             }
             else {
-                trow.prepend(componentLink + "upd/0" + copyLinkString);
                 trow.prepend(componentLink + "edt/0" + correctLinkString);
+            }
+            if (copyId) {
+                copyId = copyId[0].substring(7, copyId[0].length);
+                trow.prepend(componentLink + "upd/" + copyId + copyLinkString);
+            }
+            else {
+                trow.prepend(componentLink + "upd/0" + copyLinkString);
             }
         }
     });

@@ -18,66 +18,189 @@ namespace MODS.Utils.TableUtils
             List<dynamic> tableData = new List<dynamic>();
 
             // Component Menu items:
-            // var tables = ["boost", "cam", "piston", "head", "injector", "oil", "coolant"];
+            // var tables = ["piston", "head", "injector", "oil", "coolant"];
             switch (tableName)
             {
                 case "boost":
-                    //    IQueryable<dynamic> query = context.TurbType
-                    //.Select(x => x);
-                    //    tableData = query.ToList();
-                    //tableData = JsonResult("tur");
                     tableData = Component_TurboTable();
-                    // cols:
-                    //ColumnMaker("turbId", "Id"),
-                    //ColumnMaker("TurbType.BoostingType.BoostingType1", "Boosting Type"),
-                    //ColumnMaker("TurbType.Manufacturer.Manufacturer1", "Manufacturer"),
-                    //ColumnMaker("TurbType.CustomerPn", "Customer Part No"),
-                    //ColumnMaker("TurbType.ManufacturerPn", "Manufacturer Part No"),
-                    //ColumnMaker("TurbSn", "Serial No"),
-                    //ColumnMaker("TurbAdded", "Date Updated")
-
+                    break;
+                case "cam":
+                    tableData = Component_CamTable();
+                    break;
+                case "piston":
+                    tableData = Component_PistonTable();
+                    break;
+                case "head":
+                    tableData = Component_HeadTable();
+                    break;
+                case "injector":
+                    tableData = Component_InjectorTable();
+                    break;
+                case "oil":
+                    tableData = Component_OilTable();
                     break;
                 default:
                     break;
-
-                    //tableData = Component_TurboTypeTable(); // JsonResult("tur");
             }
             return tableData;
         }
 
-        class TurboComponent
+        class Component
         {
             public int Id { get; set; }
             public int Type_Id { get; set; }
-            public string Manufacturer { get; set; }
-            public string Style { get; set; }
-            public string Manufacturer_Part_No { get; set; }
-            public string Cust_Part_No { get; set; }
+            public DateTime Added { get; set; }
             public string Serial_No { get; set; }
-            public DateTime Turbo_Added { get; set; }
+            public string Man_Part_No { get; set; }
         }
 
+        class TurboComp : Component
+        {
+            public string Cust_Part_No { get; set; }
+            public string Style { get; set; }
+            public string Manufacturer { get; set; }
+        }
+
+        class CamComp : Component
+        {
+            public string Description { get; set; }
+            public string Type { get; set; }
+        }
+
+        class PistonComp : Component
+        {
+            public string Description { get; set; }
+            public string Manufacturer { get; set; }
+        }
+
+        class HeadComp : Component
+        {
+            public string Manufacturer { get; set; }
+            public string Description { get; set; }
+        }
+
+        class InjectorComp : Component
+        {
+            public string Manufacturer { get; set; }
+            public string Type { get; set; }
+        }
+
+        class OilComp
+        {
+
+        }
+
+        private static List<dynamic> Component_OilTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.OilType
+                    .Select(x => new
+                    {
+                        Id = x.OilTypeId,
+                        Manufacturer = x.OilManufacturer,
+                        Oil_Range = x.OilRange,
+                        Oil_Grade = x.OilGrade
+                    });
+                return query.ToList();
+            }
+        }
 
         private static List<dynamic> Component_TurboTable()
         {
             using (TestEngContext context = new TestEngContext())
             {
                 IQueryable<dynamic> query = context.Turbo
-                    .Select(x => new TurboComponent
+                    .Select(x => new TurboComp
                     {
                         Id = x.TurbId,
                         Type_Id = (int)x.TurbTypeId,
                         Manufacturer = x.TurbType.Manufacturer.Manufacturer1,
                         Style = x.TurbType.BoostingType.BoostingType1,
-                        Manufacturer_Part_No = x.TurbType.ManufacturerPn,
+                        Man_Part_No = x.TurbType.ManufacturerPn,
                         Cust_Part_No = x.TurbType.CustomerPn,
                         Serial_No = x.TurbSn,
-                        Turbo_Added = x.TurbAdded
+                        Added = x.TurbAdded
                     });
-
                 return query.ToList();
             }
         }
+
+        private static List<dynamic> Component_CamTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.Cam
+                    .Select(x => new CamComp
+                    {
+                        Id = x.CamId,
+                        Type_Id = x.CamType.CamTypeId,
+                        Type = x.CamType.CamType1,
+                        Description = x.CamType.CamTypeDesc,
+                        Man_Part_No = x.CamType.CamPartNo,
+                        Serial_No = x.CamSn,
+                        Added = x.CamAdded
+                    });
+                return query.ToList();
+            }
+        }
+
+        private static List<dynamic> Component_PistonTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.Piston
+                    .Select(x => new PistonComp
+                    {
+                        Id = x.PistonId,
+                        Type_Id = x.PistonType.PistonTypeId,
+                        Manufacturer = x.PistonType.Manufacturer.Manufacturer1,
+                        Description = x.PistonType.PistonTypeDesc,
+                        Man_Part_No = x.PistonType.PistonPartNo,
+                        Serial_No = x.PistonSn,
+                        Added = x.PistonAdded
+                    });
+                return query.ToList();
+            }
+        }
+
+        private static List<dynamic> Component_HeadTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.Head
+                    .Select(x => new HeadComp
+                    {
+                        Id = x.HeadId,
+                        Type_Id = x.HeadType.HeadTypeId,
+                        Manufacturer = x.HeadType.Manufacturer.Manufacturer1,
+                        Description = x.HeadType.HeadTypeDesc,
+                        Serial_No = x.HeadSn,
+                        Man_Part_No = x.HeadType.HeadPartNo,
+                        Added = x.HeadAdded
+                    });
+                return query.ToList();
+            }
+        }
+        private static List<dynamic> Component_InjectorTable()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.Inj
+                    .Select(x => new InjectorComp
+                    {
+                        Id = x.InjId,
+                        Type_Id = x.InjType.InjTypeId,
+                        Manufacturer = x.InjType.Manufacturer.Manufacturer1,
+                        Type = x.InjType.InjType1,
+                        Serial_No = x.InjSn,
+                        Man_Part_No = x.InjType.InjPartNo,
+                        Added = x.InjAdded
+                    });
+                return query.ToList();
+            }
+        }
+
 
         // Creates list from tableName to pull SQL data and return as Json-friendly array
         public static List<dynamic> JsonResult(string tableName = null, int? engId = null)

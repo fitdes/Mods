@@ -82,6 +82,12 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
         if (json[i].Id != null) {
             row[0].className += 'Id_' + json[i].Id
         }
+        if (json[i].id != null) {
+            row[0].className += 'id_' + json[i].id
+        }
+        if (json[i].type_Id != null) {
+            row[0].className += 'typeId_' + json[i].type_Id
+        }
         // Get engine # and project from columns
         if (json[i].Engine_Number) {
 
@@ -101,7 +107,7 @@ function JsonHeaders(json, elementId) {
     for (var i = 0; i < json.length; i++) {
         var row = json[i];
         for (var k in row) {
-            if ($.inArray(k, columns) == -1 && (k != 'Id')) {
+            if ($.inArray(k, columns) == -1 && (k != 'Id') && (k != 'id') && (k != 'type_Id')) {
                 columns.push(k);
                 // Creating the header
                 header.append($('<th/>').html(k));
@@ -221,39 +227,6 @@ function AddSearchJson(params) {
 // ******************** TABLE CLICK LISTENERS ********************
 // ********************                       ********************
 // ***************************************************************
-// Rejoined with other click handler // Shades selected row blue
-//function HighlightClickedRow() {
-//    // Set element
-//    var tabEl = document.getElementById(dataTableId);
-//    var rows = tabEl.rows;
-//    // Header click handler (sort)
-//    var headCells = rows[0].getElementsByTagName('th');
-//    for (var i = 0; i < headCells.length; i++) {
-//        // New array to hold unique entries
-//        var colArray = [];
-//        // Simple sort function
-//        headCells[i].onclick = function () {
-//            return function () {
-//                var col = this.cellIndex;
-//                SortTable(tabEl, col);
-//            };
-//        }(headCells[i]);
-//    }
-//    // Add highlight
-//    for (i = 1; i < rows.length; i++) {
-//        rows[i].onclick = function () {
-//            return function () {
-//                var rowsNotSelected = tabEl.getElementsByTagName('tr');
-//                for (var row = 0; row < rowsNotSelected.length; row++) {
-//                    rowsNotSelected[row].style.backgroundColor = "";
-//                    rowsNotSelected[row].classList.remove('selected');
-//                }
-//                this.style.backgroundColor = "lightblue";
-//                this.className += " selected";
-//            };
-//        }(rows[i]);
-//    }
-//}
 
 // Adds click handlers to headers and rows
 function AddClickHandlers(clickFun, tableId) {
@@ -263,13 +236,6 @@ function AddClickHandlers(clickFun, tableId) {
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
-
-    //// Holds table sort info
-    //window.tableSort = new Object();
-    //// Holds unique values from each column
-    //window.tableUnique = new Object();
-    //// Holds row-filter values
-    //window.filterEngRows = new Object();
 
     for (var i = 0; i < headCells.length; i++) {
         // New array to hold unique entries
@@ -321,19 +287,13 @@ function AddClickHandlers(clickFun, tableId) {
                 }
 
                 // If table is table_element: "projViewTable"
-                // var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
                 if (tableId === "projViewTable") {
                     // Get 5 and 6th cells to put into vars for new table history
-
-                    //var engNum = this.cells[2].textContent;
-                    //var projCode = this.cells[4].textContent;
-                    //if (engNum && projCode) {
                         var engProjParams = {
                             engNum: this.cells[2].textContent,
                             project: this.cells[4].textContent
                         }
                         SetHttpContextValues(engProjParams);
-                    //}
                 }
 
                 // Post waiting message
@@ -483,12 +443,6 @@ function FilterTableJson(params) {
                 hideRow = true;
             }
         }
-        //if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
-        //    window.filterRecRows[i] = hideRow;
-        //}
-        //else {
-        //    window.filterEngRows[i] = hideRow;
-        //}
         window[filterObjectName][i] = hideRow;
     }
     ApplyTableFilter(params.table);
@@ -512,13 +466,6 @@ function ApplyTableFilter(tableId) {
     var filterObjectName = tableId + "_filtRows";
 
     for (var i = 1; i < rows.length; i++) {
-        //if (tableId === "testRecHistViewTable") {
-        //    var toHide = window.filterRecRows[i];
-        //}
-        //else {
-        //    var toHide = window.filterEngRows[i];
-        //}
-
         var toHide = window[filterObjectName][i];
 
         if (toHide) {
