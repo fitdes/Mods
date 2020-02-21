@@ -39,7 +39,7 @@ function BuildBasicTableJson(params) {
     }
     AddSearchJson(SearchParams);
     if (params.callBack) {
-        params.callBack(tableId);
+        params.callBack(params);
     }
 }
 
@@ -80,23 +80,16 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
         }
         // Add Id to classname to use for link handling
         if (json[i].Id != null) {
-            row[0].className += 'Id_' + json[i].Id
+            row[0].className += ' Id_' + json[i].Id
         }
         if ((json[i].sameLA) && (json[i].sameLS) && (json[i].sameHA) && (json[i].sameHS)) {
             row[0].className += ' allSame';
         }
-                if (json[i].id != null) {
-            row[0].className += 'id_' + json[i].id
+        if (json[i].id != null) {
+            row[0].className += ' id_' + json[i].id
         }
         if (json[i].type_Id != null) {
-            row[0].className += 'typeId_' + json[i].type_Id
-        }
-        // Get engine # and project from columns
-        if (json[i].Engine_Number) {
-
-        }
-        if (json[i].Project_Code) {
-
+            row[0].className += ' typeId_' + json[i].type_Id
         }
         // Add row to table
         $(tabEl).append(row);
@@ -188,7 +181,7 @@ function AddSearch(tableId) {
 
 function AddSearchJson(params) {
     //var filterRows = window.filterEngRows;
-    
+
     var tableId = params.tableId;
     var filterObjectName = tableId + "_filtRows";
     var searchId = tableId + "_searchId";
@@ -196,15 +189,15 @@ function AddSearchJson(params) {
     // Only load if element is absent
     var isEl = document.getElementById(searchId);
     //if (hasLoaded === false) {
-    if(!isEl){
+    if (!isEl) {
         $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
             $("#" + searchId).on("keyup", function () {
-               // searchFunction(tableId, this);
+                // searchFunction(tableId, this);
                 var value = $(this).val().toLowerCase();
                 $("#" + tableId + " tr").not(":first").filter(function () {
                     // Filters rows not already filtered preventing "unhiding"
                     //$(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && filterRows[$(this).closest("tr").index()] != true)
-                   $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window[filterObjectName][$(this).closest("tr").index()] != true)
+                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window[filterObjectName][$(this).closest("tr").index()] != true)
                 });
             });
             //$("#" + searchId).click(function () { })
@@ -292,11 +285,11 @@ function AddClickHandlers(clickFun, tableId) {
                 // If table is table_element: "projViewTable"
                 if (tableId === "projViewTable") {
                     // Get 5 and 6th cells to put into vars for new table history
-                        var engProjParams = {
-                            engNum: this.cells[2].textContent,
-                            project: this.cells[4].textContent
-                        }
-                        SetHttpContextValues(engProjParams);
+                    var engProjParams = {
+                        engNum: this.cells[2].textContent,
+                        project: this.cells[4].textContent
+                    }
+                    SetHttpContextValues(engProjParams);
                 }
 
                 // Post waiting message
@@ -349,13 +342,13 @@ function FilterTable(matchLow, columnId, matchHigh, nChars) {
     //var rows = document.querySelector(dataTableId).rows;
     var rows = document.getElementById(dataTableId).rows;
 
-    if (typeof columnId === "undefined" || columnId === "" ) {
+    if (typeof columnId === "undefined" || columnId === "") {
 
     }
 
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
-        if (typeof columnId === "undefined" || columnId === "" ) { // assume engId class filter
+        if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
 
             var id = rows[i].className.match(/Id_\d+/);
             if (id) {
@@ -413,7 +406,7 @@ function FilterTableJson(params) {
 
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
-        if (typeof columnId === "undefined" || columnId === "" ) { // assume engId class filter
+        if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
 
             var id = rows[i].className.match(/Id_\d+/);
             if (id) {

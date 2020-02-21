@@ -37,7 +37,10 @@ function AccordionResize(n) {
     }
 }
 
-function AddComponentColumns(tableId) {
+function AddComponentColumns(params) {
+    //var tableId = component + "_viewTable";
+    var tableId = params.table_element;
+    var component = params.sql_table;
     var componentLink = "<td><a class='formTableLink' href='/Services/EngineComponents/New" + component + "/New" + component + "/";
     var copyLinkString = "'>Copy</a></td>";
     var correctLinkString = "'>Correct</a></td>";
@@ -47,7 +50,7 @@ function AddComponentColumns(tableId) {
             trow.prepend('<th>' + "Correct" + '</th>');
             if (tableId != "oil_viewTable" && tableId != "coolant_viewTable") { // No concession for copying Oil or Coolant
                 trow.prepend('<th>' + "Copy" + '</th>');
-            }                       
+            }
         } else {
             var myId = trow[0].className.match(/id_\d+/);
             var copyId = trow[0].className.match(/typeId_\d+/);
