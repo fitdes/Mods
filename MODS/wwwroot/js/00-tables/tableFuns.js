@@ -114,32 +114,6 @@ function JsonHeaders(json, elementId) {
     return columns;
 }
 
-function AddEngineColumns(tableId) {
-    iter = 0;
-    var linkString1 = "<td><a class='formTableLink' href='/Services/EngineConfiguration/EngineConfigurationForm/";
-    var linkString2edit = "'>Correct</a></td>";
-    var linkString2update = "'>Update</a></td>";
-    $("#" + tableId).find('tr').each(function () {
-        var trow = $(this);
-        if (trow.index() === 0) {
-            trow.prepend('<th>' + "Correct" + '</th>');
-            trow.prepend('<th>' + "Update" + '</th>');
-        } else {
-            var engId = trow[0].className.match(/Id_\d+/);
-            if (engId) {
-                engId = engId[0].substring(3, engId[0].length)
-                trow.prepend(linkString1 + "edt/" + engId + linkString2edit);
-                trow.prepend(linkString1 + "upd/" + engId + linkString2update);
-            }
-            else {
-                trow.prepend(linkString1 + "edt/0" + linkString2edit);
-                trow.prepend(linkString1 + "upd/0" + linkString2update);
-            }
-        }
-    });
-    iter += 1;
-}
-
 function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
     if (header !== null) {
         header = header.replace(/_/g, ' ');
@@ -277,13 +251,13 @@ function AddClickHandlers(clickFun, tableId) {
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
 
-                var id = this.className.match(/Id_\d+/);
+                var id = this.className.match(/id_\d+/);
                 if (id) {
                     id = id[0].substring(3, id[0].length)
                 }
 
                 // If table is table_element: "projViewTable"
-                if (tableId === "projViewTable") {
+                if (tableId === "engine_viewTable") {
                     // Get 5 and 6th cells to put into vars for new table history
                     var engProjParams = {
                         engNum: this.cells[2].textContent,
