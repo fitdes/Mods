@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using MODS.FormsTablesLib;
 using MODS.Utils.TestEngDb;
+using MODS.Utils.TableUtils;
 
 namespace MODS.Utils.TableUtils
 {
@@ -53,60 +54,12 @@ namespace MODS.Utils.TableUtils
                     tableData = EngineHealthChecks((int)engId);
                     break;
                 case "oil_samples":
-                    tableData = OilSamples((int)engId);
+                    tableData = TableSqlQuery.OilSampleQuery((int)engId);
                     break;
                 default:
                     break;
             }
             return tableData;
-        }
-
-        class OilSample
-        {
-
-        }
-
-
-        private static List<dynamic> OilSamples(int engId)
-        {
-            using (TestEngContext context = new TestEngContext())
-            {
-                List<int> testRecIds = context.TestRecord
-                    .Where(a => a.EngId == engId)
-                    .Select(a => a.TestRecordId)
-                    .ToList();
-
-                List<int> oilMeasId = context.OilMeas
-                    .Where(x => testRecIds.Contains(x.TestRecordId))
-                    .Select(x => x.OilMeasId)
-                    .ToList();
-
-                IQueryable<dynamic> testA = context.OilMeas
-                    .Where(x => testRecIds.Contains(x.TestRecordId))
-                    .Select(x => new
-                    {
-                        Oil_Meas_Type = x.OilMeasType,
-                        Oil_Bottle_Code = x.OilBottleCode,
-                        Sampled = x.OilSampleTaken,
-                        Analysed = x.OilSampleAnalysed,
-                        Cell_Hours = x.OilMeasCellHours,
-                        Author = context.Employees.Where(e => e.EmployeeId == x.EmployeeId).Select(e => e.LastName + ", " + e.FirstName),
-                        Value = context.OilSample.Where(c => c.OilMeasId == x.OilMeasId).Select(c => c.OilsampleValue),
-                        Continue here on Monday 24 / 2 / 2020
-                    });
-
-                //IQueryable<dynamic> queryA = context.OilSample
-                //    .Where(x => oilMeasId.Contains(x.OilMeasId))
-                //    .Select(x => new
-                //    {
-                //        x.
-                //    });
-
-                IQueryable<dynamic> query = context.OilSampleElements
-                    .Where(x => x.)
-
-                return query.ToList();
-            }
         }
 
         private static List<dynamic> EngineHealthChecks(int engId)
