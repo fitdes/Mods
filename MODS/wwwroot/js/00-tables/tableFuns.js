@@ -80,7 +80,7 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
         }
         // Add Id to classname to use for link handling
         if (json[i].Id != null) {
-            row[0].className += ' Id_' + json[i].Id
+            row[0].className += ' id_' + json[i].Id
         }
         if ((json[i].sameLA) && (json[i].sameLS) && (json[i].sameHA) && (json[i].sameHS)) {
             row[0].className += ' allSame';
@@ -458,7 +458,7 @@ function FilterOptions() {
     var dDown = document.getElementById("chanSelect" + filtLevel);
     // Clear any previous entries
     $(dDown).empty();
-    var tabEl = document.getElementById(dataTableId);
+    var tabEl = document.getElementById(tableId);
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
@@ -471,7 +471,7 @@ function FilterOptions() {
     $.each(colHeaders, function (val, text) {
         $(dDown).append(new Option(text, val));
     });
-    FilterOn(0);
+    //FilterOn(0);
 }
 
 // Creates filter inputs based on selected column of table element

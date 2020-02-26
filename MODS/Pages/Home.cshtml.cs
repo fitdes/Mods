@@ -48,7 +48,6 @@ namespace MODS.Pages
                     homeList.Add(dict["comp"]);
                     homeList.Add(dict["fuel"]);
                     homeList.Add(dict["charts"]);
-                    homeList.Add(dict["testrecord"]);
                     homeList.Add(dict["addusers"]);
                     homeList.Add(dict["changelogs"]);
                     homeList.Add(dict["resplot"]);
@@ -59,13 +58,11 @@ namespace MODS.Pages
                     homeList.Add(dict["comp"]);
                     homeList.Add(dict["fuel"]);
                     homeList.Add(dict["charts"]);
-                    homeList.Add(dict["testrecord"]);
                     homeList.Add(dict["resplot"]);
                     break;
                 case "Technician":
                     homeList.Add(dict["fuel"]);
                     homeList.Add(dict["charts"]);
-                    homeList.Add(dict["testrecord"]);
                     homeList.Add(dict["changelogs"]);
                     break;
                 case "Manager":
@@ -110,7 +107,6 @@ namespace MODS.Pages
                     labelCount++;
                 }
                 html += "</div>";
-
 
                 html += "<div class='tileMenuImageContainer'>";
                 for (int x = 0; x < numTiles; x++)

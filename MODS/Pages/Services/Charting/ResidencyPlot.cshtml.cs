@@ -43,7 +43,8 @@ namespace MODS.Pages.Services.Charting
         public JsonResult OnPostGetTable(string tableName)
         {
             // Get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName);
+            var tableData = TableBuildSimple.StandardTable(tableName);
+            //var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);
         }
 

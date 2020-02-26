@@ -15,6 +15,7 @@ namespace MODS.Utils.TableUtils
         public static List<dynamic> StandardTable(string tableName, int? engId = null)
         {
             // Instantiate variables
+            tableName = tableName.ToLower();
 
             List<dynamic> tableData = new List<dynamic>();
 
@@ -313,43 +314,43 @@ namespace MODS.Utils.TableUtils
         }
 
         // Creates list from tableName to pull SQL data and return as Json-friendly array
-        public static List<dynamic> JsonResult(string tableName = null, int? engId = null)
-        {
-            // Instantiate variables
-            List<TableColumn> columns = new List<TableColumn>();
-            List<dynamic> tableData = new List<dynamic>();
+        //public static List<dynamic> JsonTable(string tableName = null, int? engId = null)
+        //{
+        //    // Instantiate variables
+        //    List<TableColumn> columns = new List<TableColumn>();
+        //    List<dynamic> tableData = new List<dynamic>();
 
-            if (tableName != null)
-            {
-                if (tableName.Length > 2)
-                {
-                    tableName = tableName.Substring(0, 3).ToLower();
-                }
+        //    if (tableName != null)
+        //    {
+        //        if (tableName.Length > 2)
+        //        {
+        //            tableName = tableName.Substring(0, 3).ToLower();
+        //        }
 
-                switch (tableName)
-                {
-                    case "trh":
-                        tableData = TestRecordHistory((int)engId);
-                        break;
-                    case "ehc":
-                        tableData = EngineHealthRecords((int)engId);
-                        break;
-                    case "osp":
-                        tableData = TableSqlQuery.OilSampleQuery((int)engId);
-                        break;
-                    default:
-                        columns = TableColumnLists.VariableColumns(tableName);
+        //        switch (tableName)
+        //        {
+        //            case "trh":
+        //                tableData = TestRecordHistory((int)engId);
+        //                break;
+        //            case "ehc":
+        //                tableData = EngineHealthRecords((int)engId);
+        //                break;
+        //            case "osp":
+        //                tableData = TableSqlQuery.OilSampleQuery((int)engId);
+        //                break;
+        //            default:
+        //                columns = TableColumnLists.VariableColumns(tableName);
 
-                        // Create SQL select statement
-                        string select = LINQStringBuilder.BuildSelect(columns);
+        //                // Create SQL select statement
+        //                string select = LINQStringBuilder.BuildSelect(columns);
 
-                        tableData = SqlQuery(tableName, select);
-                        break;
-                };
-            }
+        //                tableData = SqlQuery(tableName, select);
+        //                break;
+        //        };
+        //    }
 
-            return tableData;
-        }
+        //    return tableData;
+        //}
 
         private static List<dynamic> TestRecordHistory(int engId)
         {
