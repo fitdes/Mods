@@ -24,7 +24,7 @@ function projectsListeners() {
     // Filter engine table
     $(projDd).on("change", function () {
         if (projDd.selectedIndex === 0) {
-            ResetTableFilter("projViewTable");
+            ResetTableFilter("engine_viewTable");
         }
         else {
             var selection = projDd.options[projDd.selectedIndex].text;
@@ -32,7 +32,7 @@ function projectsListeners() {
                 match_low: selection,
                 match_column: 4,
                 match_chars: 3,
-                table: "projViewTable"
+                table: "engine_viewTable"
             }
             FilterTableJson(filtParams);
         }
@@ -51,8 +51,8 @@ function projectsListeners() {
 
     // Engine info
     var tableJson = {
-        sql_table: "eng",
-        table_element: "projViewTable",
+        sql_table: "engine",
+        table_element: "engine_viewTable",
         on_click_event: GenerateTrhTable,
         callBack: AddEngineColumns
     }
@@ -81,16 +81,16 @@ function GenerateTrhTable(engId) {
     }   
     switch (selection) {
         case "Oil Service":
-            tableJson.sql_table = "osv";
+            tableJson.sql_table = "oil_service";
             break;
         case "Engine Health Checks":
-            tableJson.sql_table = "ehc";
+            tableJson.sql_table = "engine_health_checks";
             break;
         case "Oil Samples":
-            tableJson.sql_table = "osp";
+            tableJson.sql_table = "oil_samples";
             break;
         default: //  "Test Records Only":
-            tableJson.sql_table = "trh";
+            tableJson.sql_table = "test_record_history";
             break;
     }
     GetTableDataJson(tableJson);
@@ -134,3 +134,30 @@ function SetHttpContextValues(params) {
         });
     }
 };
+
+function AddEngineColumns(params) {
+    var tableId = params.table_element;
+    iter = 0;
+    var linkString1 = "<td><a class='formTableLink' href='/Services/EngineConfiguration/EngineConfigurationForm/";
+    var linkString2edit = "'>Correct</a></td>";
+    var linkString2update = "'>Update</a></td>";
+    $("#" + tableId).find('tr').each(function () {
+        var trow = $(this);
+        if (trow.index() === 0) {
+            trow.prepend('<th>' + "Correct" + '</th>');
+            trow.prepend('<th>' + "Update" + '</th>');
+        } else {
+            var engId = trow[0].className.match(/id_\d+/);
+            if (engId) {
+                engId = engId[0].substring(3, engId[0].length)
+                trow.prepend(linkString1 + "edt/" + engId + linkString2edit);
+                trow.prepend(linkString1 + "upd/" + engId + linkString2update);
+            }
+            else {
+                trow.prepend(linkString1 + "edt/0" + linkString2edit);
+                trow.prepend(linkString1 + "upd/0" + linkString2update);
+            }
+        }
+    });
+    iter += 1;
+}

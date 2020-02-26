@@ -17,9 +17,9 @@ namespace MODS.Utils.ETSCheckerUtils
 {
     public class ETS
     {
-        public static List<List<string>> getETS(string fileName, DataSet ds, string cellLoc)
+        public static List<List<string>> GetETS(string fileName, DataSet ds, string cellLoc)
         {
-            List<DataSet> ETSs = getETSDataset(fileName, ds);
+            List<DataSet> ETSs = GetETSDataset(fileName, ds);
 
             if (cellLoc != "All Cells")
             {
@@ -51,7 +51,7 @@ namespace MODS.Utils.ETSCheckerUtils
             }
         }
 
-        private static List<DataSet> getETSDataset(string fileName, DataSet dataSet)
+        private static List<DataSet> GetETSDataset(string fileName, DataSet dataSet)
         {
             try
             {
@@ -81,9 +81,9 @@ namespace MODS.Utils.ETSCheckerUtils
                             DataSet ds = excelReader.AsDataSet();
                             ETSs.Add(ds);
                             s.Dispose();
-                            
+
                         }
-                        catch (FileNotFoundException ex)
+                        catch (FileNotFoundException)
                         {
                             ETSs.Add(new DataSet());                                                            //If ETS location from the ETS timeline doesn't work then add blank dataset to list
                         }
@@ -96,7 +96,7 @@ namespace MODS.Utils.ETSCheckerUtils
 
                 return ETSs;                        //Return list of 12 datasets if input file is the ETS timeline or 1 dataset if input file is just an ETS
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 DataSet d = new DataSet();
                 return new List<DataSet> { d };
@@ -119,7 +119,7 @@ namespace MODS.Utils.ETSCheckerUtils
             {
                 return null;
             }
-            
+
         }
     }
 }

@@ -45,6 +45,9 @@ namespace MODS.Utils.TableUtils
                     columns.AddRange(testRecordColumns);
                     columns.Add(ColumnMaker("engId", "Id"));
                     break;
+                case "coo":
+                    columns.AddRange(coolantTypeColumns);
+                    break;
                 case "ehc":
                     columns.AddRange(testRecordEngHealthColumnsBasic);
                     //      columns.Add(ColumnMaker("engId", "Id"));
@@ -559,7 +562,13 @@ namespace MODS.Utils.TableUtils
             ColumnMaker("CoolantType1", "Coolant Type" ),
             ColumnMaker("ProductCode", "Product Code" )
         };
+        public static List<TableColumn> coolantTypeColumns = new List<TableColumn>
+        {
 
+            ColumnMaker("CoolantType1", "Coolant Type" ),
+            ColumnMaker("CoolantRatio", "Coolant Ratio" ),
+            ColumnMaker("ProductCode", "Product Code" )
+        };
         public static List<TableColumn> Type { get; internal set; }
         #endregion
 

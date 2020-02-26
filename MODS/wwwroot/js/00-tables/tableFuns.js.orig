@@ -31,11 +31,7 @@ function BuildBasicTableJson(params) {
     tableId = params.table_element;
     var filterObjectName = tableId + "_filtRows";
     window[filterObjectName] = new Object();
-<<<<<<< HEAD
-    JsonToHtmlTable(params.data, tableId, params.fixedHeaders); //, tableId);
-=======
     JsonToHtmlTable(params.data, tableId); //, tableId);
->>>>>>> origin/master
     //HighlightClickedRow();
     AddClickHandlers(params.on_click_event, tableId);
     SearchParams = {
@@ -61,22 +57,14 @@ function FilterTableFun(tableId) {
 // ******************** STANDARD COMPONENTS ********************
 // ********************                     ********************
 // *************************************************************
-<<<<<<< HEAD
-function JsonToHtmlTable(json, tableId, fixedHeaders) {//{, elementId) {
-=======
 function JsonToHtmlTable(json, tableId) {//{, elementId) {
->>>>>>> origin/master
     // Set element
     var tabEl = document.getElementById(tableId);
     // Clear current contents
     tabEl.innerHTML = '';
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
     // Get column names
-<<<<<<< HEAD
-    var cols = JsonHeaders(json, tabEl, fixedHeaders);
-=======
     var cols = JsonHeaders(json, tabEl);
->>>>>>> origin/master
     // Parsing the JSON table content
 
     // Copying ID column and to class (will ensure always visible despite location of Id column)
@@ -95,11 +83,16 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
             row[0].className += 'Id_' + json[i].Id
         }
 <<<<<<< HEAD
+        if (json[i].id != null) {
+            row[0].className += 'id_' + json[i].id
+        }
+        if (json[i].type_Id != null) {
+            row[0].className += 'typeId_' + json[i].type_Id
+=======
         if ((json[i].sameLA) && (json[i].sameLS) && (json[i].sameHA) && (json[i].sameHS)) {
             row[0].className += ' allSame';
-        }
-=======
 >>>>>>> origin/master
+        }
         // Get engine # and project from columns
         if (json[i].Engine_Number) {
 
@@ -113,42 +106,23 @@ function JsonToHtmlTable(json, tableId) {//{, elementId) {
     $(tabEl).append("</tbody>");
 }
 
-<<<<<<< HEAD
-function JsonHeaders(json, elementId, fixedHeaders) {
-=======
 function JsonHeaders(json, elementId) {
->>>>>>> origin/master
     var columns = [];
     var header = $('<tr/>');
     for (var i = 0; i < json.length; i++) {
         var row = json[i];
         for (var k in row) {
 <<<<<<< HEAD
+            if ($.inArray(k, columns) == -1 && (k != 'Id') && (k != 'id') && (k != 'type_Id')) {
+=======
             if ($.inArray(k, columns) == -1 && (k != 'Id') && (k.indexOf('same') == -1)) {
+>>>>>>> origin/master
                 columns.push(k);
                 // Creating the header
                 header.append($('<th/>').html(k.replace(/_/g, ' ')));
             }
         }
     }
-
-    //for (var x = 0; x < columns.length; x++) {
-    //    if (fixedHeaders) {
-    //        header.append($('<th/>').html(fixedHeaders[x]));
-    //    } else {
-    //        header.append($('<th/>').html(columns[x].replace(/_/g, ' ')));
-    //    }
-    //}
-
-=======
-            if ($.inArray(k, columns) == -1 && (k != 'Id')) {
-                columns.push(k);
-                // Creating the header
-                header.append($('<th/>').html(k));
-            }
-        }
-    }
->>>>>>> origin/master
     $(elementId).append(header);
     return columns;
 }
@@ -211,11 +185,7 @@ function AddSearch(tableId) {
             });
         });
         // Add search box html to filterTable div
-<<<<<<< HEAD
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Quick table search...'><br>";
-=======
         var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search table...'><br>";
->>>>>>> origin/master
         // Add html to search section
         $("#filterTable").append(filterTableHtml);
     }
@@ -227,11 +197,7 @@ function AddSearchJson(params) {
     
     var tableId = params.tableId;
     var filterObjectName = tableId + "_filtRows";
-<<<<<<< HEAD
     var searchId = tableId + "_searchId";
-=======
-    var searchId = tableId + "_searchId"
->>>>>>> origin/master
     var searchElement = tableId + "_search";
     // Only load if element is absent
     var isEl = document.getElementById(searchId);
@@ -250,11 +216,7 @@ function AddSearchJson(params) {
             //$("#" + searchId).click(function () { })
         });
         // Add search box html to filterTable div
-<<<<<<< HEAD
-        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Quick table search...'><br>";
-=======
         var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Search table...'><br>";
->>>>>>> origin/master
         // Add html to search section
         $("#" + searchElement).append(filterTableHtml);
     }
@@ -274,39 +236,6 @@ function AddSearchJson(params) {
 // ******************** TABLE CLICK LISTENERS ********************
 // ********************                       ********************
 // ***************************************************************
-// Rejoined with other click handler // Shades selected row blue
-//function HighlightClickedRow() {
-//    // Set element
-//    var tabEl = document.getElementById(dataTableId);
-//    var rows = tabEl.rows;
-//    // Header click handler (sort)
-//    var headCells = rows[0].getElementsByTagName('th');
-//    for (var i = 0; i < headCells.length; i++) {
-//        // New array to hold unique entries
-//        var colArray = [];
-//        // Simple sort function
-//        headCells[i].onclick = function () {
-//            return function () {
-//                var col = this.cellIndex;
-//                SortTable(tabEl, col);
-//            };
-//        }(headCells[i]);
-//    }
-//    // Add highlight
-//    for (i = 1; i < rows.length; i++) {
-//        rows[i].onclick = function () {
-//            return function () {
-//                var rowsNotSelected = tabEl.getElementsByTagName('tr');
-//                for (var row = 0; row < rowsNotSelected.length; row++) {
-//                    rowsNotSelected[row].style.backgroundColor = "";
-//                    rowsNotSelected[row].classList.remove('selected');
-//                }
-//                this.style.backgroundColor = "lightblue";
-//                this.className += " selected";
-//            };
-//        }(rows[i]);
-//    }
-//}
 
 // Adds click handlers to headers and rows
 function AddClickHandlers(clickFun, tableId) {
@@ -316,13 +245,6 @@ function AddClickHandlers(clickFun, tableId) {
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
-
-    //// Holds table sort info
-    //window.tableSort = new Object();
-    //// Holds unique values from each column
-    //window.tableUnique = new Object();
-    //// Holds row-filter values
-    //window.filterEngRows = new Object();
 
     for (var i = 0; i < headCells.length; i++) {
         // New array to hold unique entries
@@ -374,19 +296,13 @@ function AddClickHandlers(clickFun, tableId) {
                 }
 
                 // If table is table_element: "projViewTable"
-                // var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
                 if (tableId === "projViewTable") {
                     // Get 5 and 6th cells to put into vars for new table history
-
-                    //var engNum = this.cells[2].textContent;
-                    //var projCode = this.cells[4].textContent;
-                    //if (engNum && projCode) {
                         var engProjParams = {
                             engNum: this.cells[2].textContent,
                             project: this.cells[4].textContent
                         }
                         SetHttpContextValues(engProjParams);
-                    //}
                 }
 
                 // Post waiting message
@@ -536,12 +452,6 @@ function FilterTableJson(params) {
                 hideRow = true;
             }
         }
-        //if (columnId === "" || typeof columnId === "undefined") { // assume engId class filter
-        //    window.filterRecRows[i] = hideRow;
-        //}
-        //else {
-        //    window.filterEngRows[i] = hideRow;
-        //}
         window[filterObjectName][i] = hideRow;
     }
     ApplyTableFilter(params.table);
@@ -565,13 +475,6 @@ function ApplyTableFilter(tableId) {
     var filterObjectName = tableId + "_filtRows";
 
     for (var i = 1; i < rows.length; i++) {
-        //if (tableId === "testRecHistViewTable") {
-        //    var toHide = window.filterRecRows[i];
-        //}
-        //else {
-        //    var toHide = window.filterEngRows[i];
-        //}
-
         var toHide = window[filterObjectName][i];
 
         if (toHide) {

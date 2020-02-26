@@ -82,7 +82,7 @@ namespace MODS.Pages.Services.ETSChecker
                 IExcelDataReader excelReader = ExcelReaderFactory.CreateOpenXmlReader(timelineStream);      //Convert input ETS/timeline to dataset
                 etsDS = excelReader.AsDataSet();
             }
-            List<List<string>> listedETS = ETS.getETS(fileName, etsDS, cellLoc);
+            List<List<string>> listedETS = ETS.GetETS(fileName, etsDS, cellLoc);
 
             if (listedETS.Count() == 0)
             {

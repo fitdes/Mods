@@ -29,7 +29,7 @@ namespace MODS.Pages
             Dictionary<string, homeData> dict = new Dictionary<string, homeData>
             {                               //Use underscore for new line
                 {"proj", new homeData{name = "Projects", link = "/Services/Projects/Projects_Menu", imageLink = "images/mahle_mediabase/cropped_640x360/enginecover_cropped_640x360.jpg" } },
-                {"comp", new homeData{name = "Engine_Components", link = "/Services/EngineComponents/EngineComponents_MainMenu", imageLink = "images/mahle_mediabase/cropped_640x360/pistonrod_cropped_640x360.jpg"} },
+                {"comp", new homeData{name = "Engine_Components", link = "/Services/EngineComponents/EngineComponents_Menu", imageLink = "images/mahle_mediabase/cropped_640x360/pistonrod_cropped_640x360.jpg"} },
                 {"fuel", new homeData{name = "Fuel Reports", link = "/Services/FuelData/FuelData_MainMenu", imageLink = "images/web_sources/fuel_cropped_640x360.jpg"} },
                 {"charts", new homeData{name = "Data Charts", link = "/Services/Charting/Dash", imageLink = "images/web_sources/blur-chart-check-up-640x.jpg"} },
                 {"testrecord", new homeData{name = "Engine_Test Record", link = "/Services/EngineTestRecord/EngineTestRecordForm", imageLink = "images/mahle_mediabase/cropped_640x360/engine2_cropped_640x360.jpg"} },
@@ -76,7 +76,7 @@ namespace MODS.Pages
                 default:
                     break;
             }
-            
+
             int numItems = homeList.Count();
             List<int> numRowsandTiles = new List<int>();
             while (true)

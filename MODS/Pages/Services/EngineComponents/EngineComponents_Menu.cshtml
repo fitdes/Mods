@@ -1,0 +1,168 @@
+﻿@page
+@model MODS.Pages.Services.EngineComponents.EngineComponents_MenuModel
+@using MODS.Utils.FormUtils;
+@using MODS.Utils.TableUtils;
+@{
+    ViewData["Title"] = "Component Menu";
+
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/EngineComponents/EngineComponents_Menu");
+
+    ViewData["AccessLevels"] = new int[] { 1, 2 };
+
+}
+
+<head>
+    <!--styling-->
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
+    <link rel="stylesheet" href="~/css/pages/charts/charting.css" />
+    <!-- accordions -->
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+    <!-- table js -->
+    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
+    <!-- component js -->
+    <script type="text/javascript" src="~/js/forms/enginecomponents/componentListeners.js"></script>
+
+    <meta name="viewport" content="width=device-width" />
+    <title>EngineComponents_Menu</title>
+</head>
+<body>
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Turbos</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="boost_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Boost" asp-page-handler="Create" style="float: left;">New Turbo</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="boost_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Cams</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="cam_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Cam" asp-page-handler="Create" style="float: left;">New Cam</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="cam_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Pistons</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="piston_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Piston" asp-page-handler="Create" style="float: left;">New Piston</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="piston_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Heads</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="head_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Head" asp-page-handler="Create" style="float: left;">New Head</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="head_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Injectors</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="injector_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Injector" asp-page-handler="Create" style="float: left;">New Injector</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="injector_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Oils</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="oil_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Oil" asp-page-handler="Create" style="float: left;">New Oil</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="oil_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Coolants</button>
+            <div class="accordionPanelDiv">
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionTextDiv" id="coolant_viewTable_search"></div>
+                </div>
+                <div class="formSubmitButtonDiv">
+                    <button class="buttonLarge" type="submit" name="item" value="Coolant" asp-page-handler="Create" style="float: left;">New Coolant</button>
+                </div>
+                <br />
+                <div class="accordionDiv">
+                    <div class="tableDiv">
+                        <table class="tableDiv boost" id="coolant_viewTable" title="Click column headers to sort"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @Html.AntiForgeryToken()
+    </form>
+    <script>
+        var tables = ["boost", "cam", "piston", "head", "injector", "oil", "coolant"];
+        componentListeners(tables);
+    </script>
+    @section scripts {
+        @await Html.PartialAsync("_ValidationScriptsPartial")
+    }
+</body>

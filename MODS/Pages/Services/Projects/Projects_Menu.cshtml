@@ -22,7 +22,7 @@
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
     <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
-    
+
     <!-- bespoke code -->
     <script type="text/javascript" src="~/js/forms/projects/projectsListeners.js"></script>
 
@@ -41,11 +41,11 @@
         </div>
 
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Engines List</button>
+            <button class="accordionButton" type="button">Select engine to view Test Record History</button>
             <div class="accordionPanelDiv">
 
                 <div style="float: right;" class="filterSortDiv">
-                    <div class="accordionTextDiv" id="projViewTable_search"></div>
+                    <div class="accordionTextDiv" id="engine_viewTable_search"></div>
                 </div>
 
                 <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Engine</button>
@@ -54,7 +54,7 @@
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv projects" id="projViewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv projects" id="engine_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
 
@@ -62,7 +62,7 @@
         </div>
 
         <div id="projects_testrecordhistory" class="accordionDiv" style="display: none">
-            
+
             <button class="accordionButton" type="button">Test Record History</button>
             <div class="accordionPanelDiv">
                 <select class="formInput" style="width: 30%; float: left;" id="projects_testRecordHistory_dropDown">
@@ -87,15 +87,15 @@
         </div>
         <!-- Work --><!-- In --><!-- Progress -->
         @*<div class="accordionDiv">
-            <button class="accordionButton" type="button">ETS (wip)</button>
-            <div class="accordionPanelDiv">
+                <button class="accordionButton" type="button">ETS (wip)</button>
+                <div class="accordionPanelDiv">
+                </div>
             </div>
-        </div>
-        <div class="accordionDiv">
-            <button class="accordionButton" type="button">WIS (wip)</button>
-            <div class="accordionPanelDiv">
-            </div>
-        </div>*@
+            <div class="accordionDiv">
+                <button class="accordionButton" type="button">WIS (wip)</button>
+                <div class="accordionPanelDiv">
+                </div>
+            </div>*@
         <!-- Work --><!-- In --><!-- Progress -->
         @Html.AntiForgeryToken()
     </form>

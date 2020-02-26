@@ -1,0 +1,37 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using MODS.Utils.TableUtils;
+using Newtonsoft.Json;
+using System.Collections.Generic;
+
+namespace MODS.Pages.Services.EngineComponents
+{
+    public class EngineComponents_MenuModel : PageModel
+    {
+        public void OnGet()
+        {
+
+        }
+
+        public IActionResult OnPostCreate(string item)
+        {
+            string url = $"/Services/EngineComponents/New{item}/New{item}/new/0";
+            if (ModelState.IsValid)
+            {
+                return new RedirectResult(url);
+            }
+            else
+            {
+                return Page();
+            }
+        }
+
+        public JsonResult OnPostGetTable(string tableName)
+        {
+            // Get desired columns and table name from tableName argument then get array of data from database
+            var tableData = TableBuildSimple.StandardTable(tableName);
+
+            return new JsonResult(tableData);
+        }
+    }
+}
