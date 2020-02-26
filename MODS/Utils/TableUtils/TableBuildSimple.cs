@@ -11,7 +11,6 @@ namespace MODS.Utils.TableUtils
 {
     public class TableBuildSimple
     {
-
         public static List<dynamic> StandardTable(string tableName, int? engId = null)
         {
             // Instantiate variables
@@ -57,6 +56,9 @@ namespace MODS.Utils.TableUtils
                 case "oil_samples":
                     tableData = TableSqlQuery.OilSampleQuery((int)engId);
                     break;
+                case "test_cell_history":
+                    tableData = TestCellHistory();
+                    break;
                 default:
                     break;
             }
@@ -98,26 +100,6 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        class Engine
-        {
-            public int Id { get; set; }
-            public string EngNo { get; set; }
-            public string Description { get; set; }
-            public string Project_Code { get; set; }
-            public int Location { get; set; }
-            public string Author { get; set; }
-            public DateTime Updated { get; set; }
-            public string Type { get; set; }
-            public int Cylinders { get; set; }
-            public decimal Capacity { get; set; }
-            public decimal Bore { get; set; }
-            public decimal Stroke { get; set; }
-            public decimal Crank_Offset { get; set; }
-            public decimal? Crank_Throw { get; set; } = 0;
-            public decimal Rod_Length { get; set; }
-            public decimal? Comp_Ratio { get; set; } = 0;
-        }
-
         private static List<dynamic> Projects_Engine()
         {
             using (TestEngContext context = new TestEngContext())
@@ -146,44 +128,42 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        class Component
+        private static List<dynamic> TestCellHistory()
         {
-            public int Id { get; set; }
-            public int Type_Id { get; set; }
-            public DateTime Added { get; set; }
-            public string Serial_No { get; set; }
-            public string Man_Part_No { get; set; }
-        }
-
-        class TurboComp : Component
-        {
-            public string Cust_Part_No { get; set; }
-            public string Style { get; set; }
-            public string Manufacturer { get; set; }
-        }
-
-        class CamComp : Component
-        {
-            public string Description { get; set; }
-            public string Type { get; set; }
-        }
-
-        class PistonComp : Component
-        {
-            public string Description { get; set; }
-            public string Manufacturer { get; set; }
-        }
-
-        class HeadComp : Component
-        {
-            public string Manufacturer { get; set; }
-            public string Description { get; set; }
-        }
-
-        class InjectorComp : Component
-        {
-            public string Manufacturer { get; set; }
-            public string Type { get; set; }
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.CellChangelogV3
+                    .Select(x => new
+                    {
+                        Date = x.Time,
+                        Test_Cell = x.LocationType.LocationType1,
+                        Engineer = (x.Employee.LastName + ", " + x.Employee.FirstName),
+                        Work_Type = x.CellWorkType.CellWorkType1,
+                        Cell_Item = x.CellComponent.CellComponent1,
+                        Activity = x.CellActivity.CellActivity1,
+                        Channel_Number = x.CellChangeChannels.ChannelNumber,
+                        Channel_Name = x.CellChangeChannels.ChannelName.ChannelName,
+                        Mahle_Name = x.CellChangeChannels.NormName.NormName,
+                        Channel_Type = x.CellChangeChannels.ChannelTypes.ChannelTypes1,
+                        Channel_Updated = x.CellChangeChannels.Updated,
+                        Proportional_Term = x.CellChangePid.Proportional,
+                        Integral_Term = x.CellChangePid.Integral,
+                        Derivative_Term = x.CellChangePid.Derivative,
+                        Derivative_Time_Term = x.CellChangePid.DerivativeT,
+                        X_Min_1 = x.CellChangePid.XMin1,
+                        X_Max_1 = x.CellChangePid.XMax1,
+                        Y_Min_1 = x.CellChangePid.YMin1,
+                        Y_Max_1 = x.CellChangePid.YMax1,
+                        X_Min_2 = x.CellChangePid.XMin2,
+                        X_Max_2 = x.CellChangePid.XMax2,
+                        Y_Min_2 = x.CellChangePid.YMin2,
+                        Y_Max_2 = x.CellChangePid.YMax2,
+                        P_Switch = x.CellChangePid.PidPswitch.PidSwitch1,
+                        D_Switch = x.CellChangePid.PidDswitch.PidSwitch1,
+                        Description = x.Description
+                    });
+                return query.ToList();
+            }
         }
 
         private static List<dynamic> Component_CoolantTable()
@@ -278,6 +258,7 @@ namespace MODS.Utils.TableUtils
                 return query.ToList();
             }
         }
+
         private static List<dynamic> Component_InjectorTable()
         {
             using (TestEngContext context = new TestEngContext())
@@ -313,45 +294,6 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        // Creates list from tableName to pull SQL data and return as Json-friendly array
-        //public static List<dynamic> JsonTable(string tableName = null, int? engId = null)
-        //{
-        //    // Instantiate variables
-        //    List<TableColumn> columns = new List<TableColumn>();
-        //    List<dynamic> tableData = new List<dynamic>();
-
-        //    if (tableName != null)
-        //    {
-        //        if (tableName.Length > 2)
-        //        {
-        //            tableName = tableName.Substring(0, 3).ToLower();
-        //        }
-
-        //        switch (tableName)
-        //        {
-        //            case "trh":
-        //                tableData = TestRecordHistory((int)engId);
-        //                break;
-        //            case "ehc":
-        //                tableData = EngineHealthRecords((int)engId);
-        //                break;
-        //            case "osp":
-        //                tableData = TableSqlQuery.OilSampleQuery((int)engId);
-        //                break;
-        //            default:
-        //                columns = TableColumnLists.VariableColumns(tableName);
-
-        //                // Create SQL select statement
-        //                string select = LINQStringBuilder.BuildSelect(columns);
-
-        //                tableData = SqlQuery(tableName, select);
-        //                break;
-        //        };
-        //    }
-
-        //    return tableData;
-        //}
-
         private static List<dynamic> TestRecordHistory(int engId)
         {
             using (TestEngContext context = new TestEngContext())
@@ -363,80 +305,64 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        private static List<dynamic> EngineHealthRecords(int engId)
+        class Engine
         {
-            List<dynamic> tableData = new List<dynamic>();
-
-            // If table = Engine Health Record then get testRecordId list from testRecord table using engId
-            using (TestEngContext context = new TestEngContext())
-            {
-                List<int> testRecIds = context.TestRecord
-                    .Where(x => x.EngId == engId)
-                    .Select(x => x.TestRecordId).ToList();
-
-                List<int> engHealthIds = context.EngHealth
-                    .Where(x => testRecIds.Contains(x.TestRecordId))
-                    .Select(x => x.EngHealthId).ToList();
-
-                IQueryable<dynamic> query = context.EngHealth
-                    .Where(x => engHealthIds.Contains(x.EngHealthId));
-
-                List<dynamic> results = query.ToList();
-
-                return results;
-            }
+            public int Id { get; set; }
+            public string EngNo { get; set; }
+            public string Description { get; set; }
+            public string Project_Code { get; set; }
+            public int Location { get; set; }
+            public string Author { get; set; }
+            public DateTime Updated { get; set; }
+            public string Type { get; set; }
+            public int Cylinders { get; set; }
+            public decimal Capacity { get; set; }
+            public decimal Bore { get; set; }
+            public decimal Stroke { get; set; }
+            public decimal Crank_Offset { get; set; }
+            public decimal? Crank_Throw { get; set; } = 0;
+            public decimal Rod_Length { get; set; }
+            public decimal? Comp_Ratio { get; set; } = 0;
         }
 
-        // Gets data from database via TableSqlQuery
-        private static List<dynamic> SqlQuery(string tableName, string select)
+        class Component
         {
-            // Instantiate variables
-            List<dynamic> tableData = new List<dynamic>();
-            switch (tableName)
-            {
-                case "eng":
-                    tableData = TableSqlQuery.QueryBasic<Eng>(select);
-                    break;
-                case "dyn":
-                    tableData = TableSqlQuery.QueryBasic<Dyno>(select);
-                    break;
-                case "tur":
-                    tableData = TableSqlQuery.QueryBasic<Turbo>(select);
-                    break;
-                case "cam":
-                    tableData = TableSqlQuery.QueryBasic<Cam>(select);
-                    break;
-                case "hea":
-                    tableData = TableSqlQuery.QueryBasic<Head>(select);
-                    break;
-                case "pis":
-                    tableData = TableSqlQuery.QueryBasic<Piston>(select);
-                    break;
-                case "inj":
-                    tableData = TableSqlQuery.QueryBasic<Inj>(select);
-                    break;
-                case "oil":
-                    tableData = TableSqlQuery.QueryBasic<OilSample>(select);
-                    break;
-                case "coo":
-                    tableData = TableSqlQuery.QueryBasic<CoolantType>(select);
-                    break;
-                case "trh":
-                    tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
-                    break;
-                case "ehc":
-                    tableData = TableSqlQuery.QueryBasic<TestRecord>(select);
-                    break;
-                case "osp":
-                    tableData = TableSqlQuery.OilSampleQuery(Convert.ToInt16(select));
-                    break;
-                case "osv":
+            public int Id { get; set; }
+            public int Type_Id { get; set; }
+            public DateTime Added { get; set; }
+            public string Serial_No { get; set; }
+            public string Man_Part_No { get; set; }
+        }
 
-                    break;
-                default:
-                    break;
-            }
-            return tableData;
+        class TurboComp : Component
+        {
+            public string Cust_Part_No { get; set; }
+            public string Style { get; set; }
+            public string Manufacturer { get; set; }
+        }
+
+        class CamComp : Component
+        {
+            public string Description { get; set; }
+            public string Type { get; set; }
+        }
+
+        class PistonComp : Component
+        {
+            public string Description { get; set; }
+            public string Manufacturer { get; set; }
+        }
+
+        class HeadComp : Component
+        {
+            public string Manufacturer { get; set; }
+            public string Description { get; set; }
+        }
+
+        class InjectorComp : Component
+        {
+            public string Manufacturer { get; set; }
+            public string Type { get; set; }
         }
     }
 }

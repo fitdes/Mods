@@ -48,7 +48,6 @@
             </div>
 
         </div>
-        @*<hr />*@
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Filter Results</button>
             <div class="accordionPanelDiv">
@@ -83,7 +82,7 @@
                             <br />
                             <br /><br />
                             <div>
-                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Remove Filter</button>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Clear Filter</button>
                             </div>
                         </div>
                     </div>
@@ -91,14 +90,12 @@
             </div>
             <div class="accordionTextDiv">
                 <div class="selectionTable aP_full" id="enterMenuViewDiv">
-                    @*  @Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
                     <br />
                     <div style="float: right;" class="filterSortDiv">
                         <div class="accordionTextDiv" id="resViewTable_search"></div>
                     </div>
                     <br />
                     <div class="accordionDiv">
-                        @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
                         <div class="tableDiv" style="max-height:400px;">
                             <table class="tableDiv" id="resViewTable" title="Click column headers to sort"></table>
                         </div>
@@ -124,9 +121,8 @@
         @Html.AntiForgeryToken()
     </form>
     <script>
-resPlotListeners();
-       // tableListeners("view");
-        //generateSortFilter("view", false);</script>
+        resPlotListeners();
+    </script>
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial") @*security feature to tell server data are as expected*@
     }

@@ -112,7 +112,7 @@ namespace MODS.Pages
                 for (int x = 0; x < numTiles; x++)
                 {
                     html += "<div class='tileMenuImageDiv'>";
-                    html += $"<img src='{homeList[imageCount].imageLink}' style='filter: blur(0.5px); transform: scale(1.005)' />";
+                    html += $"<img src='{homeList[imageCount].imageLink}' />";
                     html += "</div>";
                     imageCount++;
                 }

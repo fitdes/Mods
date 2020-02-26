@@ -8,6 +8,9 @@ var colSortOrder;
 // Stores filter level
 var filtLevel = "";//;"01";
 
+// Stores last index
+var lastIndex = "";
+
 // Holds table sort info
 window.tableSort = new Object();
 // Holds unique values from each column
@@ -41,6 +44,14 @@ function BuildBasicTableJson(params) {
     if (params.callBack) {
         params.callBack(params);
     }
+}
+
+function FilterTableFunJson(json) {
+    //AddSearch();
+    //setTimeout(function () {
+    tableId = json.table_element;
+    FilterOptions();
+    //}, 350)
 }
 
 // Call all functions
@@ -133,25 +144,6 @@ function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
 //              </div>
 // *************************** Search box template ***************************
 // ***************************************************************************
-function AddSearch(tableId) {
-    // Only load on page load
-    if (hasLoaded === false) {
-        $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
-            $("#searchAll").on("keyup", function () {
-                var value = $(this).val().toLowerCase();
-                $("#" + tableId + " tr").not(":first").filter(function () {
-                    // Filters rows not already filtered preventing "unhiding"
-                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.filterEngRows[$(this).closest("tr").index()] != true)
-                });
-            });
-        });
-        // Add search box html to filterTable div
-        var filterTableHtml = "<input class='formInput fullWidth search' id='searchAll' type='text' placeholder='Search table...'><br>";
-        // Add html to search section
-        $("#filterTable").append(filterTableHtml);
-    }
-    hasLoaded = true;
-}
 
 function AddSearchJson(params) {
     //var filterRows = window.filterEngRows;
@@ -183,15 +175,6 @@ function AddSearchJson(params) {
     }
     //hasLoaded = true;
 }
-
-//function searchFunction(tableId, el) {
-//    var value = $(el).val().toLowerCase();
-//    $("#" + tableId + " tr").not(":first").filter(function () {
-//        // Filters rows not already filtered preventing "unhiding"
-//        $(el).toggle(($(el).text().toLowerCase().indexOf(value) > -1) && window.filterEngRows[$(el).closest("tr").index()] != true)
-//    });
-//}
-
 // ***************************************************************
 // ********************                       ********************
 // ******************** TABLE CLICK LISTENERS ********************
@@ -471,6 +454,30 @@ function FilterOptions() {
     $.each(colHeaders, function (val, text) {
         $(dDown).append(new Option(text, val));
     });
+
+    // Set listeners for filter inputs
+    var dDownElement = document.getElementById("chanSelect");
+    // Display filter options depending on column contents
+    $(dDownElement).on("change", function () {
+        var selection = dDownElement.selectedIndex;
+        $("#tableFilterRight").css("visibility", "visible");
+        if (selection != lastIndex) {
+            FilterOn(selection);
+        }
+        lastIndex = selection;
+    });
+
+    //##### table filter #####
+    $("#applyFilter").on("click", function () {
+
+        AddFilterLevel(tableId);
+    });
+    //##### reset table filter #####
+    $("#resetFilter").on("click", function () {
+        ResetTableFilter(tableId);
+    });
+
+
     //FilterOn(0);
 }
 
@@ -510,6 +517,9 @@ function FilterOn(column) {
         // Find # decimal places for slider
         var decPlaces = DecPlaces(window.tableUnique[column]);
         decPlaces = 1 / Math.pow(10, decPlaces);
+        //if (decPlaces < 1) {
+        //    decPlaces = 1
+        //};
         $(function () {
             $(chanFiltNumEl).slider({
                 range: true,
@@ -658,14 +668,16 @@ function DecPlaces(inArray) {
     var tempPlaces;
     for (var i = 0; i < inArray.length; i++) {
         var thisVal = parseFloat(inArray[i]);
-        if (Math.floor(thisVal) === thisVal) {
-            tempPlaces = 0;
-        }
-        else {
-            tempPlaces = thisVal.toString().split(".")[1].length || 0;
-        }
-        if (tempPlaces > maxPlaces) {
-            maxPlaces = tempPlaces;
+        if (thisVal) {
+            if (Math.floor(thisVal) === thisVal) {
+                tempPlaces = 0;
+            }
+            else {
+                tempPlaces = thisVal.toString().split(".")[1].length || 0;
+            }
+            if (tempPlaces > maxPlaces) {
+                maxPlaces = tempPlaces;
+            }
         }
     }
     return maxPlaces;

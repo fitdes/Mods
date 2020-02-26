@@ -176,14 +176,7 @@ function plotHeatMap(engSeries, dataFeed, newSeries) {
         for (var k = 0; k < chartArray.length; k++) {
             funcs[k]();
         };
-
-        //var chartId = "resChart";
-        //if (chartHandle) {
-        //    chartHandle.dispose()
-        //};
-        //var chartHandle = echarts.init(document.getElementById(chartId));
-        //chartHandle.showLoading();
-
+    
         var option = {
             title: {
                 text: titleText,

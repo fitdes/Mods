@@ -1,5 +1,4 @@
-﻿
-window.accordionMenuMemory = new Object();
+﻿window.accordionMenuMemory = new Object();
 
 function componentListeners(componentArray) {
 

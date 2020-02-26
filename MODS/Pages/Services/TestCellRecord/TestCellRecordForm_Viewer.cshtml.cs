@@ -11,10 +11,19 @@ namespace MODS.Pages.Services.TestCellRecord
 {
     public class TestCellRecordForm_ViewerModel : PageModel
     {
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "CellChangelog")
+
+        public JsonResult OnPostGetTable(string tableName, int? engId)
         {
-            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.testCellChangelog, column), values);
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+            // Get desired columns and table name from tableName argument then get array of data from database
+            var tableData = TableBuildSimple.StandardTable(tableName, engId);
+
+            return new JsonResult(tableData);
         }
+
+        //public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "CellChangelog")
+        //{
+        //    var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.testCellChangelog, column), values);
+        //    return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        //}
     }
 }

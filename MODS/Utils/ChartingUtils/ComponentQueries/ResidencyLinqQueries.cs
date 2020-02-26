@@ -39,24 +39,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
                 result.End = EndDateCheck(result, _newCompConfig);
 
-                //foreach (DateTime _altDate in _newCompConfig)
-                //{
-                //    if (_altDate > result.Start)
-                //    {
-                //        if (result.End != null)
-                //        {
-                //            result.End = _altDate;
-                //        }
-                //        else
-                //        {
-                //            // If there's an earlier date when component got changed replace end date
-                //            if (_altDate < result.End)
-                //            {
-                //                result.End = _altDate;
-                //            }
-                //        }
-                //    }
-                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -84,24 +66,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
                 result.End = EndDateCheck(result, _newCompConfig);
 
-                //foreach (DateTime _altDate in _newCompConfig)
-                //{
-                //    if (_altDate > result.Start)
-                //    {
-                //        if (result.End != null)
-                //        {
-                //            result.End = _altDate;
-                //        }
-                //        else
-                //        {
-                //            // If there's an earlier date when component got changed replace end date
-                //            if (_altDate < result.End)
-                //            {
-                //                result.End = _altDate;
-                //            }
-                //        }
-                //    }
-                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -202,35 +166,11 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 
                 result.End = EndDateCheck(result, _newCompConfig);
 
-                //foreach (DateTime _altDate in _newCompConfig)
-                //{
-                //    if (_altDate > result.Start)
-                //    {
-                //        if (result.End != null)
-                //        {
-                //            result.End = _altDate;
-                //        }
-                //        else
-                //        {
-                //            // If there's an earlier date when component got changed replace end date
-                //            if (_altDate < result.End)
-                //            {
-                //                result.End = _altDate;
-                //            }
-                //        }
-                //    }
-                //}
             }
 
             List<EngLinkedResidencySqlResult> sqlResults = new List<EngLinkedResidencySqlResult>();
 
             return SharedGetCode(context, _compConfigIds);
-            //foreach (CompIdEngIdDates result in _compConfigIds)
-            //{
-            //    sqlResults.Add(ResidencyPlotQuery.GenericSelect(context, result.EngId, result.Start, result.End));
-            //}
-
-            //return sqlResults;
         }
 
         public static List<EngLinkedResidencySqlResult> EngSelect(TestEngContext context, int itemId)
@@ -287,25 +227,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .ToList();
 
                 result.End = EndDateCheck(result, _newCompConfig);
-
-                //foreach (DateTime _altDate in _newCompConfig)
-                //{
-                //    if (_altDate > result.Start)
-                //    {
-                //        if (result.End != null)
-                //        {
-                //            result.End = _altDate;
-                //        }
-                //        else
-                //        {
-                //            // If there's an earlier date when component got changed replace end date
-                //            if (_altDate < result.End)
-                //            {
-                //                result.End = _altDate;
-                //            }
-                //        }
-                //    }
-                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
@@ -336,25 +257,6 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                     .ToList();
 
                 result.End = EndDateCheck(result, _newCompConfig);
-
-                //foreach (DateTime _altDate in _newCompConfig)
-                //{
-                //    if (_altDate > result.Start)
-                //    {
-                //        if (result.End != null)
-                //        {
-                //            result.End = _altDate;
-                //        }
-                //        else
-                //        {
-                //            // If there's an earlier date when component got changed replace end date
-                //            if (_altDate < result.End)
-                //            {
-                //                result.End = _altDate;
-                //            }
-                //        }
-                //    }
-                //}
             }
 
             return SharedGetCode(context, _compConfigIds);
