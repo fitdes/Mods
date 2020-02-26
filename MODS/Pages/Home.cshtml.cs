@@ -49,7 +49,7 @@ namespace MODS.Pages
                     homeList.Add(dict["comp"]);
                     homeList.Add(dict["fuel"]);
                     homeList.Add(dict["charts"]);
-                    homeList.Add(dict["testrecord"]);
+                    //homeList.Add(dict["testrecord"]);
                     homeList.Add(dict["addusers"]);
                     homeList.Add(dict["changelogs"]);
                     homeList.Add(dict["resplot"]);

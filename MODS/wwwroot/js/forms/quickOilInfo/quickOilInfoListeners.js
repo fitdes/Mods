@@ -1,17 +1,41 @@
-﻿function quickOilInfoListeners(){
+﻿function quickOilInfoListeners() {
+    accBtns();
+
+    $("form").sortable({
+        handle: '.accordionButton',
+        cancel: '',
+        axis: 'y',
+        containment: 'parent',
+        tolerance: 'pointer',
+        distance: 10,
+        update: function (event, ui) { accBtns() }
+    });
     // Plot table of oil samples
     makeTable();
     // Create search box
     
 }
 
+function accBtns() {
+    for (var i = 0; i <= 2; i++) {
+        var accordion = $(".accordionButton").eq(i);
+        let j = i;
+        $(accordion).unbind();
+        $(accordion).on("click", function () { accordionMenu(j) });
+    }
+}
+
 function makeTable() {
     var params = {
         sql_table: "obi", // Oil Bottle Info
         table_element: "oilViewTable",
-        //successFun: changetoIcon
+        successFun: autoOpen
     }
     GetTableDataJson(params);
+}
+
+function autoOpen() {
+    accordionMenu(0);
 }
 
 //function changetoIcon() {
