@@ -12,10 +12,17 @@ namespace MODS.Pages.Services.TestCellRecord
     public class TestCellRecordForm_ViewerModel : PageModel
     {
 
-        public JsonResult OnPostGetTable(string tableName, int? engId)
+        public JsonResult OnPostGetTable(string tableName, int engId, int days = 28)
         {
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName,
+                EngineId = engId,
+                Days = days
+            };
+
             // Get desired columns and table name from tableName argument then get array of data from database
-            var tableData = TableBuildSimple.StandardTable(tableName, engId);
+            var tableData = TableBuildSimple.StandardTable(tableParams);
 
             return new JsonResult(tableData);
         }

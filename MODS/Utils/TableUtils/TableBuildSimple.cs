@@ -9,16 +9,91 @@ using MODS.Utils.TableUtils;
 
 namespace MODS.Utils.TableUtils
 {
+    public class TableParams
+    {
+        public string TableName { get; set; }
+        public int EngineId { get; set; }
+        public int Days { get; set; }
+    }
+
     public class TableBuildSimple
     {
+        class Engine
+        {
+            public int Id { get; set; }
+            public string EngNo { get; set; }
+            public string Description { get; set; }
+            public string Project_Code { get; set; }
+            public int Location { get; set; }
+            public string Author { get; set; }
+            public DateTime Updated { get; set; }
+            public string Type { get; set; }
+            public int Cylinders { get; set; }
+            public decimal Capacity { get; set; }
+            public decimal Bore { get; set; }
+            public decimal Stroke { get; set; }
+            public decimal Crank_Offset { get; set; }
+            public decimal? Crank_Throw { get; set; } = 0;
+            public decimal Rod_Length { get; set; }
+            public decimal? Comp_Ratio { get; set; } = 0;
+        }
+
+        class Component
+        {
+            public int Id { get; set; }
+            public int Type_Id { get; set; }
+            public DateTime Added { get; set; }
+            public string Serial_No { get; set; }
+            public string Man_Part_No { get; set; }
+        }
+
+        class TurboComp : Component
+        {
+            public string Cust_Part_No { get; set; }
+            public string Style { get; set; }
+            public string Manufacturer { get; set; }
+        }
+
+        class CamComp : Component
+        {
+            public string Description { get; set; }
+            public string Type { get; set; }
+        }
+
+        class PistonComp : Component
+        {
+            public string Description { get; set; }
+            public string Manufacturer { get; set; }
+        }
+
+        class HeadComp : Component
+        {
+            public string Manufacturer { get; set; }
+            public string Description { get; set; }
+        }
+
+        class InjectorComp : Component
+        {
+            public string Manufacturer { get; set; }
+            public string Type { get; set; }
+        }
+
         public static List<dynamic> StandardTable(string tableName, int? engId = null)
         {
-            // Instantiate variables
-            tableName = tableName.ToLower();
+            // Convert to new system
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower(),
+                EngineId = (int)engId
+            };
+            return StandardTable(tableParams);
+        }
 
+        public static List<dynamic> StandardTable(TableParams tableParams)
+        {
             List<dynamic> tableData = new List<dynamic>();
 
-            switch (tableName)
+            switch (tableParams.TableName.ToLower())
             {
                 case "boost":
                     tableData = Component_TurboTable();
@@ -45,19 +120,19 @@ namespace MODS.Utils.TableUtils
                     tableData = Projects_Engine();
                     break;
                 case "test_record_history":
-                    tableData = TestRecordHistory((int)engId);
+                    tableData = TestRecordHistory(tableParams.EngineId);
                     break;
                 case "oil_service":
-                    tableData = OilServiceHistory((int)engId);
+                    tableData = OilServiceHistory(tableParams.EngineId);
                     break;
                 case "engine_health_checks":
-                    tableData = EngineHealthChecks((int)engId);
+                    tableData = EngineHealthChecks(tableParams.EngineId);
                     break;
                 case "oil_samples":
-                    tableData = TableSqlQuery.OilSampleQuery((int)engId);
+                    tableData = TableSqlQuery.OilSampleQuery(tableParams.EngineId);
                     break;
                 case "test_cell_history":
-                    tableData = TestCellHistory();
+                    tableData = TestCellHistory(tableParams.Days);
                     break;
                 default:
                     break;
@@ -128,11 +203,16 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        private static List<dynamic> TestCellHistory()
+        private static List<dynamic> TestCellHistory(int days = 0)
         {
+            if (days == 0)
+            {
+                days = 9999;
+            }
             using (TestEngContext context = new TestEngContext())
             {
                 IQueryable<dynamic> query = context.CellChangelogV3
+                    .Where(x => x.Time > (DateTime.Now.AddDays(-days)))
                     .Select(x => new
                     {
                         Date = x.Time,
@@ -305,64 +385,6 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-        class Engine
-        {
-            public int Id { get; set; }
-            public string EngNo { get; set; }
-            public string Description { get; set; }
-            public string Project_Code { get; set; }
-            public int Location { get; set; }
-            public string Author { get; set; }
-            public DateTime Updated { get; set; }
-            public string Type { get; set; }
-            public int Cylinders { get; set; }
-            public decimal Capacity { get; set; }
-            public decimal Bore { get; set; }
-            public decimal Stroke { get; set; }
-            public decimal Crank_Offset { get; set; }
-            public decimal? Crank_Throw { get; set; } = 0;
-            public decimal Rod_Length { get; set; }
-            public decimal? Comp_Ratio { get; set; } = 0;
-        }
 
-        class Component
-        {
-            public int Id { get; set; }
-            public int Type_Id { get; set; }
-            public DateTime Added { get; set; }
-            public string Serial_No { get; set; }
-            public string Man_Part_No { get; set; }
-        }
-
-        class TurboComp : Component
-        {
-            public string Cust_Part_No { get; set; }
-            public string Style { get; set; }
-            public string Manufacturer { get; set; }
-        }
-
-        class CamComp : Component
-        {
-            public string Description { get; set; }
-            public string Type { get; set; }
-        }
-
-        class PistonComp : Component
-        {
-            public string Description { get; set; }
-            public string Manufacturer { get; set; }
-        }
-
-        class HeadComp : Component
-        {
-            public string Manufacturer { get; set; }
-            public string Description { get; set; }
-        }
-
-        class InjectorComp : Component
-        {
-            public string Manufacturer { get; set; }
-            public string Type { get; set; }
-        }
     }
 }

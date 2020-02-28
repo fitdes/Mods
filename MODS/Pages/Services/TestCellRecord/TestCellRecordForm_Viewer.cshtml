@@ -37,6 +37,7 @@
     <!-- table js -->
     <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
     <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
+    @*<script type="text/javascript" src="~/js/00-tables/sortable.js"></script>*@
 
     <!--javascript-->
     @*<script type="text/javascript" src="~/js/forms/fuelData/fuelSelector.js"></script>
@@ -59,7 +60,7 @@
 <body>
     <div class="accordionDiv">
 
-        <button class="accordionButton" type="button">Filter Results</button>
+        <button class="accordionButton" type="button">Filter Table</button>
         <div class="accordionPanelDiv">
             <div class="configList">
                 <div class="accordionTextDiv aP_left_third">
@@ -102,13 +103,20 @@
     <div class="accordionDiv">
         <button class="accordionButton" type="button">Test Cell History</button>
         <div class="accordionPanelDiv">
-
-            <div style="float: right;" class="filterSortDiv">
-                <div class="accordionTextDiv" id="test_cell_history_viewTable_search"></div>
+            <select class="dropdownLarge globalText aP_left_third" id="dateRangeSelect">
+                <option>Past 4 weeks</option>
+                <option>Past 3 months</option>
+                <option>Past 6 months</option>
+                <option>Past year</option>
+                <option>All time</option>
+            </select>
+            @*<div  class="filterSortDiv">*@
+            <div style="float: left;" class="filterSortDiv">
+                <div id="test_cell_history_viewTable_search"></div>
             </div>
             <div class="accordionDiv">
                 <div class="tableDiv" style="height: 600px;">
-                    <table class="cellChangeTable" id="test_cell_history_viewTable" title="Sort Table by Clicking on Column Headers"></table>
+                    <table class="sortable cellChangeTable" id="test_cell_history_viewTable" title="Sort Table by Clicking on Column Headers"></table>
                 </div>
             </div>
         </div>
@@ -116,13 +124,14 @@
 
     @Html.AntiForgeryToken()
     <script>
-        var table = "test_cell_history";
-        var tableJson = {
-            table_element: table + "_viewTable",
-            sql_table: table,
-            callBack: FilterTableFunJson
-        }
-        GetTableDataJson(tableJson, TestCellHistoryListeners);
+        GetData();
+        //var table = "test_cell_history";
+        //var tableJson = {
+        //    table_element: table + "_viewTable",
+        //    sql_table: table,
+        //    callBack: FilterTableFunJson
+        //}
+//        GetTableDataJson(tableJson, TestCellHistoryListeners);
        // TestCellHistoryListeners();
     </script>
 

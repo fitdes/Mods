@@ -16,7 +16,8 @@ function GetTableDataJson(params, callBack) {
             headers: { "RequestVerificationToken": $('input:hidden[name="__RequestVerificationToken"]').val() },
             data: {
                 tableName: params.sql_table,
-                engId: params.engine_id
+                engId: params.engine_id,
+                days: params.days
             },
             success: function (retData) {
                 params.data = retData;
