@@ -1,6 +1,10 @@
-﻿function quickOilInfoListeners() {
+﻿function quickOilOnload() {
     accBtns();
+    makeTable();
+}
 
+function quickOilInfoListeners() {
+    
     $("form").sortable({
         handle: '.accordionButton',
         cancel: '',
@@ -11,7 +15,7 @@
         update: function (event, ui) { accBtns() }
     });
     // Plot table of oil samples
-    makeTable();
+    
     // Create search box
     
 }
@@ -29,13 +33,69 @@ function makeTable() {
     var params = {
         sql_table: "obi", // Oil Bottle Info
         table_element: "oilViewTable",
-        successFun: autoOpen
+        successFun: autoOpen,
+        callBack: addLinks
     }
     GetTableDataJson(params);
 }
 
 function autoOpen() {
+                                                                              
+
     accordionMenu(0);
+}
+
+function addLinks(params){
+    var tableId = params.table_element;
+    iter = 0;
+    var projIndex;
+    var engIndex;
+    var linkString1 = "<td><a class='formTableLink' href='/Services/Projects/Projects_Menu/";
+    var linkString2 = "/'>YES</a></td>";
+    $("#" + tableId).find('tr').each(function () {
+        var trow = $(this);
+        if (trow.index() === 0) {
+            $(trow).find('th').each(function () {
+                var header = $(this);
+                header.css("max-width", "none");                //Unset max width for resizable columns 
+                header.append("<div></div>");                   //Add div to each 'th'
+                var text = $(header).text();
+                if ($(header).text() == "project Code") {
+                    projIndex = header[0].cellIndex;
+                } else if ($(header).text() == "engine Num") {
+                    engIndex = header[0].cellIndex;
+                }
+            })
+        } else {
+            var firstCell = $(trow).find("td:first");
+            var engNum = $(trow).find('td').eq(engIndex).text();
+            var proj = $(trow).find('td').eq(projIndex).text();
+            if ($(firstCell).text() == "YES") {
+                $(firstCell).remove();
+                trow.prepend(linkString1 + engNum + "/" + proj + linkString2);
+            }
+        }
+    });
+    iter += 1;
+
+    resizableCols();
+}
+
+function resizableCols() {
+    $(function () {                                                             //RESIZABLE COLUMNS
+        var thHeight = $("#oilViewTable th:first").height();                    //Change table name
+        $("#oilViewTable th").resizable({
+            handles: "e",
+            minHeight: thHeight,
+            maxHeight: thHeight,
+            minWidth: 50,                                                       //customise max/min widths
+            maxWidth: 400,
+            resize: function (event, ui) {
+                var sizer = $(event.target).find(">:first-child");
+                $(sizer).width(ui.size.width);
+            }
+        });
+    });
 }
 
 //function changetoIcon() {

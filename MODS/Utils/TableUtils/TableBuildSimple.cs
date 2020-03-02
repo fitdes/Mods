@@ -401,6 +401,8 @@ namespace MODS.Utils.TableUtils
                         Date_Taken = x.OilSampleTaken.ToString(),
                         Date_Analysed = x.OilSampleAnalysed.ToString(),
                         Cell_Hours = x.OilMeasCellHours,
+                        Engine_Num = context.Eng.Where(z => context.TestRecord.Where(y => y.TestRecordId == x.TestRecordId).Select(y => y.EngId).FirstOrDefault() == z.EngId).Select(z => z.EngNumb),
+                        Project_Code = context.Project.Where(a => context.Eng.Where(z => context.TestRecord.Where(y => y.TestRecordId == x.TestRecordId).Select(y => y.EngId).FirstOrDefault() == z.EngId).Select(z => z.ProjectId).FirstOrDefault() == a.ProjectId).Select(a => a.ProjectCode),
                         Employee_ID = x.EmployeeId,
                         Test_Record_ID = x.TestRecordId
                     });
