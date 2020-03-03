@@ -11,7 +11,11 @@
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
 
     string eng = RouteData.Values["eng"] == null ? string.Empty : RouteData.Values["eng"].ToString();
-    string proj = RouteData.Values["proj"] == null ? string.Empty : RouteData.Values["proj"].ToString();
+    string proj = RouteData.Values["proj"] == null ? string.Empty : RouteData.Values["proj"].ToString().Substring(0, 3);
+    if (proj != string.Empty)
+    {
+        HttpContext.Session.SetString(EngineConfigSessionNames.engProject, proj);
+    }
 }
 
 <head>
