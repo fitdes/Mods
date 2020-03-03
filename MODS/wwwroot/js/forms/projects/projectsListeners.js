@@ -4,8 +4,8 @@ const historyDropDown = "projects_testRecordHistory_dropDown";
 var firstLoad = false;
 window.accordionMenuMemory = new Object();
 
-function projectsListeners() {
-
+function projectsListeners(params) {
+    
     // Elements
     projDd = document.getElementById(projectDropDown);
     histDd = document.getElementById(historyDropDown);
@@ -54,7 +54,9 @@ function projectsListeners() {
         sql_table: "engine",
         table_element: "engine_viewTable",
         on_click_event: GenerateTrhTable,
-        callBack: AddEngineColumns
+        callBack: AddEngineColumns,
+        project: params.ProjectVal,
+        engNum: params.EngineVal
     }
     GetTableDataJson(tableJson);
     // Set dd to first option
@@ -160,4 +162,36 @@ function AddEngineColumns(params) {
         }
     });
     iter += 1;
+
+    if (params.engNum && params.project) {
+        AutoPopulateFromOilSamples(params);
+    }
+}
+
+function AutoPopulateFromOilSamples(params) {
+    $("#" + projectDropDown + " option:contains(" + params.project + ")").attr('selected', 'selected');
+    $("#" + projectDropDown).change();
+
+    $("#" + tableId).find('tr').each(function () {
+        var matchEng;
+        var matchProj;
+        $(this).find("td").each(function () {
+            var index = $(this)[0].cellIndex;
+            var text = $(this).text();
+            if (index == 2) {
+                matchEng = text.indexOf(params.engNum) > -1;
+                var f = 0;
+            } else if (index == 4) {
+                matchProj = text.indexOf(params.project) > -1;
+            }
+        });
+        if (matchEng && matchProj) {
+            $(this).click();
+        }
+    });
+    
+    $("#" + historyDropDown + " option:contains(Oil Samples)").attr('selected', 'selected');
+    setTimeout(function () { $("#" + historyDropDown).change(); }, 200);
+    
+    $("html, body").animate({ scrollTop: $(document).height() }, "slow");
 }

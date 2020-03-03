@@ -50,8 +50,8 @@ function addLinks(params){
     iter = 0;
     var projIndex;
     var engIndex;
-    var linkString1 = "<td><a class='formTableLink' href='/Services/Projects/Projects_Menu/";
-    var linkString2 = "/'>YES</a></td>";
+    var linkString1 = "<td>YES(<a class='formTableLink' href='/Services/Projects/Projects_Menu/";
+    var linkString2 = "/'>See Results</a>)</td>";
     $("#" + tableId).find('tr').each(function () {
         var trow = $(this);
         if (trow.index() === 0) {
@@ -82,6 +82,17 @@ function addLinks(params){
 }
 
 function resizableCols() {
+    $(function () {
+        $('#oilViewTable tr:nth-child(1)').sortable({
+            placeholder: 'placeholder',
+            helper: 'clone',
+            axis: 'x',
+            containment: 'parent',
+            tolerance: 'pointer',
+            cursor: 'move'
+        }).disableSelection();
+    });
+
     $(function () {                                                             //RESIZABLE COLUMNS
         var thHeight = $("#oilViewTable th:first").height();                    //Change table name
         $("#oilViewTable th").resizable({
