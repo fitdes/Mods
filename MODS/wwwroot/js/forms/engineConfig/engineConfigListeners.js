@@ -1,5 +1,16 @@
 ﻿//listeners for form
 function engineConfigListeners() {
+    //##### auto rounding #####
+    $(".round1dp, .round2dp").on("focusout", function () {
+        var number = parseFloat($(this).val());
+        var classname = this.className;
+        var i = classname[classname.indexOf('round') + 5];
+        var roundednumber = number.toFixed(i);
+        if (roundednumber != "NaN") {
+            $(this).val(roundednumber);
+        };
+    });
+
 	//##### add focus event to all dropdowns #####
 	//$("select.formInput").on("focus", function () {
 	//	$(this).data("previousValue", $(this).val());
