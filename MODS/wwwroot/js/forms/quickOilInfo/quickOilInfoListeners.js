@@ -5,15 +5,15 @@
 
 function quickOilInfoListeners() {
     
-    $("form").sortable({
-        handle: '.accordionButton',
-        cancel: '',
-        axis: 'y',
-        containment: 'parent',
-        tolerance: 'pointer',
-        distance: 10,
-        update: function (event, ui) { accBtns() }
-    });
+    //$("form").sortable({
+    //    handle: '.accordionButton',
+    //    cancel: '',
+    //    axis: 'y',
+    //    containment: 'parent',
+    //    tolerance: 'pointer',
+    //    distance: 10,
+    //    update: function (event, ui) { accBtns() }
+    //});
     // Plot table of oil samples
     
     // Create search box
@@ -82,16 +82,19 @@ function addLinks(params){
 }
 
 function resizableCols() {
-    $(function () {
-        $('#oilViewTable tr:nth-child(1)').sortable({
-            placeholder: 'placeholder',
-            helper: 'clone',
-            axis: 'x',
-            containment: 'parent',
-            tolerance: 'pointer',
-            cursor: 'move'
-        }).disableSelection();
-    });
+    //$(function () {
+    //    $('#oilViewTable tr:nth-child(1)').sortable({
+    //        placeholder: 'placeholder',
+    //        helper: 'clone',
+    //        axis: 'x',
+    //        containment: 'parent',
+    //        tolerance: 'pointer',
+    //        cursor: 'move',
+    //        beforeStop: function (event, ui) {
+    //            var d = 0;
+    //        }
+    //    }).disableSelection();
+    //});
 
     $(function () {                                                             //RESIZABLE COLUMNS
         var thHeight = $("#oilViewTable th:first").height();                    //Change table name

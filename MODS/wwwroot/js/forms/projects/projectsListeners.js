@@ -191,7 +191,7 @@ function AutoPopulateFromOilSamples(params) {
     });
     
     $("#" + historyDropDown + " option:contains(Oil Samples)").attr('selected', 'selected');
-    setTimeout(function () { $("#" + historyDropDown).change(); }, 200);
+    setTimeout(function () { $("#" + historyDropDown).change(); }, 300);
     
     $("html, body").animate({ scrollTop: $(document).height() }, "slow");
 }
