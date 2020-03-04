@@ -5,6 +5,20 @@
 
 function quickOilInfoListeners() {
     
+    $("input[name='sameAsBaseline']:checkbox").on("click", function () {
+        if ($(this).prop("checked")) {
+            var ddText = $("#baselineDD").val();
+            var arr = ddText.split("/");
+            var oilType = arr[0].trim();
+            var fuelType = arr[1].trim();
+            $("#oilTypeInput").val(oilType);
+            $("#fuelTypeInput").val(fuelType);
+            var d = 0;
+        }
+    });
+
+    
+
     //$("form").sortable({
     //    handle: '.accordionButton',
     //    cancel: '',
@@ -20,6 +34,18 @@ function quickOilInfoListeners() {
     
 }
 
+function autoFillProjEng() {
+    var selectedRow;
+    $("#oilViewTable").find('tr').each(function () {
+        var className = this.className;
+        var isSelected = className.indexOf("selected") > -1;
+        if (isSelected) {
+            selectedRow = this.rowIndex;
+        };
+    });
+    var d = 0;
+}
+
 function accBtns() {
     for (var i = 0; i <= 2; i++) {
         var accordion = $(".accordionButton").eq(i);
@@ -33,6 +59,7 @@ function makeTable() {
     var params = {
         sql_table: "obi", // Oil Bottle Info
         table_element: "oilViewTable",
+        on_click_event: autoFillProjEng,
         successFun: autoOpen,
         callBack: addLinks
     }
@@ -68,9 +95,10 @@ function addLinks(params){
             })
         } else {
             var firstCell = $(trow).find("td:first");
+            var typeCell = $(trow).find("td:nth-child(3)")
             var engNum = $(trow).find('td').eq(engIndex).text();
             var proj = $(trow).find('td').eq(projIndex).text();
-            if ($(firstCell).text() == "YES") {
+            if ($(firstCell).text() == "YES" && $(typeCell).text() == "Wear Metals") {
                 $(firstCell).remove();
                 trow.prepend(linkString1 + engNum + "/" + proj + linkString2);
             }

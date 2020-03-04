@@ -50,14 +50,40 @@
                 </div>
             </div>
         </div>
-        @*<div class="accordionDiv">
-            <button class="accordionButton" type="button">Other Stuff</button>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Fuel Dilution Calcs</button>
             <div class="accordionPanelDiv">
-                <div class="accordionTextDiv">The other stuff</div>
+                <div class="accordionTextDiv">Load Baseline:</div><br />
+                <div class="aP_full">
+                    <select id="baselineDD" class="formInput">
+                        <option>Oil Type 1 / Fuel Type 1</option>
+                        <option>Oil Type 1 / Fuel Type 2</option>
+                        <option>Oil Type 2 / Fuel Type 1</option>
+                        <option>Oil Type 3 / Fuel Type 2</option>
+                    </select>
+                    <select class="formInput dropdownSmall">
+                        <option>Date 1</option>
+                        <option>Date 2</option>
+                    </select>
+                    <button class="buttonLarge" style="float: right">New Baseline</button>
+                </div>
+                <hr />
+                <div class="aP_left">
+                    <div class="accordionTextDiv">Project</div>
+                    <input class="formInput" />
+                    <div class="accordionTextDiv">Engine</div>
+                    <input class="formInput" />
+                </div>
+                <div class="aP_right">
+                    <div class="accordionTextDiv">Oil Type</div>
+                    <input id="oilTypeInput" class="formInput" />
+                    <div class="accordionTextDiv">Fuel Type</div>
+                    <input id="fuelTypeInput" class="formInput" />
+                    <label><input type="checkbox" name="sameAsBaseline" />Same as Baseline</label>
+                </div>
             </div>
-        </div>*@
-        
-        
+        </div>
+
         @Html.AntiForgeryToken()
     </form>
     <script>
