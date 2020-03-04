@@ -6,12 +6,16 @@
 
   <ItemGroup>
     <Compile Remove="Pages\Services\OilSampleData\**" />
+    <Compile Remove="Pages\Services\OilSample\**" />
     <Compile Remove="wwwroot\js\charting\**" />
     <Content Remove="Pages\Services\OilSampleData\**" />
+    <Content Remove="Pages\Services\OilSample\**" />
     <Content Remove="wwwroot\js\charting\**" />
     <EmbeddedResource Remove="Pages\Services\OilSampleData\**" />
+    <EmbeddedResource Remove="Pages\Services\OilSample\**" />
     <EmbeddedResource Remove="wwwroot\js\charting\**" />
     <None Remove="Pages\Services\OilSampleData\**" />
+    <None Remove="Pages\Services\OilSample\**" />
     <None Remove="wwwroot\js\charting\**" />
   </ItemGroup>
 
@@ -63,7 +67,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Pages\Services\OilSample\" />
     <Folder Include="wwwroot\pdf\" />
   </ItemGroup>
 

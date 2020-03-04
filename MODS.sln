@@ -9,6 +9,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "UtilitiesExtensionsLib", "U
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FormsTablesLib", "FormsTablesLib\FormsTablesLib.csproj", "{8D96AD95-0F94-4DA0-98D6-FA79D5F859AD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnitTestProject1", "UnitTestProject1\UnitTestProject1.csproj", "{F5D2DC68-E5FC-4391-8DAE-E3918DBFFBED}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{8D96AD95-0F94-4DA0-98D6-FA79D5F859AD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8D96AD95-0F94-4DA0-98D6-FA79D5F859AD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8D96AD95-0F94-4DA0-98D6-FA79D5F859AD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F5D2DC68-E5FC-4391-8DAE-E3918DBFFBED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F5D2DC68-E5FC-4391-8DAE-E3918DBFFBED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F5D2DC68-E5FC-4391-8DAE-E3918DBFFBED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F5D2DC68-E5FC-4391-8DAE-E3918DBFFBED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

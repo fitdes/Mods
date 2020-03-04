@@ -61,7 +61,7 @@ namespace MODS.Tools
             return chartDatas;
         }
 
-        public static List<ResFinToJson> GetResidencyData(TestEngContext context, int itemID, string tableName)
+        public static List<ResFinToJson> GetResidencyData(int itemID, string tableName)
         {
             List<ResidencyData> resData = new List<ResidencyData>();
 
@@ -75,28 +75,28 @@ namespace MODS.Tools
             switch (tableName)
             {
                 case "eng":
-                    queryNew = ResidencyLinqQueries.EngSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.EngSelect(itemID);
                     break;
                 case "cam":
-                    queryNew = ResidencyLinqQueries.CamSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.CamSelect(itemID);
                     break;
                 case "dyn":
-                    queryNew = ResidencyLinqQueries.DynSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.DynSelect(itemID);
                     break;
                 case "hea":
-                    queryNew = ResidencyLinqQueries.HeaSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.HeaSelect(itemID);
                     break;
                 case "inj":
-                    queryNew = ResidencyLinqQueries.InjSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.InjSelect(itemID);
                     break;
                 case "tur":
-                    queryNew = ResidencyLinqQueries.TurSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.TurSelect(itemID);
                     break;
                 case "pis":
-                    queryNew = ResidencyLinqQueries.PisSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.PisSelect(itemID);
                     break;
                 default:
-                    queryNew = ResidencyLinqQueries.GenSelect(context, itemID);
+                    queryNew = ResidencyLinqQueries.GenSelect(itemID);
                     break;
             }
 

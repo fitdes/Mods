@@ -72,8 +72,7 @@ function componentTable(compSelection) {
     var tableJson = {
         sql_table: compSelection,
         table_element: "resViewTable",
-        on_click_event: plotResData,
-        callBack: FilterTableFun
+        on_click_event: plotResData
     }
     //GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
     GetTableDataJson(tableJson);

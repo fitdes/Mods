@@ -10,60 +10,83 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
 {
     public static class ResidencyPlotQuery
     {
-        public static EngLinkedResidencySqlResult GenericSelect(TestEngContext context, int engId, DateTime start, DateTime? end, int? location = null)
+        public class SpeedVal
         {
+            public DateTime? Time { get; set; }
+            public double Value { get; set; }
+        }
 
-            // Fill in Time as now if blank
-            end = end == null ? DateTime.Now : end;
+        public class TorqueVal
+        {
+            public DateTime? Time { get; set; }
+            public short Value { get; set; }
+        }
 
-            List<ResidencySqlResult> response = new List<ResidencySqlResult>();
+        public static EngLinkedResidencySqlResult GenericSelect(int engId, DateTime start, DateTime? end, int? location = null)
+        {
+            EngLinkedResidencySqlResult result;
+            List<ResidencySqlResult> response;
+            string engineSerial;
+            int? engSpeedChanId;
+            int? engTorqueChanId;
+            List<SpeedVal> speedVals;
+            List<TorqueVal> torqueVals;
 
-            string engineSerial = context.Eng
-            .Where(a => a.EngId == engId)
-            .Select(a => a.EngNumb)
-            .FirstOrDefault();
-
-            int? engSpeedChanId = context.LiveDataChannelNames
-            .Where(a => a.LiveDataChannelName == "Eng_Speed")
-            .Select(a => a.LiveDataChannelId)
-            .FirstOrDefault(); // 7
-
-            int? engTorqueChanId = context.LiveDataChannelNames
-            .Where(a => a.LiveDataChannelName == "Eng_TorqueObs")
-            .Select(a => a.LiveDataChannelId)
-            .FirstOrDefault(); // 8
-
-
-            var speedRows = context.LiveData1
-            .Where(a => a.Time >= start
-            && a.Time < end
-            && a.LocationTypeId == location
-            && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 20))
-            .Select(s => new
+            using (TestEngContext context = new TestEngContext())
             {
-                s.Time,
-                ChannelValue = (double)s.ChannelValue
-            })
-            .Distinct().ToList();
+                // Fill in Time as now if blank
+                end = end == null ? DateTime.Now : end;
 
-            var torqueRows = context.LiveData1
-            .Where(a => a.LocationTypeId == location
-            && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
-            .Select(s => new
+                response = new List<ResidencySqlResult>();
+
+                engineSerial = context.Eng
+                .Where(a => a.EngId == engId)
+                .Select(a => a.EngNumb)
+                .FirstOrDefault();
+
+                engSpeedChanId = context.LiveDataChannelNames
+                .Where(a => a.LiveDataChannelName == "Eng_Speed")
+                .Select(a => a.LiveDataChannelId)
+                .FirstOrDefault(); // 7
+
+                engTorqueChanId = context.LiveDataChannelNames
+                .Where(a => a.LiveDataChannelName == "Eng_TorqueObs")
+                .Select(a => a.LiveDataChannelId)
+                .FirstOrDefault(); // 8
+
+                speedVals = context.LiveData1
+                .Where(a => a.Time >= start
+                && a.Time < end
+                && a.LocationTypeId == location
+                && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 20))
+                .Select(s => new SpeedVal
+                {
+                    Time = s.Time,
+                    Value = (double)s.ChannelValue
+                })
+                .Distinct().ToList();
+            }
+
+            using (TestEngContext context = new TestEngContext())
             {
-                s.Time,
-                ChannelValue = (short)s.ChannelValue
-            })
-            .Distinct().ToList();
-
+                torqueVals = context.LiveData1
+                .Where(a => a.LocationTypeId == location
+                && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
+                .Select(s => new TorqueVal
+                {
+                    Time = s.Time,
+                    Value = (short)s.ChannelValue
+                })
+                .Distinct().ToList();
+            }
 
             /// https://stackoverflow.com/questions/60004141/return-array-from-linq-sql-query-on-80-million-row-table-using-efcore?noredirect=1#comment106175792_60004141
-            var joinedRows = speedRows.Join(torqueRows, arg => arg.Time, arg => arg.Time,
+            var joinedRows = speedVals.Join(torqueVals, arg => arg.Time, arg => arg.Time,
                 (speed, torque) => new
                 {
                     Id = speed.Time,
-                    Speed = speed.ChannelValue,
-                    Torque = torque.ChannelValue
+                    Speed = speed.Value,
+                    Torque = torque.Value
                 });
 
             var groupedData = joinedRows
@@ -94,120 +117,14 @@ namespace MODS.Utils.ChartingUtils.ComponentQueries
                                       })
                         }).ToList();
 
-            ////response = (from a in joinedRows
-            ////            group a by (a.Torque / 100) into torqueGroup
-            ////            //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
-            ////            orderby torqueGroup.Key
-            ////            select new ResidencySqlResult
-            ////            {
-            ////                TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-            ////                TorqueMin = 100 * torqueGroup.Key,
-            ////                TorqueMax = 100 + (100 * torqueGroup.Key),
-            ////                Speeds = (from d in torqueGroup
-            ////                              //group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
-            ////                          group d by (Math.Floor((d.Speed) / 500)) into speedGroup
-            ////                          orderby speedGroup.Key
-            ////                          //orderby (int)speedGroup.Key
-            ////                          select new Speeds
-            ////                          {
-            ////                              SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
-            ////                              //SpeedMin = 500 * (int)speedGroup.Key,
-            ////                              //SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            ////                              SpeedMin = 500 * (int)speedGroup.Key,
-            ////                              SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            ////                              Minutes = speedGroup.Count()
-            ////                          })
-            ////            }).ToList();
-
-            //#########################################
-            //#########################################
-            //#########################################
-
-            //var rows1 = speedRows.Join(torqueRows, arg => arg.Id, arg => arg.Id,
-            //(speed, torque) => new { Id = speed.Id, Speed = speed.Value, Torque = torque.Value });
-
-            //#########################################
-            //#########################################
-            //https://github.com/aspnet/EntityFrameworkCore/issues/13204
-            //response = (from a in rows1
-            //                //group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
-            //            group a by (a.Torque / 100) into torqueGroup
-            //            //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
-            //            orderby torqueGroup.Key
-            //            select new ResidencySqlResult
-            //            {
-            //                TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-            //                TorqueMin = 100 * torqueGroup.Key,
-            //                TorqueMax = 100 + (100 * torqueGroup.Key),
-            //                Speeds = (from d in torqueGroup
-            //                              //group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
-            //                          group d by (Math.Floor((d.Speed) / 500)) into speedGroup
-            //                          orderby speedGroup.Key
-            //                          //orderby (int)speedGroup.Key
-            //                          select new Speeds
-            //                          {
-            //                              SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
-            //                              //SpeedMin = 500 * (int)speedGroup.Key,
-            //                              //SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            //                              SpeedMin = 500 * (int)speedGroup.Key,
-            //                              SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            //                              Minutes = speedGroup.Count()
-            //                          })
-            //            }).ToList();
-            //#########################################
-            //#########################################
-            //#########################################
-            //#########################################
-            //#########################################
-            //#########################################
-
-
-
-            // //// Combined to see if way to improve - not any obvious!
-            // response = (from a in (context.LiveData1
-            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engSpeedChanId && a.ChannelValue >= 50))
-            //.Select(a => new
-            //{
-            //    a.Time,
-            //    value = a.ChannelValue,
-            //    a.LocationTypeId
-            //}).Join(context.LiveData1
-            //.Where(a => a.Time >= start && a.Time < end && a.LocationTypeId == location && (a.LiveDataChannelId == engTorqueChanId && a.ChannelValue >= -100))
-            //.Select(a => new
-            //{
-            //    a.Time,
-            //    value = a.ChannelValue,
-            //    a.LocationTypeId
-            //}), arg => arg.Time, arg => arg.Time,
-            //(speed, torque) => new { Id = speed.Time, Speed = speed.value, Torque = torque.value }))
-            //             group a by (Convert.ToInt16(a.Torque) / 100) into torqueGroup
-            //             //  group a by new { a.Id, (Convert.ToInt16(a.Torque) / 100) } into torqueGroup
-            //             orderby torqueGroup.Key
-            //             select new ResidencySqlResult
-            //             {
-            //                 TorqueBracket = $"{100 * torqueGroup.Key} <> {100 + (100 * torqueGroup.Key)}",
-            //                 TorqueMin = 100 * torqueGroup.Key,
-            //                 TorqueMax = 100 + (100 * torqueGroup.Key),
-            //                 Speeds = (from d in torqueGroup
-            //                           group d by (Math.Floor((Convert.ToDouble(d.Speed)) / 500)) into speedGroup
-            //                           orderby speedGroup.Key
-            //                           select new Speeds
-            //                           {
-            //                               SpeedBracket = $"{500 * speedGroup.Key} <> {500 + (500 * speedGroup.Key)}",
-            //                               SpeedMin = 500 * (int)speedGroup.Key,
-            //                               SpeedMax = 500 + (500 * (int)speedGroup.Key),
-            //                               Minutes = speedGroup.Count()
-            //                           })
-            //             }).ToList();
-
-
             // Put into final structure
-            EngLinkedResidencySqlResult result = new EngLinkedResidencySqlResult
+            result = new EngLinkedResidencySqlResult
             {
                 ResidencySqlResult = response,
                 EngineId = engId,
                 EngineSerial = engineSerial
             };
+
             return result;
         }
     }

@@ -31,6 +31,11 @@
     <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
     <script type="text/javascript" src="~/js/forms/enterMenus/enterMenu.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+    <!-- table js -->
+    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
+    <!-- component js -->
+    <script type="text/javascript" src="~/js/forms/enginecomponents/componentListeners.js"></script>
 
     <!-- ref jQuery ui scripts for slider inputs -->
     <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
@@ -40,23 +45,34 @@
     <title>FuelData_FuelSelector</title>
 </head>
 <body>
-    <div>
-        <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
-        @*<div id="enterMenuEditDiv">*@
-        <div id="enterMenuViewDiv">
-            @Html.Raw(HtmlBuilder.BuildTableFilter("view"))
-            <div class="tableDiv">
-                <table id="viewTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(viewHtml)</table>
-            </div>
+
+
+    <div style="float: right;" class="filterSortDiv">
+        <div class="accordionTextDiv" id="fuel_viewTable_search"></div>
+    </div>
+    <br />
+    <div class="accordionDiv">
+        <div class="tableDiv">
+            <table class="tableDiv boost" id="fuel_viewTable" title="Click column headers to sort"></table>
         </div>
     </div>
 
     @Html.AntiForgeryToken()
 
     <script>
+        var tables = ["fuel"]
+        for (var i = 0; i < tables.length; i++) {
+            component = tables[i];
+            // Generate table
+            var tableJson = {
+                table_element: component + "_viewTable",
+                sql_table: component
+            }
+            GetTableDataJson(tableJson);
+        }
         onLoad();
-        tableListeners("view");
-        generateSortFilter("view", false);
+        //tableListeners("view");
+        //generateSortFilter("view", false);
     </script>
 
     @section Scripts {

@@ -12,8 +12,8 @@ namespace MODS.Utils.TableUtils
     public class TableParams
     {
         public string TableName { get; set; }
-        public int EngineId { get; set; }
-        public int Days { get; set; }
+        public int EngineId { get; set; } = 0;
+        public int Days { get; set; } = 0;
     }
 
     public class TableBuildSimple
@@ -78,13 +78,13 @@ namespace MODS.Utils.TableUtils
             public string Type { get; set; }
         }
 
-        public static List<dynamic> StandardTable(string tableName, int? engId = null)
+        public static List<dynamic> StandardTable(string tableName, int engId = 0)
         {
             // Convert to new system
             TableParams tableParams = new TableParams
             {
                 TableName = tableName.ToLower(),
-                EngineId = (int)engId
+                EngineId = engId
             };
             return StandardTable(tableParams);
         }
@@ -96,6 +96,7 @@ namespace MODS.Utils.TableUtils
             switch (tableParams.TableName.ToLower())
             {
                 case "boost":
+                case "turbo":
                     tableData = Component_TurboTable();
                     break;
                 case "cam":
@@ -119,6 +120,12 @@ namespace MODS.Utils.TableUtils
                 case "engine":
                     tableData = Projects_Engine();
                     break;
+                case "fuel":
+                    tableData = FuelData();
+                    break;
+                case "dyno":
+                    tableData = DynoList();
+                    break;
                 case "test_record_history":
                     tableData = TestRecordHistory(tableParams.EngineId);
                     break;
@@ -138,6 +145,74 @@ namespace MODS.Utils.TableUtils
                     break;
             }
             return tableData;
+        }
+
+        private static List<dynamic> DynoList()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.Dyno
+                    .Select(x => new
+                    {
+                        Id = x.DynoId,
+                        Dyno_Updated = x.DynoUpdated,
+                        Location = x.LocationTypeId,
+                        Serviced = x.DynoServiced,
+                        Dyno_Serial_Num = x.DynoType.DynoSn,
+                        Manufacturer = x.DynoType.DynoManufacturer,
+                        Model = x.DynoType.DynoModel,
+                        Max_Power = x.DynoType.DynoMaxPower,
+                        Max_Power_Speed = x.DynoType.DynoMaxPowerSpeed,
+                        Max_Speed = x.DynoType.DynoMaxSpeed
+                    });
+                return query.ToList();
+            }
+        }
+
+        private static List<dynamic> FuelData()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> query = context.FuelType
+                    .Select(x => new
+                    {
+                        Fuel_Tank = x.TankTypeId,
+                        Date_Added = x.FuelTypeUpdated,
+                        Fuel_Type = x.FuelType1,
+                        Fuel_Blend_No = x.FuelBlendNo,
+                        RON = x.Ron,
+                        MON = x.Mon,
+                        Density = x.Density,
+                        Sulfur = x.Sulfur,
+                        Ethanol = x.Ethanol,
+                        Carbon = x.Carbon,
+                        Hydrogen = x.Hydrogen,
+                        Oxygen = x.Oxygen,
+                        Gross_Cal_Val = x.GrossCalVal,
+                        Net_Cal_Val = x.NetCalVal,
+                        E70 = x.E70,
+                        E100 = x.E100,
+                        E150 = x.E150,
+                        E180 = x.E180,
+                        IBP = x.Ibp,
+                        _10pc_Vol_Evap = x.VolEvap10,
+                        _20pc_Vol_Evap = x.VolEvap20,
+                        _30pc_Vol_Evap = x.VolEvap30,
+                        _40pc_Vol_Evap = x.VolEvap40,
+                        _50pc_Vol_Evap = x.VolEvap50,
+                        _60pc_Vol_Evap = x.VolEvap60,
+                        _70pc_Vol_Evap = x.VolEvap70,
+                        _80pc_Vol_Evap = x.VolEvap80,
+                        _90pc_Vol_Evap = x.VolEvap90,
+                        _FBP = x.Fbp,
+                        Residue = x.Residue,
+                        Cetane_No = x.CetaneNo,
+                        CFPP = x.Cfpp,
+                        FAME_Content = x.FameContent
+                    }
+);
+                return query.ToList();
+            }
         }
 
         private static List<dynamic> EngineHealthChecks(int engId)

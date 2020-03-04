@@ -40,7 +40,7 @@
 <body>
     <form onSubmit="return false;" method="post" autocomplete="off" spellcheck="false">
         <div class="configList">
-            <div class="accordionTextDiv">
+            <div class="accordionDiv">
                 Component Group:
                 <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
                     @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
@@ -52,7 +52,7 @@
             <button class="accordionButton" type="button">Filter Results</button>
             <div class="accordionPanelDiv">
                 <div class="configList">
-                    <div class="accordionTextDiv aP_left_third">
+                    <div class="accordionDiv aP_left_third">
                         1. Select Column:
                         <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
                         <br />
@@ -61,7 +61,7 @@
                         <br />
                         <br />
                     </div>
-                    <div class="accordionTextDiv aP_mid_third">
+                    <div class="accordionDiv aP_mid_third">
                         <div id="chanFiltSingleDiv" style="visibility: hidden;">
                             2. Choose Value:
                             <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
@@ -71,7 +71,7 @@
                             <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
                         </div>
                     </div>
-                    <div class="accordionTextDiv aP_right_third">
+                    <div class="accordionDiv aP_right_third">
                         <div style="float:right;" id="tableFilterRight" visibility: hidden;">
                             <b style="color:red;" id="filterUsing"></b>
                             <br />
@@ -88,11 +88,11 @@
                     </div>
                 </div>
             </div>
-            <div class="accordionTextDiv">
+            <div class="accordionDiv">
                 <div class="selectionTable aP_full" id="enterMenuViewDiv">
                     <br />
                     <div style="float: right;" class="filterSortDiv">
-                        <div class="accordionTextDiv" id="resViewTable_search"></div>
+                        <div class="accordionDiv" id="resViewTable_search"></div>
                     </div>
                     <br />
                     <div class="accordionDiv">

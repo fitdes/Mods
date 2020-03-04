@@ -28,8 +28,11 @@ namespace MODS.Pages.Services.EngineComponents
 
         public JsonResult OnPostGetTable(string tableName)
         {
-            // Get desired columns and table name from tableName argument then get array of data from database
-            var tableData = TableBuildSimple.StandardTable(tableName);
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower()
+            };
+            List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
 
             return new JsonResult(tableData);
         }
