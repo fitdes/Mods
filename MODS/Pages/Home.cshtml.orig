@@ -19,6 +19,10 @@
 
 <body>
 <<<<<<< HEAD
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div id="container"></div>
+    </form>
+=======
     @* show different links based on user access level *@
     @switch (accessLevel)
     {
@@ -47,12 +51,12 @@
                 <div class="tileMenuRowDiv columns3 T">
                     <div class="tileMenuLinkContainer">
                         <a class="tileMenuLink textRows1" href="/Services/Charting/Dash">Data Charts</a>
-                        <a class="tileMenuLink textRows2" href="/Services/EngineTestRecord/EngineTestRecordForm">Engine<br />Test Record</a>
+                        <a class="tileMenuLink textRows2" href="/Services/TestCellRecord/TestCellRecordForm_MainMenu">Test Cell<br />Changelogs</a>
                         <a class="tileMenuLink textRows1" href="/LoginLogout/NewUser">Add Users</a>
                     </div>
                     <div class="tileMenuImageContainer">
                         <div class="tileMenuImageDiv">
-                            <img src="~/images/web_sources/blur-chart-check-up-640x.jpg" style="filter: blur(0.5px); transform: scale(1.005)" />
+                            <img src="~/images/web_sources/cables-connection-data-640x.jpg" />
                         </div>
                         <div class="tileMenuImageDiv">
                             <img src="~/images/mahle_mediabase/cropped_640x360/engine2_cropped_640x360.jpg" />
@@ -64,15 +68,15 @@
                 </div>
                 <div class="tileMenuRowDiv columns2">
                     <div class="tileMenuLinkContainer">
-                        <a class="tileMenuLink textRows2" href="/Services/TestCellRecord/TestCellRecordForm_MainMenu">Test Cell<br />Changelogs</a>
                         <a class="tileMenuLink textRows2" href="/Services/Charting/ResidencyPlot">Residency<br />Plots</a>
+                        <a class="tileMenuLink textRows2" href="/Services/OilSample/QuickOilInfo">Oil Test<br />Info</a>
                     </div>
                     <div class="tileMenuImageContainer">
                         <div class="tileMenuImageDiv">
-                            <img src="~/images/web_sources/cables-connection-data-640x.jpg" />
+                            <img src="~/images/web_sources/originals/heatMap2.png" />
                         </div>
                         <div class="tileMenuImageDiv">
-                            <img src="~/images/web_sources/originals/heatMap2.png" />
+                            <img src="~/images/web_sources/originals/two-test-tubes-small.jpg" />
                         </div>
                     </div>
                 </div>
@@ -82,7 +86,7 @@
             <div class="tileMenuDiv">
                 <div class="tileMenuRowDiv columns3 T">
                     <div class="tileMenuLinkContainer">
-                        <a class="tileMenuLink textRows2" href="/Services/EngineConfiguration/EngineConfiguration_MainMenu">Engine<br>Configuration</a>
+                        <a class="tileMenuLink textRows1" href="/Services/Projects/Projects_Menu">Projects</a>
                         <a class="tileMenuLink textRows2" href="/Services/EngineComponents/EngineComponents_Menu">Engine<br>Components</a>
                         <a class="tileMenuLink" href="/Services/FuelData/FuelData_MainMenu">Fuel Reports</a>
                     </div>
@@ -167,11 +171,7 @@
         default:
             break;
     }
-=======
-    <form method="post" autocomplete="off" spellcheck="false">
-        <div id="container"></div>
-    </form>
->>>>>>> origin/master
+>>>>>>> origin/Josh's_Branch
 
     <script>
     onPageLoad("@accessLevel");

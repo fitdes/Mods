@@ -103,38 +103,38 @@
                 <div class="aP_left">
 
                     <div class="accordionTextDiv">Bore (mm / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput" id="engineConfig_bore" asp-for="newEng.Bore" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engBore)" />
+                    <input class="formInput round2dp" id="engineConfig_bore" asp-for="newEng.Bore" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engBore)" />
                     <span asp-validation-for="newEng.Bore"></span>
 
                     <div class="accordionTextDiv">Stroke (mm / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput" id="engineConfig_stroke" asp-for="newEng.Stroke" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engStroke)" />
+                    <input class="formInput round2dp" id="engineConfig_stroke" asp-for="newEng.Stroke" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engStroke)" />
                     <span asp-validation-for="newEng.Stroke"></span>
 
                     <div class="accordionTextDiv">Rod Length (mm / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput" asp-for="newEng.RodLength" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engRodLength)" />
+                    <input class="formInput round2dp" asp-for="newEng.RodLength" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engRodLength)" />
                     <span asp-validation-for="newEng.RodLength"></span>
 
                     <div class="accordionTextDiv">Crank Throw (mm / 2 d.p.):</div>
-                    <input class="formInput" asp-for="newEng.CrankThrow" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCrankThrow)" />
+                    <input class="formInput round2dp" asp-for="newEng.CrankThrow" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCrankThrow)" />
                     <span asp-validation-for="newEng.CrankThrow"></span>
 
                     <div class="accordionTextDiv">Compression Ratio (Nominal) (2 d.p.):</div>
-                    <input class="formInput" asp-for="newEng.CompressionRatio" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCR)" />
+                    <input class="formInput round2dp" asp-for="newEng.CompressionRatio" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCR)" />
                     <span asp-validation-for="newEng.CompressionRatio"></span>
 
                 </div>
                 <div class="aP_right">
 
                     <div class="accordionTextDiv">Crank Offset (&#xB0 / 2 d.p.)<span style="color: red">*</span>:</div>
-                    <input class="formInput" asp-for="newEng.CrankOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCrankOffset)" />
+                    <input class="formInput round2dp" asp-for="newEng.CrankOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCrankOffset)" />
                     <span asp-validation-for="newEng.CrankOffset"></span>
 
                     <div class="accordionTextDiv">Pin Offset (&#xB0 / 2 d.p.):</div>
-                    <input class="formInput" asp-for="newEng.PinOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engPinOffset)" />
+                    <input class="formInput round2dp" asp-for="newEng.PinOffset" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engPinOffset)" />
                     <span asp-validation-for="newEng.PinOffset"></span>
 
                     <div class="accordionTextDiv">Capacity <span style="color: red">(Calculated Automatically)</span> (cm&#xB3 / 1 d.p.)<span style="color: red">*</span>:<br /></div>
-                    <input class="formInput" id="engineConfig_capacityCalculated" asp-for="newEng.Capacity" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCapacity)" />
+                    <input class="formInput round1dp" id="engineConfig_capacityCalculated" asp-for="newEng.Capacity" value="@HttpContext.Session.GetString(EngineConfigSessionNames.engCapacity)" />
                     <span asp-validation-for="newEng.Capacity"></span>
 
                 </div>
@@ -251,7 +251,7 @@
                         <span asp-validation-for="@Model.newCam[i - 1].SerialNo"></span>
 
                         <div class="accordionTextDiv">Maximum Opening Point (MOP / 1 d.p.) (&#xB0)<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>
-                        <input class="formInput" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.newCam[i - 1].MOP" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camMop + i)" />
+                        <input class="formInput round1dp" id="engineConfig_cam_mop@(i)_input" asp-for="@Model.newCam[i - 1].MOP" value="@HttpContext.Session.GetString(EngineConfigSessionNames.camMop + i)" />
                         <span asp-validation-for="@Model.newCam[i - 1].MOP"></span>
 
                         <div class="accordionTextDiv">Location<span class="engineConfig_cam_asterisk@(i)">*</span>:</div>

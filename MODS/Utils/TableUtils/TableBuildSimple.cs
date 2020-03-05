@@ -449,6 +449,9 @@ namespace MODS.Utils.TableUtils
             }
         }
 
+                    case "obi": // Oil Bottle Info
+                        tableData = OilBottleInfo();
+                        break;
         private static List<dynamic> TestRecordHistory(int engId)
         {
             using (TestEngContext context = new TestEngContext())
@@ -460,6 +463,29 @@ namespace MODS.Utils.TableUtils
             }
         }
 
+            }
+        }
+
+        private static List<dynamic> OilBottleInfo()
+        {
+            using (TestEngContext context = new TestEngContext())
+            {
+                IQueryable<dynamic> results = context.OilMeas
+                    .Select(x => new
+                    {
+                        Analysed = x.OilSampleAnalysed == null ? "NO" : "YES",
+                        Bottle_Code = x.OilBottleCode,
+                        Test_Type = x.OilMeasType,
+                        Oil_ID = x.OilId,
+                        Test_No = x.OilMeasTestNo,
+                        Date_Taken = x.OilSampleTaken.ToString(),
+                        Date_Analysed = x.OilSampleAnalysed.ToString(),
+                        Cell_Hours = x.OilMeasCellHours,
+                        Employee_ID = x.EmployeeId,
+                        Test_Record_ID = x.TestRecordId
+                    });
+
+                return results.ToList();
 
     }
 }

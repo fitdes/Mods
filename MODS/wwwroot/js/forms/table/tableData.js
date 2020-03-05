@@ -22,6 +22,7 @@ function GetTableDataJson(params, callBack) {
             success: function (retData) {
                 params.data = retData;
                 BuildBasicTableJson(params);
+                if (params.successFun) { params.successFun(); }
                 //BuildBasicTable(retData, tableId, clickFun, callBack);
             },
             error: function () {

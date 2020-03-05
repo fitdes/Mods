@@ -28,4 +28,10 @@ function renderHTML(html) {
     div.id = 'HomeDiv';
     div.innerHTML = html;
     document.getElementById('container').appendChild(div);
+
+    //$(".tileMenuDiv").sortable({
+    //    handle: '.tileMenuLink',
+    //    items: '.tileMenuImageDiv',
+    //    cancel: ''
+    //});
 }
