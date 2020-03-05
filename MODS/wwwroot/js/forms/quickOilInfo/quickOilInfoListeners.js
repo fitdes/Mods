@@ -20,6 +20,15 @@ function quickOilInfoListeners() {
         $("input[name='sameAsBaseline']:checkbox").prop("checked", false);
     });
 
+    $("#dataInputList, #outlierList").sortable({
+        connectWith: ".connect",
+        dropOnEmpty: true,
+        helper: "clone",
+        handle: ".formInput",
+        cancel: "",
+        placeholder: "sortable-placeholder"
+    }).disableSelection();
+
     //$("form").sortable({
     //    handle: '.accordionButton',
     //    cancel: '',
@@ -35,7 +44,7 @@ function quickOilInfoListeners() {
     
 }
 
-function autoFillProjEng() {
+function autoFillDilution() {
     var selectedRowIndex;
     $("#oilViewTable").find('tr').each(function () {
         var className = this.className;
@@ -47,8 +56,10 @@ function autoFillProjEng() {
     var selectedRow = document.getElementById("oilViewTable").rows[selectedRowIndex];
     var eng = selectedRow.cells[8].innerHTML;
     var proj = selectedRow.cells[9].innerHTML;
+    var oilHours = selectedRow.cells[7].innerHTML;
     $("#engineInput").val(eng);
     $("#projectInput").val(proj);
+    $("#oilhoursInput").val(oilHours);
 }
 
 function accBtns() {
@@ -64,7 +75,7 @@ function makeTable() {
     var params = {
         sql_table: "obi", // Oil Bottle Info
         table_element: "oilViewTable",
-        on_click_event: autoFillProjEng,
+        on_click_event: autoFillDilution,
         successFun: autoOpen,
         callBack: addLinks
     }
