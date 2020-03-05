@@ -13,11 +13,12 @@ function quickOilInfoListeners() {
             var fuelType = arr[1].trim();
             $("#oilTypeInput").val(oilType);
             $("#fuelTypeInput").val(fuelType);
-            var d = 0;
         }
     });
 
-    
+    $("#baselineDD").on("change", function () {
+        $("input[name='sameAsBaseline']:checkbox").prop("checked", false);
+    });
 
     //$("form").sortable({
     //    handle: '.accordionButton',
@@ -35,15 +36,19 @@ function quickOilInfoListeners() {
 }
 
 function autoFillProjEng() {
-    var selectedRow;
+    var selectedRowIndex;
     $("#oilViewTable").find('tr').each(function () {
         var className = this.className;
         var isSelected = className.indexOf("selected") > -1;
         if (isSelected) {
-            selectedRow = this.rowIndex;
+            selectedRowIndex = this.rowIndex;
         };
     });
-    var d = 0;
+    var selectedRow = document.getElementById("oilViewTable").rows[selectedRowIndex];
+    var eng = selectedRow.cells[8].innerHTML;
+    var proj = selectedRow.cells[9].innerHTML;
+    $("#engineInput").val(eng);
+    $("#projectInput").val(proj);
 }
 
 function accBtns() {
