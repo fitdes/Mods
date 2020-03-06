@@ -1,0 +1,15 @@
+﻿ul {
+    list-style-type: none;
+    display: inline-block;
+    /*background-color: #6c6c6c;*/
+    padding-left: 10px;
+    
+}
+
+li {
+    padding: 5px;
+}
+
+li .formInput {
+    width: 100%;
+}

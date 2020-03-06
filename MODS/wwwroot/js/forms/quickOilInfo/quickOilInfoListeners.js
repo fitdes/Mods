@@ -5,6 +5,53 @@
 
 function quickOilInfoListeners() {
     
+    $("li .formInput").keydown(function (event) {
+
+        if (event.which == 8) {
+            var b = $(this).val();
+            var a = 0;
+            $(this).remove();
+            quickOilInfoListeners();
+            accordionMenuResize(1);
+        }
+    });
+
+    $("li .formInput").keyup(function (event) {
+        var keyCode = event.which;
+        if (keyCode == 13) {
+            //event.preventDefault();
+            //var a = $(this).parent();
+            var ul = document.getElementById("dataInputList");
+            var li = document.createElement("li");
+            li.innerHTML = "<input class='formInput'/>";
+            $($(this).parent()).after(li);
+            //ul.appendChild(li);
+            quickOilInfoListeners();
+            accordionMenuResize(1);
+        }
+    });
+
+    //var input = document.getElementById("firstInput");
+    //input.addEventListener("keyup", function (event) {
+    //    if (event.keyCode == 13) {
+    //        event.preventDefault();
+    //        createNewInput();
+    //        sortableClickHack();
+    //    }
+    //})
+
+    $('li input').on('click', function (e) {
+        $(this).trigger({
+            type: 'mousedown',
+            which: 3
+        });
+    });
+    $('li input').on('mousedown', function (e) {
+        if (e.which == 3) {
+            $(this).focus();
+        }
+    });
+
     $("input[name='sameAsBaseline']:checkbox").on("click", function () {
         if ($(this).prop("checked")) {
             var ddText = $("#baselineDD").val();
@@ -22,12 +69,11 @@ function quickOilInfoListeners() {
 
     $("#dataInputList, #outlierList").sortable({
         connectWith: ".connect",
-        dropOnEmpty: true,
+        //dropOnEmpty: true,
         helper: "clone",
         handle: ".formInput",
-        cancel: "",
-        placeholder: "sortable-placeholder"
-    }).disableSelection();
+        cancel: ""
+    });
 
     //$("form").sortable({
     //    handle: '.accordionButton',
@@ -41,6 +87,10 @@ function quickOilInfoListeners() {
     // Plot table of oil samples
     
     // Create search box
+    
+}
+
+function createNewInput() {
     
 }
 

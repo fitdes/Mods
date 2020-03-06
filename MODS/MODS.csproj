@@ -37,6 +37,7 @@
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineConfigurationForm\engineConfigForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\engineTestRecord\engineTestRecordForm.css" />
     <_ContentIncludedByDefault Remove="wwwroot\css\pages\newComponentForms\newComponentForms.css" />
+    <_ContentIncludedByDefault Remove="wwwroot\css\pages\oilSamples\oilSamples.min.css" />
   </ItemGroup>
 
   <ItemGroup>
