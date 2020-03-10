@@ -43,7 +43,8 @@ var cellsdefaultData = [
 
 var servicesdefaultData = [
     { value: 1, name: 'Live Data Data Handler' },
-    { value: 1, name: 'Oil Sample Data Handler' }
+    { value: 1, name: 'Oil Sample Data Handler' },
+    { value: 1, name: 'Fuel Tank Level Reader'}
 ];
 
 var chartHandler = null;
