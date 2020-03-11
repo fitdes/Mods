@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using MODS.Utils.FuelDataUtils;
 using UtilitiesExtensionsLib.Extensions;
+using System.Globalization;
 
 namespace MODS.Utils.FormUtils
 {
@@ -507,6 +508,13 @@ namespace MODS.Utils.FormUtils
                             "Matched Only"
                         };
                         selectedValue = condition1;
+                        break;
+                    case "fuelLevel_tankNo":
+                        query = context.TankType.Select(x => x.TankType1).ToList().GetRange(0, 6);
+                        break;
+                    case "fuelLevel_channel":
+                        //query = context.FuelTankChannels.Select(x => x.FuelTankChannelsName.Substring(0, 1) + x.FuelTankChannelsName.Substring(1).ToLower()).ToList();
+                        query = context.FuelTankChannels.Select(x => CultureInfo.CurrentCulture.TextInfo.ToTitleCase(x.FuelTankChannelsName.ToLower())).ToList();
                         break;
                     //default
                     default:

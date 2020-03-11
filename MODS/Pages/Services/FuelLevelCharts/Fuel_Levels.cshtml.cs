@@ -10,8 +10,11 @@ using Newtonsoft.Json;
 
 namespace MODS.Pages.Services.FuelLevelCharts
 {
+    [BindProperties]
     public class Fuel_LevelsModel : PageModel
     {
+        public string tankNo { get; set; }
+        public string channelName { get; set; }
         public JsonResult OnPostGetFuelLevelData()
         {
             List<List<decimal>> result = new List<List<decimal>>();

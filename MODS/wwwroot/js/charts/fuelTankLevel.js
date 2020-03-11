@@ -6,29 +6,28 @@
     yAxis: {
         type: 'value'
     },
-    legend: {
-        data: ['Volume', 'Ullage'],
-        left: 10
-    },
     tooltip: {},
     series: [{
-        name: 'volume',
+        name: 'Volume',
+        data: [0, 0, 0, 0, 0, 0],
+        type: 'bar',
+        stack: 'two',
+    },
+    {
+        name: 'Ullage',
         data: [0, 0, 0, 0, 0, 0],
         type: 'bar',
         stack: 'two',
         label: {
-            position: 'insideTop',
+            position: 'top',
             color: '#000',
-            fontSize: 14,
+            fontsize: 16,
             fontWeight: 'bolder',
-            show: true
+            show: true,
+            formatter: function (params) {
+                return overviewOption.series[0].data[params.dataIndex];
+            }
         }
-    },
-    {
-        name: 'ullage',
-        data: [0, 0, 0, 0, 0, 0],
-        type: 'bar',
-        stack: 'two'
     }]
 };
 
@@ -51,6 +50,10 @@ function fuelLevelsListeners() {
             accordionMenu(j);
         });
     }
+
+    chartHandler.on('click', function (params) {
+        var tank = params.name;
+    })
 }
 
 function drawOverview(dataArr) {

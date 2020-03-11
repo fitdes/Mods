@@ -1,6 +1,7 @@
 ﻿@page
 @model MODS.Pages.Services.FuelLevelCharts.Fuel_LevelsModel
 @{
+    @using MODS.Utils.FormUtils;
     ViewData["Title"] = "Fuel Tank Levels";
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelLevelCharts/Fuel_Levels");
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
@@ -9,7 +10,7 @@
 <head>
     <link href="~/css/site.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/accordion.min.css" />
-    <link href="~/css/pages/Dashboard/Dashboard.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
     <script type="text/javascript" src="~/js/accordionMenu.js"></script>
     <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -18,19 +19,21 @@
 <body>
     <form method="post" autocomplete="off" spellcheck="false">
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Tanks Overview</button>
+            <button class="accordionButton" type="button">Fuel Tank Volumes</button>
             <div class="accordionPanelDiv">
-                <div id="overviewChart" class="flex-container"></div>
+                <div id="overviewChart" style="height: 400px; display: flex;"></div>
             </div>
         </div>
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Fuel Tank Levels</button>
-            <div class="accordionPanelDiv"></div>
-
+            <button class="accordionButton" type="button">Fuel Tank Data</button>
+            <div class="accordionPanelDiv">
+                <select class="formInput dropdownSmall" id="fuelLevel_tankNo_dropDown" asp-for="tankNo">@Html.Raw(FormInputs.DropDowns("fuelLevel_tankNo"))</select><br /><br />
+                <select class="formInput dropdownSmall" id="fuelLevel_channel_dropDown" asp-for="channelName">@Html.Raw(FormInputs.DropDowns("fuelLevel_channel"))</select>
+            </div>
         </div>
     </form>
     <script>
-        fuelLevelsListeners()
         overviewLoad()
+        fuelLevelsListeners()
     </script>
 </body>
