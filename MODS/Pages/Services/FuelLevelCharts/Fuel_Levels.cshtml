@@ -1,0 +1,36 @@
+﻿@page
+@model MODS.Pages.Services.FuelLevelCharts.Fuel_LevelsModel
+@{
+    ViewData["Title"] = "Fuel Tank Levels";
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/FuelLevelCharts/Fuel_Levels");
+    ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+}
+
+<head>
+    <link href="~/css/site.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <link href="~/css/pages/Dashboard/Dashboard.min.css" rel="stylesheet" />
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+    <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/charts/fuelTankLevel.js"></script>
+</head>
+<body>
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Tanks Overview</button>
+            <div class="accordionPanelDiv">
+                <div id="overviewChart" class="flex-container"></div>
+            </div>
+        </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Fuel Tank Levels</button>
+            <div class="accordionPanelDiv"></div>
+
+        </div>
+    </form>
+    <script>
+        fuelLevelsListeners()
+        overviewLoad()
+    </script>
+</body>

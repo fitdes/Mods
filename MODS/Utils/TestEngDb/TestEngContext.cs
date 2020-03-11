@@ -16,6 +16,7 @@ namespace MODS.Utils.TestEngDb
         }
 
         public virtual DbSet<AveData> AveData { get; set; }
+        public virtual DbSet<AveDataChannelNames> AveDataChannelNames { get; set; }
         public virtual DbSet<AveFile> AveFile { get; set; }
         public virtual DbSet<BoostingType> BoostingType { get; set; }
         public virtual DbSet<Cam> Cam { get; set; }
@@ -30,6 +31,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<CellComponent> CellComponent { get; set; }
         public virtual DbSet<CellItem> CellItem { get; set; }
         public virtual DbSet<CellWorkType> CellWorkType { get; set; }
+        public virtual DbSet<ChannelCategory> ChannelCategory { get; set; }
         public virtual DbSet<ChannelCompatibility> ChannelCompatibility { get; set; }
         public virtual DbSet<ChannelNames> ChannelNames { get; set; }
         public virtual DbSet<ChannelTypes> ChannelTypes { get; set; }
@@ -43,6 +45,8 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<Eng> Eng { get; set; }
         public virtual DbSet<EngHealth> EngHealth { get; set; }
         public virtual DbSet<EngType> EngType { get; set; }
+        public virtual DbSet<FuelTankChannels> FuelTankChannels { get; set; }
+        public virtual DbSet<FuelTankLevels> FuelTankLevels { get; set; }
         public virtual DbSet<FuelType> FuelType { get; set; }
         public virtual DbSet<Head> Head { get; set; }
         public virtual DbSet<HeadConfig> HeadConfig { get; set; }
@@ -53,6 +57,7 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<InjType> InjType { get; set; }
         public virtual DbSet<LiveData> LiveData { get; set; }
         public virtual DbSet<LiveData1> LiveData1 { get; set; }
+        public virtual DbSet<LiveDataCell1> LiveDataCell1 { get; set; }
         public virtual DbSet<LiveDataChannelNames> LiveDataChannelNames { get; set; }
         public virtual DbSet<LocationType> LocationType { get; set; }
         public virtual DbSet<Manufacturer> Manufacturer { get; set; }
@@ -80,20 +85,15 @@ namespace MODS.Utils.TestEngDb
         public virtual DbSet<TurbType> TurbType { get; set; }
         public virtual DbSet<Turbo> Turbo { get; set; }
         public virtual DbSet<Wis> Wis { get; set; }
-        public virtual DbSet<WisLocal> WisLocal { get; set; }
+        public virtual DbSet<WisVariation> WisVariation { get; set; }
         public virtual DbSet<WorkType> WorkType { get; set; }
-
-        public static string GetConnectionString()
-        {
-            return Startup.ConnectionString;
-        }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             if (!optionsBuilder.IsConfigured)
             {
-                var con = GetConnectionString();
-                optionsBuilder.UseSqlServer(con);
+#warning To protect potentially sensitive information in your connection string, you should move it out of source code. See http://go.microsoft.com/fwlink/?LinkId=723263 for guidance on storing connection strings.
+                optionsBuilder.UseSqlServer("data source=GBNH-SQL01;initial catalog=TestEng;persist security info=True;user id=TestEng;password=iU6M4llf4yYGUFZS7a89;MultipleActiveResultSets=True;");
             }
         }
 
@@ -128,6 +128,32 @@ namespace MODS.Utils.TestEngDb
                     .HasForeignKey(d => d.AveFileId)
                     .OnDelete(DeleteBehavior.ClientSetNull)
                     .HasConstraintName("FK_aveData_aveFile");
+            });
+
+            modelBuilder.Entity<AveDataChannelNames>(entity =>
+            {
+                entity.HasKey(e => e.AveDataChannelId);
+
+                entity.ToTable("aveDataChannelNames");
+
+                entity.Property(e => e.AveDataChannelId).HasColumnName("aveDataChannelId");
+
+                entity.Property(e => e.AveDataChannelName)
+                    .HasColumnName("aveDataChannelName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.AveDataChannelName1)
+                    .HasColumnName("aveDataChannelName1")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.AveDataChannelName2)
+                    .HasColumnName("aveDataChannelName2")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+
+                entity.Property(e => e.AveDataIsMeta).HasColumnName("aveDataIsMeta");
             });
 
             modelBuilder.Entity<AveFile>(entity =>
@@ -618,6 +644,18 @@ namespace MODS.Utils.TestEngDb
                 entity.Property(e => e.CellWorkType1)
                     .IsRequired()
                     .HasColumnName("cellWorkType")
+                    .HasMaxLength(50);
+            });
+
+            modelBuilder.Entity<ChannelCategory>(entity =>
+            {
+                entity.ToTable("channelCategory");
+
+                entity.Property(e => e.ChannelCategoryId).HasColumnName("channelCategoryId");
+
+                entity.Property(e => e.ChannelCategory1)
+                    .IsRequired()
+                    .HasColumnName("channelCategory")
                     .HasMaxLength(50);
             });
 
@@ -1254,6 +1292,47 @@ namespace MODS.Utils.TestEngDb
                     .HasColumnName("engType")
                     .HasMaxLength(20)
                     .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<FuelTankChannels>(entity =>
+            {
+                entity.ToTable("fuelTankChannels");
+
+                entity.Property(e => e.FuelTankChannelsId).HasColumnName("fuelTankChannelsId");
+
+                entity.Property(e => e.FuelTankChannelsName)
+                    .HasColumnName("fuelTankChannelsName")
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+            });
+
+            modelBuilder.Entity<FuelTankLevels>(entity =>
+            {
+                entity.ToTable("fuelTankLevels");
+
+                entity.Property(e => e.FuelTankLevelsId).HasColumnName("fuelTankLevelsId");
+
+                entity.Property(e => e.FuelTankChannelsId).HasColumnName("fuelTankChannelsId");
+
+                entity.Property(e => e.FuelTankDate)
+                    .HasColumnName("fuelTankDate")
+                    .HasColumnType("smalldatetime");
+
+                entity.Property(e => e.FuelTankValue)
+                    .HasColumnName("fuelTankValue")
+                    .HasColumnType("decimal(8, 3)");
+
+                entity.Property(e => e.TankTypeId).HasColumnName("tankTypeId");
+
+                entity.HasOne(d => d.FuelTankChannels)
+                    .WithMany(p => p.FuelTankLevels)
+                    .HasForeignKey(d => d.FuelTankChannelsId)
+                    .HasConstraintName("FK_fuelTankLevels_fuelTankChannels");
+
+                entity.HasOne(d => d.TankType)
+                    .WithMany(p => p.FuelTankLevels)
+                    .HasForeignKey(d => d.TankTypeId)
+                    .HasConstraintName("FK_fuelTankLevels_tankType");
             });
 
             modelBuilder.Entity<FuelType>(entity =>
@@ -2295,6 +2374,21 @@ namespace MODS.Utils.TestEngDb
                     .HasConstraintName("FK_liveData1_locationType");
             });
 
+            modelBuilder.Entity<LiveDataCell1>(entity =>
+            {
+                entity.HasKey(e => e.LiveDataId);
+
+                entity.ToTable("liveDataCell1");
+
+                entity.Property(e => e.LiveDataId).HasColumnName("liveDataId");
+
+                entity.Property(e => e.ChannelValue).HasColumnType("decimal(18, 4)");
+
+                entity.Property(e => e.LiveDataChannelId).HasColumnName("liveDataChannelId");
+
+                entity.Property(e => e.Time).HasColumnType("smalldatetime");
+            });
+
             modelBuilder.Entity<LiveDataChannelNames>(entity =>
             {
                 entity.HasKey(e => e.LiveDataChannelId)
@@ -3307,186 +3401,26 @@ namespace MODS.Utils.TestEngDb
 
                 entity.Property(e => e.WisId).HasColumnName("wisId");
 
-                entity.Property(e => e.EmployeeId).HasColumnName("employeeId");
-
-                entity.Property(e => e.WisGlobName1).HasColumnName("wisGlobName1");
-
-                entity.Property(e => e.WisGlobName10).HasColumnName("wisGlobName10");
-
-                entity.Property(e => e.WisGlobName11).HasColumnName("wisGlobName11");
-
-                entity.Property(e => e.WisGlobName12).HasColumnName("wisGlobName12");
-
-                entity.Property(e => e.WisGlobName13).HasColumnName("wisGlobName13");
-
-                entity.Property(e => e.WisGlobName14).HasColumnName("wisGlobName14");
-
-                entity.Property(e => e.WisGlobName15).HasColumnName("wisGlobName15");
-
-                entity.Property(e => e.WisGlobName16).HasColumnName("wisGlobName16");
-
-                entity.Property(e => e.WisGlobName17).HasColumnName("wisGlobName17");
-
-                entity.Property(e => e.WisGlobName18).HasColumnName("wisGlobName18");
-
-                entity.Property(e => e.WisGlobName19).HasColumnName("wisGlobName19");
-
-                entity.Property(e => e.WisGlobName2).HasColumnName("wisGlobName2");
-
-                entity.Property(e => e.WisGlobName20).HasColumnName("wisGlobName20");
-
-                entity.Property(e => e.WisGlobName3).HasColumnName("wisGlobName3");
-
-                entity.Property(e => e.WisGlobName4).HasColumnName("wisGlobName4");
-
-                entity.Property(e => e.WisGlobName5).HasColumnName("wisGlobName5");
-
-                entity.Property(e => e.WisGlobName6).HasColumnName("wisGlobName6");
-
-                entity.Property(e => e.WisGlobName7).HasColumnName("wisGlobName7");
-
-                entity.Property(e => e.WisGlobName8).HasColumnName("wisGlobName8");
-
-                entity.Property(e => e.WisGlobName9).HasColumnName("wisGlobName9");
-
-                entity.Property(e => e.WisLocName1).HasColumnName("wisLocName1");
-
-                entity.Property(e => e.WisLocName10).HasColumnName("wisLocName10");
-
-                entity.Property(e => e.WisLocName11).HasColumnName("wisLocName11");
-
-                entity.Property(e => e.WisLocName12).HasColumnName("wisLocName12");
-
-                entity.Property(e => e.WisLocName13).HasColumnName("wisLocName13");
-
-                entity.Property(e => e.WisLocName14).HasColumnName("wisLocName14");
-
-                entity.Property(e => e.WisLocName15).HasColumnName("wisLocName15");
-
-                entity.Property(e => e.WisLocName16).HasColumnName("wisLocName16");
-
-                entity.Property(e => e.WisLocName17).HasColumnName("wisLocName17");
-
-                entity.Property(e => e.WisLocName18).HasColumnName("wisLocName18");
-
-                entity.Property(e => e.WisLocName19).HasColumnName("wisLocName19");
-
-                entity.Property(e => e.WisLocName2).HasColumnName("wisLocName2");
-
-                entity.Property(e => e.WisLocName20).HasColumnName("wisLocName20");
-
-                entity.Property(e => e.WisLocName3).HasColumnName("wisLocName3");
-
-                entity.Property(e => e.WisLocName4).HasColumnName("wisLocName4");
-
-                entity.Property(e => e.WisLocName5).HasColumnName("wisLocName5");
-
-                entity.Property(e => e.WisLocName6).HasColumnName("wisLocName6");
-
-                entity.Property(e => e.WisLocName7).HasColumnName("wisLocName7");
-
-                entity.Property(e => e.WisLocName8).HasColumnName("wisLocName8");
-
-                entity.Property(e => e.WisLocName9).HasColumnName("wisLocName9");
+                entity.Property(e => e.WisDiscription)
+                    .IsRequired()
+                    .HasColumnName("wisDiscription");
             });
 
-            modelBuilder.Entity<WisLocal>(entity =>
+            modelBuilder.Entity<WisVariation>(entity =>
             {
-                entity.ToTable("wisLocal");
+                entity.ToTable("wisVariation");
 
-                entity.Property(e => e.WisLocalId).HasColumnName("wisLocalId");
+                entity.Property(e => e.WisVariationId).HasColumnName("wisVariationId");
+
+                entity.Property(e => e.ChannelGlobalLocal).HasColumnName("channelGlobalLocal");
+
+                entity.Property(e => e.ChannelNameId).HasColumnName("channelNameId");
+
+                entity.Property(e => e.ChannelValue)
+                    .HasColumnName("channelValue")
+                    .HasColumnType("numeric(18, 6)");
 
                 entity.Property(e => e.WisId).HasColumnName("wisId");
-
-                entity.Property(e => e.WisLocVar1)
-                    .HasColumnName("wisLocVar1")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar10)
-                    .HasColumnName("wisLocVar10")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar11)
-                    .HasColumnName("wisLocVar11")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar12)
-                    .HasColumnName("wisLocVar12")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar13)
-                    .HasColumnName("wisLocVar13")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar14)
-                    .HasColumnName("wisLocVar14")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar15)
-                    .HasColumnName("wisLocVar15")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar16)
-                    .HasColumnName("wisLocVar16")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar17)
-                    .HasColumnName("wisLocVar17")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar18)
-                    .HasColumnName("wisLocVar18")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar19)
-                    .HasColumnName("wisLocVar19")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar2)
-                    .HasColumnName("wisLocVar2")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar20)
-                    .HasColumnName("wisLocVar20")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar3)
-                    .HasColumnName("wisLocVar3")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar4)
-                    .HasColumnName("wisLocVar4")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar5)
-                    .HasColumnName("wisLocVar5")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar6)
-                    .HasColumnName("wisLocVar6")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar7)
-                    .HasColumnName("wisLocVar7")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar8)
-                    .HasColumnName("wisLocVar8")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLocVar9)
-                    .HasColumnName("wisLocVar9")
-                    .HasColumnType("decimal(18, 4)");
-
-                entity.Property(e => e.WisLogNo).HasColumnName("wisLogNo");
-
-                entity.Property(e => e.WisLogValid)
-                    .IsRequired()
-                    .HasColumnName("wisLogValid")
-                    .HasMaxLength(10)
-                    .IsUnicode(false);
-
-                entity.Property(e => e.WisTestNo).HasColumnName("wisTestNo");
             });
 
             modelBuilder.Entity<WorkType>(entity =>

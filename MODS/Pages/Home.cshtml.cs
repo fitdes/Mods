@@ -37,7 +37,8 @@ namespace MODS.Pages
                 {"changelogs", new homeData{name = "Test Cell_Changelogs", link = "/Services/TestCellRecord/TestCellRecordForm_MainMenu", imageLink = "images/web_sources/cables-connection-data-640x.jpg"} },
                 {"resplot", new homeData{name = "Residency_Plots", link = "/Services/Charting/ResidencyPlot", imageLink = "images/web_sources/originals/heatMap2.png"} },
                 {"alarms", new homeData{name = "Test Cell_Alarms Checker", link = "/Services/ETSChecker/ETSChecker", imageLink = "images/web_sources/alarms_cropped_640x360.jpg"} },
-                {"oil", new homeData{name = "Oil Samples", link = "/Services/OilSample/QuickOilInfo", imageLink = "images/web_sources/originals/two-test-tubes-small.jpg"} }
+                {"oil", new homeData{name = "Oil Samples", link = "/Services/OilSample/QuickOilInfo", imageLink = "images/web_sources/originals/two-test-tubes-small.jpg"} },
+                {"fuelLevels", new homeData{name = "Fuel Tank Levels", link = "/Services/FuelLevelCharts/Fuel_Levels", imageLink = "images/web_sources/originals/two-test-tubes-small.jpg" } }
                 //Add new tiles here
             };
 
@@ -55,6 +56,7 @@ namespace MODS.Pages
                     homeList.Add(dict["resplot"]);
                     homeList.Add(dict["alarms"]);
                     homeList.Add(dict["oil"]);
+                    homeList.Add(dict["fuelLevels"]);
                     break;
                 case "Engineer":
                     homeList.Add(dict["proj"]);

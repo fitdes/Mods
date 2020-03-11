@@ -1,0 +1,79 @@
+﻿var overviewOption = {
+    xAxis: {
+        type: 'category',
+        data: ['Tank 1', 'Tank 2', 'Tank 3', 'Tank 4', 'Tank 5', 'Tank 6']
+    },
+    yAxis: {
+        type: 'value'
+    },
+    legend: {
+        data: ['Volume', 'Ullage'],
+        left: 10
+    },
+    tooltip: {},
+    series: [{
+        name: 'volume',
+        data: [0, 0, 0, 0, 0, 0],
+        type: 'bar',
+        stack: 'two',
+        label: {
+            position: 'insideTop',
+            color: '#000',
+            fontSize: 14,
+            fontWeight: 'bolder',
+            show: true
+        }
+    },
+    {
+        name: 'ullage',
+        data: [0, 0, 0, 0, 0, 0],
+        type: 'bar',
+        stack: 'two'
+    }]
+};
+
+
+function overviewLoad() {
+    
+    chartHandler = echarts.init(document.getElementById('overviewChart'));
+    chartHandler.setOption(overviewOption);
+    fuelLevelAjax();
+    accordionMenu(0);
+}
+
+function fuelLevelsListeners() {
+    for (var i = 0; i <= 1; i++) {
+        var accordion = $(".accordionButton").eq(i);
+        let j = i;
+        //window.accordionMenuMemory[j] = false;
+        $(accordion).on("click", function () {
+            //window.accordionMenuMemory[j] = !window.accordionMenuMemory[j];
+            accordionMenu(j);
+        });
+    }
+}
+
+function drawOverview(dataArr) {
+    overviewOption.series[0].data = dataArr[0];
+    overviewOption.series[1].data = dataArr[1];
+}
+
+function fuelLevelAjax() {
+    var pathname = window.location.pathname;
+    var handler = "?handler=GetFuelLevelData";
+    var actionpath = pathname + handler;
+    $.ajax({
+        dataType: 'json',
+        url: actionpath,
+        type: 'POST',
+        headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
+        success: function (data) {
+            dataArr = $.parseJSON(data);
+            drawOverview(dataArr);
+            chartHandler.setOption(overviewOption);
+        },
+        error: function () {
+            alert("AJAX Request Failed");
+        }
+    });
+}
