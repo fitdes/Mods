@@ -2,6 +2,10 @@
     var selectedCell = "Test Cell " + sessionStorage.getItem("selectedCell");
     ajaxAddChart(1, selectedCell);
     newSectionConfig(1);
+    setTimeout(function () {
+        $("#channelDropDown_1_1").combobox();
+        //accordionMenuResize(0);
+    }, 150);
 };
 
 function newSectionConfig(section) {

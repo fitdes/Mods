@@ -219,3 +219,13 @@ hr {
 
 #holdPosition {
   transition: 1s; }
+
+.ui-autocomplete {
+  max-height: 400px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000 !important; }
+
+.autoCompleteBtn {
+  padding-top: 6px;
+  padding-bottom: 4px; }
