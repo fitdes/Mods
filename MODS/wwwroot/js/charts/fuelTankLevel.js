@@ -25,7 +25,9 @@
             fontWeight: 'bolder',
             show: true,
             formatter: function (params) {
-                return overviewOption.series[0].data[params.dataIndex];
+                var vol = overviewOption.series[0].data[params.dataIndex];
+                percent = (vol / (vol + params.value)) * 100
+                return vol + "\r\n" + percent.toFixed(2) + "%";
             }
         }
     }]
