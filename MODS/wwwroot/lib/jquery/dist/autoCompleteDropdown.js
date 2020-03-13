@@ -17,10 +17,12 @@
             this.input = $("<input>")
                 .appendTo(this.wrapper)
                 .val(value)
+                //.val("Eng_Speed")
                 .attr("title", "")
                 .attr("spellcheck", false)
-                //.addClass("custom-combobox-input ui-widget ui-widget-content dropdownLarge ui-corner-left")w
-                .addClass("globalText dropdownLarge")
+                //.attr("asp-for", "channelSelection.liveDataChannelName")
+                //.addClass("custom-combobox-input ui-widget ui-widget-content dropdownLarge ui-corner-left")
+                .addClass("globalText dropdownLarge autoInput")
                 .autocomplete({
                     delay: 0,
                     minLength: 0,
@@ -63,6 +65,12 @@
                 //.addClass("custom-combobox-toggle ui-corner-right")
                 .addClass("dropdownLarge autoCompleteBtn")
                 .removeClass("ui-button ui-widget ui-button-icon-only")
+                .position({
+                    of: $(input),
+                    my: "right center",
+                    at: "right center",
+                    collision: "none none"
+                })
                 .on("mousedown", function () {
                     wasOpen = input.autocomplete("widget").is(":visible");
                 })
@@ -117,7 +125,7 @@
 
             // Remove invalid value
             this.input
-                .val("")
+                .val("Eng_Speed")
                 .attr("title", value + " didn't match any item")
                 //.tooltip("open");
             this.element.val("");

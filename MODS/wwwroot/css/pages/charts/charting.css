@@ -226,6 +226,11 @@ hr {
   overflow-x: hidden;
   z-index: 1000 !important; }
 
+span.ui-button-icon {
+  margin-top: 0.5em; }
+
+.autoInput::-ms-clear {
+  display: none; }
+
 .autoCompleteBtn {
-  padding-top: 6px;
-  padding-bottom: 4px; }
+  background-color: transparent; }
