@@ -4,7 +4,7 @@
     newSectionConfig(1);
 };
 
-function anewSectionConfig(section) {
+function newSectionConfig(section) {
     loadDateSelectors(section);
     // var lastSection = section - 1;
     var accordionMenuNum = (section - 1) * 2;

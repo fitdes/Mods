@@ -6,6 +6,7 @@ using MODS.Pages.Services.Charting;
 using MODS.Utils.ChartingUtils.ComponentQueries;
 using MODS.Utils.TestEngDb;
 using static MODS.Pages.Services.Charting.DashModel;
+using static MODS.Pages.Services.FuelLevelCharts.Fuel_LevelsModel;
 
 namespace MODS.Tools
 {
@@ -105,6 +106,34 @@ namespace MODS.Tools
 
             //return resData;
             return resFinToJsons;
+        }
+
+        public static List<FuelLevelChartData> GetFuelLevelDataBetween(TestEngContext context, string column, string locID, string from, string to)
+        {
+            int chanId = context.FuelTankChannels
+                .Where(a => a.FuelTankChannelsName == column)
+                .Select(a => a.FuelTankChannelsId)
+                .FirstOrDefault();
+
+            DateTime _from = Convert.ToDateTime(from);
+            DateTime _to = Convert.ToDateTime(to).AddDays(1);
+            int _locId = Convert.ToInt16(locID);
+
+            List<FuelLevelChartData> chartDatas = context.FuelTankLevels
+                .Where(d => d.FuelTankDate >= _from && d.FuelTankDate <= _to && d.TankTypeId == _locId && d.FuelTankChannelsId == chanId)
+                .Select(d => new FuelLevelChartData
+                {
+                    DateTime = d.FuelTankDate,
+                    Value = Convert.ToString(d.FuelTankValue),
+                    //Label = Convert.ToString(d.LogNo),
+                    Location = Convert.ToString(d.TankTypeId),
+                    Channel = "" //unnecessary and slows query down a lot   context.LiveDataChannelNames.Where(a => a.LiveDataChannelId == chanId).Select(a => a.LiveDataChannelName).FirstOrDefault()
+                })
+                .Distinct()
+                .OrderBy(d => d.DateTime)
+                .ToList();
+
+            return chartDatas;
         }
     }
 }

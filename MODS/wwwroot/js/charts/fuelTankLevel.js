@@ -1,4 +1,9 @@
 ﻿var overviewOption = {
+    title: {
+        show: true,
+        text: "Fuel Tank Volumes\r\n(Updated: ",
+        left: "center"
+    },
     xAxis: {
         type: 'category',
         data: ['Tank 1', 'Tank 2', 'Tank 3', 'Tank 4', 'Tank 5', 'Tank 6']
@@ -39,7 +44,19 @@ function overviewLoad() {
     chartHandler = echarts.init(document.getElementById('overviewChart'));
     chartHandler.setOption(overviewOption);
     fuelLevelAjax();
-    accordionMenu(0);
+}
+
+function chartLoad() {
+    onLoad();
+    setTimeout(function () {
+        $("#cellDropDown_1_1 > option").each(function () {
+            $(this).remove();
+        });
+        for (var i = 1; i < 7; i++) {
+            var tankNo = "Tank " + i;
+            $('#cellDropDown_1_1').append("<option value='" + tankNo + "'>" + tankNo + "</option>");
+        }
+    }, 150);
 }
 
 function fuelLevelsListeners() {
@@ -59,8 +76,9 @@ function fuelLevelsListeners() {
 }
 
 function drawOverview(dataArr) {
-    overviewOption.series[0].data = dataArr[0];
-    overviewOption.series[1].data = dataArr[1];
+    overviewOption.series[0].data = dataArr[0][0];
+    overviewOption.series[1].data = dataArr[0][1];
+    overviewOption.title.text += dataArr[1] + ")"
 }
 
 function fuelLevelAjax() {
