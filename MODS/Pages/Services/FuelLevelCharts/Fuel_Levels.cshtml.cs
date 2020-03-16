@@ -42,7 +42,7 @@ namespace MODS.Pages.Services.FuelLevelCharts
                 result.Add(volumes);
                 result.Add(ullages);
             }
-            return new JsonResult(JsonConvert.SerializeObject(new List<dynamic>() { result, lastDate }));
+            return new JsonResult(JsonConvert.SerializeObject(new List<dynamic>() { result, lastDate.ToString() }));
         }
 
         public IActionResult OnPostBindChartData(string column, string locID, string from, string to)

@@ -6,6 +6,13 @@
     },
     xAxis: {
         type: 'category',
+        name: "Click on a tank to see it's volume over the last week",
+        nameLocation: 'center',
+        nameGap: 30,
+        nameTextStyle: {
+            fontWeight: 'bolder',
+            fontSize: '16'
+        },
         data: ['Tank 1', 'Tank 2', 'Tank 3', 'Tank 4', 'Tank 5', 'Tank 6']
     },
     yAxis: {
@@ -49,13 +56,28 @@ function overviewLoad() {
 function chartLoad() {
     onLoad();
     setTimeout(function () {
-        $("#cellDropDown_1_1 > option").each(function () {
-            $(this).remove();
-        });
-        for (var i = 1; i < 7; i++) {
-            var tankNo = "Tank " + i;
-            $('#cellDropDown_1_1').append("<option value='" + tankNo + "'>" + tankNo + "</option>");
+        accordionMenu(0);
+
+        var accBtns = document.getElementsByClassName("accordionButton");
+        accBtns[0].innerHTML = "Fuel Chart Config";
+        accBtns[1].innerHTML = "Fuel Chart View";
+
+        for (var series = 1; series < 4; series++) {
+            $("#cellDropDown_1_" + series + " > option").each(function () {
+                $(this).remove();
+            });
+
+            $("#chartPeriod_1_" + series).css("width", 285);
         }
+        for (var series = 1; series < 4; series++) {
+            for (var i = 1; i < 7; i++) {
+                var tankNo = "Tank " + i;
+                $('#cellDropDown_1_' + series).append("<option value='" + tankNo + "'>" + tankNo + "</option>");
+            }
+        }
+        var div = document.getElementById("chart_1");
+        var chart = echarts.init(div);
+        var p = 0;
     }, 150);
 }
 
@@ -71,7 +93,7 @@ function fuelLevelsListeners() {
     }
 
     chartHandler.on('click', function (params) {
-        var tank = params.name;
+        autoFillChart(params.name);
     })
 }
 
@@ -99,4 +121,11 @@ function fuelLevelAjax() {
             alert("AJAX Request Failed");
         }
     });
+}
+
+function autoFillChart(tank) {
+    $("#cellDropDown_1_1 option:contains(" + tank + ")").attr('selected', 'selected');
+    $("#from_1_1").datepicker("setDate", "-7");
+    $("#plot_1_1").click();
+    $("html, body").animate({ scrollTop: $(document).height() }, "slow");
 }
