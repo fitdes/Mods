@@ -48,6 +48,8 @@ namespace MODS.Pages.Services.Charting
         public ChartData Chart_Data { get; set; }
         [BindProperty]
         public LiveData Live_Data { get; set; }
+        [BindProperty]
+        public LiveDataChannelNames channelSelection { get; set; }
 
         #endregion
 

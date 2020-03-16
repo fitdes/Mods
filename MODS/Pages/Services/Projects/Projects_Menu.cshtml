@@ -1,14 +1,26 @@
-﻿@page
+﻿@page "{eng?}/{proj?}"
 @model MODS.Pages.Services.Projects.Projects_Menu
 @using MODS.Utils.FormUtils;
+@using MODS.FormsTablesLib;
 @{
     //service main menu/landing page
 
     ViewData["Title"] = "Projects Menu";
 
+    string lastPage = HttpContext.Session.GetString(GlobalSessionNames.page);
+    //HttpContext.Session.SetString("lastPage", lastPage);
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Services/Projects/Projects_Menu");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3, 4 };
+
+    string proj = string.Empty;
+    string eng = string.Empty;
+    if (lastPage == "/Services/OilSample/QuickOilInfo")
+    {
+        eng = RouteData.Values["eng"].ToString();
+        proj = RouteData.Values["proj"].ToString();
+        proj = proj.Substring(0, proj.Length < 3 ? proj.Length : 3);
+    }
 }
 
 <head>
@@ -100,7 +112,11 @@
         @Html.AntiForgeryToken()
     </form>
     <script>
-        projectsListeners();
+        var params = {
+            ProjectVal: '@proj',
+            EngineVal: '@eng'
+            };
+        projectsListeners(params);
     </script>
     @section scripts {
         @await Html.PartialAsync("_ValidationScriptsPartial")
