@@ -135,12 +135,12 @@ function SetHttpContextValues(params) {
                 engNum: params.engNum,
                 project: params.project
             },
-            //success: function () {
-            //    //window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
-            //},
-            //error: function () {
-            //    alert("AJAX Request Failed");
-            //}
+            success: function () {
+                //window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
+            },
+            error: function () {
+                alert("AJAX Request Failed");
+            }
         });
     }
 };

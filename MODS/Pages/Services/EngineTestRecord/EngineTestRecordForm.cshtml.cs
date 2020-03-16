@@ -41,11 +41,21 @@ namespace MODS.Pages.Services.EngineTestRecord
                     .OrderByDescending(x => x.EngUpdated)
                     .FirstOrDefault()
                     .EngId;
-                int oilId = context.Oil
+                int oilId;
+                try
+                {
+                    oilId = context.Oil
                     .Where(x => x.EngId == engId)
                     .OrderByDescending(x => x.OilUpdated)
                     .Single()
                     .OilId;
+                }
+                catch (Exception)
+                {
+                    oilId = 1013;
+                }
+
+
                 //save data to relevant tables (if relevant)
                 //test record
                 //assign form values to ef entity

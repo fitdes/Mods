@@ -18,7 +18,6 @@ function TestCellHistoryListeners() {
         AccordionAction(1)
     }, 250);
 
-
     GetData();
     DateRange();
 };
