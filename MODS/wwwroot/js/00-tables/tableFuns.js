@@ -6,7 +6,7 @@ var dataTableId;// = "viewTable";
 // Stores sort order
 var colSortOrder;
 // Stores filter level
-var filtLevel = "";//;"01";
+//var filtLevel = "";//;"01";
 
 // Stores last index
 var lastIndex = "";
@@ -21,55 +21,179 @@ window.filterRecRows = new Object();
 
 window.tableStore = new Object();
 
+function TableObject(tableParams) {
+    this.data = tableParams.data;
+    this.dataSource = tableParams.sqlTable;
+    this.tableElement = tableParams.tableElement;
+    this.engineId = tableParams.engineId;
+    this.onClickEvent = tableParams.onClickEvent;
+    this.callBack = tableParams.callBack;
+    this.colIsNumeric = tableParams.colIsNumeric;
+    this.uniqueValues = tableParams.uniqueValues;
+    this.filterRows = [false];
+}
+
 function BuildBasicTableJson(params) {
     var tableJson = params.data;
-    tableId = params.table_element;
-    window.tableStore[tableId] = params;
-    var filterObjectName = tableId + "_filtRows";
+    tableElement = params.tableElement;
+    window.tableStore[tableElement] = params;
+    var filterObjectName = tableElement + "_filtRows";
     window[filterObjectName] = new Object();
-    JsonToHtmlTable(params.data, tableId, params.sortColData);
-    AddClickHandlers(params.on_click_event, tableId);
-    SearchParams = {
-        tableId: tableId
-    }
-    AddSearchJson(SearchParams);
+    JsonToHtmlTable(params.data, tableElement, params.sortColData);
+    AddClickHandlers(params);
+    AddSearchJson(params);
     if (params.callBack) {
         params.callBack(params);
     }
 }
 
-function FilterTableFunJson(json) {
-    tableId = json.table_element;
-    FilterOptions();
+
+// File entry point
+function TableInit(params) {
+    // Html table element name
+    tableElement = params.tableElement;
+    if (tableElement != null) {
+        // Checks if data in columns are numeric and stores unique values
+        params = ColumnAnalysis(params);
+        // Store data in memory
+        window.tableStore[tableElement] = new TableObject(params);
+        // Main function hook
+        BuildTable(tableElement);
+        if (params.callBack) {
+            params.callBack(tableElement);
+        }
+    }
 }
 
-// Call all functions
-function FilterTableFun(tableId) {
-    //AddSearch();
-    //setTimeout(function () {
-    dataTableId = tableId;
-    FilterOptions();
-    //}, 350)
+// Core build functions
+function BuildTable(tableElement) {
+    // Build html from data
+    DataToHtml(tableElement);
+    // Click column to sort
+    SortColumn(tableElement);
+    // Add search box
+    AddSearch(tableElement);
+    // Add row click handler
+    AddRowClickers(tableElement);
 }
+
+function ColumnAnalysis(params) {
+    // Determines if column contains all numbers and stores unique values
+    // Used for filter and sort features
+    params.colIsNumeric = [];
+    params.uniqueValues = [];
+    var _columnNames = Object.keys(params.data[0]);
+    for (var _rows = 0; _rows < params.data.length; _rows++) {
+        for (var _cols = 0; _cols < _columnNames.length; _cols++) {
+            var _cellVal = params.data[_rows][_columnNames[_cols]];
+            if (_cellVal != null) {
+                if (isNaN(_cellVal)) {
+                    // Browser compatible trim()
+                    _cellVal = _cellVal.replace(/^\s\s*/, '').replace(/\s\s*$/, '');
+                }
+                params.uniqueValues[_cols] = params.uniqueValues[_cols] || [];
+                if (params.uniqueValues[_cols].indexOf(_cellVal) == -1) {
+                    params.uniqueValues[_cols].push(_cellVal);
+                    // Only need to check new values
+                    if (!isDecimal(_cellVal)) {
+                        params.colIsNumeric[_cols] = false;
+                    }
+                    else {
+                        // Only set to true if not already set to false
+                        if (params.colIsNumeric[_cols] != false) {
+                            params.colIsNumeric[_cols] = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return params;
+}
+
+
+function FilterTableFunJson(tableElement) {
+    FilterOptions(tableElement);
+}
+
 
 // *************************************************************
 // ********************                     ********************
 // ******************** STANDARD COMPONENTS ********************
 // ********************                     ********************
 // *************************************************************
-function JsonToHtmlTable(json, tableId, sortColData) {//{, elementId) {
+
+function DataToHtml(tableElement) {
+    // Grab element
+    var _tabEl = document.getElementById(tableElement);
+    // Clear current contents
+    _tabEl.innerHTML = '';
+    // Pull data for easy referencing
+    var _data = window.tableStore[tableElement].data;
+    // Get column names
+    var _columns = Object.keys(_data[0]);
+    // Create table headers
+    ColumnHeaders(_columns, tableElement);
+    // Loop through rows
+    for (var r_ = 0; r_ < _data.length; r_++) {
+        var _row = $('<tr/>');
+        var r = r_;
+        // Determine if a sort has been carried out
+        if (window.tableStore[tableElement]["SortColData"]) {
+            r = window.tableStore[tableElement]["SortColData"][r_][0];
+        }
+        // Loop through columns
+        for (var c = 0; c < _columns.length; c++) {
+            var _thisColumn = _columns[c];
+            var _value = _data[r][_thisColumn] || '';
+            _row.append($('<td/>').html(_value));
+        }
+        // Add page-specific classes
+        if (_data[r].Id != null) {
+            _row[0].className += ' id_' + _data[r].Id;
+        }
+        if ((_data[r].sameLA) && (_data[r].sameLS) && (_data[r].sameHA) && (_data[r].sameHS)) {
+            _row[0].className += ' allSame';
+        }
+        if (_data[r].id != null) {
+            _row[0].className += ' id_' + _data[r].id
+        }
+        if (_data[r].type_Id != null) {
+            _row[0].className += ' typeId_' + _data[r].type_Id
+        }
+        // Append info
+        $(_tabEl).append(_row);
+    }
+    $(_tabEl).append("</tbody>");
+}
+
+function ColumnHeaders(columns, tableElement) {
+    var _columns = [];
+    var _header = $('<tr/>');
+    for (var i = 0; i < columns.length; i++) {
+        var _col = columns[i];
+        if ($.inArray(_col, _columns) == -1 && (_col != 'Id') && (_col != 'id') && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
+            _columns.push(_col);
+            _header.append($('<th/>').html(_col.replace(/_/g, ' ')));
+        }
+    }
+    $(document.getElementById(tableElement)).append(_header);
+}
+
+//var table = window.tableStore[(params.tableElement)]["data"];
+//var colName = (Object.keys(table[0]))[column].replace(/ /g, "_");//.Name;
+
+function JsonToHtmlTable(json, tableElement, sortColData) {//{, elementId) {
     // Set element
-    var tabEl = document.getElementById(tableId);
+    var tabEl = document.getElementById(tableElement);
     // Clear current contents
     tabEl.innerHTML = '';
     // https://www.geeksforgeeks.org/how-to-convert-json-data-to-a-html-table-using-javascript-jquery/
     // Get column names
     var cols = JsonHeaders(json, tabEl);
     // Parsing the JSON table content
-
     // Copying ID column and to class (will ensure always visible despite location of Id column)
-
-    for (var iTemp = 0; iTemp < json.length; iTemp++) {
+    for (var iTemp = 0; iTemp < json.length - 1; iTemp++) {
         var row = $('<tr/>');
         var i;
         if (sortColData) {
@@ -78,11 +202,14 @@ function JsonToHtmlTable(json, tableId, sortColData) {//{, elementId) {
         else {
             i = iTemp;
         }
- 
         for (var colIndex = 0; colIndex < cols.length; colIndex++) {
             var val = json[i][cols[colIndex]];
-
+            // Replace null values with empty values
             if (val == null) val = '';
+            // Replace UNIX time with a space to remove 'T'
+            //if (val.) {
+
+            //}
             row.append($('<td/>').html(val));
         }
         // Add Id to classname to use for link handling
@@ -132,75 +259,120 @@ function ReplaceHeaderCharacters(header) { // from LINQStringBuilder.cs
     }
 }
 
-// Adds search for table TABLEID
+// Adds search for table tableElement
 // ***************************************************************************
 // *************************** Search box template ***************************
 //              <div class="filterSortDiv">
-//                  <div class="accordionTextDiv" id="TABLEID_search"></div>
+//                  <div class="accordionTextDiv" id="tableElement_search"></div>
 //              </div>
 // *************************** Search box template ***************************
 // ***************************************************************************
 
-function AddSearchJson(params) {
-    //var filterRows = window.filterEngRows;
-
-    var tableId = params.tableId;
-    var filterObjectName = tableId + "_filtRows";
-    var searchId = tableId + "_searchId";
-    var searchElement = tableId + "_search";
+function AddSearch(tableElement) {
+    var searchId = tableElement + "_searchId";
+    var searchElement = tableElement + "_search";
     // Only load if element is absent
     var isEl = document.getElementById(searchId);
-    //if (hasLoaded === false) {
     if (!isEl) {
         $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
             $("#" + searchId).on("keyup", function () {
-                // searchFunction(tableId, this);
                 var value = $(this).val().toLowerCase();
-                $("#" + tableId + " tr").not(":first").filter(function () {
+                $("#" + tableElement + " tr").not(":first").filter(function () {
                     // Filters rows not already filtered preventing "unhiding"
-                    //$(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && filterRows[$(this).closest("tr").index()] != true)
-                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window[filterObjectName][$(this).closest("tr").index()] != true)
+                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.tableStore[tableElement].filterRows[$(this).closest("tr").index()] != true)
                 });
             });
-            //$("#" + searchId).click(function () { })
         });
         // Add search box html to filterTable div
         var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Search table...'><br>";
         // Add html to search section
         $("#" + searchElement).append(filterTableHtml);
     }
-    //hasLoaded = true;
 }
-// ***************************************************************
-// ********************                       ********************
-// ******************** TABLE CLICK LISTENERS ********************
-// ********************                       ********************
-// ***************************************************************
 
-// Adds click handlers to headers and rows
-function AddClickHandlers(clickFun, tableId) {
+function AddSearchJson(params) {
+    //var tableElement = params.tableElement;
+    var tableElement = params.tableElement;
+    //var filterObjectName = tableElement + "_filtRows";
+    var searchId = tableElement + "_searchId";
+    var searchElement = tableElement + "_search";
+    //window.tableStore[tableElement].filterRows = window.tableStore[tableElement].filterRows || [];
+    // Only load if element is absent
+    var isEl = document.getElementById(searchId);
+    if (!isEl) {
+        $(document).ready(function () { // "$(document).ready(..." runs when page is ready (not necessarily loaded)
+            $("#" + searchId).on("keyup", function () {
+                // searchFunction(tableElement, this);
+                var value = $(this).val().toLowerCase();
+                $("#" + tableElement + " tr").not(":first").filter(function () {
+                    // Filters rows not already filtered preventing "unhiding"
+                    //$(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window[filterObjectName][$(this).closest("tr").index()] != true)
+                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.tableStore[tableElement].filterRows[$(this).closest("tr").index()] != true)
+                });
+            });
+        });
+        // Add search box html to filterTable div
+        var filterTableHtml = "<input class='formInput fullWidth search' id=" + searchId + " type='text' placeholder='Search table...'><br>";
+        // Add html to search section
+        $("#" + searchElement).append(filterTableHtml);
+    }
+}
+// *************************************************************
+// ******************                       ********************
+// ****************** TABLE CLICK LISTENERS ********************
+// ******************                       ********************
+// *************************************************************
+// Click column to sort
+function SortColumn(tableElement) {
     // Set element
-    var tabEl = document.getElementById(tableId);
-
-    var rows = tabEl.rows;
+    var _tabEl = document.getElementById(tableElement);
+    var _rows = _tabEl.rows;
     // Header click handler (sort)
-    var headCells = rows[0].getElementsByTagName('th');
-
+    var headCells = _rows[0].getElementsByTagName('th');
     for (var i = 0; i < headCells.length; i++) {
         // New array to hold unique entries
         var colArray = [];
         // Simple sort function
         headCells[i].onclick = function () {
             return function () {
-                var col = this.cellIndex;
-                SortTable(tabEl, col);
+                var column = this.cellIndex;
+                SortTable(tableElement, column);
+            };
+        }(headCells[i]);
+    }
+}
+
+function AddRowClickers(tableElement) {
+    // Set element
+    var _tabEl = document.getElementById(tableElement);
+    var _rows = _tabEl.rows;
+    for (var i = 0; i < _rows.length; i++) {
+        _rows[i]
+    }
+}
+
+// Adds click handlers to headers and rows
+function AddClickHandlers(tableElement) {//clickFun, tableElement) {
+    // Set element
+    var _tabEl = document.getElementById(tableElement);
+    var _rows = _tabEl.rows;
+    // Header click handler (sort)
+    var headCells = _rows[0].getElementsByTagName('th');
+    for (var i = 0; i < headCells.length; i++) {
+        // New array to hold unique entries
+        var colArray = [];
+        // Simple sort function
+        headCells[i].onclick = function () {
+            return function () {
+                var column = this.cellIndex;
+                SortTable(tableElement, column);
             };
         }(headCells[i]);
         // Add filter fields from header names
         var colIsDec = true;
         // Checks if anything in column isn't a decimal (filter by absolute value (decimal or string) or range/greatThan/lessThan (decimal))
-        for (r = 1; r < rows.length; r++) {
-            var cellVal = rows[r].cells[i].innerText;
+        for (r = 1; r < _rows.length; r++) {
+            var cellVal = _rows[r].cells[i].innerText;
 
             // Add to colArray if doesn't exist
             if (colArray.indexOf(cellVal) == -1) {
@@ -211,15 +383,18 @@ function AddClickHandlers(clickFun, tableId) {
             }
         }
         // Stores indicator for filter function type
-        window.tableSort[i] = colIsDec;
+        window.tableSort[i] = colIsDec; // DELETE
+        window.tableStore[params.tableElement].colIsNumeric = window.tableStore[params.tableElement].colIsNumeric || [];
+        window.tableStore[params.tableElement].colIsNumeric[i] = colIsDec;
         // Stores unique options in an array
         colArray = SortArray(colArray);
-        window.tableUnique[i] = colArray;
+        window.tableUnique[i] = colArray; // DELETE
+        window.tableStore[params.tableElement].uniqueValues = window.tableStore[params.tableElement].uniqueValues || [];
+        window.tableStore[params.tableElement].uniqueValues[i] = colArray;
     }
     // Row click handler with plotResData action
     for (i = 1; i < rows.length; i++) {
         rows[i].onclick = function () {
-
             //rows[i]:not('formTableLink').onclick = function () {
             return function (thisCell) {
                 var rowsNotSelected = tabEl.getElementsByTagName('tr');
@@ -229,14 +404,12 @@ function AddClickHandlers(clickFun, tableId) {
                 }
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
-
                 var id = this.className.match(/id_\d+/);
                 if (id) {
                     id = id[0].substring(3, id[0].length)
                 }
-
-                // If table is table_element: "projViewTable"
-                if (tableId === "engine_viewTable") {
+                // If table is tableElement: "projViewTable"
+                if (params.tableElement === "engine_viewTable") { // Weak point and will break if table is arranged differently
                     // Get 5 and 6th cells to put into vars for new table history
                     var engProjParams = {
                         engNum: this.cells[2].textContent,
@@ -244,17 +417,16 @@ function AddClickHandlers(clickFun, tableId) {
                     }
                     SetHttpContextValues(engProjParams);
                 }
-
                 // Post waiting message
                 var engSelEl = document.getElementById("engSelect");
                 $(engSelEl).empty();
                 var engMesEl = document.getElementById("engMessage");
                 $(engMesEl).empty();
-                $(engMesEl).append("Please wait...");
+                $(engMesEl).append("Searching database, please wait...");
                 //if (clickFun !== "" || typeof clickFun !== 'undefined') {
-                if (!$(thisCell.target).hasClass("formTableLink")) {
-                    if (clickFun) {
-                        clickFun(id);
+                if (!$(thisCell.target).hasClass("formTableLink")) { // Prevents row click event when cell contains link
+                    if (params.onClickEvent) {
+                        params.onClickEvent(id);
                     }
                 }
             };
@@ -267,101 +439,39 @@ function AddClickHandlers(clickFun, tableId) {
 // ******************** TABLE FILTER FUNCTIONS ********************
 // ********************                        ********************
 // ****************************************************************
-function AddFilterLevel(tableId) {
+function AddFilterLevel(tableElement) {
     var filter = document.getElementById("filterUsing").innerHTML;
     if (filter != "") {
-        var filtColumn = document.getElementById("chanSelect" + filtLevel).selectedIndex;
+        var filtColumn = document.getElementById("chanSelect").selectedIndex;
         filtJson = {
-            match_low: filtMin,
-            match_high: filtMax,
-            match_column: filtColumn,
-            table: tableId
+            matchLow: filtMin,
+            matchHigh: filtMax,
+            matchColumn: filtColumn,
+            tableElement: tableElement
         }
-        //FilterTable(filtMin, filtColumn, filtMax);
         FilterTableJson(filtJson);
-        //document.querySelector("#applyFilter").innerHTML = "Update filter";
     }
     else {
         alert("Please define filter.")
     }
 }
 
-function FilterTable(matchLow, columnId, matchHigh, nChars) {
-    // Will match matchLow if matchHigh is undefined, else range
-    //var rows = document.querySelector(dataTableId).rows;
-    var rows = document.getElementById(dataTableId).rows;
-
-    if (typeof columnId === "undefined" || columnId === "") {
-
-    }
-
-    for (var i = 1; i < rows.length; i++) {
-        var hideRow = false;
-        if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
-
-            var id = rows[i].className.match(/Id_\d+/);
-            if (id) {
-                var cellVal = id[0].substring(3, id[0].length)
-            }
-            //var cellVal = rows.
-        }
-        else {
-            if (typeof nChars === "undefined" || nChars === "") {
-                var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
-            }
-            else {
-                if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
-                    var nCharsTemp = matchLow.length;
-                }
-                else {
-                    var nCharsTemp = nChars;
-                }
-                var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
-            }
-        }
-        // Exact or Range
-        if (typeof matchHigh === 'undefined' || matchHigh === "") {
-            if (cellVal !== matchLow.toLowerCase()) {
-                hideRow = true;
-            }
-        }
-        else { // Use range
-            if (cellVal < matchLow || cellVal > matchHigh) {
-                hideRow = true;
-            }
-        }
-        if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
-            window.filterRecRows[i] = hideRow;
-        }
-        else {
-            window.filterEngRows[i] = hideRow;
-        }
-    }
-    ApplyTableFilter();
-}
-
 function FilterTableJson(params) {
-    var tableId = params.table;
-    var matchLow = params.match_low;
-    var matchHigh = params.match_high;
-    var columnId = params.match_column;
-    var nChars = params.match_chars;
-
-    var filterObjectName = tableId + "_filtRows";
-
+    var tableElement = params.tableElement;
+    var matchLow = params.matchLow;
+    var matchHigh = params.matchHigh;
+    var columnId = params.matchColumn;
+    var nChars = params.matchChars;
+    var filterObjectName = tableElement + "_filtRows";
     // Will match matchLow if matchHigh is undefined, else range
-    //var rows = document.querySelector(dataTableId).rows;
-    var rows = document.getElementById(tableId).rows;
-
+    var rows = document.getElementById(tableElement).rows;
     for (var i = 1; i < rows.length; i++) {
         var hideRow = false;
         if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
-
             var id = rows[i].className.match(/Id_\d+/);
             if (id) {
                 var cellVal = id[0].substring(3, id[0].length)
             }
-            //var cellVal = rows.
         }
         else {
             if (typeof nChars === "undefined" || nChars === "") {
@@ -388,31 +498,31 @@ function FilterTableJson(params) {
                 hideRow = true;
             }
         }
-        window[filterObjectName][i] = hideRow;
+        window[filterObjectName][i] = hideRow; // DELETE
+        window.tableStore[tableElement].filterRows[i] = hideRow;
     }
     ApplyTableFilter(params.table);
 }
 
-function ResetTableFilter(tableId) {
-    var rows = document.getElementById(tableId).rows;
+function ResetTableFilter(tableElement) {
+    var rows = document.getElementById(tableElement).rows;
 
-    var filterObjectName = tableId + "_filtRows";
+    var filterObjectName = tableElement + "_filtRows";
 
     for (var i = 1; i < rows.length; i++) {
         //window.filterEngRows[i] = false;
-        window[filterObjectName][i] = false;
+        // window[filterObjectName][i] = false;  // DELETE
+        window.tableStore[tableElement].filterRows[i] = false;
     }
-    ApplyTableFilter(tableId);
+    ApplyTableFilter(tableElement);
 }
 
-function ApplyTableFilter(tableId) {
-    var rows = document.getElementById(tableId).rows;
-
-    var filterObjectName = tableId + "_filtRows";
-
+function ApplyTableFilter(tableElement) {
+    var rows = document.getElementById(tableElement).rows;
+    //var filterObjectName = tableElement + "_filtRows";
     for (var i = 1; i < rows.length; i++) {
-        var toHide = window[filterObjectName][i];
-
+        //var toHide = window[filterObjectName][i];
+        var toHide = window.tableStore[tableElement].filterRows[i];
         if (toHide) {
             rows[i].style.display = "none";
         } else {
@@ -423,17 +533,17 @@ function ApplyTableFilter(tableId) {
 
 // Generates search inputs
 // Uses element with ID chanSelect to populate dropdown and define search option
-function FilterOptions() {
+function FilterOptions(tableElement) {
     // Hide previously selected filter
     var filterEl = $("#filterUsing");
     filterEl.css("visibility", "hidden");
     // Variable for header names;
     var colHeaders = [];
     // Select dropdown element
-    var dDown = document.getElementById("chanSelect" + filtLevel);
+    var dDown = document.getElementById("chanSelect");
     // Clear any previous entries
     $(dDown).empty();
-    var tabEl = document.getElementById(tableId);
+    var tabEl = document.getElementById(tableElement);
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
@@ -446,7 +556,6 @@ function FilterOptions() {
     $.each(colHeaders, function (val, text) {
         $(dDown).append(new Option(text, val));
     });
-
     // Set listeners for filter inputs
     var dDownElement = document.getElementById("chanSelect");
     // Display filter options depending on column contents
@@ -458,23 +567,20 @@ function FilterOptions() {
         }
         lastIndex = selection;
     });
-
     //##### table filter #####
     $("#applyFilter").on("click", function () {
-
-        AddFilterLevel(tableId);
+        AddFilterLevel(tableElement);
     });
     //##### reset table filter #####
     $("#resetFilter").on("click", function () {
-        ResetTableFilter(tableId);
+        ResetTableFilter(tableElement);
     });
-
-
-    //FilterOn(0);
+    // Pre-fill some info to make life easier
+    FilterOn(0, tableElement);
 }
 
 // Creates filter inputs based on selected column of table element
-function FilterOn(column) {
+function FilterOn(column, tableElement) {
     // Get elements
     var chanFiltSingleDiv = document.getElementById("chanFiltSingleDiv");
     var chanFiltRangeDiv = document.getElementById("chanFiltRangeDiv");
@@ -482,36 +588,34 @@ function FilterOn(column) {
     var dDownEl = document.getElementById("chanFiltString");
 
     //var colDropElement = $("#chanSelect" + filtLevel);
-    var colDropElement = document.getElementById("chanSelect" + filtLevel);
+    var colDropElement = document.getElementById("chanSelect");
     var colText = colDropElement.options[colDropElement.selectedIndex].text;
     //var colText = colDropElement.children("option:selected").text();
     var filterEl = $("#filterUsing");
-
     // Clear to start
     $(filterEl).empty();
     $(dDownEl).empty();
-
-    $.each(window.tableUnique[column], function (val, text) {
+    //$.each(window.tableUnique[column], function (val, text) {
+    $.each(window.tableStore[tableElement].uniqueValues[column], function (val, text) {
         $(dDownEl).append(new Option(text, val));
     });
-
     $(chanFiltSingleDiv).css("visibility", "visible");
-
     // If numeric then add filter slider
-    if (window.tableSort[column] == true) {
+    //if (window.tableSort[column] == true) {
+    if (window.tableStore[tableElement].colIsNumeric[column] === true) {
         $(chanFiltRangeDiv).css("visibility", "visible");
         // Get min and max values
-        var filtMin = Math.min.apply(Math, window.tableUnique[column]);
+        //var filtMin = Math.min.apply(Math, window.tableUnique[column]);
+        var filtMin = Math.min.apply(Math, window.tableStore[tableElement].uniqueValues[column]);
         filtMin = Math.floor(filtMin);
-        var filtMax = Math.max.apply(Math, window.tableUnique[column]);
+        //var filtMax = Math.max.apply(Math, window.tableUnique[column]);
+        var filtMax = Math.max.apply(Math, window.tableStore[tableElement].uniqueValues[column]);
         filtMax = Math.floor(filtMax + 1);
         document.getElementById("rangeTitle").innerHTML = "or Range (" + filtMin + " - " + filtMax + "):";
         // Find # decimal places for slider
-        var decPlaces = DecPlaces(window.tableUnique[column]);
+        //var decPlaces = DecPlaces(window.tableUnique[column]);
+        var decPlaces = DecPlaces(window.tableStore[tableElement].uniqueValues[column]);
         decPlaces = 1 / Math.pow(10, decPlaces);
-        //if (decPlaces < 1) {
-        //    decPlaces = 1
-        //};
         $(function () {
             $(chanFiltNumEl).slider({
                 range: true,
@@ -553,59 +657,51 @@ function SingleOptionDropdownListener(colText) {
 // ******************** TABLE SORTING FUNCTIONS ********************
 // ********************                         ********************
 // *****************************************************************
-function SortTable(tabEl, col) {
-    if (tabEl != undefined) {
-        var table, rows, switching, i, x, y, shouldSwitch;
-        //var table = tabEl;
-        var table = window.tableStore[(tabEl.id)]["data"];
-        var rows = tabEl.rows;
-        var headCells = rows[0].getElementsByTagName('th');
-        var colName = headCells[col].innerHTML.replace(/ /g,"_");
-        switching = true;
-        //rows = table.rows;
-        // Get column to sort and number
-        var sortColData = new Object();
-        for (var i = 0; i < table.length; i++) {
-            sortColData[i] = [i, table[i][colName]]
-        }
-        // Loop until no switching required
-        while (switching) {
-            switching = false;
-        //    rows = table.rows;
-            
-            for (var i = 0; i < (rows.length-2) ; i++) {
-                
-                shouldSwitch = false;
-                x = sortColData[i][1];
-                y = sortColData[i + 1][1];
-                // Determine sort order
-                if (colSortOrder === col) {
-                    if (CustomSort(y, x)) {
-                        shouldSwitch = true;
-                        break;
-                    }
-                }
-                else {
-                    if (CustomSort(x, y)) {
-                        shouldSwitch = true;
-                        break;
-                    }
+function SortTable(tableElement, column) { //onClickEvent, tableElement
+    var rows, switching, i, x, y, shouldSwitch, tempRow;
+    //var table = tabEl;
+    var _tableData = window.tableStore[tableElement]["data"];
+    var colName = (Object.keys(_tableData[0]))[column].replace(/ /g, "_");//.Name;
+    switching = true;
+    // Get column to sort and number
+    var sortColData = new Object(); // Temp object to hold relevant data for sorting
+    for (var i = 0; i < _tableData.length; i++) {
+        sortColData[i] = [i, _tableData[i][colName]]
+    }
+    var loopLength = Object.keys(sortColData).length - 1;
+    // Loop until no switching required
+    while (switching) {
+        switching = false;        
+        for (var i = 0; i < loopLength ; i++) {
+            x = sortColData[i][1];
+            y = sortColData[i + 1][1];
+            // Determine sort order
+            if (colSortOrder === column) {
+                if (CustomSort(y, x)) {
+                    shouldSwitch = true;
+                    break;
                 }
             }
-            if (shouldSwitch) {
-                var tempRow = sortColData[i];
-                //sortColData[0] = sortColData[i];
-                sortColData[i] = sortColData[i + 1];
-                sortColData[i + 1] = tempRow;
-                switching = true;
+            else {
+                if (CustomSort(x, y)) {
+                    shouldSwitch = true;
+                    break;
+                }
             }
         }
-        // Set sort order for subsequent click
-        colSortOrder = (colSortOrder === col) ? -1 : col;
-    };
+        if (shouldSwitch) {
+            shouldSwitch = false;
+            switching = true;
+            tempRow = sortColData[i];
+            sortColData[i] = sortColData[i + 1];
+            sortColData[i + 1] = tempRow;
+        }
+    }
+    // Set sort order for subsequent click
+    colSortOrder = (colSortOrder === column) ? -1 : column;
     // Rebuild table with new order
-    window.tableStore[(tabEl.id)]["sortColData"] = sortColData;
-    BuildBasicTableJson(window.tableStore[(tabEl.id)]);
+    window.tableStore[tableElement]["SortColData"] = sortColData;
+    BuildTable(tableElement);
 }
 
 function SortArray(inArray) {
@@ -653,8 +749,11 @@ function CustomSort(a, b) {
         if ((a - b) > 0) {
             return true;
         }
-    }
-    else {
+    } else if (a === null) {
+        return false;
+    } else if (b === null) {
+        return true;
+    } else {
         if (a.toLowerCase() > b.toLowerCase()) {
             return true;
         }
@@ -670,7 +769,6 @@ function isDecimal(obj) {
     if (typeof obj != 'number') {
         obj = obj.replace(/,/, "."); // Replaces all commas with decimal places if present
     }
-    
     return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }
 

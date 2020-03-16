@@ -46,17 +46,20 @@
 </head>
 <body>
 
-
-    <div style="float: right;" class="filterSortDiv">
-        <div class="accordionTextDiv" id="fuel_viewTable_search"></div>
-    </div>
-    <br />
     <div class="accordionDiv">
-        <div class="tableDiv">
-            <table class="tableDiv boost" id="fuel_viewTable" title="Click column headers to sort"></table>
+        <button class="accordionButton" type="button">Components</button>
+        <div class="accordionPanelDiv">
+            <div style="float: right;" class="filterSortDiv">
+                <div class="accordionTextDiv" id="fuel_viewTable_search"></div>
+            </div>
+            <br />
+            <div class="accordionDiv">
+                <div class="tableDiv">
+                    <table class="tableDiv boost" id="fuel_viewTable" title="Click column headers to sort"></table>
+                </div>
+            </div>
         </div>
     </div>
-
     @Html.AntiForgeryToken()
 
     <script>
@@ -65,8 +68,8 @@
             component = tables[i];
             // Generate table
             var tableJson = {
-                table_element: component + "_viewTable",
-                sql_table: component
+                tableElement: component + "_viewTable",
+                sqlTable: component
             }
             GetTableDataJson(tableJson);
         }

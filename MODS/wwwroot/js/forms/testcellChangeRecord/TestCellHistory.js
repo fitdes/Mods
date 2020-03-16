@@ -9,19 +9,31 @@ function TestCellHistoryListeners() {
         window.accordionMenuMemory[j] = false;
         $(accordion).on("click", function () {
             setTimeout(function(){
-            window.accordionMenuMemory[j] = !window.accordionMenuMemory[j];
-            accordionMenu(j);
+                AccordionAction(j);
             },150)
         });
     }
-    accordionMenu(0);
+    // Open View
+    setTimeout(function () {
+        AccordionAction(1)
+    }, 250);
 
+
+    GetData();
+    DateRange();
+};
+
+function DateRange() {
     $("#dateRangeSelect").on("change", function () {
         var selection = this.selectedIndex;
         setTimeout(function () { GetData(selection) }, 150);
-        
     });
-};
+}
+
+function AccordionAction(n) {
+    window.accordionMenuMemory[n] = !window.accordionMenuMemory[n];
+    accordionMenu(n);
+}
 
 function GetData(selection) {
     var days;
@@ -42,10 +54,10 @@ function GetData(selection) {
     }
     var table = "test_cell_history";
     var tableJson = {
-        table_element: table + "_viewTable",
-        sql_table: table,
-        days: days,
-        callBack: FilterTableFunJson
+        tableElement: table + "_viewTable",
+        sqlTable: table,
+        days: days
+//        callBack: FilterTableFunJson
     }
-    GetTableDataJson(tableJson, TestCellHistoryListeners);
+    GetTableDataJson(tableJson, DateRange);
 }

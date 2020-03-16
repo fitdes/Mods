@@ -10,8 +10,13 @@ namespace MODS.Pages.Services.Tables
     {
         public JsonResult OnPostGetTable(string tableName)
         {
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower()
+            };
+            List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
             // Get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName);
+
             return new JsonResult(tableData);
         }
 

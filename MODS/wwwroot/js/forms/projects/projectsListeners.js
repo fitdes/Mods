@@ -16,8 +16,7 @@ function projectsListeners() {
         let j = i;
         window.accordionMenuMemory[j] = false;
         $(accordion).on("click", function () {
-            window.accordionMenuMemory[j] = !window.accordionMenuMemory[j];
-            accordionMenu(j);
+            AccordionAction(j);
         });
     }
 
@@ -51,14 +50,24 @@ function projectsListeners() {
 
     // Engine info
     var tableJson = {
-        sql_table: "engine",
-        table_element: "engine_viewTable",
-        on_click_event: GenerateTrhTable,
+        sqlTable: "engine",
+        tableElement: "engine_viewTable",
+        onClickEvent: GenerateTrhTable,
         callBack: AddEngineColumns
     }
     GetTableDataJson(tableJson);
     // Set dd to first option
     projDd.selectedIndex = 0;
+
+    // Open View
+    setTimeout(function () {
+        AccordionAction(0)
+    }, 250);
+}
+
+function AccordionAction(n) {
+    window.accordionMenuMemory[n] = !window.accordionMenuMemory[n];
+    accordionMenu(n);
 }
 
 function AccordionResize(n) {
@@ -75,29 +84,30 @@ function AccordionResize(n) {
 function GenerateTrhTable(engId) {
     EngineId = engId;
     var selection = histDd.options[histDd.selectedIndex].text;
-    var tableJson = {
-        table_element: "testRecHistViewTable",
-        engine_id: EngineId
-    }   
+    var sqlTable;
     switch (selection) {
         case "Oil Service":
-            tableJson.sql_table = "oil_service";
+            sqlTable = "oil_service";
             break;
         case "Engine Health Checks":
-            tableJson.sql_table = "engine_health_checks";
+            sqlTable = "engine_health_checks";
             break;
         case "Oil Samples":
-            tableJson.sql_table = "oil_samples";
+            sqlTable = "oil_samples";
             break;
         default: //  "Test Records Only":
-            tableJson.sql_table = "test_record_history";
+            sqlTable = "test_record_history";
             break;
+    }
+    var tableJson = {
+        sqlTable: sqlTable,
+        tableElement: "testRecHistViewTable",
+        engineId: EngineId
     }
     GetTableDataJson(tableJson);
     $("#projects_testrecordhistory").css("display", "inherit");
     setTimeout(function () {
-        AccordionResize(1);
-        
+        AccordionResize(1);        
     }, 150);
 }
 

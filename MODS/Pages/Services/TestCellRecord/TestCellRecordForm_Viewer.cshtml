@@ -7,9 +7,9 @@
     //page for selecting fuel data for viewing
     ViewData["Title"] = "Test Cell Changelog Viewer";
 
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_Viewer";
 
-    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/TestCellRecord/TestCellRecordForm_MainMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/TestCellRecord/TestCellRecordForm_Viewer");
 
     //table
     //var (viewHtml, _) = TableBuild.Build("CellChangelogV3", "single");
@@ -58,81 +58,75 @@
     <title>TestCellRecordForm_Viewer</title>
 </head>
 <body>
-    <div class="accordionDiv">
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
 
-        <button class="accordionButton" type="button">Filter Table</button>
-        <div class="accordionPanelDiv">
-            <div class="configList">
-                <div class="accordionTextDiv aP_left_third">
-                    1. Select Column:
-                    <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
-                    <br />
-                    <br />
-                    <br />
-                    <br />
-                    <br />
-                </div>
-                <div class="accordionTextDiv aP_mid_third">
-                    <div id="chanFiltSingleDiv" style="visibility: hidden;">
-                        2. Choose Value:
-                        <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
-                    </div>
-                    <div id="chanFiltRangeDiv" style="visibility: hidden;">
-                        <div id="rangeTitle">(or) Range:</div>
-                        <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
-                    </div>
-                </div>
-                <div class="accordionTextDiv aP_right_third">
-                    <div style="float:right;" id="tableFilterRight" visibility: hidden;">
-                        <b style="color:red;" id="filterUsing"></b>
+            <button class="accordionButton" type="button">Filter Table</button>
+            <div class="accordionPanelDiv">
+                <div class="configList">
+                    <div class="accordionTextDiv aP_left_third">
+                        1. Select Column:
+                        <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
                         <br />
                         <br />
-                        <div>
-                            <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">3. Apply Filter</button>
+                        <br />
+                        <br />
+                        <br />
+                    </div>
+                    <div class="accordionTextDiv aP_mid_third">
+                        <div id="chanFiltSingleDiv" style="visibility: hidden;">
+                            2. Choose Value:
+                            <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
                         </div>
-                        <br />
-                        <br /><br />
-                        <div>
-                            <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Clear Filter</button>
+                        <div id="chanFiltRangeDiv" style="visibility: hidden;">
+                            <div id="rangeTitle">(or) Range:</div>
+                            <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
+                        </div>
+                    </div>
+                    <div class="accordionTextDiv aP_right_third">
+                        <div style="float:right;" id="tableFilterRight" visibility: hidden;">
+                            <b style="color:red;" id="filterUsing"></b>
+                            <br />
+                            <br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">3. Apply Filter</button>
+                            </div>
+                            <br />
+                            <br /><br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Clear Filter</button>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="accordionDiv">
-        <button class="accordionButton" type="button">Test Cell History</button>
-        <div class="accordionPanelDiv">
-            <select class="dropdownLarge globalText aP_left_third" id="dateRangeSelect">
-                <option>Past 4 weeks</option>
-                <option>Past 3 months</option>
-                <option>Past 6 months</option>
-                <option>Past year</option>
-                <option>All time</option>
-            </select>
-            @*<div  class="filterSortDiv">*@
-            <div style="float: right;" class="filterSortDiv">
-                <div id="test_cell_history_viewTable_search"></div>
-            </div>
-            <div class="accordionDiv">
-                <div class="tableDiv" style="height: 600px;">
-                    <table class="sortable cellChangeTable" id="test_cell_history_viewTable" title="Sort Table by Clicking on Column Headers"></table>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Test Cell History</button>
+            <div class="accordionPanelDiv">
+                <select class="dropdownLarge globalText aP_left_third" id="dateRangeSelect">
+                    <option>Past 4 weeks</option>
+                    <option>Past 3 months</option>
+                    <option>Past 6 months</option>
+                    <option>Past year</option>
+                    <option>All time</option>
+                </select>
+                <button class="formLinkButton" type="submit" asp-page-handler="Create" style="float: left;">Create Entry</button>
+                <div style="float: right;" class="filterSortDiv">
+                    <div id="test_cell_history_viewTable_search"></div>
+                </div>
+                <div class="accordionDiv">
+                    <div class="tableDiv" style="height: 600px;">
+                        <table class="sortable cellChangeTable" id="test_cell_history_viewTable" title="Sort Table by Clicking on Column Headers"></table>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    @Html.AntiForgeryToken()
+        @Html.AntiForgeryToken();
+    </form>
     <script>
-        GetData();
-        //var table = "test_cell_history";
-        //var tableJson = {
-        //    table_element: table + "_viewTable",
-        //    sql_table: table,
-        //    callBack: FilterTableFunJson
-        //}
-//        GetTableDataJson(tableJson, TestCellHistoryListeners);
-       // TestCellHistoryListeners();
+        TestCellHistoryListeners();
     </script>
 
     @section Scripts {

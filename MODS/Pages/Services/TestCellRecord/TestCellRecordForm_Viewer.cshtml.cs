@@ -27,6 +27,19 @@ namespace MODS.Pages.Services.TestCellRecord
             return new JsonResult(tableData);
         }
 
+        public IActionResult OnPostCreate()
+        {
+            if (ModelState.IsValid)
+            {
+                //set formtype to new
+                return new RedirectResult("/Services/TestCellRecord/TestCellRecordForm");
+            }
+            else
+            {
+                return Page();
+            }
+        }
+
         public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "CellChangelog")
         {
             var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.testCellChangelog, column), values);

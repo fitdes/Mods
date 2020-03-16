@@ -39,15 +39,7 @@
 </head>
 <body>
     <form onSubmit="return false;" method="post" autocomplete="off" spellcheck="false">
-        <div class="configList">
-            <div class="accordionDiv">
-                Component Group:
-                <select class="dropdownLarge globalText" id="residencyPlot_component_dropDown">
-                    @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
-                </select>
-            </div>
 
-        </div>
         <div class="accordionDiv">
             <button class="accordionButton" type="button">Filter Results</button>
             <div class="accordionPanelDiv">
@@ -88,23 +80,28 @@
                     </div>
                 </div>
             </div>
-            <div class="accordionDiv">
-                <div class="selectionTable aP_full" id="enterMenuViewDiv">
-                    <br />
-                    <div style="float: right;" class="filterSortDiv">
-                        <div class="accordionDiv" id="resViewTable_search"></div>
-                    </div>
-                    <br />
-                    <div class="accordionDiv">
-                        <div class="tableDiv" style="max-height:400px;">
-                            <table class="tableDiv" id="resViewTable" title="Click column headers to sort"></table>
-                        </div>
+        </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Components</button>
+            <div class="accordionPanelDiv">
+
+                <select class="dropdownLarge globalText aP_left_third" id="residencyPlot_component_dropDown">
+                    @Html.Raw(HtmlBuilder.BuildDropdown(HtmlBuilder.ResPlotComponentDropDownHTML()))
+                </select>
+
+                <div style="float: right;" class="filterSortDiv">
+                    <div class="accordionDiv" id="resViewTable_search"></div>
+                </div>
+
+                <div class="accordionDiv">
+                    <div class="tableDiv" style="max-height:400px;">
+                        <table class="tableDiv" id="resViewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
-
         </div>
-        <hr />
+
+        @*<hr />*@
         <div id="engineSelect" class="accordionTextDiv">
             <div class="accordionTextDiv" id="engMessage"></div>
             <div class="globalText aP_left_third" id="engSelect">

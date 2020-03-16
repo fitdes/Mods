@@ -27,9 +27,9 @@ function accBtns() {
 
 function makeTable() {
     var params = {
-        sql_table: "obi", // Oil Bottle Info
-        table_element: "oilViewTable",
-        successFun: autoOpen
+        sqlTable: "obi", // Oil Bottle Info
+        tableElement: "oilViewTable",
+        callBack: autoOpen
     }
     GetTableDataJson(params);
 }

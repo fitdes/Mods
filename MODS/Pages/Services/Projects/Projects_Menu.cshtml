@@ -33,28 +33,31 @@
 
 <body>
     <form method="post" autocomplete="off" spellcheck="false">
-        <div class="accordionDiv">
-            <div class="accordionTextDiv">Project Code:</div>
-            <select class="formInput" id="project_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
-            <span asp-validation-for="pro.ProjectCode"></span>
+        @*<div class="accordionDiv">
+                <div class="accordionTextDiv">Project Code:</div>
+                <select class="formInput" id="project_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
+                <span asp-validation-for="pro.ProjectCode"></span>
 
-        </div>
+            </div>*@
 
         <div class="accordionDiv">
-            <button class="accordionButton" type="button">Click entry for Test Record History</button>
+            <button class="accordionButton" type="button">UUTs</button>
             <div class="accordionPanelDiv">
+
+                <select class="dropdownLarge formInput aP_left_third" id="project_project_dropDown" asp-for="pro.ProjectCode">@Html.Raw(FormInputs.DropDowns("project_project"))</select>
+                <span asp-validation-for="pro.ProjectCode"></span>
 
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="engine_viewTable_search"></div>
                 </div>
 
-                <button class="buttonLarge" type="submit" asp-page-handler="Create" style="float: left;">New Engine</button>
+                <button class="formLinkButton" type="submit" asp-page-handler="Create" style="float: left;">Create New UUT</button>
                 <br />
                 <br />
                 <br />
                 <div class="accordionDiv">
                     <div class="tableDiv">
-                        <table class="tableDiv projects" id="engine_viewTable" title="Click column headers to sort"></table>
+                        <table class="tableDiv projects" style="height: 400px;" id="engine_viewTable" title="Click column headers to sort"></table>
                     </div>
                 </div>
             </div>
@@ -64,16 +67,13 @@
 
             <button class="accordionButton" type="button">Test Record History</button>
             <div class="accordionPanelDiv">
-                <select class="formInput" style="width: 30%; float: left;" id="projects_testRecordHistory_dropDown">
+                <select class="dropdownLarge formInput aP_left_third" style="width: 30%; float: left;" id="projects_testRecordHistory_dropDown">
                     <option>Test Records Only</option>
                     <option>Engine Health Checks</option>
                     <option>Oil Samples</option>
                     <option>Oil Service</option>
                 </select>
-
-
-                <button class="buttonLarge" style="margin-left: 4px;" type="submit" asp-page-handler="TestRecord">Update</button>
-
+                <button class="formLinkButton" style="margin-left: 4px;" type="submit" asp-page-handler="TestRecord">Create New Entry</button>
                 <div style="float: right;" class="filterSortDiv">
                     <div class="accordionTextDiv" id="testRecHistViewTable_search"></div>
                 </div>

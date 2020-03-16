@@ -18,9 +18,9 @@ function componentListeners(componentArray) {
 
         // Generate table
         var tableJson = {
-            table_element: component + "_viewTable",
+            tableElement: component + "_viewTable",
             callBack: AddComponentColumns,
-            sql_table: component
+            sqlTable: component
         }
         GetTableDataJson(tableJson);
     }
