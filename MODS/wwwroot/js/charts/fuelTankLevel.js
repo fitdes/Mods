@@ -35,12 +35,7 @@
             color: '#000',
             fontsize: 16,
             fontWeight: 'bolder',
-            show: true,
-            formatter: function (params) {
-                var vol = overviewOption.series[0].data[params.dataIndex];
-                percent = (vol / (vol + params.value)) * 100
-                return vol + "\r\n" + percent.toFixed(2) + "%";
-            }
+            show: true
         }
     }]
 };
@@ -98,9 +93,14 @@ function fuelLevelsListeners() {
 }
 
 function drawOverview(dataArr) {
-    overviewOption.series[0].data = dataArr[0][0];
-    overviewOption.series[1].data = dataArr[0][1];
-    overviewOption.title.text += dataArr[1] + ")"
+    overviewOption.series[0].data = dataArr[1][0];
+    overviewOption.series[1].data = dataArr[1][1];
+    overviewOption.title.text += dataArr[2] + ")";
+    overviewOption.series[1].label.formatter = function (params) {
+        var vol = overviewOption.series[0].data[params.dataIndex];
+        percent = (vol / (vol + params.value)) * 100
+        return vol + "\r\n" + percent.toFixed(2) + "%\r\n est. Empty Date: " + dataArr[0][params.dataIndex];
+    }
 }
 
 function fuelLevelAjax() {
