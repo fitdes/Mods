@@ -88,23 +88,23 @@ namespace MODS.Pages.Services.FuelLevelCharts
             foreach (List<FuelLevelChartData> tankData in weeksFuelData)
             {
                 int n = tankData.Count();
-                //long sumX = 0;
-                //double sumY = 0;
-                //double sumXX = 0;
-                //double sumYY = 0;
-                //double sumXY = 0;
-                //for (int i = 0; i < tankData.Count(); i++)
-                //{
-                //    DateTime tmpx = (DateTime)tankData[i].DateTime;
-                //    long x = tmpx.Ticks;
-                //    double y = Convert.ToDouble(tankData[i].Value);
+                double sumX = 0;
+                double sumY = 0;
+                double sumXX = 0;
+                double sumYY = 0;
+                double sumXY = 0;
+                for (int i = 0; i < tankData.Count(); i++)
+                {
+                    DateTime tmpx = (DateTime)tankData[i].DateTime;
+                    double x = tmpx.Ticks;
+                    double y = Convert.ToDouble(tankData[i].Value);
 
-                //    sumX += x;
-                //    sumY += y;
-                //    sumXX += (x * x);
-                //    sumYY += (y * y);
-                //    sumXY += (x * y);
-                //}
+                    sumX += x;
+                    sumY += y;
+                    sumXX += (x * x);
+                    sumYY += (y * y);
+                    sumXY += (x * y);
+                }
 
                 //var ssX = sumXX - ((sumX * sumX) / n);
                 //var ssY = sumYY - ((sumY * sumY) / n);
@@ -125,17 +125,17 @@ namespace MODS.Pages.Services.FuelLevelCharts
                 //var intercept = meanY - ((sCo / ssX) * meanX);
                 //var grad = sCo / ssX;
 
-                //var grad = ((n * sumXY) - (sumX * sumY)) / ((n * sumXX) - (sumX * sumX));
-                //var intercept = (sumY / n) - (grad * sumX / n);
+                var grad = ((n * sumXY) - (sumX * sumY)) / ((n * sumXX) - (sumX * sumX));
+                var intercept = (sumY / n) - (grad * sumX / n);
 
-                double y1 = Convert.ToDouble(tankData[0].Value);
-                double y2 = Convert.ToDouble(tankData[n-1].Value);
-                DateTime tmpx1 = (DateTime)tankData[0].DateTime;
-                double x1 = tmpx1.Ticks;
-                DateTime tmpx2 = (DateTime)tankData[n-1].DateTime;
-                double x2 = tmpx2.Ticks;
-                var grad = (y2 - y1) / (x2 - x1);
-                var intercept = y2 - (grad * x2);
+                //double y1 = Convert.ToDouble(tankData[0].Value);
+                //double y2 = Convert.ToDouble(tankData[n-1].Value);
+                //DateTime tmpx1 = (DateTime)tankData[0].DateTime;
+                //double x1 = tmpx1.Ticks;
+                //DateTime tmpx2 = (DateTime)tankData[n-1].DateTime;
+                //double x2 = tmpx2.Ticks;
+                //var grad = (y2 - y1) / (x2 - x1);
+                //var intercept = y2 - (grad * x2);
 
                 long emptyTicks = (long)(-(intercept) / grad);
                 DateTime emptyDate = new DateTime(emptyTicks);

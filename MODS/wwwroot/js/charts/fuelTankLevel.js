@@ -6,12 +6,17 @@
     },
     xAxis: {
         type: 'category',
-        name: "Click on a tank to see it's volume over the last week",
+        name: "Click on a tank to see it's volume over the last week\r\n{small|(Estimated empty tank dates are based on the last weeks usage)}",
         nameLocation: 'center',
-        nameGap: 30,
+        nameGap: 25,
         nameTextStyle: {
             fontWeight: 'bolder',
-            fontSize: '16'
+            fontSize: '16',
+            rich: {
+                small: {
+                    fontsize: '12'
+                }
+            }
         },
         data: ['Tank 1', 'Tank 2', 'Tank 3', 'Tank 4', 'Tank 5', 'Tank 6']
     },
@@ -99,10 +104,17 @@ function drawOverview(dataArr) {
     overviewOption.series[1].label.formatter = function (params) {
         var vol = overviewOption.series[0].data[params.dataIndex];
         percent = (vol / (vol + params.value)) * 100
-        return vol + "\r\n" + percent.toFixed(2) + "%\r\n est. Empty Date: " + dataArr[0][params.dataIndex];
+        return vol + "\r\n" + percent.toFixed(2) + "%";
+    }
+    overviewOption.tooltip.formatter = function (params) {
+        var tank = params.name;
+        var channel = params.seriesName;
+        var value = params.value;
+        var date = dataArr[0][params.dataIndex]
+        return tank + "<br />" + channel + ": " + value + "<br />Est. Empty Date: " + date;
     }
 }
-
+ 
 function fuelLevelAjax() {
     var pathname = window.location.pathname;
     var handler = "?handler=GetFuelLevelData";
