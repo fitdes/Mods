@@ -1,4 +1,6 @@
-﻿function onLoad() {
+﻿var chartTitle;
+function onLoadChart(title) {
+    chartTitle = title;
     var selectedCell = "Test Cell " + sessionStorage.getItem("selectedCell");
     ajaxAddChart(1, selectedCell);
     newSectionConfig(1);
@@ -81,6 +83,7 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax, locID) {
     // Store in data object
     var data = new Object();
     data.seriesName = channel;
+    data.location = locID;
     data.datetimeValues = datetimeArray;
     data.dataValues = dataArray;
     data.labels = labelArray;
@@ -134,7 +137,7 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax, locID) {
     // Configure chart options
     var option = {
         title: {
-            text: 'Live Data Chart',
+            text: chartTitle,
             x: 'center',
             align: 'right'
         },
@@ -149,7 +152,27 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax, locID) {
             }
         },
         legend: {
-            x: 'right'
+            x: 'right',
+            formatter: function (name) {
+                var legend;
+                var locLabel = "Test Cell ";
+                if (chartTitle == "Live Fuel Data Chart") {
+                    locLabel = "Tank ";
+                }
+                var objs = Object.keys(chartData);
+                for (var i = 0; i < objs.length; i++) {
+                    if (chartData[objs[i]].seriesName == name) {
+                        legend = locLabel + chartData[objs[i]].location + "\r\n" + name;
+                        break;
+                    }
+                }
+                //Object.keys(chartData).forEach((key, index) => {
+                //    if (chartData[key].seriesName == name) {
+                //        legend = locLabel + chartData[key].location + "\r\n" + name;
+                //    }
+                //});
+                return legend;
+            }
         },
         grid: {
             bottom: 60,

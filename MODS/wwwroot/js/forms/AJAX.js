@@ -285,7 +285,7 @@ function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yM
         dataType: 'json',
         success: function (retData) {
             chartHandle.hideLoading();
-            plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax, locID_dd);
+            plotChart(retData, column_dd, chartType, seriesNo, yMin, yMax, locID_dd, chartTitle);
         },
         error: function () {
             alert("AJAX request failed. Contact support");
