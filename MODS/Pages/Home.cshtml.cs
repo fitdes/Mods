@@ -50,13 +50,13 @@ namespace MODS.Pages
                     homeList.Add(dict["comp"]);
                     homeList.Add(dict["fuel"]);
                     homeList.Add(dict["charts"]);
-                    homeList.Add(dict["fuelLevels"]);
                     //homeList.Add(dict["testrecord"]);
                     homeList.Add(dict["addusers"]);
                     homeList.Add(dict["changelogs"]);
                     homeList.Add(dict["resplot"]);
                     homeList.Add(dict["alarms"]);
                     homeList.Add(dict["oil"]);
+                    homeList.Add(dict["fuelLevels"]);
                     break;
                 case "Engineer":
                     homeList.Add(dict["proj"]);
