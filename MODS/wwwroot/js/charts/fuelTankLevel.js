@@ -38,9 +38,15 @@
         label: {
             position: 'top',
             color: '#000',
-            fontsize: 16,
+            fontSize: 12,
             fontWeight: 'bolder',
-            show: true
+            show: true,
+            rich: {
+                a: {
+                    fontSize: 10,
+                    fontWeight: 'bolder',
+                }
+            }
         }
     }]
 };
@@ -85,9 +91,7 @@ function fuelLevelsListeners() {
     for (var i = 0; i <= 1; i++) {
         var accordion = $(".accordionButton").eq(i);
         let j = i;
-        //window.accordionMenuMemory[j] = false;
         $(accordion).on("click", function () {
-            //window.accordionMenuMemory[j] = !window.accordionMenuMemory[j];
             accordionMenu(j);
         });
     }
@@ -104,14 +108,7 @@ function drawOverview(dataArr) {
     overviewOption.series[1].label.formatter = function (params) {
         var vol = overviewOption.series[0].data[params.dataIndex];
         percent = (vol / (vol + params.value)) * 100
-        return vol + "\r\n" + percent.toFixed(2) + "%";
-    }
-    overviewOption.tooltip.formatter = function (params) {
-        var tank = params.name;
-        var channel = params.seriesName;
-        var value = params.value;
-        var date = dataArr[0][params.dataIndex]
-        return tank + "<br />" + channel + ": " + value + "<br />Est. Empty Date: " + date;
+        return vol + "\r\n" + percent.toFixed(2) + "%\r\n{a|Est. Empty Date:\r\n" + dataArr[0][params.dataIndex] + "}";
     }
 }
  
