@@ -73,7 +73,7 @@ function chartLoad() {
                 $(this).remove();
             });
 
-            $("#chartPeriod_1_" + series).css("width", 285);
+            //$("#chartPeriod_1_" + series).css("width", 285);
         }
         for (var series = 1; series < 4; series++) {
             for (var i = 1; i < 7; i++) {

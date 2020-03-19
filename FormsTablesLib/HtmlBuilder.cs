@@ -328,7 +328,7 @@ namespace MODS.FormsTablesLib
             }
             html += $"</div>";
             //html += $"<div id='ui-datepicker-div'>";
-            html += $"<div id='chartPeriod_{section}_{series}' style='visibility:{divVisibility};'>";
+            html += $"<div id='chartPeriod_{section}_{series}' class='chartPeriod' style='visibility:{divVisibility};'>";
             html += $"<input class='dateInput globalText datepicker' type='text' id='from_{section}_{series}' size='8'>";
             html += $"<text class='globalText bold'>&nbsp–&nbsp</text>";
             html += $"<input class='dateInput globalText datepicker' type='text' id='to_{section}_{series}' size='8'>";
