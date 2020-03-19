@@ -289,3 +289,22 @@ hr {
 #holdPosition {
     transition: 1s;
 }
+
+.ui-autocomplete {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 1000 !important;
+}
+
+span.ui-button-icon {
+    margin-top: 0.5em;
+}
+
+.autoInput::-ms-clear {
+    display: none;
+}
+
+.autoCompleteBtn {
+    background-color: transparent;
+}

@@ -305,7 +305,7 @@ namespace MODS.FormsTablesLib
             html += $"</select>";
             html += $"</div>";
             html += $"<div class='channelSelect globalText'>";
-            html += $"<select class='dropdownLarge globalText' id='channelDropDown_{section}_{series}'>";
+            html += $"<select class='dropdownLarge globalText ' id='channelDropDown_{section}_{series}'>";
             html += BuildDropdown(dbChannels);
             html += $"</select>";
             html += $"</div>";

@@ -52,7 +52,7 @@ namespace MODS.Utils.EngineTestRecordUtils
                 {
                     OilBottleCode = oilSamples[i].BottleCode,
                     OilMeasType = oilSamples[i].Type,
-                    OilSampleTaken = DateTime.Now.Add(oilSamples[i].TimeTaken.TimeOfDay),
+                    OilSampleTaken = oilSamples[i].TimeTaken,
                     OilMeasTestNo = oilSamples[i].TestNo,
                     EmployeeId = context.Employees
                     .Where(x => x.FirstName == name[0]

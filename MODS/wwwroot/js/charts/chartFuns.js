@@ -12,6 +12,15 @@ function newSectionConfig(section) {
     var accordionMenuNum = (section - 1) * 2;
     accordionMenu(accordionMenuNum);
     chartListeners();
+
+    setTimeout(function () {
+        for (var series = 1; series < 5; series++) {
+            var select = "#channelDropDown_" + section + "_" + series;
+            //$(select + "option[value='Eng_Speed']").attr("selected", true);
+            $(select + " option:contains(Eng_Speed)").attr('selected', 'selected');
+            $(select).combobox();
+        }
+    }, 150);
 };
 
 function loadDateSelectors(section) {
