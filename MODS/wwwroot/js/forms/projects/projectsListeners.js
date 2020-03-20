@@ -28,12 +28,13 @@ function projectsListeners() {
         else {
             var selection = projDd.options[projDd.selectedIndex].text;
             var filtParams = {
-                match_low: selection,
-                match_column: 4,
-                match_chars: 3,
+                matchLow: selection,
+                columnName: "Project_Code",
+                nChars: 3,
                 table: "engine_viewTable"
             }
-            FilterTableJson(filtParams);
+            FilterTable("engine_viewTable", projectDropDown, filtParams);
+           // FilterTable(engine_viewTable);
         }
         AccordionResize(0);
     });

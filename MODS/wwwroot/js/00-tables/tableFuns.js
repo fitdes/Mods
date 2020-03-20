@@ -79,7 +79,7 @@ function ColumnAnalysis(params) {
                     if (params.uniqueValues[_cols].indexOf(_cellVal) == -1) {
                         params.uniqueValues[_cols].push(_cellVal);
                         // Only need to check new values
-                        if (!isDecimal(_cellVal)) {
+                        if (!IsDecimal(_cellVal)) {
                             params.colIsNumeric[_cols] = false;
                         }
                         else {
@@ -109,26 +109,10 @@ function DataToHtml(tableElement) {
         var _columns = Object.keys(_data[0]);
         // Create table headers
         ColumnHeaders(_columns, tableElement);
-        // Default to show row
-        var showRow = true;
-        if (window.tableStore[tableElement].sortColData != "") {
-            var isSorted = true;
-        }
-        else {
-            var isSorted = false;
-        }
         // Loop through rows
         for (var _r = 0; _r < _data.length; _r++) {
             // Get row # from rowOrder
             var r = window.tableStore[tableElement].rowOrder[_r];
-            showRow = window.tableStore[tableElement].showRows[r];
-
-            ////////if (isSorted > 0) {
-            ////////    r = window.tableStore[tableElement].sortColData[r][0];
-            ////////    showRow = window.tableStore[tableElement].showRows[r];
-            ////////}
-            //////// If row hasn't been hidden
-
             var _row = $('<tr/>');
             // Loop through columns
             for (var c = 0; c < _columns.length; c++) {
@@ -150,15 +134,15 @@ function DataToHtml(tableElement) {
                 _row[0].className += ' typeId_' + _data[r].type_Id
             }
             //if (showRow) {
-                //// Add highlight class
-                //if (window.tableStore[tableElement].rowHighlight[r] === true) {
-                //    _row[0].className += " selected";
-                //    _row[0].style.backgroundColor = "lightblue";
-                //}
+            //// Add highlight class
+            //if (window.tableStore[tableElement].rowHighlight[r] === true) {
+            //    _row[0].className += " selected";
+            //    _row[0].style.backgroundColor = "lightblue";
+            //}
 
-                // Append info
-                $(_tabEl).append(_row);
-        //    }
+            // Append info
+            $(_tabEl).append(_row);
+            //    }
         }
         $(_tabEl).append("</tbody>");
     }
@@ -238,28 +222,15 @@ function AddRowClickHandler(tableElement) {
     var tabEl = document.getElementById(tableElement);
     var rows = tabEl.rows;
     for (var i = 0; i < rows.length; i++) {
-
-        // window.tableStore[tableElement].rowHighlight[i] = false;
         rows[i].onclick = function () {
-            //rows[i]:not('formTableLink').onclick = function () {
             return function (thisCell) {
                 var rowsFromDOM = tabEl.getElementsByTagName('tr');
-                // Store highlight
-                // window.tableStore[tableElement].rowHighlight[this.rowIndex] = true;
                 for (var row = 0; row < rowsFromDOM.length; row++) {
-                    //if (window.tableStore[tableElement].rowHighlight[row] === true) {
-
-                    //}
-                    //else {
                     rowsFromDOM[row].style.backgroundColor = "";
                     rowsFromDOM[row].classList.remove('selected');
-
-                    //             }
                 }
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
-
-
                 var id = this.className.match(/id_\d+/);
                 if (id) {
                     id = id[0].substring(3, id[0].length)
@@ -282,7 +253,6 @@ function AddRowClickHandler(tableElement) {
                 var engMesEl = document.getElementById("engMessage");
                 $(engMesEl).empty();
                 $(engMesEl).append("Searching database, please wait...");
-                //if (clickFun !== "" || typeof clickFun !== 'undefined') {
                 if (!$(thisCell.target).hasClass("formTableLink")) { // Prevents row click event when cell contains link
                     if (window.tableStore[tableElement].onClickEvent) {
                         window.tableStore[tableElement].onClickEvent(id);
@@ -293,28 +263,28 @@ function AddRowClickHandler(tableElement) {
     }
 }
 
-// Messy call required to highlight rows after column sort applied
-function RowHighlighter(tableElement) {
-    // Set element
-    var tabEl = document.getElementById(tableElement);
-    var rows = tabEl.rows;
-    for (var i = 0; i < rows.length; i++) {
-        window.tableStore[tableElement].rowHighlight[i] = "";
-        rows[i].onclick = function () {
-            //return function (thisCell) {
-            var rowsNotSelected = tabEl.getElementsByTagName('tr');
-            for (var row = 0; row < rowsNotSelected.length; row++) {
-                rowsNotSelected[row].style.backgroundColor = "";
-                rowsNotSelected[row].classList.remove('selected');
-            }
-            this.style.backgroundColor = "lightblue";
-            this.className += " selected";
-            // Store highlight
-            window.tableStore[tableElement].rowHighlight[i] = " selected";
-            //   }
-        }
-    } (rows[i]);
-}
+//// Messy call required to highlight rows after column sort applied
+//function RowHighlighter(tableElement) {
+//    // Set element
+//    var tabEl = document.getElementById(tableElement);
+//    var rows = tabEl.rows;
+//    for (var i = 0; i < rows.length; i++) {
+//        window.tableStore[tableElement].rowHighlight[i] = "";
+//        rows[i].onclick = function () {
+//            //return function (thisCell) {
+//            var rowsNotSelected = tabEl.getElementsByTagName('tr');
+//            for (var row = 0; row < rowsNotSelected.length; row++) {
+//                rowsNotSelected[row].style.backgroundColor = "";
+//                rowsNotSelected[row].classList.remove('selected');
+//            }
+//            this.style.backgroundColor = "lightblue";
+//            this.className += " selected";
+//            // Store highlight
+//            window.tableStore[tableElement].rowHighlight[i] = " selected";
+//            //   }
+//        }
+//    } (rows[i]);
+//}
 
 
 
@@ -334,43 +304,53 @@ function AddFilterItems(tableElement) {
     }
 }
 
-function AddFilterLevel(tableElement) {
-    var filter = document.getElementById("filterUsing").innerHTML;
-    if (filter != "") {
-        var filtColumn = document.getElementById("chanSelect").selectedIndex;
-        filtParams = {
-            matchLow: filtMin,
-            matchHigh: filtMax,
-            matchColumn: filtColumn,
-            tableElement: tableElement
-        }
-        FilterTable(filtParams);
+//function AddFilterLevel(tableElement) {
+//    var filter = document.getElementById("filterUsing").innerHTML;
+//    if (filter != "") {
+//        var filtColumn = document.getElementById("chanSelect").selectedIndex;
+//        filtParams = {
+//            matchLow: filtMin,
+//            matchHigh: filtMax,
+//            matchColumn: filtColumn,
+//            tableElement: tableElement
+//        }
+//        FilterTable(filtParams);
+//    }
+//    else {
+//        alert("Please define filter.")
+//    }
+//}
+
+function FilterTable(tableElement, filterElement, externalArgs) {
+    var filter;
+    if (!filterElement) {
+        filter = document.getElementById("filterUsing").innerHTML;
     }
     else {
-        alert("Please define filter.")
+        filter = document.getElementById(filterElement).innerHTML;
     }
-}
 
-function FilterTable(params) {
-    var tableElement = params.tableElement;
-    var matchLow = params.matchLow;
-    var matchHigh = params.matchHigh;
-    var columnId = params.matchColumn;
-    var nChars = params.matchChars;
-    var filterObjectName = tableElement + "_filtRows";
-    // Will match matchLow if matchHigh is undefined, else range is used
-    var rows = document.getElementById(tableElement).rows;
-    for (var i = 1; i < rows.length; i++) {
-        var showRow = true;
-        if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
-            var id = rows[i].className.match(/Id_\d+/);
-            if (id) {
-                var cellVal = id[0].substring(3, id[0].length)
-            }
+    if (filter != "") {
+        if (externalArgs) {
+            var colName = externalArgs.columnName;
+            var matchLow = externalArgs.matchLow;
+            var nChars = externalArgs.nChars;
+        } else {
+            var columnId = document.getElementById("chanSelect").selectedIndex;
+            var colDropElement = document.getElementById("chanSelect");
+            var colName = colDropElement.options[colDropElement.selectedIndex].text;
+            var matchLow = window.tableStore[tableElement].matchLow;
+            var matchHigh = window.tableStore[tableElement].matchHigh;
         }
-        else {
+        //var filterObjectName = tableElement + "_filtRows";
+        // Will match matchLow if matchHigh is undefined, else range is used
+        var showRow = true;
+        var _data = window.tableStore[tableElement].data;
+
+        for (var io = 0; io < _data.length; io++) {
+            showRow = true;
             if (typeof nChars === "undefined" || nChars === "") {
-                var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+                var cellVal = _data[io][colName].toLowerCase(); //rows[i].cells[columnId].textContent.toLowerCase();
             }
             else {
                 if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
@@ -379,24 +359,68 @@ function FilterTable(params) {
                 else {
                     var nCharsTemp = nChars;
                 }
-                var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
+                var cellVal = window.tableStore[tableElement].data[io][colName].toLowerCase().substring(0, nCharsTemp);
+                //var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
             }
-        }
-        // Exact or Range
-        if (typeof matchHigh === 'undefined' || matchHigh === "") {
-            if (cellVal !== matchLow.toLowerCase()) {
-                showRow = false;
+            // Exact or Range
+            if (typeof matchHigh === 'undefined' || matchHigh === "") {
+                if (cellVal !== matchLow.toLowerCase()) {
+                    showRow = false;
+                }
             }
-        }
-        else { // Use range
-            if (cellVal < matchLow || cellVal > matchHigh) {
-                showRow = false;
+            else { // Use range
+                if (cellVal < matchLow || cellVal > matchHigh) {
+                    showRow = false;
+                }
             }
+
+
+
+            //var rows = document.getElementById(tableElement).rows;
+
+            //for (var i = 1; i < rows.length; i++) {
+            //    showRow = true;
+
+            //    if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
+            //        var id = rows[i].className.match(/Id_\d+/);
+            //        if (id) {
+            //            var cellVal = id[0].substring(3, id[0].length)
+            //        }
+            //    }
+
+            //    else {
+            //        if (typeof nChars === "undefined" || nChars === "") {
+            //            var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
+            //        }
+            //        else {
+            //            if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
+            //                var nCharsTemp = matchLow.length;
+            //            }
+            //            else {
+            //                var nCharsTemp = nChars;
+            //            }
+            //            var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
+            //        }
+            //    }
+            //// Exact or Range
+            //if (typeof matchHigh === 'undefined' || matchHigh === "") {
+            //    if (cellVal !== matchLow.toLowerCase()) {
+            //        showRow = false;
+            //    }
+            //}
+            //else { // Use range
+            //    if (cellVal < matchLow || cellVal > matchHigh) {
+            //        showRow = false;
+            //    }
+            //}
+            //  window[filterObjectName][i] = hideRow; // DELETE
+            window.tableStore[tableElement].showRows[io] = showRow;
         }
-        //  window[filterObjectName][i] = hideRow; // DELETE
-        window.tableStore[tableElement].showRows[i - 1] = showRow;
+        //window.tableStore[tableElement].showRows[i] = showRow;
+        ApplyTableFilter(tableElement);
+    } else {
+        alert("Please choose filter value.")
     }
-    ApplyTableFilter(tableElement);
 }
 
 function ResetTableFilter(tableElement) {
@@ -408,35 +432,13 @@ function ResetTableFilter(tableElement) {
 
 function ApplyTableFilter(tableElement) {
     var rows = document.getElementById(tableElement).rows;
-    for (var r = 0; r < rows.length - 1; r++) {
-       // showRow(orderdata[1])
-
-        //if (window.tableStore[tableElement].showRows[window.tableStore[tableElement].rowOrder[r]]) {
-        if (window.tableStore[tableElement].showRows[r]) {
-        rows[r + 1].style.display = '';
+    for (var r = 1; r < rows.length; r++) { // accounts for header being row 0 whilst other arrays ignore header row
+        var actRow = (window.tableStore[tableElement].rowOrder[r-1]);
+        if (window.tableStore[tableElement].showRows[actRow]) {
+            rows[r].style.display = '';
         } else {
-            rows[r + 1].style.display = 'none';
+            rows[r].style.display = 'none';
         }
-        ////var filterObjectName = tableElement + "_filtRows";
-        //if (window.tableStore[tableElement].sortColData != "") {
-        //    var isSorted = true;
-        //}
-        //else {
-        //    var isSorted = false;
-        //}
-
-        //var i = r;
-        //if (isSorted) {
-        //    i = window.tableStore[tableElement].sortColData[r][0];
-        //    showRow = window.tableStore[tableElement].showRows[i];
-        //}
-        //var showRow = window.tableStore[tableElement].showRows[i];
-        //if (showRow) {
-        //    rows[i + 1].style.display = '';
-        //} else {
-        //    rows[i + 1].style.display = 'none';
-        //}
-
     }
 }
 
@@ -446,20 +448,11 @@ function FilterOptions(tableElement) {
     // Hide previously selected filter
     var filterEl = $("#filterUsing");
     filterEl.css("visibility", "hidden");
-    // Variable for header names;
-    var colHeaders = [];
     // Select dropdown element
     var dDown = document.getElementById("chanSelect");
     // Clear any previous entries
     $(dDown).empty();
-    var tabEl = document.getElementById(tableElement);
-    var rows = tabEl.rows;
-    // Header click handler (sort)
-    var headCells = rows[0].getElementsByTagName('th');
-    // Make list of live headers
-    for (var i = 0; i < headCells.length; i++) {
-        colHeaders.push(headCells[i].innerHTML);
-    };
+    var colHeaders = Object.keys(window.tableStore[tableElement].data[0]);
     // Create drop-down of headers
     var _select = $('<select>');
     $.each(colHeaders, function (val, text) {
@@ -478,7 +471,7 @@ function FilterOptions(tableElement) {
     });
     //##### table filter #####
     $("#applyFilter").on("click", function () {
-        AddFilterLevel(tableElement);
+        FilterTable(tableElement);
     });
     //##### reset table filter #####
     $("#resetFilter").on("click", function () {
@@ -496,33 +489,26 @@ function FilterOn(column, tableElement) {
     var chanFiltNumEl = document.getElementById("chanFiltSlider");
     var dDownEl = document.getElementById("chanFiltString");
 
-    //var colDropElement = $("#chanSelect" + filtLevel);
     var colDropElement = document.getElementById("chanSelect");
     var colText = colDropElement.options[colDropElement.selectedIndex].text;
-    //var colText = colDropElement.children("option:selected").text();
     var filterEl = $("#filterUsing");
     // Clear to start
     $(filterEl).empty();
     $(dDownEl).empty();
-    //$.each(window.tableUnique[column], function (val, text) {
     $.each(window.tableStore[tableElement].uniqueValues[column], function (val, text) {
         $(dDownEl).append(new Option(text, val));
     });
     $(chanFiltSingleDiv).css("visibility", "visible");
     // If numeric then add filter slider
-    //if (window.tableSort[column] == true) {
     if (window.tableStore[tableElement].colIsNumeric[column] === true) {
         $(chanFiltRangeDiv).css("visibility", "visible");
         // Get min and max values
-        //var filtMin = Math.min.apply(Math, window.tableUnique[column]);
         var filtMin = Math.min.apply(Math, window.tableStore[tableElement].uniqueValues[column]);
         filtMin = Math.floor(filtMin);
-        //var filtMax = Math.max.apply(Math, window.tableUnique[column]);
         var filtMax = Math.max.apply(Math, window.tableStore[tableElement].uniqueValues[column]);
         filtMax = Math.floor(filtMax + 1);
         document.getElementById("rangeTitle").innerHTML = "or Range (" + filtMin + " - " + filtMax + "):";
         // Find # decimal places for slider
-        //var decPlaces = DecPlaces(window.tableUnique[column]);
         var decPlaces = DecPlaces(window.tableStore[tableElement].uniqueValues[column]);
         decPlaces = 1 / Math.pow(10, decPlaces);
         $(function () {
@@ -536,7 +522,7 @@ function FilterOn(column, tableElement) {
                 slide: function (event, ui) {
                     var var1 = ui.values[0];
                     var var2 = ui.values[1];
-                    DisplayFilterSelection(colText, filterEl, var1, var2);
+                    UpdateFilterSelection(tableElement, colText, var1, var2);
                 }
             });
         });
@@ -544,46 +530,39 @@ function FilterOn(column, tableElement) {
     else {
         $(chanFiltRangeDiv).css("visibility", "hidden");
     }
-    SingleOptionDropdownListener(colText);
+    SingleOptionDropdownListener(tableElement, colText);
 }
 
-function SingleOptionDropdownListener(colText) {
+function SingleOptionDropdownListener(tableElement, colText) {
     var dDownElement = $("#chanFiltString");
-    var filterEl = $("#filterUsing");
     // Display filter options depending on column contents
     dDownElement.on("click", function () {
         var selection = dDownElement.children("option:selected").text();
-        DisplayFilterSelection(colText, filterEl, selection);
+        UpdateFilterSelection(tableElement, colText, selection);
     });
     dDownElement.on("change", function () {
         var selection = dDownElement.children("option:selected").text();
-        DisplayFilterSelection(colText, filterEl, selection);
+        UpdateFilterSelection(tableElement, colText, selection);
     });
 };
 
-// *****************************************************************
-// ********************                         ********************
-// ******************** TABLE SORTING FUNCTIONS ********************
-// ********************                         ********************
-// *****************************************************************
-function SortTable(tableElement, column) { //onClickEvent, tableElement
-    var rows, switching, i, x, y, shouldSwitch, tempRow;
-    //var table = tabEl;  
+// Sorts a table based on an input column
+function SortTable(tableElement, column) {
+    var switching, x, y, shouldSwitch, tempRow;
     var _thisData = window.tableStore[tableElement];
     var colName = (Object.keys(_thisData.data[0]))[column].replace(/ /g, "_");
     switching = true;
     // Get column to sort and number
-    var sortColData = []; // Temp object to hold relevant data for sorting
+    var sortColData = []; // Temp object to hold relevant data for sorting - speeds up process drastically (> x5)
     for (var i = 0; i < _thisData.data.length; i++) {
-        sortColData[i] = [i, _thisData.data[i][colName], _thisData.showRows[i]]
+        sortColData[i] = [i, _thisData.data[i][colName], _thisData.showRows[i]];
     }
-    var loopLength = Object.keys(sortColData).length - 1;
     // Loop until no switching required
     while (switching) {
         switching = false;
-        for (var i = 0; i < loopLength ; i++) {
-            x = sortColData[i][1];
-            y = sortColData[i + 1][1];
+        for (var i2 = 0; i2 < sortColData.length - 1; i2++) {
+            x = sortColData[i2][1];
+            y = sortColData[i2 + 1][1];
             // Determine sort order
             if (colSortOrder === column) {
                 if (CustomSort(y, x)) {
@@ -601,76 +580,43 @@ function SortTable(tableElement, column) { //onClickEvent, tableElement
         if (shouldSwitch) {
             shouldSwitch = false;
             switching = true;
-            tempRow = sortColData[i];
-            sortColData[i] = sortColData[i + 1];
-            sortColData[i + 1] = tempRow;
+            tempRow = sortColData[i2];
+            sortColData[i2] = sortColData[i2 + 1];
+            sortColData[i2 + 1] = tempRow;
         }
     }
     // Set sort order for subsequent click
     colSortOrder = (colSortOrder === column) ? -1 : column;
     // Update table order
-    for (var i = 0; i < sortColData.length; i++) {
-        window.tableStore[tableElement].rowOrder[i] = sortColData[i][0];
+    for (var i3 = 0; i3 < sortColData.length; i3++) {
+        window.tableStore[tableElement].rowOrder[i3] = sortColData[i3][0];
     }
-
-    //window.tableStore[tableElement].sortColData = sortColData;
-    //// Fill in filter row values
-    //for (var i = 0; i < Object.keys(sortColData).length; i++) {
-    //    // Get should hide or default true
-    //    if (typeof sortColData[i][2] != 'undefined') {
-    //        window.tableStore[tableElement].showRows[i] = sortColData[i][2];
-    //    } else {
-    //        window.tableStore[tableElement].showRows[i] = true;
-    //    }
-
-    //}
     BuildTable(tableElement);
-    //DataToHtml(tableElement);
-    //SortColumn(tableElement);
 }
 
-function SortArray(inArray) {
-    var switching, shouldSwitch;
-    switching = true;
-    while (switching) {
-        switching = false;
-        for (var i = 0; i < (inArray.length - 1) ; i++) {
-            shouldSwitch = false;
-            if (CustomSort(inArray[i], inArray[i + 1])) {
-                shouldSwitch = true;
-                break;
-            }
-        }
-        if (shouldSwitch) {
-            inArray.splice(i, 2, inArray[i + 1], inArray[i])
-            switching = true;
-        }
-    }
-    return inArray;
-}
 // Places users choice of filter on screen
-function DisplayFilterSelection(colText, filterEl, var1, var2) {
+function UpdateFilterSelection(tableElement, colText, var1, var2) {
+    var filterEl = $("#filterUsing");
     filterEl.css("visibility", "visible");
+    var matchLow;
+    var matchHigh;
     if (typeof (var2) == 'undefined') {
         filterEl.html(colText + " = " + var1);
-        filtMin = var1;
-        filtMax = "";
+        matchLow = var1;
+        matchHigh = "";
     }
     else {
         filterEl.html(var1 + " ≤ " + colText + " ≤ " + var2);
-        filtMin = var1;
-        filtMax = var2;
+        matchLow = var1;
+        matchHigh = var2;
     }
+    window.tableStore[tableElement].matchLow = matchLow;
+    window.tableStore[tableElement].matchHigh = matchHigh;
 }
 
-// *************************************************************
-// ********************                     ********************
-// ******************** MULTI-USE FUNCTIONS ********************
-// ********************                     ********************
-// *************************************************************
 // Determines order of strings and numbers
 function CustomSort(a, b) {
-    if (isDecimal(a) && isDecimal(b)) {
+    if (IsDecimal(a) && IsDecimal(b)) {
         if ((a - b) > 0) {
             return true;
         }
@@ -686,21 +632,21 @@ function CustomSort(a, b) {
 }
 
 // Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
-function isDecimal(obj) {
+function IsDecimal(obj) {
     if (typeof obj === 'undefined' || obj == "" || obj === null) {
-        return true; // was 'false' but this meant columns with blank entries were treated as strings by default
+        return true;
     }
     var realStringObj = obj && obj.toString();
     if (typeof obj != 'number') {
-        obj = obj.replace(/,/, "."); // Replaces all commas with decimal places if present
+        obj = obj.replace(/,/g, "."); // Replaces all commas with decimal places if present
     }
     return !jQuery.isArray(obj) && (realStringObj - parseFloat(realStringObj) + 1) >= 0;
 }
 
 // Returns max decimal places of array
 function DecPlaces(inArray) {
-    var maxPlaces = 0
     var tempPlaces;
+    var maxPlaces = 0;
     for (var i = 0; i < inArray.length; i++) {
         var thisVal = parseFloat(inArray[i]);
         if (thisVal) {
