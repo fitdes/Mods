@@ -263,36 +263,6 @@ function AddRowClickHandler(tableElement) {
     }
 }
 
-//// Messy call required to highlight rows after column sort applied
-//function RowHighlighter(tableElement) {
-//    // Set element
-//    var tabEl = document.getElementById(tableElement);
-//    var rows = tabEl.rows;
-//    for (var i = 0; i < rows.length; i++) {
-//        window.tableStore[tableElement].rowHighlight[i] = "";
-//        rows[i].onclick = function () {
-//            //return function (thisCell) {
-//            var rowsNotSelected = tabEl.getElementsByTagName('tr');
-//            for (var row = 0; row < rowsNotSelected.length; row++) {
-//                rowsNotSelected[row].style.backgroundColor = "";
-//                rowsNotSelected[row].classList.remove('selected');
-//            }
-//            this.style.backgroundColor = "lightblue";
-//            this.className += " selected";
-//            // Store highlight
-//            window.tableStore[tableElement].rowHighlight[i] = " selected";
-//            //   }
-//        }
-//    } (rows[i]);
-//}
-
-
-
-// ****************************************************************
-// ********************                        ********************
-// ******************** TABLE FILTER FUNCTIONS ********************
-// ********************                        ********************
-// ****************************************************************
 function AddFilterItems(tableElement) {
     // Only run if filter elements are found
     var chanFiltSingleDiv = document.getElementById("chanFiltSingleDiv");
@@ -303,23 +273,6 @@ function AddFilterItems(tableElement) {
         FilterOptions(tableElement);
     }
 }
-
-//function AddFilterLevel(tableElement) {
-//    var filter = document.getElementById("filterUsing").innerHTML;
-//    if (filter != "") {
-//        var filtColumn = document.getElementById("chanSelect").selectedIndex;
-//        filtParams = {
-//            matchLow: filtMin,
-//            matchHigh: filtMax,
-//            matchColumn: filtColumn,
-//            tableElement: tableElement
-//        }
-//        FilterTable(filtParams);
-//    }
-//    else {
-//        alert("Please define filter.")
-//    }
-//}
 
 function FilterTable(tableElement, filterElement, externalArgs) {
     var filter;
@@ -342,7 +295,6 @@ function FilterTable(tableElement, filterElement, externalArgs) {
             var matchLow = window.tableStore[tableElement].matchLow;
             var matchHigh = window.tableStore[tableElement].matchHigh;
         }
-        //var filterObjectName = tableElement + "_filtRows";
         // Will match matchLow if matchHigh is undefined, else range is used
         var showRow = true;
         var _data = window.tableStore[tableElement].data;
@@ -350,17 +302,16 @@ function FilterTable(tableElement, filterElement, externalArgs) {
         for (var io = 0; io < _data.length; io++) {
             showRow = true;
             if (typeof nChars === "undefined" || nChars === "") {
-                var cellVal = _data[io][colName].toLowerCase(); //rows[i].cells[columnId].textContent.toLowerCase();
+                var cellVal = _data[io][colName].toLowerCase();
             }
             else {
-                if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
+                if (matchLow.length < nChars) {
                     var nCharsTemp = matchLow.length;
                 }
                 else {
                     var nCharsTemp = nChars;
                 }
                 var cellVal = window.tableStore[tableElement].data[io][colName].toLowerCase().substring(0, nCharsTemp);
-                //var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
             }
             // Exact or Range
             if (typeof matchHigh === 'undefined' || matchHigh === "") {
@@ -373,50 +324,8 @@ function FilterTable(tableElement, filterElement, externalArgs) {
                     showRow = false;
                 }
             }
-
-
-
-            //var rows = document.getElementById(tableElement).rows;
-
-            //for (var i = 1; i < rows.length; i++) {
-            //    showRow = true;
-
-            //    if (typeof columnId === "undefined" || columnId === "") { // assume engId class filter
-            //        var id = rows[i].className.match(/Id_\d+/);
-            //        if (id) {
-            //            var cellVal = id[0].substring(3, id[0].length)
-            //        }
-            //    }
-
-            //    else {
-            //        if (typeof nChars === "undefined" || nChars === "") {
-            //            var cellVal = rows[i].cells[columnId].textContent.toLowerCase();
-            //        }
-            //        else {
-            //            if (matchLow.length < nChars) { // For arguments with shorter name than defined characters
-            //                var nCharsTemp = matchLow.length;
-            //            }
-            //            else {
-            //                var nCharsTemp = nChars;
-            //            }
-            //            var cellVal = rows[i].cells[columnId].textContent.toLowerCase().substring(0, nCharsTemp);
-            //        }
-            //    }
-            //// Exact or Range
-            //if (typeof matchHigh === 'undefined' || matchHigh === "") {
-            //    if (cellVal !== matchLow.toLowerCase()) {
-            //        showRow = false;
-            //    }
-            //}
-            //else { // Use range
-            //    if (cellVal < matchLow || cellVal > matchHigh) {
-            //        showRow = false;
-            //    }
-            //}
-            //  window[filterObjectName][i] = hideRow; // DELETE
             window.tableStore[tableElement].showRows[io] = showRow;
         }
-        //window.tableStore[tableElement].showRows[i] = showRow;
         ApplyTableFilter(tableElement);
     } else {
         alert("Please choose filter value.")
