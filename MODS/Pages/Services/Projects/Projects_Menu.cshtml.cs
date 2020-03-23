@@ -40,6 +40,9 @@ namespace MODS.Pages.Services.Projects
         {
 
 
+            //HttpContext.Session.SetString(TestRecordSessionNames.engNum, engNum);
+            //HttpContext.Session.SetString(TestRecordSessionNames.projCode, project);
+
             return new RedirectResult("/Services/EngineTestRecord/EngineTestRecordForm");
         }
 

@@ -109,7 +109,7 @@ function GenerateTrhTable(engId) {
     $("#projects_testrecordhistory").css("display", "inherit");
     setTimeout(function () {
         AccordionResize(1);        
-    }, 150);
+    }, 350);
 }
 
 function SetTarget(EngineId) {
@@ -119,6 +119,8 @@ function SetTarget(EngineId) {
         baseUrl = baseUrl + "/" + EngineId
     }
 }
+
+
 
 function SetHttpContextValues(params) {
     var engNum = params.engNum;
@@ -135,12 +137,12 @@ function SetHttpContextValues(params) {
             data: {
                 engNum: params.engNum,
                 project: params.project
-            },
-            success: function () {
-                //window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
-            },
-            error: function () {
-                alert("AJAX Request Failed");
+            //},
+            //success: function () {
+            //   // window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);
+            //},
+            //error: function () {
+            //    alert("AJAX Request Failed");
             }
         });
     }

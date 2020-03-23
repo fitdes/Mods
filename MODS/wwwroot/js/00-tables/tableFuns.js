@@ -7,6 +7,7 @@ function TableObject(tableParams) {
     this.dataSource = tableParams.sqlTable;
     this.tableElement = tableParams.tableElement;
     this.engineId = tableParams.engineId;
+    this.project = tableParams.project;
     this.onClickEvent = tableParams.onClickEvent;
     this.callBack = tableParams.callBack;
     this.colIsNumeric = tableParams.colIsNumeric;
@@ -32,8 +33,6 @@ function TableInit(params) {
         if (params.data.length > 0) {
             // Add search box
             AddSearch(tableElement);
-            //// Add row click handler
-            //AddRowClickHandler(tableElement);
             // Add table filter
             AddFilterItems(tableElement);
             if (params.callBack) {
@@ -51,8 +50,6 @@ function BuildTable(tableElement) {
     ClickColumnToSort(tableElement);
     // Add row click handler
     AddRowClickHandler(tableElement);
-    //// Highlight row on click
-    //RowHighlighter(tableElement);
 }
 
 function ColumnAnalysis(params) {
@@ -117,8 +114,10 @@ function DataToHtml(tableElement) {
             // Loop through columns
             for (var c = 0; c < _columns.length; c++) {
                 var _thisColumn = _columns[c];
-                var _value = _data[r][_thisColumn] || '';
-                _row.append($('<td/>').html(_value));
+                if ((_thisColumn != 'Id') && (_thisColumn != 'id') && (_thisColumn != 'type_Id') && (_thisColumn.indexOf('same') == -1)) {
+                    var _value = _data[r][_thisColumn] || '';
+                    _row.append($('<td/>').html(_value));
+                }
             }
             // Add page-specific classes
             if (_data[r].Id != null) {
@@ -133,21 +132,12 @@ function DataToHtml(tableElement) {
             if (_data[r].type_Id != null) {
                 _row[0].className += ' typeId_' + _data[r].type_Id
             }
-            //if (showRow) {
-            //// Add highlight class
-            //if (window.tableStore[tableElement].rowHighlight[r] === true) {
-            //    _row[0].className += " selected";
-            //    _row[0].style.backgroundColor = "lightblue";
-            //}
-
             // Append info
             $(_tabEl).append(_row);
-            //    }
         }
         $(_tabEl).append("</tbody>");
     }
     ApplyTableFilter(tableElement);
-    //window.tableStore[tableElement].sortColData = '';
 }
 
 function ColumnHeaders(columns, tableElement) {
@@ -183,7 +173,7 @@ function AddSearch(tableElement) {
                 var value = $(this).val().toLowerCase();
                 $("#" + tableElement + " tr").not(":first").filter(function () {
                     // Filters rows not already filtered preventing "unhiding"
-                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.tableStore[tableElement].showRows[$(this).closest("tr").index()] === true)
+                    $(this).toggle(($(this).text().toLowerCase().indexOf(value) > -1) && window.tableStore[tableElement].showRows[$(this).closest("tr").index() - 1] === true)
                 });
             });
         });
@@ -241,18 +231,21 @@ function AddRowClickHandler(tableElement) {
                     if (this.cells.length > 0) {
                         // Get cell info to put into vars for new table history
                         var engProjParams = {
-                            engNum: this.cells[2].textContent,
-                            project: this.cells[4].textContent
+                            engNum: this.cells[0].textContent,
+                            project: this.cells[2].textContent
                         }
                         SetHttpContextValues(engProjParams);
                     }
                 }
                 // Post waiting message
                 var engSelEl = document.getElementById("engSelect");
-                $(engSelEl).empty();
-                var engMesEl = document.getElementById("engMessage");
-                $(engMesEl).empty();
-                $(engMesEl).append("Searching database, please wait...");
+                if (engSelEl) {
+                    $(engSelEl).empty();
+                    var engMesEl = document.getElementById("engMessage");
+                    $(engMesEl).empty();
+                    $(engMesEl).append("Searching database, please wait...");
+                }
+
                 if (!$(thisCell.target).hasClass("formTableLink")) { // Prevents row click event when cell contains link
                     if (window.tableStore[tableElement].onClickEvent) {
                         window.tableStore[tableElement].onClickEvent(id);
@@ -342,7 +335,7 @@ function ResetTableFilter(tableElement) {
 function ApplyTableFilter(tableElement) {
     var rows = document.getElementById(tableElement).rows;
     for (var r = 1; r < rows.length; r++) { // accounts for header being row 0 whilst other arrays ignore header row
-        var actRow = (window.tableStore[tableElement].rowOrder[r-1]);
+        var actRow = (window.tableStore[tableElement].rowOrder[r - 1]);
         if (window.tableStore[tableElement].showRows[actRow]) {
             rows[r].style.display = '';
         } else {
