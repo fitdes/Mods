@@ -25,6 +25,7 @@ namespace MODS.Pages.Services.FuelLevelCharts
             List<List<FuelLevelChartData>> chartData = new List<List<FuelLevelChartData>>();
             List<List<decimal>> result = new List<List<decimal>>();
             DateTime lastDate;
+            List<string> fuelTypes = new List<string>();
             using (TestEngContext context = new TestEngContext())
             {
                 int ullageId = context.FuelTankChannels.Where(x => x.FuelTankChannelsName == "ULLAGE").Select(x => x.FuelTankChannelsId).FirstOrDefault();
@@ -43,11 +44,19 @@ namespace MODS.Pages.Services.FuelLevelCharts
                 }
 
                 var ullages = context.FuelTankLevels.Where(x => x.FuelTankDate == lastDate && x.FuelTankChannelsId == ullageId).Select(x => (decimal)x.FuelTankValue).ToList();
+
+                for (int i = 1; i < 7; i++)
+                {
+                    var fuelType = context.FuelType.Where(x => x.TankTypeId == i).OrderByDescending(x => x.FuelTypeId).Select(x => x.FuelType1).FirstOrDefault();
+                    fuelTypes.Add(fuelType != null ? fuelType : "Unknown");
+                }
+
                 result.Add(volumes);
                 result.Add(ullages);
+
             }
             List<string> emptyTimes = calcEmptyTime(chartData);
-            return new JsonResult(JsonConvert.SerializeObject(new List<dynamic>() { emptyTimes, result, lastDate.ToString() }));
+            return new JsonResult(JsonConvert.SerializeObject(new List<dynamic>() { fuelTypes, emptyTimes, result, lastDate.ToString() }));
         }
 
         public IActionResult OnPostBindChartData(string column, string locID, string from, string to)

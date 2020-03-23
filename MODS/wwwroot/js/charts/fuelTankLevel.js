@@ -21,7 +21,8 @@
         data: ['Tank 1', 'Tank 2', 'Tank 3', 'Tank 4', 'Tank 5', 'Tank 6']
     },
     yAxis: {
-        type: 'value'
+        type: 'value',
+        //max: 20000
     },
     tooltip: {},
     series: [{
@@ -41,6 +42,11 @@
             fontSize: 12,
             fontWeight: 'bolder',
             show: true,
+            backgroundColor: '#ffffff',
+            borderColor: '#C23531',
+            borderWidth: 2,
+            borderRadius: 4,
+            padding: 4,
             rich: {
                 a: {
                     fontSize: 10,
@@ -62,28 +68,29 @@ function overviewLoad() {
 function chartLoad() {
     onLoadChart("Live Fuel Data Chart");
     setTimeout(function () {
-        accordionMenu(0);
+        $(document).ready(function () {
+            accordionMenu(0);
 
-        var accBtns = document.getElementsByClassName("accordionButton");
-        accBtns[0].innerHTML = "Fuel Chart Config";
-        accBtns[1].innerHTML = "Fuel Chart View";
+            var accBtns = document.getElementsByClassName("accordionButton");
+            accBtns[0].innerHTML = "Fuel Chart Config";
+            accBtns[1].innerHTML = "Fuel Chart View";
 
-        for (var series = 1; series < 4; series++) {
-            $("#cellDropDown_1_" + series + " > option").each(function () {
-                $(this).remove();
-            });
+            for (var series = 1; series < 4; series++) {
+                $("#cellDropDown_1_" + series + " > option").each(function () {
+                    $(this).remove();
+                });
 
-            //$("#chartPeriod_1_" + series).css("width", 285);
-        }
-        for (var series = 1; series < 4; series++) {
-            for (var i = 1; i < 7; i++) {
-                var tankNo = "Tank " + i;
-                $('#cellDropDown_1_' + series).append("<option value='" + tankNo + "'>" + tankNo + "</option>");
+                //$("#chartPeriod_1_" + series).css("width", 285);
             }
-        }
-        var div = document.getElementById("chart_1");
-        var chart = echarts.init(div);
-        var p = 0;
+            for (var series = 1; series < 4; series++) {
+                for (var i = 1; i < 7; i++) {
+                    var tankNo = "Tank " + i;
+                    $('#cellDropDown_1_' + series).append("<option value='" + tankNo + "'>" + tankNo + "</option>");
+                }
+            }
+            var div = document.getElementById("chart_1");
+            var chart = echarts.init(div);
+        });
     }, 250);
 }
 
@@ -102,13 +109,14 @@ function fuelLevelsListeners() {
 }
 
 function drawOverview(dataArr) {
-    overviewOption.series[0].data = dataArr[1][0];
-    overviewOption.series[1].data = dataArr[1][1];
-    overviewOption.title.text += dataArr[2] + ")";
+    var fuelTypes = dataArr[0];
+    overviewOption.series[0].data = dataArr[2][0];
+    overviewOption.series[1].data = dataArr[2][1];
+    overviewOption.title.text += dataArr[3] + ")";
     overviewOption.series[1].label.formatter = function (params) {
         var vol = overviewOption.series[0].data[params.dataIndex];
         percent = (vol / (vol + params.value)) * 100
-        return vol + "\r\n" + percent.toFixed(2) + "%\r\n{a|Est. Empty Date:\r\n" + dataArr[0][params.dataIndex] + "}";
+        return vol + " - " + percent.toFixed(2) + "%\r\n{a|Fuel Type: " + fuelTypes[params.dataIndex] + "}\r\n{a|Est. Empty Date:\r\n" + dataArr[1][params.dataIndex] + "}";
     }
 }
  
