@@ -53,6 +53,9 @@ namespace MODS.Pages.Services.EngineTestRecord
                 {
                     oilId = 1104;
                 }
+                }
+
+
                 //save data to relevant tables (if relevant)
                 //test record
                 //assign form values to ef entity

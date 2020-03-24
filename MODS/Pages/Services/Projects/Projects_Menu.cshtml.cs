@@ -40,6 +40,9 @@ namespace MODS.Pages.Services.Projects
         {
 
 
+            //HttpContext.Session.SetString(TestRecordSessionNames.engNum, engNum);
+            //HttpContext.Session.SetString(TestRecordSessionNames.projCode, project);
+
             return new RedirectResult("/Services/EngineTestRecord/EngineTestRecordForm");
         }
 
@@ -59,10 +62,14 @@ namespace MODS.Pages.Services.Projects
             return FormInputs.FormInputsMain(type, target, condition1, condition2, condition3, componentNo, maxComponentNo);
         }
 
-        public JsonResult OnPostGetTable(string tableName, int? engId)
+        public JsonResult OnPostGetTable(string tableName, int engId)
         {
-            // Get desired columns and table name from tableName argument then get array of data from database
-            var tableData = TableBuildSimple.StandardTable(tableName, engId);
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower(),
+                EngineId = engId
+            };
+            List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
 
             return new JsonResult(tableData);
         }

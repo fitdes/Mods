@@ -24,18 +24,22 @@ namespace MODS.Pages.Services.Charting
         public IActionResult OnPostBindChartData(int itemId, string componentName)
         {
             List<ResFinToJson> residencyData = new List<ResFinToJson>();
-            using (TestEngContext context = new TestEngContext())
-            {
-                residencyData = ChartLinqQueries.GetResidencyData(context, itemId, componentName);
-            }
+
+            residencyData = ChartLinqQueries.GetResidencyData(itemId, componentName);
+
 
             return new JsonResult(JsonConvert.SerializeObject(residencyData, Formatting.None));
         }
 
         public JsonResult OnPostGetTable(string tableName)
         {
-            // Get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName);
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower()
+            };
+            List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
+
+            //var tableData = TableBuildSimple.JsonResult(tableName);
             return new JsonResult(tableData);
         }
 

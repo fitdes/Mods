@@ -4,6 +4,7 @@
 }
 
 function quickOilInfoListeners() {
+    accBtns();
     
     $("li .formInput").keydown(function (event) {
 

@@ -53,10 +53,22 @@ namespace MODS.Pages.Services.FuelData
                 return Page();
             }
         }
-        public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "Fuel")
+        //public JsonResult OnPostBuildTable(string sortFilter, string column, string[] values, string tableType, string tableName = "Fuel")
+        //{
+        //    var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumns, column), values);
+        //    return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+        //}
+
+        public JsonResult OnPostGetTable(string tableName)
         {
-            var (html, display) = TableBuild.Build(tableName, tableType, sortFilter, ConvertColumnNames.Convert(TableColumnLists.fuelTableColumns, column), values);
-            return new JsonResult(JsonConvert.SerializeObject(new List<string> { html, display }));
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower()
+            };
+            List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
+
+            return new JsonResult(tableData);
         }
+
     }
 }

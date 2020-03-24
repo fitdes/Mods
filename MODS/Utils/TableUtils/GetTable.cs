@@ -14,8 +14,11 @@ namespace MODS.Utils.TableUtils
     {
         public JsonResult OnPostGetTable(string tableName)
         {
-            // Get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName);
+            TableParams tableParams = new TableParams
+            {
+                TableName = tableName.ToLower()
+            };
+            List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
             return new JsonResult(tableData);
         }
     }

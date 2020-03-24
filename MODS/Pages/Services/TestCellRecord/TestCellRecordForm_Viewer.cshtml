@@ -7,70 +7,120 @@
     //page for selecting fuel data for viewing
     ViewData["Title"] = "Test Cell Changelog Viewer";
 
-    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_MainMenu";
+    ViewData["HomePage"] = "/Menus/" + HttpContext.Session.GetString(LoginSessionNames.accessLevelString) + "_Viewer";
 
-    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/TestCellRecord/TestCellRecordForm_MainMenu");
+    HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/TestCellRecord/TestCellRecordForm_Viewer");
 
     //table
-    var (viewHtml, _) = TableBuild.Build("CellChangelogV3", "single");
+    //var (viewHtml, _) = TableBuild.Build("CellChangelogV3", "single");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
 
 }
 
 <head>
+    <script type="text/javascript" src="~/js/forms/testcellChangeRecord/TestCellHistory.js"></script>
+
     <!--styling-->
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
     <link rel="stylesheet" href="~/css/formElements.min.css" />
     <link rel="stylesheet" href="~/css/pages/fuelData/fuelData.min.css" />
     <link rel="stylesheet" href="~/css/accordion.min.css" />
     <link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
     <link rel="stylesheet" href="~/css/pages/testcellChangelog/testcellChangelog.min.css" />
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
+    <link rel="stylesheet" href="~/css/pages/charts/charting.css" /> <!--Used for buttons and dropdowns-->
+    <!-- accordions -->
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+
+    <!-- table js -->
+    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
 
     <!--javascript-->
-    <script type="text/javascript" src="~/js/forms/fuelData/fuelSelector.js"></script>
-    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
-    <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
     <script type="text/javascript" src="~/js/forms/enterMenus/enterMenu.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
-
-    <script type="text/javascript" src="~/js/forms/table/tableData.js"></script>
-    <script type="text/javascript" src="~/js/forms/table/tableFunctionsLocalised.js"></script>
-    <script src="~/js/00-tables/highlightRow.js"></script>
-    <!--table functions-->
-    @*<script type="text/javascript" src="~/js/tables/tableRowHighlight.js"></script>*@
-
 
     <!-- ref jQuery ui scripts for slider inputs -->
     <script src="~/lib/jquery/dist/jquery-ui.js" type="text/javascript"></script>
     <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
 
-    <meta name="viewport" content="width=device-width" />
-    <meta http-equiv="x-ua-compatible" content="IE=9">
     <title>TestCellRecordForm_Viewer</title>
 </head>
 <body>
-    <div>
-        <div class="accordionTextDiv" id="filterTable"></div>
-        <!-- "View" or "view" is used in name, taken from "Edit" and "edit" as illustrated on next line -->
-        <div id="enterMenuViewDiv">
-            @*@Html.Raw(HtmlBuilder.BuildTableFilter("view"))*@
-            <div class="tableDiv">
-                <table class="cellChangeTable" id="viewTable" title="Sort Table by Clicking on Column Headers">@Html.Raw(viewHtml)</table>
+    <form method="post" autocomplete="off" spellcheck="false">
+        <div class="accordionDiv">
+
+            <button class="accordionButton" type="button">Filter Table</button>
+            <div class="accordionPanelDiv">
+                <div class="configList">
+                    <div class="accordionTextDiv aP_left_third">
+                        1. Select Column:
+                        <select class="dropdownLarge globalText aP_full" id="chanSelect"></select>
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                        <br />
+                    </div>
+                    <div class="accordionTextDiv aP_mid_third">
+                        <div id="chanFiltSingleDiv" style="visibility: hidden;">
+                            2. Choose Value:
+                            <select class="dropdownLarge globalText aP_full" id="chanFiltString"></select>
+                        </div>
+                        <div id="chanFiltRangeDiv" style="visibility: hidden;">
+                            <div id="rangeTitle">(or) Range:</div>
+                            <div style="margin: 12px 12px 12px 12px;" id="chanFiltSlider"></div>
+                        </div>
+                    </div>
+                    <div class="accordionTextDiv aP_right_third">
+                        <div style="float:right;" id="tableFilterRight" visibility: hidden;">
+                            <b style="color:red;" id="filterUsing"></b>
+                            <br />
+                            <br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="applyFilter">3. Apply Filter</button>
+                            </div>
+                            <br />
+                            <br /><br />
+                            <div>
+                                <button type="button" style="float:right;" class="buttonLarge filtData" id="resetFilter">Clear Filter</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+        <div class="accordionDiv">
+            <button class="accordionButton" type="button">Test Cell History</button>
+            <div class="accordionPanelDiv">
+                <select class="dropdownLarge globalText aP_left_third" id="dateRangeSelect">
+                    <option>Past 4 weeks</option>
+                    <option>Past 3 months</option>
+                    <option>Past 6 months</option>
+                    <option>Past year</option>
+                    <option>All time</option>
+                </select>
+                <button class="formLinkButton" type="submit" asp-page-handler="Create" style="float: left;">Create Entry</button>
+                <div style="float: right;" class="filterSortDiv">
+                    <div id="test_cell_history_viewTable_search"></div>
+                </div>
+                <div class="accordionDiv">
+                    <div class="tableDiv" style="height: 600px;">
+                        <table class="sortable cellChangeTable" id="test_cell_history_viewTable" title="Sort Table by Clicking on Column Headers"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-    @Html.AntiForgeryToken()
-
+        @Html.AntiForgeryToken()
+    </form>
     <script>
-        onLoad();
-        tableListeners("view");
-        generateSortFilter("view", false);
-        highlightRow("viewTable");
-        //AddSearch("viewTable");
+        TestCellHistoryListeners();
     </script>
 
     @section Scripts {
-        @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        @await Html.PartialAsync("_ValidationScriptsPartial")
     }
 </body>

@@ -53,6 +53,10 @@ function resPlotListeners() {
         let j = i;
         $(accordion).on("click", function () { accordionMenu(j) });
     }
+    // Open on load
+    setTimeout(function () {
+        accordionMenu(1)
+    }, 300);
 };
 
 function idDropDown() {
@@ -69,11 +73,10 @@ function idText() {
 
 function componentTable(compSelection) {
     var tableJson = {
-        sql_table: compSelection,
-        table_element: "resViewTable",
-        on_click_event: plotResData,
-        callBack: FilterTableFun
+        sqlTable: compSelection,
+        tableElement: "resViewTable",
+        callBack: FilterOptions,
+        onClickEvent: plotResData
     }
-    //GetTableData(compSelection, "resViewTable", plotResData, FilterTableFun);
     GetTableDataJson(tableJson);
 };

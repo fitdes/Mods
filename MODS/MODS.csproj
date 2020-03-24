@@ -7,15 +7,19 @@
   <ItemGroup>
     <Compile Remove="CodeGraphData\**" />
     <Compile Remove="Pages\Services\OilSampleData\**" />
+    <Compile Remove="Pages\Services\OilSample\**" />
     <Compile Remove="wwwroot\js\charting\**" />
     <Content Remove="CodeGraphData\**" />
     <Content Remove="Pages\Services\OilSampleData\**" />
+    <Content Remove="Pages\Services\OilSample\**" />
     <Content Remove="wwwroot\js\charting\**" />
     <EmbeddedResource Remove="CodeGraphData\**" />
     <EmbeddedResource Remove="Pages\Services\OilSampleData\**" />
+    <EmbeddedResource Remove="Pages\Services\OilSample\**" />
     <EmbeddedResource Remove="wwwroot\js\charting\**" />
     <None Remove="CodeGraphData\**" />
     <None Remove="Pages\Services\OilSampleData\**" />
+    <None Remove="Pages\Services\OilSample\**" />
     <None Remove="wwwroot\js\charting\**" />
   </ItemGroup>
 

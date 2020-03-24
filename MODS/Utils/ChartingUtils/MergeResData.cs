@@ -7,18 +7,31 @@ using System.Linq;
 
 namespace MODS.Tools
 {
+    public class SpeedLoadInfo
+    {
+        public int SpeedStep = 500;
+        public int TorqueStep = 100;
+        public int SpeedCount { get; set; }
+        public int SpeedMin { get; set; }
+        public int SpeedMax { get; set; }
+        public int TorqueCount { get; set; }
+        public int TorqueMin { get; set; }
+        public int TorqueMax { get; set; }
+    };
     public static class MergeResData
     {
+        public static string HiWorld()
+        {
+            return "Hello World!";
+        }
+
         public static List<ResFinToJson> CombineResJsonStrucs(List<EngLinkedResidencySqlResult> results)
         {
             const int global = 0;
 
-            const int trqStep = 100;
-            const int spdStep = 500;
-
             // Find max dimensions to generate equal-sized data tables
-            int spds, spdLo, spdHi, trqs, trqLo, trqHi;
-            (spds, spdLo, spdHi, trqs, trqLo, trqHi) = ArraySizing(results);
+            SpeedLoadInfo speedLoadInfo = new SpeedLoadInfo();
+            speedLoadInfo = OperatingBoundaries(results);
 
             List<ResFinToJson> summed = new List<ResFinToJson>
             {
@@ -29,7 +42,7 @@ namespace MODS.Tools
                 }
             };
 
-            summed[global].ResSqlRes = ResResults(trqLo, trqStep, trqs, spdLo, spdHi, spds, spdStep);
+            summed[global].ResSqlRes = DataDivisions(speedLoadInfo);
 
             // Create empty organised entries for the additional engines
             for (int i = 0; i < results.Count; i++)
@@ -38,7 +51,8 @@ namespace MODS.Tools
                 {
                     EngineId = results[i].EngineId,
                     EngineSerial = results[i].EngineSerial,
-                    ResSqlRes = new List<ResSqlRes>(ResResults(trqLo, trqStep, trqs, spdLo, spdHi, spds, spdStep))
+                    //ResSqlRes = new List<ResSqlRes>(ResResults(trqLo, trqStep, trqs, spdLo, spdHi, spds, spdStep))
+                    ResSqlRes = new List<ResSqlRes>(DataDivisions(speedLoadInfo))
                 });
             }
 
@@ -74,78 +88,74 @@ namespace MODS.Tools
             return summed; // https://stackoverflow.com/questions/35619073/why-change-in-one-list-affect-other-list
         }
 
-        private static (int spds, int spdLo, int spdHi, int trqs, int trqLo, int trqHi) ArraySizing(List<EngLinkedResidencySqlResult> results)
+        private static SpeedLoadInfo OperatingBoundaries(List<EngLinkedResidencySqlResult> results)
         {
-            int spds = 0;
-            int spdLo = 0;
-            int spdHi = 0;
-            int trqs = 0;
-            int trqLo = 0;
-            int trqHi = 0;
+            SpeedLoadInfo speedLoadInfo = new SpeedLoadInfo();
 
-            foreach (EngLinkedResidencySqlResult eng_item in results)
+            foreach (EngLinkedResidencySqlResult engItem in results)
             {
-                // Count and compare number of torque entries
-                int _trqs = eng_item.ResidencySqlResult.Count();
-                trqs = trqs < _trqs ? _trqs : trqs;
-
-                // Each torque grouping
-                foreach (ResidencySqlResult torque_group in eng_item.ResidencySqlResult)
+                foreach (ResidencySqlResult torqueGroup in engItem.ResidencySqlResult)
                 {
-                    int buffer = 5; // used to capture all speed steps
-                    int _spdCnt = torque_group.Speeds.Count() + buffer;
-                    spds = spds < _spdCnt ? _spdCnt : spds;
+                    // Update min and max torque values
+                    if (torqueGroup.TorqueMin < speedLoadInfo.TorqueMin)
+                        speedLoadInfo.TorqueMin = torqueGroup.TorqueMin;
+                    if (torqueGroup.TorqueMax > speedLoadInfo.TorqueMax)
+                        speedLoadInfo.TorqueMax = torqueGroup.TorqueMax;
 
-                    trqLo = trqLo > torque_group.TorqueMin ? torque_group.TorqueMin : trqLo;
-                    trqHi = trqHi < torque_group.TorqueMax ? torque_group.TorqueMax : trqHi;
-
-                    List<Speeds> speedsList = torque_group.Speeds.ToList();
-                    foreach (Speeds speed in speedsList)
+                    // Update min and max speed values
+                    foreach (Speeds speed in torqueGroup.Speeds.ToList())
                     {
-                        spdLo = spdLo > (int)speed.SpeedMin ? (int)speed.SpeedMin : spdLo;
-                        spdHi = spdHi < (int)speed.SpeedMax ? (int)speed.SpeedMax : spdHi;
+                        if (speed.SpeedMin < speedLoadInfo.SpeedMin)
+                            speedLoadInfo.SpeedMin = speed.SpeedMin;
+                        if (speed.SpeedMax > speedLoadInfo.SpeedMax)
+                            speedLoadInfo.SpeedMax = speed.SpeedMax;
                     }
                 }
             }
-            return (spds, spdLo, spdHi, trqs, trqLo, trqHi);
+            // Update speed and torque counts
+            speedLoadInfo.SpeedCount = 1 + ((speedLoadInfo.SpeedMax - speedLoadInfo.SpeedMin) / speedLoadInfo.SpeedStep);
+            speedLoadInfo.TorqueCount = 1 + ((speedLoadInfo.TorqueMax - speedLoadInfo.TorqueMin) / speedLoadInfo.TorqueStep);
+
+            return speedLoadInfo;
         }
 
-        private static List<Speeds> SpeedPlaceholder(int spdLo, int spdHi, int spds, int spdStep)
+        private static List<ResSqlRes> DataDivisions(SpeedLoadInfo speedLoadInfo)
         {
-            List<Speeds> defSpeed = new List<Speeds>();
-            for (int i = 0; i < spds + 1; i++)
+            List<ResSqlRes> returnList = new List<ResSqlRes>();
+
+            for (int i = 0; i < speedLoadInfo.TorqueCount; i++)
             {
-                int _min = spdLo + (i * spdStep);
-                int _max = spdLo + ((i + 1) * (spdStep));
-                defSpeed.Add(new Speeds()
+                int Lo = speedLoadInfo.TorqueMin + (i * speedLoadInfo.TorqueStep);
+                int Hi = speedLoadInfo.TorqueMin + ((i + 1) * (speedLoadInfo.TorqueStep));
+
+                returnList.Add(new ResSqlRes
                 {
-                    SpeedMin = _min,
-                    SpeedMax = _max,
-                    SpeedBracket = $"{_min} <> {_max}",
-                    Minutes = null
-                });
-            };
-            return defSpeed;
-        }
-
-        private static List<ResSqlRes> ResResults(int trqLo, int trqStep, int trqs, int spdLo, int spdHi, int spds, int spdStep)
-        {
-            List<ResSqlRes> _returnList = new List<ResSqlRes>();
-
-            for (int i = 0; i < trqs + 1; i++)
-            {
-                int _min = trqLo + (i * trqStep);
-                int _max = trqLo + ((i + 1) * (trqStep));
-
-                _returnList.Add(new ResSqlRes
-                {
-                    TorqueMin = _min,
-                    TorqueMax = _max,
-                    TorqueBracket = $"{_min} <> {_max}",
-                    Speeds = SpeedPlaceholder(spdLo, spdHi, spds, spdStep)
+                    TorqueMin = Lo,
+                    TorqueMax = Hi,
+                    TorqueBracket = $"{Lo} <> {Hi}",
+                    Speeds = SpeedDivisions(speedLoadInfo)
                 });
             }
-            return _returnList;
+            return returnList;
+        }
+
+        private static List<Speeds> SpeedDivisions(SpeedLoadInfo speedLoadInfo)
+        {
+            List<Speeds> returnSpeeds = new List<Speeds>();
+
+            for (int i = 0; i < speedLoadInfo.SpeedCount; i++)
+            {
+                int Lo = speedLoadInfo.SpeedMin + (i * speedLoadInfo.SpeedStep);
+                int Hi = speedLoadInfo.SpeedMin + ((i + 1) * (speedLoadInfo.SpeedStep));
+                returnSpeeds.Add(new Speeds
+                {
+                    SpeedMin = Lo,
+                    SpeedMax = Hi,
+                    SpeedBracket = $"{Lo} <> {Hi}",
+                    Minutes = null
+                });
+            }
+            return returnSpeeds;
         }
     }
 }

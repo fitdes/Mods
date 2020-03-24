@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MODS.Utils.TestEngDb;
+using Newtonsoft.Json.Serialization;
 
 namespace MODS
 {
@@ -33,7 +34,8 @@ namespace MODS
             services.AddMemoryCache();
 
             services.AddMvc()
-                .SetCompatibilityVersion(CompatibilityVersion.Version_2_1);
+                .SetCompatibilityVersion(CompatibilityVersion.Version_2_1)
+                .AddJsonOptions(options => options.SerializerSettings.ContractResolver = new DefaultContractResolver());
 
             //session storage
             services.AddSession(options =>
