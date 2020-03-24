@@ -49,10 +49,10 @@ namespace MODS.Pages.Services.EngineTestRecord
                     .OrderByDescending(x => x.OilUpdated)
                     .Single()
                     .OilId;
-                } catch (Exception)
+                }
+                catch (Exception)
                 {
                     oilId = 1104;
-                }
                 }
 
 
@@ -107,6 +107,7 @@ namespace MODS.Pages.Services.EngineTestRecord
                 }
             }
         }
+    
 
         //conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)

@@ -21,7 +21,7 @@ namespace MODS.Pages.Services.OilSample
         public JsonResult OnPostGetTable(string tableName)
         {
             // Get array of data from database
-            var tableData = TableBuildSimple.JsonResult(tableName);
+            var tableData = TableBuildSimple.StandardTable(tableName);
             return new JsonResult(tableData);
         }
     }

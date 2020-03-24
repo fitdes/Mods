@@ -141,6 +141,9 @@ namespace MODS.Utils.TableUtils
                 case "test_cell_history":
                     tableData = TestCellHistory(tableParams.Days);
                     break;
+                case "obi": // Oil Bottle Info
+                    tableData = OilBottleInfo();
+                    break;
                 default:
                     break;
             }
@@ -454,9 +457,6 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-                    case "obi": // Oil Bottle Info
-                        tableData = OilBottleInfo();
-                        break;
         private static List<dynamic> TestRecordHistory(int engId)
         {
             using (TestEngContext context = new TestEngContext())
@@ -468,8 +468,8 @@ namespace MODS.Utils.TableUtils
             }
         }
 
-            }
-        }
+
+
 
         private static List<dynamic> OilBottleInfo()
         {
@@ -493,5 +493,10 @@ namespace MODS.Utils.TableUtils
                     });
 
                 return results.ToList();
+            }
+        }
     }
 }
+
+    
+
