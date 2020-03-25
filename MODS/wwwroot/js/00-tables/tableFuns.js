@@ -458,7 +458,7 @@ function FilterOptions() {
     var dDown = document.getElementById("chanSelect" + filtLevel);
     // Clear any previous entries
     $(dDown).empty();
-    var tabEl = document.getElementById(dataTableId);
+    var tabEl = document.getElementById(dataTableId.table_element);
     var rows = tabEl.rows;
     // Header click handler (sort)
     var headCells = rows[0].getElementsByTagName('th');
