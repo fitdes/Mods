@@ -255,6 +255,10 @@ function redirectEngineConfig() {
 };
 
 function ajaxPlotLiveData(start, end, channel, location, chartType, seriesNo, yMin, yMax) {
+    if (location === 13) {
+        // Cell 13 in the database = locationType 26
+        location = 26;
+    }
     var date_from = $(start).val();
     var date_to = $(end).val();
     var column_dd = $(channel).val();
