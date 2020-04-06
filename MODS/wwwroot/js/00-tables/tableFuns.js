@@ -221,7 +221,7 @@ function AddRowClickHandler(tableElement) {
                 }
                 this.style.backgroundColor = "lightblue";
                 this.className += " selected";
-                var id = this.className.match(/id_\d+/);
+                var id = this.className.match(/id_\d+/i);
                 if (id) {
                     id = id[0].substring(3, id[0].length)
                 }

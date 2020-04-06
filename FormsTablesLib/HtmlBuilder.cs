@@ -401,7 +401,7 @@ namespace MODS.FormsTablesLib
             return html;
         }
 
-        public static List<string> CellDropDownHTML(int cellCount = 12)
+        public static List<string> CellDropDownHTML(int cellCount = 13)
         {
             // creates drop-down Test Cell list for input into BuildDropdown function
             List<string> list = new List<string>();
