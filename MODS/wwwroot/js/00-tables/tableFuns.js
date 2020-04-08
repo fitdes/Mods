@@ -114,7 +114,8 @@ function DataToHtml(tableElement) {
             // Loop through columns
             for (var c = 0; c < _columns.length; c++) {
                 var _thisColumn = _columns[c];
-                if ((_thisColumn != 'Id') && (_thisColumn != 'id') && (_thisColumn != 'type_Id') && (_thisColumn.indexOf('same') == -1)) {
+                //if ((_thisColumn != 'Id') && (_thisColumn != 'id') && (_thisColumn != 'type_Id') && (_thisColumn.indexOf('same') == -1)) {
+                if ((_thisColumn != 'type_Id') && (_thisColumn.indexOf('same') == -1)) {
                     var _value = _data[r][_thisColumn] || '';
                     _row.append($('<td/>').html(_value));
                 }
@@ -145,7 +146,8 @@ function ColumnHeaders(columns, tableElement) {
     var _header = $('<tr/>');
     for (var i = 0; i < columns.length; i++) {
         var _col = columns[i];
-        if ($.inArray(_col, _columns) == -1 && (_col != 'Id') && (_col != 'id') && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
+        //if ($.inArray(_col, _columns) == -1 && (_col != 'Id') && (_col != 'id') && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
+            if ($.inArray(_col, _columns) == -1 && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
             _columns.push(_col);
             _header.append($('<th/>').html(_col.replace(/_/g, ' ')));
         }
