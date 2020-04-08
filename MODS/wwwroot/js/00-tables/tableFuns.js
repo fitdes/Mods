@@ -15,7 +15,7 @@ function TableObject(tableParams) {
     this.sortColData = [];
     this.rowHighlight = [];
     this.showRows = tableParams.showRows;
-    this.rowOrder = tableParams.rowOrder;
+    this.rowIndex = tableParams.rowIndex;
 }
 
 // File entry point
@@ -55,16 +55,16 @@ function BuildTable(tableElement) {
 function ColumnAnalysis(params) {
     // Determines if column contains all numbers and stores unique values
     // Used for filter and sort features
-    // Also initialises .showRows and .rowOrder objects
+    // Also initialises .showRows and .rowIndex objects
     params.colIsNumeric = [];
     params.uniqueValues = [];
     params.showRows = [];
-    params.rowOrder = [];
+    params.rowIndex = [];
     if (params.data.length > 0) {
         var _columnNames = Object.keys(params.data[0]);
         for (var _rows = 0; _rows < params.data.length; _rows++) {
             params.showRows[_rows] = true;
-            params.rowOrder[_rows] = _rows;
+            params.rowIndex[_rows] = _rows;
             for (var _cols = 0; _cols < _columnNames.length; _cols++) {
                 var _cellVal = params.data[_rows][_columnNames[_cols]];
                 if (_cellVal != null) {
@@ -108,8 +108,8 @@ function DataToHtml(tableElement) {
         ColumnHeaders(_columns, tableElement);
         // Loop through rows
         for (var _r = 0; _r < _data.length; _r++) {
-            // Get row # from rowOrder
-            var r = window.tableStore[tableElement].rowOrder[_r];
+            // Get row # from rowIndex
+            var r = window.tableStore[tableElement].rowIndex[_r];
             var _row = $('<tr/>');
             // Loop through columns
             for (var c = 0; c < _columns.length; c++) {
@@ -226,13 +226,17 @@ function AddRowClickHandler(tableElement) {
                     id = id[0].substring(3, id[0].length)
                 }
                 // If table is tableElement: "projViewTable"
-                if (tableElement === "engine_viewTable") { // Weak point and will break if table is arranged differently
+                if (tableElement === "engine_viewTable") {
                     // Only run if cells contain info
                     if (this.cells.length > 0) {
+                        var _rIndex = this.rowIndex - 1;
+                        var _dIndex = window.tableStore[tableElement].rowIndex[_rIndex];
+                        var _engNum = window.tableStore[tableElement].data[_dIndex].EngNo;
+                        var _project = (window.tableStore[tableElement].data[_dIndex].Project_Code) + " " + (window.tableStore[tableElement].data[_dIndex].Engine_Type);
                         // Get cell info to put into vars for new table history
                         var engProjParams = {
-                            engNum: this.cells[0].textContent,
-                            project: this.cells[2].textContent
+                            engNum: _engNum,
+                            project: _project
                         }
                         SetHttpContextValues(engProjParams);
                     }
@@ -288,10 +292,9 @@ function FilterTable(tableElement, filterElement, externalArgs) {
             var matchLow = window.tableStore[tableElement].matchLow;
             var matchHigh = window.tableStore[tableElement].matchHigh;
         }
-        // Will match matchLow if matchHigh is undefined, else range is used
+        // Will match matchLow if matchHigh is undefined. If matchHigh is defined range is used
         var showRow = true;
         var _data = window.tableStore[tableElement].data;
-
         for (var io = 0; io < _data.length; io++) {
             showRow = true;
             if (typeof nChars === "undefined" || nChars === "") {
@@ -335,7 +338,7 @@ function ResetTableFilter(tableElement) {
 function ApplyTableFilter(tableElement) {
     var rows = document.getElementById(tableElement).rows;
     for (var r = 1; r < rows.length; r++) { // accounts for header being row 0 whilst other arrays ignore header row
-        var actRow = (window.tableStore[tableElement].rowOrder[r - 1]);
+        var actRow = (window.tableStore[tableElement].rowIndex[r - 1]);
         if (window.tableStore[tableElement].showRows[actRow]) {
             rows[r].style.display = '';
         } else {
@@ -491,7 +494,7 @@ function SortTable(tableElement, column) {
     colSortOrder = (colSortOrder === column) ? -1 : column;
     // Update table order
     for (var i3 = 0; i3 < sortColData.length; i3++) {
-        window.tableStore[tableElement].rowOrder[i3] = sortColData[i3][0];
+        window.tableStore[tableElement].rowIndex[i3] = sortColData[i3][0];
     }
     BuildTable(tableElement);
 }
@@ -533,7 +536,7 @@ function CustomSort(a, b) {
     }
 }
 
-// Efficient method to find if object is an integer or decimal -- https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
+// Efficient method to find if object is an integer or decimal -- modified from https://stackoverflow.com/questions/18082/validate-decimal-numbers-in-javascript-isnumeric
 function IsDecimal(obj) {
     if (typeof obj === 'undefined' || obj == "" || obj === null) {
         return true;

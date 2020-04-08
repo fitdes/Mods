@@ -24,6 +24,7 @@ namespace MODS.Utils.TableUtils
             public string EngNo { get; set; }
             public string Description { get; set; }
             public string Project_Code { get; set; }
+            public string Engine_Type { get; set; }
             public int Location { get; set; }
             public string Author { get; set; }
             public DateTime Updated { get; set; }
@@ -269,6 +270,7 @@ namespace MODS.Utils.TableUtils
                         EngNo = x.EngNumb,
                         Description = x.EngDesc,
                         Project_Code = x.Project.ProjectCode,
+                        Engine_Type = x.Project.EngineType,
                         Location = x.LocationTypeId,
                         Author = (x.Employee.LastName + ", " + x.Employee.FirstName),
                         Updated = x.EngUpdated,
@@ -498,5 +500,5 @@ namespace MODS.Utils.TableUtils
     }
 }
 
-    
+
 

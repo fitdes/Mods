@@ -111,7 +111,7 @@ function GenerateTrhTable(engId) {
     $("#projects_testrecordhistory").css("display", "inherit");
     setTimeout(function () {
         AccordionResize(1);        
-    }, 350);
+    }, 500);
 }
 
 function SetTarget(EngineId) {
@@ -137,8 +137,8 @@ function SetHttpContextValues(params) {
             type: 'POST',
             headers: { "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val() },
             data: {
-                engNum: params.engNum,
-                project: params.project
+                engNum: engNum,
+                project: project
             //},
             //success: function () {
             //   // window.open("/Services/EngineConfiguration/EngineConfigurationForm/upd/" + data);

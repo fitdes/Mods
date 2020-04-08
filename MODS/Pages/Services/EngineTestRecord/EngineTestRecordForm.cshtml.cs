@@ -31,6 +31,11 @@ namespace MODS.Pages.Services.EngineTestRecord
         public TestRecord_EngHealth healthCheck { get; set; }
         public List<TestRecord_EngHealthCylData> cylData { get; set; } = new List<TestRecord_EngHealthCylData>();
 
+        public void OnGet()
+        {
+            string debuggah = "wot";
+        }
+
         public void SaveData()
         {
             using (TestEngContext context = new TestEngContext())
@@ -107,7 +112,7 @@ namespace MODS.Pages.Services.EngineTestRecord
                 }
             }
         }
-    
+
 
         //conditional dropdowns and autofills --> AJAX
         public JsonResult OnPostAJAX(string type, string target, string condition1, string condition2, string condition3, int componentNo, int maxComponentNo)
