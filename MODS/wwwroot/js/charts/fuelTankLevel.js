@@ -58,8 +58,7 @@
 };
 
 
-function overviewLoad() {
-    
+function overviewLoad() {    
     chartHandler = echarts.init(document.getElementById('overviewChart'));
     chartHandler.setOption(overviewOption);
     fuelLevelAjax();

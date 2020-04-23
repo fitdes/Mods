@@ -13,7 +13,7 @@
     HttpContext.Session.SetString(GlobalSessionNames.page, "/Pages/Services/FuelData/FuelData_MainMenu");
 
     //table
-    var (viewHtml, _) = TableBuild.Build("Fuel", "single");
+    //var (viewHtml, _) = TableBuild.Build("Fuel", "single");
 
     ViewData["AccessLevels"] = new int[] { 1, 2, 3 };
 }
@@ -25,9 +25,13 @@
     <link rel="stylesheet" href="~/css/accordion.min.css" />
     <link rel="stylesheet" href="~/css/pages/enterMenus/enterMenus.min.css" />
 
+    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+
+
     <!--javascript-->
     <script type="text/javascript" src="~/js/forms/fuelData/fuelSelector.js"></script>
-    <script type="text/javascript" src="~/js/accordionMenu.js"></script>
+    <script type="text/javascript" src="~/js/00-tables/tableFuns.js"></script>
+
     <script type="text/javascript" src="~/js/forms/table/tableFunctions.js"></script>
     <script type="text/javascript" src="~/js/forms/enterMenus/enterMenu.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
@@ -42,20 +46,22 @@
     <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
 
     <meta name="viewport" content="width=device-width" />
-    <title>FuelData_FuelSelector</title>
+    <title>Fuel Data</title>
 </head>
 <body>
-
     <div class="accordionDiv">
         <button class="accordionButton" type="button">Components</button>
         <div class="accordionPanelDiv">
+
+
+
             <div style="float: right;" class="filterSortDiv">
-                <div class="accordionTextDiv" id="fuel_viewTable_search"></div>
+                <div class="accordionTextDiv" id="fuelViewTable_search"></div>
             </div>
-            <br />
+
             <div class="accordionDiv">
                 <div class="tableDiv">
-                    <table class="tableDiv boost" id="fuel_viewTable" title="Click column headers to sort"></table>
+                    <table class="tableDiv" id="fuelViewTable" title="Click column headers to sort"></table>
                 </div>
             </div>
         </div>
@@ -63,16 +69,17 @@
     @Html.AntiForgeryToken()
 
     <script>
-        var tables = ["fuel"]
-        for (var i = 0; i < tables.length; i++) {
-            component = tables[i];
-            // Generate table
-            var tableJson = {
-                tableElement: component + "_viewTable",
-                sqlTable: component
-            }
-            GetTableDataJson(tableJson);
-        }
+
+        //var tables = ["fuel"]
+        //for (var i = 0; i < tables.length; i++) {
+        //    component = tables[i];
+        //    // Generate table
+        //    var tableJson = {
+        //        tableElement: component + "_viewTable",
+        //        sqlTable: component
+        //    }
+        //    GetTableDataJson(tableJson);
+        //}
         onLoad();
         //tableListeners("view");
         //generateSortFilter("view", false);

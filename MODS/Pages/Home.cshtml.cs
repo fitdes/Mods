@@ -74,7 +74,7 @@ namespace MODS.Pages
                     break;
             }
             return new JsonResult(buildMenu.buildTileMenu(homeList, tilesPerRow));
-                    //html += $"<img src='{homeList[imageCount].imageLink}' />";
+            //html += $"<img src='{homeList[imageCount].imageLink}' />";
         }
     }
 }

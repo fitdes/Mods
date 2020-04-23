@@ -1,4 +1,7 @@
-﻿// AJAX call to BuildSimpleTable
+﻿/** AJAX call to BuildSimpleTable
+ * @callback callBack requestCallback
+ * @param {params} table get info
+ */
 function GetTableDataJson(params, callBack) {
     tableName = params.sqlTable;
     // Callback to be set to 'FilterTableFun' and is used when a filter section is required.
