@@ -6,6 +6,7 @@ using System.Linq;
 
 namespace MODS.Utils.TableUtils
 {
+    // This file needs to be deprecated and replaced with TableBuildSimple - for simplicity's sake!
     public static class TableBuild
     {
         public static (string, string) Build(string tableName, string tableType, string sortFilter = null, string column = null, string[] values = null)
