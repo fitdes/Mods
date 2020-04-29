@@ -117,7 +117,7 @@ namespace MODS.Pages.Services.Charting
         public string CellDropDownHTML()
         {
             List<string> list = new List<string>();
-            for (int i = 1; i < 13; i++)
+            for (int i = 1; i < 14; i++)
             {
                 list.Add(($"Test Cell " + i.ToString()));
             }
