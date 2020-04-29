@@ -17,14 +17,12 @@ namespace MODS.Pages.Services.FuelData
             {
                 {"newReport", new homeData{name = "Upload New_Fuel Report", link = "/Services/FuelData/FuelData_EnterForm", imageLink = "/images/web_sources/oil_drill_640x360.jpg" } },
                 {"viewReport", new homeData{name = "View Existing_Fuel Reports", link = "/Services/FuelData/FuelData_FuelSelector", imageLink = "/images/web_sources/modern-petrol-station.jpg" } },
-                {"viewLegReport", new homeData{name = "View Legacy_Fuel Reports", link = "/Services/FuelData/FuelData_FuelSelectorLegacy", imageLink = "/images/web_sources/abandoned-pump.jpg" } },
                 {"fuelLevels", new homeData{name = "Fuel Tank Levels", link = "/Services/FuelLevelCharts/Fuel_Levels", imageLink = "/images/web_sources/fuelLevel_cropped.jpg" } }
             };
             List<homeData> menuList = new List<homeData>
             {
                 dict["newReport"],
                 dict["viewReport"],
-                dict["viewLegReport"],
                 dict["fuelLevels"]
             };
 
