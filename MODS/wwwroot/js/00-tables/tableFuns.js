@@ -147,7 +147,7 @@ function ColumnHeaders(columns, tableElement) {
     for (var i = 0; i < columns.length; i++) {
         var _col = columns[i];
         //if ($.inArray(_col, _columns) == -1 && (_col != 'Id') && (_col != 'id') && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
-            if ($.inArray(_col, _columns) == -1 && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
+        if ($.inArray(_col, _columns) == -1 && (_col != 'type_Id') && (_col.indexOf('same') == -1)) {
             _columns.push(_col);
             _header.append($('<th/>').html(_col.replace(/_/g, ' ')));
         }
@@ -300,7 +300,11 @@ function FilterTable(tableElement, filterElement, externalArgs) {
         for (var io = 0; io < _data.length; io++) {
             showRow = true;
             if (typeof nChars === "undefined" || nChars === "") {
-                var cellVal = _data[io][colName].toLowerCase();
+                if (_data[io][colName]) {
+                    var cellVal = _data[io][colName].toString().toLowerCase();
+                }
+                else
+                    var cellVal = "";
             }
             else {
                 if (matchLow.length < nChars) {
