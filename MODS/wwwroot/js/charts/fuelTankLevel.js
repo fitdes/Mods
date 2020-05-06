@@ -65,6 +65,7 @@ function overviewLoad() {
 }
 
 function chartLoad() {
+
     onLoadChart("Live Fuel Data Chart");
     setTimeout(function () {
         $(document).ready(function () {
@@ -90,7 +91,7 @@ function chartLoad() {
             var div = document.getElementById("chart_1");
             var chart = echarts.init(div);
         });
-    }, 250);
+    }, 350);
 }
 
 function fuelLevelsListeners() {

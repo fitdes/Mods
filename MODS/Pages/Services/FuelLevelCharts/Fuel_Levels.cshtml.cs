@@ -120,6 +120,10 @@ namespace MODS.Pages.Services.FuelLevelCharts
 
                 long emptyTicks = (long)(-(intercept) / grad);
                 DateTime emptyDate = new DateTime(emptyTicks);
+                if (emptyDate < DateTime.Now)
+                {
+                    emptyDate = DateTime.Now;
+                }
                 list.Add(emptyDate.ToShortDateString());
             }
             return list;
