@@ -171,7 +171,11 @@ function plotChart(dataFeed, channel, plotType, seriesId, yMin, yMax, locID) {
                 var objs = Object.keys(chartData);
                 for (var i = 0; i < objs.length; i++) {
                     if (chartData[objs[i]].seriesName == name) {
-                        legend = locLabel + chartData[objs[i]].location + "\r\n" + name;
+                        let cellNum = chartData[objs[i]].location;
+                        if (cellNum === 26) { // 
+                            cellNum = 13;
+                        }
+                        legend = locLabel + cellNum + "\r\n" + name;
                         break;
                     }
                 }
