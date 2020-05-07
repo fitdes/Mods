@@ -36,7 +36,7 @@ function projectsListeners(params) {
             FilterTable("engine_viewTable", projectDropDown, filtParams);
            // FilterTable(engine_viewTable);
         }
-        AccordionResize(0);
+        AccordionResize(1);
     });
 
     // Test history table
@@ -64,7 +64,7 @@ function projectsListeners(params) {
 
     // Open View
     setTimeout(function () {
-        AccordionAction(0)
+        AccordionAction(1)
     }, 250);
 }
 
@@ -110,8 +110,8 @@ function GenerateTrhTable(engId) {
     GetTableDataJson(tableJson);
     $("#projects_testrecordhistory").css("display", "inherit");
     setTimeout(function () {
-        AccordionResize(1);        
-    }, 500);
+        AccordionResize(2);        
+    }, 1000);
 }
 
 function SetTarget(EngineId) {

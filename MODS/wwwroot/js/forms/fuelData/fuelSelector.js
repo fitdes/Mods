@@ -23,8 +23,8 @@ function onLoadFuelSelector() {
 
     // Open View
     setTimeout(function () {
-        AccordionAction(0)
-    }, 250);
+        AccordionAction(1)
+    }, 400);
 
 }
 

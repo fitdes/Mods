@@ -85,11 +85,18 @@
         </div>
     </div>
 
-    <div style="float: right;" class="filterSortDiv">
-        <div class="accordionTextDiv" id="fuelViewTable_search"></div>
-    </div>
-    <div class="tableDiv">
-        <table class="tableDiv" id="fuelViewTable" title="Click column headers to sort"></table>
+
+    <div class="accordionDiv">
+        <button class="accordionButton" type="button">Fuel Records</button>
+        <div class="accordionPanelDiv">
+
+            <div style="float: right;" class="filterSortDiv">
+                <div class="accordionTextDiv" id="fuelViewTable_search"></div>
+            </div>
+            <div class="tableDiv">
+                <table class="tableDiv" id="fuelViewTable" title="Click column headers to sort"></table>
+            </div>
+        </div>
     </div>
 
     @Html.AntiForgeryToken()

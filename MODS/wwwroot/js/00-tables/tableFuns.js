@@ -16,6 +16,7 @@ function TableObject(tableParams) {
     this.rowHighlight = [];
     this.showRows = tableParams.showRows;
     this.rowIndex = tableParams.rowIndex;
+    this.tableFilter = Object.keys(window.tableStore).length == 0 ? true : false;
 }
 
 // File entry point
@@ -33,8 +34,10 @@ function TableInit(params) {
         if (params.data.length > 0) {
             // Add search box
             AddSearch(tableElement);
-            // Add table filter
-            AddFilterItems(tableElement);
+            // Add table filter to first table only.
+            if (window.tableStore[tableElement].tableFilter) {
+                AddFilterItems(tableElement)
+            }
             if (params.callBack) {
                 params.callBack(tableElement);
             }
@@ -90,6 +93,7 @@ function ColumnAnalysis(params) {
             }
         }
     }
+    //params.uniqueValues[_cols] = SortArray(params.uniqueValues[_cols]);
     return params;
 }
 
@@ -406,7 +410,10 @@ function FilterOn(column, tableElement) {
     // Clear to start
     $(filterEl).empty();
     $(dDownEl).empty();
-    $.each(window.tableStore[tableElement].uniqueValues[column], function (val, text) {
+
+    let sortedArray = SortArray(window.tableStore[tableElement].uniqueValues[column], false);
+
+    $.each(sortedArray, function (val, text) {
         $(dDownEl).append(new Option(text, val));
     });
     $(chanFiltSingleDiv).css("visibility", "visible");
@@ -469,13 +476,55 @@ function SortTable(tableElement, column) {
         sortColData[i] = [i, _thisData.data[i][colName], _thisData.showRows[i]];
     }
     // Loop until no switching required
+
+    sortColData = SortArray(sortColData, colSortOrder == column ? true: false);
+    //while (switching) {
+    //    switching = false;
+    //    for (var i2 = 0; i2 < sortColData.length - 1; i2++) {
+    //        x = sortColData[i2][1];
+    //        y = sortColData[i2 + 1][1];
+    //        // Determine sort order
+    //        if (colSortOrder === column) {
+    //            if (CustomSort(y, x)) {
+    //                shouldSwitch = true;
+    //                break;
+    //            }
+    //        }
+    //        else {
+    //            if (CustomSort(x, y)) {
+    //                shouldSwitch = true;
+    //                break;
+    //            }
+    //        }
+    //    }
+    //    if (shouldSwitch) {
+    //        shouldSwitch = false;
+    //        switching = true;
+    //        tempRow = sortColData[i2];
+    //        sortColData[i2] = sortColData[i2 + 1];
+    //        sortColData[i2 + 1] = tempRow;
+    //    }
+    //}
+    // Set sort order for subsequent click
+    colSortOrder = (colSortOrder === column) ? -1 : column;
+    // Update table order
+    for (var i3 = 0; i3 < sortColData.length; i3++) {
+        window.tableStore[tableElement].rowIndex[i3] = sortColData[i3][0];
+    }
+    BuildTable(tableElement);
+}
+
+function SortArray(array, direction) {
+    let sortOrder = direction || false;
+    let switching = true;
+    var shouldSwitch;
     while (switching) {
         switching = false;
-        for (var i2 = 0; i2 < sortColData.length - 1; i2++) {
-            x = sortColData[i2][1];
-            y = sortColData[i2 + 1][1];
+        for (var i = 0; i < array.length - 1; i++) {
+            x = array[i];
+            y = array[i + 1];
             // Determine sort order
-            if (colSortOrder === column) {
+            if (sortOrder) {
                 if (CustomSort(y, x)) {
                     shouldSwitch = true;
                     break;
@@ -491,18 +540,12 @@ function SortTable(tableElement, column) {
         if (shouldSwitch) {
             shouldSwitch = false;
             switching = true;
-            tempRow = sortColData[i2];
-            sortColData[i2] = sortColData[i2 + 1];
-            sortColData[i2 + 1] = tempRow;
+            tempRow = array[i];
+            array[i] = array[i + 1];
+            array[i + 1] = tempRow;
         }
     }
-    // Set sort order for subsequent click
-    colSortOrder = (colSortOrder === column) ? -1 : column;
-    // Update table order
-    for (var i3 = 0; i3 < sortColData.length; i3++) {
-        window.tableStore[tableElement].rowIndex[i3] = sortColData[i3][0];
-    }
-    BuildTable(tableElement);
+    return array;
 }
 
 // Places users choice of filter on screen
