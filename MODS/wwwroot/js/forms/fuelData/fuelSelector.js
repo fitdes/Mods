@@ -11,20 +11,20 @@ function onLoadFuelSelector() {
                 AccordionAction(j);
             }, 150)
         });
-    }
-    
+    }    
 
     // Load fuel table
     var tableJson = {
         sqlTable: "fuel",
-        tableElement: "fuelViewTable"
+        tableElement: "fuelViewTable",
+        successFun: AccordionAction
     }
     GetTableDataJson(tableJson);
 
-    // Open View
-    setTimeout(function () {
-        AccordionAction(1)
-    }, 400);
+    //// Open View
+    //setTimeout(function () {
+    //    AccordionAction(1)
+    //}, 400);
 
 }
 

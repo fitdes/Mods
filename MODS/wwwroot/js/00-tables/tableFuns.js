@@ -20,7 +20,7 @@ function TableObject(tableParams) {
 }
 
 // File entry point
-function TableInit(params) {
+function TableInit(params, callBack) {
     // Html table element name
     tableElement = params.tableElement;
     if (tableElement != null) {
@@ -38,8 +38,10 @@ function TableInit(params) {
             if (window.tableStore[tableElement].tableFilter) {
                 AddFilterItems(tableElement)
             }
-            if (params.callBack) {
-                params.callBack(tableElement);
+          //  AccordionAction(1);
+            if (params.callBack && params.sqlTable == "fuel") {
+                params.callBack(1);
+                //params.callBack(tableElement);
             }
         }
     }
@@ -475,36 +477,7 @@ function SortTable(tableElement, column) {
     for (var i = 0; i < _thisData.data.length; i++) {
         sortColData[i] = [i, _thisData.data[i][colName], _thisData.showRows[i]];
     }
-    // Loop until no switching required
-
-    sortColData = SortArray(sortColData, colSortOrder == column ? true: false);
-    //while (switching) {
-    //    switching = false;
-    //    for (var i2 = 0; i2 < sortColData.length - 1; i2++) {
-    //        x = sortColData[i2][1];
-    //        y = sortColData[i2 + 1][1];
-    //        // Determine sort order
-    //        if (colSortOrder === column) {
-    //            if (CustomSort(y, x)) {
-    //                shouldSwitch = true;
-    //                break;
-    //            }
-    //        }
-    //        else {
-    //            if (CustomSort(x, y)) {
-    //                shouldSwitch = true;
-    //                break;
-    //            }
-    //        }
-    //    }
-    //    if (shouldSwitch) {
-    //        shouldSwitch = false;
-    //        switching = true;
-    //        tempRow = sortColData[i2];
-    //        sortColData[i2] = sortColData[i2 + 1];
-    //        sortColData[i2 + 1] = tempRow;
-    //    }
-    //}
+    sortColData = SortArray(sortColData, colSortOrder == column ? true : false);
     // Set sort order for subsequent click
     colSortOrder = (colSortOrder === column) ? -1 : column;
     // Update table order
@@ -521,8 +494,8 @@ function SortArray(array, direction) {
     while (switching) {
         switching = false;
         for (var i = 0; i < array.length - 1; i++) {
-            x = array[i];
-            y = array[i + 1];
+            x = array[i][1];
+            y = array[i + 1][1];
             // Determine sort order
             if (sortOrder) {
                 if (CustomSort(y, x)) {

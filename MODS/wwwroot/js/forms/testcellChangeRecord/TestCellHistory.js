@@ -56,7 +56,6 @@ function GetData(selection) {
         tableElement: table + "_viewTable",
         sqlTable: table,
         days: days
-//        callBack: FilterTableFunJson
     }
-    GetTableDataJson(tableJson, DateRange);
+    GetTableDataJson(tableJson);
 }

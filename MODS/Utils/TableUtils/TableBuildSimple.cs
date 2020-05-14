@@ -159,6 +159,7 @@ namespace MODS.Utils.TableUtils
                         CFPP = x.Cfpp,
                         FAME_Content = x.FameContent
                     });
+                var query1List = query1.ToList();
 
                 // Include historic fuel records
                 decimal s;
@@ -200,7 +201,7 @@ namespace MODS.Utils.TableUtils
                         Loss = (decimal?)x.Loss
                     });
 
-                var query1List = query1.ToList();
+
                 var query2List = query2.ToList();
                 query1List.AddRange(query2List);
                 return query1List;
