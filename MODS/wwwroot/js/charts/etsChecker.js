@@ -74,11 +74,11 @@ function buildCompareTable(dataArr, isPuma) {
     }
 
     var params = {
-        table_element: "comparedTable",
+        tableElement: "comparedTable",
         data: dataArr
     };
     
-    BuildBasicTableJson(params);
+    TableInit(params);
 
     //Colour Coding
     $('#comparedTable td').css('background-color', function () {
@@ -140,10 +140,10 @@ function buildExtraTable(dataArr, isPuma) {
         }
     }
     var params = {
-        table_element: "extraAlarmsTable",
+        tableElement: "extraAlarmsTable",
         data: dataArr
     };
-    BuildBasicTableJson(params);
+    TableInit(params);
 }
 
 function conflictFilter(value) {

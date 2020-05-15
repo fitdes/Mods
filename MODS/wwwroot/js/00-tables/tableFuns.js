@@ -563,6 +563,9 @@ function IsDecimal(obj) {
     if (typeof obj === 'undefined' || obj == "" || obj === null) {
         return true;
     }
+    if (typeof obj == 'boolean') {
+        return false;
+    }
     var realStringObj = obj && obj.toString();
     if (typeof obj != 'number') {
         obj = obj.replace(/,/g, "."); // Replaces all commas with decimal places if present
