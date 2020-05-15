@@ -28,6 +28,7 @@
     @*<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />*@
 
     <!-- charting scripts -->
+
     <script type="text/javascript" src="~/lib/moment/moment-with-locales.min.js"></script>
     <script type="text/javascript" src="~/js/charts/chartListeners.js"></script>
     <script type="text/javascript" src="~/js/charts/chartFuns.js"></script>
@@ -37,7 +38,7 @@
     <!-- jquery datepicker scripts -->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
-    <script type="text/javascript" src="~/js/forms/AJAX_Global.js"></script>
+    @*<script type="text/javascript" src="~/js/forms/AJAX_Global.js"></script>*@
 
     <title>Dashboard</title>
 </head>
@@ -60,6 +61,7 @@
 
     <script>
 
+        $.noConflict();
         onLoadChart("Live Data Chart");
         autoCompleteDropdown();
     </script>

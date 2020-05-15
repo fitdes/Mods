@@ -11,6 +11,8 @@
     <!--styling-->
     <link rel="stylesheet" href="~/css/pages/charts/charting.css" />
     <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
 
     <!--accordion menu-->
     <script type="text/javascript" src="~/js/accordionmenu.js"></script>
@@ -25,11 +27,45 @@
     <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
 
     <!-- jquery datepicker scripts -->
+    <!--date picker-->
     <script type="text/javascript" src="~/lib/jquery/dist/jquery.js"></script>
     <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
     <script type="text/javascript" src="~/lib/jquery/dist/autoCompleteDropdown.js"></script>
     <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
     @*<script type="text/javascript" src="~/js/forms/AJAX_Global.js"></script>*@
+
+
+
+
+    <link rel="stylesheet" href="~/css/formElements.min.css" />
+    <link rel="stylesheet" href="~/css/objects/formElements/formTables.min.css" />
+    <link rel="stylesheet" href="~/css/pages/charts/charting.css" />
+
+    <!--date picker-->
+    <script type="text/javascript" src="~/lib/jquery/dist/jquery-ui.js"></script>
+    <link rel="stylesheet" href="~/css/objects/jQuery-UI/jquery-ui.css" />
+
+    <!--accordion menu-->
+    <script type="text/javascript" src="~/js/accordionmenu.js"></script>
+    <link rel="stylesheet" href="~/css/accordion.min.css" />
+    @*<link rel="stylesheet" href="~/css/layoutobjects/accordionMenu/accordionMenu.css" />*@
+
+    <!-- charting scripts -->
+
+    <script type="text/javascript" src="~/lib/moment/moment-with-locales.min.js"></script>
+    <script type="text/javascript" src="~/js/charts/chartListeners.js"></script>
+    <script type="text/javascript" src="~/js/charts/chartFuns.js"></script>
+    <script type="text/javascript" src="~/js/forms/dateentry/DateFuns.js"></script>
+    <script type="text/javascript" src="~/lib/echarts/echarts.min.js"></script>
+    <script type="text/javascript" src="~/lib/jquery/dist/autoCompleteDropdown.js"></script>
+    <!-- jquery datepicker scripts -->
+    <script type="text/javascript" src="~/lib/jquery/dist/jquery.js"></script>
+    <script type="text/javascript" src="~/js/forms/AJAX.js"></script>
+    @*<script type="text/javascript" src="~/js/forms/AJAX_Global.js"></script>*@
+
+
+
+
 
     <script src="~/js/charts/fuelTankLevel.js"></script>
 </head>
@@ -39,7 +75,7 @@
         <div id="container"></div>
     </form>
     <script>
-
+        $.noConflict();
         overviewLoad();
         chartLoad();
         fuelLevelsListeners();
