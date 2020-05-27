@@ -35,6 +35,10 @@ namespace MODS.Pages.Services.EngineComponents
             List<dynamic> tableData = TableBuildSimple.StandardTable(tableParams);
             // TODO200520
             // Add in modify column
+            foreach (var column in tableData)
+            {
+                column.insert("Modify", "modify link");
+            }
             return new JsonResult(tableData);
         }
     }
