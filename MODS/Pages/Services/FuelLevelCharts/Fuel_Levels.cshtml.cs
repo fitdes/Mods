@@ -119,6 +119,10 @@ namespace MODS.Pages.Services.FuelLevelCharts
                 var intercept = (sumY / n) - (grad * sumX / n);
 
                 long emptyTicks = (long)(-(intercept) / grad);
+                if (emptyTicks < 0)
+                {
+                    emptyTicks = 0;
+                }
                 DateTime emptyDate = new DateTime(emptyTicks);
                 if (emptyDate < DateTime.Now)
                 {
