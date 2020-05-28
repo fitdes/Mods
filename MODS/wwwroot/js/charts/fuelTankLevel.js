@@ -91,7 +91,7 @@ function chartLoad() {
             var div = document.getElementById("chart_1");
             var chart = echarts.init(div);
         });
-    }, 350);
+    }, 750);
 }
 
 function fuelLevelsListeners() {
