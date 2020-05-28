@@ -69,7 +69,7 @@ function chartLoad() {
     onLoadChart("Live Fuel Data Chart");
     setTimeout(function () {
         $(document).ready(function () {
-            accordionMenu(0);
+          //  accordionMenu(0);
 
             var accBtns = document.getElementsByClassName("accordionButton");
             accBtns[0].innerHTML = "Fuel Chart Config";
