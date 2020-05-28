@@ -31,9 +31,16 @@ namespace MODS.Pages.Services.FuelLevelCharts
                 int ullageId = context.FuelTankChannels.Where(x => x.FuelTankChannelsName == "ULLAGE").Select(x => x.FuelTankChannelsId).FirstOrDefault();
                 lastDate = (DateTime)context.FuelTankLevels.OrderByDescending(x => x.FuelTankLevelsId).Select(x => x.FuelTankDate).FirstOrDefault();
 
+                // If lastData > 7 days
+                string fuelStartDate = DateTime.Now.AddDays(-7).ToShortDateString();
+                if (lastDate < DateTime.Now.AddDays(-7))
+                {
+                    fuelStartDate = lastDate.ToShortDateString();
+                }
+
                 for (int tank = 1; tank < 7; tank++)
                 {
-                    var chartDatas = ChartLinqQueries.GetFuelLevelDataBetween(context, "VOLUME", tank.ToString(), DateTime.Now.AddDays(-7).ToShortDateString(), DateTime.Now.ToShortDateString());
+                    var chartDatas = ChartLinqQueries.GetFuelLevelDataBetween(context, "VOLUME", tank.ToString(), fuelStartDate, DateTime.Now.ToShortDateString());
                     chartData.Add(chartDatas);
                 }
                 List<decimal> volumes = new List<decimal>();
