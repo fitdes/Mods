@@ -54,9 +54,9 @@ function projectsListeners(params) {
         sqlTable: "engine",
         tableElement: "engine_viewTable",
         onClickEvent: GenerateTrhTable,
-        callBack: AddEngineColumns,
         project: params.ProjectVal,
-        engNum: params.EngineVal
+        engNum: params.EngineVal,
+        isProjectsPage: true
     }
     GetTableDataJson(tableJson);
     // Set dd to first option
@@ -105,7 +105,7 @@ function GenerateTrhTable(engId) {
     var tableJson = {
         sqlTable: sqlTable,
         tableElement: "testRecHistViewTable",
-        engineId: EngineId
+        engineId: EngineId,
     }
     GetTableDataJson(tableJson);
     $("#projects_testrecordhistory").css("display", "inherit");
@@ -151,7 +151,7 @@ function SetHttpContextValues(params) {
 };
 
 function AddEngineColumns(params) {
-    var tableId = params.table_element;
+    var tableId = params.tableElement;
     iter = 0;
     var linkString1 = "<td><a class='formTableLink' href='/Services/EngineConfiguration/EngineConfigurationForm/";
     var linkString2edit = "'>Correct</a></td>";

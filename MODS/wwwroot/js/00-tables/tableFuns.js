@@ -43,6 +43,12 @@ function TableInit(params, callBack) {
                 params.callBack(1);
                 //params.callBack(tableElement);
             }
+            if (params.isComponentPage) {
+                AddComponentColumns(params)
+            }
+            if (params.sqlTable == "engine") {
+                AddEngineColumns(params);
+            }
         }
     }
 }
@@ -161,14 +167,13 @@ function ColumnHeaders(columns, tableElement) {
     $(document.getElementById(tableElement)).append(_header);
 }
 
-// Adds search for table with name "tableElement"
-// ***************************************************************************
-// *************************** Search box template ***************************
-//              <div class="filterSortDiv">
-//                  <div class="accordionTextDiv" id="tableElement_search"></div>
-//              </div>
-// *************************** Search box template ***************************
-// ***************************************************************************
+/* Adds search for table with name "tableElement"
+
+<div class="filterSortDiv">
+    <div class="accordionTextDiv" id="tableElement_search"></div>
+</div>
+ 
+*/
 
 function AddSearch(tableElement) {
     var searchId = tableElement + "_searchId";

@@ -17,7 +17,7 @@ function onLoadFuelSelector() {
     var tableJson = {
         sqlTable: "fuel",
         tableElement: "fuelViewTable",
-        successFun: AccordionAction
+        successFun: AccordionAction()
     }
     GetTableDataJson(tableJson);
 
@@ -29,6 +29,7 @@ function onLoadFuelSelector() {
 }
 
 function AccordionAction(n) {
+    var n = n || 0;
     window.accordionMenuMemory[n] = !window.accordionMenuMemory[n];
     accordionMenu(n);
 }
