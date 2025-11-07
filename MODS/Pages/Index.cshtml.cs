@@ -148,7 +148,7 @@ namespace MODS.Pages
 						.Take(10).ToList();
 				}
 			}
-			catch (SqlException e)
+			catch (Microsoft.Data.SqlClient.SqlException e)
 			{
 				ServiceMessage errorMessage = new ServiceMessage
 				{

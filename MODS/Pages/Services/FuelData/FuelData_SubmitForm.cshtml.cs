@@ -33,8 +33,8 @@ namespace MODS.Pages.Services.FuelData
         public string fuelblend { get; set; }
 
         //hosting environment for pdfs
-        private IHostingEnvironment env;
-        public FuelData_SubmitFormModel(IHostingEnvironment _env)
+        private Microsoft.AspNetCore.Hosting.IHostingEnvironment env;
+        public FuelData_SubmitFormModel(Microsoft.AspNetCore.Hosting.IHostingEnvironment _env)
         {
             env = _env;
         }

@@ -4,7 +4,7 @@ using System.Linq;
 //using System.Linq.Dynamic.Core;
 using MODS.Utils.TestEngDb;
 using MODS.Pages.Services.Charting;
-using System.Data.Objects;
+//using System.Data.Objects;
 
 namespace MODS.Utils.ChartingUtils.ComponentQueries
 {

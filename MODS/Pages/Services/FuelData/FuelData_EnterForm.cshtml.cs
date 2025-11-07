@@ -17,8 +17,8 @@ namespace MODS.Pages.Services.FuelData
         public IFormFile ThisFile { get; set; }
 
         //hosting environment for pdfs
-        private IHostingEnvironment env;
-        public FuelData_EnterFormModel(IHostingEnvironment _env)
+        private Microsoft.AspNetCore.Hosting.IHostingEnvironment env;
+        public FuelData_EnterFormModel(Microsoft.AspNetCore.Hosting.IHostingEnvironment _env)
         {
             env = _env;
         }

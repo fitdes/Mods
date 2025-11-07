@@ -7,7 +7,7 @@ namespace MODS.Utils.PDFUtils
 {
     public static class SavePDF
     {
-        public static byte[] SaveFromFile(IFormFile file, IHostingEnvironment env)
+        public static byte[] SaveFromFile(IFormFile file, Microsoft.AspNetCore.Hosting.IHostingEnvironment env)
         {
             byte[] pdfBytes = FileToByteArray.Convert(file);
             var webRoot = env.WebRootPath + "\\pdf\\";
@@ -23,14 +23,14 @@ namespace MODS.Utils.PDFUtils
 
             return pdfBytes;
         }
-        public static void SaveFromByteArray(byte[] pdfBytes, string pdfName, IHostingEnvironment env)
+        public static void SaveFromByteArray(byte[] pdfBytes, string pdfName, Microsoft.AspNetCore.Hosting.IHostingEnvironment env)
         {
             //need to add title field to database tables where pdf byte arrays are stored
             var webRoot = env.WebRootPath + "\\pdf\\";
             var fullPath = Path.Combine(webRoot, Path.GetFileName(pdfName));
             File.WriteAllBytes(fullPath, pdfBytes);
         }
-        public static void DeleteByName(string pdfName, IHostingEnvironment env)
+        public static void DeleteByName(string pdfName, Microsoft.AspNetCore.Hosting.IHostingEnvironment env)
         {
             //get path
             var webRoot = env.WebRootPath + "\\pdf\\";

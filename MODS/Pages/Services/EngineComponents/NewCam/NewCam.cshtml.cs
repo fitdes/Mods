@@ -21,8 +21,8 @@ namespace MODS.Pages.Services.EngineComponents.NewCam
 		public EngineComp_Cam cam { get; set; }
 
 		//hosting environment for pdfs
-		private IHostingEnvironment env;
-		public NewCamModel (IHostingEnvironment _env)
+		private Microsoft.AspNetCore.Hosting.IHostingEnvironment env;
+		public NewCamModel (Microsoft.AspNetCore.Hosting.IHostingEnvironment _env)
 		{
 			env = _env;
 		}

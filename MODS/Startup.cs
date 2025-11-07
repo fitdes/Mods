@@ -1,19 +1,20 @@
 using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using MODS.Utils.TestEngDb;
 using Newtonsoft.Json.Serialization;
+using Serilog;
 
 namespace MODS
 {
     //configures program startup
     public class Startup
     {
-        public Startup(IHostingEnvironment env)
+        public Startup(Microsoft.AspNetCore.Hosting.IHostingEnvironment env)
         {
             ConfigurationRoot = new ConfigurationBuilder()
                 .SetBasePath(env.ContentRootPath)
@@ -33,9 +34,9 @@ namespace MODS
 
             services.AddMemoryCache();
 
-            services.AddMvc()
-                .SetCompatibilityVersion(CompatibilityVersion.Version_2_1)
-                .AddJsonOptions(options => options.SerializerSettings.ContractResolver = new DefaultContractResolver());
+            services.AddRazorPages()
+                .AddNewtonsoftJson(options => 
+                    options.SerializerSettings.ContractResolver = new DefaultContractResolver());
 
             //session storage
             services.AddSession(options =>
@@ -44,38 +45,54 @@ namespace MODS
                 options.IdleTimeout = TimeSpan.FromMinutes(120);
             });
 
-            //EF core db connection --> get connection string from .json file
-            services.AddDbContext<TestEngContext>(options =>
-                options.UseSqlServer(ConfigurationRoot.GetConnectionString("TestEngContext")));
-
-            //IIS config (hosting)
-            services.Configure<IISServerOptions>(options =>
+            //EF core db connection --> get connection string from configuration
+            var connectionString = ConfigurationRoot.GetConnectionString("TestEngContext");
+            
+            if (string.IsNullOrEmpty(connectionString))
             {
-                options.AutomaticAuthentication = false;
-            });
+                Log.Fatal("Database connection string 'TestEngContext' not found in configuration");
+                throw new InvalidOperationException("Database connection string not configured");
+            }
+
+            services.AddDbContext<TestEngContext>(options =>
+                options.UseSqlServer(connectionString)
+                    .UseLazyLoadingProxies());
+
+            services.AddHealthChecks()
+                .AddDbContextCheck<TestEngContext>();
         }
 
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
         {
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
-                app.UseBrowserLink();
             }
-            app.UseHsts();
-            //app.UseHttpsRedirection();
+            else
+            {
+                app.UseExceptionHandler("/Error");
+                app.UseHsts();
+            }
 
+            // Add Serilog request logging
+            app.UseSerilogRequestLogging();
+
+            //app.UseHttpsRedirection();
             app.UseStaticFiles();
+            
+            app.UseRouting();
             app.UseSession();
 
-            app.UseMvc(routes =>
+            app.UseEndpoints(endpoints =>
             {
-                routes.MapRoute(
-                    name: "default",
-                    template: "{controller=Home}/{action=Index}/{id?}");
+                endpoints.MapRazorPages();
+                endpoints.MapHealthChecks("/health");
             });
 
-            ConnectionString = ConfigurationRoot["ConnectionStrings:TestEngContext"];
+            ConnectionString = ConfigurationRoot["ConnectionStrings:TestEngContext"] 
+                ?? throw new InvalidOperationException("Connection string not found");
+            
+            Log.Information("MODS application started successfully");
         }
     }
 }

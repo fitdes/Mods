@@ -20,8 +20,8 @@ namespace MODS.Pages.Services.EngineComponents.NewOil
 		public EngineComp_Oil oil { get; set; }
 
 		//hosting environment for pdfs
-		private IHostingEnvironment env;
-		public NewOilModel (IHostingEnvironment _env)
+		private Microsoft.AspNetCore.Hosting.IHostingEnvironment env;
+		public NewOilModel (Microsoft.AspNetCore.Hosting.IHostingEnvironment _env)
 		{
 			env = _env;
 		}
